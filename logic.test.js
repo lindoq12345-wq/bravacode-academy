@@ -7,6 +7,9 @@ import { evaluatePractice } from "./practice-logic.js";
 import { score, classify, validProgress, evaluateOutput } from "./logic.js";
 import { mergeStudentProgress } from "./sync-utils.js";
 import { pix, pixSuggestedAmounts } from "./config.js";
+import { readFileSync } from "node:fs";
+import { supportedLocales, normalizeLocale, directionForLocale, hasCompleteTranslations } from "./i18n.js";
+import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from "./certificates.js";
 
 test("formação mantém 480 horas planejadas em 12 módulos", () => {
   assert.equal(modules.length, 12);
@@ -199,4 +202,42 @@ test("apoio Pix é voluntário, oferece valores sugeridos e aceita chave por e-m
   assert.ok(pix.key.includes("@"));
   assert.ok(pix.recipient);
   assert.deepEqual(pixSuggestedAmounts, [10, 20, 30, 50]);
+});
+
+test("interface oferece dez idiomas e traduções completas para os rótulos globais", () => {
+  assert.deepEqual(supportedLocales.map(({code}) => code), ["pt-BR", "en", "es", "ru", "hi", "zh-CN", "ar", "fa", "id", "am"]);
+  assert.equal(new Set(supportedLocales.map(({code}) => code)).size, 10);
+  assert.equal(hasCompleteTranslations(), true);
+  assert.equal(normalizeLocale("xx"), "pt-BR");
+  assert.equal(directionForLocale("ar"), "rtl");
+  assert.equal(directionForLocale("fa"), "rtl");
+});
+
+test("PWA declara instalação, ícones válidos e cache do app shell", () => {
+  const manifest = JSON.parse(readFileSync(new URL("./manifest.webmanifest", import.meta.url), "utf8"));
+  assert.equal(manifest.display, "standalone");
+  assert.equal(manifest.scope, "./");
+  assert.ok(manifest.icons.some((icon) => icon.sizes === "192x192"));
+  assert.ok(manifest.icons.some((icon) => icon.sizes === "512x512" && icon.purpose === "maskable"));
+  for (const icon of manifest.icons) assert.equal(readFileSync(new URL(icon.src.slice(2), import.meta.url)).subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  const worker = readFileSync(new URL("./service-worker.js", import.meta.url), "utf8");
+  assert.match(worker, /caches\.open\(CACHE_NAME\).*addAll/);
+  assert.doesNotMatch(worker, /ignoreSearch/);
+  assert.match(worker, /certificates\.js\?v=0\.4\.0-intl5/);
+});
+
+
+test("certificados liberam por curso só após todas as unidades e incluem a formação de 480 horas", () => {
+  const certificates = buildCertificateCourses(lessons, courseTracks);
+  assert.equal(certificates.length, 13);
+  const python = certificates.find((item) => item.id === "python");
+  const full = certificates.find((item) => item.id === "full-program");
+  assert.equal(python.hours, 40);
+  assert.equal(python.lessonIds.length, 40);
+  assert.equal(full.hours, 480);
+  assert.equal(full.lessonIds.length, 95);
+  assert.equal(isCertificateEligible(python.lessonIds, python.lessonIds.slice(0, -1)), false);
+  assert.equal(completedUnitCount(python.lessonIds, python.lessonIds.slice(0, 12)), 12);
+  assert.equal(isCertificateEligible(python.lessonIds, python.lessonIds), true);
+  assert.equal(isCertificateEligible(full.lessonIds, [...python.lessonIds, ...courseTracks[0].units.map((unit) => unit.id)]), false);
 });

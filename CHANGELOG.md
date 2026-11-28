@@ -32,13 +32,19 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 - Publicar o site somente após autorização. O login em vários dispositivos exige o site e o backend online.
 
 ### Validação atual
-- 19 testes automatizados passaram, inclusive validações dos 55 laboratórios; os 12 arquivos JavaScript passaram em `node --check` e o servidor local respondeu HTTP 200.
-- A revisão visual em navegador e no viewport móvel ficou pendente: a ferramenta de automação do navegador expirou duas vezes nesta sessão.
+- 22 testes automatizados passaram, incluindo a cobertura dos 55 laboratórios, idiomas, elegibilidade de certificados e preservação do progresso.
+- Os 15 arquivos JavaScript passaram em `node --check`; manifesto e ícones PWA foram validados e os arquivos principais responderam HTTP 200 no servidor local.
+- Interface conferida no navegador em desktop e em viewport móvel de 390 × 844 px; os idiomas alternativos mostram o aviso de que currículo e exercícios seguem em pt-BR.
+- Certificados são liberados somente após completar todas as unidades requeridas. A tela bloqueada foi conferida; a impressão/PDF final ainda depende de validação com conclusão real de um curso.
+- Progresso existente conferido após atualização do cache: 8 horas e 1 unidade complementar concluída preservadas.
 - Login e sincronização remotos ainda não foram validados de ponta a ponta por falta da configuração e do projeto Firebase.
 
 ## [0.4.0] - 2026-11-27
 
 ### Adicionado
+- Certificado imprimível por módulo e certificado geral de 480 horas após concluir todas as unidades requeridas; impressão ou exportação PDF com escopo e limites explicitados.
+- Cabeçalho, navegação, busca, página inicial, introdução do catálogo e instruções de instalação localizados em dez idiomas: pt-BR, en, es, ru, hi, zh-CN, ar, fa, id e am; o aviso informa que as aulas continuam em pt-BR.
+- PWA instalável com manifesto, ícones de instalação, cache local do app shell e instruções para Android, iOS e desktop.
 - Trilha de Python ampliada para 40 aulas com conteúdo original em português brasileiro.
 - Laboratórios Pyodide com editor CodeMirror, critérios de saída individuais, questionários, dicas progressivas, autosave e controles de execução.
 - Busca no catálogo, tela de progresso local, temas claro/escuro e layout responsivo.

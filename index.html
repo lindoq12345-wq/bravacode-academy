@@ -4,31 +4,41 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101a26">
-  <meta name="description" content="Formação gratuita em programação e inteligência artificial, em português, com laboratório Python no navegador.">
+  <meta name="description" content="Formação gratuita em programação e inteligência artificial, com laboratório Python no navegador e interface multilíngue.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BravaCode">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <title>BravaCode Academy — Aprenda no seu ritmo</title>
-  <link rel="stylesheet" href="style.css?v=0.4.0-hands-on2">
-  <script type="module" src="app.js?v=0.4.0-pix1"></script>
+  <link rel="stylesheet" href="style.css?v=0.4.0-intl5">
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=0.4.0-intl5").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=0.4.0-intl5"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span><span>BravaCode <small>ACADEMY</small></span></a>
     <form id="site-search-form" class="site-search" role="search">
-      <label class="sr-only" for="site-search">Buscar no currículo</label>
-      <input id="site-search" type="search" placeholder="Buscar aulas e conceitos" autocomplete="off">
+      <label class="sr-only" for="site-search" data-i18n="search">Buscar no currículo</label>
+      <input id="site-search" type="search" placeholder="Buscar aulas e conceitos" autocomplete="off" aria-label="Buscar no currículo">
       <kbd>Ctrl K</kbd>
     </form>
     <nav class="primary-nav" aria-label="Menu principal">
-      <a href="#cursos" data-route>Cursos</a><a href="#progresso" data-route>Progresso</a><a href="#apoio" data-route>Apoiar</a>
+      <a href="#cursos" data-route data-i18n="courses">Cursos</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#apoio" data-route data-i18n="support">Apoiar</a>
+      <label class="sr-only" for="language" data-i18n="language">Idioma</label><select id="language" class="language-select" aria-label="Idioma"></select>
+      <button id="install-app" class="install-button" type="button" data-i18n="install">Instalar</button>
       <button id="theme" class="theme-button" type="button" aria-label="Ativar tema claro">☀ Claro</button>
     </nav>
+    <p id="install-status" class="install-status" role="status" aria-live="polite" hidden></p>
     <details class="profile-menu" id="profile-menu">
       <summary aria-label="Conta e sincronização"><span class="profile-dot" id="profile-dot">B</span><span class="profile-label" id="profile-label">Conta</span></summary>
       <div class="profile-popover" id="profile-popover" aria-live="polite"></div>
     </details>
   </header>
-  <main id="main" tabindex="-1"></main>
-  <footer class="site-footer"><span>BravaCode Academy · Educação gratuita · Conteúdo original.</span><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <main id="main" tabindex="-1" lang="pt-BR"></main>
+  <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span data-i18n="footerQualification">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
 </body>
 </html>
 

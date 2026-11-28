@@ -1,6 +1,6 @@
 # BravaCode Academy 0.4.0
 
-Plataforma educacional gratuita em português brasileiro. Esta versão oferece catálogo curricular, progresso local e laboratório de Python executado no navegador.
+Plataforma educacional gratuita com interface parcialmente localizada em português brasileiro, inglês, espanhol e idiomas de países BRICS. As aulas e exercícios originais seguem disponíveis em português brasileiro nesta etapa. Inclui catálogo curricular, progresso local, laboratório Python, certificados imprimíveis por conclusão e versão web instalável (PWA).
 
 ## Executar localmente no Windows
 
@@ -20,7 +20,7 @@ As aulas preservam os identificadores das dez lições anteriores. Cada aula de 
 
 O catálogo inclui Fundamentos de IA, LLMs e prompts, IA local com Ollama, RAG e bancos vetoriais, agentes autônomos, arquitetura multiagente, automação multiplataforma, APIs e MCP, segurança e testes, LLMOps e publicação, e o projeto final AtendeAI Universal. As unidades apresentam conceitos em texto original, atividade guiada, dicas sob demanda e avaliação automática. Cada uma das 55 unidades complementares agora inclui um laboratório mão na massa: análise de cenários, construção de artefatos, ordenação de etapas ou cálculo aplicado. O aluno recebe feedback por item, pode salvar o rascunho automaticamente e precisa verificar a prática e passar no questionário; projetos também pedem conferência dos critérios. Os verificadores de texto checam critérios observáveis, como estrutura JSON, termos do enunciado e tamanho mínimo, então o aluno também deve revisar a qualidade do próprio raciocínio. Leituras opcionais mostram título, autores e disponibilidade: livros gratuitos e documentação oficial aparecem junto a obras comerciais, sem condicionar o curso à compra.
 
-As etapas não são certificações profissionais. A carga horária indicada é estimativa curricular, não tempo medido. O conteúdo serve como formação introdutória e prática; tecnologias, versões e serviços devem ser conferidos nas respectivas documentações antes de uma publicação real.
+As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante BravaCode para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento informa que não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. O conteúdo serve como formação introdutória e prática; tecnologias, versões e serviços devem ser conferidos nas respectivas documentações antes de uma publicação real.
 
 ## Laboratório Python
 
@@ -36,7 +36,7 @@ Com Node.js instalado, execute:
 
     npm test
 
-A suíte usa o test runner nativo do Node e não requer dependências instaladas. Os testes validam os 12 módulos, cargas horárias, identificadores, estruturas de aula, questionários, projetos, os 55 laboratórios e a mesclagem de progresso; todos passaram após a expansão. Todos os arquivos JavaScript também passaram em `node --check`, e o servidor local respondeu HTTP 200. As 40 amostras Python haviam sido executadas com Pyodide na validação anterior. Nesta sessão, a ferramenta de navegador automatizado expirou; por isso a revisão visual desktop/móvel não pôde ser confirmada. A sincronização Firebase depende de projeto configurado e aguarda teste de ponta a ponta.
+A suíte usa o test runner nativo do Node e não requer dependências instaladas. Os 22 testes validam módulos, cargas horárias, aulas, questionários, os 55 laboratórios, sincronização preparada, idiomas e desbloqueio de certificados; todos passaram. Os 15 arquivos JavaScript passaram em `node --check`; manifesto e ícones foram validados e o servidor local respondeu HTTP 200. A navegação e os estados de idioma foram conferidos no navegador em desktop e em viewport móvel. As 40 amostras Python haviam sido executadas com Pyodide na validação anterior. A impressão de um curso realmente concluído ainda aguarda teste; a sincronização Firebase segue dependente de configuração.
 
 ## Progresso, contas e sincronização
 
@@ -44,7 +44,7 @@ Sem uma conta configurada, o progresso e os rascunhos ficam neste navegador; lim
 
 Com backend configurado e o site acessível pela internet, o aluno poderá entrar de outros dispositivos e retomar de onde parou. O endereço local 127.0.0.1:3001 só funciona no próprio computador. Esta versão não foi publicada externamente.
 
-Certificados verificáveis, perfil público, fórum, professor com IA, apostilas e videoaulas continuam planejados. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Apoie” permite apoio voluntário via Pix por chave de e-mail, com valores sugeridos e campo para qualquer valor. A contribuição não é cobrança e não libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
+Verificação pública de certificados, perfil público, fórum, professor com IA, apostilas e videoaulas continuam planejados. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Apoie” permite apoio voluntário via Pix por chave de e-mail, com valores sugeridos e campo para qualquer valor. A contribuição não é cobrança e não libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
 
 ## Ativar conta por e-mail
 
@@ -80,9 +80,19 @@ O repositório do freeCodeCamp publica seu software sob BSD-3-Clause, enquanto s
 
 O editor CodeMirror 5 é distribuído sob MIT: https://codemirror.net/5/. Pyodide é distribuído sob Mozilla Public License 2.0: https://pyodide.org/en/stable/project/legal.html. Suas licenças e avisos permanecem nos projetos de origem e devem acompanhar redistribuições dos respectivos artefatos.
 
+## Idiomas e aplicativo instalável
+
+O cabeçalho, a navegação, a busca, os temas, a página inicial, a introdução do catálogo, o seletor de idioma e as instruções de instalação estão disponíveis em português do Brasil, inglês, espanhol, russo, hindi, chinês simplificado, árabe, persa, indonésio e amárico. Isso contempla idiomas de países membros dos BRICS, além de inglês e espanhol. **O currículo, as aulas e os exercícios ainda estão em português do Brasil**; cada idioma alternativo mostra um aviso antes do conteúdo. As traduções da interface são uma primeira versão e devem passar por revisão de falantes nativos antes de uma campanha internacional.
+
+O manifesto, ícones, botão de instalação e service worker preparam a BravaCode como PWA. Em uma URL HTTPS, alunos podem instalar a partir do navegador em Windows, Android, iPhone/iPad e computadores compatíveis, sem baixar um APK de origem desconhecida. O cache guarda a estrutura e os módulos estáticos; o primeiro uso do runtime Pyodide e do CodeMirror exige conexão à internet. A instalação não substitui Firebase: sem esse backend configurado, o progresso não sincroniza entre aparelhos. A versão pode emitir certificados locais para módulos concluídos, incluindo a formação completa de 480 horas. O nome é mantido apenas na sessão atual do navegador; a impressão ou PDF inclui avisos de escopo e de ausência de verificação online.
+
+Para publicar sem custo de hospedagem estática, Cloudflare Pages oferece plano Free e integração com repositório Git; consulte os limites atuais em [Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/). GitHub Pages está disponível para repositórios públicos gratuitos, porém suas regras proíbem usá-lo como hospedagem gratuita de negócio online, e-commerce ou SaaS; consulte [os limites oficiais](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits). O Vercel Hobby é gratuito para uso pessoal e não comercial; uma plataforma com apoio Pix deve revisar as regras antes de escolher esse plano.
+
+Uma PWA é instalada pelo navegador e não aparece automaticamente na Google Play ou App Store. Publicação em loja exige empacotamento e cadastro próprio; a Apple informa taxa anual de US$ 99 para o Apple Developer Program e o Google informa taxa única de US$ 25 para distribuição ampla na Play Console.
+
 ## Publicação
 
-Esta versão não foi publicada externamente. Não há deploy Vercel executado por esta tarefa.
+Esta versão segue sem publicação externa nesta tarefa. Configure uma conta e revise domínio, idioma, suporte, Firebase e políticas da plataforma antes de divulgar o endereço público. Não houve deploy Vercel ou Cloudflare.
 
 
 
