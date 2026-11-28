@@ -5,6 +5,7 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 ## [Unreleased]
 
 ### Adicionado
+- Apoio voluntário Pix configurado com chave por e-mail, valores sugeridos de R$ 10, R$ 20, R$ 30 e R$ 50, campo para outro valor e confirmação do recebedor.
 - 55 laboratórios interativos originais nas unidades complementares, com cenários, folhas de trabalho, sequenciamento, cálculos, feedback individual e salvamento automático dos rascunhos.
 - Conclusão de unidade condicionada à prática e ao questionário; projetos também exigem revisão dos critérios de entrega.
 - Rascunhos dos laboratórios preparados para sincronização em conta Firebase junto ao progresso já concluído.
@@ -31,7 +32,7 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 - Publicar o site somente após autorização. O login em vários dispositivos exige o site e o backend online.
 
 ### Validação atual
-- 18 testes automatizados passaram, inclusive validações dos 55 laboratórios; os 12 arquivos JavaScript passaram em `node --check` e o servidor local respondeu HTTP 200.
+- 19 testes automatizados passaram, inclusive validações dos 55 laboratórios; os 12 arquivos JavaScript passaram em `node --check` e o servidor local respondeu HTTP 200.
 - A revisão visual em navegador e no viewport móvel ficou pendente: a ferramenta de automação do navegador expirou duas vezes nesta sessão.
 - Login e sincronização remotos ainda não foram validados de ponta a ponta por falta da configuração e do projeto Firebase.
 

@@ -44,7 +44,7 @@ Sem uma conta configurada, o progresso e os rascunhos ficam neste navegador; lim
 
 Com backend configurado e o site acessível pela internet, o aluno poderá entrar de outros dispositivos e retomar de onde parou. O endereço local 127.0.0.1:3001 só funciona no próprio computador. Esta versão não foi publicada externamente.
 
-Certificados verificáveis, perfil público, fórum, professor com IA, apostilas e videoaulas continuam planejados. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. O Pix não está configurado como meio de pagamento nesta versão.
+Certificados verificáveis, perfil público, fórum, professor com IA, apostilas e videoaulas continuam planejados. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Apoie” permite apoio voluntário via Pix por chave de e-mail, com valores sugeridos e campo para qualquer valor. A contribuição não é cobrança e não libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
 
 ## Ativar conta por e-mail
 

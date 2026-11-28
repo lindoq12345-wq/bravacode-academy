@@ -6,6 +6,6 @@ export const firebaseConfig = {
   appId: '',
 };
 
-// Use uma chave aleatória Pix criada no aplicativo do seu banco.
-// Confira o nome do recebedor antes de publicar. Nunca coloque senhas ou tokens aqui.
-export const pix = { key: '', recipient: '' };
+// Chave de apoio Pix escolhida pelo responsável. Confirme os dados no banco antes de transferir.
+export const pix = { key: 'lindomaraqo@gmail.com', recipient: 'Lindomar Quintao' };
+export const pixSuggestedAmounts = [10, 20, 30, 50];

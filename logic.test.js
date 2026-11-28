@@ -6,6 +6,7 @@ import { practiceLabs, practiceLabIds } from "./practice-labs.js";
 import { evaluatePractice } from "./practice-logic.js";
 import { score, classify, validProgress, evaluateOutput } from "./logic.js";
 import { mergeStudentProgress } from "./sync-utils.js";
+import { pix, pixSuggestedAmounts } from "./config.js";
 
 test("formação mantém 480 horas planejadas em 12 módulos", () => {
   assert.equal(modules.length, 12);
@@ -192,4 +193,10 @@ test("rascunhos dos laboratórios entram na mesclagem para sincronização futur
   const merged = mergeStudentProgress(local, remote, ids);
   assert.deepEqual(merged.completed_lessons, ["llm-01", "ia-01"]);
   assert.deepEqual(merged.lesson_drafts["ia-02"].practice, {values: {origem: "rascunho mais novo"}});
+});
+
+test("apoio Pix é voluntário, oferece valores sugeridos e aceita chave por e-mail", () => {
+  assert.ok(pix.key.includes("@"));
+  assert.ok(pix.recipient);
+  assert.deepEqual(pixSuggestedAmounts, [10, 20, 30, 50]);
 });
