@@ -1,0 +1,26 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /student_progress/{userId} {
+      function isVerifiedOwner() {
+        return request.auth != null
+          && request.auth.uid == userId
+          && request.auth.token.email_verified == true;
+      }
+
+      function validProgressDocument() {
+        return request.resource.data.keys().hasOnly([
+            'completed_lessons', 'lesson_drafts', 'updated_at'
+          ])
+          && request.resource.data.completed_lessons is list
+          && request.resource.data.lesson_drafts is map
+          && request.resource.data.updated_at is string;
+      }
+
+      allow read: if isVerifiedOwner();
+      allow create, update: if isVerifiedOwner() && validProgressDocument();
+      allow delete: if false;
+    }
+  }
+}

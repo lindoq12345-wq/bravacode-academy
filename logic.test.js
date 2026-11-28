@@ -1,0 +1,195 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { modules, lessons, lessonKinds } from "./data.js";
+import { courseTracks, courseLessons } from "./courses.js";
+import { practiceLabs, practiceLabIds } from "./practice-labs.js";
+import { evaluatePractice } from "./practice-logic.js";
+import { score, classify, validProgress, evaluateOutput } from "./logic.js";
+import { mergeStudentProgress } from "./sync-utils.js";
+
+test("formação mantém 480 horas planejadas em 12 módulos", () => {
+  assert.equal(modules.length, 12);
+  assert.equal(modules.reduce((sum, item) => sum + item[1], 0), 480);
+});
+
+test("40 aulas originais em português mantêm IDs antigos e identificadores únicos", () => {
+  assert.equal(lessons.length, 40);
+  assert.deepEqual(lessons.slice(0, 10).map((lesson) => lesson.id), Array.from({ length: 10 }, (_, i) => "python-" + String(i + 1).padStart(2, "0")));
+  assert.equal(new Set(lessons.map((lesson) => lesson.id)).size, 40);
+});
+
+test("os 11 cursos complementares cobrem 440 horas e têm avaliações e projetos", () => {
+  assert.equal(courseTracks.length, 11);
+  assert.equal(courseLessons.length, 55);
+  assert.equal(new Set([...lessons, ...courseLessons].map((lesson) => lesson.id)).size, 95);
+  assert.equal(courseTracks.reduce((sum, track) => sum + track.hours, 0), 440);
+  for (const track of courseTracks) {
+    const module = modules[track.number - 1];
+    assert.equal(track.title, module[0]);
+    assert.equal(track.hours, module[1]);
+    assert.equal(track.units.reduce((sum, item) => sum + item.hours, 0), track.hours, track.title);
+    assert.equal(track.units.length, 5, track.title);
+    assert.equal(track.units.filter((item) => item.requiredProject).length, 1, track.title);
+    assert.ok(track.reading.length >= 2, track.title);
+    for (const item of track.units) {
+      assert.ok(item.title && item.intro && item.practice && item.sections.length >= 2, item.id);
+      assert.ok(item.hints.length >= 2 && item.questions.length === 2, item.id);
+      for (const question of item.questions) {
+        assert.ok(question.q && question.why, item.id);
+        assert.equal(question.o.length, 3, item.id);
+        assert.ok(question.a >= 0 && question.a < question.o.length, item.id);
+      }
+      if (item.requiredProject) assert.ok(item.criteria.length >= 3, item.id);
+    }
+  }
+});
+
+test("currículo tem formatos pedidos e cinco projetos obrigatórios", () => {
+  for (const kind of ["theory", "workshop", "lab", "revision", "project", "review", "exam"]) {
+    assert.ok(lessonKinds[kind]);
+    assert.ok(lessons.some((lesson) => lesson.kind === kind), "formato ausente: " + kind);
+  }
+  assert.equal(lessons.filter((lesson) => lesson.requiredProject).length, 5);
+  assert.deepEqual(lessons.filter((lesson) => lesson.requiredProject).map((lesson) => lesson.id), ["python-33", "python-34", "python-35", "python-36", "python-37"]);
+  assert.equal(lessons.at(-1).isFinalExam, true);
+});
+
+test("cada aula tem conteúdo, critérios de saída, dicas e questões válidas", () => {
+  for (const lesson of lessons) {
+    assert.ok(lesson.title && lesson.intro && lesson.practice, lesson.id);
+    assert.ok(lesson.code.trim(), lesson.id);
+    assert.ok(lesson.sections.length >= 2, lesson.id);
+    assert.ok(lesson.expected.length >= 1, lesson.id);
+    assert.ok(lesson.hints.length >= 2, lesson.id);
+    assert.equal(lesson.questions.length, 3, lesson.id);
+    for (const question of lesson.questions) {
+      assert.ok(question.q && question.why);
+      assert.equal(question.o.length, 3);
+      assert.ok(question.a >= 0 && question.a < question.o.length);
+    }
+  }
+});
+
+test("correção calcula quantidade de respostas certas", () => {
+  const questions = lessons[0].questions;
+  assert.equal(score(questions, questions.map((question) => question.a)), questions.length);
+  assert.equal(score(questions, []), 0);
+});
+
+test("critérios do laboratório são avaliados individualmente", () => {
+  assert.deepEqual(evaluateOutput("Olá\nPrazo: 30/11/2026", ["Olá", "Prazo: 30/11/2026", "ausente"]), [
+    { expected: "Olá", passed: true },
+    { expected: "Prazo: 30/11/2026", passed: true },
+    { expected: "ausente", passed: false },
+  ]);
+});
+
+test("classificação de mensagens não diferencia maiúsculas", () => {
+  assert.equal(classify("PAGAMENTO atrasado"), "Revisão humana");
+  assert.equal(classify("atraso"), "Entrega");
+  assert.equal(classify("oi"), "Atendimento geral");
+});
+
+test("progresso deduplica e descarta IDs inválidos preservando IDs anteriores", () => {
+  assert.deepEqual(validProgress(["python-01", "python-10", "ia-01", "python-01", "inexistente"], [...lessons, ...courseLessons].map((lesson) => lesson.id)), ["python-01", "python-10", "ia-01"]);
+});
+
+test("progresso inválido começa vazio", () => {
+  assert.deepEqual(validProgress({ lesson: "python-01" }, lessons.map((lesson) => lesson.id)), []);
+});
+
+test("aula de datas, projetos e exame final têm critérios corretos", () => {
+  assert.ok(lessons.find((lesson) => lesson.id === "python-20").expected.includes("Prazo: 30/11/2026"));
+  assert.equal(lessons.filter((lesson) => lesson.requiredProject).length, 5);
+  assert.ok(lessons.at(-1).expected.includes("Exame: verificações aprovadas."));
+});
+test("sincronização une aulas concluídas e descarta IDs desconhecidos", async () => {
+  assert.deepEqual(mergeStudentProgress(
+    { completed_lessons: ["python-01", "inválida"] },
+    { completed_lessons: ["python-02"] },
+    ["python-01", "python-02"],
+  ).completed_lessons, ["python-02", "python-01"]);
+});
+
+test("sincronização mantém o rascunho mais recente por aula", async () => {
+  const merged = mergeStudentProgress(
+    { lesson_drafts: { "python-01": { code: "novo", updated_at: "2026-11-27T12:00:00.000Z" } } },
+    { lesson_drafts: { "python-01": { code: "antigo", inputs: "legado", updated_at: "2026-11-26T12:00:00.000Z" }, "python-99": { code: "inválido" } } },
+    ["python-01"],
+  );
+  assert.deepEqual(merged.lesson_drafts["python-01"], { code: "novo", inputs: "legado", updated_at: "2026-11-27T12:00:00.000Z" });
+  assert.equal(merged.lesson_drafts["python-99"], undefined);
+});
+
+test("rascunho legado sem data não substitui rascunho sincronizado com data", async () => {
+  const merged = mergeStudentProgress(
+    { lesson_drafts: { "python-01": { code: "legado" } } },
+    { lesson_drafts: { "python-01": { code: "nuvem", updated_at: "2026-11-26T12:00:00.000Z" } } },
+    ["python-01"],
+  );
+  assert.equal(merged.lesson_drafts["python-01"].code, "nuvem");
+});
+
+test("55 unidades complementares têm laboratórios práticos originais e válidos", () => {
+  assert.equal(courseLessons.length, 55);
+  assert.equal(practiceLabIds.length, 55);
+  assert.equal(new Set(practiceLabIds).size, 55);
+  const answerPositions = new Set(courseLessons.filter((lesson) => practiceLabs[lesson.id].type === "scenario").flatMap((lesson) => practiceLabs[lesson.id].cases.map((item) => item.answer)));
+  assert.ok(answerPositions.size > 1, "as respostas certas devem ocupar posições variadas");
+  for (const lesson of courseLessons) {
+    const lab = practiceLabs[lesson.id];
+    assert.ok(lab, "laboratório ausente: " + lesson.id);
+    assert.ok(["scenario", "worksheet", "sequence", "calculator"].includes(lab.type), lesson.id);
+    assert.ok(lab.title && lab.context, lesson.id);
+    assert.equal(lesson.lab.type, lab.type);
+    if (lab.type === "scenario") {
+      assert.ok(lab.cases.length >= 2, lesson.id);
+      for (const item of lab.cases) assert.ok(item.prompt && item.why && item.options.length >= 2 && item.answer >= 0 && item.answer < item.options.length, lesson.id);
+    }
+    if (lab.type === "worksheet" || lab.type === "calculator") assert.ok(lab.fields.length >= 1, lesson.id);
+    if (lab.type === "sequence") assert.deepEqual([...lab.steps].sort(), [...lab.solution].sort(), lesson.id);
+  }
+});
+
+test("cada tipo de laboratório aprova entregas completas e reprova uma resposta vazia", () => {
+  const buildSubmission = (lab) => {
+    if (lab.type === "scenario") return {answers: lab.cases.map((item) => item.answer)};
+    if (lab.type === "sequence") return {order: lab.solution};
+    if (lab.type === "calculator") return {answers: Object.fromEntries(lab.fields.map((field) => [field.id, field.answer]))};
+    return {values: Object.fromEntries(lab.fields.map((field) => {
+      if (field.jsonKeys?.length) {
+        const value = Object.fromEntries(field.jsonKeys.map((key) => [key, key === "prioridade" ? 3 : "resposta"]));
+        value.nota = "";
+        while (JSON.stringify(value).length < field.minLength) value.nota += " prática";
+        return [field.id, JSON.stringify(value)];
+      }
+      const phrase = (field.terms || []).join(" ") || "entrega prática verificável";
+      let value = phrase;
+      while (value.length < field.minLength) value += " " + phrase;
+      return [field.id, value];
+    }))};
+  };
+  for (const lesson of courseLessons) {
+    const lab = lesson.lab;
+    const valid = evaluatePractice(lab, buildSubmission(lab));
+    assert.equal(valid.passed, true, lesson.id + ": " + JSON.stringify(valid.results));
+    assert.ok(valid.results.every((result) => result.passed), lesson.id);
+    const empty = lab.type === "scenario" ? {answers: []} : lab.type === "sequence" ? {order: []} : lab.type === "calculator" ? {answers: {}} : {values: {}};
+    assert.equal(evaluatePractice(lab, empty).passed, false, lesson.id);
+  }
+});
+
+test("verificação de laboratório não pré-seleciona cenário e exige JSON bem-formado", () => {
+  const scenario = evaluatePractice({type: "scenario", cases: [{answer: 0, why: "critério", options: ["a", "b"]}]}, {answers: [null]});
+  assert.equal(scenario.passed, false);
+  const json = evaluatePractice({type: "worksheet", fields: [{id: "item", minLength: 2, terms: [], jsonKeys: ["nome"]}]}, {values: {item: "{}"}});
+  assert.equal(json.passed, false);
+});
+test("rascunhos dos laboratórios entram na mesclagem para sincronização futura", () => {
+  const ids = [...lessons, ...courseLessons].map((lesson) => lesson.id);
+  const local = {completed_lessons: ["ia-01"], lesson_drafts: {"ia-02": {practice: {values: {origem: "rascunho mais novo"}}, updated_at: "2026-11-26T12:00:00.000Z"}}};
+  const remote = {completed_lessons: ["llm-01"], lesson_drafts: {"ia-02": {practice: {values: {origem: "rascunho anterior"}}, updated_at: "2026-11-25T12:00:00.000Z"}}};
+  const merged = mergeStudentProgress(local, remote, ids);
+  assert.deepEqual(merged.completed_lessons, ["llm-01", "ia-01"]);
+  assert.deepEqual(merged.lesson_drafts["ia-02"].practice, {values: {origem: "rascunho mais novo"}});
+});
