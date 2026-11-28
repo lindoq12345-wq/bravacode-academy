@@ -113,3 +113,9 @@ li.CodeMirror-hint-active {
     flex-wrap: wrap;
   }
 }
+
+.check-body { flex: 1 1 10rem; min-width: 0; }
+.check-body code { white-space: pre-wrap; color: var(--text); }
+.check-detail { margin: .35rem 0 0; color: var(--text); white-space: pre-wrap; }
+.check-detail:empty { display: none; }
+#check-list:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

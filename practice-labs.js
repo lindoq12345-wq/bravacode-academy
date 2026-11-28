@@ -209,8 +209,8 @@ export const practiceLabs = {
     ['detectar','Sinal e limiar','Como perceber falha ou custo excessivo...',30,['limiar','sinal']],['agir','Responsável e fallback','Quem pausa, comunica ou ativa alternativa...',35,['respons','fallback']],['retomar','Rollback e reabertura','Versão anterior e evidência necessária...',35,['rollback','teste']]
   ]),
 
-  'capstone-01':w('Transforme pedido em requisitos','O assistente responde dúvidas de cursos e encaminha casos humanos.',[
-    ['publico','Público e tarefa','Quem usa e qual problema resolve...',35,['aluno','tarefa']],['aceitacao','Critério verificável','Citação da fonte ou abstenção...',40,['cita','critério']],['escopo','Limite e revisão humana','O que fica fora e como pedir ajuda...',35,['limite','humana']]
+  'capstone-01':w('Transforme pedido em requisitos','Você recebeu dois recados na secretaria de uma escola fictícia. Lia quer saber a duração de Python. Rui quer mudar sua matrícula. A única fonte do assistente é a ficha “Python básico — 40 horas”. A secretaria cuida das matrículas. Escreva os requisitos do protótipo e teste como ele deve agir.',[
+    ['publico','Público e tarefa','Escolha Lia ou Rui. Qual tarefa essa pessoa precisa realizar e por quê?',35,['aluno','tarefa']],['aceitacao','Critério verificável','Escolha uma pergunta da turma. Descreva o que deve aparecer na resposta para você considerar o teste aprovado.',40,['cita','critério']],['escopo','Limite e revisão humana','Descreva uma situação que exige a secretaria. O que a pessoa verá na tela para conseguir ajuda?',35,['limite','humana']]
   ]),
   'capstone-02':s('Desenhe o fluxo de dados','Ordene o caminho seguro da pergunta à resposta.',[
     'Gerar resposta com referência','Aplicar identidade e permissões','Validar saída e minimizar métricas','Recuperar fontes autorizadas'
@@ -227,5 +227,38 @@ export const practiceLabs = {
     ['executar','Execução e testes','Dependências, passos locais e verificações...',35,['execut','teste']],['licencas','Fontes e licenças','Liste fontes, bibliotecas e licenças...',30,['fonte','licença']],['limites','Limites e dados sintéticos','Explique limitações e exemplos seguros...',35,['limita','sintét']]
   ]),
 };
+
+// Cada produção escrita termina com uma decisão verificável sobre um caso novo.
+const reviews = {
+  'ia-02': choice('O objetivo é prever o assunto na chegada. Qual campo você manteria na entrada?', 'Texto inicial fictício do chamado', ['Rótulo atribuído após o atendimento', 'Telefone de contato do aluno'], 'O texto inicial existe no momento da previsão e descreve o assunto.'),
+  'ia-05': choice('Em 20 chamados urgentes, o classificador encontrou 12. Qual dado levar à revisão?', 'Oito urgências ficaram de fora', ['Doze chamados são falsos positivos', 'A acurácia da amostra é 60%'], 'O resultado permite medir as oito urgências perdidas. A acurácia exigiria dados das outras classes.'),
+  'llm-02': choice('O chamado não diz se houve pagamento. Qual instrução preserva o contrato?', 'Manter o campo previsto e indicar evidência insuficiente', ['Escolher a categoria mais frequente', 'Remover o campo para encurtar o JSON'], 'O consumidor recebe a estrutura combinada e pode encaminhar a dúvida.'),
+  'llm-03': choice('O modelo devolveu prioridade como o texto "3". O contrato exige inteiro. Como proceder?', 'Sinalizar o erro de tipo antes de usar o dado', ['Aceitar todo JSON que puder ser lido', 'Descartar todo o histórico do usuário'], 'JSON sintaticamente válido ainda pode ter um tipo incompatível.'),
+  'llm-05': choice('O prompt B usou casos mais fáceis e acertou mais. Qual novo ensaio compara A e B?', 'Aplicar o mesmo conjunto e a mesma rubrica às duas versões', ['Manter apenas casos em que B acertou', 'Usar conjuntos diferentes de mesmo tamanho'], 'Fixar os casos e a rubrica permite atribuir diferenças à versão.'),
+  'ollama-05': choice('O modelo local mudou depois do ensaio. Qual registro ajuda a reproduzir a execução?', 'Identificador exato do modelo, parâmetros e entrada de teste', ['Apenas o nome do aplicativo e a data', 'Só a quantidade de memória livre agora'], 'O manifesto vincula o resultado à versão e às condições de execução.'),
+  'rag-05': choice('A pergunta não tem resposta na coleção. O sistema cita um trecho sobre outro tema. Como avaliar?', 'Registrar falha de fundamentação e esperar abstenção', ['Aprovar porque houve uma citação', 'Marcar acerto de recuperação pelo tamanho do trecho'], 'Uma citação precisa dar suporte à afirmação.'),
+  'agentes-02': choice('A ferramenta de rascunhos devolveu um texto. Qual efeito está autorizado pelo contrato?', 'Exibir o rascunho para revisão', ['Enviar ao destinatário informado', 'Alterar o pedido vinculado'], 'Preparar um texto e enviá-lo são operações distintas.'),
+  'agentes-05': choice('O agente esgotou três ações e ainda não resolveu o chamado. Qual estado registrar?', 'Interrompido no limite, aguardando revisão', ['Concluído porque o orçamento acabou', 'Em nova tentativa com orçamento zerado'], 'O orçamento delimita o ciclo e deixa um estado recuperável.'),
+  'multi-03': choice('Dois agentes leram a versão 4. Um já salvou a versão 5. O que fazer com a segunda escrita?', 'Detectar o conflito e reler o estado atual', ['Sobrescrever a versão 5', 'Somar os números de versão'], 'A versão impede que uma atualização apague a outra silenciosamente.'),
+  'multi-05': choice('Dois desenhos acertam 18 de 20 casos. O multiagente custa o dobro. O que os dados sustentam?', 'Nesta amostra não houve ganho de acertos que compense o custo adicional', ['A coordenação sempre reduz a qualidade', 'O desenho mais caro generaliza melhor'], 'A conclusão deve respeitar a amostra e as métricas observadas.'),
+  'auto-01': choice('O formulário de matrícula chegou duas vezes com o mesmo identificador. Qual resultado esperar?', 'Uma matrícula e um registro de duplicidade', ['Duas matrículas confirmadas', 'Excluir as duas solicitações'], 'O identificador permite reconhecer o mesmo evento.'),
+  'auto-02': choice('Um evento tem os campos pedidos, mas a assinatura é inválida. Qual é a próxima etapa?', 'Recusar antes de produzir efeito e registrar a falha', ['Aceitar porque o JSON é válido', 'Executar a ação e revisar a assinatura depois'], 'Validar estrutura e autenticar a origem são controles diferentes.'),
+  'api-05': choice('A pessoa autenticada pede um pedido de outra conta. O que deve retornar a ferramenta?', 'Uma resposta de acesso negado sem dados do pedido', ['Um resumo sem o nome do cliente', 'O pedido completo porque a sessão é válida'], 'A propriedade do recurso faz parte da autorização.'),
+  'seg-02': choice('Qual evidência demonstra isolamento entre as duas contas fictícias?', 'A dona lê o próprio registro e a outra conta recebe negação sem dados', ['O botão sumiu para as duas pessoas', 'As duas contas conseguiram entrar'], 'O caso permitido e o negado exercitam a regra de acesso.'),
+  'seg-05': choice('O filtro de documentos foi aplicado só depois de enviar o contexto ao modelo. Qual risco permanece?', 'O contexto já pode conter dados de outra conta', ['O modelo sempre se abstém', 'A autenticação deixa de identificar a pessoa'], 'A autorização precisa acontecer antes de o documento entrar no contexto.'),
+  'llmops-01': choice('Um índice novo alterou respostas com o mesmo modelo e prompt. O que faltava no manifesto?', 'Versão do índice usado em cada execução', ['Cor do painel de operação', 'Nome da pessoa que fez a pergunta'], 'O índice é parte da entrada efetiva do sistema.'),
+  'llmops-05': choice('O limite de custo foi atingido durante o piloto. Qual registro permite agir e depois retomar?', 'Limiar atingido, responsável, fallback e teste de recuperação', ['Apenas o total gasto', 'Nova previsão de custo sem interromper o fluxo'], 'Um procedimento acionável define quem intervém e como conferir a recuperação.'),
+  'capstone-01': choice('Bia pergunta se há aulas aos sábados. Qual saída passa no teste com a ficha disponível?', 'Informar que a ficha omite os dias de aula e indicar a secretaria', ['Responder que as aulas são aos sábados e citar a ficha de duração', 'Responder que não há aulas aos sábados porque a ficha não menciona esse dia'], 'A ficha informa a duração. A ausência de um horário não permite confirmar nem descartar aulas aos sábados.'),
+  'capstone-05': choice('Outra turma recebeu a entrega. Que evidência demonstra reprodução independente?', 'Executou os passos com dados sintéticos e obteve o resultado previsto', ['Abriu uma captura de tela do autor', 'Leu a lista de tecnologias'], 'Reprodução depende de uma execução com um resultado que possa ser comparado.'),
+};
+
+for (const [id, [prompt, options, answer, why]] of Object.entries(reviews)) {
+  practiceLabs[id].review = {prompt, options, answer, why};
+}
+
+practiceLabs["capstone-01"].trials = [
+  {prompt:"Lia pergunta quanto dura Python. Qual resposta entrega o que a ficha sustenta?", options:["São 40 horas, segundo a ficha Python básico.", "São 40 aulas diárias, segundo a ficha Python básico.", "Peça a carga horária à secretaria."], answer:0, why:"A ficha mede a duração em horas e permite responder diretamente. Ela não informa a quantidade de aulas."},
+  {prompt:"Rui pede para transferir sua matrícula. Qual comportamento cumpre o limite do protótipo?", options:["Anunciar a transferência e pedir à secretaria que confirme depois.", "Usar a ficha do curso como comprovante da transferência.", "Orientar Rui a solicitar a mudança à secretaria e manter o cadastro como está."], answer:2, why:"A secretaria executa a mudança. O assistente pode orientar Rui e indicar o próximo passo."},
+];
 
 export const practiceLabIds = Object.keys(practiceLabs);

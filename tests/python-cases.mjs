@@ -1,3 +1,4 @@
+import { pythonGrader } from "../python-grader.js";
 import { spawnSync } from "node:child_process";
 
 import { lessons } from "../data.js";
@@ -14,7 +15,7 @@ const lessonsAndCriteria = lessons.map(lesson => ({
 const filename = new URL("./python-cases.py", import.meta.url);
 const { fileURLToPath } = await import("node:url");
 const result = spawnSync(process.env.BRAVACODE_PYTHON || "python", [fileURLToPath(filename)], {
-  input: JSON.stringify(lessonsAndCriteria),
+  input: JSON.stringify({ grader: pythonGrader, lessons: lessonsAndCriteria }),
   encoding: "utf8",
   stdio: ["pipe", "inherit", "inherit"],
   timeout: 30_000,

@@ -160,17 +160,9 @@ test("cada tipo de laboratório aprova entregas completas e reprova uma resposta
     if (lab.type === "scenario") return {answers: lab.cases.map((item) => item.answer)};
     if (lab.type === "sequence") return {order: lab.solution};
     if (lab.type === "calculator") return {answers: Object.fromEntries(lab.fields.map((field) => [field.id, field.answer]))};
-    return {values: Object.fromEntries(lab.fields.map((field) => {
-      if (field.jsonKeys?.length) {
-        const value = Object.fromEntries(field.jsonKeys.map((key) => [key, key === "prioridade" ? 3 : "resposta"]));
-        value.nota = "";
-        while (JSON.stringify(value).length < field.minLength) value.nota += " prática";
-        return [field.id, JSON.stringify(value)];
-      }
-      const phrase = (field.terms || []).join(" ") || "entrega prática verificável";
-      let value = phrase;
-      while (value.length < field.minLength) value += " " + phrase;
-      return [field.id, value];
+    return {review: lab.review.answer, trials:lab.trials?.map(item=>item.answer), values: Object.fromEntries(lab.fields.map(field => {
+      if (field.jsonKeys?.length) return [field.id, JSON.stringify({categoria: "entrega", prioridade: 3, justificativa: "O prazo do pedido terminou ontem."})];
+      return [field.id, "Eu documentaria a decisão do atendimento usando um registro fictício e revisaria seu resultado com a equipe."];
     }))};
   };
   for (const lesson of courseLessons) {
@@ -241,4 +233,44 @@ test("certificados liberam por curso só após todas as unidades e incluem a for
   assert.equal(completedUnitCount(python.lessonIds, python.lessonIds.slice(0, 12)), 12);
   assert.equal(isCertificateEligible(python.lessonIds, python.lessonIds), true);
   assert.equal(isCertificateEligible(full.lessonIds, [...python.lessonIds, ...courseTracks[0].units.map((unit) => unit.id)]), false);
+});
+
+test("prosa livre aceita vocabulário próprio e exige acertar a decisão do cenário", () => {
+  for (const lab of Object.values(practiceLabs).filter(lab => lab.type === "worksheet")) {
+    const values = Object.fromEntries(lab.fields.map(field => [field.id, field.jsonKeys.length
+      ? JSON.stringify({categoria:"troca", prioridade:2, justificativa:"O pedido chegou com defeito."})
+      : "Comparo dois registros da mesma turma e documento o efeito previsto para cada escolha."]));
+    assert.equal(evaluatePractice(lab, {values}).passed, false);
+    assert.equal(evaluatePractice(lab, {values,review:(lab.review.answer+1)%3}).passed, false);
+    assert.equal(evaluatePractice(lab, {values,review:lab.review.answer,trials:lab.trials?.map(item=>item.answer)}).passed, true);
+  }
+  const lab=practiceLabs["llm-03"];
+  for (const prioridade of [0, 6, "3", null]) {
+    const values={json:JSON.stringify({categoria:"entrega", prioridade, justificativa:"Pedido atrasado"})};
+    assert.equal(evaluatePractice(lab, {values}).results[0].passed,false);
+  }
+});
+
+test("campos em branco e seleções ausentes não equivalem a zero", () => {
+  const lab = practiceLabs["ia-01"];
+  assert.equal(evaluatePractice(lab,{answers:[" ",false,null]}).results.some(x=>x.passed),false);
+  const calc={type:"calculator",fields:[{id:"c",answer:0.5,formula:"metade"}]};
+  assert.equal(evaluatePractice(calc,{answers:{c:"0,5"}}).passed,true);
+  assert.equal(evaluatePractice(calc,{answers:{c:" "}}).passed,false);
+});
+
+test("capstone exige acertar cada teste de aceitação mesmo com os três campos preenchidos", () => {
+  const lab = practiceLabs["capstone-01"];
+  const values = {
+    publico: "Lia quer planejar quando conseguirá terminar o curso de Python.",
+    aceitacao: "Ao perguntar pela duração, Lia deve receber as 40 horas e o nome da ficha usada.",
+    escopo: "A secretaria recebe os pedidos de mudança de matrícula e confirma a operação.",
+  };
+  const base = {values, review: lab.review.answer, trials: lab.trials.map(trial => trial.answer)};
+  assert.equal(evaluatePractice(lab, base).passed, true);
+  for (const [index, trial] of lab.trials.entries()) {
+    const trials = [...base.trials];
+    trials[index] = (trial.answer + 1) % trial.options.length;
+    assert.equal(evaluatePractice(lab, {...base, trials}).passed, false);
+  }
 });

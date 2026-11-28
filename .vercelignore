@@ -7,3 +7,5 @@ pix-qr.png
 *.test.js
 tests/
 dev-server.mjs
+supabase-schema.sql
+firestore.rules

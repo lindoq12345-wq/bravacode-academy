@@ -4,6 +4,34 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Conta e sincronização
+
+- O acesso opcional passa a usar Supabase Auth e políticas por linha no Postgres. Inclui confirmação, redefinição de senha e progresso por conta.
+- A primeira conta confirmada incorpora os estudos locais existentes. Ao trocar de conta, o navegador salva o rascunho da área anterior e abre a área da conta atual.
+
+### Marco de auditoria
+
+- Inventário da arquitetura existente e etapas do catálogo, da sincronização, dos certificados e da gestão de conteúdo registrados no roteiro.
+- Verificação no Edge das 55 unidades complementares, incluindo envio de respostas, critérios de projetos e recuperação do progresso local.
+
+### Projeto final e verificação das unidades
+
+- A primeira unidade do projeto final usa uma ficha de curso e três testes de aceitação sobre duração, informação ausente e encaminhamento à secretaria. Cada formulário de produção escrita mostra a orientação de cada campo.
+- As unidades complementares mostram o que falta para avançar desde a primeira abertura.
+
+### Práticas e avaliações
+
+- As 40 aulas de Python passam a abrir com um desafio por resolver. Os 140 casos executam o código com dados definidos pela aula e mostram o resultado esperado, o observado e uma dica para a próxima tentativa.
+- A aula de prioridade cobre limites, texto inválido, entrada vazia e atendimento pelo terminal. Os questionários das aulas 11 a 40 usam perguntas específicas sobre o conteúdo.
+- Nas unidades complementares, a correção indica a primeira etapa fora de ordem, aceita números com vírgula decimal e separa a entrega escrita da decisão sobre um caso. O JSON de triagem valida os campos e a faixa de prioridade.
+- As respostas de exemplo do terminal aparecem junto à pergunta. Progresso e rascunhos continuam associados aos mesmos identificadores de aula.
+
+### Catálogo e identidade visual
+
+- Os 12 módulos passaram a usar tons distintos, cabeçalhos compactos, setas de expansão, progresso e acesso direto à próxima aula ou unidade.
+- Paleta vermelha nos temas claro e escuro, incluindo os ícones da PWA e a marca dos certificados.
+- Livros e leituras aparecem em lista expansível, com títulos e links no próprio módulo.
+
 ### Revisão local de 2026-11-28
 
 - Terminal interativo para input(), respostas preparadas, autocompletar, download do código e limite automático de execução.

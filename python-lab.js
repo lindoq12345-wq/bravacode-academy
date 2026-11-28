@@ -22,6 +22,7 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
   const rows = [...root.querySelectorAll(".check-row")];
 
   let worker;
+  let gradingWorker;
   let editor;
   let disposed = false;
   let restoring = false;
@@ -30,7 +31,6 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
   let sequence = 0;
   let revision = 0;
   let run;
-  let lastResults;
 
   const code = () => editor?.getValue() ?? codeArea.value;
   function setCode(value) {
@@ -54,7 +54,7 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
   function controls(active) {
     runButton.disabled = active;
     stopButton.hidden = !active;
-    verifyButton.disabled = active || !lastResults;
+    verifyButton.disabled = active;
   }
 
   function armTimer(timeout, explanation) {
@@ -64,20 +64,22 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
 
   function invalidate(message = "") {
     revision++;
-    lastResults = undefined;
-    verifyButton.disabled = true;
+    verifyButton.disabled = Boolean(run);
     feedback.textContent = message;
     for (const row of rows) {
       row.classList.remove("passed", "failed");
       row.querySelector(".check-icon").textContent = "○";
       row.querySelector(".check-state").textContent = "";
+      row.querySelector(".check-detail").textContent = "";
     }
     onVerified(false);
   }
 
   function discard() {
     clearTimeout(healthTimer);
+    gradingWorker?.terminate();
     worker?.terminate();
+    gradingWorker = undefined;
     worker = undefined;
     run = undefined;
     hideInput();
@@ -96,17 +98,17 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
     clearTimeout(healthTimer);
     run = undefined;
     hideInput();
-    if (finished.revision === revision) {
-      let index = 0;
-      lastResults = criteria.map(item => !finished.error && (
-        item.kind === "output" ? finished.output.includes(item.expected) : finished.checks[index++] === true
-      ));
-    }
     controls(false);
-    if (!finished.error) {
-      status.textContent = lastResults
-        ? "Execução concluída. Selecione Verificar para conferir os critérios."
-        : "O rascunho mudou durante a execução. Execute novamente para verificar.";
+    if (finished.revision !== revision) {
+      status.textContent = "O rascunho mudou. Verifique a versão atual.";
+      return;
+    }
+    if (finished.error) return;
+    if (finished.grading) {
+      showResults(finished.checks);
+      status.textContent = "Verificação concluída.";
+    } else {
+      status.textContent = "Execução concluída. Use Verificar meu código para testar outros casos.";
     }
   }
 
@@ -114,11 +116,10 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
     if (!run || data.runId !== run.id) return;
     switch (data.type) {
       case "ready":
-        status.textContent = "Python executando no navegador.";
+        status.textContent = run.grading ? "Testando seu código com os exemplos da aula." : "Python executando no navegador."; 
         armTimer(RUN_LIMIT, "A execução passou de 12 segundos e foi interrompida.");
         break;
       case "output":
-        run.output += data.text;
         append(data.text);
         break;
       case "input":
@@ -143,35 +144,40 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
     }
   }
 
-  function getWorker() {
-    if (!worker) {
-      worker = new Worker(new URL("./python-worker.js?v=0.4.0-lab2", import.meta.url), { type: "module" });
-      worker.addEventListener("message", receive);
-      worker.addEventListener("error", () => {
-        if (run) cancel("Não foi possível carregar o ambiente Python. Confira a conexão e tente de novo.");
-      });
-    }
-    return worker;
+  function getWorker(grading) {
+    if (grading && gradingWorker) return gradingWorker;
+    if (!grading && worker) return worker;
+    const instance = new Worker(new URL("./python-worker.js?v=0.4.0-pratica4", import.meta.url), { type: "module" });
+    instance.addEventListener("message", receive);
+    instance.addEventListener("error", () => {
+      if (run && (run.grading ? gradingWorker : worker) === instance) {
+        cancel("Não foi possível carregar o ambiente Python. Confira a conexão e tente de novo.");
+      }
+    });
+    if (grading) gradingWorker = instance;
+    else worker = instance;
+    return instance;
   }
 
-  function start(event) {
-    event.preventDefault();
+  function start(event, grading = false) {
+    event?.preventDefault();
     if (run) return;
-    invalidate();
-    output.textContent = "";
+    if (grading) invalidate();
+    else output.textContent = "";
     status.textContent = "Preparando Python. A primeira execução precisa de internet.";
-    run = { id: ++sequence, revision, inputBuffer: createTerminalInput(), output: "", checks: [], error: false };
-    const inputs = inputArea.value ? inputArea.value.split(/\r?\n/) : [];
+    run = { id: ++sequence, revision, grading, inputBuffer: grading ? null : createTerminalInput(), checks: [], error: false };
+    const prepared = grading ? initialInputs : inputArea.value;
+    const inputs = prepared ? prepared.split(/\r?\n/) : [];
     controls(true);
     armTimer(LOADING_LIMIT, "O ambiente Python demorou para carregar. Confira a conexão e tente novamente.");
     try {
-      getWorker().postMessage({
-        type: "run",
+      getWorker(grading).postMessage({
+        type: grading ? "verify" : "run",
         runId: run.id,
         code: code(),
         inputs,
         inputBuffer: run.inputBuffer,
-        expressions: criteria.filter(item => item.kind === "python").map(item => item.expression),
+        criteria: grading ? criteria : [],
       });
     } catch {
       cancel("Não foi possível iniciar o ambiente Python neste navegador.");
@@ -191,32 +197,36 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
     stopButton.focus();
   }
 
-  function verify() {
-    if (!lastResults) return;
+  function showResults(results) {
     let passed = 0;
     rows.forEach((row, index) => {
-      const ok = lastResults[index];
+      const result = results[index];
+      const ok = result?.passed === true;
       if (ok) passed++;
       row.classList.toggle("passed", ok);
       row.classList.toggle("failed", !ok);
       row.querySelector(".check-icon").textContent = ok ? "✓" : "×";
-      row.querySelector(".check-state").textContent = ok ? "Aprovado" : "Falhou";
+      row.querySelector(".check-state").textContent = ok ? "Passou" : "Revise";
+      row.querySelector(".check-detail").textContent = ok ? "" :
+        "Seu código produziu " + (result?.actual ?? "(sem resultado)") + ". " + criteria[index].hint;
     });
     const approved = passed === rows.length;
-    feedback.textContent = passed + " de " + rows.length + " critérios atendidos." + (approved ? " Laboratório aprovado." : "");
+    feedback.textContent = passed + " de " + rows.length + " critérios atendidos." + (approved ? " Laboratório aprovado. Confira também sua avaliação da aula." : "");
+    get("check-list").closest("section").scrollIntoView({block: "nearest"});
     onVerified(approved);
   }
 
   function saveEdit(field, value) {
     if (restoring) return;
     saveDraft(field, value);
-    invalidate("Execute novamente para atualizar os critérios.");
+    if (field === "inputs") return;
+    invalidate("Rascunho alterado. Verifique seu código para atualizar os testes.");
   }
 
   form.addEventListener("submit", start);
   codeArea.addEventListener("input", () => saveEdit("code", codeArea.value));
   inputArea.addEventListener("input", () => saveEdit("inputs", inputArea.value));
-  verifyButton.addEventListener("click", verify);
+  verifyButton.addEventListener("click", event => start(event, true));
   stopButton.addEventListener("click", () => cancel("Execução interrompida."));
   terminalForm.addEventListener("submit", event => {
     event.preventDefault();

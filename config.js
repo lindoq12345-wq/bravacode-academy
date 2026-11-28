@@ -1,9 +1,7 @@
-// Configuração pública do Firebase para o app Web. Não inclua credenciais de conta de serviço.
-export const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
+// Use a URL do projeto e a chave pública publishable para o navegador.
+export const supabaseConfig = {
+  url: '',
+  publishableKey: '',
 };
 
 export const pixSuggestedAmounts = [5, 10, 20, 50];

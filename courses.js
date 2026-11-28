@@ -1,4 +1,4 @@
-import { practiceLabs } from './practice-labs.js?v=0.4.0-hands-on2';
+import { practiceLabs } from './practice-labs.js?v=0.4.0-unidades1';
 
 const q = (question, options, answer, feedback) => ({q: question, o: options, a: answer, why: feedback});
 const unit = (id, title, kind, hours, intro, sections, practice, hints, questions, criteria = []) => ({
@@ -468,6 +468,13 @@ export const courseTracks = [
 
 export const courseLessons = courseTracks.flatMap((track) => track.units.map((item, index) => ({
   ...item,
+  questions: item.questions.map((question, index) => {
+    const position = (track.number + item.id.charCodeAt(item.id.length - 1) + index * 2) % question.o.length;
+    const options = [...question.o];
+    const [correct] = options.splice(question.a, 1);
+    options.splice(position, 0, correct);
+    return {...question, o: options, a: position};
+  }),
   lab: practiceLabs[item.id],
   moduleNumber: track.number,
   moduleTitle: track.title,

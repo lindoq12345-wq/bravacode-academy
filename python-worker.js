@@ -1,3 +1,4 @@
+import { pythonGrader } from "./python-grader.js?v=0.4.0-pratica4";
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
 import { readTerminalInput } from "./python-stdin.js?v=0.4.0-lab2";
 
@@ -52,12 +53,37 @@ async function run(message) {
   try {
     send("loading");
     // The educational exercises are Python-only. The JS bridge receives no browser APIs.
-    runtimePromise ??= loadPyodide({ indexURL: INDEX_URL, jsglobals: Object.create(null) });
+    runtimePromise ??= loadPyodide({ indexURL: INDEX_URL, jsglobals: Object.create(null) }).catch(error => {
+      runtimePromise = undefined;
+      throw error;
+    });
     const runtime = await runtimePromise;
+    if (message.type === "verify") {
+      namespace = runtime.runPython("dict()");
+      runtime.runPython(pythonGrader, { globals: namespace });
+      namespace.set("source", String(message.code ?? ""));
+      namespace.set("default_json", JSON.stringify(message.inputs));
+      send("ready", { version: VERSION });
+      const checks = [];
+      for (const criterion of message.criteria) {
+        namespace.set("case_json", JSON.stringify(criterion));
+        const mark = runtime.runPython(
+          "json.dumps(grade_case(source, json.loads(case_json), json.loads(default_json)))",
+          { globals: namespace }
+        );
+        checks.push(JSON.parse(mark));
+      }
+      send("checks", { checks });
+      return;
+    }
     const lines = Array.isArray(message.inputs) ? message.inputs.map(String) : [];
     let nextLine = 0;
     const stdin = () => {
-      if (nextLine < lines.length) return lines[nextLine++];
+      if (nextLine < lines.length) {
+        const answer = lines[nextLine++];
+        output.append("› " + answer + "\n");
+        return answer;
+      }
       if (!message.inputBuffer) return null;
       return readTerminalInput(message.inputBuffer, () => {
         output.flush();
@@ -66,8 +92,15 @@ async function run(message) {
     };
 
     runtime.setStdin({ stdin });
-    runtime.setStdout({ batched: text => output.append(String(text) + "\n") });
-    runtime.setStderr({ batched: text => output.append(String(text) + "\n") });
+    function streamToTerminal() {
+      const decoder = new TextDecoder();
+      return { write(bytes) {
+        output.append(decoder.decode(bytes, { stream: true }));
+        return bytes.length;
+      }};
+    }
+    runtime.setStdout(streamToTerminal());
+    runtime.setStderr(streamToTerminal());
     namespace = runtime.runPython("dict(__name__='__main__')");
     send("ready", { version: VERSION });
     const result = await runtime.runPythonAsync(String(message.code ?? ""), { globals: namespace });
@@ -79,18 +112,6 @@ async function run(message) {
     }
     output.flush();
 
-    // The curriculum checks cannot ask for input or change the visible output.
-    runtime.setStdin({ stdin: () => null });
-    runtime.setStdout({ batched() {} });
-    runtime.setStderr({ batched() {} });
-    const checks = (message.expressions ?? []).map(expression => {
-      try {
-        return runtime.runPython("bool(" + expression + ")", { globals: namespace }) === true;
-      } catch {
-        return false;
-      }
-    });
-    send("checks", { checks });
   } catch (error) {
     output.flush();
     send("error", { message: String(error?.message ?? error).slice(0, OUTPUT_LIMIT) });
@@ -102,5 +123,5 @@ async function run(message) {
 }
 
 self.addEventListener("message", ({ data }) => {
-  if (data?.type === "run" && !running) void run(data);
+  if (["run", "verify"].includes(data?.type) && !running) void run(data);
 });

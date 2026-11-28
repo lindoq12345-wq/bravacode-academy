@@ -1,15 +1,15 @@
-import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-lab2';
-import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-lab2';
-import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-lab2';
+import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
+import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
+import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-conta1';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
-import { evaluatePractice } from './practice-logic.js?v=0.4.0-hands-on2';
-import './account-manager.js?v=0.4.0-lab2';
+import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
+import './account-manager.js?v=0.4.0-conta1';
 import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.0-intl5';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
 
-import { attachPythonLab } from './python-lab.js?v=0.4.0-lab2';
-import { buildPythonCriteria } from './python-criteria.js?v=0.4.0-lab2';
-import { getPythonStarter } from './python-projects.js?v=0.4.0-lab2';
+import { attachPythonLab } from './python-lab.js?v=0.4.0-pratica4';
+import { buildPythonCriteria } from './python-criteria.js?v=0.4.0-pratica4';
+import { getPythonStarter } from './python-projects.js?v=0.4.0-pratica4';
 
 const main=document.querySelector('#main'), esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -22,7 +22,7 @@ let done=validProgress(read('bravacode.progress',[]),allLessonIds),theme=read('b
 let pythonLab,activeLesson=null,verified=false,quizPassed=false,activityPassed=false,hintsShown=0,certificateCandidateName='';
 
 const themeButton=document.querySelector('#theme');
-function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0b1420':'#f3f6f5');pythonLab?.setTheme(theme)}
+function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#141318':'#f8f5f6');pythonLab?.setTheme(theme)}
 setTheme();
 function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});const search=document.querySelector('#site-search');search.placeholder=tr('search');search.setAttribute('aria-label',tr('search'));document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
@@ -32,7 +32,7 @@ themeButton.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';sa
 
 function progressMarkup(){
  const hours=done.reduce((sum,id)=>sum+(courseById.get(id)?.hours||0)+(lessons.some(x=>x.id===id)?1:0),0),pct=Math.round(hours/480*1000)/10;
- return `<section class="progress-panel"><div class="progress-copy"><div><p class="eyebrow">PROGRESSO DO CURSO</p><h2>Sua formação, no seu ritmo</h2></div><strong>${hours} / 480h</strong></div><progress value="${hours}" max="480" aria-label="Horas planejadas concluídas"></progress><p class="muted">${pct}% do percurso · ${lessons.filter(x=>done.includes(x.id)).length} de 40 aulas de Python · ${courseLessons.filter(x=>done.includes(x.id)).length} de ${courseLessons.length} unidades complementares</p><p class="small-note">A carga horária concluída é uma estimativa do currículo, não um cronômetro. Sem sincronização configurada, os dados ficam neste navegador; entre na conta BravaCode para continuar em outros dispositivos quando Firebase estiver ativo.</p></section>`;
+ return `<section class="progress-panel"><div class="progress-copy"><div><p class="eyebrow">PROGRESSO DO CURSO</p><h2>Sua formação, no seu ritmo</h2></div><strong>${hours} / 480h</strong></div><progress value="${hours}" max="480" aria-label="Horas planejadas concluídas"></progress><p class="muted">${pct}% do percurso · ${lessons.filter(x=>done.includes(x.id)).length} de 40 aulas de Python · ${courseLessons.filter(x=>done.includes(x.id)).length} de ${courseLessons.length} unidades complementares</p><p class="small-note">A carga horária concluída é uma estimativa do currículo, não um cronômetro. Sem sincronização configurada, os dados ficam neste navegador; entre na conta BravaCode para continuar em outros dispositivos quando a sincronização estiver ativa.</p></section>`;
 }
 function lessonLink(lesson,index){
  const number=lesson.unitNumber||index+1,status=done.includes(lesson.id)?'Concluída':lesson.requiredProject?'Obrigatório':lesson.hours?lesson.hours+'h':lesson.kind==='project'?'Desafio':'1h';
@@ -44,16 +44,84 @@ function pythonGroups(){
   return items.length?`<section class="lesson-group"><h3>${esc(label)} <span>${items.length}</span></h3><ul class="lesson-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul></section>`:'';
  }).join('');
 }
-function readingMarkup(reading){
- return `<section class="reading-list"><h2>Livros e leituras recomendadas</h2><ul>${reading.map(item=>`<li><a href="${esc(item.href)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a> — ${esc(item.author)}<p class="muted">${esc(item.note)}</p></li>`).join('')}</ul></section>`;
+function readingMarkup(reading, showHeading = true) {
+ const items = reading.map(item => `<li><a href="${esc(item.href)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a> — ${esc(item.author)}<p class="muted">${esc(item.note)}</p></li>`).join('');
+ return `<section class="reading-list">${showHeading ? '<h2>Livros e leituras recomendadas</h2>' : ''}<ul>${items}</ul></section>`;
 }
-function catalogMarkup(){
- const rows=modules.map(([title,hours,tag],i)=>{
-  if(i===0)return `<details class="module-row python-module" id="modulo-1" open><summary><span class="module-index">01</span><span class="module-name"><strong>${esc(title)}</strong><small>${esc(tag)} · ${lessons.filter(x=>x.requiredProject).length} projetos obrigatórios · ${lessons.filter(x=>done.includes(x.id)).length}/40 aulas concluídas · laboratório</small></span><span class="module-hours">40h</span></summary><div class="module-content">${pythonGroups()}${readingMarkup(pythonReading)}<p class="future-note"><strong>Certificado imprimível: é liberado após concluir o curso na página Progresso; o documento não equivale a diploma reconhecido.</p></div></details>`;
-  const track=courseTracks.find(item=>item.number===i+1),finished=track.units.filter(item=>done.includes(item.id)).length;
-  return `<details class="module-row" id="modulo-${track.number}"><summary><span class="module-index">${String(i+1).padStart(2,'0')}</span><span class="module-name"><strong>${esc(title)}</strong><small>${esc(tag)} · ${track.units.length} unidades · ${finished}/${track.units.length} concluídas · projeto obrigatório</small></span><span class="module-hours">${hours}h</span></summary><div class="module-content"><p>${esc(track.summary)}</p><ul class="lesson-list">${track.units.map((item,index)=>lessonLink({...item,unitNumber:index+1,moduleNumber:track.number},index)).join('')}</ul><p><a class="text-button" href="#modulo-${track.number}">Abrir apresentação do curso →</a></p><details class="reading-details"><summary>Livros e leituras recomendadas</summary>${readingMarkup(track.reading)}</details></div></details>`;
- }).join('');
- return `<section class="catalog"><div class="localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h1>${esc(tr('courseTitle'))}</h1><p>${esc(tr('courseDescription'))}</p></div><div lang="pt-BR" dir="ltr">${rows}</div><p class="small-note">A formação e o progresso são gratuitos. Login e sincronização entre dispositivos aguardam configuração do Firebase. Verificação online de certificados, fórum, professor virtual e novas trilhas são recursos futuros.</p></section>`;
+
+function catalogModuleMarkup(title, hours, tag, number) {
+ const track = courseTracks.find(item => item.number === number);
+ const isPython = number === 1;
+ const units = isPython ? lessons : track.units;
+ const reading = isPython ? pythonReading : track.reading;
+ const finished = units.filter(unit => done.includes(unit.id)).length;
+ const projects = units.filter(unit => unit.requiredProject).length;
+ const nextUnit = units.find(unit => !done.includes(unit.id));
+ const action = !nextUnit ? 'Revisar curso' : finished > 0 ? 'Continuar curso' : 'Começar curso';
+ const description = isPython ? 'Aprenda lógica e Python no laboratório com oficinas, exercícios, cinco projetos e um exame final.' : track.summary;
+ const unitLabel = isPython ? 'aulas' : 'unidades';
+ const chevron = '<span class="catalog-chevron" aria-hidden="true"></span>';
+ const unitMarkup = isPython ? pythonGroups() : `<ul class="lesson-list">${units.map(lessonLink).join('')}</ul>`;
+
+ return `<details class="module-row catalog-module" id="modulo-${number}" data-track="${number}">
+  <summary class="catalog-module-header">
+   <span class="catalog-number" aria-hidden="true">${String(number).padStart(2, '0')}</span>
+   <span class="catalog-module-title">
+    <strong>${esc(title)}</strong>
+    <span class="catalog-module-meta"><span class="catalog-tag">${esc(tag)}</span><span>${units.length} ${unitLabel}</span><span>${finished}/${units.length} concluídas</span></span>
+   </span>
+   <span class="catalog-duration">${hours}<span aria-hidden="true">h</span><span class="sr-only"> horas</span></span>
+   ${chevron}
+  </summary>
+  <div class="module-content catalog-module-body">
+   <p class="catalog-course-intro">${esc(description)}</p>
+   <div class="catalog-progress">
+    <label for="catalog-progress-${number}">${finished} de ${units.length} ${unitLabel} concluídas</label>
+    <progress id="catalog-progress-${number}" max="${units.length}" value="${finished}"></progress>
+   </div>
+   <div class="catalog-actions">
+    <a class="button" href="#${nextUnit?.id ?? units[0].id}">${action}</a>
+    <a class="text-button" href="#modulo-${number}">Detalhes do curso</a>
+   </div>
+   <h3 class="catalog-unit-title">${isPython ? 'Aulas' : 'Unidades do curso'} · ${projects} ${projects === 1 ? 'projeto obrigatório' : 'projetos obrigatórios'}</h3>
+   ${unitMarkup}
+   ${reading.length ? `<details class="catalog-reading"><summary><span>Livros e leituras recomendadas (${reading.length})</span>${chevron}</summary>${readingMarkup(reading, false)}</details>` : ''}
+  </div>
+ </details>`;
+}
+
+function catalogMarkup() {
+ const rows = modules.map(([title, hours, tag], index) => catalogModuleMarkup(title, hours, tag, index + 1)).join('');
+ return `<section class="catalog">
+  <div class="catalog-intro localized-home" lang="${locale}" dir="${directionForLocale(locale)}">
+   <p class="eyebrow">${esc(tr('courseEyebrow'))}</p>
+   <h1>${esc(tr('courseTitle'))}</h1>
+   <p>${esc(tr('courseDescription'))}</p>
+  </div>
+  <div lang="pt-BR" dir="ltr">
+   <ul class="catalog-facts" aria-label="Formação"><li><strong>480h</strong> planejadas</li><li><strong>${modules.length}</strong> módulos</li><li><strong>${allLessons.length}</strong> unidades de estudo</li></ul>
+   <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
+   <div class="catalog-modules" id="catalog-modules">${rows}</div>
+   <aside class="catalog-certificate">
+    <h2>Certificado de conclusão</h2>
+    <p>Ao concluir um curso, gere o certificado imprimível na página <a href="#progresso">Progresso</a>. O documento comprova a conclusão de um curso livre.</p>
+   </aside>
+   <p class="small-note">A formação é gratuita. O progresso fica neste navegador enquanto a sincronização estiver indisponível.</p>
+  </div>
+ </section>`;
+}
+
+function bindCatalogControls() {
+ const button = main.querySelector('#catalog-toggle');
+ const panels = [...main.querySelectorAll('.catalog-module')];
+ const hasOpenPanel = () => panels.some(panel => panel.open);
+ const updateLabel = () => { button.textContent = hasOpenPanel() ? 'Recolher todos' : 'Expandir todos'; };
+ button.addEventListener('click', () => {
+  const open = !hasOpenPanel();
+  for (const panel of panels) panel.open = open;
+  updateLabel();
+ });
+ for (const panel of panels) panel.addEventListener('toggle', updateLabel);
 }
 function homeMarkup(){
  const direction=directionForLocale(locale);
@@ -85,39 +153,55 @@ function practiceWorkbenchMarkup(lesson){
  if(!lab)return '<p class="notice">Esta unidade ainda não tem laboratório configurado.</p>';
  let body='';
  if(lab.type==='scenario')body=lab.cases.map((item,index)=>`<fieldset class="practice-case"><legend>Etapa ${index+1}</legend><p>${esc(item.prompt)}</p>${item.options.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="practice-answer-${index}" value="${choice}" ${state.answers?.[index]!=null&&Number(state.answers[index])===choice?'checked':''}><span>${esc(option)}</span></label>`).join('')}<p id="practice-feedback-${index}" class="practice-feedback" aria-live="polite"></p></fieldset>`).join('');
- else if(lab.type==='worksheet')body=lab.fields.map((field,index)=>`<div class="practice-field"><label for="practice-field-${field.id}">${index+1}. ${esc(field.label)}</label><textarea id="practice-field-${field.id}" name="${esc(field.id)}" rows="3" placeholder="${esc(field.placeholder)}">${esc(state.values?.[field.id]||'')}</textarea><p id="practice-feedback-${index}" class="practice-feedback" aria-live="polite"></p></div>`).join('');
+ else if(lab.type==='worksheet'){
+  body=lab.fields.map((field,index)=>{
+   const guide=field.jsonKeys.length?'Use categoria e justificativa como textos e prioridade como inteiro de 1 a 5.':field.placeholder;
+   return `<div class="practice-field"><label for="practice-field-${field.id}">${index+1}. ${esc(field.label)}</label><p class="small-note" id="guide-${field.id}">${esc(guide)}</p><textarea id="practice-field-${field.id}" name="${field.id}" aria-describedby="guide-${field.id}" rows="3" placeholder="${field.jsonKeys.length?esc(field.placeholder):'Escreva sua resposta'}">${esc(state.values?.[field.id]||'')}</textarea><p id="practice-feedback-${index}" class="practice-feedback" aria-live="polite"></p></div>`;
+  }).join('');
+  const decisions=[lab.review,...(lab.trials??[])];
+  body+=decisions.map((item,index)=>{
+   const name=index===0?'review':'trial-'+(index-1);
+   const selected=index===0?state.review:state.trials?.[index-1];
+   return `<fieldset class="practice-case"><legend>${decisions.length>1?'Teste de aceitação '+(index+1):'Aplique sua decisão'}</legend><p>${esc(item.prompt)}</p>${item.options.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="${name}" value="${choice}" ${String(selected)===String(choice)?'checked':''}><span>${esc(option)}</span></label>`).join('')}<p id="practice-feedback-${lab.fields.length+index}" class="practice-feedback" aria-live="polite"></p></fieldset>`;
+  }).join('');
+ }
  else if(lab.type==='sequence'){
-  const order=Array.isArray(state.order)&&state.order.length===lab.steps.length&&state.order.every(step=>lab.steps.includes(step))?state.order:lab.steps;
+  const order=Array.isArray(state.order)&&new Set(state.order).size===lab.steps.length&&state.order.length===lab.steps.length&&state.order.every(step=>lab.steps.includes(step))?state.order:lab.steps;
   body=sequenceMarkup(lab,order)+'<p id="practice-feedback-0" class="practice-feedback" aria-live="polite"></p>';
  }
- else if(lab.type==='calculator')body=lab.fields.map((field,index)=>`<div class="practice-field"><label for="practice-field-${field.id}">${index+1}. ${esc(field.label)}</label>${field.options?.length?`<select id="practice-field-${field.id}" name="${esc(field.id)}"><option value="">Escolha uma resposta</option>${field.options.map((option,choice)=>`<option value="${choice}" ${String(state.answers?.[field.id])===String(choice)?'selected':''}>${esc(option)}</option>`).join('')}</select>`:`<input id="practice-field-${field.id}" name="${esc(field.id)}" type="number" step="any" value="${esc(state.answers?.[field.id]??'')}" inputmode="decimal">`}<p id="practice-feedback-${index}" class="practice-feedback" aria-live="polite"></p></div>`).join('');
- return `<section class="practice-workbench" id="practice-workbench"><div class="practice-workbench-head"><div><p class="eyebrow">LABORATÓRIO DA UNIDADE</p><h2>${esc(lab.title)}</h2></div><span class="runtime-badge">Prática interativa</span></div><p>${esc(lab.context)}</p><form id="course-practice-form" data-type="${lab.type}">${body}<div class="practice-toolbar"><button id="check-practice" type="submit">Verificar minha prática</button><button id="reset-practice" type="button" class="secondary">Limpar e recomeçar</button></div></form><p id="practice-result" class="status-line" role="status" aria-live="polite">${state.updated_at?'Rascunho desta prática salvo neste dispositivo.':''}</p><p class="small-note">Os verificadores dão retorno sobre critérios observáveis; revise também o raciocínio e não insira dados pessoais ou segredos.</p></section>`;
+ else if(lab.type==='calculator')body=lab.fields.map((field,index)=>`<div class="practice-field"><label for="practice-field-${field.id}">${index+1}. ${esc(field.label)}</label>${field.options?.length?`<select id="practice-field-${field.id}" name="${esc(field.id)}"><option value="">Escolha uma resposta</option>${field.options.map((option,choice)=>`<option value="${choice}" ${String(state.answers?.[field.id])===String(choice)?'selected':''}>${esc(option)}</option>`).join('')}</select>`:`<input id="practice-field-${field.id}" name="${esc(field.id)}" type="text" value="${esc(state.answers?.[field.id]??'')}" inputmode="decimal">`}<p id="practice-feedback-${index}" class="practice-feedback" aria-live="polite"></p></div>`).join('');
+ return `<section class="practice-workbench" id="practice-workbench"><div class="practice-workbench-head"><div><p class="eyebrow">LABORATÓRIO DA UNIDADE</p><h2>${esc(lab.title)}</h2></div><span class="runtime-badge">Prática interativa</span></div><p>${esc(lab.context)}</p><form id="course-practice-form" data-type="${lab.type}">${body}<div class="practice-toolbar"><button id="check-practice" type="submit">Verificar minha prática</button><button id="reset-practice" type="button" class="secondary">Limpar e recomeçar</button></div></form><p id="practice-result" class="status-line" role="status" aria-live="polite">${state.updated_at&&!state.cleared?'Rascunho desta prática salvo neste dispositivo.':''}</p><p class="small-note">${lab.type==='worksheet'?'Você revisa o sentido do que escreveu. A correção automática confere o preenchimento e suas decisões nos casos apresentados.':'Use o retorno de cada etapa para ajustar sua resposta.'}</p></section>`;
 }
 function attachPracticeWorkbench(lesson){
  const lab=lesson.lab,form=document.querySelector('#course-practice-form');
  if(!lab||!form)return;
  const collect=()=>{
   if(lab.type==='scenario')return {answers:lab.cases.map((_,index)=>form.querySelector(`[name="practice-answer-${index}"]:checked`)?.value??null)};
-  if(lab.type==='worksheet')return {values:Object.fromEntries(lab.fields.map(field=>[field.id,form.elements[field.id]?.value||'']))};
+  if(lab.type==='worksheet')return {review:form.querySelector('[name=review]:checked')?.value??null,trials:(lab.trials??[]).map((_,i)=>form.querySelector('[name=trial-'+i+']:checked')?.value??null),values:Object.fromEntries(lab.fields.map(field=>[field.id,form.elements[field.id]?.value||'']))};
   if(lab.type==='calculator')return {answers:Object.fromEntries(lab.fields.map(field=>[field.id,form.elements[field.id]?.value??'']))};
   return {order:[...form.querySelectorAll('#practice-sequence-list li')].map(item=>item.dataset.step)};
  };
  const persist=()=>persistPractice(lesson.id,collect());
- form.addEventListener('input',()=>{activityPassed=false;persist();completeCourseUnit(lesson)});
- form.addEventListener('change',()=>{activityPassed=false;persist();completeCourseUnit(lesson)});
+ const changed=()=>{
+  activityPassed=false;
+  for(const item of form.querySelectorAll('.practice-feedback')) item.textContent='';
+  document.querySelector('#practice-result').textContent='Rascunho alterado. Verifique a nova resposta.';
+  persist();completeCourseUnit(lesson);
+ };
+ form.addEventListener('input',changed);
  form.addEventListener('click',event=>{
   const button=event.target.closest('[data-move]');if(!button)return;
   const order=collect().order,index=Number(button.dataset.index),other=button.dataset.move==='up'?index-1:index+1;
   if(other<0||other>=order.length)return;
-  [order[index],order[other]]=[order[other],order[index]];activityPassed=false;form.querySelector('#practice-sequence-list').outerHTML=sequenceMarkup(lab,order);persist();completeCourseUnit(lesson);
+  [order[index],order[other]]=[order[other],order[index]];form.querySelector('#practice-sequence-list').outerHTML=sequenceMarkup(lab,order);changed();
  });
- document.querySelector('#reset-practice').addEventListener('click',()=>{try{localStorage.removeItem(practiceKey(lesson.id))}catch{}activityPassed=false;renderCourseLesson(lesson)});
+ document.querySelector('#reset-practice').addEventListener('click',()=>{persistPractice(lesson.id,{cleared:true});activityPassed=false;renderCourseLesson(lesson)});
  form.addEventListener('submit',event=>{
   event.preventDefault();persist();
    const evaluation=evaluatePractice(lab,collect());
    evaluation.results.forEach((item,index)=>{const feedback=document.querySelector('#practice-feedback-'+index);if(feedback){feedback.className='practice-feedback '+(item.passed?'passed-text':'failed-text');feedback.textContent=item.feedback}});
    activityPassed=evaluation.passed;
-   const result=document.querySelector('#practice-result');result.textContent=activityPassed?'Prática aprovada. '+evaluation.results.filter(item=>item.passed).length+'/'+evaluation.results.length+' verificações atendidas.':evaluation.results.filter(item=>item.passed).length+'/'+evaluation.results.length+' etapas aprovadas. Use o feedback e tente novamente.';
+   const result=document.querySelector('#practice-result');result.textContent=activityPassed?(lab.type==='worksheet'?'Entrega registrada e decisão correta. ':'Prática aprovada. ')+evaluation.results.filter(item=>item.passed).length+'/'+evaluation.results.length+' verificações atendidas.':evaluation.results.filter(item=>item.passed).length+'/'+evaluation.results.length+' etapas aprovadas. Use o feedback e tente novamente.';
    persist();completeCourseUnit(lesson);
  });
 }
@@ -125,7 +209,7 @@ function celebrateCompletion(lesson,kind='Unidade'){
  const existing=document.querySelector('.celebration-burst');if(existing)existing.remove();
  const burst=document.createElement('div');burst.className='celebration-burst';burst.setAttribute('aria-hidden','true');
  const reduced=Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
- if(!reduced){const colors=['#40d890','#f4c95d','#6eb8ff','#ff7d93','#bb91ff'];for(let i=0;i<42;i++){const particle=document.createElement('i');particle.style.setProperty('--particle-x',Math.round((Math.random()-.5)*100)+'vw');particle.style.setProperty('--particle-delay',(Math.random()*.45)+'s');particle.style.setProperty('--particle-color',colors[i%colors.length]);particle.style.setProperty('--particle-rotate',Math.round(Math.random()*720-360)+'deg');burst.append(particle)}}
+ if(!reduced){const colors=['#f2a8b8','#f4c95d','#6eb8ff','#ff7d93','#bb91ff'];for(let i=0;i<42;i++){const particle=document.createElement('i');particle.style.setProperty('--particle-x',Math.round((Math.random()-.5)*100)+'vw');particle.style.setProperty('--particle-delay',(Math.random()*.45)+'s');particle.style.setProperty('--particle-color',colors[i%colors.length]);particle.style.setProperty('--particle-rotate',Math.round(Math.random()*720-360)+'deg');burst.append(particle)}}
  const message=document.createElement('div');message.className='celebration-message';message.setAttribute('role','status');message.setAttribute('aria-live','polite');
  message.innerHTML=`<span class="celebration-spark" aria-hidden="true">✦</span><div><strong>Mandou bem!</strong><p>${esc(kind)} concluída · ${lesson.hours||1}h do percurso registradas.</p></div><button type="button" class="quiet-button" aria-label="Fechar mensagem de comemoração">Fechar</button>`;
  const close=()=>{burst.remove();message.remove()};message.querySelector('button').addEventListener('click',close);document.body.append(burst,message);window.setTimeout(close,reduced?3200:5000);
@@ -143,12 +227,14 @@ function renderCourseLesson(lesson){
  const nextHref=next?'#'+next.id:lesson.moduleNumber<12?'#modulo-'+(lesson.moduleNumber+1):'#cursos';
  const nextLabel=next?'Próxima unidade →':lesson.moduleNumber<12?'Próximo curso →':'Voltar ao catálogo →';
  const criteria=lesson.requiredProject?`<section class="project-checklist"><h2>Critérios de entrega</h2><p>Marque cada item após conferir sua entrega.</p>${lesson.criteria.map((item,index)=>`<label class="quiz-option"><input class="project-criterion" type="checkbox" value="${index}"><span>${esc(item)}</span></label>`).join('')}</section>`:'';
- main.innerHTML=`<div class="lesson-topline"><a class="back-link" href="#modulo-${track.number}">← ${esc(track.title)}</a><span>${done.includes(lesson.id)?'✓ Concluída':esc(lesson.kind)}</span></div><article class="course-lesson"><p class="eyebrow">MÓDULO ${String(track.number).padStart(2,'0')} · UNIDADE ${String(lesson.unitNumber).padStart(2,'0')} DE ${lesson.unitCount} · ${lesson.hours}H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p><div class="course-content">${lesson.sections.map(([heading,text])=>`<section class="lesson-section"><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')}${lesson.example?`<pre class="course-example"><code>${esc(lesson.example)}</code></pre>`:''}</div><section class="practice-block"><p class="eyebrow">ATIVIDADE</p><h2>Prática guiada</h2><p>${esc(lesson.practice)}</p></section>${practiceWorkbenchMarkup(lesson)}${criteria}<section class="hint-block"><h2>Dicas progressivas</h2><div id="course-hint-content"><p class="muted">As dicas aparecem uma por vez, quando você pedir.</p></div><button id="course-hint-next" type="button" class="quiet-button">Mostrar dica</button></section><section class="quiz-block"><p class="eyebrow">AVALIAÇÃO</p><h2>Confira o que aprendeu</h2><p class="muted">Responda às questões e leia o feedback individual.</p><form id="course-quiz">${lesson.questions.map((item,index)=>`<fieldset><legend>${index+1}. ${esc(item.q)}</legend>${item.o.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="cq${index}" value="${choice}" required><span>${esc(option)}</span></label>`).join('')}<p id="course-feedback-${index}" class="question-feedback" aria-live="polite"></p></fieldset>`).join('')}<button type="submit">Corrigir avaliação</button></form><p id="course-quiz-result" role="status" aria-live="polite"></p></section><p id="course-unit-status" class="status-line" role="status" aria-live="polite">${done.includes(lesson.id)?'Esta unidade já está concluída.':''}</p><div class="next-lesson"><span>Unidade ${lesson.unitNumber} de ${lesson.unitCount} · ${lesson.hours}h planejadas</span><a id="next-course-unit" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="${nextHref}" aria-disabled="${done.includes(lesson.id)?'false':'true'}" tabindex="${done.includes(lesson.id)?'0':'-1'}">${nextLabel}</a></div></article>`;
+ main.innerHTML=`<div class="lesson-topline"><a class="back-link" href="#modulo-${track.number}">← ${esc(track.title)}</a><span>${done.includes(lesson.id)?'✓ Concluída':esc(lesson.kind)}</span></div><article class="course-lesson"><p class="eyebrow">MÓDULO ${String(track.number).padStart(2,'0')} · UNIDADE ${String(lesson.unitNumber).padStart(2,'0')} DE ${lesson.unitCount} · ${lesson.hours}H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p><div class="course-content">${lesson.sections.map(([heading,text])=>`<section class="lesson-section"><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')}${lesson.example?`<pre class="course-example"><code>${esc(lesson.example)}</code></pre>`:''}</div><section class="practice-block"><p class="eyebrow">ATIVIDADE</p><h2>Aplicação no seu projeto</h2><p>${esc(lesson.practice)}</p></section>${practiceWorkbenchMarkup(lesson)}${criteria}<section class="hint-block"><h2>Dicas progressivas</h2><div id="course-hint-content"><p class="muted">As dicas aparecem uma por vez, quando você pedir.</p></div><button id="course-hint-next" type="button" class="quiet-button">Mostrar dica</button></section><section class="quiz-block"><p class="eyebrow">AVALIAÇÃO</p><h2>Confira o que aprendeu</h2><p class="muted">Responda às questões e leia o feedback individual.</p><form id="course-quiz">${lesson.questions.map((item,index)=>`<fieldset><legend>${index+1}. ${esc(item.q)}</legend>${item.o.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="cq${index}" value="${choice}" required><span>${esc(option)}</span></label>`).join('')}<p id="course-feedback-${index}" class="question-feedback" aria-live="polite"></p></fieldset>`).join('')}<button type="submit">Corrigir avaliação</button></form><p id="course-quiz-result" role="status" aria-live="polite"></p></section><p id="course-unit-status" class="status-line" role="status" aria-live="polite">${done.includes(lesson.id)?'Esta unidade já está concluída.':''}</p><div class="next-lesson"><span>Unidade ${lesson.unitNumber} de ${lesson.unitCount} · ${lesson.hours}h planejadas</span><a id="next-course-unit" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="${nextHref}" aria-disabled="${done.includes(lesson.id)?'false':'true'}" tabindex="${done.includes(lesson.id)?'0':'-1'}">${nextLabel}</a></div></article>`;
   attachPracticeWorkbench(lesson);
+ completeCourseUnit(lesson);
  document.querySelector('#course-hint-next').addEventListener('click',()=>{if(hintsShown>=lesson.hints.length)hintsShown=0;hintsShown++;document.querySelector('#course-hint-content').innerHTML=lesson.hints.slice(0,hintsShown).map((hint,index)=>`<p class="hint-item"><strong>Dica ${index+1}:</strong> ${esc(hint)}</p>`).join('');document.querySelector('#course-hint-next').textContent=hintsShown===lesson.hints.length?'Recomeçar dicas':'Mostrar próxima dica'});
  document.querySelectorAll('.project-criterion').forEach(input=>input.addEventListener('change',()=>completeCourseUnit(lesson)));
- document.querySelector('#course-quiz').addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=lesson.questions.map((_,index)=>Number(form.get('cq'+index))),correct=lesson.questions.reduce((total,item,index)=>total+(answers[index]===item.a?1:0),0);lesson.questions.forEach((item,index)=>{const ok=answers[index]===item.a,feedback=document.querySelector('#course-feedback-'+index);feedback.className='question-feedback '+(ok?'passed-text':'failed-text');feedback.textContent=(ok?'Correto. ':'Incorreto. ')+item.why});quizPassed=correct===lesson.questions.length;const result=document.querySelector('#course-quiz-result');result.textContent=quizPassed?'Avaliação aprovada. '+correct+'/'+lesson.questions.length+' corretas.':'Você acertou '+correct+'/'+lesson.questions.length+'. Revise o feedback e tente novamente.';if(quizPassed)completeCourseUnit(lesson)});
- document.querySelector('#next-course-unit').addEventListener('click',event=>{if(!done.includes(lesson.id)){event.preventDefault();document.querySelector('#course-unit-status').textContent=lesson.requiredProject?'Conclua o questionário e confira os critérios do projeto antes de avançar.':'Aprove o questionário para avançar.'}});
+ document.querySelector('#course-quiz').addEventListener('change',()=>{quizPassed=false;document.querySelector('#course-quiz-result').textContent='Respostas alteradas. Corrija a avaliação novamente.';completeCourseUnit(lesson)});
+ document.querySelector('#course-quiz').addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=lesson.questions.map((_,index)=>Number(form.get('cq'+index)??-1)),correct=lesson.questions.reduce((total,item,index)=>total+(answers[index]===item.a?1:0),0);lesson.questions.forEach((item,index)=>{const ok=answers[index]===item.a,feedback=document.querySelector('#course-feedback-'+index);feedback.className='question-feedback '+(ok?'passed-text':'failed-text');feedback.textContent=(ok?'Correto. ':'Incorreto. ')+item.why});quizPassed=correct===lesson.questions.length;const result=document.querySelector('#course-quiz-result');result.textContent=quizPassed?'Avaliação aprovada. '+correct+'/'+lesson.questions.length+' corretas.':'Você acertou '+correct+'/'+lesson.questions.length+'. Revise o feedback e tente novamente.';completeCourseUnit(lesson)});
+ document.querySelector('#next-course-unit').addEventListener('click',event=>{if(!done.includes(lesson.id)){event.preventDefault();completeCourseUnit(lesson)}});
 }
 function moduleLessons(){
  return `<a class="back-link" href="#cursos">← Catálogo</a><p class="eyebrow">MÓDULO 01 · 40 HORAS</p><h1>Python para Engenharia de Software</h1><p>40 aulas com teoria, oficinas, laboratórios, revisões, cinco projetos obrigatórios e exame final.</p>${progressMarkup()}<p><a class="text-button" href="./GUIA-PYTHON.md" download>Baixar guia de revisão de Python</a></p>${pythonGroups()}`;
@@ -167,24 +253,29 @@ function renderLesson(lesson){
  const index=lessons.indexOf(lesson),next=lessons[index+1],[kindLabel]=lessonKinds[lesson.kind];
  const starter=getPythonStarter(lesson),criteria=buildPythonCriteria(lesson);
  const code=read(key(lesson.id,'code'),starter),inputs=read(key(lesson.id,'inputs'),lesson.inputs||'');
- const checks=criteria.map(item=>`<li class="check-row"><span class="check-icon" aria-hidden="true">○</span><span>${esc(item.label)}</span><span class="check-state"></span></li>`).join('');
+ const checks=criteria.map(item=>{
+  const expected=typeof item.expected==='string'?item.expected:item.expected===null?'None':typeof item.expected==='boolean'?(item.expected?'True':'False'):JSON.stringify(item.expected);
+  return `<li class="check-row"><span class="check-icon" aria-hidden="true">○</span><div class="check-body"><strong>${esc(item.label)}</strong>${item.fixture?`<div>Dados <code>${esc(JSON.stringify(item.fixture.data))}</code></div>`:""}<div>Esperado <code>${esc(expected)}</code></div><p class="check-detail"></p></div><span class="check-state"></span></li>`;
+ }).join('');
  main.innerHTML=`<div class="lesson-topline"><a class="back-link" href="#modulo-1">← Aulas de Python</a><span>${done.includes(lesson.id)?'✓ Concluída':esc(kindLabel)}</span></div><div class="lesson-layout"><article class="lesson-instructions">
  <p class="eyebrow">PYTHON · AULA ${String(index+1).padStart(2,'0')} DE 40 · 1H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p><button id="jump-python" class="quiet-button python-workspace-link" type="button">Ir ao laboratório ↓</button>
  ${lesson.sections.map(([heading,text])=>`<section class="lesson-section"><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')}
- <section class="practice-block"><p class="eyebrow">SUA VEZ</p><h2>Prática</h2><p>${esc(lesson.practice)}</p>${starter===lesson.code?"":`<p class="muted">Use o código inicial para implementar a solução. Confira a amostra depois de tentar.</p><details class="python-example"><summary>Ver exemplo de referência</summary><pre><code>${esc(lesson.code)}</code></pre></details>`}</section>
+
  <section class="hint-block"><h2>Dicas progressivas</h2><div id="hint-content"><p class="muted">As dicas aparecem uma de cada vez.</p></div><button id="hint-next" type="button" class="quiet-button">Mostrar dica</button></section>
  <section class="quiz-block"><p class="eyebrow">AVALIAÇÃO</p><h2>Confira o que aprendeu</h2><p class="muted">${lesson.questions.length} questões com feedback individual.</p><form id="quiz-form">
  ${lesson.questions.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q.q)}</legend>${q.o.map((option,oi)=>`<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(option)}</span></label>`).join('')}<p id="feedback-${qi}" class="question-feedback" aria-live="polite"></p></fieldset>`).join('')}
  <button type="submit">Corrigir avaliação</button></form><p id="quiz-result" role="status" aria-live="polite"></p></section></article>
  <aside class="workspace"><div class="workspace-head"><div><p class="eyebrow">LABORATÓRIO</p><h2 id="python-workspace-title" tabindex="-1">Python no navegador</h2></div><span class="runtime-badge">Pyodide 314.0.8</span></div>
- <p class="workspace-description">Execute Python e confira o resultado no terminal. Seu rascunho é salvo neste navegador.</p>
+ <section class="practice-block"><h2>Seu desafio</h2><p>${esc(lesson.practice)}</p><a href="#check-list" id="jump-tests">Ver os casos de teste ↓</a></section>
+ <p class="workspace-description">Complete o código e clique em Verificar meu código. Use Executar para experimentar com suas próprias entradas.</p>
+ ${code!==starter?'<p class="small-note">Seu rascunho foi recuperado. Se quiser começar pelo novo desafio, use Reiniciar código.</p>':''}
  <form id="python-lab"><div class="editor-label-row"><label for="python-code">Editor Python</label><button id="suggest-python" type="button" class="quiet-button" hidden>Autocompletar</button></div><p id="python-shortcuts" class="python-shortcuts">Ctrl+Enter executa · Ctrl+Shift+Enter verifica · Ctrl+Espaço sugere</p><div id="editor-host"><textarea id="python-code" aria-describedby="python-shortcuts" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea></div>
  <details class="python-input-options" ${inputs || !globalThis.crossOriginIsolated ? "open" : ""}><summary>Respostas preparadas para input()</summary><label for="python-inputs">Uma resposta por linha</label><textarea id="python-inputs" rows="3" spellcheck="false" aria-describedby="python-input-help">${esc(inputs)}</textarea><p id="python-input-help" class="small-note">${globalThis.crossOriginIsolated ? "As respostas acima são usadas primeiro. Apague-as para responder no terminal durante a execução." : "Neste endereço, o programa lê as respostas já preenchidas antes de executar."}</p></details>
- <div class="lab-toolbar"><button id="run-python" type="submit">▶ Executar</button><button id="verify-python" type="button" class="secondary" disabled>Verificar</button><button id="download-python" type="button" class="quiet-button">Baixar .py</button><button id="reset-code" type="button" class="secondary">Reiniciar código</button><button id="stop-python" type="button" class="secondary" hidden>Interromper</button><button id="restart-python" type="button" class="quiet-button">Reiniciar ambiente</button></div></form>
+ <div class="lab-toolbar"><button id="run-python" type="submit">▶ Executar</button><button id="verify-python" type="button" class="secondary">Verificar meu código</button><button id="download-python" type="button" class="quiet-button">Baixar .py</button><button id="reset-code" type="button" class="secondary">Reiniciar código</button><button id="stop-python" type="button" class="secondary" hidden>Interromper</button><button id="restart-python" type="button" class="quiet-button">Reiniciar ambiente</button></div></form>
  <p id="python-status" class="runtime-status" role="status" aria-live="polite">Pyodide será carregado sob demanda. É necessária conexão à internet na primeira execução.</p>
  <div class="output-header"><h3>Terminal</h3><button id="clear-output" type="button" class="quiet-button">Limpar</button></div><pre id="python-output" class="terminal-output" role="log" aria-label="Saída de Python" tabindex="0">Saída e erros aparecerão aqui.</pre>
  <form id="terminal-input-form" class="terminal-input-form" hidden><label for="terminal-input">Resposta para o programa</label><div><input id="terminal-input" autocomplete="off" maxlength="4096"><button type="submit">Enviar</button><button type="button" id="terminal-input-eof" class="secondary">Encerrar entrada</button></div></form>
- <section class="verification-panel"><h3>Critérios de verificação</h3><p class="muted">Os testes conferem valores no Python e, quando indicado, a saída do programa.</p><ul id="check-list" class="check-list">${checks}</ul><p id="check-result" class="status-line" role="status" aria-live="polite"></p></section>
+ <section class="verification-panel"><h3>Casos de teste</h3><p class="muted">Cada caso usa suas próprias entradas. Compare o resultado esperado com o do seu programa.</p><ul id="check-list" tabindex="-1" class="check-list">${checks}</ul><p id="check-result" class="status-line" role="status" aria-live="polite"></p></section>
  <p class="small-note">Arquivos ficam no ambiente de execução do navegador. Use dados fictícios nos exercícios.</p><div class="next-lesson"><span>${next?'Próxima: '+esc(next.title):'Fim da trilha'}</span><a id="next-lesson" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="#${next?next.id:'progresso'}" aria-disabled="${done.includes(lesson.id)?'false':'true'}">${next?'Avançar →':'Ver progresso e certificado →'}</a></div></aside></div>`;
 
  pythonLab=attachPythonLab(main,{
@@ -192,9 +283,11 @@ function renderLesson(lesson){
   saveDraft:(field,value)=>save(key(lesson.id,field),value),
   onVerified(value){verified=value;if(value)completeIfReady(lesson);updateNext(lesson)},
  });
+ document.querySelector('#jump-tests').addEventListener('click',event=>{event.preventDefault();document.querySelector('#check-list').focus()});
  document.querySelector('#jump-python')?.addEventListener('click',()=>{const title=document.querySelector('#python-workspace-title');title.focus({preventScroll:true});title.scrollIntoView({block:'start'});});
  document.querySelector('#hint-next').addEventListener('click',()=>{if(hintsShown>=lesson.hints.length){hintsShown=0}hintsShown++;document.querySelector('#hint-content').innerHTML=lesson.hints.slice(0,hintsShown).map((hint,i)=>`<p class="hint-item"><strong>Dica ${i+1}:</strong> ${esc(hint)}</p>`).join('');document.querySelector('#hint-next').textContent=hintsShown===lesson.hints.length?'Recomeçar dicas':'Mostrar próxima dica'});
- document.querySelector('#quiz-form').addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=lesson.questions.map((_,i)=>Number(form.get('q'+i))),correct=score(lesson.questions,answers);lesson.questions.forEach((q,i)=>{const ok=answers[i]===q.a,p=document.querySelector('#feedback-'+i);p.className='question-feedback '+(ok?'passed-text':'failed-text');p.textContent=(ok?'Correto. ':'Incorreto. ')+q.why});quizPassed=correct===lesson.questions.length;const result=document.querySelector('#quiz-result');if(!quizPassed)result.textContent=correct+'/'+lesson.questions.length+' corretas. Revise o feedback e tente novamente.';else if(!verified&&!done.includes(lesson.id))result.textContent='Avaliação aprovada. Execute e verifique o laboratório para concluir.';else{result.textContent=correct+'/'+lesson.questions.length+' corretas. Avaliação aprovada.';completeIfReady(lesson)}});
+ document.querySelector('#quiz-form').addEventListener('change',()=>{quizPassed=false;document.querySelector('#quiz-result').textContent='Respostas alteradas. Corrija a avaliação novamente.'});
+ document.querySelector('#quiz-form').addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=lesson.questions.map((_,i)=>Number(form.get('q'+i)??-1)),correct=score(lesson.questions,answers);lesson.questions.forEach((q,i)=>{const ok=answers[i]===q.a,p=document.querySelector('#feedback-'+i);p.className='question-feedback '+(ok?'passed-text':'failed-text');p.textContent=(ok?'Correto. ':'Incorreto. ')+q.why});quizPassed=correct===lesson.questions.length;const result=document.querySelector('#quiz-result');if(!quizPassed)result.textContent=correct+'/'+lesson.questions.length+' corretas. Revise o feedback e tente novamente.';else if(!verified&&!done.includes(lesson.id))result.textContent='Avaliação aprovada. Verifique seu código para concluir.';else{result.textContent=correct+'/'+lesson.questions.length+' corretas. Avaliação aprovada.';completeIfReady(lesson)}});
  const nextButton=document.querySelector('#next-lesson');
  nextButton?.addEventListener('click',event=>{
   if(done.includes(lesson.id))return;
@@ -210,7 +303,7 @@ function searchMarkup(term){
 function renderProgress(){
  const items=allLessons.filter(x=>done.includes(x.id));
  const certificates=certificateCourses.map(item=>{const completed=completedUnitCount(item.lessonIds,done),eligible=isCertificateEligible(item.lessonIds,done);const title=item.id==='full-program'?tr('certificateFullProgram'):item.title;return `<li class="certificate-item"><div><strong lang="pt-BR">${esc(title)}</strong><span>${esc(tr('certificateProgress').replace('{done}',String(completed)).replace('{total}',String(item.lessonIds.length)))} · ${item.hours}h</span></div><span class="certificate-lock">${eligible?'✓':esc(tr('certificateLocked'))}</span><button type="button" class="secondary certificate-generate" data-certificate="${esc(item.id)}" ${eligible?'':'disabled'}>${esc(tr('certificateGenerate'))}</button></li>`}).join('');
- main.innerHTML=`<section class="progress-page"><p class="eyebrow">APRENDIZAGEM</p><h1>Meu progresso</h1>${progressMarkup()}<section class="panel-simple certificates-panel"><h2>${esc(tr('certificatesHeading'))}</h2><label class="certificate-name" for="certificate-name">${esc(tr('certificateName'))}<input id="certificate-name" type="text" maxlength="120" autocomplete="name" placeholder="${esc(tr('certificatePlaceholder'))}"></label><p id="certificate-name-status" class="status-line" role="status" aria-live="polite"></p><ul class="certificate-list">${certificates}</ul><p class="small-note">${esc(tr('certificateDisclaimer'))}</p></section><section class="panel-simple"><h2>Unidades concluídas</h2>${items.length?`<ul class="lesson-list">${items.map((x,index)=>lessonLink(x,index)).join('')}</ul>`:'<p>Ainda não há unidades concluídas. Comece por Python ou escolha outro curso no catálogo.</p>'}<a class="button" href="#modulo-1">Continuar estudando</a></section><p class="small-note">Abra o menu Perfil para entrar ou sincronizar. Até conectar Firebase, o progresso fica neste navegador e pode ser perdido se os dados locais forem removidos.</p></section>`;
+ main.innerHTML=`<section class="progress-page"><p class="eyebrow">APRENDIZAGEM</p><h1>Meu progresso</h1>${progressMarkup()}<section class="panel-simple certificates-panel"><h2>${esc(tr('certificatesHeading'))}</h2><label class="certificate-name" for="certificate-name">${esc(tr('certificateName'))}<input id="certificate-name" type="text" maxlength="120" autocomplete="name" placeholder="${esc(tr('certificatePlaceholder'))}"></label><p id="certificate-name-status" class="status-line" role="status" aria-live="polite"></p><ul class="certificate-list">${certificates}</ul><p class="small-note">${esc(tr('certificateDisclaimer'))}</p></section><section class="panel-simple"><h2>Unidades concluídas</h2>${items.length?`<ul class="lesson-list">${items.map((x,index)=>lessonLink(x,index)).join('')}</ul>`:'<p>Ainda não há unidades concluídas. Comece por Python ou escolha outro curso no catálogo.</p>'}<a class="button" href="#modulo-1">Continuar estudando</a></section><p class="small-note">Abra o menu Perfil para entrar ou sincronizar. Enquanto a sincronização estiver indisponível, o progresso fica neste navegador e pode ser perdido se os dados locais forem removidos.</p></section>`;
  const nameInput=document.querySelector('#certificate-name'),status=document.querySelector('#certificate-name-status');
  document.querySelectorAll('[data-certificate]:not(:disabled)').forEach(button=>button.addEventListener('click',()=>{const name=nameInput.value.trim();if(!name){status.textContent=tr('certificateNeedName');nameInput.focus();return}certificateCandidateName=name;location.hash='certificado-'+button.dataset.certificate}));
 }
@@ -243,6 +336,12 @@ function render(){
  supportView++;
  pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
+ const currentPage = lesson || courseLesson || route.startsWith('modulo-')
+  ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
+ for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
+  if (link.hash === '#' + currentPage) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+ }
  if(lesson)renderLesson(lesson);
  else if(courseLesson)renderCourseLesson(courseLesson);
  else if(route==='cursos')main.innerHTML=catalogMarkup();
@@ -253,6 +352,7 @@ function render(){
  else if(route==='apoio')void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});
  else if(route==='buscar')main.innerHTML=searchMarkup(new URLSearchParams(query).get('q')||'');
  else main.innerHTML=homeMarkup();
+ if (main.querySelector('#catalog-toggle')) bindCatalogControls();
  addLocaleNotice();
   main.focus({preventScroll:true});
 }
@@ -261,7 +361,7 @@ document.querySelector('#site-search-form').addEventListener('submit',e=>{e.prev
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 window.addEventListener('bravacode:progress-restored',event=>{
  done=validProgress(event.detail.completed_lessons,allLessonIds);
- if(!pythonLab){render();return}
+ if(event.detail.workspaceChanged||!pythonLab){render();return}
  const draft=event.detail.lesson_drafts?.[activeLesson];
  if(draft)pythonLab.restore(draft);
  updateNext(lessons.find(lesson=>lesson.id===activeLesson));

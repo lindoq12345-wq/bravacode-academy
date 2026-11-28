@@ -1,112 +1,103 @@
-import { firebaseConfig } from './config.js?v=0.4.0-curriculum1';
+import { supabaseConfig } from "./config.js?v=0.4.0-conta1";
 
-const sdkBase = 'https://www.gstatic.com/firebasejs/13.4.0';
-let servicesPromise = null;
-let auth = null;
-let db = null;
-let authSdk = null;
-let firestoreSdk = null;
+const sdkUrl = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
+const columns = "completed_lessons,lesson_drafts,revision";
+let clientPromise;
 
 export function isAccountConfigured() {
-  return Boolean(firebaseConfig.apiKey.trim() && firebaseConfig.authDomain.trim() && firebaseConfig.projectId.trim() && firebaseConfig.appId.trim());
+  const { url, publishableKey } = supabaseConfig;
+  return /^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(url)
+    && /^sb_publishable_[\w-]+$/.test(publishableKey);
 }
 
-async function loadServices() {
-  if (auth && db) return { auth, db, authSdk, firestoreSdk };
-  if (servicesPromise) return servicesPromise;
-  servicesPromise = (async () => {
-    const [appSdk, loadedAuthSdk, loadedFirestoreSdk] = await Promise.all([
-      import(sdkBase + '/firebase-app.js'),
-      import(sdkBase + '/firebase-auth.js'),
-      import(sdkBase + '/firebase-firestore.js'),
-    ]);
-    const app = appSdk.initializeApp(firebaseConfig);
-    authSdk = loadedAuthSdk;
-    firestoreSdk = loadedFirestoreSdk;
-    auth = authSdk.getAuth(app);
-    db = firestoreSdk.getFirestore(app);
-    return { auth, db, authSdk, firestoreSdk };
-  })();
-  return servicesPromise;
+async function client() {
+  if (!isAccountConfigured()) throw Error("Conecte o projeto Supabase.");
+  clientPromise ??= import(sdkUrl)
+    .then(({ createClient }) => createClient(supabaseConfig.url, supabaseConfig.publishableKey))
+    .catch(error => { clientPromise = undefined; throw error; });
+  return clientPromise;
+}
+
+function checked({ data, error }) {
+  if (error) throw error;
+  return data;
+}
+
+function student(user) {
+  return user ? { uid: user.id, email: user.email, emailVerified: Boolean(user.email_confirmed_at) } : null;
 }
 
 export async function initializeAccount(onChange = () => {}) {
-  if (!isAccountConfigured()) return { configured: false, user: null, error: null };
+  if (!isAccountConfigured()) return { configured: false, user: null, error: "" };
   try {
-    await loadServices();
-    await authSdk.setPersistence(auth, authSdk.browserLocalPersistence);
-    // Aguarda o Firebase restaurar a sessão persistida antes de desenhar a conta.
-    let unsubscribeInitial = () => {};
-    const initialUser = await new Promise((resolve, reject) => {
-      unsubscribeInitial = authSdk.onAuthStateChanged(auth, (value) => {
-        unsubscribeInitial();
-        resolve(value);
-      }, reject);
+    // A recuperação pode redirecionar com o tipo no fragmento antes do roteador.
+    const { auth } = await client();
+    auth.onAuthStateChange((event, session) => {
+      if (event === "INITIAL_SESSION") return;
+      setTimeout(() => onChange(student(session?.user), event), 0);
     });
-    if (initialUser) {
-      try { await authSdk.reload(initialUser); } catch {}
-    }
-    authSdk.onAuthStateChanged(auth, (user) => window.setTimeout(() => onChange(user), 0));
-    return { configured: true, user: auth.currentUser || initialUser, error: null };
+    const { session } = checked(await auth.getSession());
+    return { configured: true, user: student(session?.user), error: "" };
   } catch (error) {
-    return { configured: true, user: null, error: error.message || 'Falha ao iniciar Firebase Auth.' };
+    return { configured: true, user: null, error: error.message || "Falha ao conectar a conta." };
   }
 }
 
-function actionSettings() {
-  return { url: new URL(location.pathname, location.origin).toString(), handleCodeInApp: false };
+function returnTo() {
+  return new URL(location.pathname, location.origin).href;
 }
 
 export async function createStudentAccount(email, password) {
-  await loadServices();
-  const credential = await authSdk.createUserWithEmailAndPassword(auth, email.trim(), password);
-  try {
-    await authSdk.sendEmailVerification(credential.user, actionSettings());
-    return { user: credential.user, verificationSent: true, verificationError: '' };
-  } catch (error) {
-    return { user: credential.user, verificationSent: false, verificationError: error.message || 'Não foi possível enviar a confirmação.' };
-  }
+  const { auth } = await client();
+  return checked(await auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: returnTo() } }));
 }
 
 export async function signInAccount(email, password) {
-  await loadServices();
-  return authSdk.signInWithEmailAndPassword(auth, email.trim(), password);
+  const { auth } = await client();
+  return student(checked(await auth.signInWithPassword({email: email.trim(), password})).user);
 }
 
-export async function sendVerificationEmail() {
-  if (!auth?.currentUser) throw new Error('Entre na conta antes de reenviar a confirmação.');
-  await authSdk.sendEmailVerification(auth.currentUser, actionSettings());
-}
-
-export async function refreshAccountUser() {
-  if (!auth?.currentUser) return null;
-  await authSdk.reload(auth.currentUser);
-  return auth.currentUser;
+export async function sendVerificationEmail(email) {
+  const { auth } = await client();
+  checked(await auth.resend({type: "signup", email: email.trim(), options: {emailRedirectTo: returnTo()}}));
 }
 
 export async function sendPasswordReset(email) {
-  await loadServices();
-  await authSdk.sendPasswordResetEmail(auth, email.trim(), actionSettings());
+  const { auth } = await client();
+  checked(await auth.resetPasswordForEmail(email.trim(), {redirectTo: returnTo()}));
+}
+
+export async function updatePassword(password) {
+  const { auth } = await client();
+  checked(await auth.updateUser({password}));
 }
 
 export async function signOutAccount() {
-  if (!auth) throw new Error('Firebase Auth ainda não está conectado.');
-  await authSdk.signOut(auth);
+  const { auth } = await client();
+  checked(await auth.signOut({scope: "local"}));
 }
 
 export async function loadStudentProgress(userId) {
-  await loadServices();
-  const reference = firestoreSdk.doc(db, 'student_progress', userId);
-  const snapshot = await firestoreSdk.getDoc(reference);
-  return snapshot.exists() ? snapshot.data() : null;
+  const db = await client();
+  return checked(await db.from("student_progress").select(columns).eq("user_id", userId).maybeSingle());
 }
 
-export async function saveStudentProgress(userId, snapshot) {
-  await loadServices();
-  const reference = firestoreSdk.doc(db, 'student_progress', userId);
-  await firestoreSdk.setDoc(reference, {
+export async function saveStudentProgress(userId, snapshot, remote) {
+  const db = await client();
+  const data = {
     completed_lessons: snapshot.completed_lessons,
     lesson_drafts: snapshot.lesson_drafts,
+    revision: (remote?.revision ?? 0) + 1,
     updated_at: new Date().toISOString(),
-  });
+  };
+  if (!remote) {
+    const result = await db.from("student_progress").insert({...data, user_id: userId});
+    if (result.error?.code === "23505") return false;
+    checked(result);
+    return true;
+  }
+  const saved = checked(await db.from("student_progress").update(data).eq("user_id", userId)
+    .eq("revision", remote.revision).select("revision").maybeSingle());
+  return Boolean(saved);
 }
+

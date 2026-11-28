@@ -1,16 +1,17 @@
-const CACHE_NAME = "bravacode-shell-v0.4.0-lab2";
+const CACHE_NAME = "bravacode-shell-v0.4.0-conta1";
 const PRECACHE = [
-  "./", "./index.html", "./manifest.webmanifest", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
-  "./icon.svg", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png",
-  "./style.css?v=0.4.0-lab2", "./python-lab.css?v=0.4.0-lab2", "./app.js?v=0.4.0-lab2",
-  "./python-lab.js?v=0.4.0-lab2", "./python-worker.js?v=0.4.0-lab2",
+  "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
+  "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
+  "./style.css?v=0.4.0-rubi2", "./course-catalog.css?v=0.4.0-rubi2", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-conta1",
+  "./python-lab.js?v=0.4.0-pratica4", "./python-worker.js?v=0.4.0-pratica4",
+  "./python-grader.js?v=0.4.0-pratica4", "./python-quizzes.js?v=0.4.0-pratica4",
   "./python-editor.js?v=0.4.0-lab2", "./python-stdin.js?v=0.4.0-lab2",
-  "./python-criteria.js?v=0.4.0-lab2", "./python-projects.js?v=0.4.0-lab2",
+  "./python-criteria.js?v=0.4.0-pratica4", "./python-projects.js?v=0.4.0-pratica4",
   "./i18n.js?v=0.4.0-intl5", "./certificates.js?v=0.4.0-intl5",
-  "./data.js?v=0.4.0-lab2", "./courses.js?v=0.4.0-lab2",
-  "./config.js?v=0.4.0-lab2", "./config.js?v=0.4.0-curriculum1", "./logic.js?v=0.4.0-r6",
-  "./practice-logic.js?v=0.4.0-hands-on2", "./practice-labs.js?v=0.4.0-hands-on2",
-  "./account-manager.js?v=0.4.0-lab2", "./account.js?v=0.4.0-hands-on2",
+  "./data.js?v=0.4.0-pratica4", "./courses.js?v=0.4.0-unidades1",
+  "./config.js?v=0.4.0-conta1", "./logic.js?v=0.4.0-r6",
+  "./practice-logic.js?v=0.4.0-unidades1", "./practice-labs.js?v=0.4.0-unidades1",
+  "./account-manager.js?v=0.4.0-conta1", "./account.js?v=0.4.0-conta1",
   "./sync-utils.js?v=0.4.0-hands-on2",
 ];
 

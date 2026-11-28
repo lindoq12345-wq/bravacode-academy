@@ -1,6 +1,6 @@
-import { initializeAccount, createStudentAccount, signInAccount, sendVerificationEmail, refreshAccountUser, sendPasswordReset, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-hands-on2';
-import { lessons } from './data.js?v=0.4.0-lab2';
-import { courseLessons } from './courses.js?v=0.4.0-lab2';
+import { initializeAccount, createStudentAccount, signInAccount, sendVerificationEmail, sendPasswordReset, updatePassword, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-conta1';
+import { lessons } from './data.js?v=0.4.0-pratica4';
+import { courseLessons } from './courses.js?v=0.4.0-unidades1';
 import { validProgress } from './logic.js?v=0.4.0-r6';
 import { mergeStudentProgress } from './sync-utils.js?v=0.4.0-hands-on2';
 
@@ -18,6 +18,10 @@ let mode = 'signin';
 let timer = null;
 let syncPromise = null;
 let syncAgain = false;
+let pendingEmail = '';
+let recovering = new URLSearchParams(location.hash.slice(1)).get('type') === 'recovery';
+const ownerKey = 'bravacode.progress-owner';
+const guest = 'guest';
 
 function stored(key, fallback) {
   try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
@@ -56,6 +60,34 @@ function storeSnapshot(snapshot) {
   }
   return {completed_lessons: completed, lesson_drafts: snapshot.lesson_drafts || {}};
 }
+function sameValue(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const keys = Object.keys(a);
+  return keys.length === Object.keys(b).length && keys.every(key => Object.hasOwn(b, key) && sameValue(a[key], b[key]));
+}
+
+function activateWorkspace(nextOwner) {
+  const previous = stored(ownerKey, null);
+  if (previous === nextOwner) return;
+  if (previous === null) {
+    localStorage.setItem(ownerKey, JSON.stringify(nextOwner));
+    return;
+  }
+  const workspaceKey = id => 'bravacode.workspace.' + id;
+  localStorage.setItem(workspaceKey(previous), JSON.stringify(localSnapshot()));
+  const restored = stored(workspaceKey(nextOwner), {completed_lessons: [], lesson_drafts: {}});
+  for (const id of lessonIds) {
+    for (const field of ['code', 'inputs', 'updatedAt']) localStorage.removeItem(storageKey(id, field));
+    if (courseLessonIds.has(id)) localStorage.removeItem(practiceStorageKey(id));
+  }
+  localStorage.setItem(ownerKey, JSON.stringify(nextOwner));
+  const snapshot = storeSnapshot(restored);
+  localStorage.removeItem(workspaceKey(nextOwner));
+  window.dispatchEvent(new CustomEvent('bravacode:progress-restored', {detail: {...snapshot, workspaceChanged: true}}));
+}
+
 function showMessage(text, isError = false) {
   message = text;
   const status = document.querySelector('#account-feedback');
@@ -68,21 +100,28 @@ function showMessage(text, isError = false) {
 function markup() {
   if (!configured) {
     return '<strong>Progresso neste navegador</strong>' +
-      '<p>O login Firebase por e-mail e senha aguarda a configuração do projeto. Depois de ativado, a conta poderá sincronizar o curso e os rascunhos entre dispositivos.</p>' +
+      '<p>O login Supabase por e-mail e senha aguarda a configuração do projeto. Depois de ativado, a conta poderá sincronizar o curso e os rascunhos entre dispositivos.</p>' +
       '<p>Crie uma senha exclusiva da BravaCode; nunca use nem informe a senha da sua caixa de e-mail. Até conectar o serviço, limpar os dados deste navegador pode apagar seu progresso.</p>' +
-      '<a href="README.md#ativar-conta-firebase">Ver como ativar a sincronização</a>';
+      '<a href="README.md#ativar-conta-supabase">Ver como ativar a sincronização</a>';
   }
   if (initializationError) {
     return '<strong>Conta indisponível</strong><p class="account-error">' + escapeHtml(initializationError) +
-      '</p><p>Verifique a conexão e a configuração pública do Firebase e recarregue esta página.</p>';
+      '</p><p>Verifique a conexão e a configuração pública do Supabase e recarregue esta página.</p>';
   }
-  if (user && !user.emailVerified) {
-    return '<strong>Confirme seu e-mail</strong><p>Enviamos uma confirmação para ' + escapeHtml(user.email || 'seu endereço') +
+  if (recovering && user) {
+    return '<strong>Defina sua nova senha</strong><form id="account-reset-form" class="account-form">' +
+      '<label for="account-new-password">Nova senha da BravaCode</label>' +
+      '<input id="account-new-password" name="password" type="password" minlength="12" autocomplete="new-password" required>' +
+      '<button type="submit">Salvar nova senha</button></form>' +
+      '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message) + '</p>';
+  }
+  if (pendingEmail || (user && !user.emailVerified)) {
+    return '<strong>Confirme seu e-mail</strong><p>Enviamos uma confirmação para ' + escapeHtml(pendingEmail || user?.email || 'seu endereço') +
       '. A sincronização começa após confirmar o endereço.</p><p>Use uma senha exclusiva da BravaCode; não reutilize a senha da sua caixa de e-mail.</p>' +
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message) + '</p>' +
-      '<div class="account-actions"><button id="account-refresh-verification" type="button" class="secondary">Já confirmei meu e-mail</button>' +
+      '<div class="account-actions"><button id="account-confirmed" type="button" class="secondary">Já confirmei, quero entrar</button>' +
       '<button id="account-resend-verification" type="button" class="secondary">Reenviar confirmação</button>' +
-      '<button id="account-signout" type="button" class="quiet-button">Sair</button></div>';
+      '<button id="account-mode-signin" type="button" class="quiet-button">Voltar</button></div>';
   }
   if (user) {
     return '<strong>' + escapeHtml(user.email || 'Conta BravaCode') + '</strong>' +
@@ -118,30 +157,42 @@ function render() {
   profile.innerHTML = markup();
 }
 function scheduleSync(delay = 900) {
-  if (!user?.emailVerified) return;
+  if (!user?.emailVerified || recovering || stored(ownerKey, null) !== user.uid) return;
   clearTimeout(timer);
   timer = setTimeout(() => { void synchronize(); }, delay);
 }
 async function synchronize() {
-  if (!user?.emailVerified) return;
+  if (!user?.emailVerified || recovering || stored(ownerKey, null) !== user.uid) return;
   if (syncPromise) { syncAgain = true; return syncPromise; }
   const userId = user.uid;
   syncPromise = (async () => {
     showMessage('Sincronizando progresso e rascunhos…');
     render();
     try {
-      const before = localSnapshot();
-      const remote = await loadStudentProgress(userId);
-      const latest = localSnapshot();
-      const local = mergeStudentProgress(before, latest, lessonIds);
-      const merged = mergeStudentProgress(local, remote || {}, lessonIds);
-      const savedLocal = storeSnapshot(merged);
-      window.dispatchEvent(new CustomEvent('bravacode:progress-restored', {detail: savedLocal}));
-      await saveStudentProgress(userId, savedLocal);
-      showMessage('Progresso e rascunhos sincronizados com sua conta.');
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const remote = await loadStudentProgress(userId);
+        if (user?.uid !== userId || stored(ownerKey, null) !== userId) return;
+        const local = localSnapshot();
+        const merged = mergeStudentProgress(local, remote || {}, lessonIds);
+        const sameProgress = remote &&
+          merged.completed_lessons.length === remote.completed_lessons.length &&
+          merged.completed_lessons.every(id => remote.completed_lessons.includes(id));
+        const sameDrafts = remote && sameValue(merged.lesson_drafts, remote.lesson_drafts);
+        if (!(sameProgress && sameDrafts) && !await saveStudentProgress(userId, merged, remote)) continue;
+        if (user?.uid !== userId || stored(ownerKey, null) !== userId) return;
+        const current = localSnapshot();
+        const next = mergeStudentProgress(current, merged, lessonIds);
+        if (!sameValue(current, next)) {
+          const savedLocal = storeSnapshot(next);
+          window.dispatchEvent(new CustomEvent('bravacode:progress-restored', {detail: savedLocal}));
+        }
+        showMessage('Progresso e rascunhos sincronizados com sua conta.');
+        return;
+      }
+      throw Error('O progresso mudou em outro dispositivo. Tente sincronizar novamente.');
     } catch (error) {
       console.warn('Falha ao sincronizar progresso BravaCode:', error);
-      showMessage('Não foi possível sincronizar agora. Seu progresso continua salvo neste navegador; confira Firestore Rules e tente novamente.', true);
+      showMessage('Não foi possível sincronizar agora. Seu progresso continua salvo neste navegador; tente novamente quando houver conexão.', true);
     } finally {
       syncPromise = null;
       render();
@@ -150,36 +201,49 @@ async function synchronize() {
   })();
   return syncPromise;
 }
-async function onAuthChange(nextUser) {
-  const previousId = user?.uid || null;
-  const wasVerified = Boolean(user?.emailVerified);
+async function onAuthChange(nextUser, event) {
+  const previousId = user?.uid;
   user = nextUser;
-  initializationError = '';
-  if (user) {
-    message = user.emailVerified ? 'Conta conectada. Preparando sincronização.' : 'Confirme o e-mail para ativar a sincronização.';
-    render();
-    if (user.emailVerified && (user.uid !== previousId || !wasVerified)) await synchronize();
-  } else {
-    message = 'Sessão encerrada. O progresso continua salvo neste navegador.';
-    render();
+  if (event === 'PASSWORD_RECOVERY') {
+    recovering = true;
+    document.querySelector('#profile-menu').open = true;
   }
+  if (event === 'SIGNED_OUT') recovering = false;
+  if (user?.emailVerified && !recovering) {
+    pendingEmail = '';
+    try { activateWorkspace(user.uid); }
+    catch { showMessage('O armazenamento local está indisponível.', true); }
+  } else if (!user && !recovering && configured && stored(ownerKey, null)) {
+    try { activateWorkspace(guest); }
+    catch { showMessage('O armazenamento local está indisponível.', true); }
+  }
+  if (previousId !== user?.uid) message = user ? 'Conta conectada.' : '';
+  render();
+  if (user?.emailVerified && !recovering && user.uid !== previousId) await synchronize();
 }
+
 async function start() {
   const state = await initializeAccount(onAuthChange);
   configured = state.configured;
-  user = state.user;
   initializationError = state.error || '';
-  if (initializationError) message = 'O acesso está indisponível. O progresso continua local neste navegador.';
-  render();
-  if (user?.emailVerified) await synchronize();
+  if (initializationError || !configured) { render(); return; }
+  if (recovering && !state.user) {
+    recovering = false;
+    message = 'O link de recuperação expirou. Solicite outro no Perfil.';
+  }
+  if (recovering) document.querySelector('#profile-menu').open = true;
+  await onAuthChange(state.user);
 }
 profile.addEventListener('click', async (event) => {
   const button = event.target.closest('button');
   if (!button) return;
-  if (button.id === 'account-mode-signin' || button.id === 'account-mode-signup') {
+  if (['account-mode-signin', 'account-mode-signup', 'account-confirmed'].includes(button.id)) {
+    const email = pendingEmail;
+    pendingEmail = '';
     mode = button.id === 'account-mode-signup' ? 'signup' : 'signin';
     message = '';
     render();
+    if (email) document.querySelector('#account-email').value = email;
     return;
   }
   if (button.id === 'account-forgot-password') {
@@ -195,17 +259,8 @@ profile.addEventListener('click', async (event) => {
   }
   if (button.id === 'account-resend-verification') {
     button.disabled = true;
-    try { await sendVerificationEmail(); showMessage('Enviamos outra confirmação para seu e-mail.'); }
+    try { await sendVerificationEmail(pendingEmail || user?.email || ""); showMessage('Enviamos outra confirmação para seu e-mail.'); }
     catch (error) { showMessage(error.message || 'Não foi possível reenviar a confirmação.', true); }
-    finally { button.disabled = false; }
-  }
-  if (button.id === 'account-refresh-verification') {
-    button.disabled = true;
-    try {
-      const refreshedUser = await refreshAccountUser();
-      await onAuthChange(refreshedUser);
-      if (!refreshedUser?.emailVerified) showMessage('O e-mail ainda não aparece como confirmado. Abra a mensagem e tente novamente.', true);
-    } catch (error) { showMessage(error.message || 'Não foi possível atualizar a confirmação.', true); }
     finally { button.disabled = false; }
   }
   if (button.id === 'account-sync-now') await synchronize();
@@ -218,6 +273,20 @@ profile.addEventListener('click', async (event) => {
 });
 profile.addEventListener('submit', async (event) => {
   const form = event.target;
+  if (form.id === 'account-reset-form') {
+    event.preventDefault();
+    const submit = form.querySelector('[type=submit]');
+    submit.disabled = true;
+    try {
+      await updatePassword(form.elements.password.value);
+      recovering = false;
+      await onAuthChange(user);
+      showMessage('Senha atualizada. Sua conta está pronta para uso.');
+      await synchronize();
+    } catch (error) { showMessage(error.message || 'Não foi possível atualizar sua senha.', true); }
+    finally { submit.disabled = false; }
+    return;
+  }
   if (form.id !== 'account-form') return;
   event.preventDefault();
   const email = form.elements.email.value;
@@ -227,17 +296,21 @@ profile.addEventListener('submit', async (event) => {
   submit.disabled = true;
   try {
     if (mode === 'signup') {
-      const result = await createStudentAccount(email, password);
-      message = result.verificationSent
-        ? 'Conta criada. Confirme seu endereço de e-mail para sincronizar o progresso.'
-        : 'Conta criada, mas não foi possível enviar a confirmação. Tente reenviá-la.';
-      if (result.verificationError) console.warn('Firebase verification email:', result.verificationError);
+      await createStudentAccount(email, password);
+      pendingEmail = email;
+      message = 'Confira o e-mail de confirmação para entrar e sincronizar o progresso.';
     } else {
-      await signInAccount(email, password);
-      message = 'Acesso confirmado.';
+      const signedIn = await signInAccount(email, password);
+      await onAuthChange(signedIn);
     }
     render();
-  } catch (error) { showMessage(error.message || 'Não foi possível concluir o acesso.', true); }
+  } catch (error) {
+    if (error.code === 'email_not_confirmed') {
+      pendingEmail = email;
+      message = 'Confirme sua caixa de entrada para entrar.';
+      render();
+    } else showMessage(error.message || 'Não foi possível concluir o acesso.', true);
+  }
   finally { submit.disabled = false; }
 });
 window.addEventListener('bravacode:local-progress-changed', (event) => {

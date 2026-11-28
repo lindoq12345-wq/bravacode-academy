@@ -1,3 +1,6 @@
+import { pythonQuizzes } from "./python-quizzes.js?v=0.4.0-pratica4";
+import { pythonTask, buildPythonCriteria } from "./python-criteria.js?v=0.4.0-pratica4";
+
 export const modules = [
   ['Python para Engenharia de Software', 40, 'Full-code'],
   ['Fundamentos de IA', 30, 'IA'],
@@ -165,8 +168,8 @@ print(criar_resumo("Bia", "Minha entrega está em atraso"))`,
         prioridade = int(valor)
         if not 1 <= prioridade <= 5:
             raise ValueError("Use um número de 1 a 5.")
-    except ValueError as erro:
-        print("Prioridade inválida:", erro)
+    except ValueError:
+        print("Prioridade inválida: use um número de 1 a 5.")
     else:
         print("Prioridade registrada:", prioridade)
 
@@ -336,11 +339,7 @@ const makeLesson=(r)=>({
  id:r[0],kind:r[1],title:r[2],intro:r[4],
  sections:[[r[3],r[5]],[ "Leitura e validação",categories[r[1]] ]],
  code:r[6],inputs:r[7],expected:r[8],practice:r[9],hints:r[10],
- questions:[
-  q("Qual conceito é o foco desta aula?",[r[3],"Uma chamada de rede obrigatória","Uma variável sem uso"],0,"O foco está indicado na explicação e aplicado no exemplo."),
-  q("Que resultado deve ser conferido ao executar?",[r[8][0],"A execução deve gerar um erro","Não deve haver saída"],0,"A saída inclui: "+r[8][0]),
-  q("Como confirmar que a prática está correta?",["Execute e compare o resultado com os critérios","Apague as verificações","Evite testar outras entradas"],0,"A execução e os critérios permitem validar o comportamento."),
- ],
+ questions:pythonQuizzes[r[0]],
  requiredProject:r[1]==="project",isFinalExam:r[1]==="exam"
 });
 const rows=[
@@ -576,4 +575,8 @@ print("Geral:", resumo["Geral"])
 print("Exame: verificações aprovadas.")`,"",["Financeiro: 1","Logística: 1","Geral: 1","Exame: verificações aprovadas."],"Implemente cancelamento, teste entrada desconhecida e valide o total.",["Classifique cada mensagem em uma função.","Compare soma das frequências com o total de mensagens."]],
 ];
 const extendedLessons=rows.map(makeLesson);
-export const lessons=[...enrichedOriginal,...extendedLessons];
+export const lessons=[...enrichedOriginal,...extendedLessons].map(lesson => ({
+  ...lesson,
+  practice: pythonTask(lesson),
+  hints: [...new Set([...buildPythonCriteria(lesson).map(item => item.hint), ...lesson.hints])].slice(0, 3),
+}));
