@@ -1,0 +1,9 @@
+node_modules/
+.github/
+.git/
+.env*
+pix.local.json
+pix-qr.png
+*.test.js
+tests/
+dev-server.mjs

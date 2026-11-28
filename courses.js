@@ -424,7 +424,7 @@ export const courseTracks = [
     ],
   },
   {
-    number: 12, title: 'Projeto final AtendeAI Universal', hours: 50, tag: 'Integração',
+    number: 12, title: 'Projeto Final Profissional', hours: 50, tag: 'Integração',
     summary: 'Integre conhecimento da formação em um protótipo educacional de atendimento com privacidade, recuperação, testes e operação documentados.',
     outcomes: ['Transformar necessidade em requisitos e critérios de aceitação.', 'Integrar fontes, API e fluxo assistido com controles.', 'Demonstrar um projeto reproduzível, testado e honesto sobre suas limitações.'],
     reading: [

@@ -1,93 +1,106 @@
 import { loadPyodide } from "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.mjs";
+import { readTerminalInput } from "./python-stdin.js?v=0.4.0-lab2";
 
-const PYODIDE_VERSION = "314.0.8";
-const PYODIDE_BASE = "https://cdn.jsdelivr.net/pyodide/v" + PYODIDE_VERSION + "/full/";
-const OUTPUT_LIMIT = 30000;
+const VERSION = "314.0.8";
+const INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v" + VERSION + "/full/";
+const OUTPUT_LIMIT = 30_000;
+const FLUSH_SIZE = 512;
+const FLUSH_INTERVAL = 60;
+let runtimePromise;
+let running = false;
 
-let pyodidePromise;
-let pyodide;
-let inputLines = [];
-let outputCharacters = 0;
-let outputWasTruncated = false;
-let activeRunId;
-
-function emit(stream, value) {
-  const text = String(value);
-  if (!text) return;
-
-  const remaining = OUTPUT_LIMIT - outputCharacters;
-  if (remaining > 0) {
+function createOutput(send) {
+  let pending = "";
+  let length = 0;
+  let truncated = false;
+  let lastFlush = -Infinity;
+  function flush() {
+    if (!pending) return;
+    send("output", { text: pending });
+    pending = "";
+    lastFlush = performance.now();
+  }
+  function append(value) {
+    const text = String(value);
+    const remaining = OUTPUT_LIMIT - length;
     const part = text.slice(0, remaining);
-    outputCharacters += part.length;
-    self.postMessage({ type: "output", stream, text: part, runId: activeRunId });
+    pending += part;
+    length += part.length;
+    if (text.length > remaining && !truncated) {
+      truncated = true;
+      pending += "\n[Saída limitada a 30.000 caracteres.]\n";
+    }
+    if (pending.length >= FLUSH_SIZE || performance.now() - lastFlush >= FLUSH_INTERVAL) flush();
   }
-
-  if (text.length > remaining && !outputWasTruncated) {
-    outputWasTruncated = true;
-    self.postMessage({
-      type: "output",
-      stream: "notice",
-      text: "\n[Saída limitada a 30.000 caracteres.]\n",
-      runId: activeRunId,
-    });
-  }
-}
-
-async function getPyodide() {
-  if (!pyodidePromise) {
-    pyodidePromise = loadPyodide({ indexURL: PYODIDE_BASE });
-  }
-  pyodide = await pyodidePromise;
-  return pyodide;
+  return { append, flush };
 }
 
 function displayResult(value) {
   if (value === undefined || value === null) return "";
-  if (typeof value === "object" && typeof value.toJs === "function") {
-    try {
-      const converted = value.toJs({ dict_converter: Object.fromEntries });
-      const json = JSON.stringify(converted, null, 2);
-      if (json !== undefined) return json;
-    } catch {
-      // Some Python objects cannot be converted to plain JavaScript values.
-    }
-    try {
-      return value.toString();
-    } catch {
-      return "<resultado Python>";
-    }
+  try {
+    return String(value);
+  } catch {
+    return "<resultado Python>";
   }
-  return String(value);
 }
 
-self.addEventListener("message", async (event) => {
-  const message = event.data || {};
-  if (message.type !== "run") return;
-
-  activeRunId = message.runId;
-  outputCharacters = 0;
-  outputWasTruncated = false;
-
+async function run(message) {
+  running = true;
+  const send = (type, data = {}) => self.postMessage({ type, runId: message.runId, ...data });
+  const output = createOutput(send);
+  let namespace;
   try {
-    self.postMessage({ type: "loading", runId: activeRunId });
-    const runtime = await getPyodide();
-    inputLines = Array.isArray(message.inputs) ? message.inputs.map(String) : [];
-    runtime.setStdin({ stdin: () => inputLines.length ? inputLines.shift() : null });
-    runtime.setStdout({ batched: (text) => emit("stdout", String(text) + "\n") });
-    runtime.setStderr({ batched: (text) => emit("stderr", String(text) + "\n") });
+    send("loading");
+    // The educational exercises are Python-only. The JS bridge receives no browser APIs.
+    runtimePromise ??= loadPyodide({ indexURL: INDEX_URL, jsglobals: Object.create(null) });
+    const runtime = await runtimePromise;
+    const lines = Array.isArray(message.inputs) ? message.inputs.map(String) : [];
+    let nextLine = 0;
+    const stdin = () => {
+      if (nextLine < lines.length) return lines[nextLine++];
+      if (!message.inputBuffer) return null;
+      return readTerminalInput(message.inputBuffer, () => {
+        output.flush();
+        send("input");
+      });
+    };
 
-    self.postMessage({ type: "ready", version: PYODIDE_VERSION, runId: activeRunId });
-    const result = await runtime.runPythonAsync(String(message.code || ""));
-    const display = displayResult(result);
-    if (display) emit("stdout", display + "\n");
-    if (result && typeof result.destroy === "function") result.destroy();
-    self.postMessage({ type: "done", runId: activeRunId });
-  } catch (error) {
-    self.postMessage({
-      type: "error",
-      message: error && error.message ? error.message : String(error),
-      runId: activeRunId,
+    runtime.setStdin({ stdin });
+    runtime.setStdout({ batched: text => output.append(String(text) + "\n") });
+    runtime.setStderr({ batched: text => output.append(String(text) + "\n") });
+    namespace = runtime.runPython("dict(__name__='__main__')");
+    send("ready", { version: VERSION });
+    const result = await runtime.runPythonAsync(String(message.code ?? ""), { globals: namespace });
+    try {
+      const display = displayResult(result);
+      if (display) output.append(display + "\n");
+    } finally {
+      result?.destroy?.();
+    }
+    output.flush();
+
+    // The curriculum checks cannot ask for input or change the visible output.
+    runtime.setStdin({ stdin: () => null });
+    runtime.setStdout({ batched() {} });
+    runtime.setStderr({ batched() {} });
+    const checks = (message.expressions ?? []).map(expression => {
+      try {
+        return runtime.runPython("bool(" + expression + ")", { globals: namespace }) === true;
+      } catch {
+        return false;
+      }
     });
-    self.postMessage({ type: "done", runId: activeRunId });
+    send("checks", { checks });
+  } catch (error) {
+    output.flush();
+    send("error", { message: String(error?.message ?? error).slice(0, OUTPUT_LIMIT) });
+  } finally {
+    namespace?.destroy();
+    send("done");
+    running = false;
   }
+}
+
+self.addEventListener("message", ({ data }) => {
+  if (data?.type === "run" && !running) void run(data);
 });

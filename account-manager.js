@@ -1,6 +1,6 @@
 import { initializeAccount, createStudentAccount, signInAccount, sendVerificationEmail, refreshAccountUser, sendPasswordReset, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-hands-on2';
-import { lessons } from './data.js?v=0.4.0-r6';
-import { courseLessons } from './courses.js?v=0.4.0-hands-on2';
+import { lessons } from './data.js?v=0.4.0-lab2';
+import { courseLessons } from './courses.js?v=0.4.0-lab2';
 import { validProgress } from './logic.js?v=0.4.0-r6';
 import { mergeStudentProgress } from './sync-utils.js?v=0.4.0-hands-on2';
 

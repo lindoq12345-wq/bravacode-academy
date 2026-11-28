@@ -4,11 +4,9 @@ Plataforma educacional gratuita com interface parcialmente localizada em portugu
 
 ## Executar localmente no Windows
 
-Na pasta do projeto, inicie um servidor estático:
+Com Node.js 22 ou mais recente, execute `npm start` na pasta do projeto e abra [BravaCode local](http://127.0.0.1:3001/). O servidor estático ativa os cabeçalhos exigidos para responder ao `input()` durante a execução. Sem esses cabeçalhos, preencha as respostas antes de executar.
 
-    python -m http.server 3001 --bind 127.0.0.1
-
-Acesse http://127.0.0.1:3001. Não abra index.html diretamente: o navegador precisa servir os módulos JavaScript e o Web Worker por HTTP. O projeto não exige npm install.
+Para escolher outra porta no PowerShell, use `$env:BRAVACODE_PORT=3002` antes de `npm start`. O aplicativo não exige `npm install`. A primeira execução do Python e o editor avançado precisam de internet para carregar as dependências.
 
 ## Currículo
 
@@ -18,35 +16,37 @@ As aulas preservam os identificadores das dez lições anteriores. Cada aula de 
 
 ## Cursos complementares
 
-O catálogo inclui Fundamentos de IA, LLMs e prompts, IA local com Ollama, RAG e bancos vetoriais, agentes autônomos, arquitetura multiagente, automação multiplataforma, APIs e MCP, segurança e testes, LLMOps e publicação, e o projeto final AtendeAI Universal. As unidades apresentam conceitos em texto original, atividade guiada, dicas sob demanda e avaliação automática. Cada uma das 55 unidades complementares agora inclui um laboratório mão na massa: análise de cenários, construção de artefatos, ordenação de etapas ou cálculo aplicado. O aluno recebe feedback por item, pode salvar o rascunho automaticamente e precisa verificar a prática e passar no questionário; projetos também pedem conferência dos critérios. Os verificadores de texto checam critérios observáveis, como estrutura JSON, termos do enunciado e tamanho mínimo, então o aluno também deve revisar a qualidade do próprio raciocínio. Leituras opcionais mostram título, autores e disponibilidade: livros gratuitos e documentação oficial aparecem junto a obras comerciais, sem condicionar o curso à compra.
+O catálogo inclui Fundamentos de IA, LLMs e prompts, IA local com Ollama, RAG e bancos vetoriais, agentes autônomos, arquitetura multiagente, automação multiplataforma, APIs e MCP, segurança e testes, LLMOps e publicação, e o Projeto Final Profissional. As unidades apresentam conceitos em texto original, atividade guiada, dicas sob demanda e avaliação automática. Cada uma das 55 unidades complementares agora inclui um laboratório mão na massa: análise de cenários, construção de artefatos, ordenação de etapas ou cálculo aplicado. O aluno recebe feedback por item, pode salvar o rascunho automaticamente e precisa verificar a prática e passar no questionário; projetos também pedem conferência dos critérios. Os verificadores de texto checam critérios observáveis, como estrutura JSON, termos do enunciado e tamanho mínimo, então o aluno também deve revisar a qualidade do próprio raciocínio. Leituras opcionais mostram título, autores e disponibilidade: livros gratuitos e documentação oficial aparecem junto a obras comerciais, sem condicionar o curso à compra.
 
 As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante BravaCode para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento informa que não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. O conteúdo serve como formação introdutória e prática; tecnologias, versões e serviços devem ser conferidos nas respectivas documentações antes de uma publicação real.
 
 ## Laboratório Python
 
-O ambiente executa Python real por meio do Pyodide 314.0.8, fixado no projeto e carregado em Web Worker. O editor usa CodeMirror 5.65.21, com modo Python, destaque de sintaxe e números de linha; se a CDN do editor não estiver disponível, a edição continua acessível por uma área de texto simples. A primeira execução requer conexão à internet para baixar o runtime Pyodide. Código e arquivos ficam no ambiente virtual do navegador, sem acesso aos arquivos do computador.
+O Pyodide 314.0.8 executa Python real em um Worker dedicado. Cada execução recebe variáveis novas. O editor CodeMirror 5.65.21 oferece numeração, destaque de sintaxe e sugestões por Ctrl+Espaço. Se o editor avançado estiver indisponível, a área de texto continua funcional.
 
-O laboratório oferece executar, verificar critérios individualmente, reiniciar o código, interromper a execução, reiniciar o runtime, avançar após concluir, dicas, salvamento automático e atalhos de teclado. Ctrl+Enter executa; Ctrl+Shift+Enter verifica.
+Ctrl+Enter executa e Ctrl+Shift+Enter verifica. O terminal aceita respostas interativas para `input()` quando o navegador permite memória compartilhada. O aluno também pode preparar uma resposta por linha, baixar o rascunho em `.py`, pedir dicas e reiniciar o código ou o ambiente.
 
-O tema claro e o escuro usam paletas próprias para a marca, botões com contraste explícito e estados de foco visíveis. A conclusão de uma unidade mostra uma comemoração breve com confetes; a animação respeita prefers-reduced-motion.
+Os critérios verificam valores, funções e saídas de programas Python. Cinco projetos e o exame final trazem código inicial para completar e um exemplo de referência separado. O laboratório limita a saída a 30.000 caracteres e interrompe uma execução após 12 segundos fora da espera por entrada. O editor salva os rascunhos no navegador. Use dados fictícios.
 
-## Testes e verificação desta versão
+Materiais gratuitos: [guia de revisão de Python](./GUIA-PYTHON.md), [oficina de engenharia web](./GUIA-ENGENHARIA-WEB.md) e [oficina de automação e IA local](./GUIA-AUTOMACAO.md).
 
-Com Node.js instalado, execute:
+## Testes e verificação
 
-    npm test
+- `npm test` roda a suíte JavaScript usando o Node.js.
+- `npm run test:python` executa as 40 soluções de referência e os critérios no Python 3, verifica saídas fabricadas e reprova os seis códigos iniciais incompletos.
+- O GitHub Actions está configurado para rodar ambas as suítes quando a revisão for publicada no repositório.
 
-A suíte usa o test runner nativo do Node e não requer dependências instaladas. Os 22 testes validam módulos, cargas horárias, aulas, questionários, os 55 laboratórios, sincronização preparada, idiomas e desbloqueio de certificados; todos passaram. Os 15 arquivos JavaScript passaram em `node --check`; manifesto e ícones foram validados e o servidor local respondeu HTTP 200. A navegação e os estados de idioma foram conferidos no navegador em desktop e em viewport móvel. As 40 amostras Python haviam sido executadas com Pyodide na validação anterior. A impressão de um curso realmente concluído ainda aguarda teste; a sincronização Firebase segue dependente de configuração.
+A auditoria local também verifica o Worker real no navegador. Consulte o relatório de validação desta revisão para resultados e limites.
 
 ## Progresso, contas e sincronização
 
 Sem uma conta configurada, o progresso e os rascunhos ficam neste navegador; limpar os dados do site, perder o aparelho ou mudar de máquina pode impedir a recuperação desses dados. O projeto inclui cadastro e login por e-mail e senha, recuperação de senha e sincronização de aulas concluídas e rascunhos via Firebase Authentication e Cloud Firestore. Esse acesso fica desativado até conectar um projeto Firebase e aplicar as regras de segurança fornecidas. O serviço não solicita nem usa a senha da caixa de e-mail: cada aluno cria uma senha exclusiva da BravaCode.
 
-Com backend configurado e o site acessível pela internet, o aluno poderá entrar de outros dispositivos e retomar de onde parou. O endereço local 127.0.0.1:3001 só funciona no próprio computador. Esta versão não foi publicada externamente.
+Com backend configurado e o site acessível pela internet, o aluno poderá entrar de outros dispositivos e retomar de onde parou. O endereço local 127.0.0.1:3001 só funciona no próprio computador. A revisão local atual aguarda publicação.
 
-Verificação pública de certificados, perfil público, fórum, professor com IA, apostilas e videoaulas continuam planejados. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Apoie” permite apoio voluntário via Pix por chave de e-mail, com valores sugeridos e campo para qualquer valor. A contribuição não é cobrança e não libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
+Verificação pública de certificados, perfil público, fórum, professor com IA, apostilas e videoaulas seguem no roteiro. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Apoie” aceita uma chave Pix configurável, com valores sugeridos e campo para outro valor. A contribuição não é cobrança e não libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
 
-## Ativar conta por e-mail
+## Ativar conta Firebase
 
 O Firebase oferece o plano Spark sem custo, sem exigir configuração de cobrança para começar. O uso é limitado por cotas; entre as cotas publicadas do Firestore no plano gratuito estão 1 GiB armazenado, 50 mil leituras/dia, 20 mil gravações/dia, 20 mil exclusões/dia e 10 GiB/mês de tráfego de saída. Ao atingir uma cota, o produto pode deixar de atender solicitações até a próxima janela de cota. O Firebase Authentication também limita o envio de e-mails no plano gratuito (por exemplo, 1.000 confirmações e 150 redefinições de senha por dia). Os limites e preços podem mudar; confira as páginas oficiais antes de abrir o cadastro ao público: [planos Firebase](https://firebase.google.com/pricing), [preços do Firestore](https://firebase.google.com/docs/firestore/pricing), [limites de autenticação](https://firebase.google.com/docs/auth/limits) e [planos de cobrança](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans).
 
@@ -59,26 +59,22 @@ Para ativar a sincronização:
 5. Em `config.js`, preencha `apiKey`, `authDomain`, `projectId` e `appId` com a configuração do aplicativo Web. Essa configuração é pública para o navegador; nunca use chave de conta de serviço ou credenciais Admin no site.
 6. Recarregue a aplicação e teste criação de conta, confirmação, login, recuperação de senha e sincronização em outro navegador/dispositivo.
 
-A senha digitada é exclusiva da conta BravaCode, não a senha do provedor de e-mail. O app usa Firebase JavaScript SDK 13.4.0 por módulos CDN oficiais. O progresso local existente é combinado com o da conta: aulas concluídas são preservadas e rascunhos são mesclados pela data de edição. Depois de confirmar o e-mail, use “Já confirmei meu e-mail” para atualizar o estado da conta. A conta sincroniza dados enquanto houver conexão; login em outro dispositivo também exige que o site e o Firebase estejam online. O endereço local 127.0.0.1:3001 só funciona no próprio computador. Esta versão não foi publicada externamente.
+A senha digitada é exclusiva da conta BravaCode, não a senha do provedor de e-mail. O app usa Firebase JavaScript SDK 13.4.0 por módulos CDN oficiais. O progresso local existente é combinado com o da conta: aulas concluídas são preservadas e rascunhos são mesclados pela data de edição. Depois de confirmar o e-mail, use “Já confirmei meu e-mail” para atualizar o estado da conta. A conta sincroniza dados enquanto houver conexão; login em outro dispositivo também exige que o site e o Firebase estejam online. O endereço local 127.0.0.1:3001 só funciona no próprio computador. A revisão local atual aguarda publicação.
 
 A integração e as regras estão preparadas, mas aguardam um projeto Firebase e sua configuração pública em `config.js`; por isso o cadastro e a sincronização ainda não foram testados de ponta a ponta. Até lá, os dados permanecem somente neste navegador e podem ser perdidos junto com o aparelho ou armazenamento local.
-## Referências e licenças
+## Licenças
 
-A organização pedagógica das práticas considera padrões públicos de aprendizagem gradual: explicação curta, atividade guiada, feedback verificável e projeto aplicado. As referências foram estudadas para inspiração metodológica; exemplos, dados, textos e exercícios deste projeto são originais e não reproduzem aulas ou desafios dessas plataformas.
+O código original da BravaCode Academy segue a [licença MIT](./LICENSE). O material didático original segue a [licença CC BY 4.0](./LICENSE-CONTENT.md). A marca e a identidade visual mantêm seus próprios direitos.
 
-- [freeCodeCamp — desafios de programação](https://contribute.freecodecamp.org/how-to-work-on-coding-challenges/)
-- [Codecademy — cursos interativos](https://www.codecademy.com/learn/how-to-code)
-- [Google — exercícios práticos de Machine Learning](https://developers.google.com/machine-learning/crash-course/exercises?hl=pt-BR)
-- Referências institucionais do freeCodeCamp:
+| Dependência | Licença | Uso |
+| --- | --- | --- |
+| [CodeMirror 5](https://codemirror.net/5/) | MIT | Editor e autocompletar |
+| [Pyodide](https://github.com/pyodide/pyodide/blob/main/LICENSE) | MPL 2.0 | Execução Python no navegador |
+| [Firebase JS SDK](https://github.com/firebase/firebase-js-sdk/blob/main/LICENSE) | Apache 2.0 | Conta e sincronização opcionais |
 
-- https://www.freecodecamp.org/
-- https://www.freecodecamp.org/learn/
-- https://github.com/freeCodeCamp/freeCodeCamp
-- https://contribute.freecodecamp.org/getting-started/
+Os arquivos de terceiros são carregados das origens indicadas pelo projeto. Preserve as licenças e os avisos aplicáveis se redistribuir dependências ou o runtime.
 
-O repositório do freeCodeCamp publica seu software sob BSD-3-Clause, enquanto seu currículo e materiais didáticos têm proteção autoral separada. A BravaCode Academy usa identidade própria e conteúdo e implementação originais; nenhum código, material didático, logotipo ou marca do freeCodeCamp foi copiado. Qualquer reutilização futura de código BSD deverá manter os avisos de copyright, condições e isenção de responsabilidade exigidos pela licença: https://github.com/freeCodeCamp/freeCodeCamp/blob/main/LICENSE.md.
-
-O editor CodeMirror 5 é distribuído sob MIT: https://codemirror.net/5/. Pyodide é distribuído sob Mozilla Public License 2.0: https://pyodide.org/en/stable/project/legal.html. Suas licenças e avisos permanecem nos projetos de origem e devem acompanhar redistribuições dos respectivos artefatos.
+Veja [contribuição](./CONTRIBUTING.md), [arquitetura](./ARCHITECTURE.md), [segurança](./SECURITY.md), [privacidade](./PRIVACIDADE.md) e [roteiro](./ROADMAP.md).
 
 ## Idiomas e aplicativo instalável
 
@@ -90,10 +86,12 @@ Para publicar sem custo de hospedagem estática, Cloudflare Pages oferece plano 
 
 Uma PWA é instalada pelo navegador e não aparece automaticamente na Google Play ou App Store. Publicação em loja exige empacotamento e cadastro próprio; a Apple informa taxa anual de US$ 99 para o Apple Developer Program e o Google informa taxa única de US$ 25 para distribuição ampla na Play Console.
 
+## Configurar apoio voluntário
+
+Copie `pix.example.json` como `pix.local.json` e informe a chave destinada à divulgação e o nome do recebedor. Para exibir um QR, gere um QR estático de valor livre no aplicativo da instituição recebedora, confirme o conteúdo e use `pix-qr.png` junto de `"qrImage": true`. Veja as [orientações do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca).
+
+Esses dois arquivos ficam fora do Git e do envio pelo CLI da Vercel. Habilite a configuração em um ambiente público só se esses dados forem destinados à divulgação. O navegador precisa receber os dados para apresentar a chave e o QR.
+
 ## Publicação
 
-Esta versão segue sem publicação externa nesta tarefa. Configure uma conta e revise domínio, idioma, suporte, Firebase e políticas da plataforma antes de divulgar o endereço público. Não houve deploy Vercel ou Cloudflare.
-
-
-
-
+A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A revisão local foi preparada para hospedagem estática. Veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.

@@ -4,6 +4,16 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Revisão local de 2026-11-28
+
+- Terminal interativo para input(), respostas preparadas, autocompletar, download do código e limite automático de execução.
+- Testes Python para as 40 aulas, códigos iniciais para os cinco projetos e exame final, com exemplos preservados.
+- Guias gratuitos, documentação aberta, licenças MIT e CC BY 4.0 e fluxo de testes no GitHub Actions.
+- Configuração Pix fora do Git, com suporte a QR fornecido pela instituição recebedora e sugestões de R$ 5, R$ 10, R$ 20 e R$ 50.
+- Servidor local com cabeçalhos para o terminal, ajustes no cache PWA e proteção adicional no Worker.
+- IDs de aulas e chaves de progresso e rascunhos preservados.
+- Verificação local concluída com 24 testes JavaScript, 40 soluções aprovadas em CPython e Pyodide, entrada interativa no Edge, abertura offline do shell e certificado de teste em uma página.
+
 ### Adicionado
 - Apoio voluntário Pix configurado com chave por e-mail, valores sugeridos de R$ 10, R$ 20, R$ 30 e R$ 50, campo para outro valor e confirmação do recebedor.
 - 55 laboratórios interativos originais nas unidades complementares, com cenários, folhas de trabalho, sequenciamento, cálculos, feedback individual e salvamento automático dos rascunhos.

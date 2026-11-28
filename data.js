@@ -10,7 +10,7 @@ export const modules = [
   ['APIs e MCP', 40, 'Full-code'],
   ['Segurança e testes', 30, 'Full-code'],
   ['LLMOps e publicação', 30, 'Full-code / Low-code'],
-  ['Projeto final AtendeAI Universal', 50, 'Integração'],
+  ['Projeto Final Profissional', 50, 'Integração'],
 ];
 
 const q = (prompt, options, answer, why) => ({ q: prompt, o: options, a: answer, why });

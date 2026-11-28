@@ -2,6 +2,8 @@ node_modules/
 .env
 .env.*
 !.env.example
+pix.local.json
+pix-qr.png
 .vercel/
 .firebase/
 firebase-debug.log

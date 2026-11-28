@@ -1,0 +1,10 @@
+name: Propor uma melhoria
+description: Sugira uma aula, tradução ou melhoria no site.
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+      description: Indique quem se beneficiaria, o objetivo e uma forma de verificar a melhoria.
+    validations:
+      required: true

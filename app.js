@@ -1,11 +1,15 @@
-import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-r6';
-import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-hands-on2';
-import { pix, pixSuggestedAmounts } from './config.js?v=0.4.0-pix1';
-import { score, validProgress, evaluateOutput } from './logic.js?v=0.4.0-r6';
+import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-lab2';
+import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-lab2';
+import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-lab2';
+import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-hands-on2';
-import './account-manager.js?v=0.4.0-hands-on2';
+import './account-manager.js?v=0.4.0-lab2';
 import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.0-intl5';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
+
+import { attachPythonLab } from './python-lab.js?v=0.4.0-lab2';
+import { buildPythonCriteria } from './python-criteria.js?v=0.4.0-lab2';
+import { getPythonStarter } from './python-projects.js?v=0.4.0-lab2';
 
 const main=document.querySelector('#main'), esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -15,10 +19,10 @@ const practiceKey=(id)=>'bravacode.course.'+id+'.practice';
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));const match=/^bravacode\.python\.(python-\d{2})\.(code|inputs)$/.exec(k);if(match)localStorage.setItem(key(match[1],'updatedAt'),JSON.stringify(new Date().toISOString()));if(k==='bravacode.progress'||match)window.dispatchEvent(new CustomEvent('bravacode:local-progress-changed',{detail:{urgent:k==='bravacode.progress'}}));return true}catch{return false}};
 const key=(id,field)=>'bravacode.python.'+id+'.'+field;
 let done=validProgress(read('bravacode.progress',[]),allLessonIds),theme=read('bravacode.theme','dark')==='light'?'light':'dark';
-let worker=null,busy=false,sequence=0,activeRun=0,activeLesson=null,lessonKeyHandler=null,outputText='',lastOutput=null,runError=false,verified=false,quizPassed=false,activityPassed=false,hintsShown=0,editor=null,cmPromise=null,certificateCandidateName='';
+let pythonLab,activeLesson=null,verified=false,quizPassed=false,activityPassed=false,hintsShown=0,certificateCandidateName='';
 
 const themeButton=document.querySelector('#theme');
-function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0b1420':'#f3f6f5');if(editor)editor.setOption('theme',theme==='dark'?'material-darker':'default')}
+function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0b1420':'#f3f6f5');pythonLab?.setTheme(theme)}
 setTheme();
 function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});const search=document.querySelector('#site-search');search.placeholder=tr('search');search.setAttribute('aria-label',tr('search'));document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
@@ -53,11 +57,16 @@ function catalogMarkup(){
 }
 function homeMarkup(){
  const direction=directionForLocale(locale);
- return `<section class="home-intro localized-home" lang="${locale}" dir="${direction}"><p class="eyebrow">${esc(tr('heroEyebrow'))}</p><h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1><p>${esc(tr('heroDescription'))}</p><div class="action-row"><a class="button" href="#modulo-1">${esc(tr('startPython'))}</a><a class="text-button" href="#cursos">${esc(tr('exploreCourses'))}</a></div><div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>12</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div></section>${progressMarkup()}<section class="home-course localized-home" lang="${locale}" dir="${direction}"><div><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h2>${esc(tr('courseTitle'))}</h2><p>${esc(tr('courseDescription'))}</p></div><a class="button" href="#cursos">${esc(tr('courseButton'))}</a></section><section class="future-strip localized-home" lang="${locale}" dir="${direction}"><h2>${esc(tr('futureTitle'))}</h2><p>${esc(tr('futureDescription'))}</p></section>`;
+ return `<section class="home-intro localized-home" lang="${locale}" dir="${direction}"><p class="eyebrow">${esc(tr('heroEyebrow'))}</p><h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>${locale==='pt-BR'?'<p class="brand-motto">Conhecimento livre. Futuro sem limites.</p>':''}<p>${esc(tr('heroDescription'))}</p><div class="action-row"><a class="button" href="#modulo-1">${esc(tr('startPython'))}</a><a class="text-button" href="#cursos">${esc(tr('exploreCourses'))}</a></div><div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>12</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div></section>${progressMarkup()}<section class="home-course localized-home" lang="${locale}" dir="${direction}"><div><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h2>${esc(tr('courseTitle'))}</h2><p>${esc(tr('courseDescription'))}</p></div><a class="button" href="#cursos">${esc(tr('courseButton'))}</a></section><section class="future-strip localized-home" lang="${locale}" dir="${direction}"><h2>${esc(tr('futureTitle'))}</h2><p>${esc(tr('futureDescription'))}</p></section>`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;
- return `<a class="back-link" href="#cursos">← Catálogo de cursos</a><p class="eyebrow">MÓDULO ${String(track.number).padStart(2,'0')} · ${track.hours} HORAS PLANEJADAS</p><h1>${esc(track.title)}</h1><p class="lesson-lead">${esc(track.summary)}</p><p class="muted">${finished} de ${track.units.length} unidades concluídas · ${track.units.filter(item=>item.requiredProject).length} projeto obrigatório</p><ul class="outcome-list">${track.outcomes.map(item=>`<li>${esc(item)}</li>`).join('')}</ul><section class="lesson-group"><h2>Unidades do curso</h2><ul class="lesson-list">${track.units.map((item,index)=>lessonLink({...item,unitNumber:index+1,moduleNumber:track.number},index)).join('')}</ul></section>${readingMarkup(track.reading)}<p><a class="button" href="#${track.units.find(item=>!done.includes(item.id))?.id||track.units[0].id}">${finished===track.units.length?'Revisar curso':'Continuar curso →'}</a></p>`;
+ const guide=track.number===8
+  ? '<a class="text-button" href="./GUIA-AUTOMACAO.md" download>Baixar oficina de automação e IA local</a>'
+  : [9,10].includes(track.number)
+   ? '<a class="text-button" href="./GUIA-ENGENHARIA-WEB.md" download>Baixar oficina de engenharia web</a>'
+   : '';
+ return `<a class="back-link" href="#cursos">← Catálogo de cursos</a><p class="eyebrow">MÓDULO ${String(track.number).padStart(2,'0')} · ${track.hours} HORAS PLANEJADAS</p><h1>${esc(track.title)}</h1><p class="lesson-lead">${esc(track.summary)}</p><p class="muted">${finished} de ${track.units.length} unidades concluídas · ${track.units.filter(item=>item.requiredProject).length} projeto obrigatório</p><ul class="outcome-list">${track.outcomes.map(item=>`<li>${esc(item)}</li>`).join('')}</ul><section class="lesson-group"><h2>Unidades do curso</h2><ul class="lesson-list">${track.units.map((item,index)=>lessonLink({...item,unitNumber:index+1,moduleNumber:track.number},index)).join('')}</ul></section>${readingMarkup(track.reading)}<p><a class="button" href="#${track.units.find(item=>!done.includes(item.id))?.id||track.units[0].id}">${finished===track.units.length?'Revisar curso':'Continuar curso →'}</a> ${guide}</p>`;
 }
 function savedPractice(id){
  const state=read(practiceKey(id),{});
@@ -142,49 +151,7 @@ function renderCourseLesson(lesson){
  document.querySelector('#next-course-unit').addEventListener('click',event=>{if(!done.includes(lesson.id)){event.preventDefault();document.querySelector('#course-unit-status').textContent=lesson.requiredProject?'Conclua o questionário e confira os critérios do projeto antes de avançar.':'Aprove o questionário para avançar.'}});
 }
 function moduleLessons(){
- return `<a class="back-link" href="#cursos">← Catálogo</a><p class="eyebrow">MÓDULO 01 · 40 HORAS</p><h1>Python para Engenharia de Software</h1><p>40 aulas com teoria, oficinas, laboratórios, revisões, cinco projetos obrigatórios e exame final.</p>${progressMarkup()}${pythonGroups()}`;
-}
-function loadCodeMirror(){
- if(window.CodeMirror)return Promise.resolve(true);
- if(cmPromise)return cmPromise;
- cmPromise=new Promise(resolve=>{
-  const add=(tag,attrs)=>{const e=document.createElement(tag);Object.assign(e,attrs);document.head.append(e);return e};
-  add('link',{rel:'stylesheet',href:'https://cdn.jsdelivr.net/npm/codemirror@5.65.21/lib/codemirror.min.css'});
-  add('link',{rel:'stylesheet',href:'https://cdn.jsdelivr.net/npm/codemirror@5.65.21/theme/material-darker.min.css'});
-  const core=add('script',{src:'https://cdn.jsdelivr.net/npm/codemirror@5.65.21/lib/codemirror.min.js'});
-  core.onload=()=>{const mode=add('script',{src:'https://cdn.jsdelivr.net/npm/codemirror@5.65.21/mode/python/python.min.js'});mode.onload=()=>resolve(true);mode.onerror=()=>resolve(false)};
-  core.onerror=()=>resolve(false);
- });
- return cmPromise;
-}
-function finishRun(runId){
- if(runId!==activeRun)return;
- busy=false;lastOutput=outputText;
- const run=document.querySelector('#run-python'),stop=document.querySelector('#stop-python'),verify=document.querySelector('#verify-python');
- if(run)run.disabled=false;if(stop)stop.hidden=true;if(verify)verify.disabled=false;
- const status=document.querySelector('#python-status');
- if(status&&!runError)status.textContent='Execução concluída. As variáveis continuam no ambiente ativo.';
-}
-function discardWorker(){
- if(worker){worker.terminate();worker=null}
- busy=false;activeRun=++sequence;
- const run=document.querySelector('#run-python'),stop=document.querySelector('#stop-python');
- if(run)run.disabled=false;if(stop)stop.hidden=true;
-}
-function ensureWorker(){
- if(worker)return worker;
- worker=new Worker(new URL('./python-worker.js?v=0.4.0-r6',import.meta.url),{type:'module'});
- worker.addEventListener('message',({data})=>{
-  if(data.runId!==activeRun)return;
-  const out=document.querySelector('#python-output'),status=document.querySelector('#python-status');
-  if(data.type==='loading')status.textContent='Carregando Pyodide 314.0.8. A primeira execução pode levar alguns minutos.';
-  else if(data.type==='ready')status.textContent='Pyodide '+data.version+' pronto. Python executando em Worker.';
-  else if(data.type==='output'){outputText+=data.text;out.textContent+=data.text;out.scrollTop=out.scrollHeight}
-  else if(data.type==='error'){runError=true;outputText+='\nErro Python:\n'+data.message+'\n';out.textContent+='\nErro Python:\n'+data.message+'\n';status.textContent='A execução terminou com erro. Corrija o código e tente novamente.'}
-  else if(data.type==='done')finishRun(data.runId);
- });
- worker.addEventListener('error',event=>{if(!busy)return;discardWorker();const status=document.querySelector('#python-status');if(status)status.textContent='Falha ao iniciar o Worker: '+(event.message||'erro de carregamento')});
- return worker;
+ return `<a class="back-link" href="#cursos">← Catálogo</a><p class="eyebrow">MÓDULO 01 · 40 HORAS</p><h1>Python para Engenharia de Software</h1><p>40 aulas com teoria, oficinas, laboratórios, revisões, cinco projetos obrigatórios e exame final.</p>${progressMarkup()}<p><a class="text-button" href="./GUIA-PYTHON.md" download>Baixar guia de revisão de Python</a></p>${pythonGroups()}`;
 }
 function updateNext(lesson){
  const button=document.querySelector('#next-lesson');if(!button)return;
@@ -196,46 +163,44 @@ function completeIfReady(lesson){
  updateNext(lesson);
 }
 function renderLesson(lesson){
- activeLesson=lesson.id;outputText='';lastOutput=null;runError=false;verified=false;quizPassed=false;hintsShown=0;editor=null;
+ activeLesson=lesson.id;verified=false;quizPassed=false;hintsShown=0;
  const index=lessons.indexOf(lesson),next=lessons[index+1],[kindLabel]=lessonKinds[lesson.kind];
- const code=read(key(lesson.id,'code'),lesson.code),inputs=read(key(lesson.id,'inputs'),lesson.inputs||'');
- const checks=lesson.expected.map(text=>`<li class="check-row"><span class="check-icon">○</span>${esc(text)}</li>`).join('');
+ const starter=getPythonStarter(lesson),criteria=buildPythonCriteria(lesson);
+ const code=read(key(lesson.id,'code'),starter),inputs=read(key(lesson.id,'inputs'),lesson.inputs||'');
+ const checks=criteria.map(item=>`<li class="check-row"><span class="check-icon" aria-hidden="true">○</span><span>${esc(item.label)}</span><span class="check-state"></span></li>`).join('');
  main.innerHTML=`<div class="lesson-topline"><a class="back-link" href="#modulo-1">← Aulas de Python</a><span>${done.includes(lesson.id)?'✓ Concluída':esc(kindLabel)}</span></div><div class="lesson-layout"><article class="lesson-instructions">
- <p class="eyebrow">PYTHON · AULA ${String(index+1).padStart(2,'0')} DE 40 · 1H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p>
+ <p class="eyebrow">PYTHON · AULA ${String(index+1).padStart(2,'0')} DE 40 · 1H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p><button id="jump-python" class="quiet-button python-workspace-link" type="button">Ir ao laboratório ↓</button>
  ${lesson.sections.map(([heading,text])=>`<section class="lesson-section"><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')}
- <section class="practice-block"><p class="eyebrow">SUA VEZ</p><h2>Prática</h2><p>${esc(lesson.practice)}</p></section>
+ <section class="practice-block"><p class="eyebrow">SUA VEZ</p><h2>Prática</h2><p>${esc(lesson.practice)}</p>${starter===lesson.code?"":`<p class="muted">Use o código inicial para implementar a solução. Confira a amostra depois de tentar.</p><details class="python-example"><summary>Ver exemplo de referência</summary><pre><code>${esc(lesson.code)}</code></pre></details>`}</section>
  <section class="hint-block"><h2>Dicas progressivas</h2><div id="hint-content"><p class="muted">As dicas aparecem uma de cada vez.</p></div><button id="hint-next" type="button" class="quiet-button">Mostrar dica</button></section>
  <section class="quiz-block"><p class="eyebrow">AVALIAÇÃO</p><h2>Confira o que aprendeu</h2><p class="muted">${lesson.questions.length} questões com feedback individual.</p><form id="quiz-form">
  ${lesson.questions.map((q,qi)=>`<fieldset><legend>${qi+1}. ${esc(q.q)}</legend>${q.o.map((option,oi)=>`<label class="quiz-option"><input type="radio" name="q${qi}" value="${oi}" required><span>${esc(option)}</span></label>`).join('')}<p id="feedback-${qi}" class="question-feedback" aria-live="polite"></p></fieldset>`).join('')}
  <button type="submit">Corrigir avaliação</button></form><p id="quiz-result" role="status" aria-live="polite"></p></section></article>
- <aside class="workspace"><div class="workspace-head"><div><p class="eyebrow">LABORATÓRIO</p><h2>Python no navegador</h2></div><span class="runtime-badge">Pyodide 314.0.8</span></div>
- <p class="workspace-description">Código executado em Worker isolado. O rascunho é salvo localmente e sincronizado quando você estiver conectado à sua conta.</p>
- <form id="python-lab"><div class="editor-label-row"><label for="python-code">Editor</label><span>Ctrl+Enter executar · Ctrl+Shift+Enter verificar</span></div><div id="editor-host"><textarea id="python-code" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea></div>
- <label for="python-inputs">Entradas para input() <span class="muted">(uma resposta por linha)</span></label><textarea id="python-inputs" rows="3" spellcheck="false">${esc(inputs)}</textarea>
- <div class="lab-toolbar"><button id="run-python" type="submit">▶ Executar</button><button id="verify-python" type="button" class="secondary" disabled>Verificar</button><button id="reset-code" type="button" class="secondary">Reiniciar código</button><button id="stop-python" type="button" class="secondary" hidden>Interromper</button><button id="restart-python" type="button" class="quiet-button">Reiniciar ambiente</button></div></form>
+ <aside class="workspace"><div class="workspace-head"><div><p class="eyebrow">LABORATÓRIO</p><h2 id="python-workspace-title" tabindex="-1">Python no navegador</h2></div><span class="runtime-badge">Pyodide 314.0.8</span></div>
+ <p class="workspace-description">Execute Python e confira o resultado no terminal. Seu rascunho é salvo neste navegador.</p>
+ <form id="python-lab"><div class="editor-label-row"><label for="python-code">Editor Python</label><button id="suggest-python" type="button" class="quiet-button" hidden>Autocompletar</button></div><p id="python-shortcuts" class="python-shortcuts">Ctrl+Enter executa · Ctrl+Shift+Enter verifica · Ctrl+Espaço sugere</p><div id="editor-host"><textarea id="python-code" aria-describedby="python-shortcuts" rows="18" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">${esc(code)}</textarea></div>
+ <details class="python-input-options" ${inputs || !globalThis.crossOriginIsolated ? "open" : ""}><summary>Respostas preparadas para input()</summary><label for="python-inputs">Uma resposta por linha</label><textarea id="python-inputs" rows="3" spellcheck="false" aria-describedby="python-input-help">${esc(inputs)}</textarea><p id="python-input-help" class="small-note">${globalThis.crossOriginIsolated ? "As respostas acima são usadas primeiro. Apague-as para responder no terminal durante a execução." : "Neste endereço, o programa lê as respostas já preenchidas antes de executar."}</p></details>
+ <div class="lab-toolbar"><button id="run-python" type="submit">▶ Executar</button><button id="verify-python" type="button" class="secondary" disabled>Verificar</button><button id="download-python" type="button" class="quiet-button">Baixar .py</button><button id="reset-code" type="button" class="secondary">Reiniciar código</button><button id="stop-python" type="button" class="secondary" hidden>Interromper</button><button id="restart-python" type="button" class="quiet-button">Reiniciar ambiente</button></div></form>
  <p id="python-status" class="runtime-status" role="status" aria-live="polite">Pyodide será carregado sob demanda. É necessária conexão à internet na primeira execução.</p>
- <div class="output-header"><h3>Terminal</h3><button id="clear-output" type="button" class="quiet-button">Limpar</button></div><pre id="python-output" class="terminal-output" role="log" aria-live="polite">Saída e erros aparecerão aqui.</pre>
- <section class="verification-panel"><h3>Critérios de verificação</h3><p class="muted">Execute para conferir cada resultado.</p><ul id="check-list" class="check-list">${checks}</ul><p id="check-result" class="status-line" role="status" aria-live="polite"></p></section>
- <p class="small-note">Arquivos Python ficam no sistema virtual e não acessam documentos do dispositivo.</p><div class="next-lesson"><span>${next?'Próxima: '+next.title:'Fim da trilha'}</span><a id="next-lesson" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="#${next?next.id:'cursos'}" aria-disabled="${done.includes(lesson.id)?'false':'true'}">${next?'Avançar →':'Concluir trilha →'}</a></div></aside></div>`;
+ <div class="output-header"><h3>Terminal</h3><button id="clear-output" type="button" class="quiet-button">Limpar</button></div><pre id="python-output" class="terminal-output" role="log" aria-label="Saída de Python" tabindex="0">Saída e erros aparecerão aqui.</pre>
+ <form id="terminal-input-form" class="terminal-input-form" hidden><label for="terminal-input">Resposta para o programa</label><div><input id="terminal-input" autocomplete="off" maxlength="4096"><button type="submit">Enviar</button><button type="button" id="terminal-input-eof" class="secondary">Encerrar entrada</button></div></form>
+ <section class="verification-panel"><h3>Critérios de verificação</h3><p class="muted">Os testes conferem valores no Python e, quando indicado, a saída do programa.</p><ul id="check-list" class="check-list">${checks}</ul><p id="check-result" class="status-line" role="status" aria-live="polite"></p></section>
+ <p class="small-note">Arquivos ficam no ambiente de execução do navegador. Use dados fictícios nos exercícios.</p><div class="next-lesson"><span>${next?'Próxima: '+esc(next.title):'Fim da trilha'}</span><a id="next-lesson" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="#${next?next.id:'progresso'}" aria-disabled="${done.includes(lesson.id)?'false':'true'}">${next?'Avançar →':'Ver progresso e certificado →'}</a></div></aside></div>`;
 
- const codeArea=document.querySelector('#python-code'),inputArea=document.querySelector('#python-inputs'),verifyBtn=document.querySelector('#verify-python'),output=document.querySelector('#python-output'),status=document.querySelector('#python-status');
- const getCode=()=>editor?editor.getValue():codeArea.value,setCode=value=>editor?editor.setValue(value):codeArea.value;
- const invalidate=()=>{lastOutput=null;verified=false;verifyBtn.disabled=true;document.querySelector('#check-result').textContent='Execute novamente para atualizar os critérios.';document.querySelectorAll('.check-row').forEach(row=>{row.classList.remove('passed','failed');row.querySelector('.check-icon').textContent='○'});updateNext(lesson)};
- codeArea.addEventListener('input',()=>{save(key(lesson.id,'code'),codeArea.value);invalidate()});
- inputArea.addEventListener('input',()=>{save(key(lesson.id,'inputs'),inputArea.value);invalidate()});
- loadCodeMirror().then(ready=>{if(!ready||activeLesson!==lesson.id)return;editor=window.CodeMirror.fromTextArea(codeArea,{mode:'python',lineNumbers:true,indentUnit:4,tabSize:4,indentWithTabs:false,theme:theme==='dark'?'material-darker':'default',extraKeys:{Tab:cm=>cm.execCommand('insertSoftTab')}});editor.setSize('100%','auto');editor.getWrapperElement().setAttribute('aria-label','Editor Python com destaque de sintaxe e numeração de linhas');editor.on('change',cm=>{save(key(lesson.id,'code'),cm.getValue());invalidate()});document.querySelector('#editor-host').classList.add('editor-ready')});
- document.querySelector('#python-lab').addEventListener('submit',event=>{event.preventDefault();if(busy)return;outputText='';lastOutput=null;runError=false;verified=false;output.textContent='';status.textContent='Preparando o ambiente Python…';document.querySelector('#run-python').disabled=true;document.querySelector('#stop-python').hidden=false;verifyBtn.disabled=true;busy=true;activeRun=++sequence;const values=inputArea.value===''?[]:inputArea.value.split(/\r?\n/);ensureWorker().postMessage({type:'run',runId:activeRun,code:getCode(),inputs:values})});
- verifyBtn.addEventListener('click',()=>{if(lastOutput===null){status.textContent='Execute o código antes de verificar.';return}const result=evaluateOutput(lastOutput,lesson.expected);document.querySelectorAll('.check-row').forEach((row,i)=>{row.classList.toggle('passed',result[i].passed);row.classList.toggle('failed',!result[i].passed);row.querySelector('.check-icon').textContent=result[i].passed?'✓':'×'});verified=!runError&&result.length>0&&result.every(x=>x.passed);document.querySelector('#check-result').textContent=runError?'Corrija o erro Python antes de concluir.':result.filter(x=>x.passed).length+' de '+result.length+' critérios atendidos.'+(verified?' Laboratório aprovado.':'');if(verified)completeIfReady(lesson);updateNext(lesson)});
- document.querySelector('#reset-code').addEventListener('click',()=>{setCode(lesson.code);inputArea.value=lesson.inputs||'';save(key(lesson.id,'code'),lesson.code);save(key(lesson.id,'inputs'),lesson.inputs||'');invalidate();output.textContent='Código e entradas originais restaurados.'});
- document.querySelector('#stop-python').addEventListener('click',()=>{if(!busy)return;discardWorker();status.textContent='Execução interrompida. O Worker foi encerrado.';output.textContent+='\nExecução interrompida.\n'});
- document.querySelector('#restart-python').addEventListener('click',()=>{discardWorker();lastOutput=null;verified=false;verifyBtn.disabled=true;status.textContent='Ambiente reiniciado. Pyodide será carregado novamente.';output.textContent='Ambiente reiniciado.'});
- document.querySelector('#clear-output').addEventListener('click',()=>output.textContent='');
+ pythonLab=attachPythonLab(main,{
+  criteria,starter,initialInputs:lesson.inputs||'',theme,filename:lesson.id+'.py',
+  saveDraft:(field,value)=>save(key(lesson.id,field),value),
+  onVerified(value){verified=value;if(value)completeIfReady(lesson);updateNext(lesson)},
+ });
+ document.querySelector('#jump-python')?.addEventListener('click',()=>{const title=document.querySelector('#python-workspace-title');title.focus({preventScroll:true});title.scrollIntoView({block:'start'});});
  document.querySelector('#hint-next').addEventListener('click',()=>{if(hintsShown>=lesson.hints.length){hintsShown=0}hintsShown++;document.querySelector('#hint-content').innerHTML=lesson.hints.slice(0,hintsShown).map((hint,i)=>`<p class="hint-item"><strong>Dica ${i+1}:</strong> ${esc(hint)}</p>`).join('');document.querySelector('#hint-next').textContent=hintsShown===lesson.hints.length?'Recomeçar dicas':'Mostrar próxima dica'});
  document.querySelector('#quiz-form').addEventListener('submit',event=>{event.preventDefault();const form=new FormData(event.currentTarget),answers=lesson.questions.map((_,i)=>Number(form.get('q'+i))),correct=score(lesson.questions,answers);lesson.questions.forEach((q,i)=>{const ok=answers[i]===q.a,p=document.querySelector('#feedback-'+i);p.className='question-feedback '+(ok?'passed-text':'failed-text');p.textContent=(ok?'Correto. ':'Incorreto. ')+q.why});quizPassed=correct===lesson.questions.length;const result=document.querySelector('#quiz-result');if(!quizPassed)result.textContent=correct+'/'+lesson.questions.length+' corretas. Revise o feedback e tente novamente.';else if(!verified&&!done.includes(lesson.id))result.textContent='Avaliação aprovada. Execute e verifique o laboratório para concluir.';else{result.textContent=correct+'/'+lesson.questions.length+' corretas. Avaliação aprovada.';completeIfReady(lesson)}});
- lessonKeyHandler=lessonKeys;window.addEventListener('keydown',lessonKeys);
- const nextButton=document.querySelector('#next-lesson');if(nextButton)nextButton.addEventListener('click',event=>{if(!done.includes(lesson.id)){event.preventDefault();status.textContent='Conclua a prática e a avaliação antes de avançar.'}});
- function lessonKeys(event){if(!(event.ctrlKey||event.metaKey)||event.altKey)return;if(event.key==='Enter'&&event.shiftKey){event.preventDefault();verifyBtn.click()}else if(event.key==='Enter'){event.preventDefault();document.querySelector('#python-lab').requestSubmit()}}
- 
+ const nextButton=document.querySelector('#next-lesson');
+ nextButton?.addEventListener('click',event=>{
+  if(done.includes(lesson.id))return;
+  event.preventDefault();
+  document.querySelector('#python-status').textContent='Conclua a prática e a avaliação antes de avançar.';
+ });
  updateNext(lesson);
 }
 function searchMarkup(term){
@@ -257,18 +222,26 @@ function renderCertificate(id){
  main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><p class="certificate-signature">BravaCode Academy · Educação livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a></div></article>`;
  document.querySelector('#print-certificate').addEventListener('click',()=>window.print());
 }
-function renderSupport(){
+async function renderSupport(){
+ const view=++supportView;
+ main.innerHTML=`<section class="support-page"><h1>Apoie se puder.</h1><p role="status">Verificando a configuração do Pix.</p></section>`;
+ const pix=await loadPixSettings();
+ if(view!==supportView||location.hash!=='#apoio')return;
  const currency=(value)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
- const configured=Boolean(pix.key&&pix.recipient);
- main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie se puder.</h1><p>Todo o conteúdo continua gratuito. O apoio é opcional, não é uma cobrança e não libera aulas, certificados ou qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Escolha um valor, se desejar.</h2><p>R$ 10, R$ 20, R$ 30 e R$ 50 são apenas sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix por e-mail:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div><p class="small-note">Copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
+ const configured=Boolean(pix);
+ main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie se puder.</h1><p>Todo o conteúdo continua gratuito. O apoio é opcional, não é uma cobrança e não libera aulas, certificados ou qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Escolha um valor, se desejar.</h2><p>Os valores abaixo são sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div>${pix.qrImage?'<figure class="pix-qr"><img src="./pix-qr.png" width="220" height="220" alt="QR Code Pix para apoio à BravaCode Academy"><figcaption>Abra o aplicativo do banco e confira o recebedor e o valor.</figcaption></figure>':''}<p class="small-note">Copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
+ const qr=main.querySelector('.pix-qr img');
+ if(qr)qr.addEventListener('error',()=>{qr.closest('figure').hidden=true});
  const custom=document.querySelector('#pix-custom-amount'),amountStatus=document.querySelector('#pix-amount-status');
  const amountButtons=[...document.querySelectorAll('[data-pix-amount]')];
  amountButtons.forEach((button)=>button.addEventListener('click',()=>{if(custom)custom.value='';amountButtons.forEach((item)=>item.setAttribute('aria-pressed',String(item===button)));if(amountStatus)amountStatus.textContent='Valor sugerido: '+currency(Number(button.dataset.pixAmount))+'. Digite esse valor no aplicativo do seu banco; nenhuma transferência é iniciada pela página.'}));
  if(custom)custom.addEventListener('input',()=>{amountButtons.forEach((item)=>item.setAttribute('aria-pressed','false'));const value=Number(custom.value);if(amountStatus)amountStatus.textContent=Number.isFinite(value)&&value>0?'Valor escolhido: '+currency(value)+'. Digite esse valor no aplicativo do seu banco; nenhuma transferência é iniciada pela página.':'Digite um valor maior que zero ou escolha uma sugestão.'});
  const copyButton=document.querySelector('#copy-pix');if(copyButton)copyButton.addEventListener('click',async()=>{const status=document.querySelector('#pix-status');try{await navigator.clipboard.writeText(pix.key);status.textContent='Chave copiada. Confira o recebedor e o valor no aplicativo do seu banco.'}catch{status.textContent='Não foi possível copiar; selecione manualmente a chave exibida acima.'}});
 }
-function render(){if(lessonKeyHandler){window.removeEventListener('keydown',lessonKeyHandler);lessonKeyHandler=null}
- if(busy)discardWorker();activeRun=++sequence;activeLesson=null;
+let supportView=0;
+function render(){
+ supportView++;
+ pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
  if(lesson)renderLesson(lesson);
  else if(courseLesson)renderCourseLesson(courseLesson);
@@ -277,7 +250,7 @@ function render(){if(lessonKeyHandler){window.removeEventListener('keydown',less
  else if(/^modulo-\d+$/.test(route)){const track=courseTracks.find(item=>item.number===Number(route.slice(7)));main.innerHTML=track?courseOverview(track):catalogMarkup()}
  else if(route==='progresso')renderProgress();
   else if(route.startsWith('certificado-'))renderCertificate(route.slice('certificado-'.length));
- else if(route==='apoio')renderSupport();
+ else if(route==='apoio')void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});
  else if(route==='buscar')main.innerHTML=searchMarkup(new URLSearchParams(query).get('q')||'');
  else main.innerHTML=homeMarkup();
  addLocaleNotice();
@@ -286,8 +259,13 @@ function render(){if(lessonKeyHandler){window.removeEventListener('keydown',less
 window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#site-search').focus()}});
 document.querySelector('#site-search-form').addEventListener('submit',e=>{e.preventDefault();location.hash='buscar?q='+encodeURIComponent(document.querySelector('#site-search').value.trim())});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
-window.addEventListener('bravacode:progress-restored',event=>{done=validProgress(event.detail.completed_lessons,allLessonIds);if(lessons.some(x=>x.id===activeLesson)){const draft=event.detail.lesson_drafts?.[activeLesson],codeArea=document.querySelector('#python-code'),inputArea=document.querySelector('#python-inputs');if(draft&&typeof draft.code==='string'&&codeArea){if(editor&&editor.getValue()!==draft.code)editor.setValue(draft.code);else if(!editor)codeArea.value=draft.code}if(draft&&typeof draft.inputs==='string'&&inputArea)inputArea.value=draft.inputs;updateNext(lessons.find(x=>x.id===activeLesson))}else render()});
+window.addEventListener('bravacode:progress-restored',event=>{
+ done=validProgress(event.detail.completed_lessons,allLessonIds);
+ if(!pythonLab){render();return}
+ const draft=event.detail.lesson_drafts?.[activeLesson];
+ if(draft)pythonLab.restore(draft);
+ updateNext(lessons.find(lesson=>lesson.id===activeLesson));
+});
 render();
-if("serviceWorker" in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js?v=0.4.0-intl5').catch(()=>{}));
 
 

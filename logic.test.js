@@ -6,7 +6,7 @@ import { practiceLabs, practiceLabIds } from "./practice-labs.js";
 import { evaluatePractice } from "./practice-logic.js";
 import { score, classify, validProgress, evaluateOutput } from "./logic.js";
 import { mergeStudentProgress } from "./sync-utils.js";
-import { pix, pixSuggestedAmounts } from "./config.js";
+import { normalizePixSettings, pixSuggestedAmounts } from "./config.js";
 import { readFileSync } from "node:fs";
 import { supportedLocales, normalizeLocale, directionForLocale, hasCompleteTranslations } from "./i18n.js";
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from "./certificates.js";
@@ -199,9 +199,10 @@ test("rascunhos dos laboratórios entram na mesclagem para sincronização futur
 });
 
 test("apoio Pix é voluntário, oferece valores sugeridos e aceita chave por e-mail", () => {
-  assert.ok(pix.key.includes("@"));
-  assert.ok(pix.recipient);
-  assert.deepEqual(pixSuggestedAmounts, [10, 20, 30, 50]);
+  assert.deepEqual(normalizePixSettings({key:" teste@example.com ",recipient:" AcademIa ",qrImage:true}),
+    {key:"teste@example.com",recipient:"AcademIa",qrImage:true});
+  assert.equal(normalizePixSettings({key:"",recipient:"Teste"}), null);
+  assert.deepEqual(pixSuggestedAmounts, [5, 10, 20, 50]);
 });
 
 test("interface oferece dez idiomas e traduções completas para os rótulos globais", () => {

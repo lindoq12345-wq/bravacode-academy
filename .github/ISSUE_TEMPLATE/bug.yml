@@ -1,0 +1,17 @@
+name: Relatar um erro
+description: Relate algo que impede ou atrapalha o estudo.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Como reproduzir
+      description: Informe a aula, o navegador, os passos e o resultado esperado. Use dados fictícios.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: O que aconteceu
+    validations:
+      required: true

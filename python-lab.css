@@ -1,0 +1,115 @@
+.python-shortcuts {
+  margin: .3rem 0 .6rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.python-input-options {
+  margin: .85rem 0 1rem;
+  padding: .7rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.python-input-options summary,
+.python-example summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.python-input-options label {
+  display: block;
+  margin-top: .6rem;
+}
+
+.python-input-options .small-note {
+  margin: .4rem 0 0;
+}
+
+.python-example pre {
+  padding: .8rem;
+  max-height: 18rem;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--raised);
+}
+
+#python-output {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.terminal-input-form {
+  margin: .7rem 0 1.2rem;
+  padding: .75rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+.terminal-input-form[hidden] {
+  display: none;
+}
+
+.terminal-input-form label {
+  display: block;
+  margin-bottom: .4rem;
+  font-weight: 700;
+}
+
+.terminal-input-form div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.terminal-input-form input {
+  flex: 1 1 11rem;
+  min-width: 0;
+  padding: .6rem;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  font: inherit;
+}
+
+.check-state {
+  margin-inline-start: auto;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+.CodeMirror-hints {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+}
+
+.CodeMirror-hint {
+  color: var(--text);
+}
+
+li.CodeMirror-hint-active {
+  color: var(--button-text);
+  background: var(--button-bg);
+}
+
+.brand-motto {
+  color: var(--muted);
+  font-size: .93rem;
+  font-weight: 600;
+}
+
+@media (max-width: 550px) {
+  .terminal-input-form input {
+    flex-basis: 100%;
+  }
+
+  .check-row {
+    flex-wrap: wrap;
+  }
+}

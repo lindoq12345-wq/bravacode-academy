@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "start": "node dev-server.mjs",
+    "test": "node --test",
+    "test:python": "node tests/python-cases.mjs"
   }
 }

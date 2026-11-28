@@ -6,6 +6,21 @@ export const firebaseConfig = {
   appId: '',
 };
 
-// Chave de apoio Pix escolhida pelo responsável. Confirme os dados no banco antes de transferir.
-export const pix = { key: 'lindomaraqo@gmail.com', recipient: 'Lindomar Quintao' };
-export const pixSuggestedAmounts = [10, 20, 30, 50];
+export const pixSuggestedAmounts = [5, 10, 20, 50];
+
+export function normalizePixSettings(value) {
+  if (typeof value?.key !== "string" || typeof value?.recipient !== "string") return null;
+  const key = value.key.trim(), recipient = value.recipient.trim();
+  if (!key || key.length > 77 || !recipient || recipient.length > 120) return null;
+  return { key, recipient, qrImage: value.qrImage === true };
+}
+
+export async function loadPixSettings() {
+  try {
+    const response = await fetch(new URL("./pix.local.json", import.meta.url), { cache: "no-store" });
+    if (!response.ok) return null;
+    return normalizePixSettings(await response.json());
+  } catch {
+    return null;
+  }
+}
