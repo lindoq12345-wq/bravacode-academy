@@ -22,7 +22,7 @@ Em **Cursos → Arquitetura de Software com IA**, o aluno percorre quatro aulas 
 
 Em **Cursos → Automação com IA na prática**, cinco oficinas acompanham uma biblioteca fictícia da pauta de divulgação à revisão editorial. O aluno pode testar a triagem no navegador, baixar o fluxo para o n8n e escolher entre 12 desafios de portfólio com critérios de verificação. A página reúne também cursos complementares de quatro instituições. Os desafios são opcionais e as aulas vinculadas aproveitam o progresso do currículo.
 
-As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. Os preços sugeridos em Planos não ativam pagamentos nem alteram a emissão gratuita atual.
+As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. As sugestões de apoio via Pix não alteram a emissão gratuita.
 
 ## Laboratório Python
 
@@ -50,15 +50,11 @@ Sem uma conta configurada, o progresso e os rascunhos ficam neste navegador; lim
 
 Com backend configurado e o site acessível pela internet, o aluno poderá entrar de outros dispositivos e retomar de onde parou. O endereço local 127.0.0.1:3001 só funciona no próprio computador. A revisão local atual aguarda publicação.
 
-Verificação pública de certificados, perfil público, fórum, professor com IA, apostilas e videoaulas seguem no roteiro. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página “Planos” apresenta preços de referência e um simulador ilustrativo; certificados pagos, certificação conveniada, assinatura Premium e contratação empresarial não estão disponíveis. A página “Apoie” aceita uma chave Pix configurável, com valores sugeridos e campo para outro valor. Essa contribuição manual não é cobrança integrada nem libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
+Verificação pública de certificados, perfil público, fórum, professor com IA, apostilas e videoaulas seguem no roteiro. Os módulos atuais são cursos textuais e práticos; ferramentas visuais no-code avançadas continuam fora do escopo publicado. A página de apoio apresenta sugestões simbólicas de Pix de R$ 10, R$ 20 e R$ 50. A página “Apoie” aceita uma chave Pix configurável e campo para outro valor. Essa contribuição manual não é cobrança integrada nem libera benefícios educacionais; o pagador confirma recebedor e valor no aplicativo do banco.
 
-## Planos, pagamentos e certificados
+## Apoio voluntário via Pix
 
-Os preços de referência e a premissa da taxa do simulador estão em `monetization.js`, em centavos e percentual. O simulador estima quantidades e valores, não registra vendas e não considera impostos, custos ou participação de parceiros. O certificado conveniado permanece desabilitado porque não há instituição ou acordo configurado. O preço ali exibido é apenas cenário hipotético.
-
-O projeto é uma aplicação estática, sem backend de pedidos/pagamentos e sem provedor configurado. Não há checkout, cobrança recorrente, confirmação financeira por webhook ou emissão de certificado pago. O comprovante local existente continua gratuito, não é uma credencial verificada e não prova pagamento ou identidade. Não se deve apresentar qualquer reconhecimento acadêmico nem divulgar parceria antes da formalização correspondente.
-
-Para produção, será necessário escolher e implementar um backend confiável, autenticação e autorização para pedidos, preços calculados no servidor, armazenamento seguro de segredos fora do navegador, provedor e validação criptográfica de webhook com idempotência e estados de pedido. A emissão pública precisará persistir de forma segura a conclusão e a avaliação, criar um identificador imprevisível, evitar duplicidade e permitir revogação. A verificação pública deve revelar somente curso, carga horária cadastrada, data e validade, sem dados pessoais desnecessários. Cobranças conveniadas exigem configuração explícita da instituição, do curso e dos termos acadêmicos; nenhuma está ativa neste projeto.
+O projeto é uma aplicação estática e não processa pagamentos. As sugestões de R$ 10, R$ 20 e R$ 50 são contribuições voluntárias: não há cobrança automática e elas não liberam aulas ou benefícios. O comprovante local existente continua gratuito, não é uma credencial verificada e não prova pagamento ou identidade.
 
 ## Ativar conta Supabase
 
@@ -101,6 +97,12 @@ Copie `pix.example.json` como `pix.local.json` e informe a chave destinada à di
 
 Esses dois arquivos ficam fora do Git e do envio pelo CLI da Vercel. Habilite a configuração em um ambiente público só se esses dados forem destinados à divulgação. O navegador precisa receber os dados para apresentar a chave e o QR.
 
+## Configurar atendente IA
+
+A rota `api/assistant.js` usa OpenAI no servidor. No painel Vercel, abra **Settings → Environment Variables**, cadastre `OPENAI_API_KEY` como segredo e publique uma nova versão; opcionalmente defina `OPENAI_MODEL` (padrão: `gpt-4o-mini`). O uso depende de uma conta OpenAI válida e pode gerar custos. Nunca coloque a chave no código do navegador nem a envie por mensagem. A interface funciona sem a chave, mas o atendente responderá que ainda está sendo configurado.
+
+A rota valida a origem, limita tamanho e frequência das mensagens por instância e não armazena o histórico no servidor. O limite em memória é uma proteção básica, não um limitador global em funções serverless; antes de divulgar publicamente, habilite limites de requisições e gastos no provedor e proteção contra abuso na borda da Vercel.
+
 ## Publicação
 
-A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A revisão local foi preparada para hospedagem estática. Veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.
+A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A revisão local foi preparada para hospedagem Vercel com uma função serverless para o atendente. Veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.

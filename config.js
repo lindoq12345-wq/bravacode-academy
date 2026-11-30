@@ -4,7 +4,7 @@ export const supabaseConfig = {
   publishableKey: '',
 };
 
-export const pixSuggestedAmounts = [5, 10, 20, 50];
+export const pixSuggestedAmounts = [10, 20, 50];
 
 export function normalizePixSettings(value) {
   if (typeof value?.key !== "string" || typeof value?.recipient !== "string") return null;

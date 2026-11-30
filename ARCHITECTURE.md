@@ -14,7 +14,9 @@ Com COOP e COEP, o terminal responde a input() com memória compartilhada e o Wo
 
 Os identificadores, as chaves de armazenamento e o formato dos rascunhos são mantidos. O rascunho de Python e as respostas preparadas ficam no armazenamento do navegador. As respostas fornecidas durante uma execução ficam na sessão. A autenticação e as políticas por linha do Postgres só entram em uso quando o responsável configura um projeto Supabase real. A tabela student_progress usa o ID autenticado como chave. O sincronizador compara revisões para tratar gravações concorrentes. Certificados locais refletem o progresso salvo no navegador.
 
-`monetization.js` concentra os preços de referência, a configuração de habilitação de parceria (desabilitada por padrão) e o cálculo puro do simulador. A rota Planos apresenta ofertas opcionais e estimações, mas não aceita pedidos nem pagamentos. A aplicação permanece estática: não há backend financeiro, provedor, webhook, registro de emissão ou verificação pública. O Pix existente é uma contribuição manual e voluntária, sem confirmação automática.
+`config.js` define as sugestões simbólicas de apoio via Pix. A rota de apoio apresenta valores opcionais de R$ 10, R$ 20 e R$ 50; as transferências são manuais e não há cobrança automática, benefícios associados ou confirmação financeira.
+
+`api/assistant.js` atende o chat educacional por uma função serverless da Vercel. A chave da OpenAI permanece em variável de ambiente no servidor; a conversa é enviada a cada solicitação e não é persistida. O controle de frequência em memória é apenas uma barreira básica e precisa ser complementado por limites de uso na plataforma antes de exposição pública.
 
 O service worker guarda uma lista de arquivos públicos e a navegação funciona com fallback quando a rede falha. O cache exclui a configuração local do Pix e deixa os dados do aluno sob controle do navegador.
 

@@ -1,17 +1,16 @@
-const CACHE_NAME = "bravacode-shell-oficinas-ia1";
+const CACHE_NAME = "bravacode-shell-v0.4.0-visual3";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
-  "./style.css?v=0.4.0-rubi2", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=oficinas-ia1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
+  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.0-visual1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-visual3", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
   "./practice-answer-key.js?v=0.1.0",
-  "./monetization.js?v=0.1.0",
   "./python-lab.js?v=0.4.0-respostas1", "./python-worker.js?v=0.4.0-pratica4",
   "./python-grader.js?v=0.4.0-pratica4", "./python-quizzes.js?v=0.4.0-pratica4",
   "./python-editor.js?v=0.4.0-lab2", "./python-stdin.js?v=0.4.0-lab2",
   "./python-criteria.js?v=0.4.0-pratica4", "./python-projects.js?v=0.4.0-pratica4",
   "./i18n.js?v=0.4.0-intl5", "./certificates.js?v=0.4.0-intl5",
   "./data.js?v=0.4.0-pratica4", "./courses.js?v=0.4.0-unidades1",
-  "./config.js?v=0.4.0-conta1", "./logic.js?v=0.4.0-r6",
+  "./config.js?v=0.4.0-pix1", "./logic.js?v=0.4.0-r6",
   "./practice-logic.js?v=0.4.0-unidades1", "./practice-labs.js?v=0.4.0-unidades1",
   "./account-manager.js?v=0.4.0-conta1", "./account.js?v=0.4.0-conta1",
   "./sync-utils.js?v=0.4.0-hands-on2",

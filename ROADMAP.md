@@ -14,7 +14,7 @@
 - Stack atual: HTML, CSS e módulos JavaScript nativos. Node.js serve os arquivos no desenvolvimento, Python valida o currículo e o Worker com Pyodide executa o código do aluno no navegador. GitHub Actions roda as suítes JavaScript e Python. O site estático usa Vercel.
 - A rota do projeto final agora oferece três testes de aceitação com uma ficha de curso e orientação por campo. Nas 55 unidades complementares foram verificados a correção da prática, o feedback do questionário, os pré-requisitos de avanço e o progresso após recarregar.
 - O certificado atual é um comprovante local imprimível. Para emitir um certificado verificável, primeiro será preciso registrar a conclusão em um serviço confiável.
-- A página Planos mostra preços sugeridos e um simulador hipotético. Checkout, pagamentos de certificados, Premium e certificação conveniada estão indisponíveis; parceria acadêmica e validação pública precisam de backend e acordos formais.
+- A página de apoio apresenta contribuições voluntárias sugeridas via Pix. Não há checkout ou pagamentos de certificados, Premium ou certificação conveniada; parceria acadêmica e validação pública precisam de backend e acordos formais.
 - O modo local usa o armazenamento do navegador. A sincronização entre dispositivos depende de um projeto Supabase ativo, de e-mail confirmado e das políticas de acesso publicadas. O Pix pode receber configuração local.
 
 ## Próximas etapas

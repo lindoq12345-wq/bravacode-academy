@@ -2,8 +2,7 @@ import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
 import { bindEditorialLab, matchesWorkshopSearch, workshopRoute, workshopsMarkup, workshopTitle } from './ai-workshops.js?v=1';
-import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-conta1';
-import { academyPricing, estimateMonthlyRevenue, isPartnerCertificationConfigured } from './monetization.js?v=0.1.0';
+import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-pix1';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
 import './account-manager.js?v=0.4.0-conta1';
@@ -26,13 +25,60 @@ let done=validProgress(read('bravacode.progress',[]),allLessonIds),theme=read('b
 let pythonLab,activeLesson=null,verified=false,quizPassed=false,activityPassed=false,hintsShown=0,certificateCandidateName='';
 
 const themeButton=document.querySelector('#theme');
-function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#141318':'#f8f5f6');pythonLab?.setTheme(theme)}
+function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0b0d1a':'#f6f7ff');pythonLab?.setTheme(theme)}
 setTheme();
-function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});const search=document.querySelector('#site-search');search.placeholder=tr('search');search.setAttribute('aria-label',tr('search'));document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Planos',tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
+function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Apoio Pix',tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
 const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);localStorage.setItem('bravacode.locale',JSON.stringify(locale));applyStaticLocale();render()});
 let installPrompt=null;const installButton=document.querySelector('#install-app'),installStatus=document.querySelector('#install-status');if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});installButton.addEventListener('click',async()=>{installStatus.hidden=false;if(!installPrompt){installStatus.textContent=tr('installHelp');return}const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;installStatus.textContent=choice.outcome==='accepted'?tr('installed'):tr('installHelp')});window.addEventListener('appinstalled',()=>{installButton.hidden=true;installStatus.hidden=false;installStatus.textContent=tr('installed')});
 themeButton.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';save('bravacode.theme',theme);setTheme()});
+
+const assistantPanel=document.querySelector('#assistant-panel'),assistantOpen=document.querySelector('#assistant-open'),assistantClose=document.querySelector('#assistant-close'),assistantForm=document.querySelector('#assistant-form'),assistantInput=document.querySelector('#assistant-input'),assistantMessages=document.querySelector('#assistant-messages'),assistantStatus=document.querySelector('#assistant-status');
+let assistantHistory=[],assistantBusy=false;
+function appendAssistantMessage(role,text){
+ const message=document.createElement('div');
+ message.className='assistant-message '+(role==='user'?'is-user':'is-assistant');
+ const paragraph=document.createElement('p');
+ paragraph.textContent=text;
+ message.append(paragraph);
+ assistantMessages.append(message);
+ assistantMessages.scrollTop=assistantMessages.scrollHeight;
+}
+async function sendAssistantMessage(value){
+ const content=value.trim();
+ if(!content||assistantBusy)return;
+ assistantBusy=true;
+ assistantInput.value='';
+ assistantOpen.setAttribute('aria-expanded','true');
+ assistantMessages.querySelector('#assistant-suggestions')?.remove();
+ appendAssistantMessage('user',content);
+ assistantStatus.textContent='O atendente está preparando uma resposta...';
+ document.querySelector('#assistant-send').disabled=true;
+ const messages=[...assistantHistory.slice(-8),{role:'user',content}];
+ try{
+  const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
+  let result;
+  try{result=await response.json()}catch{throw new Error('Não foi possível entender a resposta do atendente. Tente novamente.')}
+  if(!response.ok)throw new Error(typeof result.error==='string'?result.error:'Não foi possível obter uma resposta agora.');
+  if(typeof result.reply!=='string'||!result.reply.trim())throw new Error('O atendente não retornou uma resposta. Tente novamente.');
+  appendAssistantMessage('assistant',result.reply);
+  assistantHistory=[...messages,{role:'assistant',content:result.reply}].slice(-10);
+  assistantStatus.textContent='Evite compartilhar dados pessoais.';
+ }catch(error){
+  assistantStatus.textContent=error instanceof Error?error.message:'Falha de conexão com o atendente. Tente novamente.';
+  appendAssistantMessage('assistant',assistantStatus.textContent);
+ }finally{
+  assistantBusy=false;
+  document.querySelector('#assistant-send').disabled=false;
+  assistantInput.focus();
+ }
+}
+assistantOpen.addEventListener('click',()=>{assistantPanel.hidden=false;assistantOpen.setAttribute('aria-expanded','true');assistantInput.focus()});
+assistantClose.addEventListener('click',()=>{assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');assistantOpen.focus()});
+assistantForm.addEventListener('submit',event=>{event.preventDefault();void sendAssistantMessage(assistantInput.value)});
+assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();assistantForm.requestSubmit()}});
+assistantMessages.querySelectorAll('[data-assistant-prompt]').forEach(button=>button.addEventListener('click',()=>void sendAssistantMessage(button.dataset.assistantPrompt)));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistantPanel.hidden){assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');assistantOpen.focus()}});
 
 function progressMarkup(){
  const hours=done.reduce((sum,id)=>sum+(courseById.get(id)?.hours||0)+(lessons.some(x=>x.id===id)?1:0),0),pct=Math.round(hours/480*1000)/10;
@@ -138,7 +184,7 @@ function bindCatalogControls() {
 }
 function homeMarkup(){
  const direction=directionForLocale(locale);
- return `<section class="home-intro localized-home" lang="${locale}" dir="${direction}"><p class="eyebrow">${esc(tr('heroEyebrow'))}</p><h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>${locale==='pt-BR'?'<p class="brand-motto">Conhecimento livre. Futuro sem limites.</p>':''}<p>${esc(tr('heroDescription'))}</p><div class="action-row"><a class="button" href="#modulo-1">${esc(tr('startPython'))}</a><a class="text-button" href="#cursos">${esc(tr('exploreCourses'))}</a></div><div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>12</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div></section>${progressMarkup()}<section class="home-course localized-home" lang="${locale}" dir="${direction}"><div><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h2>${esc(tr('courseTitle'))}</h2><p>${esc(tr('courseDescription'))}</p></div><a class="button" href="#cursos">${esc(tr('courseButton'))}</a></section><section class="future-strip localized-home" lang="${locale}" dir="${direction}"><h2>${esc(tr('futureTitle'))}</h2><p>${esc(tr('futureDescription'))}</p></section>`;
+ return `<section class="home-intro localized-home" lang="${locale}" dir="${direction}"><div class="home-copy"><p class="eyebrow">${esc(tr('heroEyebrow'))}</p><h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>${locale==='pt-BR'?'<p class="brand-motto">Conhecimento livre. Futuro sem limites.</p>':''}<p>${esc(tr('heroDescription'))}</p><div class="action-row"><a class="button" href="#modulo-1">${esc(tr('startPython'))}</a><a class="text-button" href="#cursos">${esc(tr('exploreCourses'))}</a></div><div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>12</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-code-card"><div class="hero-window-bar"><i></i><i></i><i></i><span>brava.py</span></div><div class="hero-code-lines"><p><span>01</span><b>def</b> <strong>aprender</strong>():</p><p><span>02</span>&nbsp;&nbsp; construir()</p><p><span>03</span>&nbsp;&nbsp; <em>return</em> futuro</p></div><div class="hero-code-footer"><span>PYTHON</span><span><i></i> pronto para começar</span></div></div><div class="hero-float-card hero-ai-card"><span class="hero-card-icon">✳</span><span>INTELIGÊNCIA<br>ARTIFICIAL</span></div><div class="hero-float-card hero-web-card"><span class="hero-card-icon">&lt;/&gt;</span><span>WEB<br>CRIATIVA</span></div><div class="hero-stamp"><strong>480h</strong><span>GRATUITAS</span></div></div></section>${progressMarkup()}<section class="home-course localized-home" lang="${locale}" dir="${direction}"><div><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h2>${esc(tr('courseTitle'))}</h2><p>${esc(tr('courseDescription'))}</p></div><a class="button" href="#cursos">${esc(tr('courseButton'))}</a></section><section class="future-strip localized-home" lang="${locale}" dir="${direction}"><h2>${esc(tr('futureTitle'))}</h2><p>${esc(tr('futureDescription'))}</p></section>`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;
@@ -352,39 +398,10 @@ function renderCertificate(id){
  document.querySelector('#print-certificate').addEventListener('click',()=>window.print());
 }
 function renderMonetization(){
- const currency=(cents)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(cents/100);
- main.innerHTML=`<section class="monetization-page"><p class="eyebrow">EDUCAÇÃO GRATUITA · SERVIÇOS OPCIONAIS</p><h1>Planos e apoio</h1><p class="lesson-lead">Cursos, exercícios e projetos continuam gratuitos. Os preços abaixo são sugestões de planejamento, não ofertas ativas nem condições comerciais aprovadas.</p><div class="offer-grid">
- <article class="offer-card"><p class="eyebrow">GRATUITO</p><h2>Cursos e projetos</h2><p class="offer-price">R$ 0</p><p>Acesso gratuito ao currículo, exercícios e projetos para portfólio.</p><a class="button" href="#cursos">Explorar cursos</a></article>
- <article class="offer-card"><p class="eyebrow">PREÇO SUGERIDO</p><h2>Certificado próprio</h2><p class="offer-price">${currency(academyPricing.ownCertificateCents)}</p><p>Certificado de conclusão de curso livre, sem reconhecimento acadêmico.</p><p class="offer-status">Emissão comercial e pagamento indisponíveis. O comprovante atual é gratuito, local e não possui validação pública.</p></article>
- <article class="offer-card"><p class="eyebrow">CENÁRIO FUTURO</p><h2>Certificado conveniado</h2><p class="offer-price">${currency(academyPricing.partnerCertificateCents)}</p><p>Preço apenas indicativo; depende de parceria formal, termos acordados e definição acadêmica pela instituição.</p><p class="offer-status">${isPartnerCertificationConfigured(academyPricing.partnerCertification)?'Configuração declarada no projeto; consulte a instituição responsável pelos termos acadêmicos.':'Indisponível: não há parceria acadêmica configurada ou aprovada.'}</p></article>
- <article class="offer-card"><p class="eyebrow">OPCIONAL</p><h2>Academy Premium</h2><p class="offer-price">${currency(academyPricing.premiumMonthlyCents)}<span>/mês</span></p><p>Plano sugerido para avaliação futura.</p><p class="offer-status">Indisponível: não há benefícios Premium ou cobrança recorrente implementados.</p></article>
- <article class="offer-card"><p class="eyebrow">VOLUNTÁRIO</p><h2>Apoio via Pix</h2><p class="offer-price">Valor livre</p><p>Contribuição opcional, sem liberar aulas ou benefícios.</p><a class="button" href="#apoio">Ver opções de apoio</a></article>
- <article class="offer-card"><p class="eyebrow">EMPRESAS</p><h2>Treinamento empresarial</h2><p class="offer-price">Sob consulta</p><p>Capacitação sob orçamento; nenhum canal de contratação está configurado nesta versão.</p></article>
- </div>
- <section class="revenue-simulator" aria-labelledby="revenue-title"><p class="eyebrow">CENÁRIO HIPOTÉTICO</p><h2 id="revenue-title">Simulador de receita mensal</h2><p>Estimativa ilustrativa; não inicia pagamentos nem representa vendas reais.</p><form id="revenue-form" class="revenue-inputs"><label for="active-students">Alunos ativos no mês<input id="active-students" type="number" min="0" max="1000000" step="1" value="5000" required></label><label for="buyer-percentage">Alunos que comprariam (%)<input id="buyer-percentage" type="number" min="0" max="100" step="0.1" value="10" required></label><label for="certificate-price">Preço simulado<select id="certificate-price"><option value="${academyPricing.ownCertificateCents}">Certificado próprio — ${currency(academyPricing.ownCertificateCents)}</option><option value="${academyPricing.partnerCertificateCents}">Conveniado — ${currency(academyPricing.partnerCertificateCents)} (hipotético; sem parceria)</option></select></label><button class="secondary" type="submit">Atualizar estimativa</button></form><p id="revenue-error" class="status-line" role="alert" hidden></p><dl class="revenue-results" aria-live="polite"><div><dt>Certificados simulados</dt><dd id="estimate-sold"></dd></div><div><dt>Faturamento bruto estimado</dt><dd id="estimate-gross"></dd></div><div><dt>Taxas estimadas (${Math.round(academyPricing.estimatedPaymentFeeRate*100)}%)</dt><dd id="estimate-fees"></dd></div><div><dt>Receita após taxas estimadas</dt><dd id="estimate-net"></dd></div></dl><p class="small-note">A taxa é apenas uma premissa de simulação. O cálculo não desconta impostos, custos operacionais nem participação de instituição parceira. A opção conveniada não indica parceria ou preço acordado.</p></section>
- <p class="small-note">Nenhum pagamento de certificado ou assinatura pode ser feito nesta versão. Para habilitar vendas com segurança, será necessário implementar um backend autenticado, integração e confirmação por webhook validado, idempotência e persistência de pedidos. Certificados com verificação pública também dependem de emissão e revogação registradas por servidor.</p></section>`;
- const form=document.querySelector('#revenue-form'),error=document.querySelector('#revenue-error');
- const update=()=>{
-  try{
-   const estimate=estimateMonthlyRevenue({
-    activeStudents:Number(document.querySelector('#active-students').value),
-    buyerPercentage:Number(document.querySelector('#buyer-percentage').value),
-    certificatePriceCents:Number(document.querySelector('#certificate-price').value),
-   });
-   document.querySelector('#estimate-sold').textContent=String(estimate.certificatesSold);
-   document.querySelector('#estimate-gross').textContent=currency(estimate.grossRevenueCents);
-   document.querySelector('#estimate-fees').textContent=currency(estimate.estimatedFeeCents);
-   document.querySelector('#estimate-net').textContent=currency(estimate.revenueAfterEstimatedFeesCents);
-   error.hidden=true;error.textContent='';
-  }catch(reason){
-   error.hidden=false;error.textContent=reason.message;
-   for(const id of ['estimate-sold','estimate-gross','estimate-fees','estimate-net'])document.querySelector('#'+id).textContent='—';
-  }
- };
- form.addEventListener('submit',(event)=>{event.preventDefault();update()});
- form.addEventListener('input',update);
- form.addEventListener('change',update);
- update();
+ const currency=(value)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
+ main.innerHTML=`<section class="monetization-page"><p class="eyebrow">EDUCAÇÃO GRATUITA · APOIO VOLUNTÁRIO</p><h1>Apoio simbólico via Pix</h1><p class="lesson-lead">Cursos, exercícios e projetos continuam gratuitos. Se quiser apoiar a iniciativa, escolha uma sugestão; nenhuma contribuição libera aulas ou benefícios.</p><div class="offer-grid">
+ ${pixSuggestedAmounts.map((amount)=>`<article class="offer-card"><p class="eyebrow">CONTRIBUIÇÃO OPCIONAL</p><h2>Apoio simbólico</h2><p class="offer-price">${currency(amount)}</p><p>Valor sugerido, sem cobrança automática.</p><a class="button" href="#apoio">Apoiar com Pix</a></article>`).join('')}
+ </div><p class="small-note">A transferência é manual e só fica disponível quando a chave Pix estiver configurada. Confira o recebedor e o valor no aplicativo do seu banco antes de confirmar.</p></section>`;
 }
 async function renderSupport(){
  const view=++supportView;
@@ -437,8 +454,6 @@ function render(){
  addLocaleNotice();
   main.focus({preventScroll:true});
 }
-window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('#site-search').focus()}});
-document.querySelector('#site-search-form').addEventListener('submit',e=>{e.preventDefault();location.hash='buscar?q='+encodeURIComponent(document.querySelector('#site-search').value.trim())});
 window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
 window.addEventListener('bravacode:progress-restored',event=>{
  done=validProgress(event.detail.completed_lessons,allLessonIds);

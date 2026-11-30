@@ -10,7 +10,6 @@ import { normalizePixSettings, pixSuggestedAmounts } from "./config.js";
 import { readFileSync } from "node:fs";
 import { supportedLocales, normalizeLocale, directionForLocale, hasCompleteTranslations } from "./i18n.js";
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from "./certificates.js";
-import { academyPricing, estimateMonthlyRevenue, isPartnerCertificationConfigured } from "./monetization.js";
 import { buildUnitAnswerReference, practiceOpenAnswerExamples } from "./practice-answer-key.js";
 
 test("formação mantém 480 horas planejadas em 12 módulos", () => {
@@ -217,58 +216,11 @@ test("rascunhos dos laboratórios entram na mesclagem para sincronização futur
   assert.deepEqual(merged.lesson_drafts["ia-02"].practice, {values: {origem: "rascunho mais novo"}});
 });
 
-test("apoio Pix é voluntário, oferece valores sugeridos e aceita chave por e-mail", () => {
+test("apoio Pix é voluntário e oferece sugestões simbólicas de dez, vinte e cinquenta reais", () => {
   assert.deepEqual(normalizePixSettings({key:" teste@example.com ",recipient:" AcademIa ",qrImage:true}),
     {key:"teste@example.com",recipient:"AcademIa",qrImage:true});
   assert.equal(normalizePixSettings({key:"",recipient:"Teste"}), null);
-  assert.deepEqual(pixSuggestedAmounts, [5, 10, 20, 50]);
-});
-
-test("simulador usa preços sugeridos em centavos e reproduz a estimativa de referência", () => {
-  assert.equal(academyPricing.ownCertificateCents, 1990);
-  assert.equal(academyPricing.partnerCertificateCents, 4990);
-  assert.equal(academyPricing.premiumMonthlyCents, 2990);
-  assert.equal(isPartnerCertificationConfigured(academyPricing.partnerCertification), false);
-  assert.equal(isPartnerCertificationConfigured({
-    formalAgreementConfirmed: true,
-    institutionName: "Universidade exemplo",
-    courseTitle: "Curso exemplo",
-    termsUrl: "https://example.com/termos",
-  }), true);
-  assert.equal(isPartnerCertificationConfigured({
-    formalAgreementConfirmed: true,
-    institutionName: "Universidade exemplo",
-    courseTitle: "Curso exemplo",
-    termsUrl: "",
-  }), false);
-  assert.deepEqual(estimateMonthlyRevenue({
-    activeStudents: 5000,
-    buyerPercentage: 10,
-    certificatePriceCents: academyPricing.ownCertificateCents,
-  }), {
-    certificatesSold: 500,
-    grossRevenueCents: 995000,
-    estimatedFeeCents: 19900,
-    revenueAfterEstimatedFeesCents: 975100,
-  });
-});
-
-test("simulador rejeita entradas inválidas e calcula zero compradores sem arredondamento para cima", () => {
-  assert.equal(estimateMonthlyRevenue({
-    activeStudents: 1,
-    buyerPercentage: 10,
-    certificatePriceCents: academyPricing.ownCertificateCents,
-  }).certificatesSold, 0);
-  assert.throws(() => estimateMonthlyRevenue({
-    activeStudents: -1,
-    buyerPercentage: 10,
-    certificatePriceCents: academyPricing.ownCertificateCents,
-  }), TypeError);
-  assert.throws(() => estimateMonthlyRevenue({
-    activeStudents: 100,
-    buyerPercentage: 101,
-    certificatePriceCents: academyPricing.ownCertificateCents,
-  }), TypeError);
+  assert.deepEqual(pixSuggestedAmounts, [10, 20, 50]);
 });
 
 test("interface oferece dez idiomas e traduções completas para os rótulos globais", () => {

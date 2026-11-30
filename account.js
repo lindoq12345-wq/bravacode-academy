@@ -1,4 +1,4 @@
-import { supabaseConfig } from "./config.js?v=0.4.0-conta1";
+import { supabaseConfig } from "./config.js?v=0.4.0-pix1";
 
 const sdkUrl = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
 const columns = "completed_lessons,lesson_drafts,revision";
