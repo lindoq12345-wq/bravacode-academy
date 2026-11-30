@@ -2,8 +2,6 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { handleAssistantRequest } from "./api/assistant.js";
-
 const root = new URL("./", import.meta.url);
 const port = Number(process.env.BRAVACODE_PORT || 3001);
 const mime = {
@@ -27,39 +25,6 @@ createServer(async (request, response) => {
   response.setHeader("Cache-Control", "no-store");
 
   const path = new URL(request.url, "http://127.0.0.1").pathname;
-  if (path === "/api/assistant") {
-    if (request.method !== "POST") {
-      response.writeHead(405, { Allow: "POST" }).end("Método não permitido.");
-      return;
-    }
-    const chunks = [];
-    let bodySize = 0;
-    for await (const chunk of request) {
-      bodySize += chunk.length;
-      if (bodySize > 16_000) {
-        response.writeHead(413, { "Content-Type": "application/json; charset=utf-8" })
-          .end(JSON.stringify({ error: "A conversa está muito longa. Envie uma mensagem menor." }));
-        return;
-      }
-      chunks.push(chunk);
-    }
-    const headers = new Headers();
-    const ignoredRequestHeaders = new Set(["connection", "content-length", "host", "transfer-encoding"]);
-    for (const [name, value] of Object.entries(request.headers)) {
-      if (typeof value === "string" && !ignoredRequestHeaders.has(name.toLowerCase())) headers.set(name, value);
-    }
-    const host = request.headers.host || `127.0.0.1:${port}`;
-    const apiRequest = new Request(`http://${host}${request.url}`, {
-      method: "POST",
-      headers,
-      body: Buffer.concat(chunks),
-    });
-    const result = await handleAssistantRequest(apiRequest, { clientKey: request.socket.remoteAddress || "local" });
-    response.statusCode = result.status;
-    result.headers.forEach((value, name) => response.setHeader(name, value));
-    response.end(await result.text());
-    return;
-  }
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;

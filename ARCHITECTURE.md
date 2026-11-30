@@ -16,7 +16,7 @@ Os identificadores, as chaves de armazenamento e o formato dos rascunhos são ma
 
 `config.js` define as sugestões simbólicas de apoio via Pix. A rota de apoio apresenta valores opcionais de R$ 10, R$ 20 e R$ 50; as transferências são manuais e não há cobrança automática, benefícios associados ou confirmação financeira.
 
-`api/assistant.js` atende o chat educacional por uma função serverless da Vercel. A chave da OpenAI permanece em variável de ambiente no servidor; a conversa é enviada a cada solicitação e não é persistida. O controle de frequência em memória é apenas uma barreira básica e precisa ser complementado por limites de uso na plataforma antes de exposição pública.
+`assistant-faq.js` atende dúvidas comuns com respostas predefinidas no navegador. As mensagens não são enviadas a terceiros nem armazenadas; perguntas não reconhecidas recebem uma orientação para consultar os temas cobertos.
 
 O service worker guarda uma lista de arquivos públicos e a navegação funciona com fallback quando a rede falha. O cache exclui a configuração local do Pix e deixa os dados do aluno sob controle do navegador.
 

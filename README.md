@@ -97,12 +97,10 @@ Copie `pix.example.json` como `pix.local.json` e informe a chave destinada à di
 
 Esses dois arquivos ficam fora do Git e do envio pelo CLI da Vercel. Habilite a configuração em um ambiente público só se esses dados forem destinados à divulgação. O navegador precisa receber os dados para apresentar a chave e o QR.
 
-## Configurar atendente IA
+## Atendente de respostas
 
-A rota `api/assistant.js` usa OpenAI no servidor. No painel Vercel, abra **Settings → Environment Variables**, cadastre `OPENAI_API_KEY` como segredo e publique uma nova versão; opcionalmente defina `OPENAI_MODEL` (padrão: `gpt-4o-mini`). O uso depende de uma conta OpenAI válida e pode gerar custos. Nunca coloque a chave no código do navegador nem a envie por mensagem. A interface funciona sem a chave, mas o atendente responderá que ainda está sendo configurado.
-
-A rota valida a origem, limita tamanho e frequência das mensagens por instância e não armazena o histórico no servidor. O limite em memória é uma proteção básica, não um limitador global em funções serverless; antes de divulgar publicamente, habilite limites de requisições e gastos no provedor e proteção contra abuso na borda da Vercel.
+O atendente usa respostas predefinidas no navegador sobre cursos, Python, projetos, certificados, Pix e progresso. Não chama uma API de IA, não precisa de chave ou serviço pago e não envia nem salva as mensagens. Para assuntos fora da lista, informa que ainda não tem uma resposta pronta.
 
 ## Publicação
 
-A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A revisão local foi preparada para hospedagem Vercel com uma função serverless para o atendente. Veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.
+A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A versão atual pode ser hospedada como site estático; veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.

@@ -1,10 +1,5 @@
 {
   "framework": null,
-  "functions": {
-    "api/assistant.js": {
-      "maxDuration": 10
-    }
-  },
   "headers": [
     {
       "source": "/(.*)",

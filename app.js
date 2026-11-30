@@ -13,6 +13,7 @@ import { buildUnitAnswerReference } from './practice-answer-key.js?v=0.1.0';
 import { attachPythonLab } from './python-lab.js?v=0.4.0-respostas1';
 import { buildPythonCriteria } from './python-criteria.js?v=0.4.0-pratica4';
 import { getPythonStarter } from './python-projects.js?v=0.4.0-pratica4';
+import { answerAssistantQuestion } from './assistant-faq.js?v=0.4.0-faq1';
 
 const main=document.querySelector('#main'), esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
@@ -34,7 +35,6 @@ let installPrompt=null;const installButton=document.querySelector('#install-app'
 themeButton.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';save('bravacode.theme',theme);setTheme()});
 
 const assistantPanel=document.querySelector('#assistant-panel'),assistantOpen=document.querySelector('#assistant-open'),assistantClose=document.querySelector('#assistant-close'),assistantForm=document.querySelector('#assistant-form'),assistantInput=document.querySelector('#assistant-input'),assistantMessages=document.querySelector('#assistant-messages'),assistantStatus=document.querySelector('#assistant-status');
-let assistantHistory=[],assistantBusy=false;
 function appendAssistantMessage(role,text){
  const message=document.createElement('div');
  message.className='assistant-message '+(role==='user'?'is-user':'is-assistant');
@@ -44,34 +44,17 @@ function appendAssistantMessage(role,text){
  assistantMessages.append(message);
  assistantMessages.scrollTop=assistantMessages.scrollHeight;
 }
-async function sendAssistantMessage(value){
+function sendAssistantMessage(value){
  const content=value.trim();
- if(!content||assistantBusy)return;
- assistantBusy=true;
+ if(!content)return;
  assistantInput.value='';
  assistantOpen.setAttribute('aria-expanded','true');
  assistantMessages.querySelector('#assistant-suggestions')?.remove();
  appendAssistantMessage('user',content);
- assistantStatus.textContent='O atendente está preparando uma resposta...';
- document.querySelector('#assistant-send').disabled=true;
- const messages=[...assistantHistory.slice(-8),{role:'user',content}];
- try{
-  const response=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
-  let result;
-  try{result=await response.json()}catch{throw new Error('Não foi possível entender a resposta do atendente. Tente novamente.')}
-  if(!response.ok)throw new Error(typeof result.error==='string'?result.error:'Não foi possível obter uma resposta agora.');
-  if(typeof result.reply!=='string'||!result.reply.trim())throw new Error('O atendente não retornou uma resposta. Tente novamente.');
-  appendAssistantMessage('assistant',result.reply);
-  assistantHistory=[...messages,{role:'assistant',content:result.reply}].slice(-10);
-  assistantStatus.textContent='Evite compartilhar dados pessoais.';
- }catch(error){
-  assistantStatus.textContent=error instanceof Error?error.message:'Falha de conexão com o atendente. Tente novamente.';
-  appendAssistantMessage('assistant',assistantStatus.textContent);
- }finally{
-  assistantBusy=false;
-  document.querySelector('#assistant-send').disabled=false;
-  assistantInput.focus();
- }
+ const reply=answerAssistantQuestion(content);
+ appendAssistantMessage('assistant',reply);
+ assistantStatus.textContent='Respostas predefinidas, sem IA generativa. Evite compartilhar dados pessoais.';
+ assistantInput.focus();
 }
 assistantOpen.addEventListener('click',()=>{assistantPanel.hidden=false;assistantOpen.setAttribute('aria-expanded','true');assistantInput.focus()});
 assistantClose.addEventListener('click',()=>{assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');assistantOpen.focus()});

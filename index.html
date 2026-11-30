@@ -16,8 +16,8 @@
   <link rel="stylesheet" href="visual-refresh.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="course-catalog.css?v=oficinas-ia1">
   <link rel="stylesheet" href="python-lab.css?v=0.4.0-pratica4">
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=0.4.0-visual3").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=0.4.0-visual3"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=0.4.0-faq1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=0.4.0-faq1"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -25,7 +25,7 @@
     <a class="brand" href="#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span><span>BravaCode <small>ACADEMY</small></span></a>
     <div class="assistant-prompt">
       <span class="assistant-prompt-icon" aria-hidden="true">✦</span>
-      <span class="assistant-prompt-copy"><strong>Atendente IA</strong><small>Dúvidas e sugestões para estudar</small></span>
+      <span class="assistant-prompt-copy"><strong>Atendente virtual</strong><small>Respostas rápidas sobre a plataforma</small></span>
       <button id="assistant-open" class="assistant-open" type="button" aria-controls="assistant-panel" aria-expanded="false"><span>Conversar</span><span aria-hidden="true">↗</span></button>
     </div>
     <nav class="primary-nav" aria-label="Menu principal">
@@ -43,11 +43,11 @@
   <section id="assistant-panel" class="assistant-panel" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
     <header class="assistant-panel-head">
       <span class="assistant-panel-avatar" aria-hidden="true">✦</span>
-      <div><h2 id="assistant-title">Atendente BravaCode</h2><p><span class="assistant-live-dot"></span>Dúvidas e sugestões de estudo</p></div>
+      <div><h2 id="assistant-title">Ajuda BravaCode</h2><p><span class="assistant-live-dot"></span>Respostas rápidas sobre a plataforma</p></div>
       <button id="assistant-close" class="assistant-close" type="button" aria-label="Fechar atendente">×</button>
     </header>
     <div id="assistant-messages" class="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Conversa com o atendente">
-      <div class="assistant-message is-assistant"><p>Olá! Posso ajudar você a encontrar um caminho de estudos, entender os cursos ou pensar em um projeto. O que gostaria de aprender?</p></div>
+      <div class="assistant-message is-assistant"><p>Olá! Tenho respostas prontas sobre cursos, Python, projetos, certificados, Pix e progresso. O que você gostaria de saber?</p></div>
       <div class="assistant-suggestions" id="assistant-suggestions">
         <button type="button" data-assistant-prompt="Estou começando agora. O que devo estudar primeiro?">Estou começando agora</button>
         <button type="button" data-assistant-prompt="Qual curso combina com meu interesse em tecnologia?">Me ajude a escolher um curso</button>
@@ -58,7 +58,7 @@
       <label class="sr-only" for="assistant-input">Sua dúvida para o atendente</label>
       <textarea id="assistant-input" rows="2" maxlength="1500" placeholder="Escreva sua dúvida..." required></textarea>
       <button id="assistant-send" type="submit" aria-label="Enviar mensagem">Enviar <span aria-hidden="true">↑</span></button>
-      <p id="assistant-status" class="assistant-status" role="status" aria-live="polite">Evite compartilhar dados pessoais.</p>
+      <p id="assistant-status" class="assistant-status" role="status" aria-live="polite">Respostas predefinidas, sem IA generativa. Evite compartilhar dados pessoais.</p>
     </form>
   </section>
   <main id="main" tabindex="-1" lang="pt-BR"></main>
