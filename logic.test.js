@@ -10,6 +10,8 @@ import { normalizePixSettings, pixSuggestedAmounts } from "./config.js";
 import { readFileSync } from "node:fs";
 import { supportedLocales, normalizeLocale, directionForLocale, hasCompleteTranslations } from "./i18n.js";
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from "./certificates.js";
+import { academyPricing, estimateMonthlyRevenue, isPartnerCertificationConfigured } from "./monetization.js";
+import { buildUnitAnswerReference, practiceOpenAnswerExamples } from "./practice-answer-key.js";
 
 test("formação mantém 480 horas planejadas em 12 módulos", () => {
   assert.equal(modules.length, 12);
@@ -175,6 +177,31 @@ test("cada tipo de laboratório aprova entregas completas e reprova uma resposta
   }
 });
 
+test("as 55 unidades têm gabaritos objetivos e exemplos abertos que passam na avaliação", () => {
+  assert.equal(courseLessons.length, 55);
+  for (const lesson of courseLessons) {
+    const reference = buildUnitAnswerReference(lesson);
+    for (const question of lesson.questions) {
+      assert.ok(reference.includes(question.o[question.a]), lesson.id + ": resposta do questionário ausente");
+    }
+    const lab = lesson.lab;
+    if (lab.type !== "worksheet") continue;
+    const examples = practiceOpenAnswerExamples[lesson.id];
+    assert.ok(examples, lesson.id + ": exemplos de respostas abertas ausentes");
+    const values = Object.fromEntries(lab.fields.map((field) => {
+      const answer = examples[field.id];
+      assert.notEqual(answer, undefined, lesson.id + "." + field.id);
+      return [field.id, typeof answer === "string" ? answer : JSON.stringify(answer)];
+    }));
+    const submission = {
+      values,
+      review: lab.review?.answer,
+      trials: lab.trials?.map((item) => item.answer),
+    };
+    assert.equal(evaluatePractice(lab, submission).passed, true, lesson.id);
+  }
+});
+
 test("verificação de laboratório não pré-seleciona cenário e exige JSON bem-formado", () => {
   const scenario = evaluatePractice({type: "scenario", cases: [{answer: 0, why: "critério", options: ["a", "b"]}]}, {answers: [null]});
   assert.equal(scenario.passed, false);
@@ -195,6 +222,53 @@ test("apoio Pix é voluntário, oferece valores sugeridos e aceita chave por e-m
     {key:"teste@example.com",recipient:"AcademIa",qrImage:true});
   assert.equal(normalizePixSettings({key:"",recipient:"Teste"}), null);
   assert.deepEqual(pixSuggestedAmounts, [5, 10, 20, 50]);
+});
+
+test("simulador usa preços sugeridos em centavos e reproduz a estimativa de referência", () => {
+  assert.equal(academyPricing.ownCertificateCents, 1990);
+  assert.equal(academyPricing.partnerCertificateCents, 4990);
+  assert.equal(academyPricing.premiumMonthlyCents, 2990);
+  assert.equal(isPartnerCertificationConfigured(academyPricing.partnerCertification), false);
+  assert.equal(isPartnerCertificationConfigured({
+    formalAgreementConfirmed: true,
+    institutionName: "Universidade exemplo",
+    courseTitle: "Curso exemplo",
+    termsUrl: "https://example.com/termos",
+  }), true);
+  assert.equal(isPartnerCertificationConfigured({
+    formalAgreementConfirmed: true,
+    institutionName: "Universidade exemplo",
+    courseTitle: "Curso exemplo",
+    termsUrl: "",
+  }), false);
+  assert.deepEqual(estimateMonthlyRevenue({
+    activeStudents: 5000,
+    buyerPercentage: 10,
+    certificatePriceCents: academyPricing.ownCertificateCents,
+  }), {
+    certificatesSold: 500,
+    grossRevenueCents: 995000,
+    estimatedFeeCents: 19900,
+    revenueAfterEstimatedFeesCents: 975100,
+  });
+});
+
+test("simulador rejeita entradas inválidas e calcula zero compradores sem arredondamento para cima", () => {
+  assert.equal(estimateMonthlyRevenue({
+    activeStudents: 1,
+    buyerPercentage: 10,
+    certificatePriceCents: academyPricing.ownCertificateCents,
+  }).certificatesSold, 0);
+  assert.throws(() => estimateMonthlyRevenue({
+    activeStudents: -1,
+    buyerPercentage: 10,
+    certificatePriceCents: academyPricing.ownCertificateCents,
+  }), TypeError);
+  assert.throws(() => estimateMonthlyRevenue({
+    activeStudents: 100,
+    buyerPercentage: 101,
+    certificatePriceCents: academyPricing.ownCertificateCents,
+  }), TypeError);
 });
 
 test("interface oferece dez idiomas e traduções completas para os rótulos globais", () => {

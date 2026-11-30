@@ -1,9 +1,11 @@
-const CACHE_NAME = "bravacode-shell-v0.4.0-conta1";
+const CACHE_NAME = "bravacode-shell-v0.4.0-gabaritos1";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
-  "./style.css?v=0.4.0-rubi2", "./course-catalog.css?v=0.4.0-rubi2", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-conta1",
-  "./python-lab.js?v=0.4.0-pratica4", "./python-worker.js?v=0.4.0-pratica4",
+  "./style.css?v=0.4.0-rubi2", "./course-catalog.css?v=0.4.0-rubi2", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-gabaritos1",
+  "./practice-answer-key.js?v=0.1.0",
+  "./monetization.js?v=0.1.0",
+  "./python-lab.js?v=0.4.0-respostas1", "./python-worker.js?v=0.4.0-pratica4",
   "./python-grader.js?v=0.4.0-pratica4", "./python-quizzes.js?v=0.4.0-pratica4",
   "./python-editor.js?v=0.4.0-lab2", "./python-stdin.js?v=0.4.0-lab2",
   "./python-criteria.js?v=0.4.0-pratica4", "./python-projects.js?v=0.4.0-pratica4",

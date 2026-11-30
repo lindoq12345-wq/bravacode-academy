@@ -5,7 +5,7 @@ const LOADING_LIMIT = 120_000;
 const RUN_LIMIT = 12_000;
 const INPUT_LIMIT = 180_000;
 
-export function attachPythonLab(root, { criteria, starter, initialInputs, theme, filename, saveDraft, onVerified }) {
+export function attachPythonLab(root, { criteria, starter, solution, initialInputs, theme, filename, saveDraft, onVerified }) {
   const get = id => root.querySelector("#" + id);
   const form = get("python-lab");
   const codeArea = get("python-code");
@@ -20,6 +20,21 @@ export function attachPythonLab(root, { criteria, starter, initialInputs, theme,
   const suggestionButton = get("suggest-python");
   const feedback = get("check-result");
   const rows = [...root.querySelectorAll(".check-row")];
+  const answerButton = get("copy-python-answer");
+  const answerArea = get("python-answer-code");
+  const answerStatus = get("python-answer-status");
+
+  answerButton.addEventListener("click", async () => {
+    try {
+      if (typeof navigator.clipboard?.writeText !== "function") throw new Error("Clipboard API indisponível.");
+      await navigator.clipboard.writeText(solution);
+      answerStatus.textContent = "Código de referência copiado. Cole-o no editor com Ctrl+V.";
+    } catch {
+      answerArea.focus();
+      answerArea.select();
+      answerStatus.textContent = "Não foi possível copiar automaticamente. A resposta foi selecionada; use Ctrl+C para copiar e Ctrl+V no editor.";
+    }
+  });
 
   let worker;
   let gradingWorker;
