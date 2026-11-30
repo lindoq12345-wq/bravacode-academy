@@ -20,6 +20,8 @@ O catálogo inclui Fundamentos de IA, LLMs e prompts, IA local com Ollama, RAG e
 
 Em **Cursos → Arquitetura de Software com IA**, o aluno percorre quatro aulas existentes sobre LLMs, RAG, MCP e supervisão de agentes. Em um laboratório com matrículas fictícias, escolhe a fonte, simula uma consulta e decide como responder quando há um horário confirmado, um pedido de troca ou uma falha na ferramenta. O exercício funciona no navegador, sem conta ou chave de API.
 
+Em **Cursos → Automação com IA na prática**, cinco oficinas acompanham uma biblioteca fictícia da pauta de divulgação à revisão editorial. O aluno pode testar a triagem no navegador, baixar o fluxo para o n8n e escolher entre 12 desafios de portfólio com critérios de verificação. A página reúne também cursos complementares de quatro instituições. Os desafios são opcionais e as aulas vinculadas aproveitam o progresso do currículo.
+
 As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. Os preços sugeridos em Planos não ativam pagamentos nem alteram a emissão gratuita atual.
 
 ## Laboratório Python

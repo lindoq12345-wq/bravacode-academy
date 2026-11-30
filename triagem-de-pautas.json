@@ -1,0 +1,246 @@
+{
+  "name": "BravaCode • Triagem de pautas",
+  "nodes": [
+    {
+      "id": "ed6e42a2-ced1-5899-9aa2-456779d73d68",
+      "name": "Iniciar oficina",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "515a82a8-d7b9-5730-8b60-2eaa671c8d6c",
+      "name": "Pauta de exemplo",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        210,
+        160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "974f632e-4449-5ba9-a106-52ca81a34f6c",
+              "name": "autorizacao",
+              "value": "pendente",
+              "type": "string"
+            },
+            {
+              "id": "e64b3622-aaf7-556d-ba28-42e44de51383",
+              "name": "transcricao",
+              "value": "A oficina de fotografia será no sábado, às 14h.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d7463de8-7bea-5f68-9637-45d2df05fc96",
+      "name": "Uso confirmado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        430,
+        160
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "db595a3a-9ed9-5652-9e4f-76ce23072504",
+              "leftValue": "={{ $json.autorizacao }}",
+              "rightValue": "confirmada",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a0349f9b-6418-5227-a4ea-ddfebad6278f",
+      "name": "Existe transcrição?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        655,
+        40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0b9e2153-91c0-5634-b0fa-38ba16f44dea",
+              "leftValue": "={{ $json.transcricao.trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e72b893b-ad53-5ca1-9ba1-220ff9884b1c",
+      "name": "Conferir autorização",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        655,
+        285
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c71ad9da-e74b-5746-a6ed-c36cd2c5c34b",
+              "name": "destino",
+              "value": "revisar",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ee311a9e-aa40-5154-95dc-1a03fde12b4d",
+      "name": "Preparar rascunho",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        -50
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d42c60ad-1c03-5126-a6b7-672673d9db93",
+              "name": "destino",
+              "value": "rascunho",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dae99132-329f-57a5-8a2f-e1a2034f61a9",
+      "name": "Pedir transcrição",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        130
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a3cf33d7-e2d7-5864-b8b8-15a189ad66b1",
+              "name": "destino",
+              "value": "transcrever",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar oficina": {
+      "main": [
+        [
+          {
+            "node": "Pauta de exemplo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pauta de exemplo": {
+      "main": [
+        [
+          {
+            "node": "Uso confirmado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Uso confirmado?": {
+      "main": [
+        [
+          {
+            "node": "Existe transcrição?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Conferir autorização",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Existe transcrição?": {
+      "main": [
+        [
+          {
+            "node": "Preparar rascunho",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Pedir transcrição",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

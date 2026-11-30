@@ -1,6 +1,7 @@
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
+import { bindEditorialLab, matchesWorkshopSearch, workshopRoute, workshopsMarkup, workshopTitle } from './ai-workshops.js?v=1';
 import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-conta1';
 import { academyPricing, estimateMonthlyRevenue, isPartnerCertificationConfigured } from './monetization.js?v=0.1.0';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
@@ -103,11 +104,15 @@ function catalogMarkup() {
   </div>
   <div lang="pt-BR" dir="ltr">
    <ul class="catalog-facts" aria-label="Formação"><li><strong>480h</strong> planejadas</li><li><strong>${modules.length}</strong> módulos</li><li><strong>${allLessons.length}</strong> unidades de estudo</li></ul>
-   <section class="practice-workbench" aria-labelledby="architecture-title">
+   <div class="catalog-pathways"><section class="practice-workbench" aria-labelledby="workshops-title">
+    <h2 id="workshops-title">${workshopTitle}</h2>
+    <p>Teste um fluxo editorial no navegador e leve a prática para o n8n. Explore cinco oficinas e doze desafios de portfólio.</p>
+    <a class="text-button" href="#${workshopRoute}">Abrir oficinas de automação →</a>
+   </section><section class="practice-workbench" aria-labelledby="architecture-title">
     <h2 id="architecture-title">${architectureTitle}</h2>
     <p>Combine LLMs, RAG, MCP e agentes de IA em um laboratório de matrícula com três casos de atendimento.</p>
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
-   </section>
+   </section></div>
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
    <aside class="catalog-certificate">
@@ -327,8 +332,9 @@ function renderLesson(lesson){
 function searchMarkup(term){
  const t=term.trim().toLocaleLowerCase('pt-BR'),items=allLessons.map((lesson,index)=>({lesson,index})).filter(({lesson})=>(lesson.title+' '+lesson.intro+' '+lesson.practice).toLocaleLowerCase('pt-BR').includes(t));
  const showPath = (architectureTitle + ' trilha de arquitetura de IA LLMs RAG MCP agentes de IA matrícula').toLocaleLowerCase('pt-BR').includes(t);
+ const workshopLink = matchesWorkshopSearch(t) ? `<p>Oficinas · <a href="#${workshopRoute}">${workshopTitle}</a></p>` : '';
  const pathLink = showPath ? `<p>Trilha de estudo · <a href="#${architectureRoute}">${architectureTitle}</a></p>` : '';
- return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1>${pathLink}<p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:'<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
+ return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1>${workshopLink}${pathLink}<p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:workshopLink || pathLink ? '' : '<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
 }
 function renderProgress(){
  const items=allLessons.filter(x=>done.includes(x.id));
@@ -401,7 +407,7 @@ function render(){
  supportView++;
  pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
- const currentPage = lesson || courseLesson || route === architectureRoute || route.startsWith('modulo-')
+ const currentPage = lesson || courseLesson || route === architectureRoute || route === workshopRoute || route.startsWith('modulo-')
   ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
  for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
   if (link.hash === '#' + currentPage) link.setAttribute('aria-current', 'page');
@@ -410,6 +416,11 @@ function render(){
  if(lesson)renderLesson(lesson);
  else if(courseLesson)renderCourseLesson(courseLesson);
  else if(route==='cursos')main.innerHTML=catalogMarkup();
+ else if(route===workshopRoute){
+  main.innerHTML=workshopsMarkup(courseById,done);
+  bindEditorialLab(main.querySelector('#editorial-form'));
+  main.querySelector('#workshop-jump').addEventListener('click', () => main.querySelector('#editorial-title').focus());
+ }
  else if(route===architectureRoute){
   main.innerHTML=architectureMarkup(courseById,done);
   bindArchitectureLab(main.querySelector('#architecture-form'));

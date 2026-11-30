@@ -351,3 +351,63 @@ main:has(> .catalog):focus {
 .architecture-path fieldset {
   min-width: 0;
 }
+
+.catalog-pathways,
+.workshop-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.catalog-pathways { margin-block: 1rem 1.8rem; }
+.catalog-pathways > section { display: flex; flex-direction: column; align-items: start; margin: 0; }
+.catalog-pathways h2 { margin: 0; font-size: 1.35rem; }
+.catalog-pathways a { margin-top: auto; }
+
+.workshop-page { max-width: 67rem; margin-inline: auto; }
+.workshop-intro { margin: .9rem 0 1.8rem; border-bottom: 1px solid var(--line); padding-bottom: 1.3rem; }
+.workshop-intro h1 { margin: .25rem 0 .65rem; }
+.workshop-intro .lesson-lead { max-width: 64ch; margin: 0; }
+#workshop-jump { display: none; }
+.workshop-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: start; gap: clamp(1.4rem, 3vw, 3rem); }
+.workshop-grid h2 { margin: 0; }
+.workshop-grid p,
+.workshop-resources p { color: var(--muted); }
+.workshop-stage { margin-block: .6rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--surface); }
+.workshop-stage summary,
+.workshop-download summary { cursor: pointer; }
+.workshop-stage summary { padding: .85rem 1rem; }
+.workshop-stage summary::marker,
+.workshop-download summary::marker { color: var(--accent); }
+.workshop-stage summary span { display: inline-grid; gap: .1rem; max-width: calc(100% - 1.5rem); vertical-align: middle; }
+.workshop-stage summary small,
+.workshop-resources small { color: var(--muted); }
+.workshop-stage[open] { border-inline-start: 3px solid var(--accent); }
+.workshop-body { padding: 0 1rem 1rem; }
+.workshop-body > :first-child { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 0; }
+.workshop-body h3 { font-size: 1rem; margin-bottom: .35rem; }
+.workshop-projects { padding: 0; list-style: none; }
+.workshop-projects li { margin-block: .9rem; }
+.workshop-projects h4 { margin: 0; }
+.workshop-projects p { margin: .2rem 0 .5rem; }
+.workshop-check { padding-inline-start: .7rem; border-inline-start: 2px solid var(--line); font-size: .92rem; }
+.workshop-command { white-space: pre-wrap; overflow-wrap: anywhere; padding: .7rem; color: var(--text); background: var(--bg); }
+
+.editorial-lab { border: 1px solid var(--line); background: var(--surface); border-radius: .7rem; padding: clamp(1rem, 2.2vw, 1.5rem); }
+.editorial-lab .eyebrow { margin: 0 0 .35rem; color: var(--accent); }
+.editorial-lab form { display: grid; gap: .35rem; }
+.editorial-lab label { font-weight: 650; }
+.editorial-lab select,
+.editorial-lab textarea { width: 100%; margin-bottom: .6rem; padding: .65rem; font: inherit; border: 1px solid var(--control-border); border-radius: .35rem; background: var(--bg); color: var(--text); }
+.editorial-lab textarea { resize: vertical; }
+.editorial-lab output:not(:empty) { display: grid; gap: .3rem; margin-top: .5rem; padding: .8rem; border-inline-start: 3px solid var(--accent); background: var(--raised); }
+.workshop-download { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; }
+.workshop-resources { margin-top: 2rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.workshop-resources ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .7rem 1.25rem; }
+.workshop-resources li { border-top: 1px solid var(--line); padding-top: .7rem; }
+.workshop-resources small, .workshop-resources a { display: block; }
+.workshop-resources a { font-weight: 650; margin-top: .15rem; }
+.workshop-resources li p { margin: .35rem 0; font-size: .92rem; }
+@media (max-width: 740px) {
+  .catalog-pathways, .workshop-grid { grid-template-columns: 1fr; }
+  #workshop-jump { display: inline-block; margin-top: .8rem; }
+}
