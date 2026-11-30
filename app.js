@@ -1,5 +1,6 @@
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
+import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
 import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-conta1';
 import { academyPricing, estimateMonthlyRevenue, isPartnerCertificationConfigured } from './monetization.js?v=0.1.0';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
@@ -102,6 +103,11 @@ function catalogMarkup() {
   </div>
   <div lang="pt-BR" dir="ltr">
    <ul class="catalog-facts" aria-label="Formação"><li><strong>480h</strong> planejadas</li><li><strong>${modules.length}</strong> módulos</li><li><strong>${allLessons.length}</strong> unidades de estudo</li></ul>
+   <section class="practice-workbench" aria-labelledby="architecture-title">
+    <h2 id="architecture-title">${architectureTitle}</h2>
+    <p>Combine LLMs, RAG, MCP e agentes de IA em um laboratório de matrícula com três casos de atendimento.</p>
+    <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
+   </section>
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
    <aside class="catalog-certificate">
@@ -236,6 +242,9 @@ function renderCourseLesson(lesson){
  const criteria=lesson.requiredProject?`<section class="project-checklist"><h2>Critérios de entrega</h2><p>Marque cada item após conferir sua entrega.</p>${lesson.criteria.map((item,index)=>`<label class="quiz-option"><input class="project-criterion" type="checkbox" value="${index}"><span>${esc(item)}</span></label>`).join('')}</section>`:'';
   main.innerHTML=`<div class="lesson-topline"><a class="back-link" href="#modulo-${track.number}">← ${esc(track.title)}</a><span>${done.includes(lesson.id)?'✓ Concluída':esc(lesson.kind)}</span></div><article class="course-lesson"><p class="eyebrow">MÓDULO ${String(track.number).padStart(2,'0')} · UNIDADE ${String(lesson.unitNumber).padStart(2,'0')} DE ${lesson.unitCount} · ${lesson.hours}H</p><h1>${esc(lesson.title)}</h1><p class="lesson-lead">${esc(lesson.intro)}</p><div class="course-content">${lesson.sections.map(([heading,text])=>`<section class="lesson-section"><h2>${esc(heading)}</h2><p>${esc(text)}</p></section>`).join('')}${lesson.example?`<pre class="course-example"><code>${esc(lesson.example)}</code></pre>`:''}</div><section class="practice-block"><p class="eyebrow">ATIVIDADE</p><h2>Aplicação no seu projeto</h2><p>${esc(lesson.practice)}</p></section>${practiceWorkbenchMarkup(lesson)}${criteria}<section class="hint-block"><h2>Dicas progressivas</h2><div id="course-hint-content"><p class="muted">As dicas aparecem uma por vez, quando você pedir.</p></div><button id="course-hint-next" type="button" class="quiet-button">Mostrar dica</button></section><section class="quiz-block"><p class="eyebrow">AVALIAÇÃO</p><h2>Confira o que aprendeu</h2><p class="muted">Responda às questões e leia o feedback individual.</p><form id="course-quiz">${lesson.questions.map((item,index)=>`<fieldset><legend>${index+1}. ${esc(item.q)}</legend>${item.o.map((option,choice)=>`<label class="quiz-option"><input type="radio" name="cq${index}" value="${choice}" required><span>${esc(option)}</span></label>`).join('')}<p id="course-feedback-${index}" class="question-feedback" aria-live="polite"></p></fieldset>`).join('')}<button type="submit">Corrigir avaliação</button></form><p id="course-quiz-result" role="status" aria-live="polite"></p></section><p id="course-unit-status" class="status-line" role="status" aria-live="polite">${done.includes(lesson.id)?'Esta unidade já está concluída.':''}</p><div class="next-lesson"><span>Unidade ${lesson.unitNumber} de ${lesson.unitCount} · ${lesson.hours}h planejadas</span><a id="next-course-unit" class="button ${done.includes(lesson.id)?'':'is-disabled'}" href="${nextHref}" aria-disabled="${done.includes(lesson.id)?'false':'true'}" tabindex="${done.includes(lesson.id)?'0':'-1'}">${nextLabel}</a></div></article>`;
   document.querySelector('.quiz-block').insertAdjacentHTML('afterend',unitAnswerHelpMarkup(lesson));
+  if (isArchitectureLesson(lesson.id)) {
+    main.querySelector('.lesson-topline').insertAdjacentHTML('afterend', `<a class="back-link" href="#${architectureRoute}">Ver trilha de Arquitetura de Software com IA</a>`);
+  }
   attachPracticeWorkbench(lesson);
  completeCourseUnit(lesson);
   document.querySelector('#copy-unit-answer').addEventListener('click',async()=>{
@@ -317,7 +326,9 @@ function renderLesson(lesson){
 }
 function searchMarkup(term){
  const t=term.trim().toLocaleLowerCase('pt-BR'),items=allLessons.map((lesson,index)=>({lesson,index})).filter(({lesson})=>(lesson.title+' '+lesson.intro+' '+lesson.practice).toLocaleLowerCase('pt-BR').includes(t));
- return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1><p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:'<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
+ const showPath = (architectureTitle + ' trilha de arquitetura de IA LLMs RAG MCP agentes de IA matrícula').toLocaleLowerCase('pt-BR').includes(t);
+ const pathLink = showPath ? `<p>Trilha de estudo · <a href="#${architectureRoute}">${architectureTitle}</a></p>` : '';
+ return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1>${pathLink}<p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:'<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
 }
 function renderProgress(){
  const items=allLessons.filter(x=>done.includes(x.id));
@@ -390,7 +401,7 @@ function render(){
  supportView++;
  pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
- const currentPage = lesson || courseLesson || route.startsWith('modulo-')
+ const currentPage = lesson || courseLesson || route === architectureRoute || route.startsWith('modulo-')
   ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
  for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
   if (link.hash === '#' + currentPage) link.setAttribute('aria-current', 'page');
@@ -399,6 +410,10 @@ function render(){
  if(lesson)renderLesson(lesson);
  else if(courseLesson)renderCourseLesson(courseLesson);
  else if(route==='cursos')main.innerHTML=catalogMarkup();
+ else if(route===architectureRoute){
+  main.innerHTML=architectureMarkup(courseById,done);
+  bindArchitectureLab(main.querySelector('#architecture-form'));
+ }
  else if(route==='modulo-1')main.innerHTML=moduleLessons();
  else if(/^modulo-\d+$/.test(route)){const track=courseTracks.find(item=>item.number===Number(route.slice(7)));main.innerHTML=track?courseOverview(track):catalogMarkup()}
  else if(route==='progresso')renderProgress();

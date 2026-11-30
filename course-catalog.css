@@ -316,3 +316,38 @@ main:has(> .catalog):focus {
   .catalog-module > .catalog-module-body { padding: .8rem .75rem 1rem; }
   .catalog-module .lesson-row { grid-template-columns: 1.45rem minmax(0, 1fr) auto; }
 }
+
+.architecture-path {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.architecture-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+  gap: .75rem 2rem;
+  padding-inline-start: 1.65rem;
+}
+
+.architecture-steps li {
+  padding: .5rem .25rem .9rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.architecture-steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.architecture-steps h3,
+.architecture-steps p {
+  margin: .25rem 0 .4rem;
+}
+
+.architecture-path select {
+  max-width: 100%;
+}
+
+.architecture-path fieldset {
+  min-width: 0;
+}
