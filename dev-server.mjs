@@ -19,12 +19,12 @@ const privateFiles = new Set(["package.json", "package-lock.json"]);
 
 createServer(async (request, response) => {
   response.setHeader("Cross-Origin-Opener-Policy", "same-origin");
-  response.setHeader("Cross-Origin-Embedder-Policy", "require-corp");
+  const path = new URL(request.url, "http://127.0.0.1").pathname;
+  response.setHeader("Cross-Origin-Embedder-Policy", path === "/estudar.html" ? "unsafe-none" : "require-corp");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Cache-Control", "no-store");
 
-  const path = new URL(request.url, "http://127.0.0.1").pathname;
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;
