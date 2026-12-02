@@ -1,4 +1,4 @@
-import { initializeAccount, createStudentAccount, signInAccount, sendVerificationEmail, sendPasswordReset, updatePassword, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-conta1';
+import { initializeAccount, createStudentAccount, signInWithProvider, enabledOAuthProviders, exportOwnData, deleteOwnAccount, signInAccount, sendVerificationEmail, sendPasswordReset, updatePassword, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-conta2';
 import { lessons } from './data.js?v=0.4.0-pratica4';
 import { courseLessons } from './courses.js?v=0.4.0-unidades1';
 import { validProgress } from './logic.js?v=0.4.0-r6';
@@ -68,7 +68,7 @@ function sameValue(a, b) {
   return keys.length === Object.keys(b).length && keys.every(key => Object.hasOwn(b, key) && sameValue(a[key], b[key]));
 }
 
-function activateWorkspace(nextOwner) {
+function activateWorkspace(nextOwner, {discardPrevious = false} = {}) {
   const previous = stored(ownerKey, null);
   if (previous === nextOwner) return;
   if (previous === null) {
@@ -76,7 +76,8 @@ function activateWorkspace(nextOwner) {
     return;
   }
   const workspaceKey = id => 'bravacode.workspace.' + id;
-  localStorage.setItem(workspaceKey(previous), JSON.stringify(localSnapshot()));
+  if (discardPrevious) localStorage.removeItem(workspaceKey(previous));
+  else localStorage.setItem(workspaceKey(previous), JSON.stringify(localSnapshot()));
   const restored = stored(workspaceKey(nextOwner), {completed_lessons: [], lesson_drafts: {}});
   for (const id of lessonIds) {
     for (const field of ['code', 'inputs', 'updatedAt']) localStorage.removeItem(storageKey(id, field));
@@ -129,16 +130,23 @@ function markup() {
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message || 'Conta conectada.') + '</p>' +
       '<div class="account-actions"><button id="account-sync-now" type="button" class="secondary">Sincronizar agora</button>' +
       '<button id="account-signout" type="button" class="quiet-button">Sair</button></div>' +
-      '<button id="account-forgot-password" type="button" class="text-button">Enviar link para trocar senha</button>';
+      '<button id="account-forgot-password" type="button" class="text-button">Enviar link para trocar senha</button>' +
+      '<div class="account-actions"><button id="account-export" type="button" class="secondary">Baixar meus dados</button>' +
+      '<button id="account-delete" type="button" class="quiet-button">Excluir minha conta</button></div>';
   }
   const signup = mode === 'signup';
+  const providers = enabledOAuthProviders();
   return '<strong>' + (signup ? 'Criar conta BravaCode' : 'Entrar na BravaCode') + '</strong>' +
     '<p>Use seu e-mail e uma senha exclusiva da BravaCode. A senha da sua caixa de e-mail não é solicitada. Com o site hospedado e a sincronização ativa, você poderá continuar em outros dispositivos.</p>' +
     '<div class="account-mode-switch" role="group" aria-label="Acesso à conta">' +
     '<button id="account-mode-signin" type="button" class="quiet-button" aria-pressed="' + (!signup) + '">Entrar</button>' +
     '<button id="account-mode-signup" type="button" class="quiet-button" aria-pressed="' + signup + '">Criar conta</button></div>' +
+    (providers.length ? '<div class="account-actions" aria-label="Outras formas de entrar">' +
+      providers.map(provider => '<button id="account-oauth-' + provider + '" type="button" class="secondary">Continuar com ' + (provider === 'google' ? 'Google' : 'GitHub') + '</button>').join('') +
+      '</div>' : '') +
     '<form id="account-form" class="account-form"><label for="account-email">E-mail</label>' +
     '<input id="account-email" name="email" type="email" autocomplete="email" required>' +
+    (signup ? '<label for="account-display-name">Nome</label><input id="account-display-name" name="displayName" type="text" minlength="1" maxlength="120" autocomplete="name" required>' : '') +
     '<label for="account-password">Senha ' + (signup ? '(mínimo 12 caracteres)' : '') + '</label>' +
     '<input id="account-password" name="password" type="password" autocomplete="' + (signup ? 'new-password' : 'current-password') + '"' +
     (signup ? ' minlength="12"' : '') + ' required>' +
@@ -270,6 +278,41 @@ profile.addEventListener('click', async (event) => {
     catch (error) { showMessage(error.message || 'Não foi possível encerrar a sessão.', true); }
     finally { button.disabled = false; }
   }
+  if (button.id.startsWith('account-oauth-')) {
+    const provider = button.id.slice('account-oauth-'.length);
+    button.disabled = true;
+    try { await signInWithProvider(provider); }
+    catch (error) { showMessage(error.message || 'Não foi possível iniciar o login.', true); }
+    finally { button.disabled = false; }
+  }
+  if (button.id === 'account-export') {
+    button.disabled = true;
+    try {
+      const data = await exportOwnData();
+      const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'bravacode-dados-pessoais.json';
+      link.click();
+      const downloadUrl = link.href;
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+      showMessage('Seus dados foram exportados.');
+    } catch (error) { showMessage(error.message || 'Não foi possível exportar seus dados.', true); }
+    finally { button.disabled = false; }
+  }
+  if (button.id === 'account-delete') {
+    if (!window.confirm('Excluir sua conta e os dados associados? Essa ação não pode ser desfeita.')) return;
+    button.disabled = true;
+    try {
+      await deleteOwnAccount();
+      user = null;
+      try { activateWorkspace(guest, {discardPrevious: true}); }
+      catch { showMessage('A conta foi excluída, mas o armazenamento local não pôde ser atualizado.', true); }
+      message = 'Sua conta foi excluída.';
+      render();
+    } catch (error) { showMessage(error.message || 'Não foi possível excluir a conta.', true); }
+    finally { button.disabled = false; }
+  }
 });
 profile.addEventListener('submit', async (event) => {
   const form = event.target;
@@ -293,10 +336,11 @@ profile.addEventListener('submit', async (event) => {
   const password = form.elements.password.value;
   const submit = form.querySelector('[type=submit]');
   if (mode === 'signup' && password.length < 12) { showMessage('Escolha uma senha exclusiva com pelo menos 12 caracteres.', true); return; }
+  if (mode === 'signup' && !form.elements.displayName.value.trim()) { showMessage('Informe seu nome.', true); return; }
   submit.disabled = true;
   try {
     if (mode === 'signup') {
-      await createStudentAccount(email, password);
+      await createStudentAccount(email, password, form.elements.displayName.value);
       pendingEmail = email;
       message = 'Confira o e-mail de confirmação para entrar e sincronizar o progresso.';
     } else {

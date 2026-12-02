@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-v0.4.0-sala2";
+const CACHE_NAME = "bravacode-shell-v0.4.0-saas2";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
@@ -11,9 +11,9 @@ const PRECACHE = [
   "./python-criteria.js?v=0.4.0-pratica4", "./python-projects.js?v=0.4.0-pratica4",
   "./i18n.js?v=0.4.0-intl5", "./certificates.js?v=0.4.0-intl5",
   "./data.js?v=0.4.0-pratica4", "./courses.js?v=0.4.0-unidades1",
-  "./config.js?v=0.4.0-pix1", "./logic.js?v=0.4.0-r6",
+  "./config.js?v=0.4.0-pix2", "./logic.js?v=0.4.0-r6",
   "./practice-logic.js?v=0.4.0-unidades1", "./practice-labs.js?v=0.4.0-unidades1",
-  "./account-manager.js?v=0.4.0-conta1", "./account.js?v=0.4.0-conta1",
+  "./account-manager.js?v=0.4.0-conta2", "./account.js?v=0.4.0-conta2",
   "./sync-utils.js?v=0.4.0-hands-on2",
 ];
 

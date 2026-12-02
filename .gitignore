@@ -5,6 +5,7 @@ node_modules/
 pix.local.json
 pix-qr.png
 .vercel/
+.temp/
 .firebase/
 firebase-debug.log
 *.log

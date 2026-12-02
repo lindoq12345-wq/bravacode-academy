@@ -2,7 +2,13 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicRuntimeConfig } from "./runtime-config.js";
 const root = new URL("./", import.meta.url);
+try {
+  process.loadEnvFile(fileURLToPath(new URL("./.env", root)));
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 const port = Number(process.env.BRAVACODE_PORT || 3001);
 const mime = {
   ".html": "text/html; charset=utf-8",
@@ -27,6 +33,17 @@ createServer(async (request, response) => {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
+    return;
+  }
+  if (path === "/api/supabase-config") {
+    try {
+      const body = JSON.stringify(publicRuntimeConfig(process.env));
+      response.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "X-Content-Type-Options": "nosniff" });
+      response.end(request.method === "HEAD" ? undefined : body);
+    } catch {
+      response.writeHead(500, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(request.method === "HEAD" ? undefined : JSON.stringify({ error: "Configuração pública do Supabase inválida." }));
+    }
     return;
   }
   const name = path === "/" ? "index.html" : path.slice(1);

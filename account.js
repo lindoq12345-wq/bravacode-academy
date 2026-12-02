@@ -1,4 +1,4 @@
-import { supabaseConfig } from "./config.js?v=0.4.0-pix1";
+import { loadSupabaseConfig, supabaseConfig } from "./config.js?v=0.4.0-pix2";
 
 const sdkUrl = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/+esm";
 const columns = "completed_lessons,lesson_drafts,revision";
@@ -6,8 +6,15 @@ let clientPromise;
 
 export function isAccountConfigured() {
   const { url, publishableKey } = supabaseConfig;
-  return /^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(url)
+  return (/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(url)
+      || /^http:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/?$/i.test(url))
     && /^sb_publishable_[\w-]+$/.test(publishableKey);
+}
+
+export function enabledOAuthProviders() {
+  return Object.entries(supabaseConfig.oauthProviders)
+    .filter(([, enabled]) => enabled)
+    .map(([provider]) => provider);
 }
 
 async function client() {
@@ -28,6 +35,11 @@ function student(user) {
 }
 
 export async function initializeAccount(onChange = () => {}) {
+  try {
+    await loadSupabaseConfig();
+  } catch (error) {
+    return { configured: true, user: null, error: error.message || "Falha ao carregar a configuração da conta." };
+  }
   if (!isAccountConfigured()) return { configured: false, user: null, error: "" };
   try {
     // A recuperação pode redirecionar com o tipo no fragmento antes do roteador.
@@ -47,9 +59,19 @@ function returnTo() {
   return new URL(location.pathname, location.origin).href;
 }
 
-export async function createStudentAccount(email, password) {
+export async function createStudentAccount(email, password, displayName) {
   const { auth } = await client();
-  return checked(await auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: returnTo() } }));
+  return checked(await auth.signUp({
+    email: email.trim(),
+    password,
+    options: { emailRedirectTo: returnTo(), data: { name: displayName.trim() } },
+  }));
+}
+
+export async function signInWithProvider(provider) {
+  if (!enabledOAuthProviders().includes(provider)) throw Error("Este provedor de login não está habilitado.");
+  const { auth } = await client();
+  checked(await auth.signInWithOAuth({ provider, options: { redirectTo: returnTo() } }));
 }
 
 export async function signInAccount(email, password) {
@@ -99,5 +121,17 @@ export async function saveStudentProgress(userId, snapshot, remote) {
   const saved = checked(await db.from("student_progress").update(data).eq("user_id", userId)
     .eq("revision", remote.revision).select("revision").maybeSingle());
   return Boolean(saved);
+}
+
+export async function exportOwnData() {
+  const db = await client();
+  return checked(await db.rpc("export_my_data"));
+}
+
+export async function deleteOwnAccount() {
+  const db = await client();
+  checked(await db.rpc("delete_my_account"));
+  const { auth } = await client();
+  checked(await auth.signOut({ scope: "local" }));
 }
 

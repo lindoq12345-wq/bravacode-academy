@@ -14,6 +14,8 @@ Com COOP e COEP, o terminal responde a input() com memória compartilhada e o Wo
 
 Os identificadores, as chaves de armazenamento e o formato dos rascunhos são mantidos. O rascunho de Python e as respostas preparadas ficam no armazenamento do navegador. As respostas fornecidas durante uma execução ficam na sessão. A autenticação e as políticas por linha do Postgres só entram em uso quando o responsável configura um projeto Supabase real. A tabela student_progress usa o ID autenticado como chave. O sincronizador compara revisões para tratar gravações concorrentes. Certificados locais refletem o progresso salvo no navegador.
 
+`account.js` carrega a configuração pública pelo endpoint Vercel `api/supabase-config.js`; em desenvolvimento, `dev-server.mjs` fornece a mesma resposta a partir de `.env`. Apenas URL, publishable key e flags de provedores OAuth são expostos. A migração versionada cria os modelos relacionais e políticas RLS; progresso atual ainda sincroniza pelo snapshot legado `student_progress`. `export_my_data()` limita a exportação ao usuário autenticado. `delete_my_account()` só remove o ID retornado por `auth.uid()` e deixa a exclusão propagar pelas chaves estrangeiras.
+
 `config.js` define as sugestões simbólicas de apoio via Pix. A rota de apoio apresenta valores opcionais de R$ 10, R$ 20 e R$ 50; as transferências são manuais e não há cobrança automática, benefícios associados ou confirmação financeira.
 
 `assistant-faq.js` atende dúvidas comuns com respostas predefinidas no navegador. As mensagens não são enviadas a terceiros nem armazenadas; perguntas não reconhecidas recebem uma orientação para consultar os temas cobertos.

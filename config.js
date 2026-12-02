@@ -2,7 +2,25 @@
 export const supabaseConfig = {
   url: '',
   publishableKey: '',
+  oauthProviders: { google: false, github: false },
 };
+
+export async function loadSupabaseConfig() {
+  if (typeof navigator !== "undefined" && !navigator.onLine) return;
+  const response = await fetch(new URL("./api/supabase-config", import.meta.url), { cache: "no-store" });
+  if (response.status === 404) return;
+  if (!response.ok) throw new Error("Não foi possível carregar a configuração pública do Supabase.");
+  const value = await response.json();
+  if (typeof value.url !== "string" || typeof value.publishableKey !== "string") {
+    throw new Error("A configuração pública do Supabase está incompleta.");
+  }
+  supabaseConfig.url = value.url;
+  supabaseConfig.publishableKey = value.publishableKey;
+  supabaseConfig.oauthProviders = {
+    google: value.oauthProviders?.google === true,
+    github: value.oauthProviders?.github === true,
+  };
+}
 
 export const pixSuggestedAmounts = [10, 20, 50];
 

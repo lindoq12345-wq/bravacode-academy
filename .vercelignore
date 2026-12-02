@@ -1,6 +1,7 @@
 node_modules/
 .github/
 .git/
+.vscode/
 .env*
 pix.local.json
 pix-qr.png
@@ -9,3 +10,4 @@ tests/
 dev-server.mjs
 supabase-schema.sql
 firestore.rules
+supabase/
