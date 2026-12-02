@@ -123,6 +123,23 @@ function catalogModuleMarkup(title, hours, tag, number) {
  </details>`;
 }
 
+const cs50Course = {
+ title: 'CS50 de Harvard · Introdução à cibersegurança',
+ description: 'Aprenda a proteger suas contas, seus dados e os sistemas e aplicativos que você usa. No projeto final, você analisa um caso real e explica como evitar um incidente semelhante.',
+ format: 'Gratuito · Em inglês · 5 semanas de conteúdo',
+ url: 'https://cs50.harvard.edu/cybersecurity/'
+};
+
+function cs50CourseMarkup() {
+ return `<section class="practice-workbench" aria-labelledby="cs50-title">
+  <p class="eyebrow">Curso externo · Harvard OpenCourseWare</p>
+  <h2 id="cs50-title">${cs50Course.title}</h2>
+  <p class="muted">${cs50Course.format}</p>
+  <p>${cs50Course.description}</p>
+  <a class="text-button" href="${cs50Course.url}" hreflang="en">Acessar o curso no site de Harvard</a>
+ </section>`;
+}
+
 function catalogMarkup() {
  const rows = modules.map(([title, hours, tag], index) => catalogModuleMarkup(title, hours, tag, index + 1)).join('');
  return `<section class="catalog">
@@ -142,6 +159,7 @@ function catalogMarkup() {
     <p>Combine LLMs, RAG, MCP e agentes de IA em um laboratório de matrícula com três casos de atendimento.</p>
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
+   ${cs50CourseMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
    <aside class="catalog-certificate">
@@ -360,10 +378,13 @@ function renderLesson(lesson){
 }
 function searchMarkup(term){
  const t=term.trim().toLocaleLowerCase('pt-BR'),items=allLessons.map((lesson,index)=>({lesson,index})).filter(({lesson})=>(lesson.title+' '+lesson.intro+' '+lesson.practice).toLocaleLowerCase('pt-BR').includes(t));
+ const normalizeSearch = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
+ const cs50Index = normalizeSearch([cs50Course.title, cs50Course.description, cs50Course.format, "CS50's Introduction to Cybersecurity", 'segurança digital segurança da informação privacidade'].join(' '));
+ const showCs50 = normalizeSearch(t).split(/\s+/).every(word => cs50Index.includes(word));
  const showPath = (architectureTitle + ' trilha de arquitetura de IA LLMs RAG MCP agentes de IA matrícula').toLocaleLowerCase('pt-BR').includes(t);
  const workshopLink = matchesWorkshopSearch(t) ? `<p>Oficinas · <a href="#${workshopRoute}">${workshopTitle}</a></p>` : '';
  const pathLink = showPath ? `<p>Trilha de estudo · <a href="#${architectureRoute}">${architectureTitle}</a></p>` : '';
- return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1>${workshopLink}${pathLink}<p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:workshopLink || pathLink ? '' : '<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
+ return `<section class="search-results"><p class="eyebrow">BUSCA NO CURRÍCULO</p><h1>${t?'Resultados para “'+esc(term)+'”':'Explore todo o currículo'}</h1>${workshopLink}${pathLink}${showCs50 ? cs50CourseMarkup() : ''}${items.length || !showCs50 ? `<p>${items.length} ${items.length===1?'unidade encontrada':'unidades encontradas'}.</p>` : ''}${items.length?`<ul class="lesson-list search-list">${items.map(x=>lessonLink(x.lesson,x.index)).join('')}</ul>`:workshopLink || pathLink || showCs50 ? '' : '<p>Nenhuma unidade corresponde à busca.</p>'}</section>`;
 }
 function renderProgress(){
  const items=allLessons.filter(x=>done.includes(x.id));

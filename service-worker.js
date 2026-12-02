@@ -1,8 +1,8 @@
-const CACHE_NAME = "bravacode-shell-v0.4.0-faq1";
+const CACHE_NAME = "bravacode-shell-v0.4.0-cs50";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
-  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.0-visual1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-faq1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
+  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.0-visual1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=0.4.0-cs50", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
   "./practice-answer-key.js?v=0.1.0",
   "./python-lab.js?v=0.4.0-respostas1", "./python-worker.js?v=0.4.0-pratica4",
   "./python-grader.js?v=0.4.0-pratica4", "./python-quizzes.js?v=0.4.0-pratica4",
