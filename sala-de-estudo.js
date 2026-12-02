@@ -28,15 +28,18 @@ function showHarvard() {
   main.innerHTML = courseHeading(course) + `<div class="study-layout"><section aria-labelledby="lesson-title">
     <h2 id="lesson-title">Semana ${week} · ${lesson.title}</h2>
     <figure class="study-player"><div id="lecture-player">${player(lesson.title + ' · CS50, áudio em inglês', 'https://video.cs50.io/' + lesson.video)}</div>
-    <figcaption>Aula de David J. Malan, em inglês.</figcaption></figure>
+    <figcaption>Vídeo original em inglês de <a href="${course.officialUrl}" lang="en">CS50’s Introduction to Cybersecurity</a>, com David J. Malan (Harvard).
+      Exibido sem alterações sob a <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br">licença CC BY-NC-SA 4.0</a>.
+      O guia em português é da BravaCode Academy.</figcaption></figure>
     <button type="button" class="quiet-button" id="switch-player">Usar vídeo MP4 nesta página</button>
     <section class="study-panel"><h2>Guia da BravaCode em português</h2><p>${lesson.guide}</p><p><strong>Para pensar</strong></p><p>${lesson.question}</p></section>
     </section><aside><nav aria-label="Aulas do CS50"><h2>Aulas do curso</h2><ol class="study-topics">${topics}</ol></nav>
     <h2>Material oficial</h2><ul class="study-resources">
-      <li><a href="https://www.edx.org/learn/cybersecurity/harvard-university-cs50-s-introduction-to-cybersecurity">Transcrições em português na edX</a></li>
+      <li><a href="https://www.edx.org/learn/cybersecurity/harvard-university-cs50-s-introduction-to-cybersecurity">Transcrições em português na plataforma edX®</a></li>
       <li><a href="${lessonUrl}">Notas e atividade da semana em Harvard</a></li>
       <li><a href="${course.officialUrl}project/">Projeto final do CS50</a></li>
-    </ul></aside></div>`;
+    </ul></aside></div>
+    <footer><p class="muted">edX é uma marca registrada da edX LLC. Todos os direitos reservados.</p></footer>`;
   const container = document.querySelector('#lecture-player');
   const original = container.innerHTML;
   const toggle = document.querySelector('#switch-player');
