@@ -34,3 +34,23 @@ jobs:
       - run: python tests/test_navigation.py
         env:
           CHROME_BIN: /usr/bin/google-chrome
+
+  database:
+    name: Banco Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Criar banco descartável a partir das migrações
+        run: npx --yes supabase@3.5.0 start --exclude studio,postgres-meta,imgproxy,realtime,edge-runtime,logflare,vector,supavisor,mailpit
+      - name: Conferir estrutura e permissões no PostgreSQL
+        run: psql -X --set=ON_ERROR_STOP=1 --file=tests/database.sql
+        env:
+          PGHOST: 127.0.0.1
+          PGPORT: 54322
+          PGDATABASE: postgres
+          PGUSER: postgres
+          PGPASSWORD: postgres

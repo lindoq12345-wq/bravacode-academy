@@ -1,0 +1,22 @@
+name: Verificar Supabase em produção
+on:
+  status:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    if: github.event_name == 'workflow_dispatch' || (github.event.context == 'Vercel' && github.event.state == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Identificar a revisão da main
+        id: main
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Consultar o catálogo a partir da configuração publicada
+        if: github.event_name == 'workflow_dispatch' || github.event.sha == steps.main.outputs.sha
+        run: python tests/supabase_producao.py
