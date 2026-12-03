@@ -16,7 +16,11 @@ const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo'
 const allowedHosts = new Set(['tecnoblog.net','www.tecnoblog.net','openai.com','www.openai.com','github.blog','blog.github.com']);
 let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
 
-const applyTheme = bindTheme(current => { theme.textContent = current === 'dark' ? 'Tema claro' : 'Tema escuro'; }, { defaultTheme: 'light' });
+const applyTheme = bindTheme(current => {
+  const next = current === 'dark' ? 'Claro' : 'Escuro';
+  $('revista-tema-label').textContent = next;
+  theme.setAttribute('aria-label', 'Ativar tema ' + next.toLowerCase());
+}, { defaultTheme: 'light' });
 theme.addEventListener('click', applyTheme);
 theme.hidden = false;
 
@@ -45,6 +49,7 @@ function meta(item) {
 }
 function card(item) {
   const el = make('article', '', 'revista-card');
+  el.dataset.topic = item.category;
   const heading = make('h3', item.title);
   heading.lang = item.lang;
   const open = make('a', 'Ler ficha da notícia →');
