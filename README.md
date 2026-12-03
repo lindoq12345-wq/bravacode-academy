@@ -38,9 +38,12 @@ Materiais gratuitos: [guia de revisão de Python](./GUIA-PYTHON.md), [oficina de
 
 ## Testes e verificação
 
+- Para verificar o JavaScript, use Node.js 22.13+ ou 24+, rode `npm ci` e `npm run lint`. As dependências de desenvolvimento ficam fora do aplicativo entregue ao aluno.
+- Os testes da interface abrem um servidor temporário e um Chromium com perfil isolado. Com Python 3.12 em um ambiente virtual, rode `python -m pip install -r tests/requirements-ui.txt`, `python -m playwright install chromium` e `python tests/test_navigation.py`. A variável opcional `CHROME_BIN` permite usar um Chromium já instalado.
+- O site carrega HTML, CSS e módulos ES diretamente. A Vercel empacota a função em `api/` durante a publicação.
 - `npm test` roda a suíte JavaScript usando o Node.js.
 - `npm run test:python` executa o mesmo avaliador do navegador no Python 3. Confere as 40 soluções de referência, reprova os 40 códigos iniciais e verifica casos como uma função vazia, limites incorretos, uma implementação alternativa e uma suíte de testes sem asserções úteis.
-- O GitHub Actions está configurado para rodar ambas as suítes quando a revisão for publicada no repositório.
+- A integração contínua roda o lint, as suítes JavaScript e Python e os testes de navegação em Chromium.
 
 A auditoria local também verifica o Worker real no navegador. Consulte o relatório de validação desta revisão para resultados e limites.
 

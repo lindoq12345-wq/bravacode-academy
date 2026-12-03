@@ -11,3 +11,5 @@ dev-server.mjs
 supabase-schema.sql
 firestore.rules
 supabase/
+.temp/
+eslint.config.js

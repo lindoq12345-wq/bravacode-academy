@@ -4,6 +4,13 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Interface e navegação da formação
+
+- O cabeçalho compacto reúne as rotas, ajuda, idioma, instalação e tema. O menu responde a teclado, toque, mudança de largura e Escape. O atalho para o conteúdo mantém a aula ou o catálogo aberto.
+- A página inicial abre a próxima aula de Python a partir do progresso do aluno, indica o total concluído e oferece busca no currículo.
+- O tema inicial segue o dispositivo. A página principal e a sala de estudo respeitam a preferência salva. O cache da PWA inclui os novos módulos.
+- A suíte de interface cobre cinco larguras, os dois temas, escrita da direita para a esquerda, foco, busca e uso offline. ESLint verifica o JavaScript do projeto.
+
 ### Conta e sincronização
 
 - O acesso opcional passa a usar Supabase Auth e políticas por linha no Postgres. Inclui confirmação, redefinição de senha e progresso por conta.

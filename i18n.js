@@ -52,6 +52,10 @@ export const supportedLocales = [
 ];
 const messages = {
   "pt-BR": {
+    "menu": "Menu",
+    "openLesson": "Abrir aula",
+    "reviewFirstLesson": "Revisar primeira aula",
+    "help": "Ajuda",
     "skip": "Ir ao conteúdo",
     "search": "Buscar aulas e conceitos",
     "courses": "Cursos",
@@ -103,6 +107,10 @@ const messages = {
     "certificateBack": "Voltar ao progresso"
   },
   "en": {
+    "menu": "Menu",
+    "openLesson": "Open lesson",
+    "reviewFirstLesson": "Review first lesson",
+    "help": "Help",
     "skip": "Skip to content",
     "search": "Search lessons and concepts",
     "courses": "Courses",
@@ -154,6 +162,10 @@ const messages = {
     "certificateBack": "Back to progress"
   },
   "es": {
+    "menu": "Menú",
+    "openLesson": "Abrir lección",
+    "reviewFirstLesson": "Repasar la primera lección",
+    "help": "Ayuda",
     "skip": "Ir al contenido",
     "search": "Buscar clases y conceptos",
     "courses": "Cursos",
@@ -205,6 +217,10 @@ const messages = {
     "certificateBack": "Volver al progreso"
   },
   "ru": {
+    "menu": "Меню",
+    "openLesson": "Открыть урок",
+    "reviewFirstLesson": "Повторить первый урок",
+    "help": "Помощь",
     "skip": "К содержанию",
     "search": "Поиск уроков и понятий",
     "courses": "Курсы",
@@ -256,6 +272,10 @@ const messages = {
     "certificateBack": "Вернуться к прогрессу"
   },
   "hi": {
+    "menu": "मेन्यू",
+    "openLesson": "पाठ खोलें",
+    "reviewFirstLesson": "पहला पाठ दोहराएँ",
+    "help": "सहायता",
     "skip": "मुख्य सामग्री पर जाएँ",
     "search": "पाठ और अवधारणाएँ खोजें",
     "courses": "पाठ्यक्रम",
@@ -307,6 +327,10 @@ const messages = {
     "certificateBack": "प्रगति पर लौटें"
   },
   "zh-CN": {
+    "menu": "菜单",
+    "openLesson": "打开课程",
+    "reviewFirstLesson": "复习第一课",
+    "help": "帮助",
     "skip": "跳转到内容",
     "search": "搜索课程和概念",
     "courses": "课程",
@@ -358,6 +382,10 @@ const messages = {
     "certificateBack": "返回学习进度"
   },
   "ar": {
+    "menu": "القائمة",
+    "openLesson": "فتح الدرس",
+    "reviewFirstLesson": "مراجعة الدرس الأول",
+    "help": "مساعدة",
     "skip": "انتقل إلى المحتوى",
     "search": "ابحث عن الدروس والمفاهيم",
     "courses": "الدورات",
@@ -409,6 +437,10 @@ const messages = {
     "certificateBack": "العودة إلى التقدم"
   },
   "fa": {
+    "menu": "منو",
+    "openLesson": "باز کردن درس",
+    "reviewFirstLesson": "مرور درس اول",
+    "help": "راهنما",
     "skip": "رفتن به محتوای اصلی",
     "search": "جست‌وجوی درس‌ها و مفاهیم",
     "courses": "دوره‌ها",
@@ -460,6 +492,10 @@ const messages = {
     "certificateBack": "بازگشت به پیشرفت"
   },
   "id": {
+    "menu": "Menu",
+    "openLesson": "Buka pelajaran",
+    "reviewFirstLesson": "Ulangi pelajaran pertama",
+    "help": "Bantuan",
     "skip": "Langsung ke konten",
     "search": "Cari pelajaran dan konsep",
     "courses": "Kursus",
@@ -511,6 +547,10 @@ const messages = {
     "certificateBack": "Kembali ke progres"
   },
   "am": {
+    "menu": "ምናሌ",
+    "openLesson": "ትምህርቱን ክፈት",
+    "reviewFirstLesson": "የመጀመሪያውን ትምህርት ከልስ",
+    "help": "እርዳታ",
     "skip": "ወደ ዋና ይዘት ይሂዱ",
     "search": "ትምህርቶችንና ጽንሰ ሐሳቦችን ፈልግ",
     "courses": "ኮርሶች",

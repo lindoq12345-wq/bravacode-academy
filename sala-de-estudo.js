@@ -1,9 +1,7 @@
+import { bindTheme } from './theme.js?v=1';
 import { cs50Lessons, openCourses } from './cursos-abertos.js?v=1';
 
-try {
-  const theme = JSON.parse(localStorage.getItem('bravacode.theme'));
-  if (theme === 'light') document.documentElement.dataset.theme = theme;
-} catch { /* O estudo também funciona sem armazenamento local. */ }
+bindTheme();
 
 const main = document.querySelector('#conteudo');
 const params = new URLSearchParams(location.search);

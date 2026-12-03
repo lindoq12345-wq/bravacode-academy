@@ -1,5 +1,20 @@
 # Roteiro
 
+## Auditoria da etapa de interface
+
+A base desta etapa foi o commit `2b064d8` da branch `main`. A aplicação usa HTML, CSS e módulos ES nativos, rotas por fragmento, um service worker e uma função na Vercel que entrega a configuração pública do Supabase. CodeMirror oferece o editor e Pyodide executa Python em um Web Worker. O catálogo contém 40 aulas de Python e 55 unidades em outros 11 módulos. A suíte de referência passou em 39 testes JavaScript e 140 casos didáticos de Python antes da edição.
+
+Na inspeção de dezembro, o projeto Supabase conectado apresentava 14 tabelas no esquema `public`, incluindo `student_progress`. A rota de configuração em produção devolveu HTTP 200 com os dois campos públicos preenchidos. Ainda falta validar cadastro, confirmação de e-mail, recuperação e sincronização entre duas sessões de aluno.
+
+| Área | Resultado observado | Critério da próxima verificação |
+| --- | --- | --- |
+| Navegação e tema | Cabeçalho de 220 px a 390 px de largura na base. A nova versão mede 61 px. A página de 768 px passou de 914 px de largura de conteúdo para 768 px. | Repetir os testes de 320 a 1280 px e o percurso por teclado a cada mudança no cabeçalho. |
+| Entrada no currículo | Busca ligada às aulas existentes e cartão que abre a primeira aula de Python pendente. | Conferir as situações de progresso vazio, parcial, completo e a navegação offline. |
+| Laboratório e currículo | Execução Python no dispositivo, exercícios e entregas com critérios existentes. | Expandir o catálogo por trilha, com material original, testes e projeto avaliável antes da publicação de cada curso. |
+| Conta, emissão e administração | Há modelos no banco, certificado local imprimível e ajuda por respostas prontas. | Validar contas entre aparelhos. Implementar emissão verificável e autorização administrativa antes de abrir as interfaces públicas. |
+
+A validação de interface usou Chromium com dimensões de celular, tablet e desktop. Testes com leitor de tela, Android físico e Windows físico continuam pendentes.
+
 ## Disponível localmente na revisão de 0.4.0
 
 - Currículo de 480h planejadas, 12 módulos, 40 aulas Python e 55 unidades complementares.
@@ -21,7 +36,7 @@
 
 ## Próximas etapas priorizadas
 
-1. **Publicar e ativar a integração Supabase.** Primeiro publicar a rota `api/supabase-config.js` que já existe no workspace; depois aplicar a migração no projeto real, configurar URL e chave pública nos ambientes, testar cadastro, confirmação, recuperação e sincronização em duas sessões, e documentar retenção e ciclo de vida dos dados. O MCP do VS Code não substitui essa configuração. Não configurar chaves secretas no navegador.
+1. **Validar o ciclo de vida das contas.** Confirmar cadastro, confirmação de e-mail, recuperação e sincronização em duas sessões independentes de teste. Documentar retenção e exclusão de dados e revisar os limites de requisições antes de ampliar o uso.
 2. **Completar a integração dos dados da plataforma.** Usar os modelos normalizados já preparados para histórico, avaliações e entregas; definir consentimento e retenção antes de sincronizar esses dados. Adicionar perfil e portfólio como recursos opcionais.
 3. **Proteger operações administrativas.** Implementar edição administrativa somente após definir autorização por papel, trilha de auditoria, retenção, privacidade e limites de uso.
 4. **Emitir certificados verificáveis.** Criar emissão confiável no backend, com verificação pública por identificador revogável; o comprovante local atual continua sem verificação.

@@ -1,3 +1,5 @@
+import { bindTheme } from './theme.js?v=1';
+import { bindNavigation } from './navigation.js?v=1';
 import { findOpenCourses, openCourses } from './cursos-abertos.js?v=1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
@@ -7,7 +9,7 @@ import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-pix2';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
 import './account-manager.js?v=0.4.0-conta2';
-import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.0-intl5';
+import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.1-nav1';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
 import { buildUnitAnswerReference } from './practice-answer-key.js?v=0.1.0';
 
@@ -23,17 +25,25 @@ const allLessons=[...lessons,...courseLessons],allLessonIds=allLessons.map(x=>x.
 const practiceKey=(id)=>'bravacode.course.'+id+'.practice';
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));const match=/^bravacode\.python\.(python-\d{2})\.(code|inputs)$/.exec(k);if(match)localStorage.setItem(key(match[1],'updatedAt'),JSON.stringify(new Date().toISOString()));if(k==='bravacode.progress'||match)window.dispatchEvent(new CustomEvent('bravacode:local-progress-changed',{detail:{urgent:k==='bravacode.progress'}}));return true}catch{return false}};
 const key=(id,field)=>'bravacode.python.'+id+'.'+field;
-let done=validProgress(read('bravacode.progress',[]),allLessonIds),theme=read('bravacode.theme','dark')==='light'?'light':'dark';
+let done=validProgress(read('bravacode.progress',[]),allLessonIds);
+let theme;
 let pythonLab,activeLesson=null,verified=false,quizPassed=false,activityPassed=false,hintsShown=0,certificateCandidateName='';
 
 const themeButton=document.querySelector('#theme');
-function setTheme(){document.documentElement.dataset.theme=theme;themeButton.textContent=(theme==='dark'?'☀ ':'☾ ')+tr(theme==='dark'?'light':'dark');themeButton.setAttribute('aria-label',tr(theme==='dark'?'activateLight':'activateDark'));document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme==='dark'?'#0b0d1a':'#f6f7ff');pythonLab?.setTheme(theme)}
-setTheme();
+function setTheme() {
+ const dark = theme === 'dark';
+ themeButton.textContent = (dark ? '☀ ' : '☾ ') + tr(dark ? 'light' : 'dark');
+ themeButton.setAttribute('aria-label', tr(dark ? 'activateLight' : 'activateDark'));
+ pythonLab?.setTheme(theme);
+}
+const toggleTheme = bindTheme(value => { theme = value; setTheme(); });
 function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Apoio Pix',tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
 const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);localStorage.setItem('bravacode.locale',JSON.stringify(locale));applyStaticLocale();render()});
 let installPrompt=null;const installButton=document.querySelector('#install-app'),installStatus=document.querySelector('#install-status');if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});installButton.addEventListener('click',async()=>{installStatus.hidden=false;if(!installPrompt){installStatus.textContent=tr('installHelp');return}const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;installStatus.textContent=choice.outcome==='accepted'?tr('installed'):tr('installHelp')});window.addEventListener('appinstalled',()=>{installButton.hidden=true;installStatus.hidden=false;installStatus.textContent=tr('installed')});
-themeButton.addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';save('bravacode.theme',theme);setTheme()});
+themeButton.addEventListener('click', toggleTheme);
+
+const navigation = bindNavigation(document, window);
 
 const assistantPanel=document.querySelector('#assistant-panel'),assistantOpen=document.querySelector('#assistant-open'),assistantClose=document.querySelector('#assistant-close'),assistantForm=document.querySelector('#assistant-form'),assistantInput=document.querySelector('#assistant-input'),assistantMessages=document.querySelector('#assistant-messages'),assistantStatus=document.querySelector('#assistant-status');
 function appendAssistantMessage(role,text){
@@ -58,11 +68,11 @@ function sendAssistantMessage(value){
  assistantInput.focus();
 }
 assistantOpen.addEventListener('click',()=>{assistantPanel.hidden=false;assistantOpen.setAttribute('aria-expanded','true');assistantInput.focus()});
-assistantClose.addEventListener('click',()=>{assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');assistantOpen.focus()});
+assistantClose.addEventListener('click',()=>{assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');navigation.focusHelp()});
 assistantForm.addEventListener('submit',event=>{event.preventDefault();void sendAssistantMessage(assistantInput.value)});
 assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();assistantForm.requestSubmit()}});
 assistantMessages.querySelectorAll('[data-assistant-prompt]').forEach(button=>button.addEventListener('click',()=>void sendAssistantMessage(button.dataset.assistantPrompt)));
-document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistantPanel.hidden){assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');assistantOpen.focus()}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistantPanel.hidden){assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');navigation.focusHelp()}});
 
 function progressMarkup(){
  const hours=done.reduce((sum,id)=>sum+(courseById.get(id)?.hours||0)+(lessons.some(x=>x.id===id)?1:0),0),pct=Math.round(hours/480*1000)/10;
@@ -176,9 +186,36 @@ function bindCatalogControls() {
  });
  for (const panel of panels) panel.addEventListener('toggle', updateLabel);
 }
-function homeMarkup(){
- const direction=directionForLocale(locale);
- return `<section class="home-intro localized-home" lang="${locale}" dir="${direction}"><div class="home-copy"><p class="eyebrow">${esc(tr('heroEyebrow'))}</p><h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>${locale==='pt-BR'?'<p class="brand-motto">Conhecimento livre. Futuro sem limites.</p>':''}<p>${esc(tr('heroDescription'))}</p><div class="action-row"><a class="button" href="#modulo-1">${esc(tr('startPython'))}</a><a class="text-button" href="#cursos">${esc(tr('exploreCourses'))}</a></div><div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>12</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div></div><div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-code-card"><div class="hero-window-bar"><i></i><i></i><i></i><span>brava.py</span></div><div class="hero-code-lines"><p><span>01</span><b>def</b> <strong>aprender</strong>():</p><p><span>02</span>&nbsp;&nbsp; construir()</p><p><span>03</span>&nbsp;&nbsp; <em>return</em> futuro</p></div><div class="hero-code-footer"><span>PYTHON</span><span><i></i> pronto para começar</span></div></div><div class="hero-float-card hero-ai-card"><span class="hero-card-icon">✳</span><span>INTELIGÊNCIA<br>ARTIFICIAL</span></div><div class="hero-float-card hero-web-card"><span class="hero-card-icon">&lt;/&gt;</span><span>WEB<br>CRIATIVA</span></div><div class="hero-stamp"><strong>480h</strong><span>GRATUITAS</span></div></div></section>${progressMarkup()}<section class="home-course localized-home" lang="${locale}" dir="${direction}"><div><p class="eyebrow">${esc(tr('courseEyebrow'))}</p><h2>${esc(tr('courseTitle'))}</h2><p>${esc(tr('courseDescription'))}</p></div><a class="button" href="#cursos">${esc(tr('courseButton'))}</a></section><section class="future-strip localized-home" lang="${locale}" dir="${direction}"><h2>${esc(tr('futureTitle'))}</h2><p>${esc(tr('futureDescription'))}</p></section>`;
+function homeMarkup() {
+ const nextLesson = lessons.find(lesson => !done.includes(lesson.id));
+ const featured = nextLesson || lessons[0];
+ const completed = lessons.filter(lesson => done.includes(lesson.id)).length;
+ const progress = tr('certificateProgress').replace('{done}', completed).replace('{total}', lessons.length);
+ const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
+ return `<section class="home-intro localized-home" ${lang}>
+  <div class="home-copy">
+   <h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>
+   <p>${esc(tr('heroDescription'))}</p>
+   <div class="action-row"><a class="button" href="#cursos">${esc(tr('exploreCourses'))}</a>
+    <a class="text-button" href="#modulo-1">${esc(tr('startPython'))}</a></div>
+   <div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>${modules.length}</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div>
+  </div>
+  <article class="study-card" aria-labelledby="featured-title">
+   <div class="study-card-head"><span>Python</span><span aria-hidden="true">&lt;/&gt;</span></div>
+   <h2 id="featured-title" lang="pt-BR" dir="ltr">${esc(featured.title)}</h2>
+   <p lang="pt-BR" dir="ltr">${esc(featured.intro)}</p>
+   <label for="python-track-progress">${esc(progress)}</label>
+   <progress id="python-track-progress" value="${completed}" max="${lessons.length}"></progress>
+   <a class="study-link" href="#${featured.id}">${esc(tr(nextLesson ? 'openLesson' : 'reviewFirstLesson'))}<span aria-hidden="true">→</span></a>
+  </article>
+ </section>
+ <section class="home-course localized-home" ${lang}><div><h2>${esc(tr('courseTitle'))}</h2>
+  <p>${esc(tr('courseDescription'))}</p></div>
+  <form class="learning-search" role="search"><label for="lesson-query">${esc(tr('search'))}</label>
+   <div><input type="search" id="lesson-query" name="q" maxlength="120" required>
+    <button type="submit" aria-label="${esc(tr('search'))}"><span class="search-glyph" aria-hidden="true"></span></button></div>
+  </form>
+ </section>${progressMarkup()}`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;
@@ -420,7 +457,7 @@ function render(){
  pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
  const currentPage = lesson || courseLesson || route === architectureRoute || route === workshopRoute || route.startsWith('modulo-')
-  ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
+  ? 'cursos' : route === 'buscar' ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
  for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
   if (link.hash === '#' + currentPage) link.setAttribute('aria-current', 'page');
   else link.removeAttribute('aria-current');
@@ -445,11 +482,17 @@ function render(){
  else if(route==='apoio')void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});
  else if(route==='buscar')main.innerHTML=searchMarkup(new URLSearchParams(query).get('q')||'');
  else main.innerHTML=homeMarkup();
+ const search = main.querySelector('.learning-search');
+ if (search) search.addEventListener('submit', event => {
+  event.preventDefault();
+  const term = search.elements.q.value.trim();
+  if (term) location.hash = 'buscar?' + new URLSearchParams({ q: term });
+  else search.elements.q.focus();
+ });
  if (main.querySelector('#catalog-toggle')) bindCatalogControls();
  addLocaleNotice();
-  main.focus({preventScroll:true});
 }
-window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0)});
 window.addEventListener('bravacode:progress-restored',event=>{
  done=validProgress(event.detail.completed_lessons,allLessonIds);
  if(event.detail.workspaceChanged||!pythonLab){render();return}
