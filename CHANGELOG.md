@@ -4,6 +4,11 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Radar BravaCode: notícias originais
+
+- Substitui a republicação automática de manchetes por curadoria própria, com fontes identificadas e datas. A edição separa Brasil e mundo nas editorias Política, Economia, Esportes, Tecnologia e IA.
+- Fichas explicam o que aconteceu e por que importa. Destaques de última hora exigem verificação e deixam de ser exibidos quando perdem atualidade.
+
 ### Auditoria para renovação
 
 - Medida a linha de base desktop e mobile, com evidências Playwright com e sem JavaScript. Identificado CLS móvel de 0,538 e ausência de build explícito. Nenhum código executável alterado nesta etapa.

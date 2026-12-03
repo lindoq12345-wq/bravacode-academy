@@ -1,7 +1,9 @@
 const topics = Object.freeze({
   all: 'Todas as notícias',
   ia: 'Inteligência artificial',
-  dev: 'Desenvolvimento',
+  politica: 'Política',
+  economia: 'Economia',
+  esportes: 'Esportes',
   tech: 'Tecnologia',
 });
 const dateLong = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' });
@@ -15,7 +17,7 @@ export function frontMarkup() {
   return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
-      <div><h1 id="portal-title">Notícias de tecnologia e IA</h1><p>Entenda o que está mudando na tecnologia e desenvolva suas habilidades com cursos gratuitos.</p></div>
+      <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Política, economia, esportes, tecnologia e IA. Leia a apuração da BravaCode e explore os cursos gratuitos.</p></div>
       <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a></div>
     </div>
     <fieldset class="portal-topics portal-topics-pending" id="portal-topics" disabled>
@@ -27,7 +29,7 @@ export function frontMarkup() {
         <div class="portal-hero"><span class="portal-illustration"></span><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
       </div>
     </div>
-    <p id="portal-status" class="portal-status" role="status" aria-live="polite">Buscando manchetes nas fontes oficiais…</p>
+    <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição da BravaCode…</p>
     <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
   </section>`;
 }
@@ -40,7 +42,7 @@ function el(tag, className, value) {
 function normalize(value) {
   if (!value || typeof value.id !== 'string' || !/^[a-f0-9]{16}$/.test(value.id) ||
       typeof value.title !== 'string' || !value.title.trim() || typeof value.source !== 'string' ||
-      !['ia', 'dev', 'tech'].includes(value.category) || !Number.isFinite(Date.parse(value.publishedAt))) return null;
+      value.category === 'all' || !Object.hasOwn(topics, value.category) || !Number.isFinite(Date.parse(value.publishedAt))) return null;
   return { ...value, lang: value.lang === 'en' ? 'en' : 'pt-BR' };
 }
 function stamp(item) {
@@ -65,6 +67,7 @@ function story(item, lead = false) {
   link.href = './noticias.html#noticia-' + item.id;
   link.lang = item.lang;
   heading.append(link);
+  if (item.breaking === true && Date.now() - Date.parse(item.publishedAt) < 6 * 3600_000) copy.append(el('strong', 'portal-breaking', 'Última hora'));
   copy.append(el('p', 'portal-kicker', topics[item.category]), heading, stamp(item));
   container.append(copy);
   return container;
@@ -79,7 +82,6 @@ function fetchFront() {
     if (!Array.isArray(data.items) || !Array.isArray(data.sources)) throw new Error('notícias inválidas');
     snapshot = {
       items: data.items.map(normalize).filter(Boolean),
-      partial: data.sources.some(source => source && !source.ok),
       checked: Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null,
       received: Date.now(),
     };
@@ -92,8 +94,7 @@ export function bindFront(root) {
   const content = field(root, '#portal-content'), status = field(root, '#portal-status');
   const menu = field(root, '#portal-topics'), retry = field(root, '#portal-retry');
   const edition = field(root, '#portal-edition-date');
-  edition.textContent = dateLong.format(new Date());
-  edition.dateTime = new Intl.DateTimeFormat('en-CA', { year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo' }).format(new Date());
+
   const reserve = () => { menu.hidden = false; menu.disabled = true; menu.classList.add('portal-topics-pending'); };
   reserve();
   let active = 'all', feed;
@@ -124,16 +125,19 @@ export function bindFront(root) {
     }
     content.replaceChildren(stage);
     status.textContent = `${rest.length + 1} manchetes na capa` +
-      (feed.checked ? ' · Fontes consultadas às ' + clock.format(feed.checked) + ' (Brasília)' : '') +
-      (feed.partial ? ' · Consulta parcial' : '') + '.';
+      (feed.checked ? ' · Edição publicada às ' + clock.format(feed.checked) + ' (Brasília)' : '') + '.';
   }
   async function load() {
     retry.hidden = true;
     content.setAttribute('aria-busy','true');
-    status.textContent = 'Buscando manchetes nas fontes oficiais…';
+    status.textContent = 'Carregando a edição da BravaCode…';
     try {
       feed = await fetchFront();
       if (!root.isConnected) return;
+      if (feed.checked) {
+        edition.textContent = dateLong.format(feed.checked);
+        edition.dateTime = feed.checked.toISOString();
+      }
       menu.disabled = !feed.items.length;
       if (feed.items.length) menu.classList.remove('portal-topics-pending');
       render();
@@ -141,7 +145,7 @@ export function bindFront(root) {
       if (!root.isConnected) return;
       const alternate = el('section','portal-empty');
       alternate.append(el('h2','', 'O Radar continua disponível.'));
-      alternate.append(el('p','', 'Não conseguimos consultar as manchetes agora. Abra o blog ou tente novamente; os cursos continuam abaixo.'));
+      alternate.append(el('p','', 'Não conseguimos carregar a edição agora. Abra o blog ou tente novamente; os cursos continuam abaixo.'));
       const link = el('a','portal-archive','Abrir o Radar');
       link.href = './noticias.html';
       alternate.append(link);

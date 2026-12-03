@@ -42,3 +42,11 @@
 :root[data-theme="dark"] .revista-card[data-topic="dev"]{--chip-ink:#b3d9ff;--chip-bg:#203652}
 :root[data-theme="dark"] .revista-card[data-topic="tech"]{--chip-ink:#a8e7cf;--chip-bg:#203f3c}
 .revista-card .revista-category{align-self:flex-start;padding:.15rem .48rem;border-radius:.3rem;color:var(--chip-ink,var(--ciano));background:var(--chip-bg,var(--raised))}
+.revista-filtros{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+.revista-filtros[hidden]{display:none}
+.revista-filtros .revista-filtro{min-width:0;flex:1 1 9rem}
+.revista-etiquetas{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:0}
+.revista-urgente{background:#7b2034;color:#fff1f3;padding:.2rem .5rem;border-radius:.3rem;font-size:.76rem;font-weight:750}
+.revista-card .revista-resumo{margin:0;color:var(--muted);line-height:1.45}
+.revista-artigo .revista-verificacao{padding-inline-start:1.25rem;overflow-wrap:anywhere}
+.revista-artigo .revista-verificacao a:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}

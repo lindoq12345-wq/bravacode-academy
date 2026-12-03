@@ -2,18 +2,13 @@ import { bindTheme } from './theme.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
-const status = $('revista-status'), filter = $('revista-filtro'), more = $('revista-mais');
-const partial = $('revista-parcial'), retry = $('revista-tentar'), theme = $('revista-tema');
-const label = { ia: 'Inteligência artificial', dev: 'Desenvolvimento', tech: 'Tecnologia' };
-const context = {
-  ia: 'Antes de testar uma novidade de IA, confira quem tem acesso, o que já está disponível e quais dados a ferramenta recebe. Para comparar resultados, use uma tarefa que você conheça bem.',
-  dev: 'Ao ler uma atualização de ferramenta, verifique a versão afetada e se a mudança já saiu da prévia. Experimente em um projeto de teste antes de adotar no código que você usa no dia a dia.',
-  tech: 'Ao avaliar uma novidade de tecnologia, separe o anúncio do que já pode ser usado. Confira no original a data, o mercado atendido e o que mudou na prática.',
-};
+const status = $('revista-status'), filter = $('revista-filtro'), region = $('revista-regiao'), more = $('revista-mais');
+const retry = $('revista-tentar'), theme = $('revista-tema');
+const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
+const geography = { brasil: 'Brasil', mundo: 'Mundo' };
 const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' });
 const time = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
-const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' });
-const allowedHosts = new Set(['tecnoblog.net','www.tecnoblog.net','openai.com','www.openai.com','github.blog','blog.github.com']);
+const sourceDate = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'medium' });
 let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
 
 const applyTheme = bindTheme(current => {
@@ -30,95 +25,110 @@ function make(tag, value, cls) {
   if (cls) e.className = cls;
   return e;
 }
-function safe(value) {
+function readSource(source) {
   try {
-    if (!value || !/^[a-f0-9]{16}$/.test(value.id) || typeof value.title !== 'string' ||
-        typeof value.source !== 'string' || !Object.hasOwn(label, value.category) ||
-        !Number.isFinite(Date.parse(value.publishedAt))) return null;
-    const url = new URL(value.url);
-    if (url.protocol !== 'https:' || !allowedHosts.has(url.hostname) || url.username || url.password || url.port) return null;
-    return { ...value, url: url.href, lang: value.lang === 'en' ? 'en' : 'pt-BR' };
+    if (!source || typeof source.name !== 'string' || !source.name.trim() ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(source.publishedAt) || !Number.isFinite(Date.parse(source.publishedAt))) return null;
+    const url = new URL(source.url);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.pathname === '/' || !url.hostname.includes('.')) return null;
+    return { ...source, url: url.href };
   } catch { return null; }
 }
+function safe(value) {
+  if (!value || !/^[a-f0-9]{16}$/.test(value.id) || typeof value.title !== 'string' || !value.title.trim() ||
+      typeof value.summary !== 'string' || !value.summary.trim() ||
+      typeof value.importance !== 'string' || !value.importance.trim() ||
+      !Object.hasOwn(label, value.category) || !Object.hasOwn(geography, value.region) ||
+      !Number.isFinite(Date.parse(value.publishedAt)) || !Array.isArray(value.sources)) return null;
+  const sources = value.sources.map(readSource).filter(Boolean);
+  if (!sources.length) return null;
+  return { ...value, sources, breaking: value.breaking === true && sources.length >= 2 && Date.now() - Date.parse(value.publishedAt) < 6 * 3600_000 };
+}
 function meta(item) {
-  const row = make('p', item.source + ' · ', 'revista-meta');
+  const row = make('p', 'Redação BravaCode · ', 'revista-meta');
   const stamp = make('time', date.format(new Date(item.publishedAt)));
   stamp.dateTime = item.publishedAt;
-  row.append(stamp, item.lang === 'en' ? ' · Original em inglês' : '');
+  row.append(stamp);
+  return row;
+}
+function tags(item) {
+  const row = make('p', '', 'revista-etiquetas');
+  if (item.breaking) row.append(make('strong', 'Última hora', 'revista-urgente'));
+  row.append(make('span', `${label[item.category]} · ${geography[item.region]}`, 'revista-category'));
   return row;
 }
 function card(item) {
   const el = make('article', '', 'revista-card');
   el.dataset.topic = item.category;
   const heading = make('h3', item.title);
-  heading.lang = item.lang;
-  const open = make('a', 'Ler ficha da notícia →');
+  const open = make('a', 'Ler notícia →');
   open.href = '#noticia-' + item.id;
   open.dataset.newsOpen = item.id;
-  open.setAttribute('aria-label', 'Ler ficha: ' + item.title);
-  el.append(make('span', label[item.category], 'revista-category'), heading, meta(item), open);
+  open.setAttribute('aria-label', 'Ler notícia: ' + item.title);
+  el.append(tags(item), heading, make('p', item.summary, 'revista-resumo'), meta(item), open);
   return el;
 }
 function render() {
   if (!loaded) return;
-  const filtered = items.filter(item => filter.value === 'all' || filter.value === item.category);
-  list.replaceChildren(...filtered.slice(0,limit).map(card));
+  const filtered = items.filter(item => (filter.value === 'all' || filter.value === item.category) &&
+    (region.value === 'all' || region.value === item.region));
+  list.replaceChildren(...filtered.slice(0, limit).map(card));
   more.hidden = filtered.length <= limit;
-  const today = filtered.filter(item => dateKey.format(new Date(item.publishedAt)) === dateKey.format(new Date())).length;
-  status.textContent = (filtered.length ? `${filtered.length} manchetes recentes · ${today} de hoje.` : 'Nenhuma manchete recente neste tema.') +
-    (checked ? ' Consulta em ' + time.format(checked) + ' (horário de Brasília).' : '');
+  status.textContent = (filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'notícia' : 'notícias'}.` : 'Nenhuma notícia neste filtro.') +
+    (checked ? ' Edição atualizada em ' + time.format(checked) + ' (horário de Brasília).' : '');
+}
+function verifySources(entries) {
+  const list = make('ul', '', 'revista-verificacao');
+  for (const entry of entries) {
+    const row = make('li');
+    const link = make('a', entry.name);
+    link.href = entry.url;
+    const stamp = make('time', sourceDate.format(new Date(entry.publishedAt)));
+    stamp.dateTime = entry.publishedAt;
+    row.append(link, ' · ', stamp);
+    list.append(row);
+  }
+  return list;
 }
 function route(focus = false) {
   const id = location.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1];
   home.hidden = !failed && Boolean(id && loaded);
   article.hidden = !id || !loaded || failed;
   if (!id) {
-    document.title = 'Radar BravaCode · Tecnologia e IA';
+    document.title = 'Radar BravaCode | Notícias do Brasil e do mundo';
     if (focus) (list.querySelector('[data-news-open="' + (lastCard || '') + '"]') || $('revista-title')).focus();
     return;
   }
   if (!loaded || failed) return;
   const item = items.find(entry => entry.id === id);
-  const back = make('a','← Voltar às notícias');
+  const back = make('a', '← Voltar às notícias');
   back.href = '#';
   if (!item) {
     const title = make('h1', 'Notícia fora da edição atual');
     title.tabIndex = -1;
-    article.replaceChildren(back, title, make('p', 'Esta ficha saiu da janela de manchetes recentes. Veja as fontes ou volte à edição atual.'));
+    article.replaceChildren(back, title, make('p', 'Esta notícia não está na edição atual. Volte ao Radar para ler as notícias disponíveis.'));
     if (focus) title.focus();
     return;
   }
   lastCard = item.id;
   const title = make('h1', item.title);
-  title.lang = item.lang;
   title.tabIndex = -1;
-  const source = make('a', 'Ler no site de origem ↗', 'carreira-button');
-  source.href = item.url;
-  article.replaceChildren(back, make('p',label[item.category],'revista-category'), title, meta(item),
-    make('h2','Como avaliar essa notícia'),
-    make('p', context[item.category]),
-    make('p', 'Esta é uma ficha de curadoria da BravaCode. Leia a publicação original para ver os detalhes.'),
-    source);
+  article.replaceChildren(back, tags(item), title, meta(item), make('h2', 'O que aconteceu'), make('p', item.summary),
+    make('h2', 'Por que importa'), make('p', item.importance), make('h2', 'Fontes para conferir'), verifySources(item.sources));
   document.title = item.title + ' · Radar BravaCode';
   if (focus) title.focus();
 }
 async function load() {
   retry.hidden = true;
-  partial.hidden = true;
   list.setAttribute('aria-busy', 'true');
-  status.textContent = 'Consultando as fontes de notícias…';
+  status.textContent = 'Carregando a edição da BravaCode…';
   try {
-    const response = await fetch('/api/noticias', { signal: AbortSignal.timeout(16000) });
-    if (!response.ok) throw new Error('feed indisponível');
+    const response = await fetch('/api/noticias', { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) throw new Error('edição indisponível');
     const data = await response.json();
-    if (!Array.isArray(data.items) || !Array.isArray(data.sources)) throw new Error('feed inválido');
+    if (!Array.isArray(data.items)) throw new Error('edição inválida');
     items = data.items.map(safe).filter(Boolean);
     checked = Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null;
-    const missing = data.sources.filter(source => source && !source.ok && typeof source.name === 'string').map(source => source.name);
-    if (missing.length) {
-      partial.textContent = 'Consulta parcial. Fontes indisponíveis: ' + missing.join(', ') + '.';
-      partial.hidden = false;
-    }
     loaded = true;
     failed = false;
     $('revista-filtros').hidden = false;
@@ -128,11 +138,11 @@ async function load() {
     failed = true;
     home.hidden = false;
     article.hidden = true;
-    status.textContent = 'Não foi possível carregar as manchetes agora. Tente novamente ou consulte as fontes abaixo.';
+    status.textContent = 'Não foi possível carregar a edição agora. Tente novamente.';
     retry.hidden = false;
   } finally { list.removeAttribute('aria-busy'); }
 }
-filter.addEventListener('change', () => { limit = 9; render(); });
+for (const control of [filter, region]) control.addEventListener('change', () => { limit = 9; render(); });
 more.addEventListener('click', () => {
   const previous = list.children.length;
   limit += 9; render();
