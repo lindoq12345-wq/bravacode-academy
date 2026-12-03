@@ -26,7 +26,7 @@ As etapas não são certificações profissionais. Ao concluir todas as unidades
 
 ## Radar de notícias
 
-O **Radar BravaCode** reúne manchetes dos últimos 14 dias de Tecnoblog, OpenAI News e GitHub Changelog, com filtros por tema. Cada ficha abre dentro da Academy e identifica a fonte, data e idioma. O texto completo fica na publicação original. Os feeds oficiais são consultados no servidor e a lista tem cache curto; não há garantia de novas publicações em dias sem notícias das fontes. Não exige cadastro nem muda o progresso dos cursos.
+A página inicial tem capa editorial clara, com as últimas notícias em primeiro lugar, filtros e acesso aos cursos logo abaixo. O modo escuro continua disponível e a preferência é salva no navegador. O **Radar BravaCode** reúne manchetes dos últimos 14 dias de Tecnoblog, OpenAI News e GitHub Changelog, com filtros por tema. Cada ficha abre dentro da Academy e identifica a fonte, data e idioma. O texto completo fica na publicação original. Os feeds oficiais são consultados no servidor e a lista tem cache curto; não há garantia de novas publicações em dias sem notícias das fontes. Não exige cadastro nem muda o progresso dos cursos.
 
 ## Carreira internacional
 

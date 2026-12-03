@@ -1,9 +1,10 @@
-const CACHE_NAME = "bravacode-shell-radar1";
+const CACHE_NAME = "bravacode-shell-portal1";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
-  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=radar1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
-  "./noticias.html", "./noticias.js?v=1", "./noticias.css?v=1",
+  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=portal1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
+  "./portal-front.js?v=1", "./portal-front.css?v=1", "./portal-art.svg", "./theme.js?v=2",
+  "./noticias.html", "./noticias.js?v=2", "./noticias.css?v=2",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=3", "./cursos-abertos.js?v=1", "./sala-de-estudo.css?v=1",
   "./practice-answer-key.js?v=0.1.0",

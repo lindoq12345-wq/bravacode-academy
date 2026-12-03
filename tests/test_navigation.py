@@ -98,11 +98,11 @@ class NavigationTest(unittest.TestCase):
         html = self.page.locator("html")
         expect(html).to_have_attribute("data-theme", "light")
         self.page.emulate_media(color_scheme="dark")
-        expect(html).to_have_attribute("data-theme", "dark")
+        expect(html).to_have_attribute("data-theme", "light")
         self.page.locator("#nav-toggle").click()
         self.page.locator("#theme").click()
         self.page.reload()
-        expect(html).to_have_attribute("data-theme", "light")
+        expect(html).to_have_attribute("data-theme", "dark")
         self.page.locator("#nav-toggle").click()
         self.page.locator("#language").select_option("ar")
         expect(html).to_have_attribute("dir", "rtl")
@@ -120,10 +120,11 @@ class NavigationTest(unittest.TestCase):
         self.page.emulate_media(color_scheme="dark")
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
         self.page.goto(self.url)
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
         self.page.locator("#nav-toggle").click()
         self.page.locator("#theme").click()
         self.page.goto(self.url + "estudar.html")
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
 
     def test_help_and_resize_focus(self):
         toggle = self.page.locator("#nav-toggle")
@@ -228,7 +229,7 @@ class NavigationTest(unittest.TestCase):
         }
         page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
         page.goto(self.url)
-        page.get_by_role("link", name="Abrir o Radar de notícias").click()
+        page.get_by_role("link", name="Ver todas as notícias").click()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
         page.locator("#revista-filtro").select_option("dev")
         expect(page.locator("#revista-status")).to_contain_text("Nenhuma manchete")
@@ -241,6 +242,40 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+
+    def test_portal_puts_live_news_first_on_mobile(self):
+        context = self.browser.new_context(viewport={"width": 320, "height": 844}, color_scheme="dark",
+                                           service_workers="block")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        fake = {"checkedAt": "2026-12-03T12:00:00Z",
+                "sources": [{"name": "Tecnoblog", "ok": True}, {"name": "GitHub Changelog", "ok": False}],
+                "items": [
+                    {"id": "123456789012abcd", "title": "Novo recurso de IA",
+                     "source": "Tecnoblog", "category": "ia", "lang": "pt-BR",
+                     "publishedAt": "2026-12-03T12:00:00Z"},
+                    {"id": "123456789012abce", "title": "Atualização para devs", "source": "GitHub Changelog",
+                     "category": "dev", "lang": "pt-BR", "publishedAt": "2026-12-03T11:00:00Z"},
+                ]}
+        page.route("**/api/noticias", lambda route: route.fulfill(json=fake))
+        page.goto(self.url)
+        expect(page.locator("html")).to_have_attribute("data-theme", "light")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias de tecnologia e IA")
+        expect(page.locator(".portal-hero h2")).to_have_text("Novo recurso de IA")
+        expect(page.locator("#portal-status")).to_contain_text("Consulta parcial")
+        self.assertLess(page.locator("#portal-front").bounding_box()["y"],
+                        page.locator(".home-intro").bounding_box()["y"])
+        self.assertLess(page.locator(".portal-hero h2").bounding_box()["y"], 600)
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+        page.get_by_role("button", name="Desenvolvimento", exact=True).click()
+        expect(page.get_by_role("button", name="Desenvolvimento", exact=True)).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".portal-hero h2")).to_have_text("Atualização para devs")
+        expect(page.locator(".portal-hero a")).to_have_attribute("href", "./noticias.html#noticia-123456789012abce")
+        page.unroute("**/api/noticias")
+        page.route("**/api/noticias", lambda route: route.fulfill(status=503))
+        page.reload()
+        expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
+        expect(page.locator("#featured-title")).to_be_visible()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

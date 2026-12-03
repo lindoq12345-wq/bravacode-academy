@@ -1,0 +1,161 @@
+const topics = Object.freeze({
+  all: 'Todas as notícias',
+  ia: 'Inteligência artificial',
+  dev: 'Desenvolvimento',
+  tech: 'Tecnologia',
+});
+const dateLong = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' });
+const dateShort = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' });
+const clock = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const field = (root, selector) => root.querySelector(selector);
+let snapshot = null;
+let request = null;
+
+export function frontMarkup() {
+  return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
+    <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
+    <div class="portal-masthead">
+      <div><h1 id="portal-title">Notícias de tecnologia e IA</h1><p>O que está mudando na tecnologia, do código à carreira.</p></div>
+      <a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a>
+    </div>
+    <fieldset class="portal-topics" id="portal-topics" hidden>
+      <legend class="sr-only">Filtrar manchetes por tema</legend>
+      ${Object.entries(topics).map(([id, name]) => `<button type="button" data-news-topic="${id}" aria-pressed="${id === 'all'}">${name}</button>`).join('')}
+    </fieldset>
+    <div id="portal-content" aria-busy="true">
+      <div class="portal-stage portal-initial" aria-hidden="true">
+        <div class="portal-hero"><span class="portal-illustration"></span><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
+      </div>
+    </div>
+    <p id="portal-status" class="portal-status" role="status" aria-live="polite">Buscando manchetes nas fontes oficiais…</p>
+    <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
+  </section>`;
+}
+function el(tag, className, value) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value) node.textContent = value;
+  return node;
+}
+function normalize(value) {
+  if (!value || typeof value.id !== 'string' || !/^[a-f0-9]{16}$/.test(value.id) ||
+      typeof value.title !== 'string' || !value.title.trim() || typeof value.source !== 'string' ||
+      !['ia', 'dev', 'tech'].includes(value.category) || !Number.isFinite(Date.parse(value.publishedAt))) return null;
+  return { ...value, lang: value.lang === 'en' ? 'en' : 'pt-BR' };
+}
+function stamp(item) {
+  const row = el('p', 'portal-meta', `${item.source} · `);
+  const time = el('time', '', dateShort.format(new Date(item.publishedAt)));
+  time.dateTime = item.publishedAt;
+  row.append(time, item.lang === 'en' ? ' · Em inglês' : '');
+  return row;
+}
+function story(item, lead = false) {
+  const container = el('article', lead ? 'portal-hero' : 'portal-story');
+  container.dataset.topic = item.category;
+  if (lead) {
+    const art = el('div', 'portal-illustration');
+    art.setAttribute('aria-hidden', 'true');
+    art.append(el('span', '', 'BRAVA / RADAR'));
+    container.append(art);
+  }
+  const copy = el('div', lead ? 'portal-hero-copy' : 'portal-story-copy');
+  const heading = el(lead ? 'h2' : 'h3');
+  const link = el('a', '', item.title);
+  link.href = './noticias.html#noticia-' + item.id;
+  link.lang = item.lang;
+  heading.append(link);
+  copy.append(el('p', 'portal-kicker', topics[item.category]), heading, stamp(item));
+  container.append(copy);
+  return container;
+}
+function fetchFront() {
+  if (snapshot && Date.now() - snapshot.received < 120000) return Promise.resolve(snapshot);
+  if (request) return request;
+  request = (async () => {
+    const response = await fetch('./api/noticias', { signal: AbortSignal.timeout(15000) });
+    if (!response.ok) throw new Error('notícias indisponíveis');
+    const data = await response.json();
+    if (!Array.isArray(data.items) || !Array.isArray(data.sources)) throw new Error('notícias inválidas');
+    snapshot = {
+      items: data.items.map(normalize).filter(Boolean),
+      partial: data.sources.some(source => source && !source.ok),
+      checked: Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null,
+      received: Date.now(),
+    };
+    return snapshot;
+  })().finally(() => { request = null; });
+  return request;
+}
+export function bindFront(root) {
+  if (!root) return;
+  const content = field(root, '#portal-content'), status = field(root, '#portal-status');
+  const menu = field(root, '#portal-topics'), retry = field(root, '#portal-retry');
+  const edition = field(root, '#portal-edition-date');
+  edition.textContent = dateLong.format(new Date());
+  edition.dateTime = new Intl.DateTimeFormat('en-CA', { year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo' }).format(new Date());
+  let active = 'all', feed;
+  function render() {
+    const items = feed.items.filter(item => active === 'all' || item.category === active);
+    const lead = items.find(item => item.lang === 'pt-BR') || items[0];
+    if (!lead) {
+      content.replaceChildren(el('p', 'portal-empty', 'Sem manchetes recentes neste tema. Explore os outros filtros ou abra o Radar.'));
+      status.textContent = 'Nenhuma manchete exibida.';
+      return;
+    }
+    const candidates = items.filter(item => item.id !== lead.id);
+    const rest = candidates.slice(0,4);
+    if (active === 'all' && rest.length === 4 && rest.every(item => item.source === lead.source)) {
+      const another = candidates.find(item => item.source !== lead.source &&
+        Date.parse(lead.publishedAt) - Date.parse(item.publishedAt) < 48 * 3600_000);
+      if (another) rest[3] = another;
+    }
+    const stage = el('div', 'portal-stage');
+    stage.append(story(lead, true));
+    if (rest.length) {
+      const latest = el('section', 'portal-latest');
+      latest.setAttribute('aria-labelledby','portal-latest-heading');
+      const latestHeading = el('h2','', 'Mais manchetes');
+      latestHeading.id = 'portal-latest-heading';
+      latest.append(latestHeading, ...rest.map(item => story(item)));
+      stage.append(latest);
+    }
+    content.replaceChildren(stage);
+    status.textContent = `${rest.length + 1} manchetes na capa` +
+      (feed.checked ? ' · Fontes consultadas às ' + clock.format(feed.checked) + ' (Brasília)' : '') +
+      (feed.partial ? ' · Consulta parcial' : '') + '.';
+  }
+  async function load() {
+    retry.hidden = true;
+    content.setAttribute('aria-busy','true');
+    status.textContent = 'Buscando manchetes nas fontes oficiais…';
+    try {
+      feed = await fetchFront();
+      if (!root.isConnected) return;
+      menu.hidden = !feed.items.length;
+      render();
+    } catch {
+      if (!root.isConnected) return;
+      const alternate = el('section','portal-empty');
+      alternate.append(el('h2','', 'O Radar continua disponível.'));
+      alternate.append(el('p','', 'Não conseguimos consultar as manchetes agora. Abra o blog ou tente novamente; os cursos continuam abaixo.'));
+      const link = el('a','portal-archive','Abrir o Radar');
+      link.href = './noticias.html';
+      alternate.append(link);
+      content.replaceChildren(alternate);
+      status.textContent = 'Manchetes indisponíveis neste momento.';
+      retry.hidden = false;
+    } finally {
+      content.setAttribute('aria-busy','false');
+    }
+  }
+  menu.addEventListener('click', event => {
+    const button = event.target.closest('button[data-news-topic]');
+    if (!button || !feed || !Object.hasOwn(topics, button.dataset.newsTopic)) return;
+    active = button.dataset.newsTopic;
+    for (const control of menu.querySelectorAll('button')) control.setAttribute('aria-pressed', String(control === button));
+    render();
+  });
+  retry.addEventListener('click', load);
+  void load();
+}

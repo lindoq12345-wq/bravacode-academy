@@ -1,0 +1,57 @@
+.portal-edition{background:var(--bg)}
+:root[data-theme="light"] .portal-edition{--bg:#f6f7fa;--surface:#fff;--raised:#eceef6;--text:#191a2b;--muted:#515770;--line:#dce0eb;--shadow-soft:0 14px 38px #2224420e}
+.portal-edition .academy-header{background:var(--surface);box-shadow:0 6px 20px #12152c0b}
+.portal-edition .brand-mark{background:#252047;color:#c3f5f2;border-color:#252047;box-shadow:none}
+.portal-edition .brand small{letter-spacing:.13em}
+.portal-edition :focus-visible{outline:3px solid var(--strong);outline-offset:4px}
+.portal-front{--portal-accent:#6344bb;--portal-accent-bg:#eeebfa;max-width:78rem;margin:0 auto clamp(2.5rem,6vw,5rem);min-width:0;text-align:left}
+:root[data-theme="dark"] .portal-front{--portal-accent:#d3beff;--portal-accent-bg:#2d2349}
+.portal-front [hidden]{display:none!important}
+.portal-edition .site-footer{background:var(--surface)}
+.portal-edition .home-intro{min-height:0;margin:0 auto 1.4rem;padding:clamp(1rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow-soft)}
+.portal-edition .home-intro::before{display:none}
+.portal-edition .home-copy h2{max-width:25ch;margin:.25rem 0;font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.05;letter-spacing:-.045em}
+.portal-edition .home-copy h2 span{color:var(--strong)}
+.portal-edition .home-intro .home-copy>p:not(.eyebrow){margin-top:.65rem;font-size:.96rem;line-height:1.5}
+.portal-edition .home-intro .action-row{margin:.8rem 0}
+.portal-edition .home-facts{margin:.9rem 0 0}
+.portal-edition .home-intro .study-card{box-shadow:none}
+.portal-edition .home-course,.portal-edition .home-intro,.portal-edition .practice-workbench,.portal-edition .progress-panel{scroll-margin-top:5rem}
+.portal-edition-date,.portal-front time{font-variant-numeric:tabular-nums}
+.portal-edition .portal-front .portal-edition{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem .75rem;border-bottom:1px solid var(--line);padding:0 0 .55rem;color:var(--muted);font-size:.78rem}
+.portal-front .portal-edition p{display:flex;align-items:center;gap:.5rem;margin:0;color:var(--portal-accent);font-weight:850;letter-spacing:.12em}
+.portal-front .portal-edition p span{width:.52rem;height:.52rem;border-radius:50%;background:currentColor}
+.portal-front .portal-edition time::first-letter{text-transform:uppercase}
+.portal-masthead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.7rem 1.5rem;padding:clamp(.9rem,3vw,1.65rem) 0 .9rem}
+.portal-masthead h1{font:750 clamp(2rem,5.6vw,4.4rem)/1.04 Georgia, 'Times New Roman', serif;letter-spacing:-.055em;margin:0;overflow-wrap:anywhere}
+.portal-masthead p{margin:.45rem 0 0;color:var(--muted);font-size:clamp(.9rem,2vw,1.07rem)}
+.portal-archive{min-height:42px;display:inline-flex;align-items:center;gap:.5rem;padding:.45rem .7rem;color:var(--portal-accent);background:var(--surface);border:1px solid var(--line);border-radius:.55rem;font:inherit;font-size:.88rem;font-weight:700;text-decoration:none;cursor:pointer}
+.portal-archive:hover{border-color:var(--portal-accent);color:var(--portal-accent);text-decoration:underline;text-underline-offset:.18em}
+.portal-topics{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .85rem;border:0;padding:0;min-width:0}
+.portal-topics button{min-height:40px;border:1px solid var(--line);border-radius:2rem;padding:.4rem .7rem;color:var(--text);background:var(--surface);font:inherit;font-size:.82rem;font-weight:650;cursor:pointer}
+.portal-topics button[aria-pressed="true"]{background:var(--portal-accent-bg);color:var(--portal-accent);border-color:currentColor}
+.portal-stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(16rem,1fr);align-items:start;gap:clamp(.9rem,2.4vw,2rem)}
+.portal-hero{min-width:0;border:1px solid var(--line);border-radius:.95rem;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-soft)}
+.portal-illustration{position:relative;display:block;min-height:clamp(8rem,18vw,15rem);background:#242356 url("./portal-art.svg") center 52%/cover no-repeat}
+.portal-illustration span{position:absolute;inset:auto auto .65rem .8rem;color:#e7e4ff;background:#171533;border:1px solid #7469a5;border-radius:3px;padding:.14rem .36rem;font:650 .67rem/1.35 system-ui,sans-serif;letter-spacing:.13em}
+.portal-hero-copy{padding:clamp(.9rem,2.7vw,1.8rem);overflow-wrap:anywhere}
+.portal-kicker{margin:0 0 .35rem;font-weight:800;letter-spacing:.065em;text-transform:uppercase;color:var(--portal-accent);font-size:.69rem}
+.portal-hero h2{font:750 clamp(1.45rem,3.35vw,2.95rem)/1.1 Georgia, 'Times New Roman', serif;letter-spacing:-.035em;margin:0}
+.portal-front h2 a,.portal-front h3 a{color:var(--text);text-decoration:none}
+.portal-front h2 a:hover,.portal-front h3 a:hover{color:var(--portal-accent);text-decoration:underline;text-underline-offset:.15em}
+.portal-meta{margin:.55rem 0 0;color:var(--muted);font-size:.76rem}
+.portal-latest{min-width:0;border-top:3px solid var(--portal-accent)}
+.portal-latest>h2{font:780 .76rem/1.1 system-ui,sans-serif;letter-spacing:.11em;text-transform:uppercase;margin:.78rem 0 0;color:var(--muted)}
+.portal-story{padding:.65rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.portal-story h3{margin:0;font:700 clamp(1rem,1.9vw,1.34rem)/1.18 system-ui,sans-serif;letter-spacing:-.02em}
+.portal-story .portal-meta{margin-top:.25rem}
+.portal-status{color:var(--muted);font-size:.76rem;margin:.6rem 0}
+.portal-placeholder{display:block;background:var(--raised);height:.85rem;max-width:82%;margin-bottom:.55rem;border-radius:1rem}
+.portal-placeholder+span{max-width:55%}
+.portal-empty{padding:1rem;border:1px solid var(--line);border-radius:.85rem;background:var(--surface)}
+.portal-empty h2{margin:0;font-size:1.18rem}
+@media(max-width:740px){.portal-stage{grid-template-columns:1fr}.portal-latest{margin-top:.35rem}.portal-front{margin-top:.2rem}.portal-masthead{align-items:start}.portal-edition .home-intro{grid-template-columns:1fr;min-height:0}.portal-edition .home-intro .study-card{max-width:none}}
+@media(max-width:430px){.portal-masthead h1{font-size:2rem}.portal-masthead{gap:.45rem}.portal-archive{min-height:38px}.portal-topics{gap:.35rem}.portal-topics button{padding:.35rem .5rem;min-height:36px}}
+.portal-edition .primary-nav a[href="./noticias.html"]{font-weight:800}
+:root[data-theme="light"] .portal-edition .primary-nav a[href="./noticias.html"]{color:#5937aa}
+@media(prefers-reduced-motion:reduce){.portal-edition .primary-nav a,.portal-edition .action-row .button{transition:none}.portal-edition .primary-nav a:hover,.portal-edition .action-row .button:hover{transform:none}}
