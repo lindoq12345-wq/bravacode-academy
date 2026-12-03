@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { newsAccountReturnPath, withNewsCommunityExport } from './account.js';
-import { commentErrorMessage, communityMarkup, articleShareUrl, normalizeCommunityComments, normalizeCommunityStatus, shareCommunityPage } from './news-community.js';
+import { commentErrorMessage, communityMarkup, articleShareUrl, articleSocialLinks, normalizeCommunityComments, normalizeCommunityStatus, shareCommunityPage } from './news-community.js';
 
 const story = { id: '0123456789abcdef', title: 'Manchete da BravaCode' };
 const other = { id: 'abcdef0123456789', title: 'Outra manchete' };
@@ -98,4 +98,23 @@ test('orienta sobre moderação e limites sem revelar erros internos', () => {
   assert.match(commentErrorMessage(Error('BRAVA_NEWS_VERIFIED_LOGIN_REQUIRED')), /confirme seu e-mail/);
   assert.match(commentErrorMessage(Error('BRAVA_NEWS_INVALID_COMMENT')), /500 caracteres/);
   assert.doesNotMatch(commentErrorMessage(Error('private field not found')), /private field/);
+});
+
+test('atalhos sociais preservam a notícia e codificam título e parâmetros', () => {
+  const title = 'Ação & café? #IA "hoje"';
+  const links = articleSocialLinks({ ...story, title });
+  const whatsapp = new URL(links.whatsapp);
+  assert.equal(whatsapp.origin, 'https://wa.me');
+  assert.equal(whatsapp.pathname, '/');
+  assert.equal(whatsapp.searchParams.get('text'), title + '\n' + storyUrl);
+  const facebook = new URL(links.facebook);
+  assert.equal(facebook.hostname, 'www.facebook.com');
+  const landing = new URL(facebook.searchParams.get('u'));
+  assert.equal(landing.pathname, '/noticias.html');
+  assert.equal(landing.searchParams.get('noticia'), story.id);
+  const x = new URL(links.x);
+  assert.equal(x.pathname, '/intent/tweet');
+  assert.equal(x.searchParams.get('text'), title);
+  assert.equal(x.searchParams.get('url'), storyUrl);
+  assert.notDeepEqual(links, articleSocialLinks(other));
 });

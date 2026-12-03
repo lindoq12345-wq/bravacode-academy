@@ -62,6 +62,9 @@
 .brava-community button[aria-pressed="true"]{color:var(--like-ink);background:var(--raised)}
 .brava-community button[aria-pressed="true"] svg{fill:currentColor}
 .brava-community :is(button,a,input,textarea):focus-visible{outline:2px solid var(--interaction-ink);outline-offset:2px}
+.brava-social-panel{margin:.4rem 0;padding:.45rem;background:var(--raised);border:1px solid var(--line);border-radius:.65rem}
+.brava-social-panel a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .55rem;border-radius:.6rem;color:var(--interaction-ink);font:700 .82rem/1.25 system-ui,sans-serif;text-decoration:underline;text-underline-offset:.2em}
+.brava-social-panel p{margin:.3rem .55rem;color:var(--muted);font-size:.82rem}
 .brava-community-count{color:var(--muted);font-size:.78rem;font-weight:650;font-variant-numeric:tabular-nums;padding-inline:.55rem}
 .brava-community-status{margin:.45rem 0 0;color:var(--muted);font-size:.86rem}
 .brava-community-status:empty{margin:0}
