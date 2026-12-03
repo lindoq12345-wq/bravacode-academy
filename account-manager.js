@@ -1,10 +1,11 @@
-import { initializeAccount, createStudentAccount, signInWithProvider, enabledOAuthProviders, exportOwnData, deleteOwnAccount, signInAccount, sendVerificationEmail, sendPasswordReset, updatePassword, signOutAccount, loadStudentProgress, saveStudentProgress } from './account.js?v=0.4.0-conta2';
+import { initializeAccount, createStudentAccount, signInWithProvider, enabledOAuthProviders, exportOwnData, deleteOwnAccount, signInAccount, sendVerificationEmail, sendPasswordReset, updatePassword, signOutAccount, loadStudentProgress, saveStudentProgress, newsAccountReturnPath } from './account.js?v=noticias-sociais1';
 import { lessons } from './data.js?v=0.4.0-pratica4';
 import { courseLessons } from './courses.js?v=0.4.0-unidades1';
 import { validProgress } from './logic.js?v=0.4.0-r6';
 import { mergeStudentProgress } from './sync-utils.js?v=0.4.0-hands-on2';
 
 const profile = document.querySelector('#profile-popover');
+const newsReturn = newsAccountReturnPath(location.search);
 const lessonIds = [...lessons, ...courseLessons].map((lesson) => lesson.id);
 const storageKey = (id, field) => 'bravacode.python.' + id + '.' + field;
 const practiceStorageKey = (id) => 'bravacode.course.' + id + '.practice';
@@ -126,6 +127,7 @@ function markup() {
   }
   if (user) {
     return '<strong>' + escapeHtml(user.email || 'Conta BravaCode') + '</strong>' +
+      (newsReturn ? '<p><a href="' + newsReturn + '">Voltar para a notícia</a></p>' : '') +
       '<p>Seu progresso e rascunhos sincronizam nesta conta quando há conexão. Use uma senha exclusiva da BravaCode.</p>' +
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message || 'Conta conectada.') + '</p>' +
       '<div class="account-actions"><button id="account-sync-now" type="button" class="secondary">Sincronizar agora</button>' +
@@ -363,6 +365,13 @@ window.addEventListener('storage', (event) => {
   if (event.key === 'bravacode.progress' || event.key?.startsWith('bravacode.python.') || event.key?.startsWith('bravacode.course.')) scheduleSync(500);
 });
 render();
+if (new URLSearchParams(location.search).get('conta') === '1') {
+  const menu = document.querySelector('#profile-menu');
+  if (menu) {
+    menu.open = true;
+    menu.querySelector('summary')?.focus();
+  }
+}
 void start();
 
 
