@@ -1,4 +1,4 @@
-import { bindTheme } from './theme.js?v=1';
+import { bindTheme } from './theme.js?v=2';
 
 const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
@@ -16,7 +16,7 @@ const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo'
 const allowedHosts = new Set(['tecnoblog.net','www.tecnoblog.net','openai.com','www.openai.com','github.blog','blog.github.com']);
 let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
 
-const applyTheme = bindTheme(current => { theme.textContent = current === 'dark' ? 'Tema claro' : 'Tema escuro'; });
+const applyTheme = bindTheme(current => { theme.textContent = current === 'dark' ? 'Tema claro' : 'Tema escuro'; }, { defaultTheme: 'light' });
 theme.addEventListener('click', applyTheme);
 theme.hidden = false;
 

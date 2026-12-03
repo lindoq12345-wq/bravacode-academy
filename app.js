@@ -1,4 +1,5 @@
-import { bindTheme } from './theme.js?v=1';
+import { bindTheme } from './theme.js?v=2';
+import { bindFront, frontMarkup } from './portal-front.js?v=1';
 import { bindNavigation } from './navigation.js?v=1';
 import { findOpenCourses, openCourses } from './cursos-abertos.js?v=1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
@@ -36,7 +37,7 @@ function setTheme() {
  themeButton.setAttribute('aria-label', tr(dark ? 'activateLight' : 'activateDark'));
  pythonLab?.setTheme(theme);
 }
-const toggleTheme = bindTheme(value => { theme = value; setTheme(); });
+const toggleTheme = bindTheme(value => { theme = value; setTheme(); }, { defaultTheme: 'light' });
 function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Apoio Pix',tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
 const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);localStorage.setItem('bravacode.locale',JSON.stringify(locale));applyStaticLocale();render()});
@@ -143,15 +144,6 @@ function openCourseMarkup(course) {
  </section>`;
 }
 
-function newsLinkMarkup() {
- return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="news-link-title">
-  <p class="eyebrow">Notícias · IA · Desenvolvimento</p>
-  <h2 id="news-link-title">Radar BravaCode</h2>
-  <p>As manchetes recentes de tecnologia e IA, reunidas dentro da Academy e atualizadas quando novas notícias saem nas fontes.</p>
-  <a class="text-button" href="./noticias.html">Abrir o Radar de notícias →</a>
- </section>`;
-}
-
 function careerLinksMarkup() {
  return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="career-links-title">
   <p class="eyebrow">CARREIRA INTERNACIONAL</p>
@@ -211,9 +203,9 @@ function homeMarkup() {
  const completed = lessons.filter(lesson => done.includes(lesson.id)).length;
  const progress = tr('certificateProgress').replace('{done}', completed).replace('{total}', lessons.length);
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
- return `<section class="home-intro localized-home" ${lang}>
+ return `${frontMarkup()}<section class="home-intro localized-home" ${lang}>
   <div class="home-copy">
-   <h1>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h1>
+   <h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="#cursos">${esc(tr('exploreCourses'))}</a>
     <a class="text-button" href="#modulo-1">${esc(tr('startPython'))}</a></div>
@@ -234,7 +226,7 @@ function homeMarkup() {
    <div><input type="search" id="lesson-query" name="q" maxlength="120" required>
     <button type="submit" aria-label="${esc(tr('search'))}"><span class="search-glyph" aria-hidden="true"></span></button></div>
   </form>
- </section>${newsLinkMarkup()}${careerLinksMarkup()}${progressMarkup()}`;
+ </section>${careerLinksMarkup()}${progressMarkup()}`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;
@@ -500,7 +492,7 @@ function render(){
  else if(route==='planos')renderMonetization();
  else if(route==='apoio')void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});
  else if(route==='buscar')main.innerHTML=searchMarkup(new URLSearchParams(query).get('q')||'');
- else main.innerHTML=homeMarkup();
+ else { main.innerHTML=homeMarkup(); bindFront(main.querySelector("#portal-front")); }
  const search = main.querySelector('.learning-search');
  if (search) search.addEventListener('submit', event => {
   event.preventDefault();

@@ -30,3 +30,6 @@
 .revista-fontes{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:.85rem;font-size:.91rem}
 @media(max-width:720px){.revista-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.revista-hero{grid-template-columns:1fr auto}.revista-arte{width:5rem;font-size:2rem}}
 @media(max-width:490px){.revista-grid,.revista-feed,.revista-hero{grid-template-columns:1fr}.revista-card:first-child{grid-column:auto}.revista-arte{display:none}.revista-filtro select{width:100%}}
+:root[data-theme="light"] .revista-page{--bg:#f6f7fa;--surface:#fff;--raised:#eceef6;--text:#191a2b;--muted:#515770;--line:#dce0eb;--shadow-soft:0 14px 38px #2224420e;--magenta:#6344bb;--ciano:#5937aa}
+.revista-hero h1,.revista-artigo h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.055em}
+.revista-hero p:not(.carreira-eyebrow){line-height:1.5}
