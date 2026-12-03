@@ -4,7 +4,7 @@
 
 - A edição publicada usa títulos e resumos originais, sem importar texto ou imagem da imprensa. Cada notícia registra a fonte e a data. Atualizações corrigem o fato sem apagar o contexto.
 - A apuração recorrente prepara rascunhos em português com fontes primárias; publicação, push ou deploy obedecem à autorização de Lindomar. Não confundir agendamento de rascunhos com publicação automática.
-- Validação local: lint e build passaram, 55 testes JavaScript, 4 testes de currículo Python (140 casos) e 15 testes de navegador; execução opcional do Pyodide via CDN não foi repetida nesta etapa.
+- Validação local: lint e build passaram, 55 testes JavaScript, 4 testes de currículo Python (140 casos) e 16 testes de navegador no build, incluindo execução real do Worker Python com os arquivos oficiais do Pyodide.
 
 ## Renovação local: linha de base
 
