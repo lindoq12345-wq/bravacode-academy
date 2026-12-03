@@ -1,5 +1,10 @@
 # Roteiro
 
+## Renovação local: linha de base
+
+Auditoria registrada em AUDITORIA.md. Lighthouse: desktop 96/100/100/100 e mobile 71/100/100/100 (Performance/Acessibilidade/Boas práticas/SEO). O lint e os testes passaram; a base não tem script de build. Prioridades: HTML sem JS, estabilidade da capa, apoio único, acessibilidade e segurança da verificação pública.
+
+
 ## Auditoria da etapa de interface
 
 A base desta etapa foi o commit `2b064d8` da branch `main`. A aplicação usa HTML, CSS e módulos ES nativos, rotas por fragmento, um service worker e uma função na Vercel que entrega a configuração pública do Supabase. CodeMirror oferece o editor e Pyodide executa Python em um Web Worker. O catálogo contém 40 aulas de Python e 55 unidades em outros 11 módulos. A suíte de referência passou em 39 testes JavaScript e 140 casos didáticos de Python antes da edição.
@@ -44,3 +49,16 @@ A validação de interface usou Chromium com dimensões de celular, tablet e des
 6. **Expandir o currículo e os materiais.** Planejar trilhas de lógica, HTML/CSS, JavaScript/TypeScript, React/Next.js, SQL, back-end/APIs, engenharia de software e full-stack; depois trilhas separadas de Java/C#, mobile, Git/Linux, Docker/DevOps, cibersegurança, IA/ML e idiomas. Ampliar oficinas executáveis e guias de FastAPI, Docker, Ollama, LangGraph, Langflow, Flowise, n8n, Dify e Node-RED. Publicar apostilas, e-books e videoaulas somente quando prontos.
 7. **Preparar comunidade e divulgação.** Planejar fórum, revisão de traduções e reconhecimento de colaboradores. Anunciar o projeto apenas após aprovação do texto e dos materiais públicos.
 8. **Avaliar um tutor opcional com Ollama.** Antes de implementar, definir critérios de qualidade, privacidade e confirmação explícita para qualquer envio de código ou histórico.
+
+## Renovação: correções de base e serviços
+
+- HTML legível sem JavaScript, metas sociais, URLs indexáveis, sitemap e build público por lista explícita. O aviso do MEC está em todas as páginas HTML.
+- O histórico de links `#planos` redireciona para `#apoio`. O QR do banco é opcional e não há configuração real nesse trabalho. Confira a chave no app do banco antes de ativar.
+- Verificação de assinaturas e emissão offline documentadas. Ativar a chave pública após aprovação, fazer emissão fictícia no ambiente publicado e revisar revogação e guarda da chave privada.
+- Lint, build, 54 testes JavaScript e 140 casos Python passaram localmente. Sem alterações externas.
+
+## Renovação: aferição final e próximos passos
+
+- Capa escura original, temas persistentes, caminhos de estudo e navegação responsiva. HTML sem JavaScript e laboratório preservados.
+- Lighthouse antes → depois (Performance/Acessibilidade/Boas práticas/SEO): desktop 96/100/100/100 → 99/100/100/100; mobile 71/100/100/100 → 95/100/100/100. Build, lint, 54 testes JS, 140 casos Python e 16 Playwright em dist passaram.
+- Aguarda aprovação antes de push ou deploy. Em homologação, conferir Android físico, conta de aluno, conexão Supabase, Pix bancário real (se autorizado) e uma emissão assinada fictícia. O CLS móvel ainda pode baixar de 0,120 para 0,100 ou menos.
