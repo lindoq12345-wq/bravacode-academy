@@ -7,7 +7,7 @@ export function bindTheme(onChange = () => {}, { defaultTheme } = {}) {
   } catch { /* O tema também funciona com o armazenamento desativado. */ }
 
   function apply() {
-    const system = defaultTheme || (media.matches ? 'light' : 'dark');
+    const system = defaultTheme || 'dark';
     const theme = preferred === 'light' || preferred === 'dark' ? preferred : system;
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0b0d1a' : '#f6f7ff');

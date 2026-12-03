@@ -1,25 +1,47 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7fa">
-  <meta name="description" content="Formação gratuita em programação e inteligência artificial, com laboratório Python no navegador e interface multilíngue.">
+  <meta name="theme-color" content="#0b0d1a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="BravaCode">
   <link rel="manifest" href="./manifest.webmanifest?v=0.4.0-rubi2">
   <link rel="icon" href="./icon.svg?v=0.4.0-rubi2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icon-192.png?v=0.4.0-rubi2">
-  <title>BravaCode Academy — Aprenda no seu ritmo</title>
+  <title>BravaCode Academy | Cursos gratuitos, tecnologia e IA</title>
+  <meta name="description" content="Estude programação e inteligência artificial gratuitamente, pratique Python no navegador e acompanhe notícias, vagas e trilhas de carreira.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="BravaCode Academy">
+  <meta property="og:title" content="BravaCode Academy | Cursos gratuitos, tecnologia e IA">
+  <meta property="og:description" content="Estude programação e inteligência artificial gratuitamente, pratique Python no navegador e acompanhe notícias, vagas e trilhas de carreira.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BravaCode Academy | Cursos gratuitos, tecnologia e IA">
+  <meta name="twitter:description" content="Estude programação e inteligência artificial gratuitamente, pratique Python no navegador e acompanhe notícias, vagas e trilhas de carreira.">
+  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
   <link rel="stylesheet" href="style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="visual-refresh.css?v=0.4.1-nav1">
   <link rel="stylesheet" href="course-catalog.css?v=oficinas-ia1">
   <link rel="stylesheet" href="python-lab.css?v=0.4.0-pratica4">
-  <link rel="stylesheet" href="portal-front.css?v=2">
+  <link rel="preload" as="image" href="./portal-art.svg" fetchpriority="high">
+  <link rel="stylesheet" href="portal-front.css?v=3">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=portal2").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=portal2"></script>
+  <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
+  <noscript><style>
+    #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
+    #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
+  </style></noscript>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=renovacao1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=renovacao1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -29,7 +51,7 @@
       <span class="menu-glyph" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
     </button>
     <nav id="primary-nav" class="primary-nav" aria-label="Menu principal">
-      <a href="#cursos" data-route data-i18n="courses">Cursos</a><a href="./noticias.html" lang="pt-BR">Notícias</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#planos" data-route>Apoio Pix</a><a href="#apoio" data-route data-i18n="support">Apoiar</a>
+      <a href="#cursos" data-route data-i18n="courses">Cursos</a><a href="./noticias.html" lang="pt-BR">Notícias</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#apoio" data-route>Apoie via Pix</a>
       <button id="assistant-open" class="nav-help" data-i18n="help" type="button" aria-controls="assistant-panel" aria-expanded="false">Ajuda</button>
       <label class="sr-only" for="language" data-i18n="language">Idioma</label><select id="language" class="language-select" aria-label="Idioma"></select>
       <button id="install-app" class="install-button" type="button" data-i18n="install">Instalar</button>
@@ -37,7 +59,7 @@
     <button id="theme" class="theme-button theme-switch" type="button" aria-label="Ativar tema escuro"><span class="theme-icon" aria-hidden="true"></span><span id="theme-label">Escuro</span></button>
     <p id="install-status" class="install-status" role="status" aria-live="polite" hidden></p>
     <details class="profile-menu" id="profile-menu">
-      <summary aria-label="Conta e sincronização"><span class="profile-dot" id="profile-dot">B</span><span class="profile-label" id="profile-label">Conta</span></summary>
+      <summary aria-labelledby="profile-label"><span class="profile-dot" id="profile-dot" aria-hidden="true" data-letter="B"></span><span class="profile-label" id="profile-label">Conta</span></summary>
       <div class="profile-popover" id="profile-popover" aria-live="polite"></div>
     </details>
   </header>
@@ -62,8 +84,58 @@
       <p id="assistant-status" class="assistant-status" role="status" aria-live="polite">Respostas predefinidas, sem IA generativa. Evite compartilhar dados pessoais.</p>
     </form>
   </section>
-  <main id="main" tabindex="-1" lang="pt-BR"></main>
-  <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span data-i18n="footerQualification">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <main id="main" tabindex="-1" lang="pt-BR">
+    <section class="portal-front" id="portal-front" data-static-cover lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
+      <div class="portal-edition" id="inicio"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
+      <div class="portal-masthead">
+        <div>
+          <h1 id="portal-title">Notícias de tecnologia e IA</h1>
+          <p>Entenda o que está mudando na tecnologia e encontre recursos gratuitos para avançar nos estudos e na carreira.</p>
+        </div>
+        <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a></div>
+      </div>
+      <fieldset class="portal-topics" id="portal-topics" hidden>
+        <legend class="sr-only">Filtrar manchetes por tema</legend>
+        <button type="button" data-news-topic="all" aria-pressed="true">Todas as notícias</button>
+        <button type="button" data-news-topic="ia" aria-pressed="false">Inteligência artificial</button>
+        <button type="button" data-news-topic="dev" aria-pressed="false">Desenvolvimento</button>
+        <button type="button" data-news-topic="tech" aria-pressed="false">Tecnologia</button>
+      </fieldset>
+      <div id="portal-content">
+        <div class="portal-stage">
+          <article class="portal-hero">
+            <span class="portal-illustration" aria-hidden="true">BRAVA / RADAR</span>
+            <div class="portal-hero-copy">
+              <p class="portal-kicker">Tecnologia na prática</p>
+              <h2>Da notícia ao próximo projeto</h2>
+              <p>Use as notícias para explorar ideias e os cursos gratuitos para colocá-las em prática.</p>
+
+            </div>
+          </article>
+        </div>
+      </div>
+      <p id="portal-status" class="portal-status" role="status" aria-live="polite"></p>
+      <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
+    </section>
+    <section class="catalog" id="cursos" aria-labelledby="static-course-title">
+      <header><h2 id="static-course-title">Cursos e guias gratuitos</h2><p>Escolha um tema para começar. Os guias e a trilha de inglês podem ser lidos sem JavaScript.</p></header>
+      <ul>
+        <li><a href="./GUIA-PYTHON.md">Introdução à programação com Python</a></li>
+        <li><a href="./GUIA-ENGENHARIA-WEB.md">Engenharia web</a></li>
+        <li><a href="./GUIA-AUTOMACAO.md">Automação</a></li>
+        <li><a href="./ingles-entrevistas.html">Inglês para entrevistas de tecnologia nos EUA</a></li>
+        <li><a href="./estudar.html">Sala de estudo e cursos abertos</a></li>
+        <li><a href="./vagas-tech.html">Painel de vagas de tecnologia</a></li>
+      </ul>
+    </section>
+    <section id="progresso" aria-labelledby="static-progress-title">
+      <h2 id="static-progress-title">Progresso</h2><p>Ative o JavaScript para registrar o progresso neste navegador e usar os exercícios interativos.</p>
+    </section>
+    <section id="apoio" aria-labelledby="static-support-title">
+      <h2 id="static-support-title">Apoie via Pix</h2><p>Todo o conteúdo é gratuito. Contribuir é opcional e não libera aulas ou certificados. Os dados de contribuição ficam na página interativa.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span><a href="#cursos">Cursos</a> · <a href="./verificar.html">Verificar certificado</a> · <a href="#apoio">Apoio</a></span><span lang="pt-BR">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
 </body>
 </html>
 

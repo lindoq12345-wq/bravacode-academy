@@ -13,3 +13,6 @@ firestore.rules
 supabase/
 .temp/
 eslint.config.js
+scripts/
+dist/
+.dist-tmp-*/

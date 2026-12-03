@@ -1,0 +1,45 @@
+/**
+ * Build the public static artifact. Source-only modules, API handlers, tests,
+ * database migrations, environment files and local configuration stay out.
+ */
+import { copyFile, lstat, mkdtemp, rename, rm } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL(".", import.meta.url));
+const output = path.join(root, "dist");
+const publicFiles = [
+  // Pages and site discovery
+  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html",
+  "vagas-tech.html", "verificar.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
+  // Public course guides and practice fixtures
+  "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
+  // Visual assets
+  "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "portal-art.svg", "portal-art-light.svg", "bravacode-social.png",
+  "carreira.css", "course-catalog.css", "noticias.css", "portal-front.css",
+  "python-lab.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
+  // Browser modules, workers and public config defaults
+  "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
+  "assistant-faq.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
+  "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js",
+  "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
+  "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
+  "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",
+  "service-worker.js", "sync-utils.js", "theme.js", "vagas-tech.js", "verificar.js",
+];
+
+const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
+try {
+  for (const name of publicFiles) {
+    const source = path.join(root, name);
+    const entry = await lstat(source);
+    if (!entry.isFile()) throw new Error(`O arquivo público deve ser um arquivo regular: ${name}`);
+    await copyFile(source, path.join(stage, name));
+  }
+  await rm(output, { recursive: true, force: true });
+  await rename(stage, output);
+  console.log("Artefato público criado em dist/.");
+} finally {
+  await rm(stage, { recursive: true, force: true });
+}

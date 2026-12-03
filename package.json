@@ -6,6 +6,7 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "start": "node dev-server.mjs",
+    "build": "node build.mjs",
     "test": "node --test",
     "test:python": "node tests/python-cases.mjs"
   },

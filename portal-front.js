@@ -15,10 +15,10 @@ export function frontMarkup() {
   return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
-      <div><h1 id="portal-title">Notícias de tecnologia e IA</h1><p>O que está mudando na tecnologia, do código à carreira.</p></div>
-      <a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a>
+      <div><h1 id="portal-title">Notícias de tecnologia e IA</h1><p>Entenda o que está mudando na tecnologia e desenvolva suas habilidades com cursos gratuitos.</p></div>
+      <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a></div>
     </div>
-    <fieldset class="portal-topics" id="portal-topics" hidden>
+    <fieldset class="portal-topics portal-topics-pending" id="portal-topics" disabled>
       <legend class="sr-only">Filtrar manchetes por tema</legend>
       ${Object.entries(topics).map(([id, name]) => `<button type="button" data-news-topic="${id}" aria-pressed="${id === 'all'}">${name}</button>`).join('')}
     </fieldset>
@@ -94,6 +94,8 @@ export function bindFront(root) {
   const edition = field(root, '#portal-edition-date');
   edition.textContent = dateLong.format(new Date());
   edition.dateTime = new Intl.DateTimeFormat('en-CA', { year:'numeric',month:'2-digit',day:'2-digit',timeZone:'America/Sao_Paulo' }).format(new Date());
+  const reserve = () => { menu.hidden = false; menu.disabled = true; menu.classList.add('portal-topics-pending'); };
+  reserve();
   let active = 'all', feed;
   function render() {
     const items = feed.items.filter(item => active === 'all' || item.category === active);
@@ -132,7 +134,8 @@ export function bindFront(root) {
     try {
       feed = await fetchFront();
       if (!root.isConnected) return;
-      menu.hidden = !feed.items.length;
+      menu.disabled = !feed.items.length;
+      if (feed.items.length) menu.classList.remove('portal-topics-pending');
       render();
     } catch {
       if (!root.isConnected) return;

@@ -1,15 +1,16 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup } from './portal-front.js?v=1';
-import { bindNavigation } from './navigation.js?v=1';
-import { findOpenCourses, openCourses } from './cursos-abertos.js?v=1';
+import { bindFront, frontMarkup } from './portal-front.js?v=2';
+import { bindNavigation } from './navigation.js?v=2';
+import { findOpenCourses, openCourses } from './cursos-abertos.js?v=2';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
 import { bindEditorialLab, matchesWorkshopSearch, workshopRoute, workshopsMarkup, workshopTitle } from './ai-workshops.js?v=1';
-import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=radar1-pix';
+import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=renovacao1';
+import { renderPixQRCode, bindPixQRCode } from './apoio-pix.js';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
-import './account-manager.js?v=0.4.0-conta2';
+import './account-manager.js?v=renovacao1';
 import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.1-nav1';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
 import { buildUnitAnswerReference } from './practice-answer-key.js?v=0.1.0';
@@ -37,11 +38,11 @@ function setTheme() {
  themeButton.setAttribute('aria-label', tr(dark ? 'activateLight' : 'activateDark'));
  pythonLab?.setTheme(theme);
 }
-const toggleTheme = bindTheme(value => { theme = value; setTheme(); }, { defaultTheme: 'light' });
-function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Apoio Pix',tr('progress'),tr('support')].join(' / '));document.querySelector('#profile-menu summary')?.setAttribute('aria-label',tr('profile'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
+const toggleTheme = bindTheme(value => { theme = value; setTheme(); }, { defaultTheme: 'dark' });
+function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',[tr('courses'),'Notícias',tr('progress'),'Apoie via Pix'].join(' / '));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
-const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);localStorage.setItem('bravacode.locale',JSON.stringify(locale));applyStaticLocale();render()});
-let installPrompt=null;const installButton=document.querySelector('#install-app'),installStatus=document.querySelector('#install-status');if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});installButton.addEventListener('click',async()=>{installStatus.hidden=false;if(!installPrompt){installStatus.textContent=tr('installHelp');return}const prompt=installPrompt;installPrompt=null;await prompt.prompt();const choice=await prompt.userChoice;installStatus.textContent=choice.outcome==='accepted'?tr('installed'):tr('installHelp')});window.addEventListener('appinstalled',()=>{installButton.hidden=true;installStatus.hidden=false;installStatus.textContent=tr('installed')});
+const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);try{localStorage.setItem('bravacode.locale',JSON.stringify(locale))}catch{}applyStaticLocale();render()});
+let installPrompt=null;const installButton=document.querySelector('#install-app'),installStatus=document.querySelector('#install-status');if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});installButton.addEventListener('click',async()=>{installStatus.hidden=false;if(!installPrompt){installStatus.textContent=tr('installHelp');return}const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;installStatus.textContent=choice.outcome==='accepted'?tr('installed'):tr('installHelp')}catch{installStatus.textContent=tr('installHelp')}});window.addEventListener('appinstalled',()=>{installButton.hidden=true;installStatus.hidden=false;installStatus.textContent=tr('installed')});
 themeButton.addEventListener('click', toggleTheme);
 
 const navigation = bindNavigation(document, window);
@@ -140,7 +141,7 @@ function openCourseMarkup(course) {
   <p class="eyebrow">${esc(course.provider)}</p>
   <h2 id="course-${course.id}">${esc(course.title)}</h2>
   <p class="muted">${esc(course.format)}</p><p>${esc(course.description)}</p>
-  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${course.id === 'cs50' ? 'cibersegurança' : 'HTML'} na BravaCode</a>
+  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${course.id === 'protecao-digital' ? 'cibersegurança' : 'HTML'} na BravaCode</a>
  </section>`;
 }
 
@@ -203,9 +204,9 @@ function homeMarkup() {
  const completed = lessons.filter(lesson => done.includes(lesson.id)).length;
  const progress = tr('certificateProgress').replace('{done}', completed).replace('{total}', lessons.length);
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
- return `${frontMarkup()}<section class="home-intro localized-home" ${lang}>
+ return `<section class="home-intro localized-home" ${lang}>
   <div class="home-copy">
-   <h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
+   <p class="eyebrow">ACADEMY · ENSINO GRATUITO</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="#cursos">${esc(tr('exploreCourses'))}</a>
     <a class="text-button" href="#modulo-1">${esc(tr('startPython'))}</a></div>
@@ -220,13 +221,51 @@ function homeMarkup() {
    <a class="study-link" href="#${featured.id}">${esc(tr(nextLesson ? 'openLesson' : 'reviewFirstLesson'))}<span aria-hidden="true">→</span></a>
   </article>
  </section>
+ ${learningPathwayMarkup()}
  <section class="home-course localized-home" ${lang}><div><h2>${esc(tr('courseTitle'))}</h2>
   <p>${esc(tr('courseDescription'))}</p></div>
   <form class="learning-search" role="search"><label for="lesson-query">${esc(tr('search'))}</label>
    <div><input type="search" id="lesson-query" name="q" maxlength="120" required>
     <button type="submit" aria-label="${esc(tr('search'))}"><span class="search-glyph" aria-hidden="true"></span></button></div>
   </form>
- </section>${careerLinksMarkup()}${progressMarkup()}`;
+ </section>${careerLinksMarkup()}${homeServicesMarkup()}${progressMarkup()}`;
+}
+function learningPathwayMarkup() {
+ return `<section class="renew-section" lang="pt-BR" dir="ltr" aria-labelledby="como-title">
+  <div class="renew-heading"><p class="eyebrow">ESTUDE NO SEU RITMO</p><h2 id="como-title">Como funciona</h2><p>Crie uma rotina que caiba no seu dia. A conta é opcional para explorar as aulas.</p></div>
+  <ol class="renew-grid">
+   <li class="renew-card"><span class="renew-step" aria-hidden="true">01</span><h3>Escolha um ponto de partida</h3><p>Comece pela lógica ou avance direto para o assunto que quer praticar.</p></li>
+   <li class="renew-card"><span class="renew-step" aria-hidden="true">02</span><h3>Pratique no navegador</h3><p>Execute código, revise a solução e use os desafios para montar seu portfólio.</p></li>
+   <li class="renew-card"><span class="renew-step" aria-hidden="true">03</span><h3>Acompanhe seu avanço</h3><p>Veja as unidades concluídas e volte ao ponto em que parou.</p></li>
+  </ol>
+ </section>
+ <section class="renew-section" lang="pt-BR" dir="ltr" aria-labelledby="trilhas-title">
+  <div class="renew-heading"><p class="eyebrow">GUIAS, AULAS E PROJETOS</p><h2 id="trilhas-title">Trilhas de cursos</h2><p>Da primeira linha de código a aplicações com modelos de linguagem e agentes.</p></div>
+  <div class="renew-grid">
+   <article class="renew-card"><h3>Lógica e Python</h3><p>Variáveis, decisões, dados e projetos. Pratique com o terminal da própria BravaCode.</p><a href="#modulo-1">Explorar Python</a></article>
+   <article class="renew-card"><h3>Engenharia e automação</h3><p>Aprenda a projetar fluxos, trabalhar com APIs e entregar aplicações mais confiáveis.</p><a href="#cursos">Ver o currículo</a></article>
+   <article class="renew-card"><h3>IA, LLMs e agentes</h3><p>Conecte modelos e dados, compare respostas e decida quando pedir revisão humana.</p><a href="#${architectureRoute}">Abrir a trilha de IA</a></article>
+  </div>
+ </section>`;
+}
+function homeServicesMarkup() {
+ return `<section class="renew-section" lang="pt-BR" dir="ltr" aria-labelledby="ferramentas-title">
+  <div class="renew-heading"><p class="eyebrow">FERRAMENTAS DA ACADEMY</p><h2 id="ferramentas-title">Aprenda, pratique e acompanhe</h2></div>
+  <div class="renew-grid">
+   <article class="renew-card"><h3>Laboratório Python no navegador</h3><p>Escreva e execute Python sem instalar programas. A primeira execução precisa de internet.</p><a href="#python-01">Abrir a primeira aula</a></article>
+   <article class="renew-card"><h3>Progresso e conquistas</h3><p>As suas unidades concluídas aparecem no progresso. Você pode entrar na conta para sincronizar quando o serviço estiver configurado.</p><a href="#progresso">Ver meu progresso</a></article>
+   <article class="renew-card"><h3>Certificados de curso livre</h3><p>Gere o comprovante local ao concluir as unidades. Um certificado assinado pela equipe tem um link próprio para conferência pública.</p><a href="./verificar.html">Verificar certificado assinado</a></article>
+  </div>
+ </section>
+ <section class="renew-section renew-support" lang="pt-BR" dir="ltr" aria-labelledby="apoio-home-title">
+  <div><p class="eyebrow">OPCIONAL</p><h2 id="apoio-home-title">Apoie via Pix</h2><p>Quem quiser pode contribuir. Quem não contribuir tem o mesmo acesso a aulas e exercícios.</p></div><a class="button" href="#apoio">Abrir a página de apoio</a>
+ </section>
+ <section class="renew-section renew-faq" lang="pt-BR" dir="ltr" aria-labelledby="faq-home-title">
+  <div class="renew-heading"><h2 id="faq-home-title">Perguntas frequentes</h2></div>
+  <details><summary>Preciso pagar ou criar conta?</summary><p>Não. As aulas são gratuitas e você pode começar sem conta. O login é opcional para sincronização.</p></details>
+  <details><summary>Preciso instalar Python?</summary><p>Não. O laboratório roda no navegador. A primeira execução precisa de internet para carregar o ambiente.</p></details>
+  <details><summary>O comprovante é um diploma ou um certificado assinado?</summary><p>Não. Curso livre; não equivale a diploma reconhecido pelo MEC. O comprovante imprimível não tem assinatura; a verificação pública só funciona com o link de um certificado assinado pela equipe.</p></details>
+ </section>`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;
@@ -428,7 +467,7 @@ function searchMarkup(term){
 function renderProgress(){
  const items=allLessons.filter(x=>done.includes(x.id));
  const certificates=certificateCourses.map(item=>{const completed=completedUnitCount(item.lessonIds,done),eligible=isCertificateEligible(item.lessonIds,done);const title=item.id==='full-program'?tr('certificateFullProgram'):item.title;return `<li class="certificate-item"><div><strong lang="pt-BR">${esc(title)}</strong><span>${esc(tr('certificateProgress').replace('{done}',String(completed)).replace('{total}',String(item.lessonIds.length)))} · ${item.hours}h</span></div><span class="certificate-lock">${eligible?'✓':esc(tr('certificateLocked'))}</span><button type="button" class="secondary certificate-generate" data-certificate="${esc(item.id)}" ${eligible?'':'disabled'}>${esc(tr('certificateGenerate'))}</button></li>`}).join('');
- main.innerHTML=`<section class="progress-page"><p class="eyebrow">APRENDIZAGEM</p><h1>Meu progresso</h1>${progressMarkup()}<section class="panel-simple certificates-panel"><h2>${esc(tr('certificatesHeading'))}</h2><label class="certificate-name" for="certificate-name">${esc(tr('certificateName'))}<input id="certificate-name" type="text" maxlength="120" autocomplete="name" placeholder="${esc(tr('certificatePlaceholder'))}"></label><p id="certificate-name-status" class="status-line" role="status" aria-live="polite"></p><ul class="certificate-list">${certificates}</ul><p class="small-note">${esc(tr('certificateDisclaimer'))}</p></section><section class="panel-simple"><h2>Unidades concluídas</h2>${items.length?`<ul class="lesson-list">${items.map((x,index)=>lessonLink(x,index)).join('')}</ul>`:'<p>Ainda não há unidades concluídas. Comece por Python ou escolha outro curso no catálogo.</p>'}<a class="button" href="#modulo-1">Continuar estudando</a></section><p class="small-note">Abra o menu Perfil para entrar ou sincronizar. Enquanto a sincronização estiver indisponível, o progresso fica neste navegador e pode ser perdido se os dados locais forem removidos.</p></section>`;
+ main.innerHTML=`<section class="progress-page"><p class="eyebrow">APRENDIZAGEM</p><h1>Meu progresso</h1>${progressMarkup()}<section class="panel-simple certificates-panel"><h2>${esc(tr('certificatesHeading'))}</h2><label class="certificate-name" for="certificate-name">${esc(tr('certificateName'))}<input id="certificate-name" type="text" maxlength="120" autocomplete="name" placeholder="${esc(tr('certificatePlaceholder'))}"></label><p id="certificate-name-status" class="status-line" role="status" aria-live="polite"></p><ul class="certificate-list">${certificates}</ul><p class="small-note">${esc(tr('certificateDisclaimer'))}</p><p><a href="./verificar.html">Verificar um certificado assinado</a>. O comprovante local não recebe assinatura automática.</p></section><section class="panel-simple"><h2>Unidades concluídas</h2>${items.length?`<ul class="lesson-list">${items.map((x,index)=>lessonLink(x,index)).join('')}</ul>`:'<p>Ainda não há unidades concluídas. Comece por Python ou escolha outro curso no catálogo.</p>'}<a class="button" href="#modulo-1">Continuar estudando</a></section><p class="small-note">Abra o menu Perfil para entrar ou sincronizar. Enquanto a sincronização estiver indisponível, o progresso fica neste navegador e pode ser perdido se os dados locais forem removidos.</p></section>`;
  const nameInput=document.querySelector('#certificate-name'),status=document.querySelector('#certificate-name-status');
  document.querySelectorAll('[data-certificate]:not(:disabled)').forEach(button=>button.addEventListener('click',()=>{const name=nameInput.value.trim();if(!name){status.textContent=tr('certificateNeedName');nameInput.focus();return}certificateCandidateName=name;location.hash='certificado-'+button.dataset.certificate}));
 }
@@ -437,25 +476,18 @@ function renderCertificate(id){
  if(!course||!isCertificateEligible(course.lessonIds,done)){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateLocked'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
  if(!certificateCandidateName){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateNeedName'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'long'}).format(new Date()),title=course.id==='full-program'?tr('certificateFullProgram'):course.title;document.title=tr('certificateTitle')+' | BravaCode Academy';
- main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><p class="certificate-signature">BravaCode Academy · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a></div></article>`;
+ main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><p class="certificate-signature">BravaCode Academy · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a><a class="text-button" href="./verificar.html">Verificar certificado assinado</a></div></article>`;
  document.querySelector('#print-certificate').addEventListener('click',()=>window.print());
-}
-function renderMonetization(){
- const currency=(value)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
- main.innerHTML=`<section class="monetization-page"><p class="eyebrow">EDUCAÇÃO GRATUITA · APOIO VOLUNTÁRIO</p><h1>Apoio simbólico via Pix</h1><p class="lesson-lead">Cursos, exercícios e projetos continuam gratuitos. Se quiser apoiar a iniciativa, escolha uma sugestão; nenhuma contribuição libera aulas ou benefícios.</p><div class="offer-grid">
- ${pixSuggestedAmounts.map((amount)=>`<article class="offer-card"><p class="eyebrow">CONTRIBUIÇÃO OPCIONAL</p><h2>Apoio simbólico</h2><p class="offer-price">${currency(amount)}</p><p>Valor sugerido, sem cobrança automática.</p><a class="button" href="#apoio">Apoiar com Pix</a></article>`).join('')}
- </div><p class="small-note">A transferência é manual e só fica disponível quando a chave Pix estiver configurada. Confira o recebedor e o valor no aplicativo do seu banco antes de confirmar.</p></section>`;
 }
 async function renderSupport(){
  const view=++supportView;
- main.innerHTML=`<section class="support-page"><h1>Apoie se puder.</h1><p role="status">Verificando a configuração do Pix.</p></section>`;
+ main.innerHTML=`<section class="support-page"><h1>Apoie via Pix</h1><p role="status">Verificando a configuração do Pix.</p></section>`;
  const pix=await loadPixSettings();
  if(view!==supportView||location.hash!=='#apoio')return;
  const currency=(value)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
  const configured=Boolean(pix);
- main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie se puder.</h1><p>Todo o conteúdo continua gratuito. O apoio é opcional, não é uma cobrança e não libera aulas, certificados ou qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Escolha um valor, se desejar.</h2><p>Os valores abaixo são sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div>${pix.qrImage?'<figure class="pix-qr"><img src="./pix-qr.png" width="220" height="220" alt="QR Code Pix para apoio à BravaCode Academy"><figcaption>Abra o aplicativo do banco e confira o recebedor e o valor.</figcaption></figure>':''}<p class="small-note">Copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
- const qr=main.querySelector('.pix-qr img');
- if(qr)qr.addEventListener('error',()=>{qr.closest('figure').hidden=true});
+ main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie via Pix</h1><p>Todo o conteúdo continua gratuito. O apoio é opcional, não é uma cobrança e não libera aulas, certificados ou qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Escolha um valor, se desejar.</h2><p>Os valores abaixo são sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div>${renderPixQRCode(pix)}<p class="small-note">Copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
+ bindPixQRCode(main);
  const custom=document.querySelector('#pix-custom-amount'),amountStatus=document.querySelector('#pix-amount-status');
  const amountButtons=[...document.querySelectorAll('[data-pix-amount]')];
  amountButtons.forEach((button)=>button.addEventListener('click',()=>{if(custom)custom.value='';amountButtons.forEach((item)=>item.setAttribute('aria-pressed',String(item===button)));if(amountStatus)amountStatus.textContent='Valor sugerido: '+currency(Number(button.dataset.pixAmount))+'. Digite esse valor no aplicativo do seu banco; nenhuma transferência é iniciada pela página.'}));
@@ -463,10 +495,30 @@ async function renderSupport(){
  const copyButton=document.querySelector('#copy-pix');if(copyButton)copyButton.addEventListener('click',async()=>{const status=document.querySelector('#pix-status');try{await navigator.clipboard.writeText(pix.key);status.textContent='Chave copiada. Confira o recebedor e o valor no aplicativo do seu banco.'}catch{status.textContent='Não foi possível copiar; selecione manualmente a chave exibida acima.'}});
 }
 let supportView=0;
+const pageDetails = {
+  inicio: ['BravaCode Academy: programação e IA gratuitas','Trilhas gratuitas, laboratório Python no navegador e notícias de tecnologia. Aprenda no seu ritmo na BravaCode Academy.'],
+  cursos: ['Trilhas de cursos','Conheça as trilhas originais de lógica, Python, engenharia web, IA e automação.'],
+  progresso: ['Meu progresso e certificados','Acompanhe unidades concluídas e emita seu comprovante local de curso livre.'],
+  apoio: ['Apoie via Pix','A contribuição é voluntária. O conteúdo continua gratuito, com ou sem apoio.'],
+  buscar: ['Busca no currículo','Encontre aulas e oficinas originais da BravaCode Academy.'],
+};
+function updatePageMeta(route,item,query){
+ const clean = pageDetails[route] || pageDetails.inicio;
+ const module=route.match(/^modulo-(\d+)$/);
+ const title=item?.title || (module ? modules[Number(module[1])-1]?.[0] : null) ||
+   (route.startsWith('certificado-') ? 'Comprovante de curso livre' : clean[0]);
+ const description=item?.intro || item?.summary || (route==='buscar' && new URLSearchParams(query).has('q') ? 'Resultados da busca no currículo da BravaCode Academy.' : clean[1]);
+ document.title=route==='inicio' ? clean[0] : title+' · BravaCode Academy';
+ document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+ for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) document.querySelector(selector)?.setAttribute('content', document.title);
+ for (const selector of ['meta[property="og:description"]','meta[name="twitter:description"]']) document.querySelector(selector)?.setAttribute('content', description);
+}
 function render(){
  supportView++;
  pythonLab?.dispose();pythonLab=undefined;activeLesson=null;
+ if (location.hash.split('?')[0] === '#planos') history.replaceState(history.state, '', '#apoio');
  const [route,query='']=(location.hash.slice(1)||'inicio').split('?'),lesson=lessons.find(x=>x.id===route),courseLesson=courseById.get(route);
+ updatePageMeta(route,lesson||courseLesson,query);
  const currentPage = lesson || courseLesson || route === architectureRoute || route === workshopRoute || route.startsWith('modulo-')
   ? 'cursos' : route === 'buscar' ? 'cursos' : route.startsWith('certificado-') ? 'progresso' : route;
  for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
@@ -489,10 +541,19 @@ function render(){
  else if(/^modulo-\d+$/.test(route)){const track=courseTracks.find(item=>item.number===Number(route.slice(7)));main.innerHTML=track?courseOverview(track):catalogMarkup()}
  else if(route==='progresso')renderProgress();
   else if(route.startsWith('certificado-'))renderCertificate(route.slice('certificado-'.length));
- else if(route==='planos')renderMonetization();
  else if(route==='apoio')void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});
  else if(route==='buscar')main.innerHTML=searchMarkup(new URLSearchParams(query).get('q')||'');
- else { main.innerHTML=homeMarkup(); bindFront(main.querySelector("#portal-front")); }
+ else {
+  const cover = main.querySelector("#portal-front");
+  if (cover) {
+   for (const child of [...main.children]) if (child !== cover) child.remove();
+   main.insertAdjacentHTML('beforeend',homeMarkup());
+  } else {
+   main.innerHTML=frontMarkup()+homeMarkup();
+  }
+  const edition = main.querySelector("#portal-front");
+  if (!edition.dataset.enhanced) { edition.dataset.enhanced='true'; bindFront(edition); }
+ }
  const search = main.querySelector('.learning-search');
  if (search) search.addEventListener('submit', event => {
   event.preventDefault();

@@ -6,6 +6,8 @@ Plataforma educacional gratuita com interface parcialmente localizada em portugu
 
 Com Node.js 22 ou mais recente, execute `npm start` na pasta do projeto e abra [BravaCode local](http://127.0.0.1:3001/). O servidor estático ativa os cabeçalhos exigidos para responder ao `input()` durante a execução. Sem esses cabeçalhos, preencha as respostas antes de executar.
 
+Para criar o pacote estático, execute `npm run build`. Para testá-lo com as funções locais, execute `BRAVACODE_SERVE_BUILD=1 npm start` (PowerShell: `$env:BRAVACODE_SERVE_BUILD=1; npm start`).
+
 Para escolher outra porta no PowerShell, use `$env:BRAVACODE_PORT=3002` antes de `npm start`. O aplicativo não exige `npm install`. A primeira execução do Python e o editor avançado precisam de internet para carregar as dependências.
 
 ## Currículo
@@ -22,7 +24,7 @@ Em **Cursos → Arquitetura de Software com IA**, o aluno percorre quatro aulas 
 
 Em **Cursos → Automação com IA na prática**, cinco oficinas acompanham uma biblioteca fictícia da pauta de divulgação à revisão editorial. O aluno pode testar a triagem no navegador, baixar o fluxo para o n8n e escolher entre 12 desafios de portfólio com critérios de verificação. A página reúne também cursos complementares de quatro instituições. Os desafios são opcionais e as aulas vinculadas aproveitam o progresso do currículo.
 
-As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. As sugestões de apoio via Pix não alteram a emissão gratuita.
+As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não é verificável por si só (veja [certificados assinados](docs/CERTIFICADOS.md)) e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. As sugestões de apoio via Pix não alteram a emissão gratuita.
 
 ## Radar de notícias
 
@@ -120,6 +122,8 @@ Uma PWA é instalada pelo navegador e não aparece automaticamente na Google Pla
 ## Configurar apoio voluntário
 
 Para produção, configure `BRAVACODE_PIX_PUBLIC_KEY` (chave aleatória) e `BRAVACODE_PIX_PUBLIC_RECIPIENT` nas variáveis de ambiente da Vercel. Os dois valores serão exibidos ao público; não os coloque no repositório. Sem configuração válida, a página informa que o Pix está desativado.
+
+Opcionalmente, configure `BRAVACODE_PIX_PUBLIC_QR_PNG_BASE64` com o PNG estático de valor livre emitido pelo seu banco para a mesma chave. Use imagem entre 128 e 2048 px, com até 24 KiB. O software valida o formato da imagem, não o titular; confira no app do banco.
 
 Para desenvolvimento, copie `pix.example.json` como `pix.local.json` e informe a chave destinada à divulgação e o nome do recebedor. Para exibir um QR, gere um QR estático de valor livre no aplicativo da instituição recebedora, confirme o conteúdo e use `pix-qr.png` junto de `"qrImage": true`. Veja as [orientações do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca).
 
