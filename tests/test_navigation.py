@@ -125,6 +125,37 @@ class NavigationTest(unittest.TestCase):
         self.page.goto(self.url + "estudar.html")
         expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
 
+    def test_stanford_course_in_portuguese(self):
+        room = "estudar.html?curso=stanford-cs329a"
+        self.page.goto(self.url + "#cursos")
+        card = self.page.get_by_role("link", name="Estudar agentes de IA na BravaCode")
+        expect(card).to_have_attribute("href", "./" + room)
+        self.page.goto(self.url)
+        query = self.page.get_by_role("searchbox")
+        query.fill("IA gratis Stanford")
+        query.press("Enter")
+        card.click()
+        expect(self.page.get_by_role("heading", level=1)).to_have_text("Agentes de IA em português")
+        expect(self.page.locator(".study-topics a")).to_have_count(9)
+        self.page.route("https://www.youtube-nocookie.com/**", lambda route: route.fulfill(body=""))
+        for number in range(1, 10):
+            with self.subTest(aula=number):
+                expect(self.page.locator(".study-topics [aria-current]")).to_contain_text(f"Aula {number} ·")
+                expect(self.page.locator("#video-container iframe")).to_have_count(0)
+                self.page.get_by_text("Conferir uma resposta possível").click()
+                expect(self.page.locator(".study-panel details p")).to_be_visible()
+                self.page.locator("#stanford-video summary").click()
+                frame = self.page.locator("#video-container iframe")
+                expect(frame).to_have_count(1)
+                video_id = frame.get_attribute("src").split("/embed/")[1].split("?")[0]
+                expect(self.page.get_by_text("Ver esta aula no YouTube")).to_have_attribute(
+                    "href", "https://www.youtube.com/watch?v=" + video_id)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 390)
+                if number < 9:
+                    self.page.get_by_role("link", name="Próxima aula").click()
+        self.page.get_by_role("link", name="Voltar ao catálogo de cursos").click()
+        expect(self.page).to_have_url(self.url + "#cursos")
+
     def test_help_and_resize_focus(self):
         toggle = self.page.locator("#nav-toggle")
         toggle.click()

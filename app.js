@@ -1,6 +1,6 @@
 import { bindTheme } from './theme.js?v=1';
 import { bindNavigation } from './navigation.js?v=1';
-import { findOpenCourses, openCourses } from './cursos-abertos.js?v=1';
+import { findOpenCourses, openCourses } from './cursos-abertos.js?v=2';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
@@ -139,7 +139,7 @@ function openCourseMarkup(course) {
   <p class="eyebrow">${esc(course.provider)}</p>
   <h2 id="course-${course.id}">${esc(course.title)}</h2>
   <p class="muted">${esc(course.format)}</p><p>${esc(course.description)}</p>
-  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${course.id === 'cs50' ? 'cibersegurança' : 'HTML'} na BravaCode</a>
+  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${esc(course.subject)} na BravaCode</a>
  </section>`;
 }
 

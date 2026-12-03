@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=1';
-import { cs50Lessons, openCourses } from './cursos-abertos.js?v=1';
+import { cs50Lessons, openCourses, stanfordLessons } from './cursos-abertos.js?v=2';
 
 bindTheme();
 
@@ -15,6 +15,79 @@ function courseHeading(course) {
 function player(title, url) {
   return `<iframe class="study-video" title="${title}" src="${url}" referrerpolicy="strict-origin-when-cross-origin"
     allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+}
+
+function bindReading(text) {
+  const speech = window.speechSynthesis;
+  if (!speech || !window.SpeechSynthesisUtterance) return;
+  const button = document.querySelector('#read-lesson');
+  let voice;
+  let reading = null;
+  function chooseVoice() {
+    const voices = speech.getVoices().filter(item => /^pt(?:[-_]|$)/i.test(item.lang));
+    voice = voices.find(item => /^pt[-_]br$/i.test(item.lang)) || voices[0];
+    button.hidden = !voice;
+  }
+  function stop() {
+    reading = null;
+    speech.cancel();
+    button.textContent = 'Ouvir aula em português';
+  }
+  chooseVoice();
+  speech.addEventListener('voiceschanged', chooseVoice);
+  button.addEventListener('click', () => {
+    if (reading) return stop();
+    const sentences = text.match(/[^.!?]+[.!?]*/g) || [text];
+    const utterances = sentences.map(sentence => {
+      const utterance = new SpeechSynthesisUtterance(sentence.trim());
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      return utterance;
+    });
+    reading = utterances;
+    const finish = () => { if (reading === utterances) stop(); };
+    utterances.forEach(utterance => { utterance.onerror = finish; });
+    utterances[utterances.length - 1].onend = finish;
+    button.textContent = 'Parar leitura';
+    for (const utterance of utterances) speech.speak(utterance);
+  });
+  window.addEventListener('pagehide', stop);
+}
+
+function showStanford() {
+  const index = Math.max(0, stanfordLessons.findIndex((_, i) => String(i + 1) === params.get('aula')));
+  const lesson = stanfordLessons[index];
+  const linkTo = i => `?curso=${course.id}&amp;aula=${i + 1}`;
+  const topics = stanfordLessons.map((item, i) =>
+    `<li><a href="${linkTo(i)}"${i === index ? ' aria-current="page"' : ''}>Aula ${i + 1} · ${item.title}</a></li>`
+  ).join('');
+  main.innerHTML = courseHeading(course) + `<div class="study-layout"><article aria-labelledby="lesson-title">
+    <p class="eyebrow">Aula ${index + 1} de ${stanfordLessons.length}</p>
+    <h2 id="lesson-title">${lesson.title}</h2>
+    <button type="button" class="quiet-button" id="read-lesson" hidden>Ouvir aula em português</button>
+    <p>${lesson.explanation}</p><p>${lesson.guide}</p>
+    <section class="study-panel" aria-labelledby="practice-title"><h2 id="practice-title">Teste o que aprendeu</h2>
+      <p>${lesson.question}</p><details><summary>Conferir uma resposta possível</summary><p>${lesson.example}</p></details>
+    </section>
+    <details id="stanford-video"><summary>Vídeo complementar de Stanford · áudio em inglês</summary>
+      <p>Gravação da disciplina <span lang="en">Self-Improving AI Agents</span>, publicada pelo canal Stanford Online.</p>
+      <div id="video-container"></div><p><a href="https://www.youtube.com/watch?v=${lesson.video}">Ver esta aula no YouTube</a></p>
+    </details>
+    <p>${index < stanfordLessons.length - 1
+      ? `<a class="text-button" href="${linkTo(index + 1)}">Próxima aula · ${stanfordLessons[index + 1].title}</a>`
+      : '<a class="text-button" href="./#cursos">Voltar ao catálogo de cursos</a>'}</p>
+    </article><aside><nav aria-label="Aulas de agentes de IA"><h2>Aulas do curso</h2><ol class="study-topics">${topics}</ol></nav>
+    <p>As aulas e os exercícios em português são da BravaCode Academy.</p>
+    <a href="${course.officialUrl}">Consultar o programa da CS329A em Stanford (inglês)</a></aside></div>`;
+  document.title = lesson.title + ' · ' + course.title + ' · BravaCode Academy';
+  bindReading([lesson.title + '.', lesson.explanation, lesson.guide, lesson.question].join(' '));
+  const video = document.querySelector('#stanford-video');
+  const container = document.querySelector('#video-container');
+  video.addEventListener('toggle', () => {
+    container.innerHTML = video.open
+      ? player(lesson.title + ' · Stanford Online, áudio em inglês', 'https://www.youtube-nocookie.com/embed/' + lesson.video + '?hl=pt-BR&amp;cc_lang_pref=pt&amp;cc_load_policy=1')
+      : '';
+  });
 }
 
 function showHarvard() {
@@ -83,4 +156,5 @@ function showHtml() {
 
 if (course?.id === 'cs50') showHarvard();
 else if (course?.id === 'freecodecamp-html') showHtml();
+else if (course?.id === 'stanford-cs329a') showStanford();
 else main.innerHTML = '<h1>Escolha um curso para estudar</h1><ul>' + openCourses.map(item => `<li><a href="?curso=${item.id}">${item.title}</a></li>`).join('') + '</ul>';
