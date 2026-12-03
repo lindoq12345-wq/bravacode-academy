@@ -1,5 +1,11 @@
 # Roteiro
 
+## Radar BravaCode: curadoria diária
+
+- A edição publicada usa títulos e resumos originais, sem importar texto ou imagem da imprensa. Cada notícia registra a fonte e a data. Atualizações corrigem o fato sem apagar o contexto.
+- A apuração recorrente prepara rascunhos em português com fontes primárias; publicação, push ou deploy obedecem à autorização de Lindomar. Não confundir agendamento de rascunhos com publicação automática.
+- Validação local: lint e build passaram, 55 testes JavaScript, 4 testes de currículo Python (140 casos) e 16 testes de navegador no build, incluindo execução real do Worker Python com os arquivos oficiais do Pyodide.
+
 ## Renovação local: linha de base
 
 Auditoria registrada em AUDITORIA.md. Lighthouse: desktop 96/100/100/100 e mobile 71/100/100/100 (Performance/Acessibilidade/Boas práticas/SEO). O lint e os testes passaram; a base não tem script de build. Prioridades: HTML sem JS, estabilidade da capa, apoio único, acessibilidade e segurança da verificação pública.

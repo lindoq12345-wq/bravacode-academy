@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup } from './portal-front.js?v=2';
+import { bindFront, frontMarkup } from './portal-front.js?v=3';
 import { bindNavigation } from './navigation.js?v=2';
 import { findOpenCourses, openCourses } from './cursos-abertos.js?v=2';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
@@ -496,7 +496,7 @@ async function renderSupport(){
 }
 let supportView=0;
 const pageDetails = {
-  inicio: ['BravaCode Academy: programação e IA gratuitas','Trilhas gratuitas, laboratório Python no navegador e notícias de tecnologia. Aprenda no seu ritmo na BravaCode Academy.'],
+  inicio: ['BravaCode Academy: programação e IA gratuitas','Trilhas gratuitas, laboratório Python no navegador e notícias do Brasil e do mundo. Aprenda no seu ritmo na BravaCode Academy.'],
   cursos: ['Trilhas de cursos','Conheça as trilhas originais de lógica, Python, engenharia web, IA e automação.'],
   progresso: ['Meu progresso e certificados','Acompanhe unidades concluídas e emita seu comprovante local de curso livre.'],
   apoio: ['Apoie via Pix','A contribuição é voluntária. O conteúdo continua gratuito, com ou sem apoio.'],

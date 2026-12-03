@@ -116,3 +116,10 @@
 @media(max-width:72rem){
  .portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:none}
 }
+.portal-front [data-topic="politica"],.portal-front [data-news-topic="politica"]{--topic:#384d91;--topic-bg:#edf0ff}
+.portal-front [data-topic="economia"],.portal-front [data-news-topic="economia"]{--topic:#7f4b03;--topic-bg:#fff4db}
+.portal-front [data-topic="esportes"],.portal-front [data-news-topic="esportes"]{--topic:#23623b;--topic-bg:#e8f8e9}
+:root[data-theme="dark"] .portal-front [data-topic="politica"],:root[data-theme="dark"] .portal-front [data-news-topic="politica"]{--topic:#c0cdff;--topic-bg:#29365a}
+:root[data-theme="dark"] .portal-front [data-topic="economia"],:root[data-theme="dark"] .portal-front [data-news-topic="economia"]{--topic:#ffda9d;--topic-bg:#483823}
+:root[data-theme="dark"] .portal-front [data-topic="esportes"],:root[data-theme="dark"] .portal-front [data-news-topic="esportes"]{--topic:#acebb9;--topic-bg:#203d2c}
+.portal-front .portal-breaking{display:inline-block;width:fit-content;margin-inline-end:.5rem;padding:.22rem .5rem;border-radius:.3rem;background:#7b2034;color:#fff1f3;font-size:.75rem}

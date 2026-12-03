@@ -1,79 +1,62 @@
 import { createHash } from 'node:crypto';
+import { editorialItems } from './noticias-edicao.js';
 
-export const NEWS_CACHE = 'public, max-age=300, s-maxage=1800, stale-while-revalidate=300';
-export const SOURCES = Object.freeze([
-  { id: 'tecnoblog', name: 'Tecnoblog', lang: 'pt-BR', feed: 'https://tecnoblog.net/feed/', home: 'https://tecnoblog.net/', hosts: ['tecnoblog.net', 'www.tecnoblog.net'] },
-  { id: 'openai', name: 'OpenAI News', lang: 'en', feed: 'https://openai.com/news/rss.xml', home: 'https://openai.com/news/', hosts: ['openai.com', 'www.openai.com'] },
-  { id: 'github', name: 'GitHub Changelog', lang: 'en', feed: 'https://blog.github.com/changelog/feed/', home: 'https://github.blog/changelog/', hosts: ['github.blog', 'blog.github.com'] },
-]);
+export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
+const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia']);
+const REGIONS = new Set(['brasil', 'mundo']);
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/i;
+const BREAKING_MS = 6 * 3600_000;
+const text = (value, limit) => typeof value === 'string' && value.trim().length <= limit ? value.trim() : '';
 
-function plain(value) {
-  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-  return value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]*>/g, '').replace(/&(#x[0-9a-f]+|#\d+|\w+);/gi, (match, token) => {
-      if (token[0] !== '#') return named[token] ?? match;
-      const numeric = /^#x/i.test(token) ? Number.parseInt(token.slice(2), 16) : Number(token.slice(1));
-      return Number.isInteger(numeric) && numeric > 0 && numeric <= 0x10ffff ? String.fromCodePoint(numeric) : '';
-    }).replace(/\s+/g, ' ').trim();
-}
-const field = (item, key) => item.match(new RegExp('<' + key + '(?:\\s[^>]*)?>([\\s\\S]*?)<\\/' + key + '>', 'i'))?.[1] ?? '';
-function safeUrl(link, source) {
+function normalizeSource(source) {
+  if (!source || !text(source.name, 100) || !ISO_DAY.test(source.publishedAt)) return null;
+  const date = new Date(source.publishedAt);
+  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== source.publishedAt) return null;
   try {
-    const url = new URL(link);
-    if (url.protocol !== 'https:' || !source.hosts.includes(url.hostname) || url.username || url.password || url.port) return null;
-    url.search = '';
-    url.hash = '';
-    return url.href;
+    const url = new URL(source.url);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.pathname === '/' || !url.hostname.includes('.')) return null;
+    return { name: source.name.trim(), url: url.href, publishedAt: source.publishedAt };
   } catch { return null; }
 }
 
-export function parseRss(xml, source, now = Date.now()) {
-  if (!/<rss\b[^>]*>/i.test(xml) || !/<channel\b/i.test(xml)) throw new Error('RSS inválido');
-  const items = [...xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi)].slice(0, 35);
-  return items.flatMap(([, item]) => {
-    const title = plain(field(item, 'title')).slice(0, 190);
-    const url = safeUrl(plain(field(item, 'link')), source);
-    const created = Date.parse(plain(field(item, 'pubDate')));
-    if (!title || !url || !Number.isFinite(created) || created > now + 15 * 60_000 || created < now - 14 * 86400_000) return [];
-    const category = source.id === 'openai' || /\b(?:ia|ai|chatgpt|gemini|copilot|claude|llm[s]?|inteligência artificial|artificial intelligence)\b/iu.test(title)
-      ? 'ia' : source.id === 'github' ? 'dev' : 'tech';
-    return [{ id: createHash('sha256').update(url).digest('hex').slice(0, 16), title, url, source: source.name, category, lang: source.lang, publishedAt: new Date(created).toISOString() }];
-  });
+function sourceDomain(source) {
+  const labels = new URL(source.url).hostname.split('.');
+  const secondLevel = ['co', 'com', 'org', 'gov', 'govt', 'ac', 'edu', 'net'].includes(labels.at(-2));
+  return labels.slice(labels.at(-1).length === 2 && secondLevel ? -3 : -2).join('.');
 }
 
-async function readBounded(response) {
-  if (!response.body) throw new Error('feed vazio');
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let bytes = 0, result = '';
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) return result + decoder.decode();
-      bytes += value.byteLength;
-      if (bytes > 1_500_000) throw new Error('feed grande demais');
-      result += decoder.decode(value, { stream: true });
-    }
-  } finally {
-    await reader.cancel().catch(() => {});
-    reader.releaseLock();
+function normalizeItem(item, now) {
+  if (!item || !/^[a-z0-9][a-z0-9-]{1,79}$/.test(item.id) || !CATEGORIES.has(item.category) || !REGIONS.has(item.region) ||
+      !ISO_INSTANT.test(item.publishedAt) || !Array.isArray(item.sources) || !item.sources.length || item.sources.length > 8) return null;
+  const title = text(item.title, 145), summary = text(item.summary, 1250), importance = text(item.importance, 850);
+  const created = Date.parse(item.publishedAt);
+  if (!title || !summary || !importance || !Number.isFinite(created) || created > now) return null;
+  const sources = item.sources.map(normalizeSource);
+  const latestSourceDay = new Date(created + 86400_000).toISOString().slice(0, 10);
+  if (sources.some(source => !source || source.publishedAt > latestSourceDay) || new Set(sources.map(source => source.url)).size !== sources.length) return null;
+  const recentDay = new Date(created - 86400_000).toISOString().slice(0, 10);
+  const breakingSources = new Set(sources.filter(source => source.publishedAt >= recentDay).map(sourceDomain));
+  // Dois domínios são uma salvaguarda básica; a independência e a confirmação dos fatos são verificadas na edição.
+  const breaking = item.breaking === true && now - created < BREAKING_MS && breakingSources.size >= 2;
+  return {
+    id: createHash('sha256').update(item.id).digest('hex').slice(0, 16), title, summary, importance,
+    source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
+    publishedAt: new Date(created).toISOString(), breaking,
+  };
+}
+
+export function fetchNews({ items = editorialItems, now = Date.now() } = {}) {
+  const articles = new Map();
+  for (const record of items) {
+    const article = normalizeItem(record, now);
+    if (article && !articles.has(article.id)) articles.set(article.id, article);
   }
-}
-
-export async function fetchNews({ fetchImpl = fetch, now = Date.now(), timeoutMs = 10000 } = {}) {
-  const result = await Promise.all(SOURCES.map(async (source) => {
-    try {
-      const response = await fetchImpl(source.feed, {
-        redirect: 'error', signal: AbortSignal.timeout(timeoutMs),
-        headers: { Accept: 'application/rss+xml, application/xml, text/xml' },
-      });
-      if (!response.ok || response.redirected || (response.url && response.url !== source.feed)) throw new Error('feed indisponível');
-      return { name: source.name, ok: true, items: parseRss(await readBounded(response), source, now) };
-    } catch {
-      return { name: source.name, ok: false, items: [] };
-    }
-  }));
-  const items = [...new Map(result.flatMap(source => source.items).map(item => [item.id, item])).values()]
-    .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 60);
-  return { items, sources: result.map(({ name, ok }) => ({ name, ok })), checkedAt: new Date(now).toISOString() };
+  const current = [...articles.values()]
+    .sort((a, b) => Number(b.breaking) - Number(a.breaking) || b.publishedAt.localeCompare(a.publishedAt))
+    .slice(0, 100);
+  return {
+    items: current, sources: [{ name: 'Redação BravaCode', ok: true }],
+    checkedAt: current.reduce((latest, item) => !latest || item.publishedAt > latest ? item.publishedAt : latest, null),
+  };
 }

@@ -1,5 +1,6 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
 import base64
+from datetime import datetime, timezone
 import os
 import struct
 import zlib
@@ -222,23 +223,35 @@ class NavigationTest(unittest.TestCase):
         context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         self.addCleanup(context.close)
         page = context.new_page()
+        primary = {"name": "Fonte governamental", "url": "https://example.gov/comunicado", "publishedAt": "2026-12-03"}
+        second = {"name": "Instituto de pesquisa", "url": "https://example.net/verificacao", "publishedAt": "2026-12-03"}
         sample = {
             "checkedAt": "2026-12-03T12:00:00Z",
-            "sources": [{"name": "Tecnoblog", "ok": True}],
-            "items": [{"id": "123456789012abcd", "title": "Novo recurso de IA", "url": "https://tecnoblog.net/noticias/recurso/",
-                       "source": "Tecnoblog", "category": "ia", "lang": "pt-BR", "publishedAt": "2026-12-03T12:00:00Z"}],
+            "sources": [{"name": "Redação BravaCode", "ok": True}],
+            "items": [{"id": "123456789012abcd", "title": "Novo recurso de IA", "summary": "Foi divulgado um projeto.",
+                       "importance": "O recurso ajuda a discutir os próximos passos.", "region": "mundo",
+                       "sources": [primary, second], "source": primary["name"], "category": "ia",
+                       "lang": "pt-BR", "publishedAt": "2026-12-03T12:00:00Z", "breaking": True}],
         }
+        page.clock.set_fixed_time(datetime(2026, 12, 3, 15, tzinfo=timezone.utc))
         page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
         page.goto(self.url)
         page.get_by_role("link", name="Ver todas as notícias").click()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
-        page.locator("#revista-filtro").select_option("dev")
-        expect(page.locator("#revista-status")).to_contain_text("Nenhuma manchete")
+        page.locator("#revista-filtro").select_option("economia")
+        expect(page.locator("#revista-status")).to_contain_text("Nenhuma notícia")
         page.locator("#revista-filtro").select_option("ia")
-        page.get_by_role("link", name="Ler ficha: Novo recurso de IA").click()
+        page.locator("#revista-regiao").select_option("brasil")
+        expect(page.locator("#revista-status")).to_contain_text("Nenhuma notícia")
+        page.locator("#revista-regiao").select_option("mundo")
+        expect(page.get_by_text("Última hora", exact=True)).to_be_visible()
+        page.get_by_role("link", name="Ler notícia: Novo recurso de IA").click()
         expect(page.get_by_role("heading", level=1)).to_have_text("Novo recurso de IA")
         self.assertIn("/noticias.html#noticia-", page.url)
-        expect(page.get_by_role("link", name="Ler no site de origem")).to_have_attribute("href", sample["items"][0]["url"])
+        expect(page.get_by_role("heading", name="O que aconteceu")).to_be_visible()
+        expect(page.get_by_role("heading", name="Por que importa")).to_be_visible()
+        expect(page.get_by_role("link", name=primary["name"])).to_have_attribute("href", primary["url"])
+        expect(page.get_by_role("link", name=second["name"])).to_have_attribute("href", second["url"])
         page.go_back()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
@@ -250,27 +263,27 @@ class NavigationTest(unittest.TestCase):
         self.addCleanup(context.close)
         page = context.new_page()
         fake = {"checkedAt": "2026-12-03T12:00:00Z",
-                "sources": [{"name": "Tecnoblog", "ok": True}, {"name": "GitHub Changelog", "ok": False}],
+                "sources": [{"name": "Redação BravaCode", "ok": True}],
                 "items": [
                     {"id": "123456789012abcd", "title": "Novo recurso de IA",
-                     "source": "Tecnoblog", "category": "ia", "lang": "pt-BR",
+                     "source": "Fonte de teste", "category": "ia", "lang": "pt-BR",
                      "publishedAt": "2026-12-03T12:00:00Z"},
-                    {"id": "123456789012abce", "title": "Atualização para devs", "source": "GitHub Changelog",
-                     "category": "dev", "lang": "pt-BR", "publishedAt": "2026-12-03T11:00:00Z"},
+                    {"id": "123456789012abce", "title": "Mudança na economia", "source": "Fonte de teste",
+                     "category": "economia", "lang": "pt-BR", "publishedAt": "2026-12-03T11:00:00Z"},
                 ]}
         page.route("**/api/noticias", lambda route: route.fulfill(json=fake))
         page.goto(self.url)
         expect(page.locator("html")).to_have_attribute("data-theme", "dark")
-        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias de tecnologia e IA")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias do Brasil e do mundo")
         expect(page.locator(".portal-hero h2")).to_have_text("Novo recurso de IA")
-        expect(page.locator("#portal-status")).to_contain_text("Consulta parcial")
+        expect(page.locator("#portal-status")).to_contain_text("Edição publicada")
         self.assertLess(page.locator("#portal-front").bounding_box()["y"],
                         page.locator(".home-intro").bounding_box()["y"])
         expect(page.locator(".portal-hero h2")).to_be_in_viewport(ratio=1)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
-        page.get_by_role("button", name="Desenvolvimento", exact=True).click()
-        expect(page.get_by_role("button", name="Desenvolvimento", exact=True)).to_have_attribute("aria-pressed", "true")
-        expect(page.locator(".portal-hero h2")).to_have_text("Atualização para devs")
+        page.get_by_role("button", name="Economia", exact=True).click()
+        expect(page.get_by_role("button", name="Economia", exact=True)).to_have_attribute("aria-pressed", "true")
+        expect(page.locator(".portal-hero h2")).to_have_text("Mudança na economia")
         expect(page.locator(".portal-hero a")).to_have_attribute("href", "./noticias.html#noticia-123456789012abce")
         page.unroute("**/api/noticias")
         page.route("**/api/noticias", lambda route: route.fulfill(status=503))
@@ -304,7 +317,7 @@ class NavigationTest(unittest.TestCase):
         expected = "Curso livre; não equivale a diploma reconhecido pelo MEC"
         response = page.goto(self.url)
         self.assertEqual(response.status, 200)
-        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias de tecnologia e IA")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias do Brasil e do mundo")
         page.get_by_role("link", name="Ver catálogo de cursos").click()
         expect(page).to_have_url(self.url + "#cursos")
         expect(page.get_by_role("heading", name="Cursos e guias gratuitos")).to_be_visible()

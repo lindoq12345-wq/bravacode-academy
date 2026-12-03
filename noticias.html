@@ -7,25 +7,25 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=3">
+  <link rel="stylesheet" href="./noticias.css?v=4">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
-  <script type="module" src="./noticias.js?v=4"></script>
-  <title>Radar BravaCode | Notícias de tecnologia e IA</title>
-  <meta name="description" content="Acompanhe notícias recentes sobre inteligência artificial, desenvolvimento e tecnologia, com links para as fontes.">
+  <script type="module" src="./noticias.js?v=5"></script>
+  <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
+  <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/noticias.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="BravaCode Academy">
-  <meta property="og:title" content="Radar BravaCode | Notícias de tecnologia e IA">
-  <meta property="og:description" content="Acompanhe notícias recentes sobre inteligência artificial, desenvolvimento e tecnologia, com links para as fontes.">
+  <meta property="og:title" content="Radar BravaCode | Notícias do Brasil e do mundo">
+  <meta property="og:description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <meta property="og:url" content="https://bravacode-academy.vercel.app/noticias.html">
   <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Radar BravaCode | Notícias de tecnologia e IA">
-  <meta name="twitter:description" content="Acompanhe notícias recentes sobre inteligência artificial, desenvolvimento e tecnologia, com links para as fontes.">
+  <meta name="twitter:title" content="Radar BravaCode | Notícias do Brasil e do mundo">
+  <meta name="twitter:description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta name="twitter:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
 </head>
@@ -44,35 +44,45 @@
     <div id="revista-home">
       <section class="revista-hero" aria-labelledby="revista-title">
         <div>
-          <p class="carreira-eyebrow">Tecnologia, desenvolvimento e inteligência artificial</p>
+          <p class="carreira-eyebrow">Política, economia, esportes, tecnologia e IA</p>
           <h1 id="revista-title">Radar <span>BravaCode</span></h1>
-          <p>As manchetes recentes que valem sua atenção, reunidas num só lugar. Escolha um tema, abra a ficha da notícia aqui e consulte a fonte original quando quiser.</p>
-          <p class="revista-edicao"><span aria-hidden="true"></span> Fontes consultadas automaticamente</p>
+          <p>O que aconteceu no Brasil e no mundo, por que importa e onde conferir. Abra a notícia para ler nossa apuração e acessar as fontes.</p>
+          <p class="revista-edicao"><span aria-hidden="true"></span> Curadoria original · Fontes em cada notícia</p>
         </div>
-        <span class="revista-arte" aria-hidden="true">[ IA ]</span>
+        <span class="revista-arte" aria-hidden="true">[ + ]</span>
       </section>
       <section class="revista-feed" aria-labelledby="revista-feed-title">
         <h2 id="revista-feed-title">Últimas notícias</h2>
-        <label class="revista-filtro" id="revista-filtros" hidden>Tema
-          <select id="revista-filtro">
-            <option value="all">Todas as notícias</option>
-            <option value="ia">Inteligência artificial</option>
-            <option value="dev">Desenvolvimento</option>
-            <option value="tech">Tecnologia</option>
-          </select>
-        </label>
+        <div class="revista-filtros" id="revista-filtros" hidden>
+          <label class="revista-filtro">Tema
+            <select id="revista-filtro">
+              <option value="all">Todos os temas</option>
+              <option value="politica">Política</option>
+              <option value="economia">Economia</option>
+              <option value="esportes">Esportes</option>
+              <option value="tech">Tecnologia</option>
+              <option value="ia">Inteligência artificial</option>
+            </select>
+          </label>
+          <label class="revista-filtro">Região
+            <select id="revista-regiao">
+              <option value="all">Todas as regiões</option>
+              <option value="brasil">Brasil</option>
+              <option value="mundo">Mundo</option>
+            </select>
+          </label>
+        </div>
         <p id="revista-status" role="status" aria-live="polite"></p>
-        <p id="revista-parcial" hidden></p>
         <button type="button" id="revista-tentar" hidden>Tentar novamente</button>
         <div id="revista-lista" class="revista-grid"></div>
         <button type="button" id="revista-mais" hidden>Mostrar mais notícias</button>
-        <noscript><p>Ative o JavaScript para ver as manchetes ou abra uma das fontes abaixo.</p></noscript>
+        <noscript><p>Ative o JavaScript para ler a edição atual. A BravaCode não republica manchetes, textos ou imagens de terceiros.</p></noscript>
       </section>
     </div>
     <article id="revista-artigo" class="revista-artigo" hidden></article>
     <aside class="revista-fontes" aria-labelledby="revista-fontes-title">
       <h2 id="revista-fontes-title">Sobre as fontes</h2>
-      <p>O Radar reúne manchetes e datas publicadas por <a href="https://tecnoblog.net/">Tecnoblog</a>, <a href="https://openai.com/news/">OpenAI News</a> e <a href="https://github.blog/changelog/">GitHub Changelog</a>. Os textos completos ficam com seus autores. Novas manchetes aparecem conforme as fontes publicam, sem horário fixo.</p>
+      <p>A BravaCode escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>
     </aside>
   </main>
   <footer class="carreira-footer"><p>BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
