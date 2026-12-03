@@ -61,6 +61,14 @@ Verificação pública de certificados, perfil público, fórum, professor com I
 
 O projeto é uma aplicação estática e não processa pagamentos. As sugestões de R$ 10, R$ 20 e R$ 50 são contribuições voluntárias: não há cobrança automática e elas não liberam aulas ou benefícios. O comprovante local existente continua gratuito, não é uma credencial verificada e não prova pagamento ou identidade.
 
+### Banco de dados em cada publicação
+
+O workflow **Testes** cria um Supabase descartável em cada push e pull request, aplica as migrações e verifica perfis, progresso de dois alunos, RLS e o bucket de avatares. O job chama-se **Banco Supabase**. No GitHub Actions, abra o job para ler o erro SQL que interrompeu o teste.
+
+Para sincronizar produção, conecte este repositório em **Supabase → Project Settings → Integrations → GitHub**. Use o diretório `.`, a branch `main` e a opção **Deploy to production**. Adicione cada mudança de esquema como um novo arquivo em `supabase/migrations/`. A integração usa o histórico de versões para aplicar as migrações pendentes.
+
+Em **Vercel → Project Settings → Deployment Checks**, selecione os jobs **test**, **browser** e **Banco Supabase** para a promoção a produção. Inclua o check da integração Supabase para a migração de produção quando ele estiver disponível no projeto. O workflow **Verificar Supabase em produção** acompanha o status de sucesso da Vercel na revisão atual da `main` e consulta o catálogo usando a configuração pública servida pelo site. Ele também pode ser executado com `python tests/supabase_producao.py`.
+
 ## Ativar conta Supabase
 
 A BravaCode pode usar o plano gratuito para autenticação e sincronização. A ativação depende de um projeto Supabase acessível. Consulte as [cotas do plano gratuito](https://supabase.com/pricing).
