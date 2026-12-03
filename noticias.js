@@ -1,5 +1,5 @@
 import { initializeAccount } from './account.js?v=noticias-sociais1';
-import { bindNewsCommunity } from './news-community.js?v=1';
+import { bindNewsCommunity } from './news-community.js?v=2';
 import { bindTheme } from './theme.js?v=2';
 
 const $ = (id) => document.getElementById(id);
@@ -202,4 +202,11 @@ more.addEventListener('click', () => {
 retry.addEventListener('click', load);
 window.addEventListener('hashchange', () => route(true));
 $('revista-title').tabIndex = -1;
+const incomingUrl = new URL(location.href);
+const incomingArticle = incomingUrl.searchParams.get('noticia');
+if (!incomingUrl.hash && /^[a-f0-9]{16}$/.test(incomingArticle ?? '')) {
+  incomingUrl.searchParams.delete('noticia');
+  incomingUrl.hash = 'noticia-' + incomingArticle;
+  history.replaceState(history.state, '', incomingUrl);
+}
 load();

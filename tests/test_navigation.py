@@ -5,6 +5,7 @@ import os
 import struct
 import zlib
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 import socket
 import subprocess
 import unittest
@@ -163,15 +164,33 @@ class NavigationTest(unittest.TestCase):
             "p_article_id": "aaaaaaaaaaaaaaaa", "p_body": "Ótima iniciativa para aprender Python.",
         }], page.evaluate("window.communityRpcCalls"))
         second.get_by_role("button", name="Compartilhar").click()
+        expect(first.get_by_role("group", name="Opções para compartilhar")).to_be_hidden()
+        share_panel = second.get_by_role("group", name="Opções para compartilhar")
+        expect(share_panel).to_be_visible()
+        expect(share_panel.get_by_role("button", name="Mais apps")).to_be_hidden()
+        expect(share_panel.get_by_text("Para enviar pelo Instagram", exact=False)).to_be_visible()
+        links = {name: urlparse(share_panel.get_by_role("link", name=name, exact=True).get_attribute("href"))
+                 for name in ("WhatsApp", "Facebook", "X")}
+        share_panel.get_by_role("button", name="Copiar link").click()
         url = "https://bravacode-academy.vercel.app/noticias.html#noticia-bbbbbbbbbbbbbbbb"
         page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)
+        self.assertEqual(parse_qs(links["WhatsApp"].query)["text"], ["Segunda notícia\n" + url])
+        self.assertEqual(parse_qs(links["X"].query)["url"], [url])
+        self.assertEqual(parse_qs(links["X"].query)["text"], ["Segunda notícia"])
+        self.assertEqual(parse_qs(links["Facebook"].query)["u"], [
+            "https://bravacode-academy.vercel.app/noticias.html?noticia=bbbbbbbbbbbbbbbb"])
         second.get_by_role("link", name="Ler notícia: Segunda notícia").click()
         article = page.locator("#revista-artigo")
         expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
         expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
         article.get_by_role("button", name="Compartilhar").click()
+        page.evaluate("window.communityCopiedUrl = null")
+        article.get_by_role("button", name="Copiar link").click()
         page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+        page.goto(self.url + "noticias.html?noticia=bbbbbbbbbbbbbbbb")
+        expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
+        expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
 
     def test_community_guest_cannot_write_and_can_share_without_backend(self):
         page = self.community_page()
@@ -182,7 +201,9 @@ class NavigationTest(unittest.TestCase):
         self.assertFalse(any(name in ("brava_news_set_like", "brava_news_add_comment")
                              for name, args in page.evaluate("window.communityRpcCalls")))
         offline = self.community_page(rpc_available=False)
-        offline.locator("#revista-lista > article").first.get_by_role("button", name="Compartilhar").click()
+        first_offline = offline.locator("#revista-lista > article").first
+        first_offline.get_by_role("button", name="Compartilhar").click()
+        first_offline.get_by_role("button", name="Copiar link").click()
         offline.wait_for_function(
             "window.communityCopiedUrl === 'https://bravacode-academy.vercel.app/noticias.html#noticia-aaaaaaaaaaaaaaaa'")
         expect(offline.get_by_text("Curso livre; não equivale a diploma reconhecido pelo MEC.",

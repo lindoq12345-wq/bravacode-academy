@@ -7,7 +7,7 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 ### Interações por notícia no Radar
 
 - Adiciona **Curtir**, **Comentar** e **Compartilhar** abaixo de cada notícia no Radar, na lista e na matéria aberta. A curtida é única e reversível por conta confirmada e por notícia; os comentários ficam pendentes e só aparecem após aprovação.
-- Compartilhar usa o menu nativo ou permite copiar o endereço da matéria, sem depender de login ou de uma rede social. A leitura e o estudo continuam disponíveis sem cadastro.
+- Compartilhar oferece atalhos para WhatsApp, Facebook e X, além de copiar o endereço específico ou abrir o menu do celular para outros apps, como o Instagram, quando disponível. Não exige entrar na BravaCode.
 
 ### Radar BravaCode: notícias originais
 

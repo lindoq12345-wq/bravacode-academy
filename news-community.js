@@ -5,6 +5,16 @@ export function articleShareUrl(articleId) {
   if (typeof articleId !== 'string' || !/^[a-f0-9]{16}$/.test(articleId)) throw new TypeError('Identificador de notícia inválido.');
   return newsUrl + '#noticia-' + articleId;
 }
+export function articleSocialLinks(article) {
+  const url = articleShareUrl(article.id);
+  const facebookUrl = new URL(newsUrl);
+  facebookUrl.searchParams.set('noticia', article.id);
+  return {
+    whatsapp: 'https://wa.me/?' + new URLSearchParams({ text: article.title + '\n' + url }),
+    facebook: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: facebookUrl.href }),
+    x: 'https://twitter.com/intent/tweet?' + new URLSearchParams({ text: article.title, url }),
+  };
+}
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
 const paths = {
   heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
@@ -22,8 +32,18 @@ export function communityMarkup(articleId, instance, heading = 4) {
   return `<div class="brava-community-bar" role="group" aria-label="Interagir com esta notícia">
     <button id="${id('brava-community-like')}" data-community="brava-community-like" type="button" aria-pressed="false">${icon('heart')}<span>Curtir</span></button>
     <button id="${id('brava-community-comments')}" data-community="brava-community-comments" type="button" aria-expanded="false" aria-controls="${id('brava-comment-panel')}">${icon('comment')}<span>Comentar</span></button>
-    <button id="${id('brava-community-share')}" data-community="brava-community-share" type="button">${icon('share')}<span>Compartilhar</span></button>
+    <button id="${id('brava-community-share')}" data-community="brava-community-share" type="button" aria-expanded="false" aria-controls="${id('brava-social-panel')}">${icon('share')}<span>Compartilhar</span></button>
     <span id="${id('brava-community-count')}" data-community="brava-community-count" class="brava-community-count" hidden></span>
+  </div>
+  <div id="${id('brava-social-panel')}" data-community="brava-social-panel" class="brava-social-panel" role="group" aria-label="Opções para compartilhar" hidden>
+    <div class="brava-community-bar">
+      <a data-social="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a data-social="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <a data-social="x" target="_blank" rel="noopener noreferrer">X</a>
+      <button data-community="brava-share-apps" type="button" hidden>Mais apps</button>
+      <button data-community="brava-share-copy" type="button">Copiar link</button>
+    </div>
+    <p>Para enviar pelo Instagram, use “Mais apps” se o Instagram aparecer, ou copie o link e cole em uma mensagem.</p>
   </div>
   <p id="${id('brava-community-status')}" data-community="brava-community-status" class="brava-community-status" role="status" aria-atomic="true"></p>
   <p id="${id('brava-community-login')}" data-community="brava-community-login" hidden><a href="${loginPath}">Entre na conta para curtir</a></p>
@@ -104,6 +124,11 @@ export function bindNewsCommunity(root, article, heading) {
   const like = field('brava-community-like'), comments = field('brava-community-comments');
   const share = field('brava-community-share'), count = field('brava-community-count');
   const status = field('brava-community-status'), linkWrap = field('brava-community-link-wrap');
+  const socialPanel = field('brava-social-panel'), shareApps = field('brava-share-apps');
+  for (const [network, url] of Object.entries(articleSocialLinks(article))) {
+    socialPanel.querySelector('[data-social="' + network + '"]').href = url;
+  }
+  shareApps.hidden = typeof navigator.share !== 'function';
   const panel = field('brava-comment-panel'), loading = field('brava-comment-loading');
   const list = field('brava-comment-list'), guest = field('brava-comment-guest');
   const form = field('brava-comment-form'), body = field('brava-comment-body');
@@ -256,9 +281,15 @@ export function bindNewsCommunity(root, article, heading) {
       if (active(version)) { writingComment = false; paintControls(); }
     }
   });
-  share.addEventListener('click', async () => {
+  share.addEventListener('click', () => {
+    socialPanel.hidden = !socialPanel.hidden;
+    share.setAttribute('aria-expanded', String(!socialPanel.hidden));
     linkWrap.hidden = true;
-    const result = await shareCommunityPage(navigator, article);
+    status.textContent = '';
+  });
+  async function shareWith(browser) {
+    linkWrap.hidden = true;
+    const result = await shareCommunityPage(browser, article);
     if (!root.isConnected || result === 'cancelled') return;
     if (result === 'shared') status.textContent = 'Compartilhamento concluído.';
     else if (result === 'copied') status.textContent = 'Link copiado.';
@@ -269,7 +300,9 @@ export function bindNewsCommunity(root, article, heading) {
       input.select();
       status.textContent = 'Copie o link selecionado para compartilhar.';
     }
-  });
+  }
+  shareApps.addEventListener('click', () => void shareWith(navigator));
+  field('brava-share-copy').addEventListener('click', () => void shareWith({ clipboard: navigator.clipboard }));
   paintControls();
   return {
     setAccount(nextAccess) { if (nextAccess !== access) void refresh(nextAccess); },
