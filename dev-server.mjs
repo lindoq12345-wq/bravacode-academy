@@ -2,6 +2,8 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicPixConfig } from "./pix-config.js";
+import { fetchNews, NEWS_CACHE } from "./noticias-feed.js";
 import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
 const root = new URL("./", import.meta.url);
@@ -34,6 +36,20 @@ createServer(async (request, response) => {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
+    return;
+  }
+  if (path === "/api/pix-config") {
+    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(request.method === "HEAD" ? undefined : JSON.stringify(publicPixConfig(process.env)));
+    return;
+  }
+  if (path === "/api/noticias") {
+    const body = await fetchNews();
+    response.writeHead(body.sources.some(source => source.ok) ? 200 : 503, {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": body.sources.every(source => source.ok) ? NEWS_CACHE : "no-store",
+    });
+    response.end(request.method === "HEAD" ? undefined : JSON.stringify(body));
     return;
   }
   if (path === "/api/vagas-tech") {

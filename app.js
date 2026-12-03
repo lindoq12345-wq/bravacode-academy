@@ -5,7 +5,7 @@ import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
 import { bindEditorialLab, matchesWorkshopSearch, workshopRoute, workshopsMarkup, workshopTitle } from './ai-workshops.js?v=1';
-import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=0.4.0-pix2';
+import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=radar1-pix';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
 import './account-manager.js?v=0.4.0-conta2';
@@ -143,6 +143,15 @@ function openCourseMarkup(course) {
  </section>`;
 }
 
+function newsLinkMarkup() {
+ return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="news-link-title">
+  <p class="eyebrow">Notícias · IA · Desenvolvimento</p>
+  <h2 id="news-link-title">Radar BravaCode</h2>
+  <p>As manchetes recentes de tecnologia e IA, reunidas dentro da Academy e atualizadas quando novas notícias saem nas fontes.</p>
+  <a class="text-button" href="./noticias.html">Abrir o Radar de notícias →</a>
+ </section>`;
+}
+
 function careerLinksMarkup() {
  return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="career-links-title">
   <p class="eyebrow">CARREIRA INTERNACIONAL</p>
@@ -225,7 +234,7 @@ function homeMarkup() {
    <div><input type="search" id="lesson-query" name="q" maxlength="120" required>
     <button type="submit" aria-label="${esc(tr('search'))}"><span class="search-glyph" aria-hidden="true"></span></button></div>
   </form>
- </section>${careerLinksMarkup()}${progressMarkup()}`;
+ </section>${newsLinkMarkup()}${careerLinksMarkup()}${progressMarkup()}`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;

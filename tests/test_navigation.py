@@ -216,5 +216,31 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#vagas-estado")).to_contain_text("Não foi possível carregar")
         expect(page.locator("#vagas-lista li")).to_have_count(0)
 
+    def test_news_opens_internal_article_and_preserves_sections(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        sample = {
+            "checkedAt": "2026-12-03T12:00:00Z",
+            "sources": [{"name": "Tecnoblog", "ok": True}],
+            "items": [{"id": "123456789012abcd", "title": "Novo recurso de IA", "url": "https://tecnoblog.net/noticias/recurso/",
+                       "source": "Tecnoblog", "category": "ia", "lang": "pt-BR", "publishedAt": "2026-12-03T12:00:00Z"}],
+        }
+        page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
+        page.goto(self.url)
+        page.get_by_role("link", name="Abrir o Radar de notícias").click()
+        expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+        page.locator("#revista-filtro").select_option("dev")
+        expect(page.locator("#revista-status")).to_contain_text("Nenhuma manchete")
+        page.locator("#revista-filtro").select_option("ia")
+        page.get_by_role("link", name="Ler ficha: Novo recurso de IA").click()
+        expect(page.get_by_role("heading", level=1)).to_have_text("Novo recurso de IA")
+        self.assertIn("/noticias.html#noticia-", page.url)
+        expect(page.get_by_role("link", name="Ler no site de origem")).to_have_attribute("href", sample["items"][0]["url"])
+        page.go_back()
+        expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+        expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
+        self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -24,6 +24,10 @@ Em **Cursos → Automação com IA na prática**, cinco oficinas acompanham uma 
 
 As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. As sugestões de apoio via Pix não alteram a emissão gratuita.
 
+## Radar de notícias
+
+O **Radar BravaCode** reúne manchetes dos últimos 14 dias de Tecnoblog, OpenAI News e GitHub Changelog, com filtros por tema. Cada ficha abre dentro da Academy e identifica a fonte, data e idioma. O texto completo fica na publicação original. Os feeds oficiais são consultados no servidor e a lista tem cache curto; não há garantia de novas publicações em dias sem notícias das fontes. Não exige cadastro nem muda o progresso dos cursos.
+
 ## Carreira internacional
 
 Em **Início** e **Cursos**, abra **Inglês para entrevistas** ou **Vagas de tecnologia**. A trilha gratuita tem cinco aulas originais, exemplos em inglês com apoio em português e progresso salvo no navegador.
@@ -115,7 +119,9 @@ Uma PWA é instalada pelo navegador e não aparece automaticamente na Google Pla
 
 ## Configurar apoio voluntário
 
-Copie `pix.example.json` como `pix.local.json` e informe a chave destinada à divulgação e o nome do recebedor. Para exibir um QR, gere um QR estático de valor livre no aplicativo da instituição recebedora, confirme o conteúdo e use `pix-qr.png` junto de `"qrImage": true`. Veja as [orientações do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca).
+Para produção, configure `BRAVACODE_PIX_PUBLIC_KEY` (chave aleatória) e `BRAVACODE_PIX_PUBLIC_RECIPIENT` nas variáveis de ambiente da Vercel. Os dois valores serão exibidos ao público; não os coloque no repositório. Sem configuração válida, a página informa que o Pix está desativado.
+
+Para desenvolvimento, copie `pix.example.json` como `pix.local.json` e informe a chave destinada à divulgação e o nome do recebedor. Para exibir um QR, gere um QR estático de valor livre no aplicativo da instituição recebedora, confirme o conteúdo e use `pix-qr.png` junto de `"qrImage": true`. Veja as [orientações do Banco Central](https://www.bcb.gov.br/estabilidadefinanceira/pix-cobranca).
 
 Esses dois arquivos ficam fora do Git e do envio pelo CLI da Vercel. Habilite a configuração em um ambiente público só se esses dados forem destinados à divulgação. O navegador precisa receber os dados para apresentar a chave e o QR.
 

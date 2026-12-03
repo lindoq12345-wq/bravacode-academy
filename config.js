@@ -33,6 +33,13 @@ export function normalizePixSettings(value) {
 
 export async function loadPixSettings() {
   try {
+    const published = await fetch(new URL("./api/pix-config", import.meta.url), { cache: "no-store" });
+    if (published.ok) {
+      const config = normalizePixSettings(await published.json());
+      if (config) return config;
+    }
+  } catch { /* Mantém a alternativa de desenvolvimento local. */ }
+  try {
     const response = await fetch(new URL("./pix.local.json", import.meta.url), { cache: "no-store" });
     if (!response.ok) return null;
     return normalizePixSettings(await response.json());
