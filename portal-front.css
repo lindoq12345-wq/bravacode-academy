@@ -56,3 +56,17 @@
 :root[data-theme="light"] .portal-edition .primary-nav a[href="./noticias.html"]{color:#5937aa}
 @media(prefers-reduced-motion:reduce){.portal-edition .primary-nav a,.portal-edition .action-row .button{transition:none}.portal-edition .primary-nav a:hover,.portal-edition .action-row .button:hover{transform:none}}
 @media(max-width:360px){.portal-illustration{min-height:6.25rem}.portal-masthead{padding-top:.7rem}.portal-masthead p{line-height:1.4}.portal-hero-copy{padding:.8rem}}
+/* A capa mantém acentos distintos por seção e versões clara/escura da arte. */
+:root[data-theme="light"] .portal-edition{--bg:#fbfaff;--surface:#fff;--raised:#f1edfd;--text:#201c31;--muted:#514e66;--line:#e4dff1}
+:root[data-theme="dark"] .portal-edition{--bg:#18182c;--surface:#22233c;--raised:#2b2d47;--text:#f6f2ff;--muted:#c1bfd7;--line:#414460}
+.portal-front [data-topic="ia"],.portal-front [data-news-topic="ia"]{--topic:#6740a3;--topic-bg:#f2eafe}
+.portal-front [data-topic="dev"],.portal-front [data-news-topic="dev"]{--topic:#1c5589;--topic-bg:#eaf4ff}
+.portal-front [data-topic="tech"],.portal-front [data-news-topic="tech"]{--topic:#176454;--topic-bg:#e9f8ef}
+:root[data-theme="dark"] .portal-front [data-topic="ia"],:root[data-theme="dark"] .portal-front [data-news-topic="ia"]{--topic:#dfc1ff;--topic-bg:#34264a}
+:root[data-theme="dark"] .portal-front [data-topic="dev"],:root[data-theme="dark"] .portal-front [data-news-topic="dev"]{--topic:#b3d9ff;--topic-bg:#203652}
+:root[data-theme="dark"] .portal-front [data-topic="tech"],:root[data-theme="dark"] .portal-front [data-news-topic="tech"]{--topic:#a8e7cf;--topic-bg:#203f3c}
+.portal-front .portal-kicker,.portal-front .portal-topics button[data-news-topic]:not([data-news-topic="all"]){color:var(--topic);background:var(--topic-bg)}
+.portal-front .portal-kicker{display:inline-block;padding:.15rem .4rem;border-radius:.3rem}
+.portal-front .portal-topics button[aria-pressed="true"]:not([data-news-topic="all"]){border-color:var(--topic);box-shadow:inset 0 0 0 1px currentColor}
+:root[data-theme="light"] .portal-illustration{background-color:#e8e5fe;background-image:url("./portal-art-light.svg")}
+:root[data-theme="light"] .portal-illustration span{color:#523c82;background:#f7f3ff;border-color:#c7bcea}

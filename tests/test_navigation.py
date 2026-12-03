@@ -61,12 +61,14 @@ class NavigationTest(unittest.TestCase):
                 if width < 1153:
                     expect(toggle).to_be_visible()
                     expect(nav).to_be_hidden()
+                    expect(self.page.locator("#theme")).to_be_visible()
                     self.assertLessEqual(self.page.locator(".site-header").bounding_box()["height"], 80)
                     toggle.click()
                 else:
                     expect(toggle).to_be_hidden()
                 expect(nav).to_be_visible()
-                for selector in ("[href='#cursos']", "#theme", "#language", "#assistant-open", "#install-app"):
+                expect(self.page.locator("#theme")).to_be_visible()
+                for selector in ("[href='#cursos']", "#language", "#assistant-open", "#install-app"):
                     expect(nav.locator(selector)).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 if width < 1153:
@@ -99,8 +101,8 @@ class NavigationTest(unittest.TestCase):
         expect(html).to_have_attribute("data-theme", "light")
         self.page.emulate_media(color_scheme="dark")
         expect(html).to_have_attribute("data-theme", "light")
-        self.page.locator("#nav-toggle").click()
-        self.page.locator("#theme").click()
+        expect(self.page.locator("#primary-nav")).to_be_hidden()
+        self.page.get_by_role("button",name="Ativar tema escuro").click()
         self.page.reload()
         expect(html).to_have_attribute("data-theme", "dark")
         self.page.locator("#nav-toggle").click()
@@ -276,6 +278,25 @@ class NavigationTest(unittest.TestCase):
         page.reload()
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
+
+    def test_visible_theme_controls_and_readable_palettes(self):
+        theme = self.page.locator("#theme")
+        expect(theme).to_have_text("Escuro")
+        expect(self.page.locator("#primary-nav")).to_be_hidden()
+        expect(theme).to_be_visible()
+        self.assertLessEqual(theme.bounding_box()["y"], 80)
+        dark = self.page.get_by_role("button", name="Ativar tema escuro")
+        dark.focus()
+        self.page.keyboard.press("Enter")
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(theme).to_have_text("Claro")
+        self.page.goto(self.url + "noticias.html")
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        self.page.get_by_role("button", name="Ativar tema claro").click()
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+        self.page.goto(self.url)
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+        expect(theme).to_have_text("Escuro")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

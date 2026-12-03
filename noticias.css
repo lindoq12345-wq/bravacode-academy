@@ -33,3 +33,12 @@
 :root[data-theme="light"] .revista-page{--bg:#f6f7fa;--surface:#fff;--raised:#eceef6;--text:#191a2b;--muted:#515770;--line:#dce0eb;--shadow-soft:0 14px 38px #2224420e;--magenta:#6344bb;--ciano:#5937aa}
 .revista-hero h1,.revista-artigo h1{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.055em}
 .revista-hero p:not(.carreira-eyebrow){line-height:1.5}
+:root[data-theme="light"] .revista-page{--bg:#fbfaff;--surface:#fff;--raised:#f1edfd;--text:#201c31;--muted:#514e66;--line:#e4dff1}
+:root[data-theme="dark"] .revista-page{--bg:#18182c;--surface:#22233c;--raised:#2b2d47;--text:#f6f2ff;--muted:#c1bfd7;--line:#414460}
+.revista-card[data-topic="ia"]{--chip-ink:#6740a3;--chip-bg:#f2eafe}
+.revista-card[data-topic="dev"]{--chip-ink:#1c5589;--chip-bg:#eaf4ff}
+.revista-card[data-topic="tech"]{--chip-ink:#176454;--chip-bg:#e9f8ef}
+:root[data-theme="dark"] .revista-card[data-topic="ia"]{--chip-ink:#dfc1ff;--chip-bg:#34264a}
+:root[data-theme="dark"] .revista-card[data-topic="dev"]{--chip-ink:#b3d9ff;--chip-bg:#203652}
+:root[data-theme="dark"] .revista-card[data-topic="tech"]{--chip-ink:#a8e7cf;--chip-bg:#203f3c}
+.revista-card .revista-category{align-self:flex-start;padding:.15rem .48rem;border-radius:.3rem;color:var(--chip-ink,var(--ciano));background:var(--chip-bg,var(--raised))}

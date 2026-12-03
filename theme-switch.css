@@ -1,0 +1,28 @@
+.theme-button.theme-switch {
+  display:inline-flex;align-items:center;justify-content:center;gap:.38rem;
+  min-height:44px;min-width:44px;padding:.35rem .65rem;border:1px solid var(--line);
+  border-radius:.65rem;background:var(--surface);color:var(--text);
+  font:650 .86rem/1.1 system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:none;
+}
+.theme-button.theme-switch:hover{border-color:var(--accent);background:var(--raised)}
+.theme-switch .theme-icon{display:block;inline-size:.9rem;block-size:.9rem;flex:none;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+:root[data-theme="light"] .theme-switch .theme-icon{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+:root[data-theme="dark"] .theme-switch .theme-icon{background:currentColor;box-shadow:0 0 0 2px var(--surface),0 0 0 3px currentColor;inline-size:.62rem;block-size:.62rem;margin-inline:.14rem}
+@media (max-width:72rem) {
+  .portal-edition .academy-header{grid-template-columns:minmax(0,1fr) auto auto auto}
+  .portal-edition .academy-header #theme{grid-area:1 / 3}
+  .portal-edition .academy-header .profile-menu{grid-area:1 / 4}
+}
+@media (max-width:412px) {
+  .portal-edition .academy-header{column-gap:.3rem;padding-inline:.65rem}
+  .portal-edition .academy-header .brand{gap:.38rem;font-size:.91rem;min-width:0}
+  .portal-edition .academy-header .brand-mark{inline-size:1.85rem;block-size:1.85rem;border-radius:.55rem}
+  .portal-edition .academy-header .brand small{font-size:.57rem}
+  .portal-edition .academy-header #nav-toggle{min-width:44px;padding-inline:.42rem}
+  .portal-edition .academy-header #nav-toggle{justify-content:center}
+  .portal-edition .academy-header #theme{max-width:5.75rem;padding-inline:.42rem;overflow:hidden;font-size:.74rem}
+  .portal-edition .academy-header #theme-label{overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:350px) {
+  .portal-edition .academy-header #nav-toggle [data-i18n="menu"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);border:0}
+}

@@ -33,7 +33,7 @@ let pythonLab,activeLesson=null,verified=false,quizPassed=false,activityPassed=f
 const themeButton=document.querySelector('#theme');
 function setTheme() {
  const dark = theme === 'dark';
- themeButton.textContent = (dark ? '☀ ' : '☾ ') + tr(dark ? 'light' : 'dark');
+ themeButton.querySelector('#theme-label').textContent = tr(dark ? 'light' : 'dark');
  themeButton.setAttribute('aria-label', tr(dark ? 'activateLight' : 'activateDark'));
  pythonLab?.setTheme(theme);
 }
