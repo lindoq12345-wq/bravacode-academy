@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <meta name="description" content="Vagas de tecnologia consultadas em portais oficiais, com filtros para Brasil, América Latina e Estados Unidos.">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
+  <link rel="stylesheet" href="./visual-refresh.css?v=0.4.1-nav1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <script type="module" src="./vagas-tech.js?v=1"></script>
+  <title>Vagas de tecnologia · BravaCode Academy</title>
+</head>
+<body class="carreira-page">
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <header class="site-header carreira-header">
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span><span>BravaCode <small>ACADEMY</small></span></a>
+    <button class="carreira-button" type="button" id="vagas-theme" hidden>Alternar tema</button>
+  </header>
+  <main class="carreira-shell" id="conteudo" tabindex="-1">
+    <section class="carreira-hero" aria-labelledby="vagas-titulo">
+      <p class="carreira-eyebrow">Carreira internacional</p>
+      <h1 id="vagas-titulo">Vagas de tecnologia</h1>
+      <p>Busque oportunidades nos EUA e anúncios que mencionam Brasil ou América Latina. Os dados vêm das páginas oficiais das empresas; a candidatura é sempre no anúncio original.</p>
+      <div class="carreira-actions">
+        <a href="./ingles-entrevistas.html">Praticar inglês para entrevistas</a>
+        <a href="https://www.nerdin.com.br/vagas">Ver mais vagas no Nerdin ↗</a>
+      </div>
+    </section>
+    <section class="career-section" aria-labelledby="encontrar-vagas">
+      <h2 id="encontrar-vagas">Encontre uma oportunidade</h2>
+      <p id="vagas-aviso"><strong>Remoto não significa de qualquer país.</strong> Confira no anúncio o local de trabalho, a autorização exigida e a política de patrocínio. O filtro indica o que a localização menciona, não sua elegibilidade.</p>
+      <div class="career-filters" id="vagas-filtros" hidden>
+        <label class="career-field" for="vagas-busca">Cargo, empresa ou localização <input id="vagas-busca" type="search" placeholder="Ex.: developer, Brazil" autocomplete="off"></label>
+        <label class="career-field" for="vagas-regiao">Localização informada <select id="vagas-regiao" aria-describedby="vagas-aviso">
+          <option value="focus">Brasil, América Latina ou EUA</option>
+          <option value="all">Todas as localizações</option>
+          <option value="br-latam">Menciona Brasil ou América Latina</option>
+          <option value="usa">Menciona Estados Unidos</option>
+          <option value="unknown">Outras ou não confirmadas</option>
+        </select></label>
+        <button class="carreira-button" type="button" id="vagas-atualizar">Atualizar vagas</button>
+      </div>
+      <noscript><p>Ative o JavaScript para consultar e filtrar os anúncios ou visite os links oficiais abaixo.</p></noscript>
+      <p class="career-status" id="vagas-estado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="vagas-parcial" hidden></p>
+      <ul class="carreira-grid" id="vagas-lista" aria-label="Oportunidades encontradas"></ul>
+      <div class="carreira-actions"><button class="carreira-button" type="button" id="vagas-mais" hidden>Mostrar mais vagas</button></div>
+    </section>
+    <section class="career-section" aria-labelledby="vagas-fontes">
+      <h2 id="vagas-fontes">Fontes oficiais</h2>
+      <p>O painel consulta os portais públicos de carreira via Greenhouse. Visite a empresa para ver a lista completa e confirmar se o anúncio ainda está aberto.</p>
+      <div class="carreira-actions">
+        <a href="https://job-boards.greenhouse.io/gitlab">GitLab ↗</a>
+        <a href="https://job-boards.greenhouse.io/alpaca">Alpaca ↗</a>
+        <a href="https://job-boards.greenhouse.io/caylent">Caylent ↗</a>
+        <a href="https://job-boards.greenhouse.io/nortal">Nortal ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer carreira-footer"><span>BravaCode Academy · Educação gratuita · Carreira em tecnologia.</span></footer>
+</body>
+</html>

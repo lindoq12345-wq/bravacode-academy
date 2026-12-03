@@ -143,6 +143,15 @@ function openCourseMarkup(course) {
  </section>`;
 }
 
+function careerLinksMarkup() {
+ return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="career-links-title">
+  <p class="eyebrow">CARREIRA INTERNACIONAL</p>
+  <h2 id="career-links-title">Prepare-se para vagas nos EUA</h2>
+  <p>Pratique entrevistas em inglês e consulte vagas de tecnologia atualizadas nas páginas oficiais das empresas.</p>
+  <div class="action-row"><a class="text-button" href="./ingles-entrevistas.html">Inglês para entrevistas →</a><a class="text-button" href="./vagas-tech.html">Vagas de tecnologia →</a></div>
+ </section>`;
+}
+
 function catalogMarkup() {
  const rows = modules.map(([title, hours, tag], index) => catalogModuleMarkup(title, hours, tag, index + 1)).join('');
  return `<section class="catalog">
@@ -163,6 +172,7 @@ function catalogMarkup() {
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
    <div class="catalog-pathways">${openCourses.map(openCourseMarkup).join('')}</div>
+   ${careerLinksMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
    <aside class="catalog-certificate">
@@ -215,7 +225,7 @@ function homeMarkup() {
    <div><input type="search" id="lesson-query" name="q" maxlength="120" required>
     <button type="submit" aria-label="${esc(tr('search'))}"><span class="search-glyph" aria-hidden="true"></span></button></div>
   </form>
- </section>${progressMarkup()}`;
+ </section>${careerLinksMarkup()}${progressMarkup()}`;
 }
 function courseOverview(track){
  const finished=track.units.filter(item=>done.includes(item.id)).length;

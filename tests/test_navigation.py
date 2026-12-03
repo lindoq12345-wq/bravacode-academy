@@ -169,5 +169,52 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("h1")).to_have_text("Meu progresso")
 
 
+    def test_career_course_persists_progress(self):
+        self.page.get_by_role("link", name="Inglês para entrevistas").click()
+        expect(self.page.get_by_role("heading", level=1)).to_have_text(
+            "Inglês para entrevistas de tecnologia nos EUA"
+        )
+        expect(self.page.locator(".lesson-card")).to_have_count(5)
+        self.page.get_by_role("checkbox", name="Concluir aula 1").check()
+        expect(self.page.locator("#course-progress-status")).to_have_text("1 de 5 aulas concluídas")
+        self.page.reload()
+        expect(self.page.get_by_role("checkbox", name="Concluir aula 1")).to_be_checked()
+        self.assertEqual(True, self.page.evaluate(
+            "document.documentElement.scrollWidth <= window.innerWidth"
+        ))
+
+    def test_career_jobs_filters_and_offline_failure(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        fixture = {
+            "checkedAt": "2026-12-03T12:00:00Z",
+            "sources": [{"company": "GitLab", "ok": True}, {"company": "Nortal", "ok": False}],
+            "jobs": [
+                {"title": "Software Engineer", "company": "GitLab", "location": "United States",
+                 "regions": ["usa"], "url": "https://job-boards.greenhouse.io/gitlab/jobs/100"},
+                {"title": "Cloud Engineer", "company": "Caylent", "location": "Brazil",
+                 "regions": ["br-latam"], "url": "https://job-boards.greenhouse.io/caylent/jobs/200"},
+            ],
+        }
+        page.route("**/api/vagas-tech", lambda route: route.fulfill(json=fixture))
+        page.goto(self.url)
+        page.get_by_role("link", name="Vagas de tecnologia").click()
+        expect(page.get_by_role("heading", level=1)).to_have_text("Vagas de tecnologia")
+        expect(page.locator("#vagas-lista li")).to_have_count(2)
+        expect(page.locator("#vagas-parcial")).to_contain_text("Nortal")
+        page.locator("#vagas-regiao").select_option("br-latam")
+        expect(page.locator("#vagas-lista li")).to_have_count(1)
+        expect(page.get_by_role("link", name="Ver anúncio oficial: Cloud Engineer, Caylent")).to_have_attribute(
+            "href", "https://job-boards.greenhouse.io/caylent/jobs/200"
+        )
+        page.get_by_role("searchbox").fill("não existe")
+        expect(page.locator("#vagas-estado")).to_contain_text("Nenhuma vaga encontrada")
+        page.unroute("**/api/vagas-tech")
+        page.route("**/api/vagas-tech", lambda route: route.fulfill(status=503))
+        page.get_by_role("button", name="Atualizar vagas").click()
+        expect(page.locator("#vagas-estado")).to_contain_text("Não foi possível carregar")
+        expect(page.locator("#vagas-lista li")).to_have_count(0)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -24,6 +24,12 @@ Em **Cursos → Automação com IA na prática**, cinco oficinas acompanham uma 
 
 As etapas não são certificações profissionais. Ao concluir todas as unidades obrigatórias de um curso, a página de Progresso libera um comprovante gratuito de conclusão de curso livre, gerado localmente para imprimir ou salvar em PDF. O certificado da formação completa exige concluir as 55 unidades complementares e as 40 aulas de Python. O aluno digita o nome no momento da emissão, sem criar conta. O documento não é diploma reconhecido pelo MEC, não possui verificação pública nesta versão e não mede o tempo efetivamente estudado. A carga horária é estimativa curricular. As sugestões de apoio via Pix não alteram a emissão gratuita.
 
+## Carreira internacional
+
+Em **Início** e **Cursos**, abra **Inglês para entrevistas** ou **Vagas de tecnologia**. A trilha gratuita tem cinco aulas originais, exemplos em inglês com apoio em português e progresso salvo no navegador.
+
+O painel consulta anúncios publicados nos murais oficiais das empresas pela [API pública do Greenhouse](https://docs.greenhouse.io/job-board). Ele mostra título, localização, data de atualização quando disponível e link oficial, sem republicar descrições. A consulta é renovada com cache curto; anúncios podem fechar a qualquer momento. O Nerdin é um atalho externo, não uma fonte importada. Use a localização anunciada como ponto de partida e confirme com a empresa se aceita trabalho a partir do Brasil.
+
 ## Laboratório Python
 
 O Pyodide 314.0.8 executa Python real em um Worker dedicado. Cada execução recebe variáveis novas. O editor CodeMirror 5.65.21 oferece numeração, destaque de sintaxe e sugestões por Ctrl+Espaço. Se o editor avançado estiver indisponível, a área de texto continua funcional.
