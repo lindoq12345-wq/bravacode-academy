@@ -30,6 +30,23 @@ function checked({ data, error }) {
   return data;
 }
 
+export function newsAccountReturnPath(search) {
+  const query = new URLSearchParams(search);
+  const id = query.get('noticia');
+  return query.get('conta') === '1' && typeof id === 'string' && /^[a-f0-9]{16}$/.test(id)
+    ? '/noticias.html#noticia-' + id : '';
+}
+
+const newsCommunityFunctions = new Set([
+  'brava_news_status', 'brava_news_set_like', 'brava_news_comments', 'brava_news_add_comment',
+]);
+
+export async function runNewsCommunityRpc(name, args = {}) {
+  if (!newsCommunityFunctions.has(name)) throw new TypeError('Operação de comunidade desconhecida.');
+  const db = await client();
+  return checked(await db.rpc(name, args));
+}
+
 function student(user) {
   return user ? { uid: user.id, email: user.email, emailVerified: Boolean(user.email_confirmed_at) } : null;
 }
@@ -125,7 +142,16 @@ export async function saveStudentProgress(userId, snapshot, remote) {
 
 export async function exportOwnData() {
   const db = await client();
-  return checked(await db.rpc("export_my_data"));
+  const results = await Promise.all([db.rpc("export_my_data"), db.rpc("brava_news_export_own")]);
+  return withNewsCommunityExport(checked(results[0]), results[1]);
+}
+
+export function withNewsCommunityExport(data, community) {
+  const error = community.error;
+  // Allow rolling out or rolling back the SQL and browser independently.
+  if (["PGRST202", "42883"].includes(error?.code)
+      && /brava_news_export_own\s*\(/.test(error.message || "")) return data;
+  return { ...data, news_engagement: checked(community) };
 }
 
 export async function deleteOwnAccount() {

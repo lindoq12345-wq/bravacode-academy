@@ -56,6 +56,148 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
+    def community_page(self, verified=False, rpc_available=True):
+        """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
+        context = self.browser.new_context(viewport={"width": 390, "height": 844},
+                                           color_scheme="light", service_workers="block")
+        self.addCleanup(context.close)
+        context.route("**/api/supabase-config", lambda route: route.fulfill(json={
+            "url": "https://example.supabase.co", "publishableKey": "sb_publishable_test_only",
+            "oauthProviders": {},
+        }))
+        sdk = '''
+        const user = __USER__;
+        const result = data => ({ data, error: null });
+        const likedByArticle = new Map();
+        window.communityRpcCalls = [];
+        export function createClient() {
+          return {
+            auth: {
+              onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}}),
+              getSession: async () => result({session: user ? {user} : null}),
+              getUser: async () => result({user}),
+            },
+            from: () => ({select: () => ({eq: () => ({maybeSingle: async () => result({
+              completed_lessons: [], lesson_drafts: {}, revision: 0,
+            })})})}),
+            rpc: async (name, args) => {
+              window.communityRpcCalls.push([name, args ?? null]);
+              if (!__AVAILABLE__) return {data: null, error: {code:'PGRST202', message:'RPC indisponível'}};
+              const article = args?.p_article_id;
+              if (name === 'brava_news_set_like' && user) likedByArticle.set(article, args.p_liked);
+              if (name === 'brava_news_set_like' || name === 'brava_news_status') {
+                const liked = likedByArticle.get(article) === true;
+                return result({like_count: (article === 'aaaaaaaaaaaaaaaa' ? 7 : 2) + Number(liked), liked});
+              }
+              if (name === 'brava_news_comments') {
+                return result([{id: 'e56a1bbf-918d-4a44-bb40-86d43137a72a',
+                  body: article === 'aaaaaaaaaaaaaaaa' ? '<b>Texto literal e aprovado</b>' : 'Aprovado na segunda notícia.', created_at:'2026-12-03T10:00:00Z'}]);
+              }
+              if (name === 'brava_news_add_comment' && user) return result(null);
+              return {data: null, error: {message: 'Operação desconhecida'}};
+            },
+          };
+        }'''.replace("__USER__", '''{
+            id: 'd5e449e3-f657-4ac9-85fc-083c727def26', email: 'aluno@example.test',
+            email_confirmed_at: '2026-12-03T10:00:00Z'
+        }''' if verified else "null").replace("__AVAILABLE__", "true" if rpc_available else "false")
+        context.route("**/npm/@supabase/supabase-js@*/+esm", lambda route: route.fulfill(
+            body=sdk, content_type="application/javascript", headers={
+                "Access-Control-Allow-Origin": "*", "Cross-Origin-Resource-Policy": "cross-origin",
+            },
+        ))
+        context.add_init_script('''
+          Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+          Object.defineProperty(navigator, 'clipboard', { value: {
+            writeText: async value => { window.communityCopiedUrl = value; },
+          }, configurable: true });
+        ''')
+        context.route("**/api/noticias", lambda route: route.fulfill(json={
+            "checkedAt": "2026-12-03T12:00:00Z",
+            "items": [
+                {"id": article, "title": title, "summary": "Notícia de teste com fonte.",
+                 "importance": "Contexto de teste.", "region": "brasil", "category": "tech",
+                 "sources": [{"name": "Fonte de teste", "url": "https://example.org/documento",
+                              "publishedAt": "2026-12-03"}],
+                 "publishedAt": "2026-12-03T12:00:00Z"}
+                for article, title in (("aaaaaaaaaaaaaaaa", "Primeira notícia"),
+                                       ("bbbbbbbbbbbbbbbb", "Segunda notícia"))
+            ],
+        }))
+        page = context.new_page()
+        page.on("pageerror", lambda error: self.errors.append(str(error)))
+        page.goto(self.url + "noticias.html")
+        expect(page.locator("#revista-lista > article")).to_have_count(2)
+        return page
+
+    def test_community_scopes_actions_and_share_to_each_news_article(self):
+        expect(self.page.locator('[data-news-community]')).to_have_count(0)
+        page = self.community_page(verified=True)
+        cards = page.locator("#revista-lista > article")
+        first, second = cards.nth(0), cards.nth(1)
+        first.scroll_into_view_if_needed()
+        like = first.get_by_role("button", name="Curtir")
+        comments = first.get_by_role("button", name="Comentar")
+        expect(like).to_have_attribute("aria-pressed", "false")
+        expect(first).to_contain_text("7 curtidas")
+        like.focus()
+        page.keyboard.press("Enter")
+        expect(like).to_have_attribute("aria-pressed", "true")
+        expect(first).to_contain_text("8 curtidas")
+        expect(second.get_by_role("button", name="Curtir")).to_have_attribute("aria-pressed", "false")
+        like.click()
+        expect(like).to_have_attribute("aria-pressed", "false")
+        expect(comments).to_have_attribute("aria-expanded", "false")
+        comments.click()
+        expect(comments).to_have_attribute("aria-expanded", "true")
+        expect(first).to_contain_text("<b>Texto literal e aprovado</b>")
+        self.assertEqual(0, first.locator("b").count())
+        first.locator("textarea").fill("Ótima iniciativa para aprender Python.")
+        first.locator("form button[type=submit]").click()
+        expect(first.locator('[data-community="brava-comment-status"]')).to_contain_text(
+            "Comentário enviado para moderação")
+        expect(first).not_to_contain_text("Aprovado na segunda notícia")
+        second.get_by_role("button", name="Comentar").click()
+        expect(second).to_contain_text("Aprovado na segunda notícia")
+        self.assertIn(["brava_news_add_comment", {
+            "p_article_id": "aaaaaaaaaaaaaaaa", "p_body": "Ótima iniciativa para aprender Python.",
+        }], page.evaluate("window.communityRpcCalls"))
+        second.get_by_role("button", name="Compartilhar").click()
+        url = "https://bravacode-academy.vercel.app/noticias.html#noticia-bbbbbbbbbbbbbbbb"
+        page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)
+        second.get_by_role("link", name="Ler notícia: Segunda notícia").click()
+        article = page.locator("#revista-artigo")
+        expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
+        expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
+        article.get_by_role("button", name="Compartilhar").click()
+        page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_community_guest_cannot_write_and_can_share_without_backend(self):
+        page = self.community_page()
+        first = page.locator("#revista-lista > article").first
+        first.get_by_role("button", name="Comentar").click()
+        expect(first).to_contain_text("Texto literal e aprovado")
+        expect(first.locator("form")).to_be_hidden()
+        self.assertFalse(any(name in ("brava_news_set_like", "brava_news_add_comment")
+                             for name, args in page.evaluate("window.communityRpcCalls")))
+        offline = self.community_page(rpc_available=False)
+        offline.locator("#revista-lista > article").first.get_by_role("button", name="Compartilhar").click()
+        offline.wait_for_function(
+            "window.communityCopiedUrl === 'https://bravacode-academy.vercel.app/noticias.html#noticia-aaaaaaaaaaaaaaaa'")
+        expect(offline.get_by_text("Curso livre; não equivale a diploma reconhecido pelo MEC.",
+                                   exact=True)).to_be_visible()
+
+    def test_community_login_offers_return_to_the_same_article(self):
+        page = self.community_page(verified=True)
+        page.goto(self.url + "?conta=1&noticia=aaaaaaaaaaaaaaaa#inicio")
+        expect(page.locator("#profile-menu")).to_have_attribute("open", "")
+        link = page.get_by_role("link", name="Voltar para a notícia", exact=True)
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute("href", "/noticias.html#noticia-aaaaaaaaaaaaaaaa")
+        link.click()
+        expect(page.locator("#revista-artigo").get_by_role("heading", level=1)).to_have_text("Primeira notícia")
+
     def test_layout_and_controls(self):
         for width in (320, 390, 768, 1024, 1280):
             with self.subTest(width=width):

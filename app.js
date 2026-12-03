@@ -10,7 +10,7 @@ import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=renovacao1';
 import { renderPixQRCode, bindPixQRCode } from './apoio-pix.js';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
-import './account-manager.js?v=renovacao1';
+import './account-manager.js?v=noticias-sociais1';
 import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.1-nav1';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
 import { buildUnitAnswerReference } from './practice-answer-key.js?v=0.1.0';

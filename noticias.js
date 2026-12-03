@@ -1,3 +1,5 @@
+import { initializeAccount } from './account.js?v=noticias-sociais1';
+import { bindNewsCommunity } from './news-community.js?v=1';
 import { bindTheme } from './theme.js?v=2';
 
 const $ = (id) => document.getElementById(id);
@@ -10,6 +12,46 @@ const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', d
 const time = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
 const sourceDate = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'medium' });
 let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
+const communityControls = new Map();
+let account = Object.freeze({ ready: false, available: false, canWrite: false });
+let accountKey;
+const communityObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting && !target.closest('[hidden]')) communityControls.get(target)?.show();
+    else communityControls.get(target)?.hide();
+  }
+}) : null;
+
+function publishAccount(user, available) {
+  const canWrite = available && Boolean(user?.emailVerified);
+  const key = [available, canWrite, user?.uid].join(':');
+  if (key === accountKey) return;
+  accountKey = key;
+  account = Object.freeze({ ready: true, available, canWrite });
+  for (const control of communityControls.values()) control.setAccount(account);
+}
+void initializeAccount(user => publishAccount(user, true))
+  .then(state => publishAccount(state.user, state.configured && !state.error));
+
+function community(item, heading = 4) {
+  const root = make('div', '', 'brava-community');
+  const controls = bindNewsCommunity(root, item, heading);
+  communityControls.set(root, controls);
+  controls.setAccount(account);
+  if (communityObserver) communityObserver.observe(root);
+  else queueMicrotask(() => {
+    if (root.isConnected && !root.closest('[hidden]')) controls.show();
+  });
+  return root;
+}
+
+function forgetCommunities(container) {
+  for (const root of container.querySelectorAll('[data-news-community]')) {
+    communityObserver?.unobserve(root);
+    communityControls.delete(root);
+  }
+}
+
 
 const applyTheme = bindTheme(current => {
   const next = current === 'dark' ? 'Claro' : 'Escuro';
@@ -65,13 +107,14 @@ function card(item) {
   open.href = '#noticia-' + item.id;
   open.dataset.newsOpen = item.id;
   open.setAttribute('aria-label', 'Ler notícia: ' + item.title);
-  el.append(tags(item), heading, make('p', item.summary, 'revista-resumo'), meta(item), open);
+  el.append(tags(item), heading, make('p', item.summary, 'revista-resumo'), meta(item), open, community(item));
   return el;
 }
 function render() {
   if (!loaded) return;
   const filtered = items.filter(item => (filter.value === 'all' || filter.value === item.category) &&
     (region.value === 'all' || region.value === item.region));
+  forgetCommunities(list);
   list.replaceChildren(...filtered.slice(0, limit).map(card));
   more.hidden = filtered.length <= limit;
   status.textContent = (filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'notícia' : 'notícias'}.` : 'Nenhuma notícia neste filtro.') +
@@ -92,9 +135,13 @@ function verifySources(entries) {
 }
 function route(focus = false) {
   const id = location.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1];
+  const wasArticle = home.hidden;
   home.hidden = !failed && Boolean(id && loaded);
+  forgetCommunities(article);
   article.hidden = !id || !loaded || failed;
   if (!id) {
+    article.replaceChildren();
+    if (wasArticle) render();
     document.title = 'Radar BravaCode | Notícias do Brasil e do mundo';
     if (focus) (list.querySelector('[data-news-open="' + (lastCard || '') + '"]') || $('revista-title')).focus();
     return;
@@ -114,7 +161,7 @@ function route(focus = false) {
   const title = make('h1', item.title);
   title.tabIndex = -1;
   article.replaceChildren(back, tags(item), title, meta(item), make('h2', 'O que aconteceu'), make('p', item.summary),
-    make('h2', 'Por que importa'), make('p', item.importance), make('h2', 'Fontes para conferir'), verifySources(item.sources));
+    make('h2', 'Por que importa'), make('p', item.importance), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
   document.title = item.title + ' · Radar BravaCode';
   if (focus) title.focus();
 }
@@ -127,7 +174,11 @@ async function load() {
     if (!response.ok) throw new Error('edição indisponível');
     const data = await response.json();
     if (!Array.isArray(data.items)) throw new Error('edição inválida');
-    items = data.items.map(safe).filter(Boolean);
+    const unique = new Map();
+    for (const entry of data.items.map(safe).filter(Boolean)) {
+      if (!unique.has(entry.id)) unique.set(entry.id, entry);
+    }
+    items = [...unique.values()];
     checked = Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null;
     loaded = true;
     failed = false;

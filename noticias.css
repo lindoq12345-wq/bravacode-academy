@@ -50,3 +50,33 @@
 .revista-card .revista-resumo{margin:0;color:var(--muted);line-height:1.45}
 .revista-artigo .revista-verificacao{padding-inline-start:1.25rem;overflow-wrap:anywhere}
 .revista-artigo .revista-verificacao a:focus-visible{outline:2px solid var(--ciano);outline-offset:3px}
+
+/* Interações sob cada matéria, também disponíveis na leitura completa. */
+.brava-community{margin-block-start:.35rem;padding-block-start:.65rem;border-block-start:1px solid var(--line);min-width:0;color:var(--text);--interaction-ink:var(--ciano);--like-ink:#a31a4b}
+:root[data-theme="dark"] .brava-community{--like-ink:#ff9abe}
+.revista-artigo .brava-community{margin-block-start:1.4rem}
+.brava-community-bar{display:flex;align-items:center;flex-wrap:wrap;gap:.3rem}
+.brava-community button{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.35rem .55rem;border:1px solid transparent;border-radius:.6rem;background:transparent;color:var(--text);font:700 .82rem/1.25 system-ui,sans-serif;text-transform:none}
+.brava-community button:hover:not(:disabled):not([aria-disabled="true"]),.brava-community button[aria-expanded="true"]{color:var(--interaction-ink);background:var(--raised);border-color:currentColor;transform:none}
+.brava-community button:disabled,.brava-community button[aria-disabled="true"]{cursor:wait}
+.brava-community button[aria-pressed="true"]{color:var(--like-ink);background:var(--raised)}
+.brava-community button[aria-pressed="true"] svg{fill:currentColor}
+.brava-community :is(button,a,input,textarea):focus-visible{outline:2px solid var(--interaction-ink);outline-offset:2px}
+.brava-community-count{color:var(--muted);font-size:.78rem;font-weight:650;font-variant-numeric:tabular-nums;padding-inline:.55rem}
+.brava-community-status{margin:.45rem 0 0;color:var(--muted);font-size:.86rem}
+.brava-community-status:empty{margin:0}
+.brava-community-panel,.brava-community-link{margin:.6rem 0 0;padding:.8rem 0 .15rem;border-top:1px solid var(--line)}
+.brava-community-panel :is(h2,h4){margin:.1rem 0 .4rem;font-size:1.04rem}
+.brava-community-panel p:not(.brava-community-status){margin:.4rem 0;color:var(--muted);font-size:.87rem}
+.brava-community-panel form,.brava-community-link{max-width:44rem}
+.brava-community-panel label,.brava-community-link label{display:block;margin:.5rem 0 .35rem;font-size:.88rem;font-weight:700}
+.brava-community textarea,.brava-community input{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;box-sizing:border-box;padding:.6rem;border:1px solid var(--control-border);border-radius:.5rem;background:var(--surface);color:var(--text);font:inherit}
+.brava-community textarea{min-height:5rem;resize:vertical;margin-bottom:.55rem}
+.brava-community button[type="submit"]{background:var(--raised);color:var(--interaction-ink);border-color:currentColor}
+.brava-community a{display:inline-flex;align-items:center;min-height:44px}
+.brava-comment-list{margin:.7rem 0;padding:0;list-style:none;display:grid;gap:.45rem}
+.brava-comment-list li{padding:.6rem .7rem;background:var(--raised);border-radius:.5rem;overflow-wrap:anywhere}
+.brava-comment-list li p{white-space:pre-wrap;color:var(--text)!important}
+.brava-comment-list time{color:var(--muted);font-size:.75rem}
+.brava-community [hidden]{display:none}
+@media(max-width:440px){.brava-community button{gap:.27rem;padding-inline:.33rem;font-size:.79rem}.brava-community-bar{gap:.2rem}.brava-community-bar svg{width:18px;height:18px}}

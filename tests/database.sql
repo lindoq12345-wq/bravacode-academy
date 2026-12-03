@@ -66,3 +66,6 @@ end;
 $$;
 
 rollback;
+
+-- Aplica os testes das interações por notícia no mesmo banco descartável.
+\ir news-engagement-db.sql
