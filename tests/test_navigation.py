@@ -265,7 +265,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#portal-status")).to_contain_text("Consulta parcial")
         self.assertLess(page.locator("#portal-front").bounding_box()["y"],
                         page.locator(".home-intro").bounding_box()["y"])
-        self.assertLess(page.locator(".portal-hero h2").bounding_box()["y"], 600)
+        expect(page.locator(".portal-hero h2")).to_be_in_viewport(ratio=1)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
         page.get_by_role("button", name="Desenvolvimento", exact=True).click()
         expect(page.get_by_role("button", name="Desenvolvimento", exact=True)).to_have_attribute("aria-pressed", "true")

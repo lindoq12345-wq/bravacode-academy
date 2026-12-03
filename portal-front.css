@@ -55,3 +55,4 @@
 .portal-edition .primary-nav a[href="./noticias.html"]{font-weight:800}
 :root[data-theme="light"] .portal-edition .primary-nav a[href="./noticias.html"]{color:#5937aa}
 @media(prefers-reduced-motion:reduce){.portal-edition .primary-nav a,.portal-edition .action-row .button{transition:none}.portal-edition .primary-nav a:hover,.portal-edition .action-row .button:hover{transform:none}}
+@media(max-width:360px){.portal-illustration{min-height:6.25rem}.portal-masthead{padding-top:.7rem}.portal-masthead p{line-height:1.4}.portal-hero-copy{padding:.8rem}}
