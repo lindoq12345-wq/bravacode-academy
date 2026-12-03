@@ -20,7 +20,7 @@ const applyTheme = bindTheme(current => {
   const next = current === 'dark' ? 'Claro' : 'Escuro';
   $('revista-tema-label').textContent = next;
   theme.setAttribute('aria-label', 'Ativar tema ' + next.toLowerCase());
-}, { defaultTheme: 'light' });
+}, { defaultTheme: 'dark' });
 theme.addEventListener('click', applyTheme);
 theme.hidden = false;
 

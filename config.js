@@ -1,3 +1,5 @@
+import { normalizePixQrSrc } from "./apoio-pix.js";
+
 // Use a URL do projeto e a chave pública publishable para o navegador.
 export const supabaseConfig = {
   url: '',
@@ -28,7 +30,8 @@ export function normalizePixSettings(value) {
   if (typeof value?.key !== "string" || typeof value?.recipient !== "string") return null;
   const key = value.key.trim(), recipient = value.recipient.trim();
   if (!key || key.length > 77 || !recipient || recipient.length > 120) return null;
-  return { key, recipient, qrImage: value.qrImage === true };
+  const qrImageSrc = value.qrImage === true ? normalizePixQrSrc(value.qrImageSrc) : null;
+  return qrImageSrc ? { key, recipient, qrImage: true, qrImageSrc } : { key, recipient, qrImage: value.qrImage === true };
 }
 
 export async function loadPixSettings() {
@@ -42,7 +45,9 @@ export async function loadPixSettings() {
   try {
     const response = await fetch(new URL("./pix.local.json", import.meta.url), { cache: "no-store" });
     if (!response.ok) return null;
-    return normalizePixSettings(await response.json());
+    const settings = normalizePixSettings(await response.json());
+    if (settings?.qrImage && !settings.qrImageSrc) settings.qrImageSrc = "./pix-qr.png";
+    return settings;
   } catch {
     return null;
   }

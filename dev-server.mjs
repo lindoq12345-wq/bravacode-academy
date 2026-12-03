@@ -2,11 +2,13 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { publicCertificateKey } from "./certificado-assinado.js";
 import { publicPixConfig } from "./pix-config.js";
 import { fetchNews, NEWS_CACHE } from "./noticias-feed.js";
 import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
 const root = new URL("./", import.meta.url);
+const staticRoot = process.env.BRAVACODE_SERVE_BUILD === "1" ? new URL("./dist/", root) : root;
 try {
   process.loadEnvFile(fileURLToPath(new URL("./.env", root)));
 } catch (error) {
@@ -22,6 +24,8 @@ const mime = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".md": "text/plain; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
 };
 const workerPolicy = "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src https://cdn.jsdelivr.net";
 const privateFiles = new Set(["package.json", "package-lock.json"]);
@@ -36,6 +40,11 @@ createServer(async (request, response) => {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
+    return;
+  }
+  if (path === "/api/certificado-chave") {
+    response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
+    response.end(request.method === "HEAD" ? undefined : JSON.stringify({ publicKey: publicCertificateKey(process.env) }));
     return;
   }
   if (path === "/api/pix-config") {
@@ -85,7 +94,7 @@ createServer(async (request, response) => {
     return;
   }
   try {
-    const file = await readFile(fileURLToPath(new URL(name, root)));
+    const file = await readFile(fileURLToPath(new URL(name, staticRoot)));
     if (name === "python-worker.js") response.setHeader("Content-Security-Policy", workerPolicy);
     response.writeHead(200, { "Content-Type": type, "Content-Length": file.length });
     response.end(request.method === "HEAD" ? undefined : file);

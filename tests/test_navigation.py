@@ -1,5 +1,8 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
+import base64
 import os
+import struct
+import zlib
 from pathlib import Path
 import socket
 import subprocess
@@ -98,13 +101,13 @@ class NavigationTest(unittest.TestCase):
 
     def test_theme_language_and_profile(self):
         html = self.page.locator("html")
-        expect(html).to_have_attribute("data-theme", "light")
-        self.page.emulate_media(color_scheme="dark")
-        expect(html).to_have_attribute("data-theme", "light")
-        expect(self.page.locator("#primary-nav")).to_be_hidden()
-        self.page.get_by_role("button",name="Ativar tema escuro").click()
-        self.page.reload()
         expect(html).to_have_attribute("data-theme", "dark")
+        self.page.emulate_media(color_scheme="light")
+        expect(html).to_have_attribute("data-theme", "dark")
+        expect(self.page.locator("#primary-nav")).to_be_hidden()
+        self.page.get_by_role("button",name="Ativar tema claro").click()
+        self.page.reload()
+        expect(html).to_have_attribute("data-theme", "light")
         self.page.locator("#nav-toggle").click()
         self.page.locator("#language").select_option("ar")
         expect(html).to_have_attribute("dir", "rtl")
@@ -118,15 +121,11 @@ class NavigationTest(unittest.TestCase):
 
     def test_study_room_uses_the_same_theme(self):
         self.page.goto(self.url + "estudar.html")
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
-        self.page.emulate_media(color_scheme="dark")
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
         self.page.goto(self.url)
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
-        self.page.locator("#nav-toggle").click()
-        self.page.locator("#theme").click()
+        self.page.get_by_role("button", name="Ativar tema claro").click()
         self.page.goto(self.url + "estudar.html")
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
 
     def test_help_and_resize_focus(self):
         toggle = self.page.locator("#nav-toggle")
@@ -261,7 +260,7 @@ class NavigationTest(unittest.TestCase):
                 ]}
         page.route("**/api/noticias", lambda route: route.fulfill(json=fake))
         page.goto(self.url)
-        expect(page.locator("html")).to_have_attribute("data-theme", "light")
+        expect(page.locator("html")).to_have_attribute("data-theme", "dark")
         expect(page.get_by_role("heading", level=1)).to_have_text("Notícias de tecnologia e IA")
         expect(page.locator(".portal-hero h2")).to_have_text("Novo recurso de IA")
         expect(page.locator("#portal-status")).to_contain_text("Consulta parcial")
@@ -281,22 +280,100 @@ class NavigationTest(unittest.TestCase):
 
     def test_visible_theme_controls_and_readable_palettes(self):
         theme = self.page.locator("#theme")
-        expect(theme).to_have_text("Escuro")
+        expect(theme).to_have_text("Claro")
         expect(self.page.locator("#primary-nav")).to_be_hidden()
         expect(theme).to_be_visible()
         self.assertLessEqual(theme.bounding_box()["y"], 80)
-        dark = self.page.get_by_role("button", name="Ativar tema escuro")
+        dark = self.page.get_by_role("button", name="Ativar tema claro")
         dark.focus()
         self.page.keyboard.press("Enter")
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
-        expect(theme).to_have_text("Claro")
-        self.page.goto(self.url + "noticias.html")
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
-        self.page.get_by_role("button", name="Ativar tema claro").click()
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
-        self.page.goto(self.url)
         expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
         expect(theme).to_have_text("Escuro")
+        self.page.goto(self.url + "noticias.html")
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+        self.page.get_by_role("button", name="Ativar tema escuro").click()
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        self.page.goto(self.url)
+        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(theme).to_have_text("Claro")
+
+    def test_no_js_and_legacy_anchors(self):
+        context = self.browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
+        self.addCleanup(context.close)
+        page = context.new_page()
+        expected = "Curso livre; não equivale a diploma reconhecido pelo MEC"
+        response = page.goto(self.url)
+        self.assertEqual(response.status, 200)
+        expect(page.get_by_role("heading", level=1)).to_have_text("Notícias de tecnologia e IA")
+        page.get_by_role("link", name="Ver catálogo de cursos").click()
+        expect(page).to_have_url(self.url + "#cursos")
+        expect(page.get_by_role("heading", name="Cursos e guias gratuitos")).to_be_visible()
+        expect(page.locator("footer")).to_contain_text(expected)
+        self.assertEqual((page.request.get(self.url + "sitemap.xml")).status, 200)
+        self.assertEqual((page.request.get(self.url + "robots.txt")).status, 200)
+        self.page.goto(self.url + "#planos")
+        expect(self.page).to_have_url(self.url + "#apoio")
+        expect(self.page.get_by_role("heading", level=1)).to_have_text("Apoie via Pix")
+        expect(self.page.locator('#primary-nav a[href="#apoio"]')).to_have_count(1)
+        expect(self.page.locator('#primary-nav a[href="#planos"]')).to_have_count(0)
+
+    def test_pix_copy_and_bank_qr_when_configured(self):
+        def chunk(kind, body):
+            return (struct.pack(">I", len(body)) + kind + body +
+                    struct.pack(">I", zlib.crc32(kind + body)))
+        sample_png = (b"\x89PNG\r\n\x1a\n" +
+                      chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 128, 8, 0, 0, 0, 0)) +
+                      chunk(b"IDAT", zlib.compress((b"\x00"+b"\xff"*128)*128)) + chunk(b"IEND",b""))
+        key = "12345678-1234-4321-8123-123456789abc"
+        image = "data:image/png;base64," + base64.b64encode(sample_png).decode()
+        context = self.browser.new_context(service_workers="block")
+        self.addCleanup(context.close)
+        context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.url.rstrip("/"))
+        page = context.new_page()
+        page.route("**/api/pix-config", lambda route: route.fulfill(
+            json={"key":key,"recipient":"Recebedor fictício","qrImage":True,"qrImageSrc":image}))
+        page.goto(self.url + "#apoio")
+        expect(page.get_by_text("Recebedor fictício", exact=False).first).to_be_visible()
+        expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário à BravaCode Academy")).to_be_visible()
+        page.get_by_role("button", name="Copiar chave Pix").click()
+        expect(page.locator("#pix-status")).to_contain_text("Chave copiada")
+        self.assertEqual(page.evaluate("navigator.clipboard.readText()"),key)
+
+    def test_install_prompt_and_fallback(self):
+        self.page.locator("#nav-toggle").click()
+        self.page.locator("#install-app").click()
+        expect(self.page.locator("#install-status")).to_be_visible()
+        self.page.evaluate("""() => {
+          const event = new Event('beforeinstallprompt', {cancelable:true});
+          event.prompt = async () => { window.bravaInstallPromptCalled = true; };
+          event.userChoice = Promise.resolve({outcome:'accepted'});
+          window.dispatchEvent(event);
+        }""")
+        self.page.locator("#install-app").click()
+        self.page.wait_for_function("window.bravaInstallPromptCalled === true")
+
+    @unittest.skipUnless(os.environ.get("BRAVACODE_TEST_PYODIDE") == "1",
+                         "Execute com BRAVACODE_TEST_PYODIDE=1 e acesso à CDN ou fixtures oficiais.")
+    def test_lab_runs_python_in_real_worker(self):
+        context = self.browser.new_context(service_workers="block")
+        self.addCleanup(context.close)
+        context.route("**/npm/codemirror@*/**", lambda route: route.abort())
+        cache = os.environ.get("BRAVACODE_PYODIDE_FIXTURES")
+        if cache:
+            mime = {"mjs":"application/javascript","wasm":"application/wasm","zip":"application/zip","json":"application/json"}
+            def route_pyodide(route):
+                name = route.request.url.split("/")[-1].split("?")[0]
+                source = Path(cache) / name
+                if source.is_file():
+                    route.fulfill(path=str(source), content_type=mime.get(source.suffix[1:],"application/octet-stream"),
+                                  headers={"Access-Control-Allow-Origin":"*","Cross-Origin-Resource-Policy":"cross-origin"})
+                else: route.continue_()
+            context.route("https://cdn.jsdelivr.net/pyodide/v314.0.8/full/**",route_pyodide)
+        page = context.new_page()
+        page.goto(self.url + "#python-01")
+        page.locator("#python-code").fill("print(6 * 7)")
+        page.locator("#run-python").click()
+        expect(page.locator("#python-output")).to_contain_text("42",timeout=35000)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

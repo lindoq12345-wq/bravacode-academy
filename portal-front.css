@@ -70,3 +70,49 @@
 .portal-front .portal-topics button[aria-pressed="true"]:not([data-news-topic="all"]){border-color:var(--topic);box-shadow:inset 0 0 0 1px currentColor}
 :root[data-theme="light"] .portal-illustration{background-color:#e8e5fe;background-image:url("./portal-art-light.svg")}
 :root[data-theme="light"] .portal-illustration span{color:#523c82;background:#f7f3ff;border-color:#c7bcea}
+/* Espaço da primeira manchete estável enquanto as fontes respondem. */
+.portal-topics-pending{visibility:hidden}
+#portal-content{min-block-size:24rem}
+.portal-front[data-static-cover] .portal-stage>.portal-hero:first-child{min-width:0}
+.portal-front #portal-status{min-block-size:1.35rem}
+.portal-hero .portal-hero-copy{min-block-size:9.25rem}
+@media(max-width:740px){
+ .portal-front #portal-content{min-block-size:27rem}
+ .portal-front .portal-hero-copy{min-block-size:9.75rem}
+ .portal-front .portal-hero h2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+}
+/* Tokens do portal de aprendizagem. Mantém as cores semânticas de avisos e do editor. */
+.portal-edition{
+ --renew-space:clamp(1.1rem,3.5vw,2rem);
+ --renew-radius:1rem;
+ --renew-accent:#6d48be;
+ --renew-font-heading:Georgia,'Times New Roman',serif;
+}
+:root[data-theme="dark"] .portal-edition{
+ --bg:#0b0d1a;--surface:#16192d;--raised:#212541;--text:#f6f3ff;--muted:#c2c2d8;--line:#3c3f5e;
+ --renew-accent:#c9b8ff;
+}
+:root[data-theme="dark"] .portal-edition .portal-front{--portal-accent:var(--renew-accent)}
+.portal-ctas{display:flex;flex-wrap:wrap;gap:.45rem}
+.portal-archive--accent{color:var(--text);border-color:var(--portal-accent)}
+.renew-section{max-width:78rem;margin:clamp(2.1rem,6vw,4.2rem) auto;scroll-margin-top:5rem}
+.renew-heading{max-width:40rem;margin-bottom:1rem}
+.renew-heading h2,.renew-support h2{font:700 clamp(1.65rem,4vw,2.65rem)/1.13 var(--renew-font-heading);margin:.15rem 0 .5rem;letter-spacing:-.025em}
+.renew-heading p:not(.eyebrow),.renew-card p,.renew-support p:not(.eyebrow),.renew-faq p{color:var(--muted);margin:.35rem 0 .8rem}
+.renew-section .eyebrow{color:var(--renew-accent)}
+.renew-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.85rem;margin:0;padding:0;list-style:none}
+.renew-card,.renew-support,.renew-faq{background:var(--surface);border:1px solid var(--line);border-radius:var(--renew-radius);padding:var(--renew-space)}
+.renew-card h3{font-size:1.18rem;margin:.45rem 0}
+.renew-step{color:var(--renew-accent);font-size:.8rem;font-weight:800;letter-spacing:.12em}
+.renew-card a,.portal-edition .site-footer a{color:var(--renew-accent);text-decoration:underline;text-underline-offset:.2em}
+.renew-card a:hover{text-decoration-thickness:2px}
+.renew-support{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.7rem}
+.renew-faq details{border-top:1px solid var(--line);padding:.7rem 0}
+.renew-faq summary{font-weight:700;cursor:pointer;min-height:44px;align-content:center}
+.renew-faq summary:hover{color:var(--renew-accent)}
+@media(max-width:480px){.portal-ctas{gap:.3rem}.portal-ctas .portal-archive{padding-inline:.55rem}.renew-section{margin-block:2.3rem}}
+@media(prefers-reduced-motion:reduce){.portal-edition *{scroll-behavior:auto}.portal-edition .renew-section *{transition:none!important}}
+.portal-edition .profile-dot::before{content:attr(data-letter)}
+@media(max-width:72rem){
+ .portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:none}
+}

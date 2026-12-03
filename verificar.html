@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fa">
+  <meta name="description" content="Confira a assinatura digital de um certificado de curso livre emitido pela BravaCode Academy.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./carreira.css">
+  <script type="module" src="./verificar.js"></script>
+  <title>Verificar certificado · BravaCode Academy</title>
+</head>
+<body class="carreira-page">
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="carreira-header">
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
+    <nav aria-label="Explore a BravaCode">
+      <a href="./#cursos">Cursos</a>
+      <button class="theme-button" id="certificado-tema" type="button" hidden>Tema escuro</button>
+    </nav>
+  </header>
+  <main class="carreira-shell" id="main" tabindex="-1">
+    <section class="carreira-hero" aria-labelledby="certificado-titulo">
+      <p class="carreira-eyebrow">Curso livre / autenticidade</p>
+      <h1 id="certificado-titulo">Verificar certificado</h1>
+      <p>A verificação confirma se a BravaCode Academy assinou os dados apresentados no link.</p>
+    </section>
+    <section class="carreira-card" aria-labelledby="certificado-resultado">
+      <h2 id="certificado-resultado">Resultado da verificação</h2>
+      <p id="certificado-status" role="status" aria-live="polite">Abra o link completo de verificação enviado pela equipe da BravaCode Academy.</p>
+      <noscript><p>Ative o JavaScript para validar a assinatura no seu navegador.</p></noscript>
+      <dl id="certificado-dados" hidden>
+        <dt>Nome informado na emissão</dt><dd id="certificado-recipient"></dd>
+        <dt>Curso</dt><dd id="certificado-course"></dd>
+        <dt>Data de emissão</dt><dd id="certificado-issuedAt"></dd>
+        <dt>Identificador</dt><dd id="certificado-id"></dd>
+      </dl>
+    </section>
+    <div class="carreira-grid">
+      <section class="carreira-card" aria-labelledby="certificado-requisitos">
+        <h2 id="certificado-requisitos">Requisitos para emissão</h2>
+        <p>Concluir as unidades obrigatórias do curso, apresentar as evidências solicitadas pela equipe e autorizar a inclusão do nome no link. A emissão assinada exige revisão pela equipe. Marcar lições no navegador não gera um certificado assinado.</p>
+      </section>
+      <section class="carreira-card" aria-labelledby="certificado-limites">
+        <h2 id="certificado-limites">O que este documento comprova</h2>
+        <p>É um certificado de curso livre, não um diploma reconhecido pelo MEC nem prova da identidade de quem apresenta o link. O comprovante local imprimível continua disponível, mas não possui assinatura verificável.</p>
+        <p>Compartilhe o link apenas com quem pode ver seu nome. Os dados não são pesquisáveis aqui nem enviados ao servidor durante a verificação.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="carreira-footer">BravaCode Academy · Educação gratuita · Conteúdo original.</footer>
+</body>
+</html>

@@ -4,6 +4,11 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Auditoria para renovação
+
+- Medida a linha de base desktop e mobile, com evidências Playwright com e sem JavaScript. Identificado CLS móvel de 0,538 e ausência de build explícito. Nenhum código executável alterado nesta etapa.
+
+
 ### Interface e navegação da formação
 
 - O cabeçalho compacto reúne as rotas, ajuda, idioma, instalação e tema. O menu responde a teclado, toque, mudança de largura e Escape. O atalho para o conteúdo mantém a aula ou o catálogo aberto.
@@ -108,3 +113,15 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 - Nenhuma publicação externa foi feita.
 
 
+
+### Correções de renovação (cópia local)
+
+- Conteúdo estático, metadados, sitemap e build separado. Menu de apoio unificado com compatibilidade com o link antigo.
+- Aviso MEC, controles acessíveis, comportamento PWA e preferência de tema revisados. A sala passou a oferecer guias originais nos mesmos percursos.
+- Doações continuam opcionais. Disponibilizados QR bancário por configuração e verificador de certificados assinados pela equipe, sem emissão automática baseada em dados locais.
+
+### Capa e testes da renovação
+
+- Capa original com notícias na frente, trilhas, laboratório, progresso, certificados, apoio e FAQ. Base escura e modo claro preservado.
+- Playwright cobre navegação, tema, idioma, PWA, QR/cópia Pix com dados de teste e execução real do laboratório.
+- Lighthouse da home: desempenho desktop 96 → 99, mobile 71 → 95; acessibilidade, boas práticas e SEO 100 nos dois perfis. Não publicado.

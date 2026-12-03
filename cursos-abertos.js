@@ -1,26 +1,18 @@
 export const openCourses = [
   {
-    id: 'cs50',
-    provider: 'Harvard OpenCourseWare',
-    title: 'CS50 de Harvard · Introdução à cibersegurança',
-    format: '5 aulas em inglês · Guia da BravaCode em português',
-    description: 'Aprenda a proteger contas, dados, sistemas e aplicativos. No projeto final do CS50, você analisa um incidente real.',
-    keywords: "CS50's Introduction to Cybersecurity segurança digital segurança da informação privacidade",
-    officialUrl: 'https://cs50.harvard.edu/cybersecurity/'
+    id: 'protecao-digital', provider: 'Guia original BravaCode', title: 'Introdução à proteção digital',
+    format: '5 guias curtos em português · Exercícios sem conta',
+    description: 'Pratique escolhas que ajudam a proteger contas, dados, dispositivos e privacidade.',
+    keywords: 'segurança digital segurança da informação privacidade'
   },
   {
-    id: 'freecodecamp-html',
-    provider: 'freeCodeCamp.org',
-    title: 'Introdução ao HTML com Nielda Karla',
-    format: 'Videoaula em português · Para iniciantes',
-    description: 'Crie sua primeira página com títulos, parágrafos e links. Assista à aula do freeCodeCamp e pratique HTML aqui na Academy.',
-    keywords: 'free code camp html5 programação web português brasil',
-    officialUrl: 'https://www.freecodecamp.org/portuguese/learn/'
+    id: 'html-inicial', provider: 'Oficina original BravaCode', title: 'Introdução ao HTML na prática',
+    format: 'Oficina em português para iniciantes',
+    description: 'Monte uma página com título, parágrafos e links e teste sua estrutura no navegador.',
+    keywords: 'html5 programação web português'
   }
 ];
-
 const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
-
 export function findOpenCourses(term) {
   const words = normalize(term).trim().split(/\s+/);
   return openCourses.filter(course => {
@@ -29,35 +21,20 @@ export function findOpenCourses(term) {
   });
 }
 
-export const cs50Lessons = [
-  {
-    title: 'Proteção de contas',
-    guide: 'Ao entrar no e-mail, você prova quem é. Já a permissão para abrir uma pasta depende do que aquela conta pode fazer. Observe essa diferença entre autenticação e autorização durante a aula.',
-    question: 'Se a senha do seu e-mail vazasse hoje, o que ainda impediria outra pessoa de entrar?',
-    video: 'kUovJpWqEMk?screen=OMn51NJ5s1g'
-  },
-  {
-    title: 'Proteção de dados',
-    guide: 'Imagine que você perdeu o notebook. A criptografia do disco ajuda a manter os arquivos em sigilo. Uma cópia de segurança ajuda a recuperá-los. Cada medida resolve uma parte diferente do problema.',
-    question: 'Se a única cópia de um arquivo estiver no disco criptografado que você perdeu, como vai recuperá-lo?',
-    video: 'X3DVaMnl5n8?screen=wX596_AIFf8'
-  },
-  {
-    title: 'Proteção de sistemas',
-    guide: 'Pense em um computador compartilhado. Quem precisa instalar programas? Quem precisa apenas abrir documentos? Acompanhe a aula procurando maneiras de limitar o acesso de cada conta às tarefas que ela executa.',
-    question: 'Quais tarefas do seu dia realmente precisam de uma conta de administrador?',
-    video: '9phdZjF8qOk?screen=fJ9GD9jOhdQ'
-  },
-  {
-    title: 'Proteção de software',
-    guide: 'Um formulário de matrícula pede uma quantidade de vagas. O que deve acontecer se alguém digitar letras ou um número negativo? Use esse exemplo para pensar em como o programa verifica os dados que recebe.',
-    question: 'Que mensagem ajudaria alguém a corrigir uma entrada inválida sem expor dados de outra pessoa?',
-    video: '5rsKrTh3fAo?screen=HFXNKld32Cs'
-  },
-  {
-    title: 'Privacidade',
-    guide: 'Um aplicativo de mapas pode usar sua localização para mostrar um trajeto. Guardar o histórico desse trajeto é uma decisão separada. Durante a aula, identifique quem coleta cada informação, para qual finalidade e por quanto tempo.',
-    question: 'Quais permissões um aplicativo de mapas precisa enquanto você navega? E depois que você chega?',
-    video: '6IeqJtudKnk?screen=Zw5RQJ1B-4s'
-  }
+export const protectionLessons = [
+  { title: 'Proteção de contas',
+    guide: 'Ao entrar no e-mail, você prova quem é. Já a permissão para abrir uma pasta depende da sua função. Proteja o primeiro passo com uma senha exclusiva e um segundo fator que você controle.',
+    question: 'Se alguém descobrisse sua senha, qual proteção ainda barraria o acesso?' },
+  { title: 'Proteção de dados',
+    guide: 'Se perder um notebook, a criptografia ajuda a proteger o conteúdo e o backup ajuda a recuperá-lo. Faça cópias separadas e teste a restauração antes de precisar dela.',
+    question: 'Se a única cópia de um arquivo estiver no notebook perdido, o que a criptografia resolve e o que não resolve?' },
+  { title: 'Proteção de sistemas',
+    guide: 'Em um computador compartilhado, use uma conta comum no dia a dia. Separe ações administrativas, aplique atualizações verificadas e bloqueie a tela quando sair.',
+    question: 'Quais tarefas suas precisam realmente de permissão de administrador?' },
+  { title: 'Proteção de software',
+    guide: 'Um formulário de matrícula que recebe uma quantidade de vagas precisa aceitar apenas valores válidos. Valide tanto no navegador quanto no servidor e devolva uma mensagem que ajude a pessoa a corrigir o preenchimento.',
+    question: 'Como avisar que um número é inválido sem expor informações de outra pessoa?' },
+  { title: 'Privacidade',
+    guide: 'Um mapa pode usar a localização para mostrar o trajeto. Guardar um histórico desse trajeto é outra decisão. Revise o que o aplicativo coleta, por que precisa disso e quando deve apagar.',
+    question: 'Qual permissão de um app de mapas você deixaria ligada só durante o uso?' }
 ];

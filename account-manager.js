@@ -158,10 +158,8 @@ function render() {
   if (!profile) return;
   const label = document.querySelector('#profile-label');
   const dot = document.querySelector('#profile-dot');
-  const summary = document.querySelector('#profile-menu summary');
   if (label) label.textContent = user ? 'Conta' : 'Perfil';
-  if (dot) dot.textContent = user ? ((user.email || 'B').charAt(0).toLocaleUpperCase('pt-BR')) : 'B';
-  if (summary) summary.setAttribute('aria-label', user ? 'Conta conectada: ' + user.email : 'Conta e sincronização');
+  if (dot) dot.dataset.letter = user ? ((user.email || 'B').charAt(0).toLocaleUpperCase('pt-BR')) : 'B';
   profile.innerHTML = markup();
 }
 function scheduleSync(delay = 900) {

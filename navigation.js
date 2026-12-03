@@ -55,5 +55,6 @@ export function bindNavigation(doc, view) {
   view.addEventListener('hashchange', () => showMenu(false));
   compact.addEventListener('change', updateLayout);
   updateLayout();
+  toggle.closest("header").dataset.navReady = "true";
   return { focusHelp: () => (nav.hidden ? toggle : help).focus() };
 }
