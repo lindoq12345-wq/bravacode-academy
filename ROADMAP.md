@@ -1,5 +1,13 @@
 # Roteiro
 
+## Interações da comunidade por notícia
+
+- Curtir, comentar e compartilhar abaixo de cada notícia do Radar, na lista e na matéria aberta, mantendo o conteúdo editorial, a navegação e o aviso do MEC. Curtir e comentar exigem conta confirmada; ler comentários aprovados e compartilhar não exigem login.
+- O identificador estável separa a atividade de cada notícia. Há análise prévia de cada comentário, sem exibir nome, e-mail ou identificador da conta. Notificações, interações nas aulas e painel de moderação não fazem parte desta etapa.
+- Antes de liberar: confirmar o processo de moderação, aplicar a migração autorizada no ambiente correto, verificar duas contas de teste e os fluxos sem conta, e rodar as três verificações do GitHub antes do deploy. A validação local não altera a produção.
+- Validação local: lint e build passaram, 63 testes JavaScript, 4 testes de currículo Python (140 casos), 19 testes de navegador no build, incluindo o Worker Python real, e duas suítes SQL no PostgreSQL descartável (PGlite com Auth e Storage simulados). A ativação em produção não foi feita.
+- Links para matérias só abrem enquanto a notícia estiver disponível no Radar. Para conservar links de publicações antigas, é preciso manter um arquivo editorial em etapa futura.
+
 ## Radar BravaCode: curadoria diária
 
 - A edição publicada usa títulos e resumos originais, sem importar texto ou imagem da imprensa. Cada notícia registra a fonte e a data. Atualizações corrigem o fato sem apagar o contexto.

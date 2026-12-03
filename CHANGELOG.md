@@ -4,6 +4,11 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+### Interações por notícia no Radar
+
+- Adiciona **Curtir**, **Comentar** e **Compartilhar** abaixo de cada notícia no Radar, na lista e na matéria aberta. A curtida é única e reversível por conta confirmada e por notícia; os comentários ficam pendentes e só aparecem após aprovação.
+- Compartilhar usa o menu nativo ou permite copiar o endereço da matéria, sem depender de login ou de uma rede social. A leitura e o estudo continuam disponíveis sem cadastro.
+
 ### Radar BravaCode: notícias originais
 
 - Substitui a republicação automática de manchetes por curadoria própria, com fontes identificadas e datas. A edição separa Brasil e mundo nas editorias Política, Economia, Esportes, Tecnologia e IA.
