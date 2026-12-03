@@ -1,0 +1,37 @@
+/* Shared career pages. The color tokens and theme preference come from the Academy. */
+body.carreira-page{min-height:100vh;background:var(--bg);color:var(--text);overflow-wrap:break-word}
+.carreira-page *, .carreira-page *::before,.carreira-page *::after{box-sizing:border-box}
+.carreira-page :focus-visible{outline:3px solid var(--strong);outline-offset:4px}
+.carreira-page a:not(.brand):not(.carreira-button){color:var(--strong);text-underline-offset:.18em}
+.carreira-header,.carreira-shell,.carreira-footer{width:min(100% - 2rem,72rem);margin-inline:auto}
+.carreira-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.25rem;padding-block:1rem;border-bottom:1px solid var(--line)}
+.carreira-header nav,.carreira-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem}
+.carreira-shell{padding-block:clamp(1.4rem,4vw,4rem)}
+.carreira-hero{padding:clamp(1.3rem,5vw,4rem);border:1px solid var(--line);border-radius:1.5rem;background:radial-gradient(ellipse at 95% 0%,color-mix(in srgb,var(--button-bg) 23%,transparent),transparent 68%),var(--surface);box-shadow:var(--shadow-soft);margin-bottom:2rem}
+.carreira-hero h1{max-width:19ch;margin:.3em 0;font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-.035em}
+.carreira-hero p:not(.carreira-eyebrow){max-width:59ch;color:var(--muted)}
+.carreira-eyebrow{color:var(--strong);text-transform:uppercase;font-weight:750;letter-spacing:.1em;font-size:.78rem}
+.carreira-actions{margin-top:1.1rem}
+.carreira-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem;margin-block:1rem}
+.carreira-card{min-width:0;padding:clamp(1rem,3vw,1.55rem);border-radius:1rem;border:1px solid var(--line);background:var(--surface)}
+.carreira-card h2,.carreira-card h3{line-height:1.22;margin-top:0}
+.carreira-button,.carreira-page button:not(.theme-button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem .9rem;border:1px solid transparent;border-radius:.65rem;background:var(--button-bg);color:var(--button-text);font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.carreira-button:hover,.carreira-page button:not(.theme-button):hover{background:var(--button-hover)}
+.carreira-page button:disabled{opacity:.7;cursor:wait}
+.carreira-footer{padding-block:1.2rem 2rem;border-top:1px solid var(--line);color:var(--muted)}
+.lesson-example{border-inline-start:4px solid var(--accent);padding:.1rem 1rem;background:var(--raised);margin-inline:0}
+.lesson-card summary{cursor:pointer;line-height:1.4;font-weight:700}
+.lesson-card summary:hover{color:var(--strong)}
+.lesson-progress{margin:1rem 0;max-width:100%}
+.lesson-check{display:flex;align-items:flex-start;gap:.6rem;margin-top:1rem}
+.lesson-check input{accent-color:var(--button-bg);width:1.2rem;height:1.2rem}
+.lesson-vocab,.career-job-meta,.career-status{color:var(--muted)}
+.career-filters{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin:1rem 0}
+.career-field{display:grid;gap:.35rem;flex:1 1 14rem;min-width:0}
+.career-field input,.career-field select{font:inherit;color:var(--text);background:var(--control-bg);border:1px solid var(--control-border);border-radius:.6rem;padding:.6rem;min-height:44px;width:100%}
+.career-badge{display:inline-block;padding:.15rem .55rem;border-radius:4rem;background:var(--raised);color:var(--text);font-size:.88rem}
+@media(max-width:520px){.carreira-header,.carreira-shell,.carreira-footer{width:calc(100% - 1.5rem)}.carreira-header nav{width:100%}}
+.carreira-page [hidden]{display:none!important}
+.carreira-page .site-header.carreira-header{position:static;padding-inline:0}
+#vagas-lista{list-style:none;padding:0}
+.career-job-meta .career-badge{margin-inline-end:.35rem;margin-bottom:.25rem}

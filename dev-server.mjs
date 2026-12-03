@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
 const root = new URL("./", import.meta.url);
 try {
@@ -33,6 +34,21 @@ createServer(async (request, response) => {
 
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
+    return;
+  }
+  if (path === "/api/vagas-tech") {
+    try {
+      const body = await fetchVagas();
+      const available = body.sources.some(source => source.ok);
+      response.writeHead(available ? 200 : 503, {
+        "Content-Type": "application/json; charset=utf-8",
+        "Cache-Control": body.sources.every(source => source.ok) ? VAGAS_CACHE_CONTROL : "no-store",
+      });
+      response.end(request.method === "HEAD" ? undefined : JSON.stringify(body));
+    } catch {
+      response.writeHead(503, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(request.method === "HEAD" ? undefined : JSON.stringify({ error: "Vagas indisponíveis agora." }));
+    }
     return;
   }
   if (path === "/api/supabase-config") {
