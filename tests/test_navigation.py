@@ -97,6 +97,31 @@ class NavigationTest(unittest.TestCase):
                 opened.value.close()
                 expect(self.page).to_have_url(self.url)
 
+    def test_radio_brava_opens_from_the_top_menu_beside_brava_tv(self):
+        target = "https://radio-brava.vercel.app/"
+        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
+        for width in (320, 390, 1153, 1281, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url)
+                if width in (320, 390):
+                    self.page.locator("#nav-toggle").click()
+                nav = self.page.locator("#primary-nav")
+                links = nav.get_by_role("link")
+                expect(links.nth(1)).to_have_accessible_name("Brava TV (abre em nova aba)")
+                link = links.nth(2)
+                expect(link).to_have_accessible_name("Rádio Brava (abre em nova aba)")
+                expect(link).to_have_attribute("href", target)
+                expect(link).to_have_attribute("rel", "noopener noreferrer")
+                expect(link).to_be_in_viewport(ratio=1)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                with self.page.expect_popup() as opened:
+                    link.click()
+                popup = opened.value
+                expect(popup).to_have_url(target)
+                popup.close()
+                expect(self.page).to_have_url(self.url)
+
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
         context = self.browser.new_context(viewport={"width": 390, "height": 844},
