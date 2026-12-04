@@ -266,4 +266,26 @@ export const editorialItems = [
       { name: 'Times Brasil: pauta da assembleia suspensa', url: 'https://timesbrasil.com.br/brasil/justica-suspende-assembleia-de-acionistas-da-oi/', publishedAt: '2026-12-04' },
     ],
   },
+  {
+    "id": "mit-sloan-ia-testar-ideias-de-startup",
+    "title": "Agentes de IA aceleram testes de startups, mas o cliente tem a palavra final",
+    "summary": "Paul Cheek, professor do MIT Sloan, defende que equipes pequenas usem agentes de IA para explorar mais ideias sem precisar trabalhar em uma por vez. Em vez de apostar de saída em um único produto, uma equipe pode comparar propostas, rascunhar protótipos e preparar entrevistas em paralelo. Isso encurta a preparação do teste, mas não demonstra que existe demanda.",
+    "importance": "Imagine uma equipe criando um app para pequenos comércios. A IA pode ajudar a comparar propostas para estoque, pedidos e caixa. Para descobrir qual problema merece investimento, a equipe precisa conversar com lojistas, observar como resolvem o problema hoje e ver se aceitam testar o produto. Respostas simuladas geram hipóteses; conversas, uso e disposição a pagar dão evidências.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-04T16:57:43-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MIT Sloan: Paul Cheek sobre agentes de IA",
+        "url": "https://mitsloan.mit.edu/ideas-made-to-matter/5-ways-to-make-agentic-ai-a-competitive-advantage",
+        "publishedAt": "2026-07-14"
+      },
+      {
+        "name": "MIT News: entrevista com Paul Cheek sobre testar ideias com clientes",
+        "url": "https://news.mit.edu/2024/3-questions-paul-cheek-startup-tactics-book-0503",
+        "publishedAt": "2024-05-03"
+      }
+    ]
+  },
 ];
