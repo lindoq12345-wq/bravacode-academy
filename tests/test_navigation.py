@@ -57,6 +57,27 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
+    def test_brava_tv_link_in_footer_is_keyboard_accessible(self):
+        target = "https://radio-brava.vercel.app/brava-tv-online/"
+        self.context.route(target, lambda route: route.fulfill(body="Brava TV"))
+        for width in (320, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                footer = self.page.get_by_role("contentinfo")
+                link = footer.get_by_role("link", name="Brava TV gratuita (abre em nova aba)")
+                expect(link).to_be_visible()
+                expect(link).to_have_attribute("href", target)
+                expect(link).to_have_attribute("rel", "noopener noreferrer")
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                link.focus()
+                expect(link).to_be_focused()
+                with self.page.expect_popup() as opened:
+                    link.press("Enter")
+                popup = opened.value
+                expect(popup).to_have_url(target)
+                popup.close()
+                expect(self.page).to_have_url(self.url)
+
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
         context = self.browser.new_context(viewport={"width": 390, "height": 844},
