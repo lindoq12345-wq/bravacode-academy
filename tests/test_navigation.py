@@ -103,6 +103,7 @@ class NavigationTest(unittest.TestCase):
         for width in (320, 390, 1153, 1281, 1440):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url)
                 if width in (320, 390):
                     self.page.locator("#nav-toggle").click()
                 nav = self.page.locator("#primary-nav")
