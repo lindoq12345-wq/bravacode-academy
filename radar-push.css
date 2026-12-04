@@ -1,0 +1,7 @@
+.radar-push[hidden],.radar-push [hidden]{display:none}
+.radar-push{margin-block:1rem;max-width:35rem}
+.radar-push button{min-height:44px;padding:.55rem .9rem;border:1px solid currentColor;border-radius:.65rem;background:var(--raised);color:var(--strong);font:700 .9rem/1.2 system-ui,sans-serif;cursor:pointer}
+.radar-push button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.radar-push button:disabled{cursor:wait}
+.radar-push p{margin:.35rem 0 0;font-size:.9rem;color:var(--muted)}
+.radar-push p:empty{display:none}

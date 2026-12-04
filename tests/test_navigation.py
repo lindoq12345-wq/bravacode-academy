@@ -196,6 +196,58 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#revista-lista > article")).to_have_count(2)
         return page
 
+    def test_radar_push_is_opt_in_and_can_be_disabled_on_site_and_radar(self):
+        for path in ("", "noticias.html"):
+            with self.subTest(path=path):
+                context = self.browser.new_context(viewport={"width": 390, "height": 844})
+                self.addCleanup(context.close)
+                context.add_init_script("""
+                    window.permissionPrompts = 0;
+                    let current = null;
+                    const entry = {
+                      toJSON: () => ({endpoint: 'https://fcm.googleapis.com/fcm/send/test', keys: {}}),
+                      unsubscribe: async () => { current = null; return true; },
+                    };
+                    Object.defineProperty(PushManager.prototype, 'getSubscription', {value: async () => current});
+                    Object.defineProperty(PushManager.prototype, 'subscribe', {value: async options => {
+                      if (!options.userVisibleOnly || options.applicationServerKey.length !== 65) throw Error('key');
+                      current = entry; return entry;
+                    }});
+                    Object.defineProperty(Notification, 'permission', {
+                      get: () => window.permissionPrompts ? 'granted' : 'default',
+                    });
+                    Object.defineProperty(Notification, 'requestPermission', {value: async () => {
+                      window.permissionPrompts++; return 'granted';
+                    }});
+                """)
+                actions = []
+                def push_api(route):
+                    action = parse_qs(urlparse(route.request.url).query)["action"][0]
+                    actions.append(action)
+                    data = {"publicKey": "B" + "a" * 86} if action == "config" else {"saved": action == "subscribe"}
+                    route.fulfill(json=data, headers={"Access-Control-Allow-Origin": "*",
+                                                       "Access-Control-Allow-Headers": "content-type",
+                                                       "Access-Control-Allow-Methods": "GET, POST, OPTIONS"})
+                context.route("**/functions/v1/radar-push?*", push_api)
+                page = context.new_page()
+                page.goto(self.url + path)
+                area = page.locator('[data-radar-push]')
+                activate = area.get_by_role("button", name="Ativar avisos")
+                expect(activate).to_be_enabled(timeout=12000)
+                self.assertEqual(page.evaluate("window.permissionPrompts"), 0)
+                self.assertNotIn("subscribe", actions)
+                activate.click()
+                expect(area.get_by_role("status")).to_have_text("Avisos ativados para as próximas notícias.")
+                self.assertEqual(page.evaluate("window.permissionPrompts"), 1)
+                deactivate = area.get_by_role("button", name="Desativar avisos")
+                expect(deactivate).to_have_attribute("aria-pressed", "true")
+                deactivate.click()
+                expect(area.get_by_role("status")).to_have_text("Avisos desativados neste aparelho.")
+                expect(activate).to_have_attribute("aria-pressed", "false")
+                self.assertIn("subscribe", actions)
+                self.assertIn("unsubscribe", actions)
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+
     def test_community_scopes_actions_and_share_to_each_news_article(self):
         expect(self.page.locator('[data-news-community]')).to_have_count(0)
         page = self.community_page(verified=True)

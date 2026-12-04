@@ -30,6 +30,8 @@
   <meta name="twitter:description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta name="twitter:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
+  <link rel="stylesheet" href="./radar-push.css?v=1">
+  <script type="module" src="./radar-push.js?v=1"></script>
 </head>
 <body class="carreira-page revista-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -53,6 +55,7 @@
         </div>
         <span class="revista-arte" aria-hidden="true">[ + ]</span>
       </section>
+      <div class="radar-push" data-radar-push hidden><button type="button" aria-pressed="false" disabled>Ativar avisos</button><p role="status" aria-live="polite"></p></div>
       <section class="revista-feed" aria-labelledby="revista-feed-title">
         <h2 id="revista-feed-title">Últimas notícias</h2>
         <div class="revista-filtros" id="revista-filtros" hidden>
