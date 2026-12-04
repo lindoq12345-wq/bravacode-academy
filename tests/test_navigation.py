@@ -248,7 +248,25 @@ class NavigationTest(unittest.TestCase):
         article = page.locator("#revista-artigo")
         expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
         expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
-        article.get_by_role("button", name="Compartilhar").click()
+        article_header = article.locator(".revista-artigo-cabecalho")
+        header_sharing = article_header.get_by_role("group", name="Opções para compartilhar")
+        expect(header_sharing).to_be_visible()
+        self.assertEqual(
+            header_sharing.get_by_role("link").evaluate_all("links => links.map(link => link.ariaLabel)"),
+            ["Facebook", "X", "WhatsApp", "LinkedIn"],
+        )
+        self.assertEqual(article.locator('.brava-community [data-community="brava-community-share"]').count(), 0)
+        linkedin = urlparse(header_sharing.get_by_role("link", name="LinkedIn").get_attribute("href"))
+        self.assertEqual(parse_qs(linkedin.query)["url"], [
+            "https://bravacode-academy.vercel.app/noticias.html?noticia=bbbbbbbbbbbbbbbb"])
+        for width in (320, 390, 1280):
+            page.set_viewport_size({"width": width, "height": 844})
+            for link in header_sharing.get_by_role("link").all():
+                self.assertGreaterEqual(link.bounding_box()["height"], 44)
+                self.assertLess(link.bounding_box()["y"],
+                                article.get_by_role("heading", name="O que aconteceu").bounding_box()["y"])
+            self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+        page.set_viewport_size({"width": 390, "height": 844})
         page.evaluate("window.communityCopiedUrl = null")
         article.get_by_role("button", name="Copiar link").click()
         page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)

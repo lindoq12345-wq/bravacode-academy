@@ -116,5 +116,9 @@ test('atalhos sociais preservam a notícia e codificam título e parâmetros', (
   assert.equal(x.pathname, '/intent/tweet');
   assert.equal(x.searchParams.get('text'), title);
   assert.equal(x.searchParams.get('url'), storyUrl);
+  const linkedin = new URL(links.linkedin);
+  assert.equal(linkedin.origin, 'https://www.linkedin.com');
+  assert.equal(linkedin.pathname, '/sharing/share-offsite/');
+  assert.equal(linkedin.searchParams.get('url'), landing.href);
   assert.notDeepEqual(links, articleSocialLinks(other));
 });

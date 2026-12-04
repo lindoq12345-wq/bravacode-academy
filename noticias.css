@@ -83,3 +83,16 @@
 .brava-comment-list time{color:var(--muted);font-size:.75rem}
 .brava-community [hidden]{display:none}
 @media(max-width:440px){.brava-community button{gap:.27rem;padding-inline:.33rem;font-size:.79rem}.brava-community-bar{gap:.2rem}.brava-community-bar svg{width:18px;height:18px}}
+
+/* A mesma faixa de compartilhamento no cabeçalho de todas as matérias. */
+.revista-artigo-cabecalho{margin-block-start:1rem}
+.revista-artigo .brava-share-header{margin-block-start:.75rem;padding:0;border:0}
+.brava-share-header .brava-social-panel{margin:0;padding:0;border:0;background:transparent}
+.brava-share-header .brava-community-bar{gap:.45rem}
+.brava-share-header a[data-social]{display:inline-flex;justify-content:center;width:44px;min-width:44px;height:44px;box-sizing:border-box;padding:0;border-radius:.45rem;color:#fff;background:var(--social);text-decoration:none;font:800 1.18rem/1 system-ui,sans-serif}
+.brava-share-header a[data-social="facebook"]{--social:#2354a6}
+.brava-share-header a[data-social="x"]{--social:#20232b}
+.brava-share-header a[data-social="whatsapp"]{--social:#16713f}
+.brava-share-header a[data-social="linkedin"]{--social:#08668b}
+.brava-share-header a[data-social]:hover{box-shadow:0 0 0 2px var(--interaction-ink)}
+.brava-share-header button{background:var(--raised);border-color:var(--line)}

@@ -1,5 +1,5 @@
 import { initializeAccount } from './account.js?v=noticias-sociais1';
-import { bindNewsCommunity } from './news-community.js?v=2';
+import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=radar-cabecalho1';
 import { bindTheme } from './theme.js?v=2';
 
 const $ = (id) => document.getElementById(id);
@@ -161,7 +161,11 @@ function route(focus = false) {
   lastCard = item.id;
   const title = make('h1', item.title);
   title.tabIndex = -1;
-  article.replaceChildren(back, tags(item), title, meta(item), make('h2', 'O que aconteceu'), make('p', item.summary),
+  const header = make('header', '', 'revista-artigo-cabecalho');
+  const sharing = make('div', '', 'brava-community brava-share-header');
+  bindArticleShare(sharing, item);
+  header.append(tags(item), title, meta(item), sharing);
+  article.replaceChildren(back, header, make('h2', 'O que aconteceu'), make('p', item.summary),
     make('h2', 'Por que importa'), make('p', item.importance), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
   document.title = item.title + ' · Radar BravaCode';
   if (focus) title.focus();

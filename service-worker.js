@@ -1,11 +1,11 @@
-const CACHE_NAME = "bravacode-shell-reel1";
+const CACHE_NAME = "bravacode-shell-radar-cabecalho1";
 const PRECACHE = [
   "./brava-cinema.css?v=reel1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
   "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=menu-tv1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
   "./portal-front.js?v=4", "./portal-front.css?v=menu-radio1", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
-  "./news-community.js?v=2", "./noticias.html", "./noticias.js?v=radar-muse1", "./noticias.css?v=radar-compartilhar1",
+  "./news-community.js?v=radar-cabecalho1", "./noticias.html", "./noticias.js?v=radar-cabecalho1", "./noticias.css?v=radar-cabecalho1",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=4", "./cursos-abertos.js?v=2", "./sala-de-estudo.css?v=1",
   "./practice-answer-key.js?v=0.1.0",
