@@ -176,4 +176,36 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "mit-guia-auxilio-graduacao-brasileiros-2026",
+    "title": "MIT: como funciona o auxílio financeiro à graduação para brasileiros",
+    "summary": "Quem se candidata do Brasil pode pedir auxílio financeiro para a graduação no MIT. A universidade avalia a admissão sem considerar a capacidade de pagamento e se compromete a cobrir a necessidade financeira comprovada de quem é admitido. Para famílias com renda anual abaixo de US$ 200 mil e patrimônio típico, bolsas costumam cobrir o valor do curso (tuition). Abaixo de US$ 100 mil, a contribuição esperada dos pais pode ser zero, mas o estudante ainda pode ter uma contribuição própria. A política já vale desde o ano letivo de 2025–2026.",
+    "importance": "Ter o valor do curso coberto não significa que moradia, alimentação e outras despesas fiquem sempre zeradas. O MIT avalia renda e patrimônio para calcular o auxílio de cada estudante. A candidatura à graduação e o pedido de auxílio são etapas separadas: candidatos internacionais preenchem o CSS Profile e enviam comprovantes de renda da família conforme as orientações oficiais. O benefício não garante uma vaga nem é um curso da BravaCode.",
+    "category": "economia",
+    "region": "mundo",
+    "publishedAt": "2026-12-04T13:17:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MIT News: confirmação da política no balanço de 2026",
+        "url": "https://news.mit.edu/2026/mit-releases-financials-and-endowment-figures-1002",
+        "publishedAt": "2026-10-02"
+      },
+      {
+        "name": "MIT Student Financial Services: valores e critérios (consulta em 4/12)",
+        "url": "https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/making-mit-affordable/",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "MIT: pedido de auxílio para estrangeiros (consulta em 4/12)",
+        "url": "https://sfs.mit.edu/undergraduate-students/apply-for-aid/international/",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "MIT Admissions: candidatura internacional (consulta em 4/12)",
+        "url": "https://mitadmissions.org/apply/firstyear/international/",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
 ];
