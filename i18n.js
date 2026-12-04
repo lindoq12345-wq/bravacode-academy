@@ -99,6 +99,7 @@ const messages = {
     "certificateLocked": "Conclua todas as unidades deste curso para liberar.",
     "certificateTitle": "Certificado de conclusão",
     "certificateIntro": "A BravaCode Academy declara que",
+    "certificateCongrats": "Parabéns pela conquista!",
     "certificateCompleted": "concluiu com êxito o curso:",
     "certificateHours": "Carga horária curricular prevista: {hours} horas",
     "certificateIssued": "Emitido em {date}",
