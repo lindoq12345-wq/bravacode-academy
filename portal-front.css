@@ -115,6 +115,12 @@
 .portal-edition .profile-dot::before{content:attr(data-letter)}
 .academy-header .nav-panel { display: contents; }
 
+@media (72rem < width <= 80rem) {
+  .portal-edition .academy-header { column-gap: .65rem; padding-inline: 1rem; }
+  .academy-header .primary-nav { gap: .25rem; }
+  .academy-header .primary-nav a { padding-inline: .45rem; }
+}
+
 @media (max-width: 72rem) {
   .portal-edition .academy-header:not([data-nav-ready]) .primary-nav { display: none; }
   html:has(.academy-header[data-nav-ready]) { scroll-padding-block-start: 4.5rem; }
