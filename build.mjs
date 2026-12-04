@@ -17,11 +17,11 @@ const publicFiles = [
   // Visual assets
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "portal-art.svg", "portal-art-light.svg", "bravacode-social.png",
-  "carreira.css", "course-catalog.css", "noticias.css", "portal-front.css",
+  "brava-cinema.css", "brava-orbit.svg", "carreira.css", "course-catalog.css", "noticias.css", "portal-front.css",
   "python-lab.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
   // Browser modules, workers and public config defaults
   "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
-  "assistant-faq.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
+  "assistant-faq.js", "brava-motion.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
   "news-community.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js",
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
