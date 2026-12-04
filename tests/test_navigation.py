@@ -78,6 +78,25 @@ class NavigationTest(unittest.TestCase):
                 popup.close()
                 expect(self.page).to_have_url(self.url)
 
+    def test_brava_tv_opens_from_the_top_menu_without_scrolling(self):
+        target = "https://radio-brava.vercel.app/brava-tv-online/"
+        self.context.route(target, lambda route: route.fulfill(body="Brava TV"))
+        for width in (320, 390, 1153, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                toggle = self.page.locator("#nav-toggle")
+                if width in (320, 390):
+                    toggle.click()
+                nav = self.page.get_by_role("navigation", name="Menu", exact=True)
+                link = nav.get_by_role("link", name="Brava TV (abre em nova aba)")
+                expect(link).to_be_in_viewport(ratio=1)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                with self.page.expect_popup() as opened:
+                    link.click()
+                expect(opened.value).to_have_url(target)
+                opened.value.close()
+                expect(self.page).to_have_url(self.url)
+
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
         context = self.browser.new_context(viewport={"width": 390, "height": 844},
@@ -287,7 +306,8 @@ class NavigationTest(unittest.TestCase):
                 self.assertAlmostEqual(first.bounding_box()["y"], last.bounding_box()["y"], delta=1)
                 if width <= 390:
                     self.assertGreater(nav.evaluate("el => el.scrollWidth - el.clientWidth"), 0)
-                    for _ in range(6):
+                    controls = nav.locator("a[href], button:visible, select:visible")
+                    for _ in range(controls.count() - 1):
                         self.page.keyboard.press("Tab")
                     expect(last).to_be_focused()
                     expect(last).to_be_in_viewport(ratio=1)
