@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-radar-muse1";
+const CACHE_NAME = "bravacode-shell-brava-tv1";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
