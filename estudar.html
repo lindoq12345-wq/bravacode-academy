@@ -26,6 +26,8 @@
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./visual-refresh.css?v=0.4.1-nav1">
   <link rel="stylesheet" href="./sala-de-estudo.css?v=1">
+  <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
+  <script type="module" src="./brava-motion.js?v=reel1"></script>
   <script type="module" src="./sala-de-estudo.js?v=4"></script>
 </head>
 <body>
@@ -35,7 +37,17 @@
     <a href="./#cursos">Voltar ao catálogo</a>
   </header>
   <main id="conteudo" class="study-page" tabindex="-1">
-    <noscript><section><h1>Sala de estudo</h1><p>Ative o JavaScript para usar a sala interativa. Sem JavaScript, você ainda pode ler os <a href="./#cursos">guias gratuitos da BravaCode Academy</a> e a <a href="./ingles-entrevistas.html">trilha de inglês para entrevistas</a>.</p></section></noscript>
+    <section class="carreira-hero" aria-labelledby="sala-titulo">
+      <p class="carreira-eyebrow">Aprenda no seu ritmo</p>
+      <h1 id="sala-titulo">Sala de estudo</h1>
+      <p>Escolha uma aula para praticar ou volte ao catálogo para explorar mais trilhas gratuitas.</p>
+      <div class="carreira-actions">
+        <a class="carreira-button" href="./#cursos">Ver catálogo</a>
+        <a href="./estudar.html?curso=protecao-digital">Proteção digital</a>
+        <a href="./estudar.html?curso=html-inicial">HTML para iniciantes</a>
+      </div>
+      <noscript><p>Ative o JavaScript para usar as aulas interativas. Os guias do catálogo também podem ser lidos sem JavaScript.</p></noscript>
+    </section>
   </main>
   <footer class="site-footer"><span>BravaCode Academy · Educação gratuita.</span><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
 </body>

@@ -1,0 +1,97 @@
+/* A identidade do vídeo: coral, lilás e menta sobre camadas de ameixa. */
+:root {
+  --bg:#0d0b16; --surface:#181322; --raised:#28203a;
+  --text:#f9f3ff; --muted:#cfc4e0; --line:#514261;
+  --accent:#c6b1ff; --strong:#92f3cd; --ink:#211525;
+  --good:#92f3cd; --bad:#ff8796;
+  --control-bg:#21192e; --control-hover:#332648; --control-border:#85719b;
+  --button-bg:#ff8796; --button-hover:#ffa6b1; --button-text:#211525;
+  --accent-cyan:#92f3cd; --accent-pink:#ff8796; --accent-gold:#ffd69c; --accent-blue:#b2ccff;
+  --syntax-string:#ffd69c; --syntax-number:#b2ccff;
+  --shadow-soft:0 16px 45px #09051275;
+  --brava-coral:#ff8796; --brava-lilas:#c6b1ff; --brava-menta:#92f3cd;
+  --brava-coral-surface:#39243a; --brava-lilas-surface:#302446; --brava-menta-surface:#1b3235;
+  --brava-halo-coral:#41243f; --brava-halo-lilas:#30204a;
+}
+:root[data-theme="light"] {
+  --bg:#fbf7ff; --surface:#fffaff; --raised:#f1e8fb;
+  --text:#23192f; --muted:#584861; --line:#dacbe5;
+  --accent:#5936a5; --strong:#12624e; --ink:#fff;
+  --good:#12624e; --bad:#a52b4d;
+  --control-bg:#fcf5ff; --control-hover:#efe4f7; --control-border:#826d96;
+  --button-bg:#9e2e4f; --button-hover:#80233e; --button-text:#ffffff;
+  --accent-cyan:#12624e; --accent-pink:#a52b4d; --accent-gold:#76500c; --accent-blue:#365c9b;
+  --syntax-string:#864909; --syntax-number:#365c9b;
+  --shadow-soft:0 16px 40px #3e205d19;
+  --brava-coral:#a52b4d; --brava-lilas:#5936a5; --brava-menta:#12624e;
+  --brava-coral-surface:#ffedf1; --brava-lilas-surface:#f0e7ff; --brava-menta-surface:#e4f6ee;
+  --brava-halo-coral:#ffe6ef; --brava-halo-lilas:#ede2ff;
+}
+/* O portal antigo definia uma segunda paleta no body. Herde a do tema. */
+:root[data-theme] :is(.portal-edition,.revista-page) {
+  --bg:inherit; --surface:inherit; --raised:inherit; --text:inherit;
+  --muted:inherit; --line:inherit; --shadow-soft:inherit;
+  --renew-accent:var(--brava-lilas);
+  --renew-font-heading:system-ui,sans-serif;
+}
+:root body {
+  background:radial-gradient(ellipse 37rem 31rem at 99% 4rem,var(--brava-halo-lilas),transparent 100%),
+             radial-gradient(ellipse 29rem 24rem at 0 27rem,var(--brava-halo-coral),transparent 100%),var(--bg);
+}
+.site-header,.carreira-header {
+  border-block-end:2px solid transparent;
+  border-image:linear-gradient(90deg,var(--brava-coral),var(--brava-lilas),var(--brava-menta)) 1;
+}
+:root .brand .brand-mark {
+  color:#ff8796;
+  background:#21172b;
+  border-color:#735171;
+  border-radius:.6rem;
+  box-shadow:none;
+}
+.carreira-header .brand-mark {display:inline-grid;place-items:center;min-width:2rem;min-height:2rem;padding-inline:.3rem}
+:root[data-theme] .portal-front {--portal-accent:var(--brava-coral);--portal-accent-bg:var(--brava-coral-surface)}
+:root[data-theme] .portal-masthead h1,.portal-hero h2 {font-family:system-ui,sans-serif}
+:root .portal-masthead h1,.revista-hero h1 {letter-spacing:-.055em}
+:root[data-theme] .portal-edition .primary-nav a[href="./noticias.html"],.revista-hero h1 span {color:var(--brava-coral)}
+:root[data-theme] .portal-illustration {background:#221731 url("./brava-orbit.svg?v=reel1") center 50%/cover no-repeat}
+:root[data-theme] .portal-illustration span {color:#f9f3ff;background:#25182d;border-color:#a785a9;border-radius:.45rem}
+.portal-hero,.revista-card,.carreira-card,.renew-card,.study-panel,.study-card,.home-course,.practice-workbench,.progress-panel {
+  --brava-card-tone:var(--brava-lilas);
+  --brava-card-fill:var(--brava-lilas-surface);
+  border-color:var(--line);
+  border-inline-start:3px solid var(--brava-card-tone);
+}
+.portal-hero,.revista-card,.carreira-card,.renew-card,.study-panel {
+  background:linear-gradient(142deg,var(--brava-card-fill),var(--surface) 62%);
+}
+:is(.revista-card,.carreira-card,.renew-card):nth-child(3n+1),.portal-hero {
+  --brava-card-tone:var(--brava-coral);--brava-card-fill:var(--brava-coral-surface)
+}
+:is(.revista-card,.carreira-card,.renew-card):nth-child(3n+2),.study-panel,.practice-workbench,.progress-panel {
+  --brava-card-tone:var(--brava-menta);--brava-card-fill:var(--brava-menta-surface)
+}
+.revista-card:first-child {
+  background:linear-gradient(125deg,var(--brava-coral-surface),var(--surface) 70%);
+}
+:root .carreira-hero,:root .revista-hero,:root .portal-edition .home-intro {
+  background:linear-gradient(130deg,var(--brava-lilas-surface),var(--surface) 71%);
+}
+.revista-arte {
+  border-radius:50%;
+  color:var(--brava-coral);
+  border-color:var(--brava-coral);
+  box-shadow:0 0 0 .65rem var(--brava-lilas-surface),0 0 0 .72rem var(--line),inset 0 0 3rem var(--brava-coral-surface);
+}
+:root[data-theme] .revista-page {--magenta:var(--brava-coral);--ciano:var(--brava-menta)}
+:root .theme-switch:hover {border-color:var(--brava-lilas)}
+@media (prefers-reduced-motion:no-preference) {
+  [data-brava-arrival]:not(:focus-within) {animation:brava-arrival .44s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes brava-arrival {
+    from {transform:translateY(9px);opacity:.88}
+    to {transform:none;opacity:1}
+  }
+}
+@media print {
+  :root body {background:white}
+}

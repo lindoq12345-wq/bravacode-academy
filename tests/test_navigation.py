@@ -383,6 +383,9 @@ class NavigationTest(unittest.TestCase):
     def test_study_room_uses_the_same_theme(self):
         self.page.goto(self.url + "estudar.html")
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+        expect(self.page.get_by_role("heading", name="Sala de estudo", exact=True)).to_be_visible()
+        self.page.get_by_role("link", name="HTML para iniciantes", exact=True).click()
+        expect(self.page.get_by_role("heading", name="Monte a primeira página de um evento")).to_be_visible()
         self.page.goto(self.url)
         self.page.get_by_role("button", name="Ativar tema claro").click()
         self.page.goto(self.url + "estudar.html")
@@ -550,6 +553,54 @@ class NavigationTest(unittest.TestCase):
         page.reload()
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
+
+    def test_video_palette_is_shared_and_readable_across_the_academy(self):
+        routes = ("", "#cursos", "#python-01", "noticias.html", "estudar.html",
+                  "ingles-entrevistas.html", "vagas-tech.html", "verificar.html")
+        for theme, expected in (("dark", "#0d0b16"), ("light", "#fbf7ff")):
+            context = self.browser.new_context(viewport={"width": 390, "height": 844},
+                                               reduced_motion="reduce")
+            self.addCleanup(context.close)
+            context.add_init_script(f'localStorage.setItem("bravacode.theme", JSON.stringify("{theme}"))')
+            page = context.new_page()
+            for route in routes:
+                with self.subTest(theme=theme, route=route):
+                    page.goto(self.url + route)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    expect(page.locator('link[href="./brava-cinema.css?v=reel1"]')).to_have_count(1)
+                    colors = page.evaluate("""() => {
+                      const css = getComputedStyle(document.body);
+                      const color = name => css.getPropertyValue(name).trim();
+                      const luma = hex => {
+                        const bytes = hex.slice(1).match(/.{2}/g).map(s => parseInt(s, 16) / 255);
+                        const rgb = bytes.map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+                        return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
+                      };
+                      const contrast = (a, b) => {
+                        const values = [luma(color(a)), luma(color(b))].sort((x, y) => y - x);
+                        return (values[0] + .05) / (values[1] + .05);
+                      };
+                      return {bg: color('--bg'), min: Math.min(
+                        contrast('--text','--bg'), contrast('--muted','--surface'),
+                        contrast('--brava-coral','--brava-coral-surface'),
+                        contrast('--brava-lilas','--brava-lilas-surface'),
+                        contrast('--brava-menta','--brava-menta-surface'),
+                        contrast('--button-text','--button-bg')), width: document.documentElement.scrollWidth};
+                    }""")
+                    self.assertEqual(colors["bg"], expected)
+                    self.assertGreaterEqual(colors["min"], 4.5)
+                    self.assertLessEqual(colors["width"], 390)
+                    expect(page.locator("[data-brava-arrival]")).to_have_count(0)
+
+    def test_cinematic_motion_does_not_hide_content(self):
+        page = self.page
+        hero = page.locator(".portal-masthead")
+        expect(hero).to_be_visible()
+        expect(hero).to_have_attribute("data-brava-arrival", "")
+        expect(hero).to_have_css("animation-name", "brava-arrival")
+        page.emulate_media(reduced_motion="reduce")
+        expect(hero).to_have_css("animation-name", "none")
+        expect(hero).to_be_visible()
 
     def test_visible_theme_controls_and_readable_palettes(self):
         theme = self.page.locator("#theme")
