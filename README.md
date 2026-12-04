@@ -1,3 +1,11 @@
+# BravaCode Academy
+
+**Live site: https://bravacode-academy.vercel.app**
+
+Free Portuguese learning platform — start from zero: programming logic, Python in the browser, and advance to AI. 12 free courses (480h): Python, web, automation, AI, LLMs, Ollama, RAG, agents, APIs/MCP, and English for US tech interviews, plus a tech jobs board. All content is free; no account needed.
+
+> 🇧🇷 Versão em português abaixo.
+
 # BravaCode Academy 0.4.0
 
 Plataforma educacional gratuita com interface parcialmente localizada em português brasileiro, inglês, espanhol e idiomas de países BRICS. As aulas e exercícios originais seguem disponíveis em português brasileiro nesta etapa. Inclui catálogo curricular, progresso local, laboratório Python, certificados imprimíveis por conclusão e versão web instalável (PWA).
