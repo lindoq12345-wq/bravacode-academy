@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="course-catalog.css?v=oficinas-ia1">
   <link rel="stylesheet" href="python-lab.css?v=0.4.0-pratica4">
   <link rel="preload" as="image" href="./portal-art.svg" fetchpriority="high">
-  <link rel="stylesheet" href="portal-front.css?v=4">
+  <link rel="stylesheet" href="portal-front.css?v=menu-topo1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
   <noscript><style>
@@ -41,7 +41,7 @@
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-mundo1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=radar-muse1"></script>
+  <script type="module" src="app.js?v=menu-topo1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -50,14 +50,16 @@
     <button id="nav-toggle" type="button" hidden aria-expanded="false" aria-controls="primary-nav">
       <span class="menu-glyph" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
     </button>
-    <nav id="primary-nav" class="primary-nav" aria-label="Menu principal">
-      <a href="#cursos" data-route data-i18n="courses">Cursos</a><a href="./noticias.html" lang="pt-BR">Notícias</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#apoio" data-route>Apoie via Pix</a>
-      <button id="assistant-open" class="nav-help" data-i18n="help" type="button" aria-controls="assistant-panel" aria-expanded="false">Ajuda</button>
-      <label class="sr-only" for="language" data-i18n="language">Idioma</label><select id="language" class="language-select" aria-label="Idioma"></select>
-      <button id="install-app" class="install-button" type="button" data-i18n="install">Instalar</button>
-    </nav>
+    <div class="nav-panel">
+      <nav id="primary-nav" class="primary-nav" aria-label="Menu principal">
+        <a href="#cursos" data-route data-i18n="courses">Cursos</a><a href="./noticias.html" lang="pt-BR">Notícias</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#apoio" data-route>Apoie via Pix</a>
+        <button id="assistant-open" class="nav-help" data-i18n="help" type="button" aria-controls="assistant-panel" aria-expanded="false">Ajuda</button>
+        <label class="sr-only" for="language" data-i18n="language">Idioma</label><select id="language" class="language-select" aria-label="Idioma"></select>
+        <button id="install-app" class="install-button" type="button" data-i18n="install">Instalar</button>
+      </nav>
+      <p id="install-status" class="install-status" role="status" aria-live="polite" hidden></p>
+    </div>
     <button id="theme" class="theme-button theme-switch" type="button" aria-label="Ativar tema escuro"><span class="theme-icon" aria-hidden="true"></span><span id="theme-label">Escuro</span></button>
-    <p id="install-status" class="install-status" role="status" aria-live="polite" hidden></p>
     <details class="profile-menu" id="profile-menu">
       <summary aria-labelledby="profile-label"><span class="profile-dot" id="profile-dot" aria-hidden="true" data-letter="B"></span><span class="profile-label" id="profile-label">Conta</span></summary>
       <div class="profile-popover" id="profile-popover" aria-live="polite"></div>

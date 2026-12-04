@@ -113,8 +113,51 @@
 @media(max-width:480px){.portal-ctas{gap:.3rem}.portal-ctas .portal-archive{padding-inline:.55rem}.renew-section{margin-block:2.3rem}}
 @media(prefers-reduced-motion:reduce){.portal-edition *{scroll-behavior:auto}.portal-edition .renew-section *{transition:none!important}}
 .portal-edition .profile-dot::before{content:attr(data-letter)}
-@media(max-width:72rem){
- .portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:none}
+.academy-header .nav-panel { display: contents; }
+
+@media (max-width: 72rem) {
+  .portal-edition .academy-header:not([data-nav-ready]) .primary-nav { display: none; }
+  html:has(.academy-header[data-nav-ready]) { scroll-padding-block-start: 4.5rem; }
+  .academy-header[data-nav-ready] { position: sticky; inset-block-start: 0; }
+  .academy-header[data-nav-ready] .nav-panel {
+    position: absolute;
+    display: block;
+    inset-block-start: 100%;
+    inset-inline: .5rem;
+    max-inline-size: 48rem;
+    margin-inline: auto;
+  }
+  .academy-header[data-nav-ready] .primary-nav {
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    gap: .35rem;
+    padding: .5rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-padding-inline: .5rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0 0 .9rem .9rem;
+    background: var(--surface);
+    box-shadow: 0 .65rem 1.25rem #12152c30;
+  }
+  .academy-header[data-nav-ready] .primary-nav > :is(a, button, select) {
+    flex: 0 0 auto;
+    width: auto;
+    padding-inline: .8rem;
+    white-space: nowrap;
+    border-radius: .65rem;
+  }
+  .academy-header #nav-toggle[aria-expanded="true"] .menu-glyph {
+    height: 1rem;
+    border: 0;
+    background:
+      linear-gradient(45deg, transparent 44%, currentColor 45% 55%, transparent 56%),
+      linear-gradient(-45deg, transparent 44%, currentColor 45% 55%, transparent 56%);
+  }
+  .academy-header .nav-panel .install-status { position: static; margin-inline: auto; }
 }
 .portal-front [data-topic="politica"],.portal-front [data-news-topic="politica"]{--topic:#384d91;--topic-bg:#edf0ff}
 .portal-front [data-topic="economia"],.portal-front [data-news-topic="economia"]{--topic:#7f4b03;--topic-bg:#fff4db}

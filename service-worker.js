@@ -1,9 +1,9 @@
-const CACHE_NAME = "bravacode-shell-brava-tv1";
+const CACHE_NAME = "bravacode-shell-menu-topo1";
 const PRECACHE = [
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
-  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=radar-muse1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
-  "./portal-front.js?v=4", "./portal-front.css?v=4", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
+  "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=menu-topo1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
+  "./portal-front.js?v=4", "./portal-front.css?v=menu-topo1", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
   "./news-community.js?v=2", "./noticias.html", "./noticias.js?v=radar-muse1", "./noticias.css?v=radar-compartilhar1",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=4", "./cursos-abertos.js?v=2", "./sala-de-estudo.css?v=1",
@@ -12,7 +12,7 @@ const PRECACHE = [
   "./python-grader.js?v=0.4.0-pratica4", "./python-quizzes.js?v=0.4.0-pratica4",
   "./python-editor.js?v=0.4.0-lab2", "./python-stdin.js?v=0.4.0-lab2",
   "./python-criteria.js?v=0.4.0-pratica4", "./python-projects.js?v=0.4.0-pratica4",
-  "./theme.js?v=1", "./navigation.js?v=2", "./i18n.js?v=0.4.1-nav1", "./certificates.js?v=0.4.0-intl5",
+  "./theme.js?v=1", "./navigation.js?v=menu-topo1", "./i18n.js?v=0.4.1-nav1", "./certificates.js?v=0.4.0-intl5",
   "./data.js?v=0.4.0-pratica4", "./courses.js?v=0.4.0-unidades1",
   "./config.js?v=renovacao1", "./apoio-pix.js", "./verificar.html", "./verificar.js", "./certificado-assinado.js", "./config.js?v=0.4.0-pix2", "./logic.js?v=0.4.0-r6",
   "./practice-logic.js?v=0.4.0-unidades1", "./practice-labs.js?v=0.4.0-unidades1",
