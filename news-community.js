@@ -13,6 +13,7 @@ export function articleSocialLinks(article) {
     whatsapp: 'https://wa.me/?' + new URLSearchParams({ text: article.title + '\n' + url }),
     facebook: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: facebookUrl.href }),
     x: 'https://twitter.com/intent/tweet?' + new URLSearchParams({ text: article.title, url }),
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url: facebookUrl.href }),
   };
 }
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
@@ -23,6 +24,41 @@ const paths = {
 };
 const icon = name => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + paths[name] + '</svg>';
 
+const socialNetworks = [
+  ['facebook', 'Facebook', 'f'], ['x', 'X', '𝕏'],
+  ['whatsapp', 'WhatsApp', '<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 17.5 4 21l3.8-1A8.7 8.7 0 1 0 5 17.5Z"/><path d="M9 8c-2 2 3 7 5 7l1.7-1.5-2.5-1.4-1 1a6 6 0 0 1-2.4-2.4l1-1L9.8 7Z"/></svg>'],
+  ['linkedin', 'LinkedIn', 'in'],
+];
+
+function sharingMarkup(id, url, header = false) {
+  const links = socialNetworks.map(([key, name, mark]) =>
+    `<a data-social="${key}" target="_blank" rel="noopener noreferrer"${header ? ` aria-label="${name}" title="${name}"><span aria-hidden="true">${mark}</span>` : '>' + name}</a>`).join('');
+  return `<div id="${id('brava-social-panel')}" data-community="brava-social-panel" class="brava-social-panel" role="group" aria-label="Opções para compartilhar"${header ? '' : ' hidden'}>
+    <div class="brava-community-bar">${links}
+      <button data-community="brava-share-apps" type="button" hidden>Mais apps</button>
+      <button data-community="brava-share-copy" type="button">Copiar link</button>
+    </div>
+    ${header ? '' : '<p>Para enviar pelo Instagram, use “Mais apps” se o Instagram aparecer, ou copie o link e cole em uma mensagem.</p>'}
+  </div>
+  ${statusMarkup(id)}
+  <div id="${id('brava-community-link-wrap')}" data-community="brava-community-link-wrap" class="brava-community-link" hidden>
+    <label for="${id('brava-community-link')}">Link desta notícia</label>
+    <input id="${id('brava-community-link')}" data-community="brava-community-link" type="url" value="${url}" readonly>
+  </div>
+  `;
+}
+
+export function bindArticleShare(root, article) {
+  const url = articleShareUrl(article.id);
+  const id = name => name + '-cabecalho-' + article.id;
+  root.innerHTML = sharingMarkup(id, url, true);
+  bindSharing(root, article);
+}
+
+function statusMarkup(id) {
+  return `<p id="${id('brava-community-status')}" data-community="brava-community-status" class="brava-community-status" role="status" aria-atomic="true"></p>`;
+}
+
 export function communityMarkup(articleId, instance, heading = 4) {
   const url = articleShareUrl(articleId);
   if (!/^\d+$/.test(instance)) throw new TypeError('Instância inválida.');
@@ -32,25 +68,11 @@ export function communityMarkup(articleId, instance, heading = 4) {
   return `<div class="brava-community-bar" role="group" aria-label="Interagir com esta notícia">
     <button id="${id('brava-community-like')}" data-community="brava-community-like" type="button" aria-pressed="false">${icon('heart')}<span>Curtir</span></button>
     <button id="${id('brava-community-comments')}" data-community="brava-community-comments" type="button" aria-expanded="false" aria-controls="${id('brava-comment-panel')}">${icon('comment')}<span>Comentar</span></button>
-    <button id="${id('brava-community-share')}" data-community="brava-community-share" type="button" aria-expanded="false" aria-controls="${id('brava-social-panel')}">${icon('share')}<span>Compartilhar</span></button>
+    ${heading === 2 ? '' : `<button id="${id('brava-community-share')}" data-community="brava-community-share" type="button" aria-expanded="false" aria-controls="${id('brava-social-panel')}">${icon('share')}<span>Compartilhar</span></button>`}
     <span id="${id('brava-community-count')}" data-community="brava-community-count" class="brava-community-count" hidden></span>
   </div>
-  <div id="${id('brava-social-panel')}" data-community="brava-social-panel" class="brava-social-panel" role="group" aria-label="Opções para compartilhar" hidden>
-    <div class="brava-community-bar">
-      <a data-social="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-      <a data-social="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
-      <a data-social="x" target="_blank" rel="noopener noreferrer">X</a>
-      <button data-community="brava-share-apps" type="button" hidden>Mais apps</button>
-      <button data-community="brava-share-copy" type="button">Copiar link</button>
-    </div>
-    <p>Para enviar pelo Instagram, use “Mais apps” se o Instagram aparecer, ou copie o link e cole em uma mensagem.</p>
-  </div>
-  <p id="${id('brava-community-status')}" data-community="brava-community-status" class="brava-community-status" role="status" aria-atomic="true"></p>
+  ${heading === 2 ? statusMarkup(id) : sharingMarkup(id, url)}
   <p id="${id('brava-community-login')}" data-community="brava-community-login" hidden><a href="${loginPath}">Entre na conta para curtir</a></p>
-  <div id="${id('brava-community-link-wrap')}" data-community="brava-community-link-wrap" class="brava-community-link" hidden>
-    <label for="${id('brava-community-link')}">Link desta notícia</label>
-    <input id="${id('brava-community-link')}" data-community="brava-community-link" type="url" value="${url}" readonly>
-  </div>
   <section id="${id('brava-comment-panel')}" data-community="brava-comment-panel" class="brava-community-panel" aria-labelledby="${id('brava-comment-title')}" hidden>
     <${headingTag} id="${id('brava-comment-title')}" data-community="brava-comment-title">Comentários da comunidade</${headingTag}>
     <p id="${id('brava-comment-guidance')}" data-community="brava-comment-guidance">Os comentários aprovados ficam visíveis para todos, sem nome ou e-mail da sua conta. Evite incluir dados pessoais no texto.</p>
@@ -114,6 +136,39 @@ export async function shareCommunityPage(browser, article) {
   return 'manual';
 }
 
+function bindSharing(root, article) {
+  const field = id => root.querySelector('[data-community="' + id + '"]');
+  const share = field('brava-community-share');
+  const status = field('brava-community-status'), linkWrap = field('brava-community-link-wrap');
+  const socialPanel = field('brava-social-panel'), shareApps = field('brava-share-apps');
+  for (const [network, url] of Object.entries(articleSocialLinks(article))) {
+    socialPanel.querySelector('[data-social="' + network + '"]').href = url;
+  }
+  shareApps.hidden = typeof navigator.share !== 'function';
+  share?.addEventListener('click', () => {
+    socialPanel.hidden = !socialPanel.hidden;
+    share.setAttribute('aria-expanded', String(!socialPanel.hidden));
+    linkWrap.hidden = true;
+    status.textContent = '';
+  });
+  async function shareWith(browser) {
+    linkWrap.hidden = true;
+    const result = await shareCommunityPage(browser, article);
+    if (!root.isConnected || result === 'cancelled') return;
+    if (result === 'shared') status.textContent = 'Compartilhamento concluído.';
+    else if (result === 'copied') status.textContent = 'Link copiado.';
+    else {
+      linkWrap.hidden = false;
+      const input = field('brava-community-link');
+      input.focus();
+      input.select();
+      status.textContent = 'Copie o link selecionado para compartilhar.';
+    }
+  }
+  shareApps.addEventListener('click', () => void shareWith(navigator));
+  field('brava-share-copy').addEventListener('click', () => void shareWith({ clipboard: navigator.clipboard }));
+}
+
 let nextInstance = 0;
 export function bindNewsCommunity(root, article, heading) {
   if (!root) return null;
@@ -122,13 +177,8 @@ export function bindNewsCommunity(root, article, heading) {
   const rpc = (name, args = {}) => runNewsCommunityRpc(name, { p_article_id: article.id, ...args });
   const field = id => root.querySelector('[data-community="' + id + '"]');
   const like = field('brava-community-like'), comments = field('brava-community-comments');
-  const share = field('brava-community-share'), count = field('brava-community-count');
-  const status = field('brava-community-status'), linkWrap = field('brava-community-link-wrap');
-  const socialPanel = field('brava-social-panel'), shareApps = field('brava-share-apps');
-  for (const [network, url] of Object.entries(articleSocialLinks(article))) {
-    socialPanel.querySelector('[data-social="' + network + '"]').href = url;
-  }
-  shareApps.hidden = typeof navigator.share !== 'function';
+  const count = field('brava-community-count'), status = field('brava-community-status');
+  if (heading !== 2) bindSharing(root, article);
   const panel = field('brava-comment-panel'), loading = field('brava-comment-loading');
   const list = field('brava-comment-list'), guest = field('brava-comment-guest');
   const form = field('brava-comment-form'), body = field('brava-comment-body');
@@ -281,28 +331,6 @@ export function bindNewsCommunity(root, article, heading) {
       if (active(version)) { writingComment = false; paintControls(); }
     }
   });
-  share.addEventListener('click', () => {
-    socialPanel.hidden = !socialPanel.hidden;
-    share.setAttribute('aria-expanded', String(!socialPanel.hidden));
-    linkWrap.hidden = true;
-    status.textContent = '';
-  });
-  async function shareWith(browser) {
-    linkWrap.hidden = true;
-    const result = await shareCommunityPage(browser, article);
-    if (!root.isConnected || result === 'cancelled') return;
-    if (result === 'shared') status.textContent = 'Compartilhamento concluído.';
-    else if (result === 'copied') status.textContent = 'Link copiado.';
-    else {
-      linkWrap.hidden = false;
-      const input = field('brava-community-link');
-      input.focus();
-      input.select();
-      status.textContent = 'Copie o link selecionado para compartilhar.';
-    }
-  }
-  shareApps.addEventListener('click', () => void shareWith(navigator));
-  field('brava-share-copy').addEventListener('click', () => void shareWith({ clipboard: navigator.clipboard }));
   paintControls();
   return {
     setAccount(nextAccess) { if (nextAccess !== access) void refresh(nextAccess); },

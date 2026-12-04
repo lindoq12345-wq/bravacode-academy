@@ -208,4 +208,16 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    id: 'oi-assembleia-acionistas-suspensa-dezembro-2026',
+    title: 'Justiça suspende assembleia de acionistas da Oi marcada para 8 de dezembro',
+    summary: 'A 7ª Vara Empresarial do Rio de Janeiro suspendeu a Assembleia Geral Ordinária da Oi que ocorreria em 8 de dezembro de 2026. A companhia informou a decisão ao mercado no dia 3. O edital de convocação também perdeu efeito até nova decisão judicial, e o comunicado não trouxe uma nova data para a reunião.',
+    importance: 'A assembleia votaria as contas dos administradores, as demonstrações financeiras e a destinação do resultado de 2025. A suspensão adia essas deliberações. O comunicado trata da reunião de acionistas e não anuncia interrupção de serviços aos clientes.',
+    category: 'economia', region: 'brasil', publishedAt: '2026-12-04T13:37:00-03:00', breaking: false,
+    sources: [
+      { name: 'Oi: fato relevante protocolado na CVM', url: 'https://www.rad.cvm.gov.br/ENET/frmExibirArquivoIPEExterno.aspx?NumeroProtocoloEntrega=1596834', publishedAt: '2026-12-03' },
+      { name: 'TELETIME: decisão sobre a assembleia da Oi', url: 'https://teletime.com.br/03/12/2026/justica-libera-massa-falida-da-oi-de-realizar-assembleia-geral-ordinaria/', publishedAt: '2026-12-03' },
+      { name: 'Times Brasil: pauta da assembleia suspensa', url: 'https://timesbrasil.com.br/brasil/justica-suspende-assembleia-de-acionistas-da-oi/', publishedAt: '2026-12-04' },
+    ],
+  },
 ];
