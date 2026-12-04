@@ -115,10 +115,10 @@
 .portal-edition .profile-dot::before{content:attr(data-letter)}
 .academy-header .nav-panel { display: contents; }
 
-@media (72rem < width <= 80rem) {
-  .portal-edition .academy-header { column-gap: .65rem; padding-inline: 1rem; }
+@media (72rem < width <= 84rem) {
+  .portal-edition .academy-header { column-gap: .5rem; padding-inline: .85rem; }
   .academy-header .primary-nav { gap: .25rem; }
-  .academy-header .primary-nav a { padding-inline: .45rem; }
+  .academy-header .primary-nav a { padding-inline: .4rem; }
 }
 
 @media (max-width: 72rem) {
