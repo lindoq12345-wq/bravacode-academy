@@ -39,10 +39,11 @@ function normalizeItem(item, now) {
   const breakingSources = new Set(sources.filter(source => source.publishedAt >= recentDay).map(sourceDomain));
   // Dois domínios são uma salvaguarda básica; a independência e a confirmação dos fatos são verificadas na edição.
   const breaking = item.breaking === true && now - created < BREAKING_MS && breakingSources.size >= 2;
+  const featured = typeof item.featuredUntil === 'string' && ISO_INSTANT.test(item.featuredUntil) && Date.parse(item.featuredUntil) > now;
   return {
     id: createHash('sha256').update(item.id).digest('hex').slice(0, 16), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
-    publishedAt: new Date(created).toISOString(), breaking,
+    publishedAt: new Date(created).toISOString(), breaking, featured,
   };
 }
 
@@ -53,7 +54,7 @@ export function fetchNews({ items = editorialItems, now = Date.now() } = {}) {
     if (article && !articles.has(article.id)) articles.set(article.id, article);
   }
   const current = [...articles.values()]
-    .sort((a, b) => Number(b.breaking) - Number(a.breaking) || b.publishedAt.localeCompare(a.publishedAt))
+    .sort((a, b) => Number(b.breaking) - Number(a.breaking) || Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 100);
   return {
     items: current, sources: [{ name: 'Redação BravaCode', ok: true }],
