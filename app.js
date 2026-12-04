@@ -1,7 +1,7 @@
 import { bindTheme } from './theme.js?v=2';
 import { bindFront, frontMarkup } from './portal-front.js?v=4';
 import { bindNavigation } from './navigation.js?v=menu-topo1';
-import { findOpenCourses, openCourses } from './cursos-abertos.js?v=2';
+import { findOpenCourses, openCourses } from './cursos-abertos.js?v=3';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
@@ -11,7 +11,7 @@ import { renderPixQRCode, bindPixQRCode } from './apoio-pix.js';
 import { score, validProgress } from './logic.js?v=0.4.0-r6';
 import { evaluatePractice } from './practice-logic.js?v=0.4.0-unidades1';
 import './account-manager.js?v=noticias-sociais1';
-import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.1-nav1';
+import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.2-certificado1';
 import { buildCertificateCourses, completedUnitCount, isCertificateEligible } from './certificates.js?v=0.4.0-intl5';
 import { buildUnitAnswerReference } from './practice-answer-key.js?v=0.1.0';
 
@@ -476,7 +476,7 @@ function renderCertificate(id){
  if(!course||!isCertificateEligible(course.lessonIds,done)){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateLocked'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
  if(!certificateCandidateName){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateNeedName'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
  const date=new Intl.DateTimeFormat(locale,{dateStyle:'long'}).format(new Date()),title=course.id==='full-program'?tr('certificateFullProgram'):course.title;document.title=tr('certificateTitle')+' | BravaCode Academy';
- main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><p class="certificate-signature">BravaCode Academy · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a><a class="text-button" href="./verificar.html">Verificar certificado assinado</a></div></article>`;
+ main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-congrats">${esc(tr('certificateCongrats'))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><div class="certificate-seal" aria-hidden="true"><span>★</span><small>BRAVACODE</small></div><p class="certificate-signature">BravaCode Academy · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a><a class="text-button" href="./verificar.html">Verificar certificado assinado</a></div></article>`;
  document.querySelector('#print-certificate').addEventListener('click',()=>window.print());
 }
 async function renderSupport(){
