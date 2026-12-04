@@ -42,8 +42,10 @@
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-mundo1").catch(()=>{}));</script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-push1").catch(()=>{}));</script>
   <script type="module" src="app.js?v=menu-tv1"></script>
+  <link rel="stylesheet" href="./radar-push.css?v=1">
+  <script type="module" src="./radar-push.js?v=1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -99,6 +101,7 @@
           <h1 id="portal-title">Notícias do Brasil e do mundo</h1>
           <p>Entenda o que está mudando na tecnologia e encontre recursos gratuitos para avançar nos estudos e na carreira.</p>
         </div>
+        <div class="radar-push" data-radar-push hidden><button type="button" aria-pressed="false" disabled>Ativar avisos</button><p role="status" aria-live="polite"></p></div>
         <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a></div>
       </div>
       <fieldset class="portal-topics" id="portal-topics" hidden>
