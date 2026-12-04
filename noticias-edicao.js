@@ -1,6 +1,52 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    id: 'cgu-politica-ia-180-dias-dez2026',
+    title: 'CGU cria regras para uso de IA e dá 180 dias para adequação',
+    summary: 'A Controladoria-Geral da União instituiu sua Política de Ciência de Dados e de Inteligência Artificial, com regras obrigatórias para desenvolvimento, contratação, implantação e uso dessas tecnologias. As soluções em produção ou em desenvolvimento terão 180 dias para se adequar. A norma é a Portaria Normativa SE/CGU nº 303, de 2 de dezembro, publicada no Diário Oficial da União nesta sexta-feira, 4 de dezembro.',
+    importance: 'A política exige revisão humana dos resultados produzidos por IA, em intensidade proporcional ao impacto e aos riscos, e proíbe colocar informações sigilosas em soluções de terceiros sem garantias de sigilo e de não retenção dos dados. A regra vale só para a CGU, mas é um sinal de como o governo federal está organizando a governança de IA.',
+    category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:15:00-03:00', breaking: false,
+    sources: [{ name: 'Tele.Síntese', url: 'https://telesintese.com.br/cgu-estabelece-regras-para-uso-de-ia-e-da-180-dias-para-adequacao/', publishedAt: '2026-12-04' }],
+  },
+  {
+    id: 'ceia-ufg-mybrain-ia-privada-dez2026',
+    title: 'CEIA da UFG e MyBrain.ai investem R$ 3 milhões em IA privada no Brasil',
+    summary: 'O Centro de Excelência em Inteligência Artificial da Universidade Federal de Goiás e a startup MyBrain.ai formalizaram uma parceria com aporte de R$ 3 milhões para aprimorar uma tecnologia de cérebro digital, voltada à soberania do conhecimento. A cooperação tem apoio da Embrapii e do Sebrae e mobiliza 16 pesquisadores do CEIA.',
+    importance: 'A proposta é que os dados e o conhecimento de cada pessoa fiquem sob custódia de quem os produziu, sem alimentar modelos públicos. O projeto também ajuda a reter pesquisadores no Brasil, em vez de exportar mão de obra qualificada para outros países.',
+    category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:14:00-03:00', breaking: false,
+    sources: [{ name: 'Brasil Inovador', url: 'https://brasilinovador.com.br/parceria-entre-ceia-ufg-e-mybrain-ai-mobiliza-r-3-milhoes-para-acelerar-inteligencia-artificial-privada-no-brasil/', publishedAt: '2026-12-03' }],
+  },
+  {
+    id: 'microsoft-elevate-educadores-ia-brasil-dez2026',
+    title: 'Microsoft lança comunidade gratuita de IA para educadores no Brasil',
+    summary: 'A Microsoft lançou no Brasil a comunidade Microsoft Elevate for Educators, gratuita, para apoiar professores e profissionais da educação no uso eficaz, seguro e responsável da IA. A iniciativa oferece conteúdos em português, formações com certificação, webinars e uma trilha de letramento em IA. No mundo, a comunidade já reúne mais de 100 mil educadores.',
+    importance: 'Só 13,6% dos brasileiros têm habilidades digitais acima do nível básico, segundo estudo da Anatel citado pela Microsoft. Formar professores em IA é um caminho para que a tecnologia chegue à sala de aula com orientação, em vez de os alunos usarem a IA sem regras nem acompanhamento.',
+    category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:13:00-03:00', breaking: false,
+    sources: [{ name: 'Microsoft', url: 'https://news.microsoft.com/source/latam/noticias-da-microsoft/microsoft-amplia-formacao-em-ia-para-educadores-e-lanca-comunidade-dedicada-no-brasil/?lang=pt-br', publishedAt: '2026-12-03' }],
+  },
+  {
+    id: 'google-gemini-4-live-traducao-dez2026',
+    title: 'Google lança Gemini 4 Live com tradução em tempo real em mais de 70 idiomas',
+    summary: 'O Google lançou em 2 de dezembro os modelos Gemini 4 Live e Gemini 4 Live Translate. O primeiro conversa por voz e começa a responder em 0,39 segundo, mais de três vezes mais rápido que o anterior. O segundo traduz fala em tempo real em mais de 70 idiomas e começa em menos de dois segundos. Os modelos chegam ao aplicativo Gemini, ao Google Tradutor e ao Google Meet.',
+    importance: 'Conversas por voz e tradução ao vivo dependem de atraso baixo para parecerem naturais. A novidade também alimenta os óculos inteligentes do Google, previstos para 10 de dezembro, e dá a desenvolvedores uma opção mais rápida para assistentes de voz e atendimento.',
+    category: 'ia', region: 'mundo', publishedAt: '2026-12-04T16:12:00-03:00', breaking: false,
+    sources: [
+      { name: 'Neowin', url: 'https://www.neowin.net/news/google-launches-gemini-4-live-and-live-translate-with-significantly-faster-voice-responses/', publishedAt: '2026-12-03' },
+      { name: 'The Hindu BusinessLine', url: 'https://www.thehindubusinessline.com/info-tech/google-launches-gemini-4-live-cuts-ai-voice-response-time-to-039-seconds/article71771724.ece', publishedAt: '2026-12-03' },
+    ],
+  },
+  {
+    id: 'pagbank-trainee-ia-2027-dez2026',
+    title: 'PagBank abre trainee de 12 meses em IA; inscrições vão até 5 de janeiro',
+    summary: 'O PagBank abriu inscrições para o primeiro trainee com foco em inteligência artificial. O programa dura 12 meses, é em modelo híbrido em São Paulo, com início em abril de 2027, e inclui formação em IA e Dados, mentoria e projetos reais. Quem se destacar no projeto final pode ganhar uma imersão no MIT, nos Estados Unidos. As inscrições vão até 5 de janeiro de 2027.',
+    importance: 'É uma porta de entrada para quem quer trabalhar com IA em um banco digital, mas atenção aos pré-requisitos: graduação concluída entre dezembro de 2019 e dezembro de 2024, experiência profissional prévia e prática com Python, SQL e análise de dados. Quem ainda está cursando a faculdade não atende a essa regra.',
+    category: 'tech', region: 'brasil', publishedAt: '2026-12-04T16:11:00-03:00', breaking: false,
+    sources: [
+      { name: 'Programa Trainee PagBank', url: 'https://traineepagbank.com.br/', publishedAt: '2026-12-04' },
+      { name: 'Estágio Online', url: 'https://estagioonline.com/oportunidades-de-estagio/pagbank-programa-trainee-ia-dados-inscricoes', publishedAt: '2026-12-04' },
+    ],
+  },
+  {
     id: 'muse-meta-brasil-chatgpt-dot-plus-2026',
     title: 'Muse estreia no Brasil enquanto ChatGPT Dot chega ao plano Plus',
     summary: 'A Meta lançou o Muse no Brasil em 3 de dezembro. O assistente funciona em português na web e nos aplicativos para Android e iPhone. Também dá para conversar com ele pelo WhatsApp. Segundo a Meta, há uma opção gratuita para tarefas do dia a dia, e os recursos das integrações locais serão liberados aos poucos. Em 2 de dezembro, a OpenAI anunciou a expansão do ChatGPT Dot para assinantes do Plus nas regiões atendidas.',
