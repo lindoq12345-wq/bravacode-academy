@@ -68,4 +68,112 @@ export const editorialItems = [
       { name: 'Banco Central: decisão', url: 'https://www.bcb.gov.br/detalhenoticia/21333/nota', publishedAt: '2026-11-25' },
     ],
   },
+  {
+    "id": "mpsp-mapeamento-pcc-dezembro-2026",
+    "title": "Levantamento do MP paulista identifica integrantes do PCC em 36 países",
+    "summary": "Um levantamento do Ministério Público de São Paulo divulgado em reportagem do g1 e da GloboNews nesta sexta (4) identificou integrantes do Primeiro Comando da Capital em 36 países. O número é oito a mais que no mapeamento anterior. A atualização inclui, pela primeira vez, países africanos.",
+    "importance": "O levantamento mostra onde as investigações identificaram integrantes. Isso não significa que a facção tenha o mesmo nível de atuação em cada país. A identificação de vínculos fora do Brasil reforça a importância da cooperação entre as autoridades.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "featuredUntil": "2026-12-05T00:00:00-03:00",
+    "sources": [
+      {
+        "name": "g1, reportagem reproduzida pelo Destaque Jornal",
+        "url": "https://destaquejornal.com.br/pcc-avanca-no-exterior-monta-operacao-na-africa-pela-1a-vez-e-esta-presente-em-36-paises/",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "RedeTV! Jornalismo",
+        "url": "https://www.redetv.uol.com.br/jornalismo/geral/pcc-amplia-presenca-para-36-paises-e-monta-operacao-na-africa-pela-primeira",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "emenda-142-seguranca-publica-2026",
+    "title": "Congresso põe a integração da segurança pública na Constituição",
+    "summary": "O Congresso promulgou a Emenda Constitucional 142 em 3 de dezembro. O texto inclui o Sistema Único de Segurança Pública na Constituição e prevê cooperação entre os entes federativos. Na mesma sessão, o presidente assinou a medida provisória que cria o Ministério da Segurança Pública.",
+    "importance": "A emenda estabelece uma base comum para a atuação de União, estados, Distrito Federal e municípios. Parte das mudanças ainda precisa ser regulamentada para funcionar na prática.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Senado",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/03/promulgada-emenda-da-seguranca-publica-lula-cria-ministerio-para-a-area",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "camara-cade-concorrencia-digital-pl4675-2026",
+    "title": "Câmara aprova regras para grandes plataformas; texto segue ao Senado",
+    "summary": "A Câmara aprovou em 3 de dezembro o PL 4675/25, que propõe criar uma área especializada no Cade para avaliar a concorrência em mercados digitais. Se o texto virar lei, a área fará as análises, mas a decisão sobre obrigações especiais continuará com o tribunal do Cade.",
+    "importance": "A proposta trata de situações em que uma empresa controla tanto o acesso a uma plataforma quanto serviços prestados dentro dela. Ainda não há novas obrigações em vigor.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Câmara",
+        "url": "https://www.camara.leg.br/noticias/1325823-camara-conclui-votacao-do-projeto-que-regulamenta-concorrencia-de-mercados-digitais",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "credito-capital-giro-aviacao-2027",
+    "title": "Governo prevê até R$ 3 bilhões em crédito para companhias aéreas",
+    "summary": "A medida provisória assinada em 3 de dezembro autoriza financiar despesas correntes de companhias aéreas em 2027. Segundo o Ministério do Turismo, o Banco do Brasil operará a linha e o Conselho Monetário Nacional definirá encargos, prazos e limites.",
+    "importance": "Os R$ 3 bilhões são o teto para empréstimos a serem devolvidos pelas empresas, não um pagamento imediato. Na prática, quanto será contratado depende das condições da linha e da adesão das companhias.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério do Turismo",
+        "url": "https://www.gov.br/turismo/pt-br/assuntos/noticias/sem-aviacao-forte-nao-ha-turismo-forte-destaca-gustavo-feliciano-no-anuncio-de-mp-de-apoio-ao-setor-aereo",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "brasil-italia-quartas-mundial-sub17-dez2026",
+    "title": "Brasil pega a Itália nas quartas do Mundial Sub-17",
+    "summary": "A seleção masculina Sub-17 venceu o Marrocos por 2 a 0 em 3 de dezembro. Lucca Caramico e Rodrigo Jr. marcaram. A CBF informou que o próximo jogo será na segunda-feira, 7 de dezembro, no Catar.",
+    "importance": "A vitória manteve o Brasil na disputa pelo título. O confronto contra a Itália vale uma vaga na semifinal.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CBF",
+        "url": "https://www.cbf.com.br/selecao-brasileira/noticias/selecao-base-masculina/copa-mundo-sub17/brasil-vence-o-marrocos-e-pega-a-italia-nas-quartas-de-final-do-mundial-sub-17",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "ai2-molmo3-espaco-imagens-dez2026",
+    "title": "Ai2 libera modelo de IA que estima profundidade em imagens",
+    "summary": "O instituto Ai2 apresentou em 3 de dezembro a família Molmo 3. Além de interpretar imagens e texto, os modelos podem estimar a distância até objetos e localizar um mesmo ponto em imagens feitas de ângulos diferentes. O instituto disponibilizou os pesos, dados e código.",
+    "importance": "Equipes de pesquisa podem testar as estimativas sem depender de uma API fechada. A capacidade espacial é útil, por exemplo, em reconstrução 3D e realidade aumentada, mas os resultados ainda precisam ser avaliados para cada uso.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-04T10:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ai2 no Hugging Face",
+        "url": "https://huggingface.co/blog/allenai/molmo3",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
 ];
