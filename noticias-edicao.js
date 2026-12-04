@@ -1,6 +1,20 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    id: 'muse-meta-brasil-chatgpt-dot-plus-2026',
+    title: 'Muse estreia no Brasil enquanto ChatGPT Dot chega ao plano Plus',
+    summary: 'A Meta lançou o Muse no Brasil em 3 de dezembro. O assistente funciona em português na web e nos aplicativos para Android e iPhone. Também dá para conversar com ele pelo WhatsApp. Segundo a Meta, há uma opção gratuita para tarefas do dia a dia, e os recursos das integrações locais serão liberados aos poucos. Em 2 de dezembro, a OpenAI anunciou a expansão do ChatGPT Dot para assinantes do Plus nas regiões atendidas.',
+    importance: 'Tanto o Muse quanto o Dot podem acompanhar tarefas sem que a conversa fique aberta, mas o acesso é diferente: o Muse já pode ser usado em português no Brasil, e o Dot está sendo liberado no Plus. A chegada do Muse ao país não é um lançamento do Muse Charm: o anúncio brasileiro não informa venda local do aparelho.',
+    category: 'ia', region: 'brasil', publishedAt: '2026-12-03T23:17:00-03:00',
+    breaking: false, featuredUntil: '2026-12-06T00:00:00-03:00',
+    sources: [
+      { name: 'Meta Brasil', url: 'https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/', publishedAt: '2026-12-03' },
+      { name: 'Canaltech: teste do Muse no Brasil', url: 'https://canaltech.com.br/inteligencia-artificial/muse-chega-ao-brasil-testamos-o-agente-pessoal-de-ia-da-meta/', publishedAt: '2026-12-03' },
+      { name: 'OpenAI: expansão do ChatGPT Dot', url: 'https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/', publishedAt: '2026-12-02' },
+      { name: 'Meta: disponibilidade do Muse Charm', url: 'https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/', publishedAt: '2026-12-03' },
+    ],
+  },
+  {
     id: 'transicao-criptografia-pos-quantica-2026',
     title: 'EUA e oito empresas defendem acelerar a troca da criptografia',
     summary: 'Em 2 de dezembro, o governo dos Estados Unidos recomendou acelerar a adoção de padrões pós-quânticos e oito empresas de tecnologia apoiaram a orientação. O governo disse que não identifica ameaça imediata e generalizada à criptografia atual.',

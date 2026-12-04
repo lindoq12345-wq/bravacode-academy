@@ -68,6 +68,7 @@ function story(item, lead = false) {
   link.lang = item.lang;
   heading.append(link);
   if (item.breaking === true && Date.now() - Date.parse(item.publishedAt) < 6 * 3600_000) copy.append(el('strong', 'portal-breaking', 'Última hora'));
+  else if (item.featured === true) copy.append(el('strong', 'portal-breaking', 'Destaque'));
   copy.append(el('p', 'portal-kicker', topics[item.category]), heading, stamp(item));
   container.append(copy);
   return container;

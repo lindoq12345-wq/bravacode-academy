@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { fetchNews } from './noticias-feed.js';
+import { createHash } from 'node:crypto';
 
 const now = Date.parse('2026-12-03T15:00:00Z');
 const story = {
@@ -46,4 +47,26 @@ test('última hora exige duas fontes recentes de domínios distintos e deixa de 
   assert.equal(fetchNews({ now, items: [{ ...urgent, sources: [...story.sources, { name: 'Mesma organização', url: 'https://news.example.com/release', publishedAt: '2026-12-03' }] }] }).items[0].breaking, false);
   assert.equal(fetchNews({ now, items: [corroborated] }).items[0].breaking, true);
   assert.equal(fetchNews({ now: now + 3 * 3600_000, items: [corroborated] }).items[0].breaking, false);
+});
+
+test('destaque editorial temporário não vira última hora e não apaga links anteriores', () => {
+  const afterPublication = Date.parse('2026-12-04T02:30:00Z');
+  const data = fetchNews({ now: afterPublication });
+  const publicId = (id) => createHash('sha256').update(id).digest('hex').slice(0, 16);
+  const featured = data.items[0];
+  assert.equal(featured.id, publicId('muse-meta-brasil-chatgpt-dot-plus-2026'));
+  assert.equal(featured.region, 'brasil');
+  assert.equal(featured.featured, true);
+  assert.equal(featured.breaking, false);
+  for (const oldId of [
+    'transicao-criptografia-pos-quantica-2026',
+    'camara-credito-bioeconomia-plp-150',
+    'ai2-agente-pesquisa-dr-tulu-2',
+    'olaf-cooperacao-alfandegas-dublin',
+    'flamengo-ultima-rodada-brasileirao-2026',
+    'banco-central-ata-comef-novembro-2026',
+  ]) assert.ok(data.items.some(item => item.id === publicId(oldId)), oldId);
+  const expired = fetchNews({ now: Date.parse('2026-12-06T03:00:00Z') }).items.find(item => item.id === featured.id);
+  assert.equal(expired.featured, false);
+  assert.equal(expired.breaking, false);
 });

@@ -96,6 +96,7 @@ function meta(item) {
 function tags(item) {
   const row = make('p', '', 'revista-etiquetas');
   if (item.breaking) row.append(make('strong', 'Última hora', 'revista-urgente'));
+  else if (item.featured === true) row.append(make('strong', 'Destaque', 'revista-urgente'));
   row.append(make('span', `${label[item.category]} · ${geography[item.region]}`, 'revista-category'));
   return row;
 }
