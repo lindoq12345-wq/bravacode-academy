@@ -2,12 +2,14 @@ export const openCourses = [
   {
     id: 'protecao-digital', provider: 'Guia original BravaCode', title: 'Introdução à proteção digital',
     format: '5 guias curtos em português · Exercícios sem conta',
+    hours: 10,
     description: 'Pratique escolhas que ajudam a proteger contas, dados, dispositivos e privacidade.',
     keywords: 'segurança digital segurança da informação privacidade'
   },
   {
     id: 'html-inicial', provider: 'Oficina original BravaCode', title: 'Introdução ao HTML na prática',
     format: 'Oficina em português para iniciantes',
+    hours: 4,
     description: 'Monte uma página com título, parágrafos e links e teste sua estrutura no navegador.',
     keywords: 'html5 programação web português'
   }
