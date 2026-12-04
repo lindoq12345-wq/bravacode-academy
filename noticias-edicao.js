@@ -42,7 +42,7 @@ export const editorialItems = [
     importance: 'É uma porta de entrada para quem quer trabalhar com IA em um banco digital, mas atenção aos pré-requisitos: graduação concluída entre dezembro de 2019 e dezembro de 2024, experiência profissional prévia e prática com Python, SQL e análise de dados. Quem ainda está cursando a faculdade não atende a essa regra.',
     category: 'tech', region: 'brasil', publishedAt: '2026-12-04T16:11:00-03:00', breaking: false,
     sources: [
-      { name: 'Programa Trainee PagBank', url: 'https://traineepagbank.com.br/', publishedAt: '2026-12-04' },
+      { name: 'Let’s Money', url: 'https://www.letsmoney.com.br/ia/pagbank-trainee-inteligencia-artificial-mit/', publishedAt: '2026-11-25' },
       { name: 'Estágio Online', url: 'https://estagioonline.com/oportunidades-de-estagio/pagbank-programa-trainee-ia-dados-inscricoes', publishedAt: '2026-12-04' },
     ],
   },
