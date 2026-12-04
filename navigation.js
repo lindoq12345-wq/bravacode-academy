@@ -4,11 +4,14 @@ export function bindNavigation(doc, view) {
   const profile = doc.querySelector('#profile-menu');
   const help = doc.querySelector('#assistant-open');
   const main = doc.querySelector('#main');
+  const installStatus = doc.querySelector('#install-status');
   const compact = view.matchMedia('(max-width: 72rem)');
 
   function showMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
     nav.hidden = compact.matches && !open;
+    if (open) nav.scrollLeft = 0;
+    else installStatus.hidden = true;
   }
 
   function updateLayout() {
@@ -27,13 +30,18 @@ export function bindNavigation(doc, view) {
   doc.addEventListener('click', event => {
     if (toggle.contains(event.target)) return;
     if (nav.contains(event.target)) {
-      const route = event.target.closest('a[data-route]');
+      const route = event.target.closest('a[href]');
       if (!route && !help.contains(event.target)) return;
-      if (route && route.hash === view.location.hash) main.focus();
+      if (route?.hasAttribute('data-route') && route.hash === view.location.hash) main.focus();
     }
     showMenu(false);
   });
 
+  nav.addEventListener('focusin', event => {
+    if (compact.matches) {
+      event.target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant', container: 'nearest' });
+    }
+  });
   doc.addEventListener('focusin', event => {
     if (!nav.contains(event.target) && !toggle.contains(event.target)) showMenu(false);
   });

@@ -264,6 +264,37 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_focused()
                     expect(nav).to_be_hidden()
 
+    def test_compact_menu_stays_at_top_and_leaves_content_in_place(self):
+        header = self.page.locator(".academy-header")
+        nav = self.page.locator("#primary-nav")
+        toggle = self.page.locator("#nav-toggle")
+        for width in (320, 390, 768, 1024):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 700})
+                self.page.evaluate("window.scrollTo({top: 440, behavior: 'instant'})")
+                self.assertGreater(self.page.evaluate("window.scrollY"), 300)
+                self.assertAlmostEqual(header.bounding_box()["y"], 0, delta=1)
+                main = self.page.locator("main")
+                main_offset = main.evaluate("el => el.offsetTop")
+                button = toggle.bounding_box()
+                self.page.mouse.click(button["x"] + button["width"] / 2, button["y"] + button["height"] / 2)
+                expect(nav).to_be_visible()
+                self.assertEqual(main.evaluate("el => el.offsetTop"), main_offset)
+                self.assertAlmostEqual(nav.bounding_box()["y"], header.bounding_box()["height"], delta=2)
+                first = nav.get_by_role("link").first
+                last = nav.locator("#install-app")
+                first.focus()
+                self.assertAlmostEqual(first.bounding_box()["y"], last.bounding_box()["y"], delta=1)
+                if width <= 390:
+                    self.assertGreater(nav.evaluate("el => el.scrollWidth - el.clientWidth"), 0)
+                    for _ in range(6):
+                        self.page.keyboard.press("Tab")
+                    expect(last).to_be_focused()
+                    expect(last).to_be_in_viewport(ratio=1)
+                self.page.keyboard.press("Escape")
+                expect(toggle).to_be_focused()
+                expect(nav).to_be_hidden()
+
     def test_keyboard_route_skip_and_return(self):
         toggle = self.page.locator("#nav-toggle")
         toggle.focus()
