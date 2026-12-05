@@ -1,7 +1,7 @@
 import { bindTheme } from './theme.js?v=2';
 import { bindFront, frontMarkup } from './portal-front.js?v=4';
 import { bindNavigation } from './navigation.js?v=menu-topo1';
-import { findOpenCourses, openCourses } from './cursos-abertos.js?v=3';
+import { aprendaMaisCourses, findAprendaMaisCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=4';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
@@ -145,6 +145,28 @@ function openCourseMarkup(course) {
  </section>`;
 }
 
+function aprendaMaisCourseMarkup(course) {
+ const deadline = course.deadline.split('-').reverse().join('/');
+ return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="course-${esc(course.id)}">
+  <p class="eyebrow">${esc(course.provider)} · Curso externo gratuito</p>
+  <h3 id="course-${esc(course.id)}">${esc(course.title)}</h3>
+  <p class="muted">${course.hours}h · Nível básico · Em português</p>
+  <p>${esc(course.description)}</p>
+  <p>Conclua esta turma até <time datetime="${esc(course.deadline)}">${esc(deadline)}</time>.</p>
+  <p>Certificado gratuito emitido pela plataforma de origem se cumprir os critérios do curso. O prazo mínimo para obter o certificado é de ${course.minCertificateDays} dias após a inscrição.</p>
+  <a class="text-button" href="${esc(course.url)}" target="_blank" rel="noopener noreferrer">Ver ${esc(course.title)} no Aprenda Mais <span aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
+ </section>`;
+}
+
+function aprendaMaisMarkup(courses) {
+ if (!courses.length) return '';
+ return `<section lang="pt-BR" dir="ltr" aria-labelledby="aprenda-mais-title">
+  <h2 id="aprenda-mais-title">Cursos gratuitos no Aprenda Mais</h2>
+  <p>A BravaCode indica estes cursos livres. Inscrição, aulas e certificado são tratados no site oficial. Curso livre não equivale a diploma reconhecido pelo MEC.</p>
+  <div class="catalog-pathways">${courses.map(aprendaMaisCourseMarkup).join('')}</div>
+ </section>`;
+}
+
 function careerLinksMarkup() {
  return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="career-links-title">
   <p class="eyebrow">CARREIRA INTERNACIONAL</p>
@@ -174,6 +196,7 @@ function catalogMarkup() {
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
    <div class="catalog-pathways">${openCourses.map(openCourseMarkup).join('')}</div>
+   ${aprendaMaisMarkup(aprendaMaisCourses)}
    ${careerLinksMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
@@ -458,7 +481,7 @@ function renderLesson(lesson){
 }
 function searchMarkup(term){
  const t=term.trim().toLocaleLowerCase('pt-BR'),items=allLessons.map((lesson,index)=>({lesson,index})).filter(({lesson})=>(lesson.title+' '+lesson.intro+' '+lesson.practice).toLocaleLowerCase('pt-BR').includes(t));
- const courseCards = findOpenCourses(t).map(openCourseMarkup).join('');
+ const courseCards = findOpenCourses(t).map(openCourseMarkup).join('') + aprendaMaisMarkup(findAprendaMaisCourses(t));
  const showPath = (architectureTitle + ' trilha de arquitetura de IA LLMs RAG MCP agentes de IA matrícula').toLocaleLowerCase('pt-BR').includes(t);
  const workshopLink = matchesWorkshopSearch(t) ? `<p>Oficinas · <a href="#${workshopRoute}">${workshopTitle}</a></p>` : '';
  const pathLink = showPath ? `<p>Trilha de estudo · <a href="#${architectureRoute}">${architectureTitle}</a></p>` : '';

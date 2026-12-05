@@ -14,14 +14,33 @@ export const openCourses = [
     keywords: 'html5 programação web português'
   }
 ];
+export const aprendaMaisCourses = [
+  {
+    id: 'aprenda-mais-python-3469', provider: 'Aprenda Mais · IFSC', title: 'Python Fundamental 1',
+    url: 'https://aprendamais.mec.gov.br/course/info.php?id=3469', hours: 20,
+    deadline: '2027-01-31', minCertificateDays: 4,
+    description: 'Comece a programar em Python com variáveis, operadores e decisões no código.',
+    keywords: 'programação básica python iniciante mec certificado gratuito curso externo'
+  },
+  {
+    id: 'aprenda-mais-ia-3366', provider: 'Aprenda Mais · IFTM', title: 'Inteligência Artificial I',
+    url: 'https://aprendamais.mec.gov.br/course/info.php?id=3366', hours: 40,
+    deadline: '2027-01-31', minCertificateDays: 6,
+    description: 'Conheça como redes neurais artificiais aprendem e compare alguns dos seus modelos básicos.',
+    keywords: 'ia redes neurais inteligência artificial perceptron iniciante mec certificado gratuito curso externo'
+  }
+];
 const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
-export function findOpenCourses(term) {
+function findCourses(courses, term) {
   const words = normalize(term).trim().split(/\s+/);
-  return openCourses.filter(course => {
+  return courses.filter(course => {
     const text = normalize([course.provider, course.title, course.format, course.description, course.keywords].join(' '));
     return words.every(word => text.includes(word));
   });
 }
+
+export const findOpenCourses = (term) => findCourses(openCourses, term);
+export const findAprendaMaisCourses = (term) => findCourses(aprendaMaisCourses, term);
 
 export const protectionLessons = [
   { title: 'Proteção de contas',
