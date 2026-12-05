@@ -435,6 +435,37 @@ class NavigationTest(unittest.TestCase):
         expect(link).to_contain_text("Revisar primeira aula")
         expect(self.page.locator("#python-track-progress")).to_have_attribute("value", "40")
 
+    def test_aprenda_mais_courses_are_additive_and_link_to_the_provider(self):
+        self.page.goto(self.url + "#cursos")
+        external = self.page.get_by_role("region", name="Cursos gratuitos no Aprenda Mais")
+        expect(external).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Introdução ao HTML na prática")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Introdução à proteção digital")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Módulos da formação")).to_be_visible()
+        for title, hours, course_id, issuer in [
+            ("Python Fundamental 1", "20h", "3469", "IFSC"),
+            ("Inteligência Artificial I", "40h", "3366", "IFTM"),
+        ]:
+            with self.subTest(course=title):
+                card = external.get_by_role("region", name=title)
+                expect(card).to_contain_text(hours)
+                expect(card).to_contain_text(issuer)
+                expect(card).to_contain_text("31/01/2027")
+                target = f"https://aprendamais.mec.gov.br/course/info.php?id={course_id}"
+                self.context.route(target, lambda route: route.fulfill(body="Aprenda Mais"))
+                link = card.get_by_role("link", name=f"Ver {title} no Aprenda Mais", exact=False)
+                expect(link).to_have_attribute("href", target)
+                expect(link).to_have_attribute("rel", "noopener noreferrer")
+                link.focus()
+                with self.page.expect_popup() as opened:
+                    link.press("Enter")
+                popup = opened.value
+                expect(popup).to_have_url(target)
+                popup.close()
+                expect(self.page).to_have_url(self.url + "#cursos")
+        self.page.set_viewport_size({"width": 320, "height": 844})
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
+
     def test_search_and_offline_navigation(self):
         query = self.page.get_by_role("searchbox")
         query.fill("RAG")
