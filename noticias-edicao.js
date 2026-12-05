@@ -288,4 +288,99 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "tse-novas-prefeituras-6dez2026",
+    "title": "Sete cidades escolhem novos prefeitos e vices neste domingo",
+    "summary": "O TSE confirmou para 6 de dezembro eleições suplementares em Conchas e Sarutaiá (SP); Buritis, Grupiara e Santo Antônio do Rio Abaixo (MG); Nova Olinda do Maranhão (MA); e São Miguel do Gostoso (RN). São 14 chapas, e as urnas funcionam das 8h às 17h.",
+    "importance": "Quem for eleito assume o mandato municipal em curso, que termina em 31 de dezembro de 2028. A votação vale apenas para o eleitorado desses municípios.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-05T08:00:04-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TSE",
+        "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Dezembro/sete-municipios-do-sudeste-e-do-nordeste-terao-eleicoes-suplementares-neste-domingo-6",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "mdic-balanca-novembro-2026",
+    "title": "Brasil teve saldo comercial de US$ 7,66 bilhões em novembro",
+    "summary": "O Ministério do Desenvolvimento, Indústria, Comércio e Serviços informou em 4 de dezembro que o Brasil exportou US$ 35,04 bilhões e importou US$ 27,37 bilhões em novembro. Em relação ao mesmo mês de 2025, as vendas externas cresceram 24,4% e as compras aumentaram 22,2%.",
+    "importance": "O saldo cresceu porque as exportações avançaram mais do que as importações nessa comparação. A indústria extrativa teve a maior alta em valor entre os setores exportadores: US$ 3,61 bilhões a mais.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-05T08:00:03-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MDIC",
+        "url": "https://www.gov.br/mdic/pt-br/assuntos/noticias/2026/dezembro/superavit-brasileiro-ultrapassa-os-us-7-bilhoes-no-mes-de-novembro",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "atletico-mg-copa-brasil-sub20-2026",
+    "title": "Atlético-MG bate o Palmeiras nos pênaltis e leva a Copa do Brasil Sub-20",
+    "summary": "O Atlético-MG buscou o empate por 2 a 2 nos acréscimos e venceu por 5 a 3 nos pênaltis na final de 4 de dezembro, em Barueri. O goleiro Pedro Cobra defendeu uma cobrança do Palmeiras e converteu a sua.",
+    "importance": "O título colocou o Atlético na Supercopa Sub-20 contra o Vasco. Segundo a CBF, a partida de 11 de dezembro, no Rio, também vale uma vaga na Libertadores da categoria em 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-05T08:00:02-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CBF: resultado da final",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-sub20/a/galo-arranca-empate-nos-acrescimos-e-conquista-copa-do-brasil-sub-20-nos-penaltis",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "CBF: Supercopa Sub-20",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/supercopa-sub20/a/atletico-mg-se-classifica-para-supercopa-sub-20-e-enfrentara-o-vasco",
+        "publishedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "hkust-nanocristais-luz-2026",
+    "title": "Equipe de Hong Kong usa vibrações de nanocristais para converter luz infravermelha",
+    "summary": "A Universidade de Ciência e Tecnologia de Hong Kong detalhou em 4 de dezembro um método que transforma luz infravermelha próxima em luz visível. No experimento, as vibrações de nanocristais sem chumbo ajudam a fornecer a energia que faltava para concluir a conversão.",
+    "importance": "Como algumas faixas do infravermelho próximo são difíceis de registrar com detectores de silício, a conversão aponta um caminho para futuros sensores e sistemas de imagem. Por enquanto, é um resultado de laboratório.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-05T08:00:01-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "HKUST",
+        "url": "https://hkust.edu.hk/news/hkust-researchers-harness-material-vibrations-boost-near-infrared-light-conversion",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "ditchley-dumfries-ia-2026",
+    "title": "Fundação britânica apresenta dez princípios para orientar o desenvolvimento de IA",
+    "summary": "A Fundação Ditchley publicou em 4 de dezembro os princípios de Dumfries House, elaborados após conversas entre representantes de empresas de tecnologia, governos, academia e sociedade civil. Entre as propostas estão tornar os sistemas mais transparentes e manter a responsabilidade por suas decisões nas mãos de pessoas.",
+    "importance": "O documento oferece critérios para cobrar como as empresas lidam com riscos e distribuem os benefícios da IA. Não é lei nem cria obrigações por si só.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-05T08:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Fundação Ditchley",
+        "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "ITV News",
+        "url": "https://www.itv.com/news/2026-12-04/king-warns-little-time-to-lose-to-protect-humanity-from-ai-threats",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
 ];
