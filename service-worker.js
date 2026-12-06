@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-radar-editorial1";
+const CACHE_NAME = "bravacode-shell-radar-esporte1";
 const PRECACHE = [
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=atalhos1", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
@@ -6,6 +6,7 @@ const PRECACHE = [
   "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=radar-nav1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
   "./portal-front.js?v=4", "./portal-front.css?v=menu-radio1", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
   "./news-community.js?v=radar-cabecalho1", "./noticias.html", "./noticias.js?v=radar-editorial1", "./noticias.css?v=radar-editorial1",
+  "./radar-esporte.html", "./radar-esporte.css?v=1", "./radar-esporte.js?v=1",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=4", "./cursos-abertos.js?v=3", "./cursos-abertos.js?v=4", "./sala-de-estudo.css?v=1",
   "./practice-answer-key.js?v=0.1.0",
@@ -43,7 +44,7 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(fetch(request).catch(async () => {
       const cache = await caches.open(CACHE_NAME);
-      const staticPages = new Set(["/estudar.html", "/ingles-entrevistas.html", "/vagas-tech.html", "/noticias.html", "/verificar.html"]);
+      const staticPages = new Set(["/estudar.html", "/ingles-entrevistas.html", "/vagas-tech.html", "/noticias.html", "/radar-esporte.html", "/verificar.html"]);
       const page = staticPages.has(url.pathname) ? "." + url.pathname : url.pathname === "/" || url.pathname === "/index.html" ? "./index.html" : null;
       return page ? await cache.match(page) ?? Response.error() : Response.error();
     }));
@@ -52,3 +53,4 @@ self.addEventListener("fetch", event => {
   if (!PRECACHE.some(path => new URL(path, self.location.href).href === url.href)) return;
   event.respondWith(caches.open(CACHE_NAME).then(async cache => await cache.match(request) ?? fetch(request)));
 });
+
