@@ -20,7 +20,7 @@
       "source": "/radar-esporte.html",
       "headers": [
         { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" },
-        { "key": "Content-Security-Policy", "value": "frame-src https://football-mania.com" }
+        { "key": "Content-Security-Policy", "value": "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com" }
       ]
     },
     {

@@ -1,6 +1,6 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
 import base64
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import os
 import struct
 import zlib
@@ -130,7 +130,7 @@ class NavigationTest(unittest.TestCase):
                 self.page.set_viewport_size({"width": width, "height": 844})
                 response = self.page.goto(self.url + "radar-esporte.html")
                 self.assertEqual(response.headers["cross-origin-embedder-policy"], "unsafe-none")
-                self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com")
+                self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com")
                 intro = self.page.get_by_role("heading", name="Placares, agenda e resultados")
                 expect(intro).to_be_visible()
                 expect(self.page.get_by_text("Equipe editorial")).to_have_count(0)
@@ -159,6 +159,60 @@ class NavigationTest(unittest.TestCase):
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
         response = self.page.goto(self.url)
         self.assertEqual(response.headers["cross-origin-embedder-policy"], "require-corp")
+
+    def test_radar_live_agenda_and_events_render_with_source_and_errors(self):
+        now = datetime.now(timezone.utc)
+        base = "https://sportscore.com/api/widget/"
+        live = dict(home="Grêmio", away="Palmeiras", status="live", live_minute=67,
+                    time=(now - timedelta(minutes=75)).isoformat(), home_score="1", away_score="2",
+                    url="/football/match/gremio-vs-palmeiras/l7oqdehjnj0nr51/",
+                    country_slug="brazil", competition_slug="brazilian-cup")
+        upcoming = dict(live, home="Palmeiras", away="Santos", status="upcoming",
+                        time=(now + timedelta(days=3)).isoformat(),
+                        url="/football/match/palmeiras-vs-santos/l5ergphkoxvxr8k/")
+        old = dict(upcoming, away="Jogo antigo", time=(now - timedelta(days=1)).isoformat(),
+                   url="/football/match/old/a1b2c3d4e5/")
+        live_stale = dict(live, away="Jogo desatualizado", time=(now-timedelta(days=1)).isoformat(),
+                          url="/football/match/stale/b1c2d3e4f5/")
+
+        def respond(route):
+            url = urlparse(route.request.url)
+            headers = {"Access-Control-Allow-Origin": "*"}
+            if url.path.endswith("/matches/"):
+                route.fulfill(headers=headers, json={"updated": now.isoformat(), "matches": [live, live_stale]})
+            elif url.path.endswith("/team/"):
+                slug = parse_qs(url.query)["slug"][0]
+                if slug == "gremio-rs":
+                    route.fulfill(status=503, headers=headers)
+                else:
+                    route.fulfill(headers=headers, json={"team": {"slug": slug}, "matches": [old, upcoming]})
+            else:
+                match_id = parse_qs(url.query)["id"][0]
+                data = upcoming if match_id == "l5ergphkoxvxr8k" else live
+                incidents = [] if data is upcoming else [
+                    {"type":"Goal","time":67,"player":"Jogador A","side":"away"},
+                    {"type":"Yellow card","time":21,"player":"Jogador B","side":"home"},
+                ]
+                route.fulfill(headers=headers, json={"updated": now.isoformat(), "match": dict(data, incidents=incidents)})
+
+        self.context.route(base + "**", respond)
+        self.context.route("https://football-mania.com/widget?**",
+                           lambda route: route.fulfill(content_type="text/html",body="<p>Placares</p>"))
+        self.page.set_viewport_size({"width": 320, "height": 800})
+        self.page.goto(self.url + "radar-esporte.html")
+        expect(self.page.locator("#sports-live-matches")).to_contain_text("Ao vivo · 67′")
+        expect(self.page.locator("#sports-live-matches")).not_to_contain_text("Jogo desatualizado")
+        expect(self.page.locator("#sports-event-list li").first).to_contain_text("67′")
+        expect(self.page.locator("#sports-event-list li").first).to_contain_text("Gol · Jogador A")
+        expect(self.page.locator("#sports-agenda-matches")).to_contain_text("Palmeiras × Santos")
+        expect(self.page.locator("#sports-agenda-matches")).not_to_contain_text("Jogo antigo")
+        self.page.get_by_role("button",name="Ver detalhes: Palmeiras × Santos").press("Enter")
+        expect(self.page.locator("#sports-event-title")).to_be_focused()
+        expect(self.page.locator("#sports-event-info")).to_have_text("A partida ainda não começou.")
+        self.page.locator("#sports-team").select_option("gremio-rs")
+        expect(self.page.locator("#sports-agenda-info")).to_contain_text("calendário alternativo")
+        expect(self.page.get_by_role("link", name="Powered by SportScore")).to_be_visible()
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
 
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
