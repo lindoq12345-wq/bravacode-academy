@@ -44,6 +44,7 @@ function normalizeItem(item, now) {
     id: createHash('sha256').update(item.id).digest('hex').slice(0, 16), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
+    ...(typeof item.museInvite === 'string' && /^[A-Z0-9]{6}$/.test(item.museInvite) ? { museInvite: item.museInvite } : {}),
   };
 }
 

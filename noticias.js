@@ -134,6 +134,40 @@ function verifySources(entries) {
   }
   return list;
 }
+function inviteCard(code) {
+  if (typeof code !== 'string' || !/^[A-Z0-9]{6}$/.test(code)) return '';
+  const section = make('section', '', 'revista-convite');
+  const heading = make('h2', 'Código de convite do Muse');
+  heading.id = 'revista-convite-title';
+  section.setAttribute('aria-labelledby', heading.id);
+  const row = make('div', '', 'revista-convite-acoes');
+  const token = make('code', code);
+  const copy = make('button', 'Copiar código');
+  copy.type = 'button';
+  const status = make('p', '', 'revista-convite-status');
+  status.setAttribute('role', 'status');
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      status.textContent = 'Código copiado.';
+    } catch {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(token);
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Selecione ou copie o código manualmente.';
+    }
+  });
+  row.append(token, copy);
+  const open = make('a', 'Abrir o Muse');
+  open.href = 'https://muse.ai/join';
+  section.append(heading, row,
+    make('p', 'No Muse, entre em Configurações e escolha “Resgatar código do convite”. Na versão web, essa opção fica em Geral. O ícone de presente abre a área de convites.'),
+    make('p', 'Se a conta for elegível e o código ainda tiver usos, resgate em até 48 horas após criar a conta. A oferta prevê 1 bilhão de tokens para você e para quem fez a indicação.'),
+    open, status);
+  return section;
+}
 function route(focus = false) {
   const id = location.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1];
   const wasArticle = home.hidden;
@@ -166,7 +200,7 @@ function route(focus = false) {
   bindArticleShare(sharing, item);
   header.append(tags(item), title, meta(item), sharing);
   article.replaceChildren(back, header, make('h2', 'O que aconteceu'), make('p', item.summary),
-    make('h2', 'Por que importa'), make('p', item.importance), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
+    make('h2', 'Por que importa'), make('p', item.importance), ...(item.museInvite ? [inviteCard(item.museInvite)].filter(Boolean) : []), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
   document.title = item.title + ' · Radar BravaCode';
   if (focus) title.focus();
 }

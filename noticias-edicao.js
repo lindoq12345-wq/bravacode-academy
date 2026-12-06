@@ -378,4 +378,33 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "muse-estagio-emprego-linkedin-guia-dez2026",
+    "title": "Muse e LinkedIn: como usar a IA para procurar estágios e empregos",
+    "summary": "O Muse, agente de IA da Meta lançado no Brasil em 3 de dezembro, está disponível em português. A Meta diz que ele consegue pesquisar na web e organizar tarefas. Para quem busca estágio ou emprego, um uso prático é pedir que reúna vagas públicas do LinkedIn e de páginas de empresas, com links e requisitos. Quando o anúncio exigir login, envie ao agente apenas o trecho necessário para comparar. A Meta não anunciou uma integração oficial com o LinkedIn no lançamento brasileiro.",
+    "importance": "Um pedido para testar: “Procure estágios de desenvolvimento de software e vagas júnior em Goiânia ou remotas. Traga cinco anúncios ainda abertos, com link, requisitos e data. Não envie candidaturas.” Depois, confira as vagas no anúncio original e use o Muse para revisar o resumo do LinkedIn ou preparar versões do currículo sem inventar experiência. Para acompanhar novas vagas, ative também os alertas do próprio LinkedIn.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T08:59:00-03:00",
+    "breaking": false,
+    "featuredUntil": "2026-12-09T00:00:00-03:00",
+    "museInvite": "5NGMUB",
+    "sources": [
+      {
+        "name": "Meta Brasil: lançamento e capacidades do Muse",
+        "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+        "publishedAt": "2026-12-03"
+      },
+      {
+        "name": "Meta Brasil: integrações anunciadas",
+        "url": "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/",
+        "publishedAt": "2026-12-03"
+      },
+      {
+        "name": "ANTI/HYPE: funcionamento do convite",
+        "url": "https://antihype.com.br/c/ia/codigo-muse-convite-como-resgatar-1-bilhao-tokens/",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
 ];
