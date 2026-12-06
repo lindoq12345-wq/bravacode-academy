@@ -105,3 +105,11 @@
 .revista-convite a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .revista-convite :is(a,button):focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
 .revista-convite-status:empty{margin:0}
+
+/* Editorial presentation: byline and primary source stay visible with the headline. */
+.revista-artigo .revista-linha-fina { font-size:clamp(1.08rem,2.6vw,1.35rem);line-height:1.5;color:var(--muted);margin:.6rem 0 1rem; }
+.revista-artigo .revista-origem { margin:.9rem 0 0;padding:.65rem .8rem;background:var(--raised);border-radius:.6rem;color:var(--muted);font-size:.92rem;overflow-wrap:anywhere; }
+.revista-artigo .revista-link-origem { font-weight:700; }
+.revista-canais { margin:2.5rem 0 0;padding:1.05rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:1rem; }
+.revista-canais h2 { margin:0 0 .5rem;font-size:1.2rem; }
+.revista-canais a { display:inline-flex;align-items:center;gap:.35rem;min-height:44px;font-weight:700; }

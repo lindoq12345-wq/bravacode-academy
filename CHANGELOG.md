@@ -4,6 +4,12 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar: linha fina opcional, crédito da fonte principal junto ao título e seção de canais verificados.
+
+### Menu da Academy e do Radar
+
+- Dá cores distintas aos atalhos e leva a navegação da Academy ao Radar, mantendo Inglês e Vagas. Substitui o acesso legado da Brava TV pelo link direto da Rádio Brava.
+
 ### Interações por notícia no Radar
 
 - Adiciona **Curtir**, **Comentar** e **Compartilhar** abaixo de cada notícia no Radar, na lista e na matéria aberta. A curtida é única e reversível por conta confirmada e por notícia; os comentários ficam pendentes e só aparecem após aprovação.

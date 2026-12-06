@@ -1,5 +1,13 @@
 # Roteiro
 
+## Formato das notícias e canais
+
+- Manter títulos e resumos autorais, com fonte principal visível. Só mostrar o atalho de seguir no WhatsApp após verificar o endereço oficial do canal do Radar.
+
+## Menu compartilhado da Academy e do Radar
+
+- Manter os atalhos principais consistentes em ambos os cabeçalhos, com contraste nos temas, navegação por teclado e Rádio Brava como único link de mídia ao vivo.
+
 ## Interações da comunidade por notícia
 
 - Curtir, comentar e compartilhar abaixo de cada notícia do Radar, na lista e na matéria aberta, mantendo o conteúdo editorial, a navegação e o aviso do MEC. Curtir e comentar exigem conta confirmada; ler comentários aprovados e compartilhar não exigem login.

@@ -456,4 +456,32 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "gemini-tarefas-gratis-brasil-dez2026",
+    "title": "Gemini começa a liberar o modo Tarefas sem assinatura no Brasil",
+    "dek": "No app e na web, o recurso pode organizar informações e acompanhar tarefas em segundo plano. Veja como encontrar a opção.",
+    "summary": "A liberação do modo Tarefas sem assinatura no Brasil foi reportada por UOL e VC I.A. no início de dezembro. O recurso permite pedir ao Gemini que acompanhe informações ou organize atividades usando serviços conectados à conta, como o Gmail e a Agenda, conforme as permissões concedidas. A opção aparece no seletor da tela inicial, ao lado de Chat.",
+    "importance": "Um teste simples é pedir ao Gemini que reúna os compromissos da semana em uma lista, sem enviar mensagens nem alterar eventos. A ajuda do Google informa que o recurso exige conta pessoal, idade mínima de 18 anos e histórico ativado. A disponibilidade e os limites podem variar; confira o seletor na sua conta e revise as permissões antes de usar.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T12:12:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Google: ajuda consultada em 6 de dezembro",
+        "url": "https://support.google.com/gemini/answer/17094507?hl=pt-BR",
+        "publishedAt": "2026-12-06"
+      },
+      {
+        "name": "UOL Tilt: liberação no Brasil",
+        "url": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/02/tarefas-google-libera-ia-que-executa-acoes-pelo-usuario-no-brasil.ghtm",
+        "publishedAt": "2026-12-02"
+      },
+      {
+        "name": "VC I.A.: como encontrar a opção no Gemini",
+        "url": "https://vcia.abril.com.br/vida-pessoal/google-libera-modo-agentico-e-gratuito-do-gemini-para-usuarios-no-brasil/",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
 ];
