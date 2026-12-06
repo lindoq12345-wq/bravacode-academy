@@ -1,5 +1,9 @@
 # Roteiro
 
+## Navegação do Radar do Esporte
+
+- Validar que a nova rota, o tema e a conta ficam acessíveis sem rolagem lateral no desktop, e que o menu de celular continua funcionando.
+
 ## Formato das notícias e canais
 
 - Manter títulos e resumos autorais, com fonte principal visível. Só mostrar o atalho de seguir no WhatsApp após verificar o endereço oficial do canal do Radar.

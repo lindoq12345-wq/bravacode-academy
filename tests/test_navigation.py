@@ -103,6 +103,23 @@ class NavigationTest(unittest.TestCase):
                 popup.close()
                 expect(self.page).to_have_url(self.url)
 
+    def test_sports_route_keeps_home_menu_within_the_viewport(self):
+        for width in (320, 1152, 1153, 1345, 1440, 1537, 1920):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url)
+                if width <= 1152:
+                    self.page.locator("#nav-toggle").click()
+                nav = self.page.locator("#primary-nav")
+                sports = nav.get_by_role("link", name="Radar do Esporte", exact=True)
+                expect(sports).to_have_attribute("href", "./radar-esporte.html")
+                if width > 1152:
+                    for control in (sports, self.page.locator("#theme"), self.page.locator("#profile-menu summary")):
+                        expect(control).to_be_in_viewport(ratio=1)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                sports.click()
+                expect(self.page).to_have_url(self.url + "radar-esporte.html")
+
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))

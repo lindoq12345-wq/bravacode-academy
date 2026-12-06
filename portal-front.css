@@ -115,9 +115,14 @@
 .portal-edition .profile-dot::before{content:attr(data-letter)}
 .academy-header .nav-panel { display: contents; }
 
-@media (72rem < width <= 84rem) {
+/* Em desktop, novas rotas ou traduções não devem empurrar os controles para fora da tela. */
+@media (width > 72rem) {
+  .academy-header .primary-nav { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media (72rem < width <= 96rem) {
   .portal-edition .academy-header { column-gap: .5rem; padding-inline: .85rem; }
-  .academy-header .primary-nav { min-width: 0; flex-wrap: wrap; justify-content: flex-end; gap: 0 .25rem; }
+  .academy-header .primary-nav { gap: 0 .25rem; }
   .academy-header .primary-nav a { padding-inline: .4rem; }
 }
 
