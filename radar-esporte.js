@@ -9,6 +9,7 @@ const editorStatus = byId("editor-status");
 let db = null;
 let matches = [];
 let updates = [];
+let radios = [];
 let selectedMatchId = "";
 let publicChannel = null;
 let refreshTimer = null;
@@ -93,6 +94,22 @@ function renderTimeline() {
     </li>`).join("");
 }
 
+function renderRadios() {
+  const groups = [...matches]
+    .map((match) => ({ match, stations: radios.filter((radio) => radio.match_id === match.id) }))
+    .filter((group) => group.stations.length)
+    .sort((a, b) => ({ live: 0, scheduled: 1, finished: 2 }[a.match.status] ?? 3) - ({ live: 0, scheduled: 1, finished: 2 }[b.match.status] ?? 3));
+  byId("radio-empty").hidden = groups.length > 0;
+  byId("radio-list").innerHTML = groups.map(({ match, stations }) => `
+    <article class="sports-radio-group">
+      <div class="sports-radio-match"><span>${escapeHtml(match.sport)} · ${escapeHtml(match.competition)} · ${escapeHtml(statusText(match.status))}</span><strong>${escapeHtml(matchName(match))}</strong></div>
+      <div class="sports-radio-links">${stations.map((station) => `
+        <a class="sports-radio-card" href="${escapeHtml(station.broadcast_url)}" target="_blank" rel="noopener noreferrer">
+          <span class="sports-radio-icon" aria-hidden="true">◖))</span><span><strong>${escapeHtml(station.station_name)}</strong><small>Ouvir transmissão ↗</small></span>
+        </a>`).join("")}</div>
+    </article>`).join("");
+}
+
 function renderEditorMatchOptions() {
   const options = matches.map((match) => `<option value="${escapeHtml(match.id)}">${escapeHtml(matchName(match))} · ${escapeHtml(statusText(match.status))}</option>`).join("");
   document.querySelectorAll(".editor-match-select, #editor-match-select").forEach((select) => {
@@ -106,6 +123,7 @@ function render() {
   renderMatches();
   renderSchedule();
   renderTimeline();
+  renderRadios();
   renderEditorMatchOptions();
   updatedLabel.textContent = matches.length ? `Atualizado ${formatDate(new Date(), { year: undefined })}` : "";
 }
@@ -124,7 +142,7 @@ async function getClient() {
 
 async function refreshData({ quiet = false } = {}) {
   if (!db) await getClient();
-  const [matchesResult, updatesResult] = await Promise.all([
+  const [matchesResult, updatesResult, radiosResult] = await Promise.all([
     db.from("sports_matches")
       .select("id,sport,competition,home_team,away_team,home_score,away_score,starts_at,status,is_published,created_at,updated_at")
       .eq("is_published", true)
@@ -134,11 +152,17 @@ async function refreshData({ quiet = false } = {}) {
       .eq("is_published", true)
       .order("created_at", { ascending: false })
       .limit(120),
+    db.from("sports_match_radios")
+      .select("id,match_id,station_name,broadcast_url,is_published,created_at")
+      .eq("is_published", true)
+      .order("station_name", { ascending: true }),
   ]);
   if (matchesResult.error) throw matchesResult.error;
   if (updatesResult.error) throw updatesResult.error;
+  if (radiosResult.error) throw radiosResult.error;
   matches = matchesResult.data || [];
   updates = updatesResult.data || [];
+  radios = radiosResult.data || [];
   render();
   if (!quiet) connectionLabel.textContent = publicChannel ? "Conectado · recebendo atualizações ao vivo" : "Dados atualizados · conectando ao vivo";
 }
@@ -180,6 +204,7 @@ function listenToChanges() {
   publicChannel = db.channel("radar-esporte-public")
     .on("postgres_changes", { event: "*", schema: "public", table: "sports_matches" }, () => refreshData({ quiet: true }).catch(() => {}))
     .on("postgres_changes", { event: "*", schema: "public", table: "sports_live_updates" }, () => refreshData({ quiet: true }).catch(() => {}))
+    .on("postgres_changes", { event: "*", schema: "public", table: "sports_match_radios" }, () => refreshData({ quiet: true }).catch(() => {}))
     .subscribe((status) => {
       if (status === "SUBSCRIBED") connectionLabel.textContent = "Conectado · recebendo atualizações ao vivo";
       else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") connectionLabel.textContent = "Reconectando ao Radar ao vivo…";
@@ -243,6 +268,24 @@ async function handleLiveUpdateSubmit(event) {
   await refreshData({ quiet: true });
 }
 
+async function handleRadioSubmit(event) {
+  event.preventDefault();
+  if (!currentEditor) return;
+  const form = event.currentTarget;
+  const value = formValues(form);
+  if (!value.match_id) return showEditorMessage("Escolha o jogo da transmissão.", true);
+  const { error } = await db.from("sports_match_radios").insert({
+    match_id: value.match_id,
+    station_name: value.station_name.trim(),
+    broadcast_url: value.broadcast_url.trim(),
+    is_published: true,
+  });
+  if (error) return showEditorMessage(error.message || "Não foi possível publicar a rádio.", true);
+  form.reset();
+  showEditorMessage("Link da transmissão publicado.");
+  await refreshData({ quiet: true });
+}
+
 async function initializeEditor() {
   const client = await getClient();
   const { data, error } = await client.auth.getSession();
@@ -267,6 +310,7 @@ async function initializeEditor() {
   byId("match-form").addEventListener("submit", (event) => handleMatchSubmit(event).catch((error) => showEditorMessage(error.message, true)));
   byId("score-form").addEventListener("submit", (event) => handleScoreSubmit(event).catch((error) => showEditorMessage(error.message, true)));
   byId("live-update-form").addEventListener("submit", (event) => handleLiveUpdateSubmit(event).catch((error) => showEditorMessage(error.message, true)));
+  byId("radio-form").addEventListener("submit", (event) => handleRadioSubmit(event).catch((error) => showEditorMessage(error.message, true)));
 }
 
 byId("refresh-live").addEventListener("click", () => refreshData().catch((error) => { connectionLabel.textContent = error.message || "Não foi possível atualizar o placar."; }));
