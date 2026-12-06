@@ -96,3 +96,12 @@
 .brava-share-header a[data-social="linkedin"]{--social:#08668b}
 .brava-share-header a[data-social]:hover{box-shadow:0 0 0 2px var(--interaction-ink)}
 .brava-share-header button{background:var(--raised);border-color:var(--line)}
+
+.revista-convite{margin-block:1.6rem;padding:clamp(.9rem,4vw,1.5rem);border:1px solid #cf768a;border-inline-start:4px solid #b33753;border-radius:1rem;background:color-mix(in srgb,var(--surface) 88%,#e6728e)}
+.revista-artigo .revista-convite h2{margin:0 0 .65rem}
+.revista-convite-acoes{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.revista-convite code{display:inline-block;padding:.37em .56em;border-radius:.55rem;background:#7b2034;color:#fff1f3;font:800 clamp(1.2rem,6vw,1.65rem)/1.15 ui-monospace,monospace;letter-spacing:.12em;user-select:all}
+.revista-convite button{padding:.45rem .85rem;min-height:44px;border:1px solid currentColor;border-radius:.55rem;background:var(--surface);color:var(--text);font:700 .9rem/1.2 system-ui,sans-serif}
+.revista-convite a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.revista-convite :is(a,button):focus-visible{outline:3px solid var(--ciano);outline-offset:3px}
+.revista-convite-status:empty{margin:0}

@@ -70,3 +70,10 @@ test('destaque editorial temporário não vira última hora e não apaga links a
   assert.equal(expired.featured, false);
   assert.equal(expired.breaking, false);
 });
+
+test('só expõe convite do Muse com seis caracteres alfanuméricos e deixa demais notícias intactas', () => {
+  assert.equal(fetchNews({ now, items: [{ ...story, museInvite: 'ZX98RT' }] }).items[0].museInvite, 'ZX98RT');
+  for (const value of [undefined, 'ABCDEF0', 'ABC<>D', 'abc123', { code: 'ZX98RT' }]) {
+    assert.equal('museInvite' in fetchNews({ now, items: [{ ...story, museInvite: value }] }).items[0], false);
+  }
+});
