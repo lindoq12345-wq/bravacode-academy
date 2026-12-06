@@ -17,6 +17,13 @@
       "headers": [{ "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }]
     },
     {
+      "source": "/radar-esporte.html",
+      "headers": [
+        { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" },
+        { "key": "Content-Security-Policy", "value": "frame-src https://football-mania.com" }
+      ]
+    },
+    {
       "source": "/python-worker.js",
       "headers": [
         { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src https://cdn.jsdelivr.net" }
