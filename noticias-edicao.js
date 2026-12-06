@@ -407,4 +407,53 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "telemarketing-piso-2083-jornada-30h-pls447-dez2026",
+    "title": "Telemarketing: comissão do Senado aprova proposta de piso de R$ 2.083,91 e jornada de 30 horas",
+    "summary": "Em 2 de dezembro, a Comissão de Assuntos Sociais do Senado aprovou um novo texto para o projeto que regulamenta o telemarketing e o teleatendimento (PLS 447/2016). A proposta prevê um piso salarial nacional de R$ 2.083,91 por mês e jornada normal de seis horas diárias e 30 horas semanais. O texto abrange o atendimento presencial e remoto, por telefone e por canais digitais.",
+    "importance": "Ainda não é lei. O projeto está no Plenário do Senado e recebe emendas até 10 de dezembro. Para chat e mensagens, o texto limita a três os atendimentos simultâneos por operador. Também exige autorização do trabalhador e concordância do sindicato para usar registros de atendimento no treinamento de sistemas de IA.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T11:22:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Senado: o que diz a proposta",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/02/regulamentacao-da-profissao-de-operador-de-telemarketing-vai-a-plenario",
+        "publishedAt": "2026-12-02"
+      },
+      {
+        "name": "Senado Federal: tramitação do PLS 447/2016",
+        "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/127746",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-stockpilot-oficina-agentes-dica-estudo-2026",
+    "title": "Dica de estudo: oficina gratuita da Anthropic mostra como simplificar agentes de IA",
+    "summary": "Em uma sessão de cerca de 45 minutos do Code with Claude, Will Steuk, da Anthropic, mostra como reorganizar o StockPilot, um agente fictício de controle de estoque que ficou difícil de manter conforme ganhou funções. A oficina foi realizada em Londres em maio de 2026. A gravação oficial está disponível gratuitamente em inglês.",
+    "importance": "Nem toda tarefa precisa de outro agente. No exemplo, ferramentas executam ações, habilidades reúnem instruções para tarefas recorrentes e um subagente é usado quando faz sentido isolar uma tarefa. A equipe roda testes após cada mudança para identificar regressões. Dá para assistir sem executar o código; para rodar o exercício oficial, é necessária uma chave de API da Anthropic.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-06T11:21:59-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Claude: assista à gravação oficial no YouTube",
+        "url": "https://www.youtube.com/watch?v=mWvtOHlZM-I",
+        "publishedAt": "2026-05-22"
+      },
+      {
+        "name": "Code with Claude: página oficial da sessão",
+        "url": "https://claude.com/code-with-claude/session/ldn-ext-tool-skill-or-subagent-decomposing-an-agent-that-outgrew-its-prompt",
+        "publishedAt": "2026-05-20"
+      },
+      {
+        "name": "Anthropic: material do exercício StockPilot",
+        "url": "https://github.com/anthropics/cwc-workshops/blob/main/agent-decomposition/README.md",
+        "publishedAt": "2026-05-20"
+      }
+    ]
+  },
 ];
