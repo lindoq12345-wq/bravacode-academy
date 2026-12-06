@@ -42,11 +42,12 @@
       <div class="sports-hero-copy">
         <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>
         <h1 id="sports-title">O jogo acontece.<br><span>O Radar acompanha.</span></h1>
-        <p>Placar, agenda e cobertura minuto a minuto em um só lugar.</p>
+        <p>Placar, agenda, rádios com transmissão e cobertura minuto a minuto em um só lugar.</p>
         <div class="sports-hero-actions">
           <a class="sports-button sports-button-primary" href="#ao-vivo">Acompanhar ao vivo</a>
           <a class="sports-button sports-button-quiet" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp</a>
         </div>
+        <p class="sports-free-note">Sempre gratuito · contribuição voluntária opcional · <a href="./#apoio">Apoiar a BravaCode</a></p>
       </div>
       <div class="sports-radar-art" aria-hidden="true">
         <span class="radar-ring radar-ring-one"></span>
@@ -90,6 +91,15 @@
         <ol id="timeline-list" class="sports-timeline-list" aria-live="polite"></ol>
         <p id="timeline-empty" class="sports-empty" hidden>As atualizações do jogo aparecerão aqui.</p>
       </section>
+    </section>
+
+    <section id="radios" class="sports-section sports-radio-section" aria-labelledby="radio-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">OUÇA A NARRAÇÃO</p><h2 id="radio-title">Rádios da partida</h2></div>
+        <a class="sports-radio-directory" href="https://www.maisradios.com.br/futebol" target="_blank" rel="noopener noreferrer">Buscar jogos e rádios ↗</a>
+      </div>
+      <div id="radio-list" class="sports-radio-groups" aria-live="polite"></div>
+      <p id="radio-empty" class="sports-empty" hidden>Os links das emissoras aparecem aqui quando a equipe confirmar a transmissão. Você também pode procurar o jogo no catálogo externo.</p>
     </section>
 
     <section class="sports-whatsapp" aria-labelledby="sports-whatsapp-title">
@@ -145,12 +155,19 @@
             <label>Atualização<textarea name="body" rows="3" maxlength="500" required></textarea></label>
             <button class="sports-button sports-button-primary" type="submit">Publicar atualização</button>
           </form>
+          <form id="radio-form" class="sports-editor-form">
+            <h3>Adicionar rádio que transmite o jogo</h3>
+            <label>Jogo<select name="match_id" class="editor-match-select" required></select></label>
+            <label>Nome da rádio<input name="station_name" maxlength="100" placeholder="Rádio Gaúcha" required></label>
+            <label>Link oficial para ouvir a transmissão<input name="broadcast_url" type="url" maxlength="800" placeholder="https://..." pattern="https://.*" required></label>
+            <button class="sports-button sports-button-primary" type="submit">Publicar rádio</button>
+          </form>
         </div>
       </div>
     </details>
   </main>
 
-  <footer class="sports-footer"><span>Radar do Esporte · BravaCode Academy</span><a href="./noticias.html">Voltar ao Radar Brava</a></footer>
+  <footer class="sports-footer"><span>Radar do Esporte · BravaCode Academy · Acesso sempre gratuito, com doação voluntária opcional</span><a href="./#apoio">Apoiar voluntariamente</a><a href="./noticias.html">Voltar ao Radar Brava</a></footer>
 </body>
 </html>
 
