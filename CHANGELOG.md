@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Evita rolagem lateral no menu da Academy com o atalho Radar do Esporte, mantendo os controles acessíveis.
+
 - Radar: linha fina opcional, crédito da fonte principal junto ao título e seção de canais verificados.
 
 ### Menu da Academy e do Radar
