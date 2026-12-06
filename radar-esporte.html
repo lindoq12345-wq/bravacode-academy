@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071521">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
+  <link rel="stylesheet" href="./radar-esporte.css?v=1">
+  <script type="module" src="./radar-esporte.js?v=1"></script>
+  <title>Radar do Esporte ao Vivo | BravaCode</title>
+  <meta name="description" content="Placar, agenda e cobertura minuto a minuto no Radar do Esporte BravaCode.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/radar-esporte.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Radar BravaCode">
+  <meta property="og:title" content="Radar do Esporte ao Vivo | BravaCode">
+  <meta property="og:description" content="Acompanhe placares, agenda e cobertura minuto a minuto no Radar BravaCode.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/radar-esporte.html">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="radar-esporte-page">
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="sports-header">
+    <a class="sports-brand" href="./#inicio" aria-label="BravaCode Academy, início">
+      <span class="sports-brand-mark" aria-hidden="true">◉</span>
+      <span>RADAR <strong>BRAVACODE</strong></span>
+    </a>
+    <nav aria-label="Navegação do Radar">
+      <a href="./noticias.html">Radar Brava</a>
+      <a href="./radar-esporte.html" aria-current="page">Esportes</a>
+      <a href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
+      <a class="sports-editor-link" href="#editor">Equipe editorial</a>
+    </nav>
+  </header>
+
+  <main id="main" class="sports-shell" tabindex="-1">
+    <section class="sports-hero" aria-labelledby="sports-title">
+      <div class="sports-hero-copy">
+        <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>
+        <h1 id="sports-title">O jogo acontece.<br><span>O Radar acompanha.</span></h1>
+        <p>Placar, agenda e cobertura minuto a minuto em um só lugar.</p>
+        <div class="sports-hero-actions">
+          <a class="sports-button sports-button-primary" href="#ao-vivo">Acompanhar ao vivo</a>
+          <a class="sports-button sports-button-quiet" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp</a>
+        </div>
+      </div>
+      <div class="sports-radar-art" aria-hidden="true">
+        <span class="radar-ring radar-ring-one"></span>
+        <span class="radar-ring radar-ring-two"></span>
+        <span class="radar-ring radar-ring-three"></span>
+        <span class="radar-sweep"></span>
+        <span class="radar-center">R</span>
+      </div>
+    </section>
+
+    <div class="sports-connection" id="connection-status" role="status" aria-live="polite">
+      <span class="sports-connection-dot" aria-hidden="true"></span>
+      <span id="connection-label">Conectando ao placar ao vivo…</span>
+      <span id="updated-label" class="sports-updated-label"></span>
+      <button id="refresh-live" type="button" class="sports-refresh">Atualizar</button>
+    </div>
+
+    <section id="ao-vivo" class="sports-section" aria-labelledby="live-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">ACOMPANHAMENTO</p><h2 id="live-title">Placar e agenda</h2></div>
+        <span class="sports-section-note">Atualizações sincronizadas ao vivo</span>
+      </div>
+      <div id="live-matches" class="sports-match-grid" aria-live="polite"></div>
+      <p id="live-empty" class="sports-empty" hidden>Nenhum jogo ao vivo neste momento. Confira a agenda abaixo.</p>
+    </section>
+
+    <section class="sports-columns" aria-label="Agenda e cobertura">
+      <section class="sports-section sports-agenda" aria-labelledby="agenda-title">
+        <div class="sports-section-heading">
+          <div><p class="sports-eyebrow">PRÓXIMOS JOGOS</p><h2 id="agenda-title">Agenda</h2></div>
+        </div>
+        <div id="schedule-list" class="sports-schedule-list" aria-live="polite"></div>
+        <p id="schedule-empty" class="sports-empty" hidden>A agenda será publicada pela equipe do Radar.</p>
+      </section>
+
+      <section class="sports-section sports-timeline" aria-labelledby="timeline-title">
+        <div class="sports-section-heading">
+          <div><p class="sports-eyebrow">LANCE A LANCE</p><h2 id="timeline-title">Minuto a minuto</h2></div>
+        </div>
+        <p id="timeline-match-label" class="sports-timeline-match">Selecione um jogo ao vivo para acompanhar os lances.</p>
+        <ol id="timeline-list" class="sports-timeline-list" aria-live="polite"></ol>
+        <p id="timeline-empty" class="sports-empty" hidden>As atualizações do jogo aparecerão aqui.</p>
+      </section>
+    </section>
+
+    <section class="sports-whatsapp" aria-labelledby="sports-whatsapp-title">
+      <div><p class="sports-eyebrow">ATUALIZAÇÕES NO SEU CELULAR</p><h2 id="sports-whatsapp-title">Siga o canal da BravaCode no WhatsApp</h2><p>Receba as novidades do Radar e acompanhe a cobertura esportiva.</p></div>
+      <a class="sports-button sports-button-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Abrir canal do WhatsApp</a>
+    </section>
+
+    <details class="sports-editor" id="editor">
+      <summary>Equipe editorial</summary>
+      <div class="sports-editor-content">
+        <p class="sports-editor-intro">Acesso restrito à equipe do Radar. Placar e lances publicados aqui são sincronizados com quem está acompanhando esta página.</p>
+        <form id="editor-login" class="sports-editor-login">
+          <label for="editor-email">E-mail da conta BravaCode</label>
+          <input id="editor-email" name="email" type="email" autocomplete="username" required>
+          <label for="editor-password">Senha</label>
+          <input id="editor-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="sports-button sports-button-primary" type="submit">Entrar no painel</button>
+          <p id="editor-status" class="sports-editor-status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="editor-workspace" hidden>
+          <div class="sports-editor-toolbar"><p id="editor-welcome"></p><button id="editor-signout" class="sports-button sports-button-quiet" type="button">Sair</button></div>
+          <form id="match-form" class="sports-editor-form">
+            <h3>Publicar jogo na agenda</h3>
+            <div class="sports-form-grid">
+              <label>Esporte<input name="sport" maxlength="40" placeholder="Futebol" required></label>
+              <label>Competição<input name="competition" maxlength="120" placeholder="Campeonato" required></label>
+              <label>Mandante<input name="home_team" maxlength="80" required></label>
+              <label>Visitante<input name="away_team" maxlength="80" required></label>
+              <label>Data e hora<input name="starts_at" type="datetime-local" required></label>
+              <label>Status<select name="status"><option value="scheduled">Agendado</option><option value="live">Ao vivo</option><option value="finished">Encerrado</option></select></label>
+              <label>Placar mandante<input name="home_score" type="number" min="0" max="99" value="0" required></label>
+              <label>Placar visitante<input name="away_score" type="number" min="0" max="99" value="0" required></label>
+            </div>
+            <button class="sports-button sports-button-primary" type="submit">Salvar jogo</button>
+          </form>
+          <form id="score-form" class="sports-editor-form">
+            <h3>Atualizar placar</h3>
+            <label>Jogo<select name="match_id" id="editor-match-select" required></select></label>
+            <div class="sports-form-grid">
+              <label>Placar mandante<input name="home_score" type="number" min="0" max="99" required></label>
+              <label>Placar visitante<input name="away_score" type="number" min="0" max="99" required></label>
+              <label>Status<select name="status"><option value="scheduled">Agendado</option><option value="live">Ao vivo</option><option value="finished">Encerrado</option></select></label>
+            </div>
+            <button class="sports-button sports-button-primary" type="submit">Atualizar placar</button>
+          </form>
+          <form id="live-update-form" class="sports-editor-form">
+            <h3>Publicar lance</h3>
+            <label>Jogo<select name="match_id" class="editor-match-select" required></select></label>
+            <div class="sports-form-grid">
+              <label>Tempo ou etapa<input name="minute" maxlength="24" placeholder="12′ · 1º tempo" required></label>
+              <label>Tipo<select name="kind"><option value="commentary">Lance</option><option value="score">Gol / ponto</option><option value="card">Cartão</option><option value="substitution">Substituição</option><option value="status">Informação</option></select></label>
+            </div>
+            <label>Atualização<textarea name="body" rows="3" maxlength="500" required></textarea></label>
+            <button class="sports-button sports-button-primary" type="submit">Publicar atualização</button>
+          </form>
+        </div>
+      </div>
+    </details>
+  </main>
+
+  <footer class="sports-footer"><span>Radar do Esporte · BravaCode Academy</span><a href="./noticias.html">Voltar ao Radar Brava</a></footer>
+</body>
+</html>
+
