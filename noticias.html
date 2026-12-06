@@ -7,11 +7,12 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=muse-convite1">
+  <link rel="stylesheet" href="./noticias.css?v=radar-editorial1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
+  <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=muse-convite1"></script>
+  <script type="module" src="./noticias.js?v=radar-editorial1"></script>
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/noticias.html">
@@ -35,12 +36,23 @@
   <a class="skip" href="#main">Ir ao conteúdo</a>
   <header class="carreira-header revista-header">
     <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
-    <nav aria-label="Explore a BravaCode">
-      <a href="./#cursos">Cursos</a>
-      <a href="./ingles-entrevistas.html">Inglês</a>
-      <a href="./vagas-tech.html">Vagas</a>
-      <button id="revista-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="revista-tema-label">Escuro</span></button>
-    </nav>
+    <button id="nav-toggle" class="radar-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <span class="menu-glyph" aria-hidden="true"></span>Menu
+    </button>
+    <div class="radar-nav-panel">
+      <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Rádio Brava<span class="sr-only"> (abre em nova aba)</span></a>
+        <a data-nav-tone="radar" href="./noticias.html" aria-current="page">Radar Brava</a>
+        <a data-nav-tone="progress" href="./#progresso">Progresso</a>
+        <a data-nav-tone="support" href="./#apoio">Apoie via Pix</a>
+        <a data-nav-tone="career" href="./ingles-entrevistas.html">Inglês</a>
+        <a data-nav-tone="career" href="./vagas-tech.html">Vagas</a>
+        <a data-nav-tone="neutral" href="./?ajuda=1#inicio">Ajuda</a>
+        <a data-nav-tone="neutral" href="./?conta=1#inicio">Conta</a>
+      </nav>
+    </div>
+    <button id="revista-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="revista-tema-label">Escuro</span></button>
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
     <div id="revista-home">
@@ -82,6 +94,10 @@
       </section>
     </div>
     <article id="revista-artigo" class="revista-artigo" hidden></article>
+    <aside class="revista-canais" aria-labelledby="revista-canais-title">
+      <h2 id="revista-canais-title">Canais da BravaCode</h2>
+      <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvir Rádio Brava <span aria-hidden="true">↗</span></a>
+    </aside>
     <aside class="revista-fontes" aria-labelledby="revista-fontes-title">
       <h2 id="revista-fontes-title">Sobre as fontes</h2>
       <p>A BravaCode escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>

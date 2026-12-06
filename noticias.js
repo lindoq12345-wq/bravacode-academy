@@ -1,6 +1,9 @@
+import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
 import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=radar-cabecalho1';
 import { bindTheme } from './theme.js?v=2';
+
+bindNavigation(document, window);
 
 const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
@@ -197,8 +200,17 @@ function route(focus = false) {
   title.tabIndex = -1;
   const header = make('header', '', 'revista-artigo-cabecalho');
   const sharing = make('div', '', 'brava-community brava-share-header');
+  const source = make('a', item.sources[0].name, 'revista-link-origem');
+  source.href = item.sources[0].url;
+  const sourceRow = make('p', 'Fonte principal: ', 'revista-origem');
+  source.setAttribute('aria-label', 'Fonte principal: ' + item.sources[0].name);
+  sourceRow.append(source);
+  const dek = typeof item.dek === 'string' && item.dek.trim()
+    ? make('p', item.dek, 'revista-linha-fina') : null;
   bindArticleShare(sharing, item);
-  header.append(tags(item), title, meta(item), sharing);
+  header.append(tags(item), title);
+  if (dek) header.append(dek);
+  header.append(meta(item), sharing, sourceRow);
   article.replaceChildren(back, header, make('h2', 'O que aconteceu'), make('p', item.summary),
     make('h2', 'Por que importa'), make('p', item.importance), ...(item.museInvite ? [inviteCard(item.museInvite)].filter(Boolean) : []), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
   document.title = item.title + ' · Radar BravaCode';

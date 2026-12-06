@@ -36,14 +36,15 @@
   <link rel="stylesheet" href="portal-front.css?v=menu-radio1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
+  <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
   <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
   <noscript><style>
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-mundo1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=aprenda-mais1"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-editorial1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=radar-nav1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -53,11 +54,10 @@
       <span class="menu-glyph" aria-hidden="true"></span><span data-i18n="menu">Menu</span>
     </button>
     <div class="nav-panel">
-      <nav id="primary-nav" class="primary-nav" aria-label="Menu principal">
-        <a href="#cursos" data-route data-i18n="courses">Cursos</a>
-        <a href="https://radio-brava.vercel.app/brava-tv-online/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Brava TV<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Rádio Brava<span class="sr-only"> (abre em nova aba)</span></a>
-        <a href="./noticias.html" lang="pt-BR">Notícias</a><a href="#progresso" data-route data-i18n="progress">Progresso</a><a href="#apoio" data-route>Apoie via Pix</a>
+      <nav id="primary-nav" class="primary-nav brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="courses" href="#cursos" data-route data-i18n="courses">Cursos</a>
+        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Rádio Brava<span class="sr-only"> (abre em nova aba)</span></a>
+        <a data-nav-tone="radar" href="./noticias.html" lang="pt-BR">Radar Brava</a><a data-nav-tone="progress" href="#progresso" data-route data-i18n="progress">Progresso</a><a data-nav-tone="support" href="#apoio" data-route>Apoie via Pix</a>
         <button id="assistant-open" class="nav-help" data-i18n="help" type="button" aria-controls="assistant-panel" aria-expanded="false">Ajuda</button>
         <label class="sr-only" for="language" data-i18n="language">Idioma</label><select id="language" class="language-select" aria-label="Idioma"></select>
         <button id="install-app" class="install-button" type="button" data-i18n="install">Instalar</button>
@@ -142,7 +142,7 @@
       <h2 id="static-support-title">Apoie via Pix</h2><p>Todo o conteúdo é gratuito. Contribuir é opcional e não libera aulas ou certificados. Os dados de contribuição ficam na página interativa.</p>
     </section>
   </main>
-  <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span><a href="#cursos">Cursos</a> · <a href="./verificar.html">Verificar certificado</a> · <a href="#apoio">Apoio</a> · <a href="https://radio-brava.vercel.app/brava-tv-online/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Brava TV gratuita <span aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a></span><span lang="pt-BR">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span><a href="#cursos">Cursos</a> · <a href="./verificar.html">Verificar certificado</a> · <a href="#apoio">Apoio</a> · <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Rádio Brava <span aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a></span><span lang="pt-BR">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
 </body>
 </html>
 

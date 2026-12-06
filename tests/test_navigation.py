@@ -57,14 +57,14 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
-    def test_brava_tv_link_in_footer_is_keyboard_accessible(self):
-        target = "https://radio-brava.vercel.app/brava-tv-online/"
-        self.context.route(target, lambda route: route.fulfill(body="Brava TV"))
+    def test_radio_brava_link_in_footer_is_keyboard_accessible(self):
+        target = "https://radio-brava.vercel.app/"
+        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
         for width in (320, 1440):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
                 footer = self.page.get_by_role("contentinfo")
-                link = footer.get_by_role("link", name="Brava TV gratuita (abre em nova aba)")
+                link = footer.get_by_role("link", name="Rádio Brava (abre em nova aba)")
                 expect(link).to_be_visible()
                 expect(link).to_have_attribute("href", target)
                 expect(link).to_have_attribute("rel", "noopener noreferrer")
@@ -78,26 +78,7 @@ class NavigationTest(unittest.TestCase):
                 popup.close()
                 expect(self.page).to_have_url(self.url)
 
-    def test_brava_tv_opens_from_the_top_menu_without_scrolling(self):
-        target = "https://radio-brava.vercel.app/brava-tv-online/"
-        self.context.route(target, lambda route: route.fulfill(body="Brava TV"))
-        for width in (320, 390, 1153, 1440):
-            with self.subTest(width=width):
-                self.page.set_viewport_size({"width": width, "height": 844})
-                toggle = self.page.locator("#nav-toggle")
-                if width in (320, 390):
-                    toggle.click()
-                nav = self.page.get_by_role("navigation", name="Menu", exact=True)
-                link = nav.get_by_role("link", name="Brava TV (abre em nova aba)")
-                expect(link).to_be_in_viewport(ratio=1)
-                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                with self.page.expect_popup() as opened:
-                    link.click()
-                expect(opened.value).to_have_url(target)
-                opened.value.close()
-                expect(self.page).to_have_url(self.url)
-
-    def test_radio_brava_opens_from_the_top_menu_beside_brava_tv(self):
+    def test_radio_brava_is_the_only_live_media_link_on_the_home_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
         for width in (320, 390, 1153, 1281, 1440):
@@ -108,8 +89,8 @@ class NavigationTest(unittest.TestCase):
                     self.page.locator("#nav-toggle").click()
                 nav = self.page.locator("#primary-nav")
                 links = nav.get_by_role("link")
-                expect(links.nth(1)).to_have_accessible_name("Brava TV (abre em nova aba)")
-                link = links.nth(2)
+                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(0)
+                link = links.nth(1)
                 expect(link).to_have_accessible_name("Rádio Brava (abre em nova aba)")
                 expect(link).to_have_attribute("href", target)
                 expect(link).to_have_attribute("rel", "noopener noreferrer")
@@ -121,6 +102,54 @@ class NavigationTest(unittest.TestCase):
                 expect(popup).to_have_url(target)
                 popup.close()
                 expect(self.page).to_have_url(self.url)
+
+    def test_radar_has_color_coded_academy_menu(self):
+        target = "https://radio-brava.vercel.app/"
+        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
+        for width in (320, 390, 1024, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url + "noticias.html")
+                toggle = self.page.locator("#nav-toggle")
+                nav = self.page.get_by_role("navigation", name="Menu principal")
+                if width <= 1152:
+                    expect(toggle).to_be_visible()
+                    toggle.click()
+                expect(nav).to_be_visible()
+                for target_path in ("./#cursos", "./#progresso", "./#apoio",
+                                    "./ingles-entrevistas.html", "./vagas-tech.html"):
+                    expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
+                expect(nav.get_by_role("link", name="Radar Brava")).to_have_attribute("aria-current", "page")
+                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(0)
+                expect(self.page.locator("#revista-tema")).to_be_visible()
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                radio = nav.get_by_role("link", name="Rádio Brava (abre em nova aba)")
+                expect(radio).to_have_attribute("href", target)
+                with self.page.expect_popup() as opened:
+                    radio.click()
+                expect(opened.value).to_have_url(target)
+                opened.value.close()
+                if width <= 1152:
+                    toggle.click()
+                    self.page.keyboard.press("Escape")
+                    expect(toggle).to_be_focused()
+                    expect(nav).to_be_hidden()
+                    toggle.click()
+                nav.get_by_role("link", name="Progresso", exact=True).click()
+                expect(self.page).to_have_url(self.url + "#progresso")
+        self.page.goto(self.url + "noticias.html")
+        self.page.get_by_role("link", name="Ajuda", exact=True).click()
+        expect(self.page.locator("#assistant-panel")).to_be_visible()
+
+    def test_radar_menu_available_without_javascript(self):
+        context = self.browser.new_context(java_script_enabled=False,
+                                           viewport={"width": 320, "height": 844})
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.goto(self.url + "noticias.html")
+        nav = page.get_by_role("navigation", name="Menu principal")
+        expect(nav.get_by_role("link", name="Cursos")).to_be_visible()
+        expect(nav.get_by_role("link", name="Rádio Brava")).to_be_visible()
 
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
@@ -562,10 +591,12 @@ class NavigationTest(unittest.TestCase):
         self.assertIn("/noticias.html#noticia-", page.url)
         expect(page.get_by_role("heading", name="O que aconteceu")).to_be_visible()
         expect(page.get_by_role("heading", name="Por que importa")).to_be_visible()
-        expect(page.get_by_role("link", name=primary["name"])).to_have_attribute("href", primary["url"])
+        expect(page.get_by_role("link", name="Fonte principal: " + primary["name"], exact=True)).to_have_attribute("href", primary["url"])
+        expect(page.get_by_role("link", name=primary["name"], exact=True)).to_have_attribute("href", primary["url"])
         expect(page.get_by_role("link", name=second["name"])).to_have_attribute("href", second["url"])
         page.go_back()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+        page.locator("#nav-toggle").click()
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
 

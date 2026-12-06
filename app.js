@@ -1,6 +1,6 @@
 import { bindTheme } from './theme.js?v=2';
 import { bindFront, frontMarkup } from './portal-front.js?v=4';
-import { bindNavigation } from './navigation.js?v=menu-topo1';
+import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { aprendaMaisCourses, findAprendaMaisCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=4';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
@@ -70,6 +70,12 @@ function sendAssistantMessage(value){
  assistantInput.focus();
 }
 assistantOpen.addEventListener('click',()=>{assistantPanel.hidden=false;assistantOpen.setAttribute('aria-expanded','true');assistantInput.focus()});
+const helpUrl = new URL(location.href);
+if (helpUrl.searchParams.get('ajuda') === '1') {
+ helpUrl.searchParams.delete('ajuda');
+ history.replaceState(history.state, '', helpUrl);
+ assistantOpen.click();
+}
 assistantClose.addEventListener('click',()=>{assistantPanel.hidden=true;assistantOpen.setAttribute('aria-expanded','false');navigation.focusHelp()});
 assistantForm.addEventListener('submit',event=>{event.preventDefault();void sendAssistantMessage(assistantInput.value)});
 assistantInput.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();assistantForm.requestSubmit()}});

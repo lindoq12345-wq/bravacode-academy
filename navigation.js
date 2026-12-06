@@ -11,7 +11,7 @@ export function bindNavigation(doc, view) {
     toggle.setAttribute('aria-expanded', String(open));
     nav.hidden = compact.matches && !open;
     if (open) nav.scrollLeft = 0;
-    else installStatus.hidden = true;
+    else if (installStatus) installStatus.hidden = true;
   }
 
   function updateLayout() {
@@ -23,7 +23,7 @@ export function bindNavigation(doc, view) {
   }
 
   toggle.addEventListener('click', () => {
-    profile.open = false;
+    if (profile) profile.open = false;
     showMenu(nav.hidden);
   });
 
@@ -31,7 +31,7 @@ export function bindNavigation(doc, view) {
     if (toggle.contains(event.target)) return;
     if (nav.contains(event.target)) {
       const route = event.target.closest('a[href]');
-      if (!route && !help.contains(event.target)) return;
+      if (!route && !help?.contains(event.target)) return;
       if (route?.hasAttribute('data-route') && route.hash === view.location.hash) main.focus();
     }
     showMenu(false);
@@ -50,7 +50,7 @@ export function bindNavigation(doc, view) {
     if (compact.matches && !nav.hidden) {
       showMenu(false);
       toggle.focus();
-    } else if (profile.open && profile.contains(doc.activeElement)) {
+    } else if (profile?.open && profile.contains(doc.activeElement)) {
       profile.open = false;
       profile.querySelector('summary').focus();
     }
@@ -64,5 +64,5 @@ export function bindNavigation(doc, view) {
   compact.addEventListener('change', updateLayout);
   updateLayout();
   toggle.closest("header").dataset.navReady = "true";
-  return { focusHelp: () => (nav.hidden ? toggle : help).focus() };
+  return { focusHelp: () => (nav.hidden ? toggle : help ?? nav.querySelector("a")).focus() };
 }
