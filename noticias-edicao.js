@@ -288,4 +288,94 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "tse-eleicao-sete-municipios-6dez2026",
+    "title": "Sete municípios escolhem prefeitos e vices neste domingo",
+    "summary": "A Justiça Eleitoral marcou para 6 de dezembro eleições suplementares em Conchas e Sarutaiá (SP); Buritis, Grupiara e Santo Antônio do Rio Abaixo (MG); Nova Olinda do Maranhão (MA); e São Miguel do Gostoso (RN). A votação está prevista das 8h às 17h.",
+    "importance": "O pleito define quem completa os mandatos municipais em curso, que terminam em 31 de dezembro de 2028. O calendário do TSE permite consultar a situação de cada município.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T08:45:04-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TSE: informações sobre os pleitos",
+        "url": "https://www.tse.jus.br/comunicacao/noticias/2026/Dezembro/sete-municipios-do-sudeste-e-do-nordeste-terao-eleicoes-suplementares-neste-domingo-6",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "cbf-gremio-palmeiras-final-unica-2026",
+    "title": "Grêmio e Palmeiras disputam a primeira final em jogo único da Copa do Brasil",
+    "summary": "A CBF confirmou o duelo deste domingo, 6 de dezembro, às 16h de Brasília, no Mané Garrincha. A CBF também divulgou os preparativos no estádio para receber as duas torcidas.",
+    "importance": "Pela primeira vez no torneio, o campeão será definido em uma só partida, sem jogo de volta.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T08:45:03-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CBF: preparativos no estádio",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil-masculino/a/arena-elo-mane-garrincha-esta-pronta-para-receber-final-da-copa-do-brasil",
+        "publishedAt": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "mpsp-data-centers-recomendacoes-jan2027",
+    "title": "Ministério Público paulista prepara recomendações para novos data centers",
+    "summary": "O Grupo de Atuação Especial de Defesa do Meio Ambiente do Ministério Público de São Paulo espera concluir até o fim de janeiro o estudo que deve orientar recomendações sobre a instalação e a fiscalização dos centros de dados. A informação foi dada pelo promotor responsável à Agência Brasil em 5 de dezembro.",
+    "importance": "As recomendações ainda não foram publicadas. O trabalho busca esclarecer responsabilidades na fiscalização e avaliar impactos como ruído, consumo de recursos e perda de cobertura vegetal.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T08:45:02-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Brasil: entrevista e posição da Cetesb",
+        "url": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/mpsp-estabelece-recomendacoes-ambientais-para-data-centers-ate-janeiro",
+        "publishedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "youtube-musicas-ia-repasses-dez2026",
+    "title": "YouTube começa a excluir músicas feitas só por IA dos repasses de assinaturas",
+    "summary": "O YouTube anunciou em 4 de dezembro que começou a mudar os repasses de assinaturas para excluir faixas inteiramente geradas por IA. A plataforma também iniciou a oferta de uma ferramenta para identificar imitações da voz cantada de artistas participantes.",
+    "importance": "A mudança anunciada é nos repasses de assinaturas, não uma proibição geral dessas músicas. Se a ferramenta identificar uma imitação vocal, o artista participante pode decidir se pede a remoção.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-06T08:45:01-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Blog oficial do YouTube",
+        "url": "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "TechCrunch",
+        "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+        "publishedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "leilao-baterias-824-mw-4dez2026",
+    "title": "Segunda rodada de leilão de baterias contrata 824 MW de potência",
+    "summary": "O leilão de 4 de dezembro contratou 824,24 MW de potência em sistemas de armazenamento, segundo o Ministério de Minas e Energia. São 24 projetos em sete estados, com investimentos estimados em R$ 5,51 bilhões. Os números se referem à rodada de sexta-feira, não ao total da semana.",
+    "importance": "Os sistemas poderão guardar energia e devolvê-la à rede conforme orientação do Operador Nacional do Sistema Elétrico. A contratação é um passo para ajudar a atender os horários em que a demanda é maior.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-06T08:45:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério de Minas e Energia",
+        "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/dezembro-26/com-alta-competitividade-leilao-de-baterias-contrata-3-gw-e-garante-r-20-bilhoes-em-investimentos",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
 ];
