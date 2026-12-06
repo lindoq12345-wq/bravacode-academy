@@ -1,5 +1,9 @@
 # Roteiro
 
+## Placar automático do Radar do Esporte
+
+- Acompanhar o funcionamento do painel Football Mania em português, sem cadastro dos visitantes, e identificar na página a fonte, a cobertura e os links de alternativa. O banco anterior permanece intacto.
+
 ## Navegação do Radar do Esporte
 
 - Validar que a nova rota, o tema e a conta ficam acessíveis sem rolagem lateral no desktop, e que o menu de celular continua funcionando.

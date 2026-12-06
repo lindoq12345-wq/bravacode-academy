@@ -120,6 +120,46 @@ class NavigationTest(unittest.TestCase):
                 sports.click()
                 expect(self.page).to_have_url(self.url + "radar-esporte.html")
 
+    def test_automatic_sports_scores_replace_public_editor_without_losing_navigation(self):
+        provider = "https://football-mania.com/"
+        self.context.route(provider + "widget?**", lambda route: route.fulfill(
+            content_type="text/html; charset=utf-8", body="<h1>Placar de teste</h1>",
+        ))
+        for width in (320, 390, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                response = self.page.goto(self.url + "radar-esporte.html")
+                self.assertEqual(response.headers["cross-origin-embedder-policy"], "unsafe-none")
+                self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com")
+                intro = self.page.get_by_role("heading", name="Placares, agenda e resultados")
+                expect(intro).to_be_visible()
+                expect(self.page.get_by_text("Equipe editorial")).to_have_count(0)
+                expect(self.page.locator('input[type="password"]')).to_have_count(0)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                for name, key in (("Copa do Brasil", "BrazilCopadoBrasil"),
+                                  ("Brasileirão Série A", "BrazilSerieA"),
+                                  ("Brasileirão Série B", "BrazilSerieB")):
+                    target = self.page.get_by_text(name, exact=True)
+                    details = target.locator("..")
+                    if details.get_attribute("open") is None:
+                        target.press("Enter")
+                    iframe = details.locator("iframe")
+                    expect(iframe).to_have_attribute("referrerpolicy", "no-referrer")
+                    self.assertNotIn("allow-same-origin", iframe.get_attribute("sandbox"))
+                    uri = urlparse(iframe.get_attribute("src"))
+                    self.assertEqual((uri.scheme, uri.netloc, uri.path),
+                                     ("https", "football-mania.com", "/widget"))
+                    self.assertEqual(parse_qs(uri.query)["league"], [key])
+                    expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
+                    expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
+                        "href", provider + "pt-BR/fixtures/" + key)
+                for label, url in (("Abrir Rádio Brava", "https://radio-brava.vercel.app/"),
+                                   ("Abrir canal do WhatsApp", "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41")):
+                    expect(self.page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", url)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+        response = self.page.goto(self.url)
+        self.assertEqual(response.headers["cross-origin-embedder-policy"], "require-corp")
+
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
