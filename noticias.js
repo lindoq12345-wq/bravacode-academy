@@ -1,5 +1,5 @@
 import { articlePath } from './news-links.js';
-import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js';
+import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=cabecalho1';
 import { localizeRadarStory } from './radar-traducoes.js';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
@@ -8,6 +8,21 @@ import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=idiom
 import { bindTheme } from './theme.js?v=2';
 
 bindNavigation(document, window);
+
+const extraNav = document.getElementById('revista-menu-extra');
+const extraSummary = extraNav.querySelector('summary');
+document.addEventListener('click', event => {
+  if (!extraNav.contains(event.target) || event.target.closest('a[href]')) extraNav.open = false;
+});
+extraNav.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !extraNav.open) return;
+  event.stopPropagation();
+  extraNav.open = false;
+  extraSummary.focus();
+});
+document.addEventListener('focusin', event => {
+  if (!extraNav.contains(event.target)) extraNav.open = false;
+});
 
 const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
@@ -31,6 +46,7 @@ function carryLocale(path) {
 }
 function applyLocale() {
   document.documentElement.lang = locale;
+  $('revista-idioma-atual').textContent = ({ 'pt-BR': 'PT', en: 'EN', 'zh-CN': '中文', ru: 'РУ' })[locale];
   date = new Intl.DateTimeFormat(locale, { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' });
   time = new Intl.DateTimeFormat(locale, { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
   sourceDate = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'medium' });
@@ -377,6 +393,7 @@ if (worldFilter(incomingRegion) || Object.hasOwn(brazilRegions, incomingRegion) 
 const selector = $('revista-idioma');
 selector.value = locale;
 $('idiomas').hidden = false;
+$('revista-idiomas-ajuda').hidden = false;
 selector.addEventListener('change', () => {
   if (!saveRadarLocale(selector.value, browserStorage())) return;
   locale = selector.value;
