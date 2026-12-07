@@ -1,6 +1,31 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "goias-coopgo-financiamento-carros-eletricos-hibridos-dez2026",
+    "title": "Goiás amplia subsídio para carros de motoristas de app; veja a simulação",
+    "dek": "Crédito de até R$ 140 mil para cooperados da CoopGO. Veja como a carência muda a parcela e o que confirmar antes de contratar.",
+    "summary": "Goiás anunciou em 1º de dezembro que vai elevar de R$ 2,5 milhões para R$ 11,5 milhões o subsídio aos juros da linha Mobilidade Sustentável para carros elétricos e híbridos. A medida atende motoristas de aplicativo vinculados à CoopGO. O governo informou limite de R$ 140 mil por veículo e taxa mensal de 1,19% após o subsídio. O Sistema OCB/GO detalha que, na linha GoiásFomento, os 54 meses incluem seis de carência. O estado também anunciou R$ 3,7 milhões para apoiar operações de crédito para motocicletas, uma iniciativa separada.",
+    "importance": "Simulação pela tabela Price, sem IOF, tarifas ou seguros: financiar R$ 140 mil em 54 parcelas, sem carência, daria cerca de R$ 3.529 por mês (R$ 2.521 para R$ 100 mil). Se os juros forem incorporados à dívida durante seis meses de carência, seguidos de 48 parcelas, o valor estimado é de R$ 4.128 por mês. O cenário de R$ 3.789 por mês exigiria 54 parcelas depois da carência, somando 60 meses, acima do prazo informado para essa linha. Não é uma proposta de crédito: as fontes não detalham como a carência é cobrada. Confirme com a instituição financeira o cronograma de pagamentos, o sistema de amortização e o Custo Efetivo Total (CET). A contratação depende de análise de crédito.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-07T12:51:01-03:00",
+    "breaking": false,
+    "featuredUntil": "2026-12-09T12:51:01-03:00",
+    "sources": [
+      {
+        "name": "Agência Cora Coralina · Governo de Goiás",
+        "url": "https://agencia.go.gov.br/governo-amplia-subsidio-para-financiamento-de-veiculos-a-motoristas-de-aplicativos/",
+        "publishedAt": "2026-12-02"
+      },
+      {
+        "name": "Sistema OCB/GO · prazo e carência da linha GoiásFomento",
+        "url": "https://www.goiascooperativo.coop.br/governo-de-goias-propoe-ampliar-parceria-com-o-sistema-ocb-go-durante-entrega-de-230-veiculos-a-motoristas-de-cooperativa/",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
     "id": "cne-prevencao-violencias-escolares-07dez2026",
     "title": "CNE abre debate sobre prevenção da violência nas escolas",
     "summary": "O Conselho Nacional de Educação marcou para 7 de dezembro, das 9h às 12h, uma audiência híbrida sobre a proposta de diretrizes nacionais para a convivência escolar e a prevenção de violências. A sessão está prevista no plenário do CNE e pelo Teams.",
