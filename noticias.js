@@ -11,6 +11,7 @@ const status = $('revista-status'), filter = $('revista-filtro'), region = $('re
 const retry = $('revista-tentar'), theme = $('revista-tema');
 const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
 const geography = { brasil: 'Brasil', mundo: 'Mundo' };
+const brazilRegions = { norte: 'Norte', nordeste: 'Nordeste', 'centro-oeste': 'Centro-Oeste', sudeste: 'Sudeste', sul: 'Sul' };
 const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' });
 const time = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
 const sourceDate = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'medium' });
@@ -100,7 +101,8 @@ function tags(item) {
   const row = make('p', '', 'revista-etiquetas');
   if (item.breaking) row.append(make('strong', 'Última hora', 'revista-urgente'));
   else if (item.featured === true) row.append(make('strong', 'Destaque', 'revista-urgente'));
-  row.append(make('span', `${label[item.category]} · ${geography[item.region]}`, 'revista-category'));
+  const place = item.region === 'brasil' && Object.hasOwn(brazilRegions, item.brazilRegion) ? brazilRegions[item.brazilRegion] : geography[item.region];
+  row.append(make('span', `${label[item.category]} · ${place}`, 'revista-category'));
   return row;
 }
 function card(item) {
@@ -117,7 +119,14 @@ function card(item) {
 function render() {
   if (!loaded) return;
   const filtered = items.filter(item => (filter.value === 'all' || filter.value === item.category) &&
-    (region.value === 'all' || region.value === item.region));
+    (region.value === 'all' || region.value === item.region ||
+      (item.region === 'brasil' && Object.hasOwn(brazilRegions, region.value) && region.value === item.brazilRegion)));
+  const place = brazilRegions[region.value];
+  $('revista-feed-title').textContent = place ? 'Notícias do ' + place : 'Últimas notícias';
+  for (const a of document.querySelectorAll('[data-praca]')) {
+    if (a.dataset.praca === region.value) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
   forgetCommunities(list);
   list.replaceChildren(...filtered.slice(0, limit).map(card));
   more.hidden = filtered.length <= limit;
@@ -235,7 +244,7 @@ async function load() {
     failed = false;
     $('revista-filtros').hidden = false;
     render();
-    route(Boolean(location.hash));
+    route(location.hash.startsWith("#noticia-"));
   } catch {
     failed = true;
     home.hidden = false;
@@ -244,16 +253,27 @@ async function load() {
     retry.hidden = false;
   } finally { list.removeAttribute('aria-busy'); }
 }
-for (const control of [filter, region]) control.addEventListener('change', () => { limit = 9; render(); });
+filter.addEventListener('change', () => { limit = 9; render(); });
+region.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (region.value === 'all') url.searchParams.delete('regiao');
+  else url.searchParams.set('regiao', region.value);
+  history.replaceState(history.state, '', url);
+  limit = 9; render();
+});
 more.addEventListener('click', () => {
   const previous = list.children.length;
   limit += 9; render();
   list.children[previous]?.querySelector('a')?.focus();
 });
 retry.addEventListener('click', load);
-window.addEventListener('hashchange', () => route(true));
+window.addEventListener('hashchange', () => route(!location.hash || location.hash.startsWith('#noticia-')));
 $('revista-title').tabIndex = -1;
 const incomingUrl = new URL(location.href);
+const incomingTopic = incomingUrl.searchParams.get('tema');
+if (Object.hasOwn(label, incomingTopic)) filter.value = incomingTopic;
+const incomingRegion = incomingUrl.searchParams.get('regiao');
+if (Object.hasOwn(brazilRegions, incomingRegion) || Object.hasOwn(geography, incomingRegion)) region.value = incomingRegion;
 const incomingArticle = incomingUrl.searchParams.get('noticia');
 if (!incomingUrl.hash && /^[a-f0-9]{16}$/.test(incomingArticle ?? '')) {
   incomingUrl.searchParams.delete('noticia');

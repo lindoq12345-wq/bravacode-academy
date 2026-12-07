@@ -7,12 +7,12 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=radar-editorial1">
+  <link rel="stylesheet" href="./noticias.css?v=regioes1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=radar-editorial1"></script>
+  <script type="module" src="./noticias.js?v=regioes1"></script>
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/noticias.html">
@@ -68,6 +68,16 @@
         <span class="revista-arte" aria-hidden="true">[ + ]</span>
       </section>
       <section class="revista-feed" aria-labelledby="revista-feed-title">
+        <nav class="revista-pracas" aria-label="Notícias por região" id="regioes">
+          <p>Brasil por região</p>
+          <div>
+            <a href="./noticias.html?regiao=norte#regioes" data-praca="norte">Norte</a>
+            <a href="./noticias.html?regiao=nordeste#regioes" data-praca="nordeste">Nordeste</a>
+            <a href="./noticias.html?regiao=centro-oeste#regioes" data-praca="centro-oeste">Centro-Oeste</a>
+            <a href="./noticias.html?regiao=sudeste#regioes" data-praca="sudeste">Sudeste</a>
+            <a href="./noticias.html?regiao=sul#regioes" data-praca="sul">Sul</a>
+          </div>
+        </nav>
         <h2 id="revista-feed-title">Últimas notícias</h2>
         <div class="revista-filtros" id="revista-filtros" hidden>
           <label class="revista-filtro">Tema
@@ -85,6 +95,11 @@
               <option value="all">Todas as regiões</option>
               <option value="brasil">Brasil</option>
               <option value="mundo">Mundo</option>
+              <option value="norte">Norte</option>
+              <option value="nordeste">Nordeste</option>
+              <option value="centro-oeste">Centro-Oeste</option>
+              <option value="sudeste">Sudeste</option>
+              <option value="sul">Sul</option>
             </select>
           </label>
         </div>

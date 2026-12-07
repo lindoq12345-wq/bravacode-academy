@@ -22,7 +22,7 @@ const publicFiles = [
   // Browser modules, workers and public config defaults
   "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
   "assistant-faq.js", "brava-motion.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
-  "news-community.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
+  "news-community.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
   "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",

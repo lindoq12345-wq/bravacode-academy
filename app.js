@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup } from './portal-front.js?v=4';
+import { bindFront, frontMarkup } from './portal-front.js?v=regioes1';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { aprendaMaisCourses, findAprendaMaisCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=4';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
