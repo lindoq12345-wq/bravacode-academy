@@ -1,7 +1,7 @@
 import { bindTheme } from './theme.js?v=2';
 import { bindFront, frontMarkup } from './portal-front.js?v=regioes1';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
-import { aprendaMaisCourses, findAprendaMaisCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=4';
+import { aprendaMaisCourses, escolaVirtualCourses, findAprendaMaisCourses, findEscolaVirtualCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=gov1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
 import { courseTracks, courseLessons, pythonReading } from './courses.js?v=0.4.0-unidades1';
 import { architectureMarkup, architectureRoute, architectureTitle, bindArchitectureLab, isArchitectureLesson } from './ai-architecture.js?v=1';
@@ -151,25 +151,38 @@ function openCourseMarkup(course) {
  </section>`;
 }
 
-function aprendaMaisCourseMarkup(course) {
- const deadline = course.deadline.split('-').reverse().join('/');
+function externalCourseMarkup(course, platform) {
+ const deadline = course.deadline?.split('-').reverse().join('/');
  return `<section class="practice-workbench" lang="pt-BR" dir="ltr" aria-labelledby="course-${esc(course.id)}">
   <p class="eyebrow">${esc(course.provider)} · Curso externo gratuito</p>
   <h3 id="course-${esc(course.id)}">${esc(course.title)}</h3>
-  <p class="muted">${course.hours}h · Nível básico · Em português</p>
+  <p class="muted">${course.hours}h · On-line · Em português</p>
   <p>${esc(course.description)}</p>
-  <p>Conclua esta turma até <time datetime="${esc(course.deadline)}">${esc(deadline)}</time>.</p>
-  <p>Certificado gratuito emitido pela plataforma de origem se cumprir os critérios do curso. O prazo mínimo para obter o certificado é de ${course.minCertificateDays} dias após a inscrição.</p>
-  <a class="text-button" href="${esc(course.url)}" target="_blank" rel="noopener noreferrer">Ver ${esc(course.title)} no Aprenda Mais <span aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a>
+  ${course.requirements ? `<p>${esc(course.requirements)}</p>` : ''}
+  ${deadline ? `<p>Conclua esta turma até <time datetime="${esc(course.deadline)}">${esc(deadline)}</time>. O certificado pode ser emitido a partir de ${course.minCertificateDays} dias da inscrição, cumpridos os critérios do curso.</p>` : `<p>Prazo indicado para estudar: ${course.accessDays} dias após a inscrição. Certificado gratuito pela Enap após cumprir os critérios do curso.</p>`}
+  <a class="text-button" href="${esc(course.url)}" target="_blank" rel="noopener noreferrer">Ver ${esc(course.title)} no ${esc(platform)} <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
  </section>`;
 }
 
 function aprendaMaisMarkup(courses) {
  if (!courses.length) return '';
  return `<section lang="pt-BR" dir="ltr" aria-labelledby="aprenda-mais-title">
+  <p class="eyebrow">MEC · Rede Federal</p>
   <h2 id="aprenda-mais-title">Cursos gratuitos no Aprenda Mais</h2>
-  <p>A BravaCode indica estes cursos livres. Inscrição, aulas e certificado são tratados no site oficial. Curso livre não equivale a diploma reconhecido pelo MEC.</p>
-  <div class="catalog-pathways">${courses.map(aprendaMaisCourseMarkup).join('')}</div>
+  <p>Faça a inscrição e as aulas no Aprenda Mais. O certificado gratuito é da instituição ofertante. São cursos livres e não equivalem a diploma.</p>
+  <div class="catalog-pathways">${courses.map(course => externalCourseMarkup(course, 'Aprenda Mais')).join('')}</div>
+  <p><a href="https://aprendamais.mec.gov.br/course/index.php?categoryid=8">Ver catálogo do Aprenda Mais</a> · <a href="https://aprendamais.mec.gov.br/mod/page/view.php?id=100&amp;lang=pt_br">Como funciona o certificado</a></p>
+ </section>`;
+}
+
+function escolaVirtualMarkup(courses) {
+ if (!courses.length) return '';
+ return `<section lang="pt-BR" dir="ltr" aria-labelledby="escola-virtual-title">
+  <p class="eyebrow">Governo Federal · Enap</p>
+  <h2 id="escola-virtual-title">Cursos gratuitos na Escola Virtual.Gov</h2>
+  <p>Esta seleção reúne cursos abertos a qualquer pessoa. Inscrição, aulas e certificado gratuito ficam na Escola Virtual.Gov.</p>
+  <div class="catalog-pathways">${courses.map(course => externalCourseMarkup(course, 'portal Escola Virtual.Gov')).join('')}</div>
+  <p><a href="https://www.escolavirtual.gov.br/catalogo">Ver catálogo da Escola Virtual.Gov</a></p>
  </section>`;
 }
 
@@ -191,6 +204,8 @@ function catalogMarkup() {
    <p>${esc(tr('courseDescription'))}</p>
   </div>
   <div lang="pt-BR" dir="ltr">
+   ${aprendaMaisMarkup(aprendaMaisCourses)}
+   ${escolaVirtualMarkup(escolaVirtualCourses)}
    <ul class="catalog-facts" aria-label="Formação"><li><strong>480h</strong> planejadas</li><li><strong>${modules.length}</strong> módulos</li><li><strong>${allLessons.length}</strong> unidades de estudo</li></ul>
    <div class="catalog-pathways"><section class="practice-workbench" aria-labelledby="workshops-title">
     <h2 id="workshops-title">${workshopTitle}</h2>
@@ -202,7 +217,6 @@ function catalogMarkup() {
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
    <div class="catalog-pathways">${openCourses.map(openCourseMarkup).join('')}</div>
-   ${aprendaMaisMarkup(aprendaMaisCourses)}
    ${careerLinksMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
@@ -487,7 +501,7 @@ function renderLesson(lesson){
 }
 function searchMarkup(term){
  const t=term.trim().toLocaleLowerCase('pt-BR'),items=allLessons.map((lesson,index)=>({lesson,index})).filter(({lesson})=>(lesson.title+' '+lesson.intro+' '+lesson.practice).toLocaleLowerCase('pt-BR').includes(t));
- const courseCards = findOpenCourses(t).map(openCourseMarkup).join('') + aprendaMaisMarkup(findAprendaMaisCourses(t));
+ const courseCards = findOpenCourses(t).map(openCourseMarkup).join('') + aprendaMaisMarkup(findAprendaMaisCourses(t)) + escolaVirtualMarkup(findEscolaVirtualCourses(t));
  const showPath = (architectureTitle + ' trilha de arquitetura de IA LLMs RAG MCP agentes de IA matrícula').toLocaleLowerCase('pt-BR').includes(t);
  const workshopLink = matchesWorkshopSearch(t) ? `<p>Oficinas · <a href="#${workshopRoute}">${workshopTitle}</a></p>` : '';
  const pathLink = showPath ? `<p>Trilha de estudo · <a href="#${architectureRoute}">${architectureTitle}</a></p>` : '';
@@ -526,7 +540,7 @@ async function renderSupport(){
 let supportView=0;
 const pageDetails = {
   inicio: ['BravaCode Academy: programação e IA gratuitas','Trilhas gratuitas, laboratório Python no navegador e notícias do Brasil e do mundo. Aprenda no seu ritmo na BravaCode Academy.'],
-  cursos: ['Trilhas de cursos','Conheça as trilhas originais de lógica, Python, engenharia web, IA e automação.'],
+  cursos: ['Trilhas de cursos','Explore as trilhas originais da BravaCode e cursos com certificado gratuito do Aprenda Mais e da Escola Virtual.Gov.'],
   progresso: ['Meu progresso e certificados','Acompanhe unidades concluídas e emita seu comprovante local de curso livre.'],
   apoio: ['Apoie via Pix','A contribuição é voluntária. O conteúdo continua gratuito, com ou sem apoio.'],
   buscar: ['Busca no currículo','Encontre aulas e oficinas originais da BravaCode Academy.'],

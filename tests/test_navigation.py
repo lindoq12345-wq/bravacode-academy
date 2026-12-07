@@ -735,6 +735,22 @@ class NavigationTest(unittest.TestCase):
         self.page.set_viewport_size({"width": 320, "height": 844})
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
 
+    def test_official_catalogs_distinguish_mec_and_escola_virtual(self):
+        self.page.set_viewport_size({"width": 320, "height": 844})
+        self.page.goto(self.url + "#cursos")
+        mec = self.page.get_by_role("region", name="Cursos gratuitos no Aprenda Mais")
+        evg = self.page.get_by_role("region", name="Cursos gratuitos na Escola Virtual.Gov")
+        expect(mec.locator("h3")).to_have_count(6)
+        expect(evg.locator("h3")).to_have_count(4)
+        expect(mec.get_by_role("region", name="HTML5:", exact=False)).to_contain_text("ensino técnico ou graduação")
+        expect(evg.get_by_role("region", name="Aprendendo com Python")).to_contain_text("Certificado gratuito pela Enap")
+        expect(evg.get_by_role("link", name="Ver Aprendendo com Python", exact=False)).to_have_attribute(
+            "href", "https://www.escolavirtual.gov.br/cursos/aprendendo-com-python")
+        expect(evg.get_by_role("link", name="Ver catálogo da Escola Virtual.Gov")).to_be_visible()
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
+        self.page.goto(self.url + "#buscar?q=LGPD")
+        expect(self.page.get_by_role("region", name="Cursos gratuitos na Escola Virtual.Gov").locator("h3")).to_have_count(1)
+
     def test_search_and_offline_navigation(self):
         query = self.page.get_by_role("searchbox")
         query.fill("RAG")

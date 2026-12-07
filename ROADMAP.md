@@ -18,6 +18,10 @@
 
 - Validar que a nova rota, o tema e a conta ficam acessíveis sem rolagem lateral no desktop, e que o menu de celular continua funcionando.
 
+## Capacitação em plataformas públicas
+
+- Conferir turmas sucessoras do Aprenda Mais e manter os requisitos e links oficiais da seleção da Escola Virtual.Gov.
+
 ## Formato das notícias e canais
 
 - Ampliar a cobertura das cinco regiões com fatos verificáveis, preservando a classificação nacional e os links. A seção esportiva reaproveita a edição única.
