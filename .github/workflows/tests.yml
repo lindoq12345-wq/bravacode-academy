@@ -33,6 +33,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tests/requirements-ui.txt
       - run: python -m playwright install chromium --only-shell
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: timeout 150 python -u tests/test_navigation.py
         env:
