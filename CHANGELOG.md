@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Catálogo: amplia a seleção do Aprenda Mais (MEC) e adiciona cursos da Escola Virtual.Gov (Enap), com links oficiais e certificado gratuito mediante conclusão.
+
 - Radar: navegação pelas cinco regiões brasileiras com links compartilháveis e matérias regionais; o Radar do Esporte exibe a editoria de esportes sem alterar placares ou agenda.
 
 - Radar do Esporte: seção do Goianão 2027 com 21 jogos da primeira fase e filtros para Vila Nova, Atlético-GO e Goiás; textos em branco no fundo escuro e destaque para a Copa Intercontinental de 2026.
