@@ -34,7 +34,7 @@ createServer(async (request, response) => {
   response.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   const path = new URL(request.url, "http://127.0.0.1").pathname;
   response.setHeader("Cross-Origin-Embedder-Policy", ["/estudar.html", "/radar-esporte.html"].includes(path) ? "unsafe-none" : "require-corp");
-  if (path === "/radar-esporte.html") response.setHeader("Content-Security-Policy", "frame-src https://football-mania.com");
+  if (path === "/radar-esporte.html") response.setHeader("Content-Security-Policy", "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Cache-Control", "no-store");

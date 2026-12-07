@@ -55,3 +55,22 @@
 .sports-feed summary:focus-visible{outline:2px solid var(--sports-cyan);outline-offset:-4px}
 @media(max-width:800px){.sports-header{align-items:flex-start;flex-direction:column;gap:.35rem;padding-top:.8rem;padding-bottom:.4rem}.sports-header nav{justify-content:flex-start;gap:0 .8rem}.sports-hero{grid-template-columns:1fr;min-height:320px}.sports-radar-art{position:absolute;right:-5%;bottom:-28%;width:240px;opacity:.36}.sports-whatsapp{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.sports-shell{width:calc(100% - 1.1rem)}.sports-hero{padding:1.3rem}.sports-hero h1{font-size:clamp(2.3rem,11vw,3.4rem)}.sports-section-heading{align-items:flex-start;flex-direction:column;gap:.25rem}.sports-footer{align-items:flex-start;flex-direction:column}.sports-button-whatsapp{white-space:normal}}
+
+.sports-centre{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1.65rem}
+.sports-live-panel{padding:clamp(.95rem,3vw,1.4rem);border:1px solid var(--sports-line);border-radius:18px;background:var(--sports-panel);scroll-margin-top:1rem}
+.sports-centre #agenda,.sports-live-credit{grid-column:1/-1}
+.sports-game-list,.sports-event-list{display:grid;gap:.55rem;padding:0;margin:0;list-style:none}
+#sports-agenda-matches{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.sports-live-card{display:grid;justify-items:start;gap:.35rem;min-width:0;padding:.8rem;border:1px solid var(--sports-line);border-radius:12px;background:var(--sports-bg);overflow-wrap:anywhere}
+.sports-match-meta{margin:0;color:var(--sports-muted);font-size:.84rem}
+.sports-live-score{margin:0;color:var(--sports-cyan);font-size:1.35rem;font-weight:800}
+.sports-live-card .sports-button{min-height:44px;padding:.4rem .8rem;font-size:.86rem}
+.sports-event-match{font-weight:700;overflow-wrap:anywhere}
+.sports-event-list{max-height:28rem;overflow:auto}
+.sports-event{display:grid;grid-template-columns:minmax(3.25rem,auto) minmax(0,1fr);gap:.55rem;padding:.55rem 0;border-top:1px solid var(--sports-line);overflow-wrap:anywhere}
+.sports-event-minute{color:var(--sports-cyan);font-weight:750}
+.sports-team-label{display:block;margin-bottom:.45rem;font-weight:700}
+.sports-team-filter{min-height:44px;max-width:100%;padding:.35rem .65rem;border:1px solid var(--sports-line);border-radius:10px;background:var(--sports-bg);color:var(--sports-text);font:inherit}
+.sports-live-panel a{color:var(--sports-cyan)}
+.sports-live-credit{padding:0}
+@media(max-width:720px){.sports-centre{grid-template-columns:minmax(0,1fr)}}

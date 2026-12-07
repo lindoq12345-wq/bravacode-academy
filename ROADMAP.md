@@ -2,6 +2,8 @@
 
 ## Placar automático do Radar do Esporte
 
+- A agenda por clube e o minuto a minuto usam SportScore com crédito visível. Mostrar explicitamente faltas de cobertura, e preservar os placares por campeonato como alternativa.
+
 - Acompanhar o funcionamento do painel Football Mania em português, sem cadastro dos visitantes, e identificar na página a fonte, a cobertura e os links de alternativa. O banco anterior permanece intacto.
 
 ## Navegação do Radar do Esporte
