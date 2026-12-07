@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- Preservar contraste nos dois Radares e manter a imagem de radar funcional sem depender de serviços externos.
+
 - Manter Radar Brava e Radar do Esporte em primeiro plano. Preservar os cursos e o laboratório como recursos da Academy.
 
 ## Goianão

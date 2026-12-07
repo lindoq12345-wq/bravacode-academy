@@ -18,11 +18,11 @@ const publicFiles = [
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "portal-art.svg", "portal-art-light.svg", "bravacode-social.png",
   "brava-cinema.css", "brava-nav.css", "brava-orbit.svg", "carreira.css", "course-catalog.css", "noticias.css", "portal-front.css",
-  "python-lab.css", "radar-esporte.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
+  "python-lab.css", "radar-banner.css", "radar-esporte.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
   // Browser modules, workers and public config defaults
   "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
   "assistant-faq.js", "brava-motion.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
-  "news-community.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
+  "news-community.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-esporte-tema.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
   "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",

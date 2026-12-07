@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
   <link rel="stylesheet" href="./carreira.css?v=1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
-  <link rel="stylesheet" href="./radar-esporte.css?v=noticias1">
+  <link rel="stylesheet" href="./radar-esporte.css?v=temas1">
+  <link rel="stylesheet" href="./theme-switch.css?v=1">
+  <link rel="stylesheet" href="./radar-banner.css?v=1">
+  <script type="module" src="./radar-esporte-tema.js?v=1"></script>
   <script type="module" src="./radar-campeonatos.js?v=2"></script>
   <script type="module" src="./radar-esporte-noticias.js?v=1"></script>
   <title>Radar do Esporte ao Vivo | BravaCode</title>
@@ -30,10 +33,11 @@
       <span class="sports-brand-mark" aria-hidden="true">◉</span>
       <span>RADAR <strong>BRAVACODE</strong></span>
     </a>
+    <button id="sports-theme" class="theme-button theme-switch sports-theme" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span class="sports-theme-label">Escuro</span></button>
     <nav aria-label="Navegação do Radar">
       <a href="./noticias.html">Radar Brava</a>
       <a href="./radar-esporte.html" aria-current="page">Esportes</a>
-      <a href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
+      <a class="radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
       <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Rádio Brava</a>
     </nav>
   </header>
@@ -44,6 +48,9 @@
         <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>
         <h1 id="sports-title">O jogo acontece.<br><span>O Radar acompanha.</span></h1>
         <p>Acompanhe jogos e resultados do futebol brasileiro. Os placares são atualizados automaticamente, sem depender de publicação manual.</p>
+      </div>
+      <div class="sports-banner-radar radar-display" aria-hidden="true"><div class="radar-dial"></div><div class="radar-badge">BRAVA / ESPORTE</div></div>
+      <div class="sports-hero-links">
         <div class="sports-hero-actions">
           <a class="sports-button sports-button-primary" href="#agora">Ao vivo</a>
           <a class="sports-button sports-button-quiet" href="#noticias-esporte">Notícias</a>
@@ -52,16 +59,9 @@
           <a class="sports-button sports-button-quiet" href="#agenda">Agenda de jogos</a>
           <a class="sports-button sports-button-quiet" href="#classificacao">Tabelas de pontos</a>
           <a class="sports-button sports-button-quiet" href="#lance-a-lance">Minuto a minuto</a>
-          <a class="sports-button sports-button-quiet" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp</a>
+          <a class="sports-button sports-button-whatsapp radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp</a>
         </div>
         <p class="sports-free-note">Sempre gratuito · contribuição voluntária opcional · <a href="./#apoio">Apoiar a BravaCode</a></p>
-      </div>
-      <div class="sports-radar-art" aria-hidden="true">
-        <span class="radar-ring radar-ring-one"></span>
-        <span class="radar-ring radar-ring-two"></span>
-        <span class="radar-ring radar-ring-three"></span>
-        <span class="radar-sweep"></span>
-        <span class="radar-center">R</span>
       </div>
     </section>
 
@@ -246,7 +246,7 @@
 
     <section class="sports-whatsapp" aria-labelledby="sports-whatsapp-title">
       <div><p class="sports-eyebrow">ATUALIZAÇÕES NO SEU CELULAR</p><h2 id="sports-whatsapp-title">Siga o canal da BravaCode no WhatsApp</h2><p>Receba as novidades do Radar e acompanhe a cobertura esportiva.</p></div>
-      <a class="sports-button sports-button-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Abrir canal do WhatsApp</a>
+      <a class="sports-button sports-button-whatsapp radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Abrir canal do WhatsApp</a>
     </section>
 
   </main>

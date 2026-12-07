@@ -32,19 +32,19 @@
   <link rel="stylesheet" href="visual-refresh.css?v=0.4.1-nav1">
   <link rel="stylesheet" href="course-catalog.css?v=oficinas-ia1">
   <link rel="stylesheet" href="python-lab.css?v=0.4.0-pratica4">
-  <link rel="preload" as="image" href="./brava-orbit.svg?v=reel1" fetchpriority="high">
   <link rel="stylesheet" href="portal-front.css?v=menu-esporte1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
+  <link rel="stylesheet" href="./radar-banner.css?v=1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
   <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
   <noscript><style>
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-foco1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=radar-foco1"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-banner1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=radar-banner1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -99,7 +99,7 @@
           <h1 id="portal-title">Notícias do Brasil e do mundo</h1>
           <p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p>
         </div>
-        <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
+        <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a><a class="portal-archive radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a></div>
       </div>
       <fieldset class="portal-topics" id="portal-topics" hidden>
         <legend class="sr-only">Filtrar manchetes por tema</legend>
@@ -111,7 +111,7 @@
       <div id="portal-content">
         <div class="portal-stage">
           <article class="portal-hero">
-            <span class="portal-illustration" aria-hidden="true">BRAVA / RADAR</span>
+            <div class="portal-illustration radar-display" aria-hidden="true"><div class="radar-dial"></div><div class="radar-badge">BRAVA / RADAR</div></div>
             <div class="portal-hero-copy">
               <p class="portal-kicker">Radar BravaCode</p>
               <h2>Notícias e esportes em um só lugar</h2>

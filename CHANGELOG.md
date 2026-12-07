@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Ilustração com varredura de radar na capa e nos esportes; atalho verde para o WhatsApp e temas claro e escuro nos esportes.
+
 - A capa prioriza Radar Brava e Radar do Esporte, mantendo o catálogo e o laboratório acessíveis.
 
 - Catálogo: amplia a seleção do Aprenda Mais (MEC) e adiciona cursos da Escola Virtual.Gov (Enap), com links oficiais e certificado gratuito mediante conclusão.

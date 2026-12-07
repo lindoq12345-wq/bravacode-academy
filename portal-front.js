@@ -18,7 +18,7 @@ export function frontMarkup() {
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
       <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p></div>
-      <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
+      <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a><a class="portal-archive radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a></div>
     </div>
     <fieldset class="portal-topics portal-topics-pending" id="portal-topics" disabled>
       <legend class="sr-only">Filtrar manchetes por tema</legend>
@@ -26,7 +26,7 @@ export function frontMarkup() {
     </fieldset>
     <div id="portal-content" aria-busy="true">
       <div class="portal-stage portal-initial" aria-hidden="true">
-        <div class="portal-hero"><span class="portal-illustration"></span><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
+        <div class="portal-hero"><div class="portal-illustration radar-display"><div class="radar-dial"></div></div><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
       </div>
     </div>
     <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição da BravaCode…</p>
@@ -57,9 +57,9 @@ function story(item, lead = false) {
   const container = el('article', lead ? 'portal-hero' : 'portal-story');
   container.dataset.topic = item.category;
   if (lead) {
-    const art = el('div', 'portal-illustration');
+    const art = el('div', 'portal-illustration radar-display');
     art.setAttribute('aria-hidden', 'true');
-    art.append(el('span', '', 'BRAVA / RADAR'));
+    art.append(el('div', 'radar-dial'), el('div', 'radar-badge', 'BRAVA / RADAR'));
     container.append(art);
   }
   const copy = el('div', lead ? 'portal-hero-copy' : 'portal-story-copy');
