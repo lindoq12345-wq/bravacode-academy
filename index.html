@@ -43,8 +43,8 @@
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=menu-esporte1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=cursos-gov1"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-foco1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=radar-foco1"></script>
 </head>
 <body class="portal-edition">
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
@@ -97,9 +97,9 @@
       <div class="portal-masthead">
         <div>
           <h1 id="portal-title">Notícias do Brasil e do mundo</h1>
-          <p>Entenda o que está mudando na tecnologia e encontre recursos gratuitos para avançar nos estudos e na carreira.</p>
+          <p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p>
         </div>
-        <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
+        <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
       </div>
       <fieldset class="portal-topics" id="portal-topics" hidden>
         <legend class="sr-only">Filtrar manchetes por tema</legend>
@@ -113,9 +113,9 @@
           <article class="portal-hero">
             <span class="portal-illustration" aria-hidden="true">BRAVA / RADAR</span>
             <div class="portal-hero-copy">
-              <p class="portal-kicker">Tecnologia na prática</p>
-              <h2>Da notícia ao próximo projeto</h2>
-              <p>Use as notícias para explorar ideias e os cursos gratuitos para colocá-las em prática.</p>
+              <p class="portal-kicker">Radar BravaCode</p>
+              <h2>Notícias e esportes em um só lugar</h2>
+              <p>Escolha um dos Radares para acompanhar as manchetes ou consultar os jogos.</p>
 
             </div>
           </article>
@@ -123,6 +123,7 @@
       </div>
       <p id="portal-status" class="portal-status" role="status" aria-live="polite"></p>
       <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
+      <p class="portal-status"><a href="#cursos">Ver catálogo de cursos</a></p>
     </section>
     <section class="catalog" id="cursos" aria-labelledby="static-course-title">
       <header><h2 id="static-course-title">Cursos e guias gratuitos</h2><p>Escolha um tema para começar. Os guias e a trilha de inglês podem ser lidos sem JavaScript.</p></header>

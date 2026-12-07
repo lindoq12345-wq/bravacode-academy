@@ -1,5 +1,9 @@
 # Roteiro
 
+## Prioridade editorial
+
+- Manter Radar Brava e Radar do Esporte em primeiro plano. Preservar os cursos e o laboratório como recursos da Academy.
+
 ## Goianão
 
 - Conferir a tabela oficial da FGF quando datas e horários das sete primeiras rodadas forem detalhados.

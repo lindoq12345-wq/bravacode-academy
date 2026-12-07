@@ -17,8 +17,8 @@ export function frontMarkup() {
   return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
-      <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Política, economia, esportes, tecnologia e IA. Leia a apuração da BravaCode e explore os cursos gratuitos.</p></div>
-      <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
+      <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p></div>
+      <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
     </div>
     <fieldset class="portal-topics portal-topics-pending" id="portal-topics" disabled>
       <legend class="sr-only">Filtrar manchetes por tema</legend>
@@ -31,6 +31,7 @@ export function frontMarkup() {
     </div>
     <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição da BravaCode…</p>
     <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
+    <p class="portal-status"><a href="#cursos">Ver catálogo de cursos</a></p>
   </section>`;
 }
 function el(tag, className, value) {
