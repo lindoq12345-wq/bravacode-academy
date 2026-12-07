@@ -393,6 +393,40 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#revista-artigo .revista-idioma-original")).to_have_text("Available in Portuguese only.")
         expect(self.page.locator("#revista-artigo").get_by_role("heading", name="What happened")).to_be_visible()
 
+    def test_radar_article_header_keeps_language_and_theme_visible(self):
+        direct = self.url + "noticia-edc5bb977e74e241.html"
+        for width in (320, 390, 1024, 1153, 1280, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 820})
+                self.page.goto(direct)
+                header = self.page.locator(".revista-header")
+                selector = header.locator("#revista-idioma")
+                expect(selector).to_be_visible()
+                expect(header.locator("#revista-tema")).to_be_visible()
+                expect(self.page.locator("main #revista-idioma")).to_have_count(0)
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                self.assertAlmostEqual(selector.bounding_box()["y"], header.locator("#revista-tema").bounding_box()["y"], delta=4)
+                selector.focus()
+                selector.select_option("ru")
+                expect(header.locator("#revista-idioma-atual")).to_have_text("РУ")
+                expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "pt-BR")
+                expect(self.page.locator("#revista-artigo .revista-idioma-original")).to_be_visible()
+                selector.select_option("pt-BR")
+                toggle = header.locator("#nav-toggle")
+                if width <= 1152:
+                    toggle.click()
+                summary = header.locator("#revista-menu-extra summary")
+                summary.focus()
+                self.page.keyboard.press("Enter")
+                expect(header.get_by_role("link", name="Conta")).to_be_visible()
+                self.page.keyboard.press("Escape")
+                expect(summary).to_be_focused()
+                expect(header.get_by_role("link", name="Conta")).to_have_count(0)
+                if width <= 1152:
+                    self.page.keyboard.press("Escape")
+                    expect(toggle).to_be_focused()
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+
     def test_radar_sports_news_keeps_scores_and_filters_the_feed(self):
         items = [
             {"id": "aaaaaaaaaaaaaaaa", "category": "ia", "title": "Fora do esporte",
@@ -424,6 +458,7 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_visible()
                     toggle.click()
                 expect(nav).to_be_visible()
+                nav.locator("#revista-menu-extra summary").click()
                 for target_path in ("./#cursos", "./#progresso", "./#apoio",
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
@@ -443,9 +478,12 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_focused()
                     expect(nav).to_be_hidden()
                     toggle.click()
+                if not nav.locator("#revista-menu-extra").evaluate("(el) => el.open"):
+                    nav.locator("#revista-menu-extra summary").click()
                 nav.get_by_role("link", name="Progresso", exact=True).click()
                 expect(self.page).to_have_url(self.url + "#progresso")
         self.page.goto(self.url + "noticias.html")
+        self.page.locator("#revista-menu-extra summary").click()
         self.page.get_by_role("link", name="Ajuda", exact=True).click()
         expect(self.page.locator("#assistant-panel")).to_be_visible()
 
@@ -949,6 +987,7 @@ class NavigationTest(unittest.TestCase):
         page.go_back()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
         page.locator("#nav-toggle").click()
+        page.locator("#revista-menu-extra summary").click()
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
 

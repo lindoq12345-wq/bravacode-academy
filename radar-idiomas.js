@@ -26,6 +26,7 @@ const rows = {
   browserHelp: ['Se o seu navegador oferecer “Traduzir página”, você pode ativar a tradução automática por lá. O navegador pode usar seu próprio serviço de tradução.', 'If your browser offers “Translate page”, you can turn on machine translation there. Your browser may use its own translation service.', '如果浏览器提供“翻译网页”功能，可以在浏览器中开启自动翻译。浏览器可能使用自己的翻译服务。', 'Если в браузере есть функция «Перевести страницу», её можно включить для машинного перевода. Браузер может использовать собственный сервис перевода.'],
   untranslated: ['Disponível apenas em português.', 'Available in Portuguese only.', '仅提供葡萄牙语原文。', 'Доступно только на португальском.'],
   skip: ['Ir ao conteúdo', 'Skip to content', '跳至正文', 'К основному содержанию'],
+  moreNav: ['Mais', 'More', '更多', 'Ещё'],
   menuButton: ['Menu', 'Menu', '菜单', 'Меню'],
   newTab: [' (abre em nova aba)', ' (opens in a new tab)', '（在新标签页打开）', ' (откроется в новой вкладке)'],
   brand: ['BravaCode Academy, início', 'BravaCode Academy, home', 'BravaCode Academy，首页', 'BravaCode Academy, главная'],

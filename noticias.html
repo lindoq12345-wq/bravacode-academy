@@ -7,12 +7,12 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=idiomas1">
+  <link rel="stylesheet" href="./noticias.css?v=cabecalho1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=idiomas1"></script>
+  <script type="module" src="./noticias.js?v=cabecalho1"></script>
   <!-- inicio: previa social -->
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
@@ -44,32 +44,39 @@
     </button>
     <div class="radar-nav-panel">
       <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
-        <a data-nav-tone="courses" href="./#cursos" data-radar-text="cursos">Cursos</a>
-        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="radio">Rádio Brava</span><span class="sr-only" data-radar-text="newTab"> (abre em nova aba)</span></a>
         <a data-nav-tone="radar" href="./noticias.html" aria-current="page">Radar Brava</a>
         <a data-nav-tone="radar" href="./radar-esporte.html" data-radar-text="sport">Radar do Esporte</a>
-        <a data-nav-tone="progress" href="./#progresso" data-radar-text="progress">Progresso</a>
-        <a data-nav-tone="support" href="./#apoio" data-radar-text="pix">Apoie via Pix</a>
-        <a data-nav-tone="career" href="./ingles-entrevistas.html" data-radar-text="english">Inglês</a>
-        <a data-nav-tone="career" href="./vagas-tech.html" data-radar-text="jobs">Vagas</a>
-        <a data-nav-tone="neutral" href="./?ajuda=1#inicio" data-radar-text="help">Ajuda</a>
-        <a data-nav-tone="neutral" href="./?conta=1#inicio" data-radar-text="account">Conta</a>
+        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="radio">Rádio Brava</span><span class="sr-only" data-radar-text="newTab"> (abre em nova aba)</span></a>
+        <a data-nav-tone="courses" href="./#cursos" data-radar-text="cursos">Cursos</a>
+        <details id="revista-menu-extra" class="radar-menu-extra">
+          <summary><span data-radar-text="moreNav">Mais</span><span class="radar-chevron" aria-hidden="true"></span></summary>
+          <div class="radar-menu-extra-panel">
+            <a data-nav-tone="career" href="./vagas-tech.html" data-radar-text="jobs">Vagas</a>
+            <a data-nav-tone="career" href="./ingles-entrevistas.html" data-radar-text="english">Inglês</a>
+            <a data-nav-tone="progress" href="./#progresso" data-radar-text="progress">Progresso</a>
+            <a data-nav-tone="support" href="./#apoio" data-radar-text="pix">Apoie via Pix</a>
+            <a data-nav-tone="neutral" href="./?ajuda=1#inicio" data-radar-text="help">Ajuda</a>
+            <a data-nav-tone="neutral" href="./?conta=1#inicio" data-radar-text="account">Conta</a>
+          </div>
+        </details>
       </nav>
     </div>
-    <button id="revista-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="revista-tema-label">Escuro</span></button>
+    <div class="radar-header-tools">
+      <div class="radar-language" id="idiomas" hidden>
+        <label for="revista-idioma" id="revista-idioma-label" data-radar-text="language">Idioma</label>
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+        <span id="revista-idioma-atual" class="radar-language-code" aria-hidden="true">PT</span><span class="radar-chevron" aria-hidden="true"></span>
+        <select id="revista-idioma" aria-describedby="revista-idioma-ajuda">
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="en" lang="en">English</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+          <option value="ru" lang="ru">Русский</option>
+        </select>
+      </div>
+      <button id="revista-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="revista-tema-label">Escuro</span></button>
+    </div>
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
-    <section class="revista-idiomas" id="idiomas" aria-labelledby="revista-idioma-label" hidden>
-      <label for="revista-idioma"><span aria-hidden="true">◎</span> <span id="revista-idioma-label" data-radar-text="language">Idioma</span></label>
-      <select id="revista-idioma" aria-describedby="revista-idioma-ajuda">
-        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
-        <option value="en" lang="en">English</option>
-        <option value="zh-CN" lang="zh-CN">简体中文</option>
-        <option value="ru" lang="ru">Русский</option>
-      </select>
-      <p id="revista-idioma-ajuda" data-radar-text="scope"></p>
-      <details class="revista-idiomas-ajuda"><summary data-radar-text="browserTitle"></summary><p data-radar-text="browserHelp"></p></details>
-    </section>
     <div id="revista-home">
       <section class="revista-hero" aria-labelledby="revista-title">
         <div>
@@ -140,6 +147,11 @@
       <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="listen">Ouvir Rádio Brava</span> <span aria-hidden="true">↗</span></a>
       <div><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer"><span data-radar-text="whatsapp">Seguir no WhatsApp</span> <span aria-hidden="true">↗</span></a></div>
     </aside>
+    <details class="revista-idiomas-ajuda" id="revista-idiomas-ajuda" hidden>
+      <summary data-radar-text="browserTitle">Como traduzir outras páginas</summary>
+      <p id="revista-idioma-ajuda" data-radar-text="scope"></p>
+      <p data-radar-text="browserHelp"></p>
+    </details>
     <aside class="revista-fontes" aria-labelledby="revista-fontes-title">
       <h2 id="revista-fontes-title" data-radar-text="about">Sobre as fontes</h2>
       <p data-radar-text="policy">A BravaCode escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>
