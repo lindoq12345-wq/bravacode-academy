@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Cada matéria do Radar tem endereço próprio e uma capa com manchete e resumo para compartilhar nas redes sociais.
+
 - A varredura do radar agora aparece como marca d’água atrás da manchete principal e da lista de manchetes na capa.
 
 - Ilustração com varredura de radar na capa e nos esportes; atalho verde para o WhatsApp e temas claro e escuro nos esportes.

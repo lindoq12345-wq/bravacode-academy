@@ -1,6 +1,7 @@
+import { articlePath } from './news-links.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
-import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=radar-cabecalho1';
+import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=previa1';
 import { bindTheme } from './theme.js?v=2';
 
 bindNavigation(document, window);
@@ -110,7 +111,7 @@ function card(item) {
   el.dataset.topic = item.category;
   const heading = make('h3', item.title);
   const open = make('a', 'Ler notícia →');
-  open.href = '#noticia-' + item.id;
+  open.href = articlePath(item.id);
   open.dataset.newsOpen = item.id;
   open.setAttribute('aria-label', 'Ler notícia: ' + item.title);
   el.append(tags(item), heading, make('p', item.summary, 'revista-resumo'), meta(item), open, community(item));
@@ -181,7 +182,7 @@ function inviteCard(code) {
   return section;
 }
 function route(focus = false) {
-  const id = location.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1];
+  const id = location.pathname.match(/^\/noticia-([a-f0-9]{16})\.html$/)?.[1];
   const wasArticle = home.hidden;
   home.hidden = !failed && Boolean(id && loaded);
   forgetCommunities(article);
@@ -196,7 +197,12 @@ function route(focus = false) {
   if (!loaded || failed) return;
   const item = items.find(entry => entry.id === id);
   const back = make('a', '← Voltar às notícias');
-  back.href = '#';
+  back.href = './noticias.html';
+  if (history.state?.radarList) back.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    history.back();
+  });
   if (!item) {
     const title = make('h1', 'Notícia fora da edição atual');
     title.tabIndex = -1;
@@ -244,7 +250,7 @@ async function load() {
     failed = false;
     $('revista-filtros').hidden = false;
     render();
-    route(location.hash.startsWith("#noticia-"));
+    route(Boolean(location.pathname.startsWith("/noticia-")));
   } catch {
     failed = true;
     home.hidden = false;
@@ -267,17 +273,27 @@ more.addEventListener('click', () => {
   list.children[previous]?.querySelector('a')?.focus();
 });
 retry.addEventListener('click', load);
-window.addEventListener('hashchange', () => route(!location.hash || location.hash.startsWith('#noticia-')));
+list.addEventListener('click', event => {
+  const link = event.target.closest('a[data-news-open]');
+  if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  history.pushState({ radarList: true }, '', link.href);
+  route(true);
+});
+window.addEventListener('popstate', () => route(true));
 $('revista-title').tabIndex = -1;
 const incomingUrl = new URL(location.href);
 const incomingTopic = incomingUrl.searchParams.get('tema');
 if (Object.hasOwn(label, incomingTopic)) filter.value = incomingTopic;
 const incomingRegion = incomingUrl.searchParams.get('regiao');
 if (Object.hasOwn(brazilRegions, incomingRegion) || Object.hasOwn(geography, incomingRegion)) region.value = incomingRegion;
-const incomingArticle = incomingUrl.searchParams.get('noticia');
-if (!incomingUrl.hash && /^[a-f0-9]{16}$/.test(incomingArticle ?? '')) {
-  incomingUrl.searchParams.delete('noticia');
-  incomingUrl.hash = 'noticia-' + incomingArticle;
-  history.replaceState(history.state, '', incomingUrl);
+const oldId = incomingUrl.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1] || incomingUrl.searchParams.get('noticia');
+if (/^[a-f0-9]{16}$/.test(oldId ?? '')) history.replaceState(history.state, '', articlePath(oldId));
+const embedded = $('revista-dados');
+if (embedded) {
+  items = [JSON.parse(embedded.textContent)];
+  loaded = true;
+  route();
+} else {
+  load();
 }
-load();

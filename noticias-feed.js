@@ -27,6 +27,14 @@ function sourceDomain(source) {
   return labels.slice(labels.at(-1).length === 2 && secondLevel ? -3 : -2).join('.');
 }
 
+const publicId = slug => createHash('sha256').update(slug).digest('hex').slice(0, 16);
+
+export function publishedArticle(id, now = Date.now()) {
+  if (typeof id !== 'string' || !/^[a-f0-9]{16}$/.test(id)) return null;
+  const item = editorialItems.find(record => publicId(record.id) === id);
+  return item ? normalizeItem(item, now) : null;
+}
+
 function normalizeItem(item, now) {
   if (!item || !/^[a-z0-9][a-z0-9-]{1,79}$/.test(item.id) || !CATEGORIES.has(item.category) || !REGIONS.has(item.region) ||
       !ISO_INSTANT.test(item.publishedAt) || !Array.isArray(item.sources) || !item.sources.length || item.sources.length > 8) return null;
@@ -42,7 +50,7 @@ function normalizeItem(item, now) {
   const breaking = item.breaking === true && now - created < BREAKING_MS && breakingSources.size >= 2;
   const featured = typeof item.featuredUntil === 'string' && ISO_INSTANT.test(item.featuredUntil) && Date.parse(item.featuredUntil) > now;
   return {
-    id: createHash('sha256').update(item.id).digest('hex').slice(0, 16), title, summary, importance,
+    id: publicId(item.id), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
     ...(item.region === 'brasil' && BRAZIL_REGIONS.has(item.brazilRegion) ? { brazilRegion: item.brazilRegion } : {}),

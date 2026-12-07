@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Gerar automaticamente a prévia de compartilhamento de cada matéria com sua manchete e resumo.
+
 - Preservar contraste nos dois Radares e manter a imagem de radar funcional sem depender de serviços externos.
 
 - Manter Radar Brava e Radar do Esporte em primeiro plano. Preservar os cursos e o laboratório como recursos da Academy.
