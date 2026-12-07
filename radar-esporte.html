@@ -8,8 +8,8 @@
   <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
   <link rel="stylesheet" href="./carreira.css?v=1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
-  <link rel="stylesheet" href="./radar-esporte.css?v=campeonatos1">
-  <script type="module" src="./radar-campeonatos.js?v=1"></script>
+  <link rel="stylesheet" href="./radar-esporte.css?v=goianao1">
+  <script type="module" src="./radar-campeonatos.js?v=2"></script>
   <title>Radar do Esporte ao Vivo | BravaCode</title>
   <meta name="description" content="Placares, agenda e resultados de futebol com atualização automática no Radar do Esporte BravaCode.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/radar-esporte.html">
@@ -45,6 +45,8 @@
         <p>Acompanhe jogos e resultados do futebol brasileiro. Os placares são atualizados automaticamente, sem depender de publicação manual.</p>
         <div class="sports-hero-actions">
           <a class="sports-button sports-button-primary" href="#agora">Ao vivo</a>
+          <a class="sports-button sports-button-quiet" href="#mundial">Mundial 2026</a>
+          <a class="sports-button sports-button-quiet" href="#goianao">Goianão</a>
           <a class="sports-button sports-button-quiet" href="#agenda">Agenda de jogos</a>
           <a class="sports-button sports-button-quiet" href="#classificacao">Tabelas de pontos</a>
           <a class="sports-button sports-button-quiet" href="#lance-a-lance">Minuto a minuto</a>
@@ -60,6 +62,23 @@
         <span class="radar-center">R</span>
       </div>
     </section>
+
+    <article id="mundial" class="sports-section sports-live-panel sports-catalog sports-world-cup" aria-labelledby="sports-world-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">MUNDIAL 2026 · COPA INTERCONTINENTAL DA FIFA</p><h2 id="sports-world-title">Palmeiras encara o Toluca e pode cruzar com o PSG na final</h2></div>
+      </div>
+      <p class="sports-feed-intro">Guia de 7 de dezembro. O PSG já está na decisão no Catar. Para enfrentá-lo, o Palmeiras precisa passar pelo Toluca e depois pelo Mamelodi Sundowns.</p>
+      <ul class="sports-game-list sports-goianao-list">
+        <li><div><span class="sports-match-meta">9 dez. · 14h</span><br><strong>Palmeiras × Toluca</strong></div></li>
+        <li><div><span class="sports-match-meta">12 dez. · 14h</span><br><strong>Mamelodi Sundowns × vencedor de Palmeiras–Toluca</strong></div></li>
+        <li><div><span class="sports-match-meta">16 dez. · 13h · Final</span><br><strong>PSG × vencedor da Copa Challenger</strong></div></li>
+      </ul>
+      <p class="sports-feed-intro">Horários de Brasília. O adversário do PSG ainda não está definido.</p>
+      <div class="sports-goianao-links">
+        <a href="https://www.fifa.com/pt/tournaments/mens/intercontinentalcup/2026/articles/tabela-jogos-copa-intercontinental-fifa-catar-2026" target="_blank" rel="noopener noreferrer">Calendário oficial da FIFA</a>
+        <a href="https://palmeiras.com.br/calendario/" target="_blank" rel="noopener noreferrer">Agenda do Palmeiras</a>
+      </div>
+    </article>
 
     <div class="sports-centre">
       <section id="agora" class="sports-section sports-live-panel" aria-labelledby="sports-live-title">
@@ -106,6 +125,50 @@
       </section>
       <p class="sports-source sports-live-credit">Agenda, ao vivo e lances: <a href="https://sportscore.com/" rel="dofollow" title="Sports data by SportScore">Powered by SportScore</a>.</p>
     </div>
+
+    <section id="goianao" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-goianao-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">FUTEBOL DE GOIÁS</p><h2 id="sports-goianao-title">Goianão 2027</h2></div>
+      </div>
+      <p class="sports-feed-intro">Primeira fase: jogos de Vila Nova, Atlético-GO e Goiás. As datas-base das rodadas 1 a 7 podem mudar; os horários ainda aguardam confirmação da FGF.</p>
+      <div id="sports-goianao-filter" hidden>
+        <label for="sports-goianao-club" class="sports-team-label">Filtrar jogos do Goianão por clube</label>
+        <select id="sports-goianao-club" class="sports-team-filter">
+          <option value="">Todos os três clubes</option>
+          <option value="vila">Vila Nova</option>
+          <option value="atletico">Atlético-GO</option>
+          <option value="goias">Goiás</option>
+        </select>
+        <p id="sports-goianao-count" class="sports-feed-intro" role="status"></p>
+      </div>
+      <ul id="sports-goianao-games" class="sports-game-list sports-goianao-list">
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 1 · 6 ou 7 jan.</span><br><strong>Goiás × Anápolis</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 1 · 6 ou 7 jan.</span><br><strong>Jataiense × Vila Nova</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 1 · 6 ou 7 jan.</span><br><strong>Atlético-GO × CRAC</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 2 · 9 ou 10 jan.</span><br><strong>Rio Verde × Atlético-GO</strong></div></li>
+          <li data-goianao-clubes="vila goias"><div><span class="sports-match-meta">Rodada 2 · 9 ou 10 jan.</span><br><strong>Vila Nova × Goiás</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 3 · 13 ou 14 jan.</span><br><strong>Aparecidense × Vila Nova</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 3 · 13 ou 14 jan.</span><br><strong>Atlético-GO × Agro</strong></div></li>
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 3 · 13 ou 14 jan.</span><br><strong>Goiatuba × Goiás</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 4 · 16 ou 17 jan.</span><br><strong>Vila Nova × Anapolina</strong></div></li>
+          <li data-goianao-clubes="goias atletico"><div><span class="sports-match-meta">Rodada 4 · 16 ou 17 jan.</span><br><strong>Goiás × Atlético-GO</strong></div></li>
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 5 · 20 ou 21 jan.</span><br><strong>Anapolina × Goiás</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 5 · 20 ou 21 jan.</span><br><strong>Atlético-GO × Jataiense</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 5 · 20 ou 21 jan.</span><br><strong>CRAC × Vila Nova</strong></div></li>
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 6 · 23 ou 24 jan.</span><br><strong>Goiás × Aparecidense</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 6 · 23 ou 24 jan.</span><br><strong>Anápolis × Atlético-GO</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 6 · 23 ou 24 jan.</span><br><strong>Vila Nova × Goianésia</strong></div></li>
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 7 · 30 ou 31 jan.</span><br><strong>Goiás × Rio Verde</strong></div></li>
+          <li data-goianao-clubes="atletico vila"><div><span class="sports-match-meta">Rodada 7 · 30 ou 31 jan.</span><br><strong>Atlético-GO × Vila Nova</strong></div></li>
+          <li data-goianao-clubes="goias"><div><span class="sports-match-meta">Rodada 8 · 6 fev., às 16h</span><br><strong>Agro × Goiás</strong></div></li>
+          <li data-goianao-clubes="atletico"><div><span class="sports-match-meta">Rodada 8 · 6 fev., às 16h</span><br><strong>Goianésia × Atlético-GO</strong></div></li>
+          <li data-goianao-clubes="vila"><div><span class="sports-match-meta">Rodada 8 · 6 fev., às 16h</span><br><strong>Vila Nova × Goiatuba</strong></div></li>
+      </ul>
+      <div class="sports-goianao-links">
+        <a href="https://www.fgf.esp.br/pt/noticias/view.php?q=25537" target="_blank" rel="noopener noreferrer">Tabela oficial e regulamento da FGF</a>
+        <a href="#classificacao" id="sports-goianao-standings" hidden>Ver classificação disponível na fonte</a>
+      </div>
+    </section>
 
     <section id="campeonatos" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-competition-title">
       <div class="sports-section-heading">

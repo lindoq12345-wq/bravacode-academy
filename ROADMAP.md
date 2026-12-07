@@ -1,5 +1,9 @@
 # Roteiro
 
+## Goianão
+
+- Conferir a tabela oficial da FGF quando datas e horários das sete primeiras rodadas forem detalhados.
+
 ## Cobertura de campeonatos e clubes
 
 - Atualizar periodicamente o índice dos campeonatos disponíveis, que inclui acervos históricos. Usar a classificação por grupo da fonte sem presumir zonas, temporadas ou pontos. Exibir uma alternativa quando não houver dados.
