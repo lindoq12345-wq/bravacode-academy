@@ -494,7 +494,6 @@ export const editorialItems = [
     "region": "brasil",
     "publishedAt": "2026-12-06T08:59:00-03:00",
     "breaking": false,
-    "featuredUntil": "2026-12-09T00:00:00-03:00",
     "museInvite": "5NGMUB",
     "sources": [
       {
@@ -565,7 +564,7 @@ export const editorialItems = [
   },
   {
     "id": "gemini-tarefas-gratis-brasil-dez2026",
-    "title": "Gemini começa a liberar o modo Tarefas sem assinatura no Brasil",
+    "title": "Gemini começa a liberar o modo agêntico Tarefas sem assinatura no Brasil",
     "dek": "No app e na web, o recurso pode organizar informações e acompanhar tarefas em segundo plano. Veja como encontrar a opção.",
     "summary": "A liberação do modo Tarefas sem assinatura no Brasil foi reportada por UOL e VC I.A. no início de dezembro. O recurso permite pedir ao Gemini que acompanhe informações ou organize atividades usando serviços conectados à conta, como o Gmail e a Agenda, conforme as permissões concedidas. A opção aparece no seletor da tela inicial, ao lado de Chat.",
     "importance": "Um teste simples é pedir ao Gemini que reúna os compromissos da semana em uma lista, sem enviar mensagens nem alterar eventos. A ajuda do Google informa que o recurso exige conta pessoal, idade mínima de 18 anos e histórico ativado. A disponibilidade e os limites podem variar; confira o seletor na sua conta e revise as permissões antes de usar.",
@@ -573,6 +572,7 @@ export const editorialItems = [
     "region": "brasil",
     "publishedAt": "2026-12-06T12:12:00-03:00",
     "breaking": false,
+    "featuredUntil": "2026-12-11T00:00:00-03:00",
     "sources": [
       {
         "name": "Google: ajuda consultada em 6 de dezembro",
