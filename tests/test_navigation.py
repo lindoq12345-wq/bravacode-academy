@@ -915,6 +915,13 @@ class NavigationTest(unittest.TestCase):
         expect(shortcuts.nth(1)).to_have_attribute("href", "./radar-esporte.html")
         expect(shortcuts.nth(0)).to_be_in_viewport()
         expect(shortcuts.nth(1)).to_be_in_viewport()
+        for surface in (".portal-hero", ".portal-latest"):
+            backdrop = page.locator(surface + " > .portal-radar-backdrop")
+            expect(backdrop).to_have_attribute("aria-hidden", "true")
+            expect(backdrop).to_have_css("position", "absolute")
+            expect(backdrop).to_have_css("pointer-events", "none")
+            expect(backdrop).to_have_css("z-index", "-1")
+        expect(page.locator(".portal-hero h2 a")).to_be_in_viewport()
         expect(page.locator(".portal-hero h2")).to_have_text("Novo recurso de IA")
         expect(page.locator("#portal-status")).to_contain_text("Edição publicada")
         self.assertLess(page.locator("#portal-front").bounding_box()["y"],
