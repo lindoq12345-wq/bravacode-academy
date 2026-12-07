@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar do Esporte: agenda por competições, busca de clubes brasileiros e tabelas por pontos com cores e legenda. Ajusta o azul do Radar para um tom mais discreto.
+
 - Radar do Esporte: lista ao vivo, agenda por clube e eventos por minuto, com indicação de dados indisponíveis ou desatualizados.
 
 - Radar do Esporte: placares, agenda e resultados automáticos para Copa do Brasil e Brasileirão Séries A e B, com fonte visível. Retira o painel editorial da página pública e mantém os atalhos de rádio.

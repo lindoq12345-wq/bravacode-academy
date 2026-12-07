@@ -1,6 +1,7 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
 import base64
 from datetime import datetime, timedelta, timezone
+import faulthandler
 import os
 import struct
 import zlib
@@ -48,6 +49,18 @@ class NavigationTest(unittest.TestCase):
             viewport={"width": 390, "height": 844}, color_scheme="light"
         )
         self.addCleanup(self.context.close)
+        # Os testes de layout não dependem da Internet; cenários específicos substituem estas rotas.
+        self.context.route("https://football-mania.com/widget?**",
+                           lambda route: route.fulfill(content_type="text/html",body="<p>Placar</p>"))
+        def mock_sports(route):
+            url = urlparse(route.request.url)
+            data = {"matches": []}
+            if url.path.endswith("/standings/"):
+                data = {"competition_slug": parse_qs(url.query)["slug"][0], "tables": [
+                    {"rows": [{"pos": 1, "team": "Clube de teste", "pts": 3}]}
+                ]}
+            route.fulfill(headers={"Access-Control-Allow-Origin": "*"}, json=data)
+        self.context.route("https://sportscore.com/api/widget/**", mock_sports)
         self.page = self.context.new_page()
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
@@ -128,7 +141,7 @@ class NavigationTest(unittest.TestCase):
         for width in (320, 390, 1440):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
-                response = self.page.goto(self.url + "radar-esporte.html")
+                response = self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
                 self.assertEqual(response.headers["cross-origin-embedder-policy"], "unsafe-none")
                 self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com")
                 intro = self.page.get_by_role("heading", name="Placares, agenda e resultados")
@@ -139,7 +152,7 @@ class NavigationTest(unittest.TestCase):
                 for name, key in (("Copa do Brasil", "BrazilCopadoBrasil"),
                                   ("Brasileirão Série A", "BrazilSerieA"),
                                   ("Brasileirão Série B", "BrazilSerieB")):
-                    target = self.page.get_by_text(name, exact=True)
+                    target = self.page.locator(".sports-scores").get_by_text(name, exact=True)
                     details = target.locator("..")
                     if details.get_attribute("open") is None:
                         target.press("Enter")
@@ -150,6 +163,8 @@ class NavigationTest(unittest.TestCase):
                     self.assertEqual((uri.scheme, uri.netloc, uri.path),
                                      ("https", "football-mania.com", "/widget"))
                     self.assertEqual(parse_qs(uri.query)["league"], [key])
+                    # O navegador só carrega o iframe lazy ao rolar até o placar.
+                    iframe.scroll_into_view_if_needed(timeout=5000)
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
@@ -178,7 +193,9 @@ class NavigationTest(unittest.TestCase):
         def respond(route):
             url = urlparse(route.request.url)
             headers = {"Access-Control-Allow-Origin": "*"}
-            if url.path.endswith("/matches/"):
+            if url.path.endswith("/standings/"):
+                route.fulfill(headers=headers, json={"competition_slug": "brazilian-serie-a", "tables": []})
+            elif url.path.endswith("/matches/"):
                 route.fulfill(headers=headers, json={"updated": now.isoformat(), "matches": [live, live_stale]})
             elif url.path.endswith("/team/"):
                 slug = parse_qs(url.query)["slug"][0]
@@ -199,7 +216,7 @@ class NavigationTest(unittest.TestCase):
         self.context.route("https://football-mania.com/widget?**",
                            lambda route: route.fulfill(content_type="text/html",body="<p>Placares</p>"))
         self.page.set_viewport_size({"width": 320, "height": 800})
-        self.page.goto(self.url + "radar-esporte.html")
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         expect(self.page.locator("#sports-live-matches")).to_contain_text("Ao vivo · 67′")
         expect(self.page.locator("#sports-live-matches")).not_to_contain_text("Jogo desatualizado")
         expect(self.page.locator("#sports-event-list li").first).to_contain_text("67′")
@@ -213,6 +230,51 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#sports-agenda-info")).to_contain_text("calendário alternativo")
         expect(self.page.get_by_role("link", name="Powered by SportScore")).to_be_visible()
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
+
+    def test_brazil_competition_agenda_and_colored_standings(self):
+        provider = "https://sportscore.com/api/widget/"
+        def respond(route):
+            url = urlparse(route.request.url)
+            q = parse_qs(url.query)
+            headers = {"Access-Control-Allow-Origin": "*"}
+            if url.path.endswith("/standings/"):
+                slug = q["slug"][0]
+                route.fulfill(headers=headers, json={"competition_slug": slug,"tables":[
+                    {"group":"Group 1","rows":[
+                        {"pos":1,"team":"Flamengo - RJ","team_slug":"flamengo-rj","pts":82,"p":38,"promo_name":"Qualified"},
+                        {"pos":2,"team":"Vila Nova - GO","team_slug":"vila-nova-go","pts":70,"p":38,"promo_name":"Upgrade Team"},
+                        {"pos":20,"team":"Exemplo de teste","team_slug":"exemplo","pts":20,"promo_name":"Relegation"}
+                    ]},
+                ]})
+            elif url.path.endswith("/team/"):
+                slug = q["slug"][0]
+                team = {"slug":slug,"country":"Brazil","name":"Vila Nova - GO" if slug=="vila-nova-go" else slug}
+                route.fulfill(headers=headers,json={"team":team,"matches":[]})
+            else:
+                route.fulfill(headers=headers,json={"matches":[]})
+        self.context.route(provider + "**", respond)
+        self.context.route("https://football-mania.com/widget?**", lambda route: route.fulfill(body="Jogos de teste"))
+        self.page.set_viewport_size({"width":320,"height":850})
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        leagues=self.page.locator("#sports-competition")
+        expect(leagues.locator("option")).to_have_count(108)
+        leagues.select_option("BrazilGoiano1")
+        expect(self.page.locator("#sports-competition-frame")).to_have_attribute("title","Agenda e resultados: Campeonato Goiano")
+        expect(self.page.locator("#sports-competition-source")).to_have_attribute("href","https://football-mania.com/pt-BR/fixtures/BrazilGoiano1")
+        section=self.page.locator("#classificacao")
+        expect(section.locator("table caption")).to_have_text("Grupo 1")
+        expect(section.locator("[data-zone='up'] .sports-points")).to_have_text("70")
+        expect(section.locator("[data-zone='down'] .sports-zone-label")).to_have_text("Rebaixamento")
+        section.get_by_role("button",name="Ver agenda: Vila Nova - GO").click()
+        expect(self.page.locator("#sports-team")).to_have_value("vila-nova-go")
+        expect(self.page.locator("#sports-agenda-title")).to_be_focused()
+        self.page.locator("#sports-club-name").fill("Vila Nova - GO")
+        self.page.get_by_role("button",name="Buscar clube",exact=True).click()
+        expect(self.page.locator("#sports-club-search-status")).to_contain_text("Selecionado: Vila Nova - GO")
+        self.page.locator("#sports-standings-competition").select_option("fm:BrazilCopadoBrasil")
+        expect(self.page.locator("#sports-standings-status")).to_contain_text("Mata-mata")
+        expect(section.locator("table")).to_have_count(0)
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),320)
 
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
@@ -891,4 +953,6 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#python-output")).to_contain_text("42",timeout=35000)
 
 if __name__ == "__main__":
+    if os.environ.get("CI"):
+        faulthandler.dump_traceback_later(90, repeat=True)
     unittest.main(verbosity=2)

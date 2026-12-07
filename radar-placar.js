@@ -20,7 +20,7 @@ function el(tag, value, css = "") {
   return element;
 }
 
-async function request(endpoint, query) {
+export async function request(endpoint, query) {
   const url = new URL(endpoint + "/", base);
   url.search = new URLSearchParams({ sport: "football", ...query, src: "bravacode-academy.vercel.app" });
   const key = url.href, now = Date.now();
@@ -163,6 +163,21 @@ async function refreshDetail() {
   } catch {
     if (revision === detailRevision) eventInfo.textContent = timeline.childElementCount ?
       "Não foi possível atualizar os lances. Mostrando a última consulta." : "Os lances desta partida não estão disponíveis agora.";
+  }
+}
+
+// Os clubes adicionais vêm das tabelas da fonte ou de um resultado brasileiro validado.
+export function addAgendaClub(slug, label, select = false) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 90 || !label) return;
+  if (!teams.has(slug)) {
+    teams.add(slug);
+    const option = el("option", label);
+    option.value = slug;
+    teamSelect.append(option);
+  }
+  if (select) {
+    teamSelect.value = slug;
+    void refreshAgenda();
   }
 }
 
