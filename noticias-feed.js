@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { editorialItems } from './noticias-edicao.js';
+import { worldLocation } from './news-geography.js';
 
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
 const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia']);
@@ -54,6 +55,7 @@ function normalizeItem(item, now) {
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
     ...(item.region === 'brasil' && BRAZIL_REGIONS.has(item.brazilRegion) ? { brazilRegion: item.brazilRegion } : {}),
+    ...(item.region === 'mundo' ? worldLocation(item.country, item.worldRegion) : null),
     ...(text(item.dek, 230) ? { dek: text(item.dek, 230) } : {}),
     ...(typeof item.museInvite === 'string' && /^[A-Z0-9]{6}$/.test(item.museInvite) ? { museInvite: item.museInvite } : {}),
   };

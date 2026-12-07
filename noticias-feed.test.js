@@ -77,3 +77,17 @@ test('só expõe convite do Muse com seis caracteres alfanuméricos e deixa dema
     assert.equal('museInvite' in fetchNews({ now, items: [{ ...story, museInvite: value }] }).items[0], false);
   }
 });
+
+test('mantém país e região compatíveis sem alterar a divisão Brasil/Mundo', () => {
+  const get = (changes) => fetchNews({ now, items: [{ ...story, ...changes }] }).items[0];
+  assert.equal(get({ country: 'china', worldRegion: 'leste' }).worldRegion, 'leste');
+  assert.equal(get({ country: 'russia', worldRegion: 'caucaso-norte' }).country, 'russia');
+  assert.equal(get({ country: 'eua', worldRegion: 'meio-oeste' }).worldRegion, 'meio-oeste');
+  assert.equal(get({ country: 'russia', worldRegion: 'meio-oeste' }).worldRegion, undefined);
+  assert.equal(get({ country: 'russia', worldRegion: ['urais'] }).worldRegion, undefined);
+  assert.equal(get({ country: '__proto__', worldRegion: 'nordeste' }).country, undefined);
+  assert.equal(get({ worldRegion: 'leste' }).worldRegion, undefined);
+  const brazil = get({ region: 'brasil', brazilRegion: 'nordeste', country: 'eua', worldRegion: 'sul' });
+  assert.equal(brazil.brazilRegion, 'nordeste');
+  assert.equal(brazil.country, undefined);
+});

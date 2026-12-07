@@ -7,12 +7,12 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=regioes1">
+  <link rel="stylesheet" href="./noticias.css?v=mundo1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=previa1"></script>
+  <script type="module" src="./noticias.js?v=mundo1"></script>
   <!-- inicio: previa social -->
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
@@ -81,6 +81,16 @@
             <a href="./noticias.html?regiao=sul#regioes" data-praca="sul">Sul</a>
           </div>
         </nav>
+        <nav class="revista-pracas revista-mundo" aria-labelledby="revista-mundo-title" id="mundo">
+          <p id="revista-mundo-title">Mundo por país</p>
+          <div>
+            <a href="./noticias.html?regiao=mundo#mundo" data-praca="mundo">Todo o mundo</a>
+            <a href="./noticias.html?regiao=china#mundo" data-praca="china">China</a>
+            <a href="./noticias.html?regiao=russia#mundo" data-praca="russia">Rússia</a>
+            <a href="./noticias.html?regiao=eua#mundo" data-praca="eua">EUA</a>
+          </div>
+          <div class="revista-mundo-regioes" id="revista-mundo-regioes" hidden></div>
+        </nav>
         <h2 id="revista-feed-title">Últimas notícias</h2>
         <div class="revista-filtros" id="revista-filtros" hidden>
           <label class="revista-filtro">Tema
@@ -93,7 +103,7 @@
               <option value="ia">Inteligência artificial</option>
             </select>
           </label>
-          <label class="revista-filtro">Região
+          <label class="revista-filtro">País ou região
             <select id="revista-regiao">
               <option value="all">Todas as regiões</option>
               <option value="brasil">Brasil</option>
