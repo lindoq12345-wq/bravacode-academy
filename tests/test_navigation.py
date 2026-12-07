@@ -178,7 +178,9 @@ class NavigationTest(unittest.TestCase):
         def respond(route):
             url = urlparse(route.request.url)
             headers = {"Access-Control-Allow-Origin": "*"}
-            if url.path.endswith("/matches/"):
+            if url.path.endswith("/standings/"):
+                route.fulfill(headers=headers, json={"competition_slug": "brazilian-serie-a", "tables": []})
+            elif url.path.endswith("/matches/"):
                 route.fulfill(headers=headers, json={"updated": now.isoformat(), "matches": [live, live_stale]})
             elif url.path.endswith("/team/"):
                 slug = parse_qs(url.query)["slug"][0]
