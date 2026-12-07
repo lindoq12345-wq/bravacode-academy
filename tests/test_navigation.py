@@ -856,6 +856,42 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
 
+    def test_radar_banner_whatsapp_and_shared_sports_themes(self):
+        channel = "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41"
+        for width in (320, 390, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 850})
+                self.page.emulate_media(reduced_motion="reduce")
+                self.page.goto(self.url, wait_until="domcontentloaded")
+                self.page.evaluate("localStorage.removeItem('bravacode.theme')")
+                self.page.reload(wait_until="domcontentloaded")
+                shortcuts = self.page.locator(".portal-ctas")
+                home_channel = shortcuts.get_by_role("link", name="Canal WhatsApp")
+                expect(home_channel).to_have_attribute("href", channel)
+                expect(home_channel).to_have_css("background-color", "rgb(8, 113, 63)")
+                expect(self.page.locator(".portal-hero .radar-dial")).to_be_visible()
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                shortcuts.get_by_role("link", name="Radar do Esporte").click()
+                expect(self.page.locator(".sports-banner-radar .radar-dial")).to_be_visible()
+                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_attribute("href", channel)
+                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
+                expect(self.page.locator("body")).to_have_css("color", "rgb(255, 255, 255)")
+                motion = self.page.locator(".sports-banner-radar .radar-dial")
+                self.assertEqual(motion.evaluate("el => getComputedStyle(el, '::before').animationName"), "none")
+                self.page.get_by_role("button", name="Ativar tema claro").click()
+                expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+                expect(self.page.locator("body")).to_have_css("background-color", "rgb(243, 247, 250)")
+                expect(self.page.locator("body")).to_have_css("color", "rgb(20, 40, 58)")
+                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("color", "rgb(255, 255, 255)")
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                self.page.reload(wait_until="domcontentloaded")
+                expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+                self.page.get_by_role("button", name="Ativar tema escuro").click()
+                expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+                self.page.goto(self.url + "noticias.html", wait_until="domcontentloaded")
+                expect(self.page.locator(".revista-hero .radar-whatsapp")).to_have_attribute("href", channel)
+                expect(self.page.locator(".revista-hero .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
+
     def test_portal_puts_live_news_first_on_mobile(self):
         context = self.browser.new_context(viewport={"width": 320, "height": 844}, color_scheme="dark",
                                            service_workers="block")
