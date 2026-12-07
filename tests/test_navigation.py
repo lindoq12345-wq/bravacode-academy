@@ -1,6 +1,7 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
 import base64
 from datetime import datetime, timedelta, timezone
+import faulthandler
 import os
 import struct
 import zlib
@@ -51,8 +52,15 @@ class NavigationTest(unittest.TestCase):
         # Os testes de layout não dependem da Internet; cenários específicos substituem estas rotas.
         self.context.route("https://football-mania.com/widget?**",
                            lambda route: route.fulfill(content_type="text/html",body="<p>Placar</p>"))
-        self.context.route("https://sportscore.com/api/widget/**",
-                           lambda route: route.fulfill(headers={"Access-Control-Allow-Origin": "*"}, json={}))
+        def mock_sports(route):
+            url = urlparse(route.request.url)
+            data = {"matches": []}
+            if url.path.endswith("/standings/"):
+                data = {"competition_slug": parse_qs(url.query)["slug"][0], "tables": [
+                    {"rows": [{"pos": 1, "team": "Clube de teste", "pts": 3}]}
+                ]}
+            route.fulfill(headers={"Access-Control-Allow-Origin": "*"}, json=data)
+        self.context.route("https://sportscore.com/api/widget/**", mock_sports)
         self.page = self.context.new_page()
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
@@ -133,7 +141,7 @@ class NavigationTest(unittest.TestCase):
         for width in (320, 390, 1440):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
-                response = self.page.goto(self.url + "radar-esporte.html")
+                response = self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
                 self.assertEqual(response.headers["cross-origin-embedder-policy"], "unsafe-none")
                 self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com")
                 intro = self.page.get_by_role("heading", name="Placares, agenda e resultados")
@@ -206,7 +214,7 @@ class NavigationTest(unittest.TestCase):
         self.context.route("https://football-mania.com/widget?**",
                            lambda route: route.fulfill(content_type="text/html",body="<p>Placares</p>"))
         self.page.set_viewport_size({"width": 320, "height": 800})
-        self.page.goto(self.url + "radar-esporte.html")
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         expect(self.page.locator("#sports-live-matches")).to_contain_text("Ao vivo · 67′")
         expect(self.page.locator("#sports-live-matches")).not_to_contain_text("Jogo desatualizado")
         expect(self.page.locator("#sports-event-list li").first).to_contain_text("67′")
@@ -245,7 +253,7 @@ class NavigationTest(unittest.TestCase):
         self.context.route(provider + "**", respond)
         self.context.route("https://football-mania.com/widget?**", lambda route: route.fulfill(body="Jogos de teste"))
         self.page.set_viewport_size({"width":320,"height":850})
-        self.page.goto(self.url + "radar-esporte.html")
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         leagues=self.page.locator("#sports-competition")
         expect(leagues.locator("option")).to_have_count(108)
         leagues.select_option("BrazilGoiano1")
@@ -943,4 +951,6 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#python-output")).to_contain_text("42",timeout=35000)
 
 if __name__ == "__main__":
+    if os.environ.get("CI"):
+        faulthandler.dump_traceback_later(90, repeat=True)
     unittest.main(verbosity=2)
