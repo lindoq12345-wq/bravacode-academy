@@ -49,6 +49,10 @@
 .revista-pracas a[aria-current=page]{color:#fff;background:#175569;border-color:#175569}
 .revista-pracas a:hover{text-decoration:underline}
 .revista-pracas a:focus-visible{outline:2px solid #168195;outline-offset:3px}
+.revista-mundo{scroll-margin-top:5rem}
+.revista-mundo-regioes{margin-top:.8rem}
+.revista-mundo-regioes[hidden]{display:none}
+.revista-mundo-regioes p{flex-basis:100%;margin:0}
 .revista-filtros{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .revista-filtros[hidden]{display:none}
 .revista-filtros .revista-filtro{min-width:0;flex:1 1 9rem}

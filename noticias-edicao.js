@@ -1,6 +1,71 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "china-xangai-chefia-partido-zhang-guoqing-dezembro-2026",
+    "title": "Partido Comunista da China nomeia Zhang Guoqing para chefiar o comitê municipal de Xangai",
+    "dek": "Comunicado de 7 de dezembro confirma a nomeação para a direção municipal do partido.",
+    "summary": "O Comitê Central do Partido Comunista da China nomeou Zhang Guoqing secretário do comitê municipal do partido em Xangai. O anúncio, divulgado pela Xinhua e reproduzido pelo portal do governo chinês em 7 de dezembro, também confirma sua entrada no comitê municipal e no colegiado permanente desse órgão.",
+    "importance": "A mudança é na direção municipal do partido, não no cargo de prefeito. O comunicado confirma a nomeação, mas não detalha alterações na política econômica ou administrativa de Xangai.",
+    "category": "politica",
+    "region": "mundo",
+    "country": "china",
+    "worldRegion": "leste",
+    "publishedAt": "2026-12-07T17:29:03-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Governo da China · anúncio da Xinhua",
+        "url": "https://english.www.gov.cn/news/202612/07/content_WS6b169a95c6d00ca5f9a0ec90.html",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "russia-moscou-conferencia-ia-ciencia-educacao-dezembro-2026",
+    "title": "Universidade de Moscou programa conferência sobre IA na ciência e no ensino",
+    "dek": "A programação de 8 e 9 de dezembro reúne pesquisas, palestras e oficinas.",
+    "summary": "A Universidade Estatal de Moscou é a sede central de uma conferência estudantil sobre IA na ciência e na educação, programada para 8 e 9 de dezembro. O primeiro dia é reservado a apresentações de pesquisa, com participação de polos regionais. O segundo prevê palestras, oficinas e debates. A universidade informa que as inscrições foram encerradas.",
+    "importance": "A programação inclui sessões sobre IA no ensino, na tradução e na validação de métodos científicos. O anúncio descreve a agenda; ele ainda não traz resultados das pesquisas apresentadas.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "russia",
+    "worldRegion": "central",
+    "publishedAt": "2026-12-07T17:29:02-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Universidade Estatal de Moscou · programação anunciada em 23 de novembro",
+        "url": "https://conf.msu.ru/rus/event/10771/",
+        "publishedAt": "2026-11-23"
+      }
+    ]
+  },
+  {
+    "id": "eua-san-francisco-nasa-roman-primeiras-imagens-dezembro-2026",
+    "title": "NASA agenda apresentação das primeiras imagens do telescópio Roman em San Francisco",
+    "dek": "A sessão anunciada para 7 de dezembro faz parte do encontro da União Geofísica Americana, na Califórnia.",
+    "summary": "A NASA marcou para 7 de dezembro, às 17h30 de Brasília, a apresentação das primeiras imagens do telescópio espacial Nancy Grace Roman. A sessão foi programada para o encontro da União Geofísica Americana em San Francisco, com transmissão pela internet. A página oficial da missão é o ponto de referência para acompanhar a divulgação.",
+    "importance": "O Roman foi projetado para fotografar grandes áreas do céu e apoiar pesquisas sobre energia escura, matéria escura e planetas fora do Sistema Solar. A apresentação das primeiras imagens não equivale ao fim da fase de testes e calibração do observatório.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "eua",
+    "worldRegion": "oeste",
+    "publishedAt": "2026-12-07T17:29:01-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NASA Science · anúncio da apresentação",
+        "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/",
+        "publishedAt": "2026-12-01"
+      },
+      {
+        "name": "NASA · página das primeiras imagens",
+        "url": "https://www.nasa.gov/romanfirstimages/",
+        "publishedAt": "2026-11-30"
+      }
+    ]
+  },
+  {
     "id": "gpt-6-2-astra-blender-cenario-3d-dois-quadros",
     "title": "GPT-6.2 Astra recria cenário em 3D a partir de dois quadros de vídeo",
     "dek": "Na demonstração da OpenAI, o Codex montou um ambiente no Blender e transformou o cenário em um espaço explorável.",

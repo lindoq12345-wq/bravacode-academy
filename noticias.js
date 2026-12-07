@@ -1,4 +1,5 @@
 import { articlePath } from './news-links.js';
+import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
 import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=previa1';
@@ -102,7 +103,10 @@ function tags(item) {
   const row = make('p', '', 'revista-etiquetas');
   if (item.breaking) row.append(make('strong', 'Última hora', 'revista-urgente'));
   else if (item.featured === true) row.append(make('strong', 'Destaque', 'revista-urgente'));
-  const place = item.region === 'brasil' && Object.hasOwn(brazilRegions, item.brazilRegion) ? brazilRegions[item.brazilRegion] : geography[item.region];
+  const where = item.region === 'mundo' ? worldFilter(item.country) : null;
+  const country = where ? worldCountries[where.country] : null;
+  const place = country ? [country.name, Object.hasOwn(country.regions, item.worldRegion) ? country.regions[item.worldRegion] : null].filter(Boolean).join(' / ') :
+    (item.region === 'brasil' && Object.hasOwn(brazilRegions, item.brazilRegion) ? brazilRegions[item.brazilRegion] : geography[item.region]);
   row.append(make('span', `${label[item.category]} · ${place}`, 'revista-category'));
   return row;
 }
@@ -119,11 +123,16 @@ function card(item) {
 }
 function render() {
   if (!loaded) return;
+  const world = worldFilter(region.value);
+  const country = world ? worldCountries[world.country] : null;
   const filtered = items.filter(item => (filter.value === 'all' || filter.value === item.category) &&
     (region.value === 'all' || region.value === item.region ||
-      (item.region === 'brasil' && Object.hasOwn(brazilRegions, region.value) && region.value === item.brazilRegion)));
+      (item.region === 'brasil' && Object.hasOwn(brazilRegions, region.value) && region.value === item.brazilRegion) ||
+      (world && item.region === 'mundo' && item.country === world.country && (!world.worldRegion || world.worldRegion === item.worldRegion))));
   const place = brazilRegions[region.value];
-  $('revista-feed-title').textContent = place ? 'Notícias do ' + place : 'Últimas notícias';
+  $('revista-feed-title').textContent = country ? 'Notícias ' + country.place + (world.worldRegion ? ' · ' + country.regions[world.worldRegion] : '') :
+    (place ? 'Notícias do ' + place : region.value === 'mundo' ? 'Notícias do mundo' : 'Últimas notícias');
+  renderWorldRegions(world);
   for (const a of document.querySelectorAll('[data-praca]')) {
     if (a.dataset.praca === region.value) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -133,6 +142,22 @@ function render() {
   more.hidden = filtered.length <= limit;
   status.textContent = (filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'notícia' : 'notícias'}.` : 'Nenhuma notícia neste filtro.') +
     (checked ? ' Edição atualizada em ' + time.format(checked) + ' (horário de Brasília).' : '');
+}
+function renderWorldRegions(world) {
+  const root = $('revista-mundo-regioes');
+  if (root.dataset.country === (world?.country ?? '')) return;
+  root.dataset.country = world?.country ?? '';
+  root.hidden = !world;
+  root.replaceChildren();
+  if (!world) return;
+  const country = worldCountries[world.country];
+  root.append(make('p', 'Regiões ' + country.place));
+  for (const [key, name] of Object.entries(country.regions)) {
+    const a = make('a', name);
+    a.dataset.praca = world.country + '-' + key;
+    a.href = './noticias.html?regiao=' + a.dataset.praca + '#mundo';
+    root.append(a);
+  }
 }
 function verifySources(entries) {
   const list = make('ul', '', 'revista-verificacao');
@@ -262,7 +287,7 @@ async function load() {
 filter.addEventListener('change', () => { limit = 9; render(); });
 region.addEventListener('change', () => {
   const url = new URL(location.href);
-  if (Object.hasOwn(brazilRegions, region.value)) url.searchParams.set('regiao', region.value);
+  if (region.value !== 'all') url.searchParams.set('regiao', region.value);
   else url.searchParams.delete('regiao');
   history.replaceState(history.state, '', url);
   limit = 9; render();
@@ -282,11 +307,21 @@ list.addEventListener('click', event => {
 });
 window.addEventListener('popstate', () => route(true));
 $('revista-title').tabIndex = -1;
+for (const [key, country] of Object.entries(worldCountries)) {
+  const group = document.createElement('optgroup');
+  group.label = country.name;
+  for (const [value, name] of [[key, country.name + ' (todas as regiões)'], ...Object.entries(country.regions).map(([id, name]) => [key + '-' + id, name])]) {
+    const option = make('option', name);
+    option.value = value;
+    group.append(option);
+  }
+  region.append(group);
+}
 const incomingUrl = new URL(location.href);
 const incomingTopic = incomingUrl.searchParams.get('tema');
 if (Object.hasOwn(label, incomingTopic)) filter.value = incomingTopic;
 const incomingRegion = incomingUrl.searchParams.get('regiao');
-if (Object.hasOwn(brazilRegions, incomingRegion) || Object.hasOwn(geography, incomingRegion)) region.value = incomingRegion;
+if (worldFilter(incomingRegion) || Object.hasOwn(brazilRegions, incomingRegion) || Object.hasOwn(geography, incomingRegion)) region.value = incomingRegion;
 const oldId = incomingUrl.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1] || incomingUrl.searchParams.get('noticia');
 if (/^[a-f0-9]{16}$/.test(oldId ?? '')) history.replaceState(history.state, '', articlePath(oldId));
 const embedded = $('revista-dados');

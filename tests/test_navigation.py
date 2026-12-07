@@ -325,6 +325,43 @@ class NavigationTest(unittest.TestCase):
         self.page.locator("#revista-lista a[data-news-open]").first.click()
         expect(self.page.locator("#revista-artigo h1")).to_contain_text("Vila Emanuelly")
 
+    def test_radar_world_filters_keep_countries_and_regions_separate(self):
+        common = {"summary": "Resumo verificado.", "importance": "Contexto.",
+                  "category": "tech", "region": "mundo", "publishedAt": "2026-12-01T11:00:00Z",
+                  "sources": [{"name": "Fonte", "url": "https://example.org/fonte",
+                               "publishedAt": "2026-12-01"}]}
+        items = [
+            dict(common, id="aaaaaaaaaaaaaaaa", title="Xangai", country="china", worldRegion="leste"),
+            dict(common, id="bbbbbbbbbbbbbbbb", title="Notícia nacional chinesa", country="china"),
+            dict(common, id="cccccccccccccccc", title="Novosibirsk", country="russia", worldRegion="siberia"),
+            dict(common, id="dddddddddddddddd", title="Califórnia", country="eua", worldRegion="oeste"),
+            dict(common, id="eeeeeeeeeeeeeeee", title="Matéria global"),
+            dict(common, id="ffffffffffffffff", title="Goiânia", region="brasil", brazilRegion="centro-oeste"),
+        ]
+        self.page.set_viewport_size({"width": 360, "height": 780})
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
+        self.page.goto(self.url + "noticias.html?regiao=china#mundo", wait_until="domcontentloaded")
+        stories = self.page.locator("#revista-lista h3")
+        world = self.page.locator("#mundo")
+        expect(stories).to_have_text(["Xangai", "Notícia nacional chinesa"])
+        expect(world.get_by_role("link", name="China", exact=True)).to_have_attribute("aria-current", "page")
+        world.get_by_role("link", name="Leste", exact=True).click()
+        expect(self.page).to_have_url(self.url + "noticias.html?regiao=china-leste#mundo")
+        expect(stories).to_have_text(["Xangai"])
+        expect(self.page.locator("#revista-lista .revista-category")).to_have_text("Tecnologia · China / Leste")
+        world.get_by_role("link", name="Rússia", exact=True).click()
+        expect(world.locator("#revista-mundo-regioes a")).to_have_count(8)
+        expect(stories).to_have_text(["Novosibirsk"])
+        world.get_by_role("link", name="Sibéria", exact=True).click()
+        expect(stories).to_have_text(["Novosibirsk"])
+        self.page.locator("#revista-regiao").select_option("eua-oeste")
+        expect(stories).to_have_text(["Califórnia"])
+        world.get_by_role("link", name="Todo o mundo", exact=True).click()
+        expect(stories).to_have_count(5)
+        self.page.locator('#regioes [data-praca="centro-oeste"]').click()
+        expect(stories).to_have_text(["Goiânia"])
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 360)
+
     def test_radar_sports_news_keeps_scores_and_filters_the_feed(self):
         items = [
             {"id": "aaaaaaaaaaaaaaaa", "category": "ia", "title": "Fora do esporte",
