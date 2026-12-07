@@ -26,7 +26,7 @@ export function frontMarkup() {
     </fieldset>
     <div id="portal-content" aria-busy="true">
       <div class="portal-stage portal-initial" aria-hidden="true">
-        <div class="portal-hero"><div class="portal-illustration radar-display"><div class="radar-dial"></div></div><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
+        <div class="portal-hero"><div class="portal-illustration radar-display portal-radar-backdrop" aria-hidden="true"><div class="radar-dial"></div></div><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
       </div>
     </div>
     <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição da BravaCode…</p>
@@ -53,15 +53,16 @@ function stamp(item) {
   row.append(time, item.lang === 'en' ? ' · Em inglês' : '');
   return row;
 }
+function radarBackdrop() {
+  const art = el('div', 'portal-illustration radar-display portal-radar-backdrop');
+  art.setAttribute('aria-hidden', 'true');
+  art.append(el('div', 'radar-dial'));
+  return art;
+}
 function story(item, lead = false) {
   const container = el('article', lead ? 'portal-hero' : 'portal-story');
   container.dataset.topic = item.category;
-  if (lead) {
-    const art = el('div', 'portal-illustration radar-display');
-    art.setAttribute('aria-hidden', 'true');
-    art.append(el('div', 'radar-dial'), el('div', 'radar-badge', 'BRAVA / RADAR'));
-    container.append(art);
-  }
+  if (lead) container.append(radarBackdrop());
   const copy = el('div', lead ? 'portal-hero-copy' : 'portal-story-copy');
   const heading = el(lead ? 'h2' : 'h3');
   const link = el('a', '', item.title);
@@ -122,7 +123,7 @@ export function bindFront(root) {
       latest.setAttribute('aria-labelledby','portal-latest-heading');
       const latestHeading = el('h2','', 'Mais manchetes');
       latestHeading.id = 'portal-latest-heading';
-      latest.append(latestHeading, ...rest.map(item => story(item)));
+      latest.append(radarBackdrop(), latestHeading, ...rest.map(item => story(item)));
       stage.append(latest);
     }
     content.replaceChildren(stage);
