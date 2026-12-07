@@ -304,6 +304,17 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
 
     def test_radar_regional_links_filter_verified_story_and_keep_old_routes(self):
+        common = {"summary": "Informações verificadas para o teste.", "importance": "Contexto.",
+                  "category": "politica", "region": "brasil",
+                  "publishedAt": "2026-12-01T11:00:00Z",
+                  "sources": [{"name": "Fonte", "url": "https://example.org/fonte",
+                               "publishedAt": "2026-12-01"}]}
+        items = [
+            dict(common, id="aaaaaaaaaaaaaaaa", title="Educação ambiental em Anamã", brazilRegion="norte"),
+            dict(common, id="bbbbbbbbbbbbbbbb", title="Regularização da Vila Emanuelly", brazilRegion="centro-oeste"),
+            dict(common, id="cccccccccccccccc", title="Notícia nacional"),
+        ]
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
         self.page.goto(self.url + "noticias.html?regiao=norte#regioes", wait_until="domcontentloaded")
         expect(self.page.locator("#regioes a")).to_have_count(5)
         expect(self.page.locator('#regioes [data-praca="norte"]')).to_have_attribute("aria-current", "page")
