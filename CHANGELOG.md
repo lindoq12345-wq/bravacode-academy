@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- A capa prioriza Radar Brava e Radar do Esporte, mantendo o catálogo e o laboratório acessíveis.
+
 - Catálogo: amplia a seleção do Aprenda Mais (MEC) e adiciona cursos da Escola Virtual.Gov (Enap), com links oficiais e certificado gratuito mediante conclusão.
 
 - Radar: navegação pelas cinco regiões brasileiras com links compartilháveis e matérias regionais; o Radar do Esporte exibe a editoria de esportes sem alterar placares ou agenda.
