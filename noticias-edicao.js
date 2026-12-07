@@ -1,6 +1,107 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "cne-prevencao-violencias-escolares-07dez2026",
+    "title": "CNE abre debate sobre prevenção da violência nas escolas",
+    "summary": "O Conselho Nacional de Educação marcou para 7 de dezembro, das 9h às 12h, uma audiência híbrida sobre a proposta de diretrizes nacionais para a convivência escolar e a prevenção de violências. A sessão está prevista no plenário do CNE e pelo Teams.",
+    "importance": "A audiência discute uma proposta, não uma regra em vigor. A agenda oficial reúne as orientações de participação.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-07T07:47:35-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Conselho Nacional de Educação · Brasil Participativo",
+        "url": "https://brasilparticipativo.presidencia.gov.br/processes/prevescolaresaudiencia"
+      }
+    ]
+  },
+  {
+    "id": "bolsa-familia-calendario-dezembro-unificado-2026",
+    "title": "Bolsa Família de dezembro será pago em 10/12 para todos os finais de NIS",
+    "summary": "O Ministério do Desenvolvimento Social e a Caixa unificaram o calendário de dezembro. Segundo o ministério, as famílias beneficiárias poderão movimentar o pagamento na quinta-feira, 10 de dezembro, qualquer que seja o final do NIS.",
+    "importance": "A mudança é de data, não de valor. Para consultar o crédito, use os aplicativos oficiais da Caixa.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-07T07:47:34-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério do Desenvolvimento e Assistência Social",
+        "url": "https://www.gov.br/mds/pt-br/noticias-e-conteudos/Noticias/2026/bolsa-familia-tera-pagamento-antecipado-para-10-de-dezembro/",
+        "publishedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "ons-capital-natural-reino-unido-07dez2026",
+    "title": "Reino Unido estima valor de seus ativos naturais em £ 1,4 trilhão",
+    "summary": "O escritório nacional de estatísticas do Reino Unido divulgou em 7 de dezembro que os ativos naturais cobertos por seu levantamento tinham valor econômico estimado de £ 1,4 trilhão em 2024, a preços de 2025. A conta anual dos serviços medidos foi de £ 42 bilhões, uma medida diferente.",
+    "importance": "O valor dos ativos estima benefícios futuros e não equivale a receita anual ou dinheiro disponível. A medição ainda está em desenvolvimento e não cobre todos os serviços da natureza.",
+    "category": "economia",
+    "region": "mundo",
+    "publishedAt": "2026-12-07T07:47:33-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Office for National Statistics (Reino Unido)",
+        "url": "https://www.ons.gov.uk/economy/environmentalaccounts/bulletins/uknaturalcapitalaccounts/1998to2024",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "unitedxr-bruxelas-07dez2026",
+    "title": "Bruxelas recebe demonstrações e debates sobre realidade estendida",
+    "summary": "A conferência UnitedXR Europe está programada para 7 a 9 de dezembro. A agenda da Comissão Europeia inclui demonstrações de projetos financiados pela União Europeia, uma discussão sobre o uso responsável da tecnologia e, no segundo dia, uma sessão sobre óculos inteligentes.",
+    "importance": "A realidade estendida reúne tecnologias imersivas como realidade virtual e aumentada. A programação mostra como projetos na Europa estão explorando usos para além dos jogos, inclusive em educação e saúde.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-07T07:47:32-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Comissão Europeia",
+        "url": "https://digital-strategy.ec.europa.eu/en/events/european-commission-unitedxr-europe-2026",
+        "publishedAt": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "arquivo-nacional-descreve-ai-testes-dez2026",
+    "title": "Arquivo Nacional prepara testes de IA para ajudar a catalogar o acervo",
+    "summary": "Depois de concluir uma fase de desenvolvimento, o Arquivo Nacional anunciou que vai testar o Descreve.AI com documentos digitalizados do acervo. A ferramenta sugere nomes, datas, lugares e outros campos de catalogação, apontando os trechos que sustentam cada sugestão.",
+    "importance": "O processamento é feito em servidores do órgão com modelos abertos. As sugestões ficam sob revisão profissional, e a nova etapa ainda é de testes internos, não de abertura ao público.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-07T07:47:31-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Arquivo Nacional",
+        "url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/copy_of_noticias/arquivo-nacional-conclui-segunda-fase-do-descreve-ai-e-prepara-testes-da-ferramenta-de-inteligencia-artificial-com-documentos-do-acervo",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "goiania-vila-emanuelly-acordo-regularizacao-dez2026",
+    "title": "Acordo para regularizar a Vila Emanuelly em Goiânia prevê atender 500 famílias",
+    "summary": "A União e a Prefeitura de Goiânia firmaram em 2 de dezembro um acordo para avançar na regularização de 12 áreas públicas na Vila Emanuelly, no Jardim Novo Mundo. O Ministério da Gestão divulgou os detalhes em 4 de dezembro.",
+    "importance": "A cooperação tem vigência de quatro anos e prevê atender 500 famílias. A assinatura não significa que os títulos de propriedade já foram entregues.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-07T07:47:30-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério da Gestão e da Inovação",
+        "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/acordo-entre-governo-do-brasil-e-prefeitura-de-goiania-preve-regularizacao-fundiaria-para-500-familias/",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
     id: 'cgu-politica-ia-180-dias-dez2026',
     title: 'CGU cria regras para uso de IA e dá 180 dias para adequação',
     summary: 'A Controladoria-Geral da União instituiu sua Política de Ciência de Dados e de Inteligência Artificial, com regras obrigatórias para desenvolvimento, contratação, implantação e uso dessas tecnologias. As soluções em produção ou em desenvolvimento terão 180 dias para se adequar. A norma é a Portaria Normativa SE/CGU nº 303, de 2 de dezembro, publicada no Diário Oficial da União nesta sexta-feira, 4 de dezembro.',
