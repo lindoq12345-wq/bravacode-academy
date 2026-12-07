@@ -36,8 +36,11 @@ export function renderArticlePage(template, article) {
     <meta name="twitter:image" content="${image}">
     <meta name="twitter:image:alt" content="${title} — ${description}">`;
   const sources = article.sources.map(source => `<li><a href="${escape(source.url)}">${escape(source.name)}</a></li>`).join('');
+  const dek = article.dek ? `<p class="revista-linha-fina">${escape(article.dek)}</p>` : '';
+  const published = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' }).format(new Date(article.publishedAt));
   const body = `<article id="revista-artigo" class="revista-artigo"><a href="./noticias.html">← Voltar às notícias</a>
-    <header class="revista-artigo-cabecalho"><h1>${title}</h1></header>
+    <header class="revista-artigo-cabecalho"><h1>${title}</h1>${dek}
+    <p class="revista-meta">Redação BravaCode · <time datetime="${article.publishedAt}">${published}</time></p></header>
     <h2>O que aconteceu</h2><p>${escape(article.summary)}</p>
     <h2>Por que importa</h2><p>${escape(article.importance)}</p>
     <h2>Fontes para conferir</h2><ul>${sources}</ul></article>
