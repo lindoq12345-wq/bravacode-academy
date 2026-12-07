@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-placar-agenda1";
+const CACHE_NAME = "bravacode-shell-campeonatos1";
 const PRECACHE = [
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=atalhos1", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
@@ -6,7 +6,7 @@ const PRECACHE = [
   "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=radar-nav1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
   "./portal-front.js?v=4", "./portal-front.css?v=menu-esporte1", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
   "./news-community.js?v=radar-cabecalho1", "./noticias.html", "./noticias.js?v=radar-editorial1", "./noticias.css?v=radar-editorial1",
-  "./radar-esporte.html", "./radar-esporte.css?v=agenda1", "./radar-placar.js?v=1", "./radar-placar-data.js?v=1",
+  "./radar-esporte.html", "./radar-esporte.css?v=campeonatos1", "./radar-placar.js?v=2", "./radar-placar-data.js?v=1", "./radar-campeonatos.js?v=1", "./radar-campeonatos-dados.js?v=1", "./radar-tabelas-data.js?v=1",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=4", "./cursos-abertos.js?v=3", "./cursos-abertos.js?v=4", "./sala-de-estudo.css?v=1",
   "./practice-answer-key.js?v=0.1.0",

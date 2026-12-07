@@ -139,7 +139,7 @@ class NavigationTest(unittest.TestCase):
                 for name, key in (("Copa do Brasil", "BrazilCopadoBrasil"),
                                   ("Brasileirão Série A", "BrazilSerieA"),
                                   ("Brasileirão Série B", "BrazilSerieB")):
-                    target = self.page.get_by_text(name, exact=True)
+                    target = self.page.locator(".sports-scores").get_by_text(name, exact=True)
                     details = target.locator("..")
                     if details.get_attribute("open") is None:
                         target.press("Enter")
@@ -213,6 +213,51 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#sports-agenda-info")).to_contain_text("calendário alternativo")
         expect(self.page.get_by_role("link", name="Powered by SportScore")).to_be_visible()
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
+
+    def test_brazil_competition_agenda_and_colored_standings(self):
+        provider = "https://sportscore.com/api/widget/"
+        def respond(route):
+            url = urlparse(route.request.url)
+            q = parse_qs(url.query)
+            headers = {"Access-Control-Allow-Origin": "*"}
+            if url.path.endswith("/standings/"):
+                slug = q["slug"][0]
+                route.fulfill(headers=headers, json={"competition_slug": slug,"tables":[
+                    {"group":"Group 1","rows":[
+                        {"pos":1,"team":"Flamengo - RJ","team_slug":"flamengo-rj","pts":82,"p":38,"promo_name":"Qualified"},
+                        {"pos":2,"team":"Vila Nova - GO","team_slug":"vila-nova-go","pts":70,"p":38,"promo_name":"Upgrade Team"},
+                        {"pos":20,"team":"Exemplo de teste","team_slug":"exemplo","pts":20,"promo_name":"Relegation"}
+                    ]},
+                ]})
+            elif url.path.endswith("/team/"):
+                slug = q["slug"][0]
+                team = {"slug":slug,"country":"Brazil","name":"Vila Nova - GO" if slug=="vila-nova-go" else slug}
+                route.fulfill(headers=headers,json={"team":team,"matches":[]})
+            else:
+                route.fulfill(headers=headers,json={"matches":[]})
+        self.context.route(provider + "**", respond)
+        self.context.route("https://football-mania.com/widget?**", lambda route: route.fulfill(body="Jogos de teste"))
+        self.page.set_viewport_size({"width":320,"height":850})
+        self.page.goto(self.url + "radar-esporte.html")
+        leagues=self.page.locator("#sports-competition")
+        expect(leagues.locator("option")).to_have_count(108)
+        leagues.select_option("BrazilGoiano1")
+        expect(self.page.locator("#sports-competition-frame")).to_have_attribute("title","Agenda e resultados: Campeonato Goiano")
+        expect(self.page.locator("#sports-competition-source")).to_have_attribute("href","https://football-mania.com/pt-BR/fixtures/BrazilGoiano1")
+        section=self.page.locator("#classificacao")
+        expect(section.locator("table caption")).to_have_text("Grupo 1")
+        expect(section.locator("[data-zone='up'] .sports-points")).to_have_text("70")
+        expect(section.locator("[data-zone='down'] .sports-zone-label")).to_have_text("Rebaixamento")
+        section.get_by_role("button",name="Ver agenda: Vila Nova - GO").click()
+        expect(self.page.locator("#sports-team")).to_have_value("vila-nova-go")
+        expect(self.page.locator("#sports-agenda-title")).to_be_focused()
+        self.page.locator("#sports-club-name").fill("Vila Nova - GO")
+        self.page.get_by_role("button",name="Buscar clube",exact=True).click()
+        expect(self.page.locator("#sports-club-search-status")).to_contain_text("Selecionado: Vila Nova - GO")
+        self.page.locator("#sports-standings-competition").select_option("fm:BrazilCopadoBrasil")
+        expect(self.page.locator("#sports-standings-status")).to_contain_text("Mata-mata")
+        expect(section.locator("table")).to_have_count(0)
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),320)
 
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"

@@ -1,5 +1,9 @@
 # Roteiro
 
+## Cobertura de campeonatos e clubes
+
+- Atualizar periodicamente o índice dos campeonatos disponíveis, que inclui acervos históricos. Usar a classificação por grupo da fonte sem presumir zonas, temporadas ou pontos. Exibir uma alternativa quando não houver dados.
+
 ## Placar automático do Radar do Esporte
 
 - A agenda por clube e o minuto a minuto usam SportScore com crédito visível. Mostrar explicitamente faltas de cobertura, e preservar os placares por campeonato como alternativa.
