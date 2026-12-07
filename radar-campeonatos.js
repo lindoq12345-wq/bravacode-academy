@@ -185,3 +185,30 @@ byId("sports-club-search").addEventListener("submit",async event=>{
     if(revision===clubRevision) help.textContent="Não achei o clube na fonte. Use o nome completo com estado ou consulte a agenda do campeonato.";
   }
 });
+
+
+// Calendário oficial de pré-temporada: sem criar placares ou datas ainda não informados.
+const goianaoClub = byId("sports-goianao-club");
+const goianaoList = byId("sports-goianao-games");
+const goianaoFilter = byId("sports-goianao-filter");
+const goianaoStandings = byId("sports-goianao-standings");
+if (goianaoClub && goianaoList && goianaoFilter && goianaoStandings) {
+  const games = [...goianaoList.children];
+  function filterGoianao() {
+    const slug = goianaoClub.value;
+    let visible = 0;
+    for (const game of games) {
+      game.hidden = Boolean(slug) && !game.dataset.goianaoClubes.split(" ").includes(slug);
+      if (!game.hidden) visible++;
+    }
+    byId("sports-goianao-count").textContent = `${visible} jogos na primeira fase.`;
+  }
+  goianaoFilter.hidden = false;
+  goianaoClub.addEventListener("change", filterGoianao);
+  filterGoianao();
+  goianaoStandings.hidden = false;
+  goianaoStandings.addEventListener("click", () => {
+    tableSelect.value = "brazilian-campeonato-goiano";
+    void setTable();
+  });
+}

@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar do Esporte: seção do Goianão 2027 com 21 jogos da primeira fase e filtros para Vila Nova, Atlético-GO e Goiás; textos em branco no fundo escuro e destaque para a Copa Intercontinental de 2026.
+
 - Radar do Esporte: agenda por competições, busca de clubes brasileiros e tabelas por pontos com cores e legenda. Ajusta o azul do Radar para um tom mais discreto.
 
 - Radar do Esporte: lista ao vivo, agenda por clube e eventos por minuto, com indicação de dados indisponíveis ou desatualizados.

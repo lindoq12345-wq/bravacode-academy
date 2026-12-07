@@ -276,6 +276,33 @@ class NavigationTest(unittest.TestCase):
         expect(section.locator("table")).to_have_count(0)
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),320)
 
+    def test_goianao_filters_three_local_clubs_and_uses_white_text(self):
+        self.page.set_viewport_size({"width": 320, "height": 850})
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        self.page.get_by_role("link", name="Mundial 2026", exact=True).click()
+        tournament = self.page.locator("#mundial")
+        expect(tournament.get_by_role("heading")).to_contain_text("pode cruzar com o PSG")
+        expect(tournament).to_contain_text("16 dez. · 13h")
+        self.page.get_by_role("link", name="Goianão", exact=True).click()
+        section = self.page.locator("#goianao")
+        expect(section.get_by_role("heading", name="Goianão 2027")).to_be_visible()
+        games = section.locator("#sports-goianao-games li:visible")
+        expect(games).to_have_count(21)
+        field = section.get_by_label("Filtrar jogos do Goianão por clube")
+        for club, rival in (("vila", "Jataiense"), ("atletico", "CRAC"), ("goias", "Anápolis")):
+            field.select_option(club)
+            expect(games).to_have_count(8)
+            expect(games.first).to_contain_text(rival)
+        expect(section.get_by_role("link", name="Tabela oficial e regulamento da FGF")).to_have_attribute(
+            "href", "https://www.fgf.esp.br/pt/noticias/view.php?q=25537"
+        )
+        self.assertEqual("rgb(255, 255, 255)", games.first.locator(".sports-match-meta").evaluate(
+            "(element) => getComputedStyle(element).color"
+        ))
+        section.get_by_role("link", name="Ver classificação disponível na fonte").click()
+        expect(self.page.locator("#sports-standings-competition")).to_have_value("brazilian-campeonato-goiano")
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
+
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
