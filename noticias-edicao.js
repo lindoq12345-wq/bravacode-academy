@@ -1,6 +1,34 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "gpt-6-2-astra-blender-cenario-3d-dois-quadros",
+    "title": "GPT-6.2 Astra recria cenário em 3D a partir de dois quadros de vídeo",
+    "dek": "Na demonstração da OpenAI, o Codex montou um ambiente no Blender e transformou o cenário em um espaço explorável.",
+    "summary": "A OpenAI mostrou o GPT-6.2 Astra usando o Codex para recriar um cômodo no Blender a partir de dois quadros de um vídeo. Na demonstração, o cenário ganhou mudanças de decoração e iluminação, virou um espaço interativo e serviu de base para um fundo virtual de webcam. A demonstração foi publicada em 17 de novembro, quando a empresa apresentou o Astra e o Sol, dois modelos da família GPT-6.2.",
+    "importance": "O exemplo mostra como sair da referência visual e chegar a um protótipo 3D que dá para explorar e editar. Não é um produto separado chamado “GPT-6.2 for 3D”, nem uma garantia de que duas imagens revelem medidas precisas ou partes que não aparecem nelas. Para um primeiro projeto de portfólio, vale tentar recriar um cômodo simples a partir de fotos próprias, conferir escala e iluminação no Blender e publicar uma comparação entre a referência e o resultado. O anúncio situa essas versões de Astra e Sol no ChatGPT Work, no Codex e na API.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-07T15:40:09-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "OpenAI · vídeo da demonstração no Blender",
+        "url": "https://www.youtube.com/watch?v=tKoDPOrLMX0",
+        "publishedAt": "2026-11-17"
+      },
+      {
+        "name": "OpenAI · anúncio de GPT-6.2 Astra e Sol",
+        "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+        "publishedAt": "2026-11-17"
+      },
+      {
+        "name": "OpenAI API · registro de lançamento",
+        "url": "https://developers.openai.com/api/docs/changelog",
+        "publishedAt": "2026-11-17"
+      }
+    ]
+  },
+  {
     "id": "goias-coopgo-financiamento-carros-eletricos-hibridos-dez2026",
     "title": "Goiás amplia subsídio para carros de motoristas de app; veja a simulação",
     "dek": "Crédito de até R$ 140 mil para cooperados da CoopGO. Veja como a carência muda a parcela e o que confirmar antes de contratar.",
