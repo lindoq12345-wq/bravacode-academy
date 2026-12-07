@@ -1,19 +1,17 @@
 import { runNewsCommunityRpc } from './account.js?v=noticias-sociais1';
 
-const newsUrl = 'https://bravacode-academy.vercel.app/noticias.html';
-export function articleShareUrl(articleId) {
-  if (typeof articleId !== 'string' || !/^[a-f0-9]{16}$/.test(articleId)) throw new TypeError('Identificador de notícia inválido.');
-  return newsUrl + '#noticia-' + articleId;
-}
+import { articleShareUrl, shortSummary } from './news-links.js';
+export { articleShareUrl } from './news-links.js';
+
 export function articleSocialLinks(article) {
   const url = articleShareUrl(article.id);
-  const facebookUrl = new URL(newsUrl);
-  facebookUrl.searchParams.set('noticia', article.id);
+  const summary = shortSummary(article, 245 - article.title.length);
+  const text = summary ? article.title + '\n' + summary : article.title;
   return {
-    whatsapp: 'https://wa.me/?' + new URLSearchParams({ text: article.title + '\n' + url }),
-    facebook: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: facebookUrl.href }),
-    x: 'https://twitter.com/intent/tweet?' + new URLSearchParams({ text: article.title, url }),
-    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url: facebookUrl.href }),
+    whatsapp: 'https://wa.me/?' + new URLSearchParams({ text: text + '\n' + url }),
+    facebook: 'https://www.facebook.com/sharer/sharer.php?' + new URLSearchParams({ u: url }),
+    x: 'https://twitter.com/intent/tweet?' + new URLSearchParams({ text, url }),
+    linkedin: 'https://www.linkedin.com/sharing/share-offsite/?' + new URLSearchParams({ url }),
   };
 }
 const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
@@ -118,7 +116,8 @@ export function commentErrorMessage(error) {
 
 export async function shareCommunityPage(browser, article) {
   const url = articleShareUrl(article.id);
-  const shareData = { title: article.title, url };
+  const text = shortSummary(article);
+  const shareData = { title: article.title, ...(text ? { text } : {}), url };
   if (typeof browser?.share === 'function') {
     try {
       await browser.share(shareData);

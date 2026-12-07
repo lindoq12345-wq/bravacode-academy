@@ -2,6 +2,13 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/noticia-:id([a-f0-9]{16}).html", "destination": "/api/noticia?id=:id" },
+    { "source": "/capa-:id([a-f0-9]{16})-:version([a-f0-9]{10}).png", "destination": "/api/noticia?id=:id&capa=1" }
+  ],
+  "functions": {
+    "api/noticia.js": { "includeFiles": "noticias.html" }
+  },
   "headers": [
     {
       "source": "/(.*)",

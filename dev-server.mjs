@@ -4,6 +4,7 @@ import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { publicCertificateKey } from "./certificado-assinado.js";
 import { publicPixConfig } from "./pix-config.js";
+import articleHandler from "./api/noticia.js";
 import { fetchNews, NEWS_CACHE } from "./noticias-feed.js";
 import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
@@ -51,6 +52,13 @@ createServer(async (request, response) => {
   if (path === "/api/pix-config") {
     response.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
     response.end(request.method === "HEAD" ? undefined : JSON.stringify(publicPixConfig(process.env)));
+    return;
+  }
+  const articleId = /^\/noticia-([a-f0-9]{16})\.html$/.exec(path)?.[1];
+  const coverId = /^\/capa-([a-f0-9]{16})-[a-f0-9]{10}\.png$/.exec(path)?.[1];
+  if (articleId || coverId) {
+    request.query = { id: articleId || coverId, capa: coverId ? '1' : undefined };
+    await articleHandler(request, response);
     return;
   }
   if (path === "/api/noticias") {

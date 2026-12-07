@@ -1,3 +1,4 @@
+import { articlePath } from './news-links.js';
 const topics = Object.freeze({
   all: 'Todas as notícias',
   ia: 'Inteligência artificial',
@@ -66,7 +67,7 @@ function story(item, lead = false) {
   const copy = el('div', lead ? 'portal-hero-copy' : 'portal-story-copy');
   const heading = el(lead ? 'h2' : 'h3');
   const link = el('a', '', item.title);
-  link.href = './noticias.html#noticia-' + item.id;
+  link.href = articlePath(item.id);
   link.lang = item.lang;
   heading.append(link);
   if (item.breaking === true && Date.now() - Date.parse(item.publishedAt) < 6 * 3600_000) copy.append(el('strong', 'portal-breaking', 'Última hora'));

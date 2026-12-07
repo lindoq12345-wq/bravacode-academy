@@ -1,3 +1,4 @@
+import { articlePath } from './news-links.js';
 const list = document.getElementById('sports-news-list');
 const status = document.getElementById('sports-news-status');
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
@@ -17,7 +18,7 @@ function card(item) {
   stamp.dateTime = item.publishedAt;
   const heading = make('h3');
   const link = make('a', item.title);
-  link.href = './noticias.html#noticia-' + item.id;
+  link.href = articlePath(item.id);
   heading.append(link);
   li.append(stamp, heading);
   if (typeof item.dek === 'string' && item.dek.trim()) li.append(make('p', item.dek.trim()));

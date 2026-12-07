@@ -62,7 +62,7 @@ test('compartilha URL canônica, sem parâmetros privados, e respeita o cancelam
     share: async payload => received.push(payload),
     clipboard: { writeText: () => assert.fail('não copiar após sucesso do compartilhamento') },
   }, story), 'shared');
-  assert.deepEqual(received, [{ title: story.title, url: 'https://bravacode-academy.vercel.app/noticias.html#noticia-0123456789abcdef' }]);
+  assert.deepEqual(received, [{ title: story.title, url: 'https://bravacode-academy.vercel.app/noticia-0123456789abcdef.html' }]);
   assert.equal(await shareCommunityPage({
     share: async () => { throw Object.assign(new Error(), { name: 'AbortError' }); },
     clipboard: { writeText: () => assert.fail('não copiar após cancelamento') },
@@ -110,8 +110,7 @@ test('atalhos sociais preservam a notícia e codificam título e parâmetros', (
   const facebook = new URL(links.facebook);
   assert.equal(facebook.hostname, 'www.facebook.com');
   const landing = new URL(facebook.searchParams.get('u'));
-  assert.equal(landing.pathname, '/noticias.html');
-  assert.equal(landing.searchParams.get('noticia'), story.id);
+  assert.equal(landing.href, storyUrl);
   const x = new URL(links.x);
   assert.equal(x.pathname, '/intent/tweet');
   assert.equal(x.searchParams.get('text'), title);

@@ -339,7 +339,7 @@ class NavigationTest(unittest.TestCase):
         section = self.page.locator("#noticias-esporte")
         links = section.locator("#sports-news-list a")
         expect(links).to_have_text(["Federação confirma os jogos", "Clube anuncia sua agenda"])
-        expect(links.first).to_have_attribute("href", "./noticias.html#noticia-cccccccccccccccc")
+        expect(links.first).to_have_attribute("href", "/noticia-cccccccccccccccc.html")
         expect(section).not_to_contain_text("Fora do esporte")
         expect(self.page.locator("#sports-live-matches")).to_be_attached()
 
@@ -380,6 +380,25 @@ class NavigationTest(unittest.TestCase):
         self.page.goto(self.url + "noticias.html")
         self.page.get_by_role("link", name="Ajuda", exact=True).click()
         expect(self.page.locator("#assistant-panel")).to_be_visible()
+
+    def test_social_article_is_readable_without_javascript(self):
+        context = self.browser.new_context(java_script_enabled=False)
+        self.addCleanup(context.close)
+        page = context.new_page()
+        stories = context.request.get(self.url + "api/noticias").json()["items"][:2]
+        images = set()
+        for story in stories:
+            path = "noticia-" + story["id"] + ".html"
+            response = page.goto(self.url + path)
+            self.assertEqual(response.status, 200)
+            expect(page.get_by_role("heading", level=1)).to_have_text(story["title"])
+            expect(page.locator('meta[property="og:title"]')).to_have_attribute("content", story["title"])
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", "https://bravacode-academy.vercel.app/" + path)
+            image = page.locator('meta[property="og:image"]').get_attribute("content")
+            expect(page.locator('meta[name="twitter:image"]')).to_have_attribute("content", image)
+            images.add(image)
+        self.assertEqual(len(images), 2)
+        self.assertEqual(context.request.get(self.url + "noticia-0000000000000000.html").status, 404)
 
     def test_radar_menu_available_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False,
@@ -506,17 +525,17 @@ class NavigationTest(unittest.TestCase):
         links = {name: urlparse(share_panel.get_by_role("link", name=name, exact=True).get_attribute("href"))
                  for name in ("WhatsApp", "Facebook", "X")}
         share_panel.get_by_role("button", name="Copiar link").click()
-        url = "https://bravacode-academy.vercel.app/noticias.html#noticia-bbbbbbbbbbbbbbbb"
+        url = "https://bravacode-academy.vercel.app/noticia-bbbbbbbbbbbbbbbb.html"
         page.wait_for_function("url => window.communityCopiedUrl === url", arg=url)
-        self.assertEqual(parse_qs(links["WhatsApp"].query)["text"], ["Segunda notícia\n" + url])
+        self.assertEqual(parse_qs(links["WhatsApp"].query)["text"], ["Segunda notícia\nNotícia de teste com fonte.\n" + url])
         self.assertEqual(parse_qs(links["X"].query)["url"], [url])
-        self.assertEqual(parse_qs(links["X"].query)["text"], ["Segunda notícia"])
+        self.assertEqual(parse_qs(links["X"].query)["text"], ["Segunda notícia\nNotícia de teste com fonte."])
         self.assertEqual(parse_qs(links["Facebook"].query)["u"], [
-            "https://bravacode-academy.vercel.app/noticias.html?noticia=bbbbbbbbbbbbbbbb"])
+            "https://bravacode-academy.vercel.app/noticia-bbbbbbbbbbbbbbbb.html"])
         second.get_by_role("link", name="Ler notícia: Segunda notícia").click()
         article = page.locator("#revista-artigo")
         expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
-        expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
+        expect(page).to_have_url(self.url + "noticia-bbbbbbbbbbbbbbbb.html")
         article_header = article.locator(".revista-artigo-cabecalho")
         header_sharing = article_header.get_by_role("group", name="Opções para compartilhar")
         expect(header_sharing).to_be_visible()
@@ -527,7 +546,7 @@ class NavigationTest(unittest.TestCase):
         self.assertEqual(article.locator('.brava-community [data-community="brava-community-share"]').count(), 0)
         linkedin = urlparse(header_sharing.get_by_role("link", name="LinkedIn").get_attribute("href"))
         self.assertEqual(parse_qs(linkedin.query)["url"], [
-            "https://bravacode-academy.vercel.app/noticias.html?noticia=bbbbbbbbbbbbbbbb"])
+            "https://bravacode-academy.vercel.app/noticia-bbbbbbbbbbbbbbbb.html"])
         for width in (320, 390, 1280):
             page.set_viewport_size({"width": width, "height": 844})
             for link in header_sharing.get_by_role("link").all():
@@ -542,7 +561,7 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
         page.goto(self.url + "noticias.html?noticia=bbbbbbbbbbbbbbbb")
         expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
-        expect(page).to_have_url(self.url + "noticias.html#noticia-bbbbbbbbbbbbbbbb")
+        expect(page).to_have_url(self.url + "noticia-bbbbbbbbbbbbbbbb.html")
 
     def test_community_guest_cannot_write_and_can_share_without_backend(self):
         page = self.community_page()
@@ -557,7 +576,7 @@ class NavigationTest(unittest.TestCase):
         first_offline.get_by_role("button", name="Compartilhar").click()
         first_offline.get_by_role("button", name="Copiar link").click()
         offline.wait_for_function(
-            "window.communityCopiedUrl === 'https://bravacode-academy.vercel.app/noticias.html#noticia-aaaaaaaaaaaaaaaa'")
+            "window.communityCopiedUrl === 'https://bravacode-academy.vercel.app/noticia-aaaaaaaaaaaaaaaa.html'")
         expect(offline.get_by_text("Curso livre; não equivale a diploma reconhecido pelo MEC.",
                                    exact=True)).to_be_visible()
 
@@ -844,7 +863,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_text("Última hora", exact=True)).to_be_visible()
         page.get_by_role("link", name="Ler notícia: Novo recurso de IA").click()
         expect(page.get_by_role("heading", level=1)).to_have_text("Novo recurso de IA")
-        self.assertIn("/noticias.html#noticia-", page.url)
+        self.assertIn("/noticia-123456789012abcd.html", page.url)
         expect(page.get_by_role("heading", name="O que aconteceu")).to_be_visible()
         expect(page.get_by_role("heading", name="Por que importa")).to_be_visible()
         expect(page.get_by_role("link", name="Fonte principal: " + primary["name"], exact=True)).to_have_attribute("href", primary["url"])
@@ -931,7 +950,7 @@ class NavigationTest(unittest.TestCase):
         page.get_by_role("button", name="Economia", exact=True).click()
         expect(page.get_by_role("button", name="Economia", exact=True)).to_have_attribute("aria-pressed", "true")
         expect(page.locator(".portal-hero h2")).to_have_text("Mudança na economia")
-        expect(page.locator(".portal-hero a")).to_have_attribute("href", "./noticias.html#noticia-123456789012abce")
+        expect(page.locator(".portal-hero a")).to_have_attribute("href", "/noticia-123456789012abce.html")
         page.unroute("**/api/noticias")
         page.route("**/api/noticias", lambda route: route.fulfill(status=503))
         page.reload()
