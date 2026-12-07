@@ -4,15 +4,21 @@ export const editorialItems = [
     "id": "cne-prevencao-violencias-escolares-07dez2026",
     "title": "CNE abre debate sobre prevenção da violência nas escolas",
     "summary": "O Conselho Nacional de Educação marcou para 7 de dezembro, das 9h às 12h, uma audiência híbrida sobre a proposta de diretrizes nacionais para a convivência escolar e a prevenção de violências. A sessão está prevista no plenário do CNE e pelo Teams.",
-    "importance": "A audiência discute uma proposta, não uma regra em vigor. A agenda oficial reúne as orientações de participação.",
+    "importance": "A audiência discute uma proposta, não uma regra em vigor. Quem não participar da sessão pode enviar contribuições escritas pelo Brasil Participativo até 15 de dezembro.",
     "category": "politica",
     "region": "brasil",
     "publishedAt": "2026-12-07T07:47:35-03:00",
     "breaking": false,
     "sources": [
       {
-        "name": "Conselho Nacional de Educação · Brasil Participativo",
-        "url": "https://brasilparticipativo.presidencia.gov.br/processes/prevescolaresaudiencia"
+        "name": "Brasil Participativo · agenda de 7/12",
+        "url": "https://brasilparticipativo.presidencia.gov.br/processes/prevescolaresaudiencia",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "Brasil Participativo · consulta aberta em 16/11",
+        "url": "https://brasilparticipativo.presidencia.gov.br/processes/prevescolares",
+        "publishedAt": "2026-11-16"
       }
     ]
   },
