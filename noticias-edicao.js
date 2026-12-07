@@ -591,4 +591,33 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "google-antigravity-recarrega-cota-gemini-dez2026",
+    "title": "Google recarrega cota do Gemini no Antigravity após atingir 5 milhões de usuários semanais",
+    "dek": "A recarga foi pontual e vale para o Gemini na ferramenta de programação, não para o app Gemini.",
+    "summary": "Varun Mohan, da equipe do Google Antigravity, anunciou em 5 de dezembro uma recarga da cota do Gemini para todos os usuários da plataforma de programação. A medida marcou a chegada a 5 milhões de usuários ativos por semana. Foi a segunda recarga anunciada em dezembro: no dia 1º, Mohan também informou que o Gemini 3.8 Flash e o Gemini 4 Argon estavam saindo da ferramenta.",
+    "importance": "Quem tinha esgotado a cota ganhou uma nova chance de usar o Gemini no Antigravity. Isso não torna o uso ilimitado: os limites e os modelos disponíveis continuam dependendo do plano. O anúncio é separado da liberação do recurso Tarefas no app Gemini no Brasil.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-07T10:34:00-03:00",
+    "breaking": false,
+    "featuredUntil": "2026-12-11T00:00:00-03:00",
+    "sources": [
+      {
+        "name": "Varun Mohan: recarga de 5 de dezembro",
+        "url": "https://x.com/_mohansolo/status/2129336314948681895",
+        "publishedAt": "2026-12-05"
+      },
+      {
+        "name": "Varun Mohan: recarga e mudança de modelos de 1º de dezembro",
+        "url": "https://x.com/_mohansolo/status/2127648858826223888",
+        "publishedAt": "2026-12-01"
+      },
+      {
+        "name": "Google Antigravity: documentação de planos consultada em 7 de dezembro",
+        "url": "https://antigravity.google/docs/plans?hl=en",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
 ];
