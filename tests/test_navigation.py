@@ -48,6 +48,11 @@ class NavigationTest(unittest.TestCase):
             viewport={"width": 390, "height": 844}, color_scheme="light"
         )
         self.addCleanup(self.context.close)
+        # Os testes de layout não dependem da Internet; cenários específicos substituem estas rotas.
+        self.context.route("https://football-mania.com/widget?**",
+                           lambda route: route.fulfill(content_type="text/html",body="<p>Placar</p>"))
+        self.context.route("https://sportscore.com/api/widget/**",
+                           lambda route: route.fulfill(headers={"Access-Control-Allow-Origin": "*"}, json={}))
         self.page = self.context.new_page()
         self.errors = []
         self.page.on("pageerror", lambda error: self.errors.append(str(error)))
