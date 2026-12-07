@@ -601,7 +601,6 @@ export const editorialItems = [
     "region": "mundo",
     "publishedAt": "2026-12-07T10:34:00-03:00",
     "breaking": false,
-    "featuredUntil": "2026-12-11T00:00:00-03:00",
     "sources": [
       {
         "name": "Varun Mohan: recarga de 5 de dezembro",
