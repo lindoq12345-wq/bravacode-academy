@@ -362,6 +362,37 @@ class NavigationTest(unittest.TestCase):
         expect(stories).to_have_text(["Goiânia"])
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 360)
 
+    def test_radar_language_selector_translates_articles_and_retains_filters(self):
+        self.page.set_viewport_size({"width": 360, "height": 800})
+        self.page.goto(self.url + "noticias.html?regiao=china-leste#mundo", wait_until="domcontentloaded")
+        selector = self.page.locator("#revista-idioma")
+        expect(selector).to_be_visible()
+        expect(selector).to_have_value("pt-BR")
+        selector.select_option("zh-CN")
+        expect(self.page.locator("html")).to_have_attribute("lang", "zh-CN")
+        expect(self.page.locator("#revista-regiao")).to_have_value("china-leste")
+        expect(self.page.locator("#mundo [data-praca='china']")).to_have_text("中国")
+        heading = self.page.locator("#revista-lista h3").first
+        expect(heading).to_contain_text("上海市委书记")
+        expect(heading).to_have_attribute("lang", "zh-CN")
+        self.page.locator("#revista-lista a[data-news-open]").first.click()
+        expect(self.page.locator("#revista-artigo h1")).to_contain_text("上海市委书记")
+        expect(selector).to_be_visible()
+        expect(self.page.locator("#revista-artigo").get_by_role("button", name="复制链接")).to_be_visible()
+        href = self.page.locator("#revista-artigo a[data-social=x]").get_attribute("href")
+        self.assertIn("idioma%3Dzh-CN", href)
+        selector.select_option("ru")
+        expect(self.page.locator("#revista-artigo h1")).to_contain_text("Шанхайского")
+        self.page.reload(wait_until="domcontentloaded")
+        expect(selector).to_have_value("ru")
+        expect(self.page.locator("link[rel=canonical]")).to_have_attribute(
+            "href", "https://bravacode-academy.vercel.app/noticia-ccda64b7f920fc77.html")
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 360)
+        self.page.goto(self.url + "noticia-edc5bb977e74e241.html?idioma=en", wait_until="domcontentloaded")
+        expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "pt-BR")
+        expect(self.page.locator("#revista-artigo .revista-idioma-original")).to_have_text("Available in Portuguese only.")
+        expect(self.page.locator("#revista-artigo").get_by_role("heading", name="What happened")).to_be_visible()
+
     def test_radar_sports_news_keeps_scores_and_filters_the_feed(self):
         items = [
             {"id": "aaaaaaaaaaaaaaaa", "category": "ia", "title": "Fora do esporte",

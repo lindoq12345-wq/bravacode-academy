@@ -3,8 +3,13 @@ import { runNewsCommunityRpc } from './account.js?v=noticias-sociais1';
 import { articleShareUrl, shortSummary } from './news-links.js';
 export { articleShareUrl } from './news-links.js';
 
+function shareUrl(article) {
+  const canonical = articleShareUrl(article.id);
+  return ['en', 'zh-CN', 'ru'].includes(article.lang) ? canonical + '?idioma=' + article.lang : canonical;
+}
+
 export function articleSocialLinks(article) {
-  const url = articleShareUrl(article.id);
+  const url = shareUrl(article);
   const summary = shortSummary(article, 245 - article.title.length);
   const text = summary ? article.title + '\n' + summary : article.title;
   return {
@@ -46,11 +51,17 @@ function sharingMarkup(id, url, header = false) {
   `;
 }
 
-export function bindArticleShare(root, article) {
-  const url = articleShareUrl(article.id);
+export function bindArticleShare(root, article, t) {
+  const url = shareUrl(article);
   const id = name => name + '-cabecalho-' + article.id;
   root.innerHTML = sharingMarkup(id, url, true);
-  bindSharing(root, article);
+  if (t) {
+    root.querySelector('[data-community="brava-social-panel"]').setAttribute('aria-label', t('shareOptions'));
+    root.querySelector('[data-community="brava-share-apps"]').textContent = t('shareApps');
+    root.querySelector('[data-community="brava-share-copy"]').textContent = t('shareCopy');
+    root.querySelector('[data-community="brava-community-link-wrap"] label').textContent = t('shareLink');
+  }
+  bindSharing(root, article, t);
 }
 
 function statusMarkup(id) {
@@ -115,7 +126,7 @@ export function commentErrorMessage(error) {
 }
 
 export async function shareCommunityPage(browser, article) {
-  const url = articleShareUrl(article.id);
+  const url = shareUrl(article);
   const text = shortSummary(article);
   const shareData = { title: article.title, ...(text ? { text } : {}), url };
   if (typeof browser?.share === 'function') {
@@ -135,11 +146,12 @@ export async function shareCommunityPage(browser, article) {
   return 'manual';
 }
 
-function bindSharing(root, article) {
+function bindSharing(root, article, t) {
   const field = id => root.querySelector('[data-community="' + id + '"]');
   const share = field('brava-community-share');
   const status = field('brava-community-status'), linkWrap = field('brava-community-link-wrap');
   const socialPanel = field('brava-social-panel'), shareApps = field('brava-share-apps');
+  field('brava-community-link').value = shareUrl(article);
   for (const [network, url] of Object.entries(articleSocialLinks(article))) {
     socialPanel.querySelector('[data-social="' + network + '"]').href = url;
   }
@@ -154,14 +166,14 @@ function bindSharing(root, article) {
     linkWrap.hidden = true;
     const result = await shareCommunityPage(browser, article);
     if (!root.isConnected || result === 'cancelled') return;
-    if (result === 'shared') status.textContent = 'Compartilhamento concluído.';
-    else if (result === 'copied') status.textContent = 'Link copiado.';
+    if (result === 'shared') status.textContent = t ? t('shareDone') : 'Compartilhamento concluído.';
+    else if (result === 'copied') status.textContent = t ? t('shareCopied') : 'Link copiado.';
     else {
       linkWrap.hidden = false;
       const input = field('brava-community-link');
       input.focus();
       input.select();
-      status.textContent = 'Copie o link selecionado para compartilhar.';
+      status.textContent = t ? t('shareManual') : 'Copie o link selecionado para compartilhar.';
     }
   }
   shareApps.addEventListener('click', () => void shareWith(navigator));
