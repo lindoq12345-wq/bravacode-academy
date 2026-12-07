@@ -36,7 +36,6 @@ jobs:
       - run: npm run build
       - run: timeout 150 python -u tests/test_navigation.py
         env:
-          DEBUG: pw:api
           BRAVACODE_SERVE_BUILD: '1'
 
   database:

@@ -163,6 +163,8 @@ class NavigationTest(unittest.TestCase):
                     self.assertEqual((uri.scheme, uri.netloc, uri.path),
                                      ("https", "football-mania.com", "/widget"))
                     self.assertEqual(parse_qs(uri.query)["league"], [key])
+                    # O navegador só carrega o iframe lazy ao rolar até o placar.
+                    iframe.scroll_into_view_if_needed(timeout=5000)
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
