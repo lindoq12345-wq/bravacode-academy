@@ -256,8 +256,8 @@ async function load() {
 filter.addEventListener('change', () => { limit = 9; render(); });
 region.addEventListener('change', () => {
   const url = new URL(location.href);
-  if (region.value === 'all') url.searchParams.delete('regiao');
-  else url.searchParams.set('regiao', region.value);
+  if (Object.hasOwn(brazilRegions, region.value)) url.searchParams.set('regiao', region.value);
+  else url.searchParams.delete('regiao');
   history.replaceState(history.state, '', url);
   limit = 9; render();
 });
