@@ -42,6 +42,13 @@
 :root[data-theme="dark"] .revista-card[data-topic="dev"]{--chip-ink:#b3d9ff;--chip-bg:#203652}
 :root[data-theme="dark"] .revista-card[data-topic="tech"]{--chip-ink:#a8e7cf;--chip-bg:#203f3c}
 .revista-card .revista-category{align-self:flex-start;padding:.15rem .48rem;border-radius:.3rem;color:var(--chip-ink,var(--ciano));background:var(--chip-bg,var(--raised))}
+.revista-pracas{margin:0 0 1.4rem;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.revista-pracas p{margin:0 0 .65rem;font-weight:750;color:var(--text)}
+.revista-pracas div{display:flex;flex-wrap:wrap;gap:.5rem}
+.revista-pracas a{display:inline-flex;align-items:center;min-height:2.6rem;padding:.4rem .85rem;border:1px solid #94a3b8;border-radius:1.2rem;color:var(--text);font-weight:700;text-decoration:none}
+.revista-pracas a[aria-current=page]{color:#fff;background:#175569;border-color:#175569}
+.revista-pracas a:hover{text-decoration:underline}
+.revista-pracas a:focus-visible{outline:2px solid #168195;outline-offset:3px}
 .revista-filtros{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
 .revista-filtros[hidden]{display:none}
 .revista-filtros .revista-filtro{min-width:0;flex:1 1 9rem}

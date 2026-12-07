@@ -110,3 +110,7 @@
 .sports-goianao-list li[hidden]{display:none}
 .sports-goianao-links{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;margin-top:1rem}
 .sports-world-cup{border-inline-start:4px solid #f87171}
+.sports-news-list{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.sports-news-card h3,.sports-news-card p{margin:0}
+.sports-news-card h3{font-size:1.05rem;line-height:1.4}
+.sports-news-card a:focus-visible{outline:2px solid var(--sports-cyan,#72e3e2);outline-offset:3px}

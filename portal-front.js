@@ -18,7 +18,7 @@ export function frontMarkup() {
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
       <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Política, economia, esportes, tecnologia e IA. Leia a apuração da BravaCode e explore os cursos gratuitos.</p></div>
-      <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a></div>
+      <div class="portal-ctas"><a class="portal-archive" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="#cursos">Ver catálogo de cursos</a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a></div>
     </div>
     <fieldset class="portal-topics portal-topics-pending" id="portal-topics" disabled>
       <legend class="sr-only">Filtrar manchetes por tema</legend>

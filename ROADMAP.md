@@ -20,6 +20,8 @@
 
 ## Formato das notícias e canais
 
+- Ampliar a cobertura das cinco regiões com fatos verificáveis, preservando a classificação nacional e os links. A seção esportiva reaproveita a edição única.
+
 - Manter títulos e resumos autorais, com fonte principal visível. Só mostrar o atalho de seguir no WhatsApp após verificar o endereço oficial do canal do Radar.
 
 ## Menu compartilhado da Academy e do Radar

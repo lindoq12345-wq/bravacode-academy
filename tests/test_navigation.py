@@ -303,6 +303,46 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#sports-standings-competition")).to_have_value("brazilian-campeonato-goiano")
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
 
+    def test_radar_regional_links_filter_verified_story_and_keep_old_routes(self):
+        common = {"summary": "Informações verificadas para o teste.", "importance": "Contexto.",
+                  "category": "politica", "region": "brasil",
+                  "publishedAt": "2026-12-01T11:00:00Z",
+                  "sources": [{"name": "Fonte", "url": "https://example.org/fonte",
+                               "publishedAt": "2026-12-01"}]}
+        items = [
+            dict(common, id="aaaaaaaaaaaaaaaa", title="Educação ambiental em Anamã", brazilRegion="norte"),
+            dict(common, id="bbbbbbbbbbbbbbbb", title="Regularização da Vila Emanuelly", brazilRegion="centro-oeste"),
+            dict(common, id="cccccccccccccccc", title="Notícia nacional"),
+        ]
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
+        self.page.goto(self.url + "noticias.html?regiao=norte#regioes", wait_until="domcontentloaded")
+        expect(self.page.locator("#regioes a")).to_have_count(5)
+        expect(self.page.locator('#regioes [data-praca="norte"]')).to_have_attribute("aria-current", "page")
+        expect(self.page.locator("#revista-lista article")).to_have_count(1)
+        expect(self.page.locator("#revista-lista h3")).to_contain_text("Anamã")
+        self.page.locator('#regioes [data-praca="centro-oeste"]').click()
+        expect(self.page.locator("#revista-lista h3").first).to_contain_text("Vila Emanuelly")
+        self.page.locator("#revista-lista a[data-news-open]").first.click()
+        expect(self.page.locator("#revista-artigo h1")).to_contain_text("Vila Emanuelly")
+
+    def test_radar_sports_news_keeps_scores_and_filters_the_feed(self):
+        items = [
+            {"id": "aaaaaaaaaaaaaaaa", "category": "ia", "title": "Fora do esporte",
+             "publishedAt": "2026-12-05T11:00:00Z"},
+            {"id": "bbbbbbbbbbbbbbbb", "category": "esportes", "title": "Clube anuncia sua agenda",
+             "publishedAt": "2026-12-04T11:00:00Z"},
+            {"id": "cccccccccccccccc", "category": "esportes", "title": "Federação confirma os jogos",
+             "publishedAt": "2026-12-05T10:00:00Z"},
+        ]
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        section = self.page.locator("#noticias-esporte")
+        links = section.locator("#sports-news-list a")
+        expect(links).to_have_text(["Federação confirma os jogos", "Clube anuncia sua agenda"])
+        expect(links.first).to_have_attribute("href", "./noticias.html#noticia-cccccccccccccccc")
+        expect(section).not_to_contain_text("Fora do esporte")
+        expect(self.page.locator("#sports-live-matches")).to_be_attached()
+
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))

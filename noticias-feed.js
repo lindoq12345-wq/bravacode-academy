@@ -4,6 +4,7 @@ import { editorialItems } from './noticias-edicao.js';
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
 const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia']);
 const REGIONS = new Set(['brasil', 'mundo']);
+const BRAZIL_REGIONS = new Set(['norte', 'nordeste', 'centro-oeste', 'sudeste', 'sul']);
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:Z|[+-]\d{2}:\d{2})$/i;
 const BREAKING_MS = 6 * 3600_000;
@@ -44,6 +45,7 @@ function normalizeItem(item, now) {
     id: createHash('sha256').update(item.id).digest('hex').slice(0, 16), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
+    ...(item.region === 'brasil' && BRAZIL_REGIONS.has(item.brazilRegion) ? { brazilRegion: item.brazilRegion } : {}),
     ...(text(item.dek, 230) ? { dek: text(item.dek, 230) } : {}),
     ...(typeof item.museInvite === 'string' && /^[A-Z0-9]{6}$/.test(item.museInvite) ? { museInvite: item.museInvite } : {}),
   };

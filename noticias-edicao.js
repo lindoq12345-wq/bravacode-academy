@@ -92,6 +92,7 @@ export const editorialItems = [
   },
   {
     "id": "goiania-vila-emanuelly-acordo-regularizacao-dez2026",
+    "brazilRegion": "centro-oeste",
     "title": "Acordo para regularizar a Vila Emanuelly em Goiânia prevê atender 500 famílias",
     "summary": "A União e a Prefeitura de Goiânia firmaram em 2 de dezembro um acordo para avançar na regularização de 12 áreas públicas na Vila Emanuelly, no Jardim Novo Mundo. O Ministério da Gestão divulgou os detalhes em 4 de dezembro.",
     "importance": "A cooperação tem vigência de quatro anos e prevê atender 500 famílias. A assinatura não significa que os títulos de propriedade já foram entregues.",
@@ -144,6 +145,7 @@ export const editorialItems = [
   },
   {
     id: 'pagbank-trainee-ia-2027-dez2026',
+    brazilRegion: 'sudeste',
     title: 'PagBank abre trainee de 12 meses em IA; inscrições vão até 5 de janeiro',
     summary: 'O PagBank abriu inscrições para o primeiro trainee com foco em inteligência artificial. O programa dura 12 meses, é em modelo híbrido em São Paulo, com início em abril de 2027, e inclui formação em IA e Dados, mentoria e projetos reais. Quem se destacar no projeto final pode ganhar uma imersão no MIT, nos Estados Unidos. As inscrições vão até 5 de janeiro de 2027.',
     importance: 'É uma porta de entrada para quem quer trabalhar com IA em um banco digital, mas atenção aos pré-requisitos: graduação concluída entre dezembro de 2019 e dezembro de 2024, experiência profissional prévia e prática com Python, SQL e análise de dados. Quem ainda está cursando a faculdade não atende a essa regra.',
@@ -616,6 +618,60 @@ export const editorialItems = [
         "name": "Google Antigravity: documentação de planos consultada em 7 de dezembro",
         "url": "https://antigravity.google/docs/plans?hl=en",
         "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "am-anama-educacao-ambiental-dez2026",
+    "title": "Amazonas prevê semana de educação ambiental em seis escolas de Anamã",
+    "summary": "O Instituto de Proteção Ambiental do Amazonas anunciou atividades de 7 a 11 de dezembro em seis escolas estaduais e municipais de Anamã, além de ações em comunidades. A programação aborda a prevenção de queimadas e desmatamento.",
+    "importance": "A iniciativa leva a prevenção para a sala de aula e para as comunidades. O calendário é do Ipaam e não significa que toda a rede estadual participa.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-07T11:19:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ipaam",
+        "url": "https://www.ipaam.am.gov.br/ipaam-fortalece-educacao-ambiental-em-anama-com-foco-na-prevencao-de-queimadas-e-desmatamento/",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "ba-seia-parada-migracao-dez2026",
+    "title": "Bahia prevê pausa no sistema de licenças ambientais para migrar plataforma",
+    "summary": "O Inema programou para 7 de dezembro o início da interrupção do sistema estadual usado para solicitar licenças e outorgas de água. A previsão informada é colocar a nova versão em operação em 4 de janeiro, após testes.",
+    "importance": "Quem tem protocolo ou prazo nessa transição deve consultar os comunicados oficiais do Inema. A data de janeiro é uma previsão, não uma confirmação de retomada.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-07T11:19:01-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Inema Bahia",
+        "url": "https://www.ba.gov.br/inema/noticias/2026-11/93912/governo-do-estado-prepara-novo-seia-com-melhorias-nos-servicos-ambientais",
+        "publishedAt": "2026-11-09"
+      }
+    ]
+  },
+  {
+    "id": "pr-pss-professores-resultado-dez2026",
+    "title": "Paraná prevê resultado final da seleção de professores para 7 de dezembro",
+    "summary": "O cronograma retificado da Secretaria da Educação do Paraná prevê a divulgação do resultado final do processo seletivo para professores da rede estadual a partir das 18h de 7 de dezembro. Na mesma data estão previstos resultados definitivos de outras etapas.",
+    "importance": "Candidatos devem consultar a publicação oficial para confirmar a classificação. O processo seletivo é voltado à rede estadual e o resultado previsto não equivale a convocação.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-07T11:19:02-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Estadual de Notícias do Paraná",
+        "url": "https://www.parana.pr.gov.br/aen/Noticia/PSS-da-Educacao-tem-novo-cronograma-resultado-da-prova-pratica-sai-em-2-de-dezembro",
+        "publishedAt": "2026-11-19"
       }
     ]
   },
