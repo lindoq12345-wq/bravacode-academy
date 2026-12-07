@@ -7,12 +7,12 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./noticias.css?v=mundo1">
+  <link rel="stylesheet" href="./noticias.css?v=idiomas1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=mundo1"></script>
+  <script type="module" src="./noticias.js?v=idiomas1"></script>
   <!-- inicio: previa social -->
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
@@ -36,105 +36,116 @@
   <link rel="stylesheet" href="./radar-banner.css?v=1">
 </head>
 <body class="carreira-page revista-page">
-  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <a class="skip" href="#main" data-radar-text="skip">Ir ao conteúdo</a>
   <header class="carreira-header revista-header">
-    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início" data-radar-label="brand"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
     <button id="nav-toggle" class="radar-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
-      <span class="menu-glyph" aria-hidden="true"></span>Menu
+      <span class="menu-glyph" aria-hidden="true"></span><span data-radar-text="menuButton">Menu</span>
     </button>
     <div class="radar-nav-panel">
       <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
-        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
-        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Rádio Brava<span class="sr-only"> (abre em nova aba)</span></a>
+        <a data-nav-tone="courses" href="./#cursos" data-radar-text="cursos">Cursos</a>
+        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="radio">Rádio Brava</span><span class="sr-only" data-radar-text="newTab"> (abre em nova aba)</span></a>
         <a data-nav-tone="radar" href="./noticias.html" aria-current="page">Radar Brava</a>
-        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
-        <a data-nav-tone="progress" href="./#progresso">Progresso</a>
-        <a data-nav-tone="support" href="./#apoio">Apoie via Pix</a>
-        <a data-nav-tone="career" href="./ingles-entrevistas.html">Inglês</a>
-        <a data-nav-tone="career" href="./vagas-tech.html">Vagas</a>
-        <a data-nav-tone="neutral" href="./?ajuda=1#inicio">Ajuda</a>
-        <a data-nav-tone="neutral" href="./?conta=1#inicio">Conta</a>
+        <a data-nav-tone="radar" href="./radar-esporte.html" data-radar-text="sport">Radar do Esporte</a>
+        <a data-nav-tone="progress" href="./#progresso" data-radar-text="progress">Progresso</a>
+        <a data-nav-tone="support" href="./#apoio" data-radar-text="pix">Apoie via Pix</a>
+        <a data-nav-tone="career" href="./ingles-entrevistas.html" data-radar-text="english">Inglês</a>
+        <a data-nav-tone="career" href="./vagas-tech.html" data-radar-text="jobs">Vagas</a>
+        <a data-nav-tone="neutral" href="./?ajuda=1#inicio" data-radar-text="help">Ajuda</a>
+        <a data-nav-tone="neutral" href="./?conta=1#inicio" data-radar-text="account">Conta</a>
       </nav>
     </div>
     <button id="revista-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="revista-tema-label">Escuro</span></button>
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
+    <section class="revista-idiomas" id="idiomas" aria-labelledby="revista-idioma-label" hidden>
+      <label for="revista-idioma"><span aria-hidden="true">◎</span> <span id="revista-idioma-label" data-radar-text="language">Idioma</span></label>
+      <select id="revista-idioma" aria-describedby="revista-idioma-ajuda">
+        <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+        <option value="en" lang="en">English</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="ru" lang="ru">Русский</option>
+      </select>
+      <p id="revista-idioma-ajuda" data-radar-text="scope"></p>
+      <details class="revista-idiomas-ajuda"><summary data-radar-text="browserTitle"></summary><p data-radar-text="browserHelp"></p></details>
+    </section>
     <div id="revista-home">
       <section class="revista-hero" aria-labelledby="revista-title">
         <div>
-          <p class="carreira-eyebrow">Política, economia, esportes, tecnologia e IA</p>
+          <p class="carreira-eyebrow" data-radar-text="eyebrow">Política, economia, esportes, tecnologia e IA</p>
           <h1 id="revista-title">Radar <span>BravaCode</span></h1>
-          <p>O que aconteceu no Brasil e no mundo, por que importa e onde conferir. Abra a notícia para ler nossa apuração e acessar as fontes.</p>
-          <p class="revista-edicao"><span aria-hidden="true"></span> Curadoria original · Fontes em cada notícia</p>
-          <div class="carreira-actions"><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp <span aria-hidden="true">↗</span></a></div>
+          <p data-radar-text="intro">O que aconteceu no Brasil e no mundo, por que importa e onde conferir. Abra a notícia para ler nossa apuração e acessar as fontes.</p>
+          <p class="revista-edicao"><span aria-hidden="true"></span> <span class="revista-edicao-text" data-radar-text="edition">Curadoria original · Fontes em cada notícia</span></p>
+          <div class="carreira-actions"><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer"><span data-radar-text="whatsapp">Seguir no WhatsApp</span> <span aria-hidden="true">↗</span></a></div>
         </div>
         <span class="revista-arte" aria-hidden="true">[ + ]</span>
       </section>
       <section class="revista-feed" aria-labelledby="revista-feed-title">
         <nav class="revista-pracas" aria-label="Notícias por região" id="regioes">
-          <p>Brasil por região</p>
+          <p data-radar-text="brazilBy">Brasil por região</p>
           <div>
-            <a href="./noticias.html?regiao=norte#regioes" data-praca="norte">Norte</a>
-            <a href="./noticias.html?regiao=nordeste#regioes" data-praca="nordeste">Nordeste</a>
-            <a href="./noticias.html?regiao=centro-oeste#regioes" data-praca="centro-oeste">Centro-Oeste</a>
-            <a href="./noticias.html?regiao=sudeste#regioes" data-praca="sudeste">Sudeste</a>
-            <a href="./noticias.html?regiao=sul#regioes" data-praca="sul">Sul</a>
+            <a href="./noticias.html?regiao=norte#regioes" data-praca="norte" data-radar-text="norte">Norte</a>
+            <a href="./noticias.html?regiao=nordeste#regioes" data-praca="nordeste" data-radar-text="nordeste">Nordeste</a>
+            <a href="./noticias.html?regiao=centro-oeste#regioes" data-praca="centro-oeste" data-radar-text="centro-oeste">Centro-Oeste</a>
+            <a href="./noticias.html?regiao=sudeste#regioes" data-praca="sudeste" data-radar-text="sudeste">Sudeste</a>
+            <a href="./noticias.html?regiao=sul#regioes" data-praca="sul" data-radar-text="sul">Sul</a>
           </div>
         </nav>
         <nav class="revista-pracas revista-mundo" aria-labelledby="revista-mundo-title" id="mundo">
-          <p id="revista-mundo-title">Mundo por país</p>
+          <p id="revista-mundo-title" data-radar-text="worldBy">Mundo por país</p>
           <div>
-            <a href="./noticias.html?regiao=mundo#mundo" data-praca="mundo">Todo o mundo</a>
-            <a href="./noticias.html?regiao=china#mundo" data-praca="china">China</a>
-            <a href="./noticias.html?regiao=russia#mundo" data-praca="russia">Rússia</a>
-            <a href="./noticias.html?regiao=eua#mundo" data-praca="eua">EUA</a>
+            <a href="./noticias.html?regiao=mundo#mundo" data-praca="mundo" data-radar-text="allWorld">Todo o mundo</a>
+            <a href="./noticias.html?regiao=china#mundo" data-praca="china" data-radar-text="china">China</a>
+            <a href="./noticias.html?regiao=russia#mundo" data-praca="russia" data-radar-text="russia">Rússia</a>
+            <a href="./noticias.html?regiao=eua#mundo" data-praca="eua" data-radar-text="eua">EUA</a>
           </div>
           <div class="revista-mundo-regioes" id="revista-mundo-regioes" hidden></div>
         </nav>
         <h2 id="revista-feed-title">Últimas notícias</h2>
         <div class="revista-filtros" id="revista-filtros" hidden>
-          <label class="revista-filtro">Tema
+          <label class="revista-filtro"><span data-radar-text="topic">Tema</span>
             <select id="revista-filtro">
-              <option value="all">Todos os temas</option>
-              <option value="politica">Política</option>
-              <option value="economia">Economia</option>
-              <option value="esportes">Esportes</option>
-              <option value="tech">Tecnologia</option>
-              <option value="ia">Inteligência artificial</option>
+              <option value="all" data-radar-text="allTopics">Todos os temas</option>
+              <option value="politica" data-radar-text="politica">Política</option>
+              <option value="economia" data-radar-text="economia">Economia</option>
+              <option value="esportes" data-radar-text="esportes">Esportes</option>
+              <option value="tech" data-radar-text="tech">Tecnologia</option>
+              <option value="ia" data-radar-text="ia">Inteligência artificial</option>
             </select>
           </label>
-          <label class="revista-filtro">País ou região
+          <label class="revista-filtro"><span data-radar-text="regionLabel">País ou região</span>
             <select id="revista-regiao">
-              <option value="all">Todas as regiões</option>
-              <option value="brasil">Brasil</option>
-              <option value="mundo">Mundo</option>
-              <option value="norte">Norte</option>
-              <option value="nordeste">Nordeste</option>
-              <option value="centro-oeste">Centro-Oeste</option>
-              <option value="sudeste">Sudeste</option>
-              <option value="sul">Sul</option>
+              <option value="all" data-radar-text="allRegions">Todas as regiões</option>
+              <option value="brasil" data-radar-text="brasil">Brasil</option>
+              <option value="mundo" data-radar-text="mundo">Mundo</option>
+              <option value="norte" data-radar-text="norte">Norte</option>
+              <option value="nordeste" data-radar-text="nordeste">Nordeste</option>
+              <option value="centro-oeste" data-radar-text="centro-oeste">Centro-Oeste</option>
+              <option value="sudeste" data-radar-text="sudeste">Sudeste</option>
+              <option value="sul" data-radar-text="sul">Sul</option>
             </select>
           </label>
         </div>
         <p id="revista-status" role="status" aria-live="polite"></p>
-        <button type="button" id="revista-tentar" hidden>Tentar novamente</button>
+        <button type="button" id="revista-tentar" hidden data-radar-text="retry">Tentar novamente</button>
         <div id="revista-lista" class="revista-grid"></div>
-        <button type="button" id="revista-mais" hidden>Mostrar mais notícias</button>
+        <button type="button" id="revista-mais" hidden data-radar-text="more">Mostrar mais notícias</button>
         <noscript><p>Ative o JavaScript para ler a edição atual. A BravaCode não republica manchetes, textos ou imagens de terceiros.</p></noscript>
       </section>
     </div>
     <article id="revista-artigo" class="revista-artigo" hidden></article>
     <aside class="revista-canais" aria-labelledby="revista-canais-title">
-      <h2 id="revista-canais-title">Canais da BravaCode</h2>
-      <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Ouvir Rádio Brava <span aria-hidden="true">↗</span></a>
-      <div><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Seguir no WhatsApp <span aria-hidden="true">↗</span></a></div>
+      <h2 id="revista-canais-title" data-radar-text="channels">Canais da BravaCode</h2>
+      <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="listen">Ouvir Rádio Brava</span> <span aria-hidden="true">↗</span></a>
+      <div><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer"><span data-radar-text="whatsapp">Seguir no WhatsApp</span> <span aria-hidden="true">↗</span></a></div>
     </aside>
     <aside class="revista-fontes" aria-labelledby="revista-fontes-title">
-      <h2 id="revista-fontes-title">Sobre as fontes</h2>
-      <p>A BravaCode escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>
+      <h2 id="revista-fontes-title" data-radar-text="about">Sobre as fontes</h2>
+      <p data-radar-text="policy">A BravaCode escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>
     </aside>
   </main>
-  <footer class="carreira-footer"><p>BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <footer class="carreira-footer"><p data-radar-text="portal">BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.</p><span data-radar-text="disclaimer">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
 </body>
 </html>
 

@@ -1,8 +1,10 @@
 import { articlePath } from './news-links.js';
+import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js';
+import { localizeRadarStory } from './radar-traducoes.js';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
-import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=previa1';
+import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=idiomas1';
 import { bindTheme } from './theme.js?v=2';
 
 bindNavigation(document, window);
@@ -14,9 +16,39 @@ const retry = $('revista-tentar'), theme = $('revista-tema');
 const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
 const geography = { brasil: 'Brasil', mundo: 'Mundo' };
 const brazilRegions = { norte: 'Norte', nordeste: 'Nordeste', 'centro-oeste': 'Centro-Oeste', sudeste: 'Sudeste', sul: 'Sul' };
-const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' });
-const time = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
-const sourceDate = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', dateStyle: 'medium' });
+let locale = radarLocale(new URL(location.href).searchParams.get('idioma'), browserStorage());
+let date, time, sourceDate;
+const t = key => radarText(locale, key);
+const fill = (key, name, value) => t(key).replace(name, value);
+function browserStorage() {
+  try { return window.localStorage; } catch { return null; }
+}
+function carryLocale(path) {
+  const url = new URL(path, location.href);
+  if (locale !== 'pt-BR') url.searchParams.set('idioma', locale);
+  else url.searchParams.delete('idioma');
+  return url.pathname + url.search + url.hash;
+}
+function applyLocale() {
+  document.documentElement.lang = locale;
+  date = new Intl.DateTimeFormat(locale, { timeZone: 'America/Sao_Paulo', dateStyle: 'medium' });
+  time = new Intl.DateTimeFormat(locale, { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' });
+  sourceDate = new Intl.DateTimeFormat(locale, { timeZone: 'UTC', dateStyle: 'medium' });
+  document.querySelectorAll('[data-radar-text]').forEach(el => { el.textContent = t(el.dataset.radarText); });
+  document.querySelectorAll('[data-radar-label]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.radarLabel)); });
+  $('primary-nav').setAttribute('aria-label', t('menu'));
+  $('regioes').setAttribute('aria-label', t('brazilBy'));
+  document.querySelectorAll('#regioes a, #mundo a').forEach(el => { el.href = carryLocale(el.href); });
+  region.querySelectorAll('optgroup').forEach(group => { group.label = t(group.dataset.country); });
+  region.querySelectorAll('[data-world-country]').forEach(option => {
+    option.textContent = option.dataset.worldRegion ? t(option.dataset.worldRegion) : t(option.dataset.worldCountry) + ' · ' + t('allRegions');
+  });
+  updateThemeLabel(document.documentElement.dataset.theme);
+  $('revista-feed-title').textContent = t('latest');
+  document.title = t('title');
+  if (!loaded || failed) status.textContent = t(failed ? 'failed' : 'pending');
+  if (loaded && !failed) { render(); route(); }
+}
 let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
 const communityControls = new Map();
 let account = Object.freeze({ ready: false, available: false, canWrite: false });
@@ -41,6 +73,7 @@ void initializeAccount(user => publishAccount(user, true))
 
 function community(item, heading = 4) {
   const root = make('div', '', 'brava-community');
+  root.lang = 'pt-BR';
   const controls = bindNewsCommunity(root, item, heading);
   communityControls.set(root, controls);
   controls.setAccount(account);
@@ -59,11 +92,12 @@ function forgetCommunities(container) {
 }
 
 
-const applyTheme = bindTheme(current => {
-  const next = current === 'dark' ? 'Claro' : 'Escuro';
+function updateThemeLabel(current) {
+  const next = t(current === 'dark' ? 'light' : 'dark');
   $('revista-tema-label').textContent = next;
-  theme.setAttribute('aria-label', 'Ativar tema ' + next.toLowerCase());
-}, { defaultTheme: 'dark' });
+  theme.setAttribute('aria-label', fill('theme', '{name}', next.toLocaleLowerCase(locale)));
+}
+const applyTheme = bindTheme(updateThemeLabel, { defaultTheme: 'dark' });
 theme.addEventListener('click', applyTheme);
 theme.hidden = false;
 
@@ -93,7 +127,7 @@ function safe(value) {
   return { ...value, sources, breaking: value.breaking === true && sources.length >= 2 && Date.now() - Date.parse(value.publishedAt) < 6 * 3600_000 };
 }
 function meta(item) {
-  const row = make('p', 'Redação BravaCode · ', 'revista-meta');
+  const row = make('p', t('editors') + ' · ', 'revista-meta');
   const stamp = make('time', date.format(new Date(item.publishedAt)));
   stamp.dateTime = item.publishedAt;
   row.append(stamp);
@@ -101,24 +135,33 @@ function meta(item) {
 }
 function tags(item) {
   const row = make('p', '', 'revista-etiquetas');
-  if (item.breaking) row.append(make('strong', 'Última hora', 'revista-urgente'));
-  else if (item.featured === true) row.append(make('strong', 'Destaque', 'revista-urgente'));
+  if (item.breaking) row.append(make('strong', t('breaking'), 'revista-urgente'));
+  else if (item.featured === true) row.append(make('strong', t('featured'), 'revista-urgente'));
   const where = item.region === 'mundo' ? worldFilter(item.country) : null;
   const country = where ? worldCountries[where.country] : null;
-  const place = country ? [country.name, Object.hasOwn(country.regions, item.worldRegion) ? country.regions[item.worldRegion] : null].filter(Boolean).join(' / ') :
-    (item.region === 'brasil' && Object.hasOwn(brazilRegions, item.brazilRegion) ? brazilRegions[item.brazilRegion] : geography[item.region]);
-  row.append(make('span', `${label[item.category]} · ${place}`, 'revista-category'));
+  const place = country ? [t(where.country), Object.hasOwn(country.regions, item.worldRegion) ? t(item.worldRegion) : null].filter(Boolean).join(' / ') :
+    (item.region === 'brasil' && Object.hasOwn(brazilRegions, item.brazilRegion) ? t(item.brazilRegion) : t(item.region));
+  row.append(make('span', `${t(item.category)} · ${place}`, 'revista-category'));
   return row;
 }
-function card(item) {
+function originalNotice(item) {
+  return item.lang !== locale ? make('p', t('untranslated'), 'revista-idioma-original') : null;
+}
+function articleText(tag, value, item, cls) {
+  const node = make(tag, value, cls);
+  node.lang = item.lang;
+  return node;
+}
+function card(original) {
+  const item = localizeRadarStory(original, locale);
   const el = make('article', '', 'revista-card');
   el.dataset.topic = item.category;
-  const heading = make('h3', item.title);
-  const open = make('a', 'Ler notícia →');
-  open.href = articlePath(item.id);
+  const heading = articleText('h3', item.title, item);
+  const open = make('a', t('read') + ' →');
+  open.href = carryLocale(articlePath(item.id));
   open.dataset.newsOpen = item.id;
-  open.setAttribute('aria-label', 'Ler notícia: ' + item.title);
-  el.append(tags(item), heading, make('p', item.summary, 'revista-resumo'), meta(item), open, community(item));
+  open.setAttribute('aria-label', t('read') + ': ' + item.title);
+  el.append(tags(item), heading, articleText('p', item.summary, item, 'revista-resumo'), ...(originalNotice(item) ? [originalNotice(item)] : []), meta(item), open, community(item));
   return el;
 }
 function render() {
@@ -129,9 +172,9 @@ function render() {
     (region.value === 'all' || region.value === item.region ||
       (item.region === 'brasil' && Object.hasOwn(brazilRegions, region.value) && region.value === item.brazilRegion) ||
       (world && item.region === 'mundo' && item.country === world.country && (!world.worldRegion || world.worldRegion === item.worldRegion))));
-  const place = brazilRegions[region.value];
-  $('revista-feed-title').textContent = country ? 'Notícias ' + country.place + (world.worldRegion ? ' · ' + country.regions[world.worldRegion] : '') :
-    (place ? 'Notícias do ' + place : region.value === 'mundo' ? 'Notícias do mundo' : 'Últimas notícias');
+  const place = Object.hasOwn(brazilRegions, region.value) ? t(region.value) : null;
+  $('revista-feed-title').textContent = country ? (locale === 'pt-BR' ? 'Notícias ' + country.place : fill('regionTitle', '{place}', t(world.country))) + (world.worldRegion ? ' · ' + t(world.worldRegion) : '') :
+    (place ? (locale === 'pt-BR' ? 'Notícias do ' + place : fill('regionTitle', '{place}', place)) : region.value === 'mundo' ? t('worldTitle') : t('latest'));
   renderWorldRegions(world);
   for (const a of document.querySelectorAll('[data-praca]')) {
     if (a.dataset.praca === region.value) a.setAttribute('aria-current','page');
@@ -140,22 +183,23 @@ function render() {
   forgetCommunities(list);
   list.replaceChildren(...filtered.slice(0, limit).map(card));
   more.hidden = filtered.length <= limit;
-  status.textContent = (filtered.length ? `${filtered.length} ${filtered.length === 1 ? 'notícia' : 'notícias'}.` : 'Nenhuma notícia neste filtro.') +
-    (checked ? ' Edição atualizada em ' + time.format(checked) + ' (horário de Brasília).' : '');
+  status.textContent = (filtered.length ? radarCount(locale, filtered.length) : t('empty')) +
+    (checked ? ' ' + fill('dateNote', '{date}', time.format(checked)) : '');
 }
 function renderWorldRegions(world) {
   const root = $('revista-mundo-regioes');
-  if (root.dataset.country === (world?.country ?? '')) return;
+  if (root.dataset.country === (world?.country ?? '') && root.dataset.locale === locale) return;
   root.dataset.country = world?.country ?? '';
+  root.dataset.locale = locale;
   root.hidden = !world;
   root.replaceChildren();
   if (!world) return;
   const country = worldCountries[world.country];
-  root.append(make('p', 'Regiões ' + country.place));
-  for (const [key, name] of Object.entries(country.regions)) {
-    const a = make('a', name);
+  root.append(make('p', (locale === 'pt-BR' ? 'Regiões ' + country.place : fill('regionsOf', '{place}', t(world.country)))));
+  for (const key of Object.keys(country.regions)) {
+    const a = make('a', t(key));
     a.dataset.praca = world.country + '-' + key;
-    a.href = './noticias.html?regiao=' + a.dataset.praca + '#mundo';
+    a.href = carryLocale('./noticias.html?regiao=' + a.dataset.praca + '#mundo');
     root.append(a);
   }
 }
@@ -164,6 +208,7 @@ function verifySources(entries) {
   for (const entry of entries) {
     const row = make('li');
     const link = make('a', entry.name);
+    link.lang = 'pt-BR';
     link.href = entry.url;
     const stamp = make('time', sourceDate.format(new Date(entry.publishedAt)));
     stamp.dateTime = entry.publishedAt;
@@ -175,6 +220,7 @@ function verifySources(entries) {
 function inviteCard(code) {
   if (typeof code !== 'string' || !/^[A-Z0-9]{6}$/.test(code)) return '';
   const section = make('section', '', 'revista-convite');
+  section.lang = 'pt-BR';
   const heading = make('h2', 'Código de convite do Muse');
   heading.id = 'revista-convite-title';
   section.setAttribute('aria-labelledby', heading.id);
@@ -215,51 +261,55 @@ function route(focus = false) {
   if (!id) {
     article.replaceChildren();
     if (wasArticle) render();
-    document.title = 'Radar BravaCode | Notícias do Brasil e do mundo';
+    document.title = t('title');
     if (focus) (list.querySelector('[data-news-open="' + (lastCard || '') + '"]') || $('revista-title')).focus();
     return;
   }
   if (!loaded || failed) return;
-  const item = items.find(entry => entry.id === id);
-  const back = make('a', '← Voltar às notícias');
-  back.href = './noticias.html';
+  const original = items.find(entry => entry.id === id);
+  const item = original ? localizeRadarStory(original, locale) : null;
+  const back = make('a', t('back'));
+  back.href = carryLocale('./noticias.html');
   if (history.state?.radarList) back.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     history.back();
   });
   if (!item) {
-    const title = make('h1', 'Notícia fora da edição atual');
+    const title = make('h1', t('notFound'));
     title.tabIndex = -1;
-    article.replaceChildren(back, title, make('p', 'Esta notícia não está na edição atual. Volte ao Radar para ler as notícias disponíveis.'));
+    article.replaceChildren(back, title, make('p', t('returnRadar')));
     if (focus) title.focus();
     return;
   }
   lastCard = item.id;
-  const title = make('h1', item.title);
+  const title = articleText('h1', item.title, item);
   title.tabIndex = -1;
   const header = make('header', '', 'revista-artigo-cabecalho');
   const sharing = make('div', '', 'brava-community brava-share-header');
   const source = make('a', item.sources[0].name, 'revista-link-origem');
   source.href = item.sources[0].url;
-  const sourceRow = make('p', 'Fonte principal: ', 'revista-origem');
-  source.setAttribute('aria-label', 'Fonte principal: ' + item.sources[0].name);
+  source.lang = 'pt-BR';
+  const sourceRow = make('p', t('source') + ': ', 'revista-origem');
+  source.setAttribute('aria-label', t('source') + ': ' + item.sources[0].name);
   sourceRow.append(source);
   const dek = typeof item.dek === 'string' && item.dek.trim()
-    ? make('p', item.dek, 'revista-linha-fina') : null;
-  bindArticleShare(sharing, item);
+    ? articleText('p', item.dek, item, 'revista-linha-fina') : null;
+  bindArticleShare(sharing, item, t);
   header.append(tags(item), title);
+  const notice = originalNotice(item);
+  if (notice) header.append(notice);
   if (dek) header.append(dek);
   header.append(meta(item), sharing, sourceRow);
-  article.replaceChildren(back, header, make('h2', 'O que aconteceu'), make('p', item.summary),
-    make('h2', 'Por que importa'), make('p', item.importance), ...(item.museInvite ? [inviteCard(item.museInvite)].filter(Boolean) : []), make('h2', 'Fontes para conferir'), verifySources(item.sources), community(item, 2));
+  article.replaceChildren(back, header, make('h2', t('happened')), articleText('p', item.summary, item),
+    make('h2', t('matters')), articleText('p', item.importance, item), ...(item.museInvite ? [inviteCard(item.museInvite)].filter(Boolean) : []), make('h2', t('sources')), verifySources(item.sources), community(item, 2));
   document.title = item.title + ' · Radar BravaCode';
   if (focus) title.focus();
 }
 async function load() {
   retry.hidden = true;
   list.setAttribute('aria-busy', 'true');
-  status.textContent = 'Carregando a edição da BravaCode…';
+  status.textContent = t('pending');
   try {
     const response = await fetch('/api/noticias', { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error('edição indisponível');
@@ -280,7 +330,7 @@ async function load() {
     failed = true;
     home.hidden = false;
     article.hidden = true;
-    status.textContent = 'Não foi possível carregar a edição agora. Tente novamente.';
+    status.textContent = t('failed');
     retry.hidden = false;
   } finally { list.removeAttribute('aria-busy'); }
 }
@@ -309,10 +359,12 @@ window.addEventListener('popstate', () => route(true));
 $('revista-title').tabIndex = -1;
 for (const [key, country] of Object.entries(worldCountries)) {
   const group = document.createElement('optgroup');
-  group.label = country.name;
-  for (const [value, name] of [[key, country.name + ' (todas as regiões)'], ...Object.entries(country.regions).map(([id, name]) => [key + '-' + id, name])]) {
-    const option = make('option', name);
-    option.value = value;
+  group.dataset.country = key;
+  for (const id of ['', ...Object.keys(country.regions)]) {
+    const option = make('option');
+    option.value = id ? key + '-' + id : key;
+    option.dataset.worldCountry = key;
+    if (id) option.dataset.worldRegion = id;
     group.append(option);
   }
   region.append(group);
@@ -322,8 +374,18 @@ const incomingTopic = incomingUrl.searchParams.get('tema');
 if (Object.hasOwn(label, incomingTopic)) filter.value = incomingTopic;
 const incomingRegion = incomingUrl.searchParams.get('regiao');
 if (worldFilter(incomingRegion) || Object.hasOwn(brazilRegions, incomingRegion) || Object.hasOwn(geography, incomingRegion)) region.value = incomingRegion;
+const selector = $('revista-idioma');
+selector.value = locale;
+$('idiomas').hidden = false;
+selector.addEventListener('change', () => {
+  if (!saveRadarLocale(selector.value, browserStorage())) return;
+  locale = selector.value;
+  history.replaceState(history.state, '', carryLocale(location.href));
+  applyLocale();
+});
+applyLocale();
 const oldId = incomingUrl.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1] || incomingUrl.searchParams.get('noticia');
-if (/^[a-f0-9]{16}$/.test(oldId ?? '')) history.replaceState(history.state, '', articlePath(oldId));
+if (/^[a-f0-9]{16}$/.test(oldId ?? '')) history.replaceState(history.state, '', carryLocale(articlePath(oldId)));
 const embedded = $('revista-dados');
 if (embedded) {
   items = [JSON.parse(embedded.textContent)];
