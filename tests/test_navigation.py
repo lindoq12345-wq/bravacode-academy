@@ -1124,6 +1124,30 @@ class NavigationTest(unittest.TestCase):
                 expect(self.page.locator(".revista-hero .radar-whatsapp")).to_have_attribute("href", channel)
                 expect(self.page.locator(".revista-hero .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
 
+    def test_news_radar_is_integrated_into_the_cover(self):
+        for width in (320, 390, 1159, 1440):
+            for theme in ("light", "dark"):
+                with self.subTest(width=width, theme=theme):
+                    page = self.page
+                    page.set_viewport_size({"width": width, "height": 900})
+                    page.emulate_media(reduced_motion="reduce")
+                    page.goto(self.url + "noticias.html", wait_until="domcontentloaded")
+                    expect(page.locator("#revista-tema")).to_be_visible()
+                    if page.locator("html").get_attribute("data-theme") != theme:
+                        page.locator("#revista-tema").click()
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    hero = page.locator(".revista-hero")
+                    radar = hero.locator(":scope > .revista-hero-radar")
+                    expect(hero.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+                    expect(radar).to_be_visible()
+                    expect(radar).to_have_attribute("aria-hidden", "true")
+                    expect(hero.locator(".radar-dial")).to_have_count(1)
+                    expect(page.locator('img[src$="capa-radar-bravacode.jpg"], .revista-arte')).to_have_count(0)
+                    self.assertEqual(radar.locator(".radar-dial").evaluate(
+                        "el => getComputedStyle(el, '::before').animationName"), "none")
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                    expect(page.locator("#regioes")).to_be_visible()
+
     def test_portal_puts_live_news_first_on_mobile(self):
         context = self.browser.new_context(viewport={"width": 320, "height": 844}, color_scheme="dark",
                                            service_workers="block")
