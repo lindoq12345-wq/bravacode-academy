@@ -1,6 +1,49 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "br-magalu-muse-compras-meta-20261208",
+    "title": "Magalu integra catálogo ao Muse, agente de IA da Meta",
+    "dek": "No Brasil, o assistente pode pesquisar produtos e comparar preços. A compra depende da aprovação do cliente.",
+    "summary": "O Magalu está entre as marcas que a Meta anunciou na chegada do Muse ao Brasil, em 3 de dezembro. O consumidor pode descrever o que procura e pedir ao agente de inteligência artificial que pesquise e compare opções do catálogo. Segundo o Portal ERP, que detalhou a integração em 7 de dezembro, o agente também pode resumir avaliações e acompanhar a entrega. A Meta informa que o Muse pede aprovação antes de concluir uma compra.",
+    "importance": "A parceria muda o ponto de partida da compra: em vez de abrir várias páginas de produto, o cliente começa com uma conversa. Ainda vale conferir o preço final, o frete e o prazo antes de autorizar o pedido.",
+    "category": "tech",
+    "region": "brasil",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Magalu connects its catalog to Meta’s Muse AI agent",
+        "dek": "In Brazil, Muse can search for products and compare prices. Customers must approve purchases.",
+        "summary": "Magalu was among the brands Meta announced when Muse launched in Brazil on December 3. Shoppers can describe what they want and ask the AI agent to search the catalog and compare options. Portal ERP reported on December 7 that Muse can also summarize reviews and track delivery. Meta says the agent asks for approval before completing a purchase.",
+        "importance": "Shoppers can start with a conversation rather than opening several product pages. They should still check the final price, shipping cost and delivery date before approving an order."
+      },
+      "zh-CN": {
+        "title": "巴西零售商Magalu将商品目录接入Meta的AI助手Muse",
+        "dek": "在巴西，Muse可以搜索商品并比较价格，但下单须经消费者确认。",
+        "summary": "Meta于12月3日宣布Muse在巴西上线，Magalu是首批合作品牌之一。消费者可以描述想买的东西，让AI助手在商品目录中搜索并比较不同选项。据Portal ERP于12月7日报道，Muse还可以总结买家评价并跟踪配送进度。Meta表示，Muse在完成购买前会征得消费者同意。",
+        "importance": "消费者不必先打开多个商品页面，可以从一段对话开始购物。确认下单前，仍应核对最终价格、运费和预计送达时间。"
+      },
+      "ru": {
+        "title": "Magalu подключила свой каталог к ИИ-агенту Muse от Meta",
+        "dek": "В Бразилии Muse может искать товары и сравнивать цены. Покупку должен подтвердить клиент.",
+        "summary": "Magalu вошла в число партнёров, которых Meta представила при запуске Muse в Бразилии 3 декабря. Покупатель может описать нужный товар и попросить ИИ-агента найти и сравнить варианты в каталоге. Как сообщил Portal ERP 7 декабря, Muse также может обобщать отзывы и отслеживать доставку. По данным Meta, перед оформлением покупки агент запрашивает подтверждение.",
+        "importance": "Вместо просмотра нескольких страниц с товарами покупатель может начать с диалога. Перед подтверждением заказа всё равно стоит проверить итоговую цену, стоимость и срок доставки."
+      }
+    },
+    "sources": [
+      {
+        "name": "Meta · anúncio no Brasil e integração com o Magalu",
+        "url": "https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/",
+        "publishedAt": "2026-12-03"
+      },
+      {
+        "name": "Portal ERP · detalhes da integração",
+        "url": "https://portalerp.com/br/noticia/magalu-integra-sua-plataforma-de-vendas-ao-muse-agente-de-ia-da-meta",
+        "publishedAt": "2026-12-07"
+      }
+    ],
+    "publishedAt": "2026-12-08T22:30:26Z"
+  },
+  {
     "id": "goias-fita-crepe-oculos-meta-ai-glasses-20261208",
     "title": "Estudantes de Goiás vencem desafio da Meta com óculos de IA para vistoria de imóveis",
     "dek": "Equipe Fita Crepe, com alunos da UFG e da PUC Goiás, apresentou o protótipo Já Estava na final do AI Glasses Brasil em setembro.",
