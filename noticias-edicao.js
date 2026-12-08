@@ -1,6 +1,56 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "xiaomi-smart-speaker-2-pro-super-xiaoai-reserva-china-20261208",
+    "title": "Xiaomi abre reservas na China para caixa com tela e assistente Super XiaoAI",
+    "dek": "A Smart Speaker 2 Pro lembra a linha Echo Show, mas usa o assistente da própria Xiaomi, não a Alexa.",
+    "summary": "A Xiaomi colocou a Smart Speaker 2 Pro em reserva em sua loja chinesa em 3 de dezembro. O aparelho combina uma tela circular e um sistema de som de até 30 W. O modo Expert do Super XiaoAI foi apresentado como capaz de interpretar pedidos do dia a dia e acionar aparelhos domésticos compatíveis.",
+    "importance": "A novidade é a caixa, não a estreia do assistente Super XiaoAI. A semelhança com o Echo Show está no formato de caixa com tela e comandos de voz; não significa que o produto use a Alexa. A reserva chinesa não confirma lançamento no Brasil nem suporte em português neste modelo.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "china",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Xiaomi opens China reservations for a smart speaker with a screen and Super XiaoAI",
+        "dek": "The Smart Speaker 2 Pro resembles the Echo Show but uses Xiaomi’s own voice assistant, not Alexa.",
+        "summary": "Xiaomi opened reservations for the Smart Speaker 2 Pro on its Chinese store on December 3. The device combines a circular display with up to 30 W of audio output. Xiaomi describes Super XiaoAI’s Expert mode as able to interpret everyday requests and control compatible household devices.",
+        "importance": "The speaker is new, not the Super XiaoAI assistant. The comparison with the Echo Show refers to a speaker with a screen and voice control, not Alexa integration. The Chinese reservation does not establish a Brazilian launch or Portuguese support for this model."
+      },
+      "zh-CN": {
+        "title": "小米在中国开启智能音箱2 Pro预约，配圆形屏幕和超级小爱",
+        "dek": "这款产品与Echo Show的形态相似，但搭载的是小米自己的语音助手，而不是Alexa。",
+        "summary": "12月3日，小米在中国官方商城开启智能音箱2 Pro预约。这款音箱配有圆形屏幕，音响功率最高为30瓦。小米介绍称，超级小爱的专家模式可以理解日常口语指令并操控兼容的家居设备。",
+        "importance": "此次推出的是新音箱，不是超级小爱首次亮相。它与Echo Show的相似之处在于屏幕和语音控制，并不意味着接入Alexa。中国开放预约不等于确认在巴西上市，也不意味着该型号支持葡萄牙语。"
+      },
+      "ru": {
+        "title": "Xiaomi открыла в Китае запись на покупку колонки с экраном и Super XiaoAI",
+        "dek": "У Smart Speaker 2 Pro есть сходство с Echo Show, но вместо Alexa в ней используется помощник Xiaomi.",
+        "summary": "3 декабря Xiaomi открыла запись на покупку Smart Speaker 2 Pro в своём китайском интернет-магазине. У колонки круглый экран и звуковая система мощностью до 30 Вт. По описанию Xiaomi, режим Expert помощника Super XiaoAI понимает повседневные просьбы и управляет совместимыми бытовыми устройствами.",
+        "importance": "Новинка — сама колонка, а не помощник Super XiaoAI. Сходство с Echo Show касается экрана и голосового управления, а не интеграции Alexa. Запись на покупку в Китае не подтверждает выпуск в Бразилии или поддержку португальского языка."
+      }
+    },
+    "sources": [
+      {
+        "name": "Xiaomi China · ficha oficial na loja",
+        "url": "https://www.mi.com/shop/buy/detail?product_id=26029",
+        "publishedAt": "2026-12-03"
+      },
+      {
+        "name": "IT之家 · abertura das reservas e especificações",
+        "url": "https://www.ithome.com/1/036/194.htm",
+        "publishedAt": "2026-12-03"
+      },
+      {
+        "name": "Canaltech · cobertura do anúncio",
+        "url": "https://canaltech.com.br/produtos/xiaomi-cria-sua-propria-alexa-com-tela-e-aposta-em-som-poderoso/",
+        "publishedAt": "2026-12-04"
+      }
+    ],
+    "publishedAt": "2026-12-08T14:19:48+00:00",
+    "featuredUntil": "2026-12-09T20:19:48+00:00"
+  },
+  {
     "id": "pacote-fiscal-100-bi-big-techs-bancos-2026-12-08",
     "title": "Governo anuncia pacote fiscal de R$ 100,4 bilhões com taxa sobre big techs e bancos",
     "dek": "Medidas incluem corte de 30% em emendas e fundos e limite de 1,8% ao ano para o gasto quando a dívida subir.",
