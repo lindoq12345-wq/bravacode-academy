@@ -1,6 +1,130 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "nba-cup-semifinais-dez-2026",
+    "translations": {
+      "en": {
+        "title": "NBA Cup semifinals pair Celtics with Hawks and Spurs with Grizzlies",
+        "dek": "Both games take place on Tuesday, Dec. 8, at 9 p.m. and 11:30 p.m. Brasília time.",
+        "summary": "The NBA confirmed that the Boston Celtics and Atlanta Hawks will open the NBA Cup semifinals at 9 p.m. Brasília time in Atlanta. The San Antonio Spurs then visit the Memphis Grizzlies at 11:30 p.m. The final is scheduled for Friday, Dec. 11, at 10 p.m. in Indianapolis.",
+        "importance": "The two single-elimination games determine the finalists. The start times were converted from U.S. Eastern time to Brasília time. These games are part of the NBA Cup, not the NBA Finals."
+      },
+      "zh-CN": {
+        "title": "NBA杯半决赛：凯尔特人对阵老鹰，马刺迎战灰熊",
+        "dek": "两场比赛均在12月8日星期二举行，巴西利亚时间分别为21:00和23:30。",
+        "summary": "NBA已确认，波士顿凯尔特人与亚特兰大老鹰将在亚特兰大打响半决赛首战，巴西利亚时间21:00开赛。圣安东尼奥马刺随后于23:30客场对阵孟菲斯灰熊。决赛定于12月11日星期五22:00在印第安纳波利斯举行。",
+        "importance": "半决赛采用单场淘汰制，胜队晋级决赛。开赛时间已从美国东部时间换算为巴西利亚时间。这些比赛属于NBA杯，并非NBA总决赛。"
+      },
+      "ru": {
+        "title": "В полуфиналах Кубка НБА сыграют «Бостон» с «Атлантой» и «Сан-Антонио» с «Мемфисом»",
+        "dek": "Оба матча пройдут во вторник, 8 декабря, в 21:00 и 23:30 по времени Бразилиа.",
+        "summary": "НБА подтвердила, что «Бостон Селтикс» и «Атланта Хокс» откроют полуфиналы Кубка НБА в Атланте в 21:00 по времени Бразилиа. Затем в 23:30 «Сан-Антонио Спёрс» сыграет в гостях с «Мемфис Гриззлис». Финал запланирован на пятницу, 11 декабря, в 22:00 в Индианаполисе.",
+        "importance": "В обоих полуфиналах победитель определяется в одном матче. Время переведено с восточного времени США на время Бразилиа. Эти игры относятся к Кубку НБА, а не к финалу сезона НБА."
+      }
+    },
+    "title": "Copa da NBA tem Celtics x Hawks e Spurs x Grizzlies nas semifinais",
+    "dek": "Os dois jogos são nesta terça, 8 de dezembro, às 21h e 23h30 de Brasília.",
+    "summary": "A NBA confirmou que Boston Celtics e Atlanta Hawks abrem as semifinais da Copa da NBA às 21h de Brasília, em Atlanta. Em seguida, o San Antonio Spurs visita o Memphis Grizzlies às 23h30. A final está programada para sexta-feira, 11 de dezembro, às 22h, em Indianápolis.",
+    "importance": "As semifinais definem os dois finalistas em jogo único. Os horários foram convertidos da Costa Leste dos EUA para Brasília. Estes jogos pertencem à Copa da NBA, não às finais da temporada da liga.",
+    "category": "esportes",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-07T21:15:16-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NBA · calendário oficial da Copa",
+        "url": "https://www.nba.com/news/emirates-nba-cup-key-dates-schedule",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "avtomobilist-primeira-copa-clubes-khl-2026",
+    "translations": {
+      "en": {
+        "title": "Avtomobilist secures Russian hockey anniversary cup",
+        "dek": "The Yekaterinburg club beat SKA 4–3 and can no longer be caught.",
+        "summary": "Avtomobilist secured the First Clubs’ Cup with a 4–3 win over SKA on Saturday, Dec. 5. The tournament brings together six KHL clubs with roots in the inaugural 1946–47 Soviet hockey season and counts their head-to-head results from the regular season. The league reported that Avtomobilist had eight wins from nine cup games.",
+        "importance": "The trophy marks 80 years of organized hockey in the country. It is a commemorative prize, separate from the KHL championship. KHL play resumes Dec. 15 after the international break."
+      },
+      "zh-CN": {
+        "title": "叶卡捷琳堡汽车人队夺得俄罗斯冰球纪念杯",
+        "dek": "这支来自叶卡捷琳堡的球队以4比3击败SKA，提前锁定冠军。",
+        "summary": "12月5日星期六，叶卡捷琳堡汽车人队以4比3击败SKA，夺得首批俱乐部杯。该赛事由六支历史可追溯至1946—1947年苏联首个冰球赛季的KHL球队参加，积分依据各队在常规赛的直接交锋结果。联赛称，汽车人队在九场计入该杯赛的比赛中赢了八场。",
+        "importance": "这座奖杯是为纪念该国有组织的冰球运动开展80周年设立的，与KHL联赛冠军不同。KHL将在国际比赛休赛期后于12月15日恢复比赛。"
+      },
+      "ru": {
+        "title": "«Автомобилист» завоевал юбилейный Кубок первых клубов",
+        "dek": "Екатеринбургский клуб обыграл СКА со счётом 4:3 и стал недосягаем для соперников.",
+        "summary": "В субботу, 5 декабря, «Автомобилист» победил СКА со счётом 4:3 и обеспечил себе Кубок первых клубов. В турнире участвуют шесть клубов КХЛ, история которых восходит к первому сезону советского хоккея 1946/47. В зачёт идут их очные матчи в регулярном чемпионате. По данным лиги, «Автомобилист» выиграл восемь из девяти таких встреч.",
+        "importance": "Трофей посвящён 80-летию российского хоккея. Это юбилейный кубок, а не титул чемпиона КХЛ. Матчи лиги возобновятся 15 декабря после международной паузы."
+      }
+    },
+    "title": "Avtomobilist garante copa comemorativa do hóquei russo",
+    "dek": "O clube de Ecaterimburgo venceu o SKA por 4 a 3 e não pode mais ser alcançado.",
+    "summary": "O Avtomobilist assegurou a First Clubs’ Cup ao vencer o SKA por 4 a 3 no sábado, 5 de dezembro. O torneio reúne os seis clubes da KHL que têm origem na temporada inaugural do hóquei soviético, em 1946–47, e aproveita os confrontos diretos disputados na temporada regular. Segundo a liga, o Avtomobilist chegou a oito vitórias em nove partidas válidas pela copa.",
+    "importance": "A taça marca os 80 anos do hóquei organizado no país. É um troféu comemorativo, separado do título da KHL. A liga retoma os jogos em 15 de dezembro, após a pausa internacional.",
+    "category": "esportes",
+    "region": "mundo",
+    "country": "russia",
+    "worldRegion": "urais",
+    "publishedAt": "2026-12-07T21:15:15-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "KHL · balanço da semana",
+        "url": "https://en.khl.ru/news/2026/12/07/575589.html",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "KHL · rodada de 5 de dezembro",
+        "url": "https://en.khl.ru/news/2026/12/05/575530.html",
+        "publishedAt": "2026-12-05"
+      }
+    ]
+  },
+  {
+    "id": "shanxi-pequim-cba-dez-2026",
+    "translations": {
+      "en": {
+        "title": "Shanxi beats Beijing to end nine-game winning streak in Chinese basketball",
+        "dek": "The Shanxi Loongs defeated the Beijing Ducks 91–84 in the CBA.",
+        "summary": "The Shanxi Loongs beat the Beijing Ducks 91–84 on Monday, Dec. 7, in the Chinese Basketball Association. Jiao Hailong scored 21 points, while Hamidou Diallo added 17 points, seven rebounds and nine assists for Shanxi. Xinhua reported that Beijing had won nine straight games before the loss.",
+        "importance": "Shanxi remained unbeaten at home this season. The game was tied midway through the third quarter before two three-pointers helped Shanxi build a lead heading into the final period."
+      },
+      "zh-CN": {
+        "title": "山西男篮击败北京首钢，终结对手九连胜",
+        "dek": "山西男篮在CBA常规赛中以91比84战胜北京首钢。",
+        "summary": "12月7日星期一，山西男篮在中国男子篮球职业联赛中以91比84击败北京首钢。焦海龙拿下21分，哈米杜·迪亚洛贡献17分、7个篮板和9次助攻。据新华社报道，北京首钢此前已连赢九场。",
+        "importance": "山西队延续了本赛季主场不败的战绩。第三节中段双方战平，随后山西队连续命中两记三分球，带着领先优势进入末节。"
+      },
+      "ru": {
+        "title": "«Шаньси» прервал девятиматчевую победную серию «Пекина»",
+        "dek": "«Шаньси Лунгс» победил «Пекин Дакс» со счётом 91:84 в чемпионате Китая.",
+        "summary": "В понедельник, 7 декабря, «Шаньси Лунгс» обыграл «Пекин Дакс» со счётом 91:84 в матче Китайской баскетбольной ассоциации. Цзяо Хайлун набрал 21 очко, а Хамиду Диалло принёс «Шаньси» 17 очков, семь подборов и девять передач. По данным агентства «Синьхуа», до этого «Пекин» выиграл девять матчей подряд.",
+        "importance": "«Шаньси» по-прежнему не проигрывает дома в этом сезоне. В середине третьей четверти счёт был равным, после чего два трёхочковых помогли хозяевам выйти вперёд к заключительной четверти."
+      }
+    },
+    "title": "Shanxi vence Pequim e encerra série de nove vitórias no basquete chinês",
+    "dek": "Os Shanxi Loongs bateram os Beijing Ducks por 91 a 84 pela CBA.",
+    "summary": "Os Shanxi Loongs venceram os Beijing Ducks por 91 a 84 nesta segunda-feira, 7 de dezembro, pela liga chinesa de basquete. Jiao Hailong fez 21 pontos, e Hamidou Diallo somou 17 pontos, sete rebotes e nove assistências para o Shanxi. A Xinhua informou que Pequim vinha de nove vitórias consecutivas.",
+    "importance": "O Shanxi preservou a invencibilidade em casa na temporada. A partida estava empatada na metade do terceiro período antes de duas cestas de três ajudarem a equipe a abrir vantagem para a etapa final.",
+    "category": "esportes",
+    "region": "mundo",
+    "country": "china",
+    "worldRegion": "centro",
+    "publishedAt": "2026-12-07T21:15:14-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Xinhua · relato da rodada da CBA",
+        "url": "https://english.news.cn/20261207/77920b1d3a6949ebb654d503744d09d2/c.html",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
     "id": "eua-nasa-roman-divulga-sete-primeiras-imagens-2026-12-07",
     "title": "NASA revela as primeiras imagens do telescópio espacial Roman",
     "dek": "A galeria da NASA reúne sete registros, incluindo a nebulosa de Órion e um aglomerado distante de galáxias.",

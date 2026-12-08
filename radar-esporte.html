@@ -8,20 +8,20 @@
   <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
   <link rel="stylesheet" href="./carreira.css?v=1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
-  <link rel="stylesheet" href="./radar-esporte.css?v=temas1">
+  <link rel="stylesheet" href="./radar-esporte.css?v=mundo1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./radar-banner.css?v=1">
   <script type="module" src="./radar-esporte-tema.js?v=1"></script>
   <script type="module" src="./radar-campeonatos.js?v=2"></script>
-  <script type="module" src="./radar-esporte-noticias.js?v=previa1"></script>
+  <script type="module" src="./radar-esporte-noticias.js?v=mundo1"></script>
   <title>Radar do Esporte ao Vivo | BravaCode</title>
-  <meta name="description" content="Placares, agenda e resultados de futebol com atualização automática no Radar do Esporte BravaCode.">
+  <meta name="description" content="Notícias esportivas do Brasil e do mundo, com placares e agenda do futebol brasileiro.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/radar-esporte.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Radar BravaCode">
   <meta property="og:title" content="Radar do Esporte ao Vivo | BravaCode">
-  <meta property="og:description" content="Acompanhe os placares, a agenda e os resultados do futebol brasileiro no Radar BravaCode.">
+  <meta property="og:description" content="Notícias esportivas do Brasil, da China, da Rússia, dos EUA e do mundo. Placares e agenda do futebol brasileiro.">
   <meta property="og:url" content="https://bravacode-academy.vercel.app/radar-esporte.html">
   <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -47,7 +47,7 @@
       <div class="sports-hero-copy">
         <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>
         <h1 id="sports-title">O jogo acontece.<br><span>O Radar acompanha.</span></h1>
-        <p>Acompanhe jogos e resultados do futebol brasileiro. Os placares são atualizados automaticamente, sem depender de publicação manual.</p>
+        <p>Leia notícias esportivas do Brasil e do mundo. Acompanhe também os placares em tempo real e a agenda do futebol brasileiro.</p>
       </div>
       <div class="sports-banner-radar radar-display" aria-hidden="true"><div class="radar-dial"></div><div class="radar-badge">BRAVA / ESPORTE</div></div>
       <div class="sports-hero-links">
@@ -71,8 +71,31 @@
         <a href="./noticias.html?tema=esportes">Mais notícias de esporte</a>
         <a href="./noticias.html?tema=esportes#idiomas">Idiomas das notícias no Radar Brava</a>
       </div>
+      <fieldset id="sports-news-filters" class="sports-news-filters" hidden>
+        <legend>Filtrar notícias por local</legend>
+        <div class="sports-news-filter-list">
+          <button type="button" data-sports-region="all" aria-pressed="true">Todas</button>
+          <button type="button" data-sports-region="brasil" aria-pressed="false">Brasil</button>
+          <button type="button" data-sports-region="mundo" aria-pressed="false">Mundo</button>
+          <button type="button" data-sports-region="china" aria-pressed="false">China</button>
+          <button type="button" data-sports-region="russia" aria-pressed="false">Rússia</button>
+          <button type="button" data-sports-region="eua" aria-pressed="false">EUA</button>
+        </div>
+      </fieldset>
       <p id="sports-news-status" class="sports-feed-intro" role="status">Acompanhe as notícias também no Radar Brava.</p>
       <ul id="sports-news-list" class="sports-game-list sports-news-list" aria-labelledby="sports-news-title"></ul>
+    </section>
+
+    <section id="agenda-internacional" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-world-agenda-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">FUTEBOL INTERNACIONAL</p><h2 id="sports-world-agenda-title">Calendários fora do Brasil</h2></div>
+      </div>
+      <p class="sports-feed-intro">Consulte as datas nas fontes abaixo. Os placares ao vivo e a agenda exibidos no Radar continuam voltados ao futebol brasileiro.</p>
+      <ul class="sports-game-list sports-news-list">
+        <li class="sports-live-card sports-news-card"><strong>China</strong><a href="https://www.thecfa.cn/qttz/20261106/38395.html">Calendário 2027 da Federação Chinesa de Futebol (em chinês)</a></li>
+        <li class="sports-live-card sports-news-card"><strong>Rússia</strong><a href="https://pt.uefa.com/nationalassociations/rus/domestic/league/1050/matches/">Calendário da liga russa na UEFA</a></li>
+        <li class="sports-live-card sports-news-card"><strong>EUA e Canadá</strong><a href="https://www.mlssoccer.com/schedule/">Calendário da MLS (em inglês)</a></li>
+      </ul>
     </section>
 
     <article id="mundial" class="sports-section sports-live-panel sports-catalog sports-world-cup" aria-labelledby="sports-world-title">

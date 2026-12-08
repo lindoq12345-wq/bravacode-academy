@@ -467,6 +467,81 @@ class NavigationTest(unittest.TestCase):
         expect(section).not_to_contain_text("Fora do esporte")
         expect(self.page.locator("#sports-live-matches")).to_be_attached()
 
+    def test_radar_sports_news_filters_international_coverage_without_affecting_scores(self):
+        items = [
+            {"id": "aaaaaaaaaaaaaaaa", "category": "esportes", "region": "brasil", "title": "Notícia nacional",
+             "publishedAt": "2026-12-07T11:00:00Z"},
+            {"id": "bbbbbbbbbbbbbbbb", "category": "esportes", "region": "mundo", "country": "china",
+             "worldRegion": "leste", "title": "Notícia chinesa", "publishedAt": "2026-12-07T10:00:00Z"},
+            {"id": "cccccccccccccccc", "category": "esportes", "region": "mundo", "country": "russia",
+             "title": "Notícia russa", "publishedAt": "2026-12-07T09:00:00Z"},
+            {"id": "dddddddddddddddd", "category": "esportes", "region": "mundo", "country": "eua",
+             "title": "Notícia americana", "publishedAt": "2026-12-07T08:00:00Z"},
+            {"id": "eeeeeeeeeeeeeeee", "category": "ia", "region": "mundo", "country": "eua",
+             "title": "Fora do esporte", "publishedAt": "2026-12-07T12:00:00Z"},
+            {"id": "ffffffffffffffff", "category": "esportes", "region": "mundo",
+             "title": "Notícia global", "publishedAt": "2026-12-07T07:00:00Z"},
+        ]
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
+        for width in (320, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+                section = self.page.locator("#noticias-esporte")
+                links = section.locator("#sports-news-list a")
+                expect(links).to_have_count(5)
+                for label, titles in (
+                    ("Mundo", ["Notícia chinesa", "Notícia russa", "Notícia americana", "Notícia global"]),
+                    ("China", ["Notícia chinesa"]),
+                    ("Rússia", ["Notícia russa"]),
+                    ("EUA", ["Notícia americana"]),
+                    ("Brasil", ["Notícia nacional"]),
+                ):
+                    button = section.get_by_role("button", name=label, exact=True)
+                    button.click()
+                    expect(button).to_have_attribute("aria-pressed", "true")
+                    expect(links).to_have_text(titles)
+                    if label == "China":
+                        expect(section.locator(".sports-match-meta")).to_contain_text("China / Leste")
+                        expect(links.first).to_have_attribute("href", "/noticia-bbbbbbbbbbbbbbbb.html")
+                expect(self.page.locator("#agenda-internacional a")).to_have_count(3)
+                expect(self.page.locator("#sports-live-matches")).to_be_attached()
+                expect(self.page.locator("#goianao")).to_be_attached()
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+
+    def test_radar_sports_cards_use_language_preference_only_where_translated(self):
+        items = [
+            {"id": "aaaaaaaaaaaaaaaa", "category": "esportes", "region": "mundo", "country": "russia",
+             "title": "Notícia russa", "dek": "Resumo em português",
+             "translations": {
+                 "en": {"title": "Sports story", "dek": "English summary", "summary": "Match report.", "importance": "Context."},
+                 "ru": {"title": "Спортивная новость", "dek": "Краткое содержание", "summary": "Отчёт.", "importance": "Контекст."},
+             },
+             "publishedAt": "2026-12-07T11:00:00Z"},
+            {"id": "bbbbbbbbbbbbbbbb", "category": "esportes", "region": "brasil", "title": "Notícia nacional",
+             "dek": "Resumo local", "publishedAt": "2026-12-07T10:00:00Z"},
+        ]
+        for query, locale, title in (("", "en", "Sports story"), ("?idioma=ru", "ru", "Спортивная новость")):
+            context = self.browser.new_context()
+            self.addCleanup(context.close)
+            context.route("https://football-mania.com/widget?**",
+                          lambda route: route.fulfill(content_type="text/html", body="<p>Placar</p>"))
+            context.route("https://sportscore.com/api/widget/**", lambda route: route.fulfill(
+                headers={"Access-Control-Allow-Origin": "*"}, json={"matches": []}))
+            page = context.new_page()
+            page.on("pageerror", lambda error: self.errors.append(str(error)))
+            page.route("**/api/noticias", lambda route: route.fulfill(json={"items": items}))
+            page.add_init_script("if (window.top === window) localStorage.setItem('bravacode.locale', JSON.stringify('en'))")
+            page.goto(self.url + "radar-esporte.html" + query, wait_until="domcontentloaded")
+            cards = page.locator("#sports-news-list li")
+            expect(cards.first.locator("h3")).to_have_text(title)
+            expect(cards.first.locator("h3")).to_have_attribute("lang", locale)
+            expect(cards.first.locator("p[lang]")).to_have_attribute("lang", locale)
+            expect(cards.first.locator("a")).to_have_attribute("href", "/noticia-aaaaaaaaaaaaaaaa.html?idioma=" + locale)
+            expect(cards.nth(1).locator("h3")).to_have_attribute("lang", "pt-BR")
+            expect(cards.nth(1).locator("a")).to_have_attribute("href", "/noticia-bbbbbbbbbbbbbbbb.html")
+            expect(page.locator("html")).to_have_attribute("lang", "pt-BR")
+
     def test_radar_has_color_coded_academy_menu(self):
         target = "https://radio-brava.vercel.app/"
         self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
