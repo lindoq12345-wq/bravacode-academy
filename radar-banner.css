@@ -158,3 +158,34 @@
   }
   .portal-front .portal-hero-copy { min-height: 11rem; }
 }
+
+/* Radar integrado à capa de notícias, no lugar da marca decorativa. */
+.revista-hero > .revista-hero-radar {
+  --radar-diameter: 82%;
+  --radar-grid: rgb(106 201 255 / .15);
+  --radar-ring: rgb(110 214 255 / .65);
+  --radar-glow: rgb(57 181 255 / .55);
+  --radar-point: #a9e8ff;
+  --radar-bg: #123b58;
+  --radar-edge: #06182e;
+  place-self: center;
+  width: min(100%, 19rem);
+  aspect-ratio: 1;
+  border: 1px solid var(--radar-ring);
+  border-radius: 50%;
+  box-shadow: 0 0 0 .5rem rgb(36 154 235 / .09);
+}
+:root[data-theme="light"] .revista-hero > .revista-hero-radar {
+  --radar-grid: rgb(0 89 154 / .13);
+  --radar-ring: rgb(0 87 144 / .53);
+  --radar-glow: rgb(0 123 213 / .43);
+  --radar-point: #005887;
+  --radar-bg: #f8fcff;
+  --radar-edge: #d5ebfb;
+}
+@media (max-width: 720px) {
+  .revista-hero > .revista-hero-radar { width: clamp(5.5rem, 20vw, 9rem); }
+}
+@media (max-width: 490px) {
+  .revista-hero > .revista-hero-radar { width: min(100%, 7.25rem); }
+}
