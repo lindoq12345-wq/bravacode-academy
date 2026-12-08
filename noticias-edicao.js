@@ -1,6 +1,79 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "eua-nasa-roman-divulga-sete-primeiras-imagens-2026-12-07",
+    "title": "NASA revela as primeiras imagens do telescópio espacial Roman",
+    "dek": "A galeria da NASA reúne sete registros, incluindo a nebulosa de Órion e um aglomerado distante de galáxias.",
+    "summary": "A NASA divulgou as primeiras imagens científicas do telescópio espacial Nancy Grace Roman em 7 de dezembro, em uma apresentação no encontro da União Geofísica Americana em San Francisco. Entre os sete registros há uma vista da nebulosa de Órion, imagens de galáxias e uma demonstração de seu coronógrafo.",
+    "importance": "Os registros mostram como o Roman combina campo de visão amplo com alta resolução. O observatório ainda está em fase de testes e calibração; a NASA prevê o início das operações científicas completas em 1º de janeiro de 2027.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-07T21:08:04-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NASA · comunicado da divulgação",
+        "url": "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "NASA Science · galeria do Roman",
+        "url": "https://science.nasa.gov/mission/roman-space-telescope/first-images/",
+        "publishedAt": "2026-12-07"
+      }
+    ],
+    "worldRegion": "oeste"
+  },
+  {
+    "id": "china-politburo-demanda-emprego-economia-2027-2026-12-07",
+    "title": "Liderança chinesa põe demanda interna e emprego entre prioridades para 2027",
+    "dek": "O Politburo defendeu maior atuação fiscal e uma política monetária moderadamente expansionista.",
+    "summary": "O Politburo do Partido Comunista da China reuniu-se em 7 de dezembro para discutir a agenda econômica de 2027. Segundo o comunicado oficial, a direção quer fortalecer a demanda interna, dar prioridade ao emprego, estabilizar investimentos e reduzir a instabilidade no mercado imobiliário.",
+    "importance": "O comunicado indica a direção da política econômica do próximo ano. Ele não fixa uma meta de crescimento para 2027 nem anuncia, por si só, um valor de estímulo ou uma mudança de juros.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-07T21:08:03-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Governo da China · comunicado da reunião",
+        "url": "https://english.www.gov.cn/news/202612/07/content_WS6b165ab7c6d00ca5f9a0ec77.html",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "Financial Times · cobertura da reunião",
+        "url": "https://www.ft.com/content/d444a055-9470-40ce-9c34-270a86f2efe4",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "russia-banco-central-prorroga-restricoes-remessas-2026-12-07",
+    "title": "Banco da Rússia mantém restrições a algumas remessas ao exterior até junho de 2027",
+    "dek": "O comunicado trata de não residentes de países classificados pelas autoridades russas como “não amigáveis”.",
+    "summary": "Em 7 de dezembro, o Banco da Rússia anunciou que manterá restrições a algumas transferências internacionais de 8 de dezembro de 2026 a 7 de junho de 2027. Segundo o banco central, não residentes dos países abrangidos que trabalham na Rússia podem transferir montantes equivalentes ao salário. As restrições continuam para outros grupos abrangidos, com exceções previstas no comunicado.",
+    "importance": "A decisão estende regras existentes, não cria um bloqueio geral a transferências internacionais. O alcance depende do perfil de quem transfere; o anúncio oficial descreve as exceções.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-07T21:08:02-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Banco da Rússia · comunicado",
+        "url": "https://www.cbr.ru/eng/press/event/?id=33056",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "Banco da Rússia · vigência anterior",
+        "url": "https://www.cbr.ru/eng/press/event/?id=32591",
+        "publishedAt": "2026-06-01"
+      }
+    ]
+  },
+  {
     "id": "china-xangai-chefia-partido-zhang-guoqing-dezembro-2026",
     "title": "Partido Comunista da China nomeia Zhang Guoqing para chefiar o comitê municipal de Xangai",
     "dek": "Comunicado de 7 de dezembro confirma a nomeação para a direção municipal do partido.",
