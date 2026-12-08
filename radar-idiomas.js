@@ -21,9 +21,10 @@ export function saveRadarLocale(locale, storage) {
 
 const rows = {
   language: ['Idioma', 'Language', '语言', 'Язык'],
-  scope: ['O idioma muda os menus do Radar e as matérias traduzidas. A interface dos comentários e as demais matérias ficam em português.', 'This changes the Radar menus and translated stories. The comment interface and other stories remain in Portuguese.', '切换雷达新闻的菜单和已有译文的报道。评论区界面与其他报道仍为葡萄牙语。', 'Язык меняется в меню Radar и в переведённых материалах. Остальные статьи и интерфейс комментариев доступны на португальском.'],
+  scope: ['O idioma muda o Radar e as traduções disponíveis. Não traduz lições, placares e a área de comentários.', 'This changes Radar menus and available translations. It does not translate lessons, live scores or the comments area.', '切换雷达新闻的菜单和已有译文的报道。不翻译课程内容、实时比分和评论区。', 'Язык меняется в меню Radar и в доступных переводах. Уроки, текущие результаты и раздел комментариев не переводятся.'],
   browserTitle: ['Como traduzir outras páginas', 'How to translate other pages', '如何翻译其他页面', 'Как перевести другие страницы'],
   browserHelp: ['Se o seu navegador oferecer “Traduzir página”, você pode ativar a tradução automática por lá. O navegador pode usar seu próprio serviço de tradução.', 'If your browser offers “Translate page”, you can turn on machine translation there. Your browser may use its own translation service.', '如果浏览器提供“翻译网页”功能，可以在浏览器中开启自动翻译。浏览器可能使用自己的翻译服务。', 'Если в браузере есть функция «Перевести страницу», её можно включить для машинного перевода. Браузер может использовать собственный сервис перевода.'],
+  originalInPortuguese: ['Ler o original em português', 'Read the original in Portuguese', '阅读葡萄牙语原文', 'Читать оригинал на португальском'],
   untranslated: ['Disponível apenas em português.', 'Available in Portuguese only.', '仅提供葡萄牙语原文。', 'Доступно только на португальском.'],
   skip: ['Ir ao conteúdo', 'Skip to content', '跳至正文', 'К основному содержанию'],
   moreNav: ['Mais', 'More', '更多', 'Ещё'],

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { editorialItems } from './noticias-edicao.js';
+import { normalizeRadarTranslations } from './radar-translation-schema.js';
 import { worldLocation } from './news-geography.js';
 
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
@@ -50,7 +51,9 @@ function normalizeItem(item, now) {
   // Dois domínios são uma salvaguarda básica; a independência e a confirmação dos fatos são verificadas na edição.
   const breaking = item.breaking === true && now - created < BREAKING_MS && breakingSources.size >= 2;
   const featured = typeof item.featuredUntil === 'string' && ISO_INSTANT.test(item.featuredUntil) && Date.parse(item.featuredUntil) > now;
+  const translations = normalizeRadarTranslations(item.translations);
   return {
+    ...(translations ? { translations } : {}),
     id: publicId(item.id), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
