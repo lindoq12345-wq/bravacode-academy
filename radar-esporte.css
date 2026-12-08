@@ -146,3 +146,10 @@
   .sports-brand { gap: .45rem; font-size: .82rem; }
   .sports-brand-mark { width: 34px; height: 34px; }
 }
+
+.sports-news-filters{border:0;min-width:0;padding:0;margin:.9rem 0 .25rem}
+.sports-news-filters legend{color:var(--sports-text);font-weight:700;margin-bottom:.35rem}
+.sports-news-filter-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.sports-news-filter-list button{background:var(--sports-bg);color:var(--sports-text);border:1px solid var(--sports-line);border-radius:999px;cursor:pointer;font:inherit;min-height:44px;padding:.4rem .85rem}
+.sports-news-filter-list button[aria-pressed=true]{background:var(--sports-panel);border-color:currentColor;font-weight:800}
+.sports-news-filter-list button:focus-visible{outline:2px solid var(--sports-cyan);outline-offset:2px}

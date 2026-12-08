@@ -1,9 +1,18 @@
+import { worldCountries, worldLocation } from './news-geography.js';
 import { articlePath } from './news-links.js';
+import { radarLocale } from './radar-idiomas.js?v=acervo1';
+import { displayRadarStory } from './radar-acervo.js';
+
 const list = document.getElementById('sports-news-list');
 const status = document.getElementById('sports-news-status');
+const filters = document.getElementById('sports-news-filters');
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
 const interval = 5 * 60_000;
-let pending = false, last = 0;
+function browserStorage() {
+  try { return window.localStorage; } catch { return null; }
+}
+const locale = radarLocale(new URL(location.href).searchParams.get('idioma'), browserStorage());
+let pending = false, last = 0, items = null, active = 'all', unavailable = false;
 
 function make(tag, text, css) {
   const element = document.createElement(tag);
@@ -12,17 +21,53 @@ function make(tag, text, css) {
   return element;
 }
 
-function card(item) {
+function place(item) {
+  if (item.region === 'brasil') return 'Brasil';
+  if (item.region !== 'mundo') return '';
+  const location = worldLocation(item.country, item.worldRegion);
+  if (!location) return 'Mundo';
+  const country = worldCountries[location.country];
+  return location.worldRegion ? country.name + ' / ' + country.regions[location.worldRegion] : country.name;
+}
+
+function card(original) {
+  const item = displayRadarStory(original, locale);
   const li = make('li', '', 'sports-live-card sports-news-card');
-  const stamp = make('time', date.format(new Date(item.publishedAt)), 'sports-match-meta');
+  const meta = make('p', '', 'sports-match-meta');
+  const stamp = make('time', date.format(new Date(item.publishedAt)));
   stamp.dateTime = item.publishedAt;
+  const area = place(item);
+  if (area) meta.append(area + ' · ');
+  meta.append(stamp);
   const heading = make('h3');
   const link = make('a', item.title);
-  link.href = articlePath(item.id);
+  heading.lang = item.lang;
+  link.href = articlePath(item.id) + (item.lang !== 'pt-BR' ? '?idioma=' + encodeURIComponent(item.lang) : '');
   heading.append(link);
-  li.append(stamp, heading);
-  if (typeof item.dek === 'string' && item.dek.trim()) li.append(make('p', item.dek.trim()));
+  li.append(meta, heading);
+  if (typeof item.dek === 'string' && item.dek.trim()) {
+    const summary = make('p', item.dek.trim());
+    summary.lang = item.lang;
+    li.append(summary);
+  }
   return li;
+}
+
+function matches(item) {
+  if (active === 'all') return true;
+  if (active === 'brasil' || active === 'mundo') return item.region === active;
+  return item.region === 'mundo' && worldLocation(item.country, item.worldRegion)?.country === active;
+}
+
+function render() {
+  if (!items) return;
+  const featured = items.filter(matches).slice(0, 6);
+  list.replaceChildren(...featured.map(card));
+  const area = filters.querySelector('[aria-pressed="true"]').textContent;
+  status.textContent = !featured.length
+    ? active === 'all' ? 'Nenhuma notícia de esporte na edição atual.' : 'Nenhuma notícia de esporte para ' + area + ' na edição atual.'
+    : unavailable ? 'Exibindo notícias da última consulta. Não foi possível atualizar.' :
+      active === 'all' ? 'As matérias mais recentes da editoria de esportes.' : 'Notícias de esporte: ' + area + '.';
 }
 
 async function refresh() {
@@ -40,17 +85,27 @@ async function refresh() {
           typeof item.title !== 'string' || !item.title.trim() || !Number.isFinite(Date.parse(item.publishedAt))) continue;
       if (!unique.has(item.id)) unique.set(item.id, item);
     }
-    const items = [...unique.values()].sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt)).slice(0,6);
-    list.replaceChildren(...items.map(card));
-    status.textContent = items.length ? 'As matérias mais recentes da editoria de esportes.' : 'Nenhuma notícia de esporte na edição atual.';
+    items = [...unique.values()].sort((a,b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    unavailable = false;
+    render();
   } catch {
-    status.textContent = list.childElementCount
-      ? 'Não foi possível atualizar. Veja abaixo as notícias da última consulta.'
-      : 'Não foi possível carregar as notícias agora. Consulte o Radar Brava.';
+    unavailable = true;
+    if (items) render();
+    else status.textContent = 'Não foi possível carregar as notícias agora. Consulte o Radar Brava.';
   } finally { pending = false; }
 }
 
-if (list && status) {
+if (list && status && filters) {
+  filters.hidden = false;
+  filters.addEventListener('click', event => {
+    const pressed = event.target.closest('button[data-sports-region]');
+    if (!pressed || pressed.dataset.sportsRegion === active) return;
+    active = pressed.dataset.sportsRegion;
+    for (const button of filters.querySelectorAll('button[data-sports-region]')) {
+      button.setAttribute('aria-pressed', String(button === pressed));
+    }
+    render();
+  });
   status.textContent = 'Carregando as notícias do esporte…';
   void refresh();
   document.addEventListener('visibilitychange', () => void refresh());
