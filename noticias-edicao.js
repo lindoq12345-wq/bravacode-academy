@@ -37,16 +37,12 @@ export const editorialItems = [
         "publishedAt": "2026-07-31"
       },
       {
-        "name": "CEIA-UFG · balanço do programa",
-        "url": "https://pt.linkedin.com/posts/centrodeexcelenciaemia_aiglassesbrasil-ceia-meta-activity-7507924912737558528-L9HH"
-      },
-      {
         "name": "Jornal Opção · final e projeto vencedor",
         "url": "https://www.jornalopcao.com.br/ultimas-noticias/estudantes-de-goias-vencem-desafio-da-meta-com-oculos-de-ia-para-vistoria-de-imoveis-871134/",
         "publishedAt": "2026-09-23"
       }
     ],
-    "publishedAt": "2026-12-08T20:50:04.487Z"
+    "publishedAt": "2026-12-08T20:50:04Z"
   },
   {
     "id": "xiaomi-smart-speaker-2-pro-super-xiaoai-reserva-china-20261208",
