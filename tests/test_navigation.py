@@ -3,6 +3,7 @@ import base64
 from datetime import datetime, timedelta, timezone
 import faulthandler
 import os
+import re
 import struct
 import zlib
 from pathlib import Path
@@ -389,8 +390,8 @@ class NavigationTest(unittest.TestCase):
             "href", "https://bravacode-academy.vercel.app/noticia-ccda64b7f920fc77.html")
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 360)
         self.page.goto(self.url + "noticia-edc5bb977e74e241.html?idioma=en", wait_until="domcontentloaded")
-        expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "pt-BR")
-        expect(self.page.locator("#revista-artigo .revista-idioma-original")).to_have_text("Available in Portuguese only.")
+        expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "en")
+        expect(self.page.locator("#revista-artigo h1")).to_contain_text("recreates a 3D scene")
         expect(self.page.locator("#revista-artigo").get_by_role("heading", name="What happened")).to_be_visible()
 
     def test_radar_article_header_keeps_language_and_theme_visible(self):
@@ -409,8 +410,8 @@ class NavigationTest(unittest.TestCase):
                 selector.focus()
                 selector.select_option("ru")
                 expect(header.locator("#revista-idioma-atual")).to_have_text("РУ")
-                expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "pt-BR")
-                expect(self.page.locator("#revista-artigo .revista-idioma-original")).to_be_visible()
+                expect(self.page.locator("#revista-artigo h1")).to_have_attribute("lang", "ru")
+                expect(self.page.get_by_role("link", name="Читать оригинал на португальском")).to_be_visible()
                 selector.select_option("pt-BR")
                 toggle = header.locator("#nav-toggle")
                 if width <= 1152:
@@ -426,6 +427,27 @@ class NavigationTest(unittest.TestCase):
                     self.page.keyboard.press("Escape")
                     expect(toggle).to_be_focused()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+
+    def test_radar_direct_translation_is_readable_without_javascript(self):
+        ctx = self.browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 800})
+        self.addCleanup(ctx.close)
+        article = ctx.new_page()
+        for locale, title_text, original_text in (
+            ("en", "3D scene", "Read the original in Portuguese"),
+            ("zh-CN", "3D 场景", "阅读葡萄牙语原文"),
+            ("ru", "3D-сцену", "Читать оригинал на португальском"),
+        ):
+            article.goto(self.url + "noticia-edc5bb977e74e241.html?idioma=" + locale)
+            expect(article.locator("html")).to_have_attribute("lang", locale)
+            expect(article.locator("#revista-artigo h1")).to_have_attribute("lang", locale)
+            expect(article.locator("#revista-artigo h1")).to_contain_text(title_text)
+            expect(article.locator("#revista-artigo").get_by_role("link", name=original_text)).to_be_visible()
+            expect(article.locator("link[rel=canonical]")).to_have_attribute(
+                "href", "https://bravacode-academy.vercel.app/noticia-edc5bb977e74e241.html")
+            expect(article.locator('meta[property="og:title"]')).to_have_attribute("content", re.compile("recria cenário"))
+            self.assertLessEqual(article.evaluate("document.documentElement.scrollWidth"), 360)
+        article.locator("#revista-artigo").get_by_role("link", name="Читать оригинал на португальском").click()
+        expect(article.locator("#revista-artigo h1")).to_have_attribute("lang", "pt-BR")
 
     def test_radar_sports_news_keeps_scores_and_filters_the_feed(self):
         items = [

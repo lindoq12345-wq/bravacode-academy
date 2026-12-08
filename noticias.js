@@ -1,6 +1,6 @@
 import { articlePath } from './news-links.js';
-import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=cabecalho1';
-import { localizeRadarStory } from './radar-traducoes.js?v=mundoextra1';
+import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=acervo1';
+import { displayRadarStory } from './radar-acervo.js';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
@@ -31,7 +31,9 @@ const retry = $('revista-tentar'), theme = $('revista-tema');
 const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
 const geography = { brasil: 'Brasil', mundo: 'Mundo' };
 const brazilRegions = { norte: 'Norte', nordeste: 'Nordeste', 'centro-oeste': 'Centro-Oeste', sudeste: 'Sudeste', sul: 'Sul' };
-let locale = radarLocale(new URL(location.href).searchParams.get('idioma'), browserStorage());
+const initialLocale = new URL(location.href).searchParams.get('idioma');
+let locale = radarLocale(initialLocale, browserStorage());
+let pinnedPortuguese = initialLocale === 'pt-BR';
 let date, time, sourceDate;
 const t = key => radarText(locale, key);
 const fill = (key, name, value) => t(key).replace(name, value);
@@ -40,7 +42,7 @@ function browserStorage() {
 }
 function carryLocale(path) {
   const url = new URL(path, location.href);
-  if (locale !== 'pt-BR') url.searchParams.set('idioma', locale);
+  if (locale !== 'pt-BR' || pinnedPortuguese) url.searchParams.set('idioma', locale);
   else url.searchParams.delete('idioma');
   return url.pathname + url.search + url.hash;
 }
@@ -160,8 +162,15 @@ function tags(item) {
   row.append(make('span', `${t(item.category)} · ${place}`, 'revista-category'));
   return row;
 }
-function originalNotice(item) {
-  return item.lang !== locale ? make('p', t('untranslated'), 'revista-idioma-original') : null;
+function originalNotice(item, offerOriginal = false) {
+  if (item.lang === locale && (locale === 'pt-BR' || !offerOriginal)) return null;
+  const note = make('p', item.lang !== locale ? t('untranslated') : '', 'revista-idioma-original');
+  if (item.lang === locale && offerOriginal) {
+    const original = make('a', t('originalInPortuguese'));
+    original.href = articlePath(item.id) + '?idioma=pt-BR';
+    note.append(' ', original);
+  }
+  return note;
 }
 function articleText(tag, value, item, cls) {
   const node = make(tag, value, cls);
@@ -169,7 +178,7 @@ function articleText(tag, value, item, cls) {
   return node;
 }
 function card(original) {
-  const item = localizeRadarStory(original, locale);
+  const item = displayRadarStory(original, locale);
   const el = make('article', '', 'revista-card');
   el.dataset.topic = item.category;
   const heading = articleText('h3', item.title, item);
@@ -177,7 +186,8 @@ function card(original) {
   open.href = carryLocale(articlePath(item.id));
   open.dataset.newsOpen = item.id;
   open.setAttribute('aria-label', t('read') + ': ' + item.title);
-  el.append(tags(item), heading, articleText('p', item.summary, item, 'revista-resumo'), ...(originalNotice(item) ? [originalNotice(item)] : []), meta(item), open, community(item));
+  const notice = originalNotice(item);
+  el.append(tags(item), heading, articleText('p', item.summary, item, 'revista-resumo'), ...(notice ? [notice] : []), meta(item), open, community(item));
   return el;
 }
 function render() {
@@ -283,7 +293,7 @@ function route(focus = false) {
   }
   if (!loaded || failed) return;
   const original = items.find(entry => entry.id === id);
-  const item = original ? localizeRadarStory(original, locale) : null;
+  const item = original ? displayRadarStory(original, locale) : null;
   const back = make('a', t('back'));
   back.href = carryLocale('./noticias.html');
   if (history.state?.radarList) back.addEventListener('click', event => {
@@ -313,7 +323,7 @@ function route(focus = false) {
     ? articleText('p', item.dek, item, 'revista-linha-fina') : null;
   bindArticleShare(sharing, item, t);
   header.append(tags(item), title);
-  const notice = originalNotice(item);
+  const notice = originalNotice(item, true);
   if (notice) header.append(notice);
   if (dek) header.append(dek);
   header.append(meta(item), sharing, sourceRow);
@@ -395,8 +405,10 @@ selector.value = locale;
 $('idiomas').hidden = false;
 $('revista-idiomas-ajuda').hidden = false;
 selector.addEventListener('change', () => {
-  if (!saveRadarLocale(selector.value, browserStorage())) return;
-  locale = selector.value;
+  const requested = selector.value;
+  if (!saveRadarLocale(requested, browserStorage())) return;
+  locale = requested;
+  pinnedPortuguese = false;
   history.replaceState(history.state, '', carryLocale(location.href));
   applyLocale();
 });

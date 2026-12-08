@@ -57,7 +57,7 @@ createServer(async (request, response) => {
   const articleId = /^\/noticia-([a-f0-9]{16})\.html$/.exec(path)?.[1];
   const coverId = /^\/capa-([a-f0-9]{16})-[a-f0-9]{10}\.png$/.exec(path)?.[1];
   if (articleId || coverId) {
-    request.query = { id: articleId || coverId, capa: coverId ? '1' : undefined };
+    request.query = { id: articleId || coverId, capa: coverId ? '1' : undefined, idioma: new URL(request.url, 'http://localhost').searchParams.get('idioma') };
     await articleHandler(request, response);
     return;
   }
