@@ -1,6 +1,6 @@
 import { articlePath } from './news-links.js';
 import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=cabecalho1';
-import { localizeRadarStory } from './radar-traducoes.js';
+import { localizeRadarStory } from './radar-traducoes.js?v=mundoextra1';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { initializeAccount } from './account.js?v=noticias-sociais1';
