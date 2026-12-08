@@ -1,6 +1,221 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "copa-do-brasil-2027-seis-clubes-goianos-2026-12-08",
+    "title": "Seis clubes goianos entram na lista da Copa do Brasil de 2027",
+    "dek": "Vila Nova estreia na 5ª fase; Atlético-GO e Anápolis entram na 3ª, e o Goiás na 2ª.",
+    "summary": "A CBF publicou na noite de 7 de dezembro a lista dos 128 classificados. Pelo estado de Goiás, o Vila Nova entra na 5ª fase, Atlético-GO e Anápolis na 3ª, Goiás na 2ª, e Agro e Anapolina na 1ª. O documento ainda exige a confirmação formal de participação pelos clubes.",
+    "importance": "A fase de entrada define em que ponto cada equipe começa a disputa. O Vila Nova está no grupo de 20 equipes da Série A de 2027, que entram mais tarde. A lista não fixa datas nem adversários.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-08T10:05:45Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Six clubs from Goiás make the 2027 Brazil Cup list",
+        "dek": "Vila Nova starts in round five, Atlético-GO and Anápolis in round three, and Goiás in round two.",
+        "summary": "On the evening of December 7, Brazil’s football federation named the 128 teams that qualified. From the state of Goiás, Vila Nova enters in round five; Atlético-GO and Anápolis in round three; Goiás in round two; and Agro and Anapolina in round one. Clubs still need to confirm their participation formally.",
+        "importance": "The entry round tells supporters when each team joins the knockout competition. Vila Nova belongs to the group of 20 clubs in the 2027 Série A, which enter later. The list does not assign dates or opponents."
+      },
+      "zh-CN": {
+        "title": "戈亚斯州六家俱乐部入围2027年巴西杯",
+        "dek": "维拉诺瓦从第五轮参赛，戈亚尼亚竞技和阿纳波利斯从第三轮参赛，戈亚斯从第二轮参赛。",
+        "summary": "12月7日晚，巴西足协公布了128支获得参赛资格的球队。戈亚斯州的维拉诺瓦从第五轮加入，戈亚尼亚竞技和阿纳波利斯从第三轮加入，戈亚斯从第二轮加入，阿格罗和阿纳波利纳从首轮加入。各俱乐部仍须正式确认参赛。",
+        "importance": "入围名单明确了各队从淘汰赛的哪一轮开始参赛。维拉诺瓦是2027年巴甲20支球队之一，这些球队较晚加入。名单未公布比赛日期或对手。"
+      },
+      "ru": {
+        "title": "Шесть клубов штата Гояс вошли в список участников Кубка Бразилии — 2027",
+        "dek": "«Вила-Нова» начнёт с пятого раунда, «Атлетико Гояниенсе» и «Анаполис» — с третьего, «Гояс» — со второго.",
+        "summary": "Вечером 7 декабря Бразильская конфедерация футбола назвала 128 команд, получивших право на участие. Из штата Гояс «Вила-Нова» начнёт с пятого раунда, «Атлетико Гояниенсе» и «Анаполис» — с третьего, «Гояс» — со второго, а «Агро» и «Анаполина» — с первого. Клубам ещё предстоит официально подтвердить участие.",
+        "importance": "Список показывает, на какой стадии каждый клуб вступит в борьбу. «Вила-Нова» входит в число 20 команд Серии A сезона 2027 года, которые стартуют позже. Даты и соперники в списке не указаны."
+      }
+    },
+    "sources": [
+      {
+        "name": "CBF · regulamento de entrada e classificados",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-brasil/a/copa-do-brasil-2027-tera-128-clubes-confira-os-participantes",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "CBF · lista por federação",
+        "url": "https://stcbfsiteprdimgbrs.blob.core.windows.net/img-site/cdn/Copa_do_Brasil_2027_Classificados_por_Federacao_565d6d2abc.pdf",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "para-incendios-reforco-sus-santarem-2026-12-08",
+    "title": "União prevê reforço do SUS em 86 aldeias no oeste do Pará",
+    "dek": "O atendimento faz parte da resposta aos efeitos da estiagem e das queimadas.",
+    "summary": "A Casa Civil informou no dia 7 que a Força Nacional do SUS e a Secretaria de Saúde Indígena preveem reforçar o atendimento em 86 aldeias de Santarém, Belterra e Óbidos. As etapas estavam inicialmente previstas para 7 a 21 de dezembro e 5 a 19 de janeiro. O plano foi divulgado após reunião de órgãos federais em Santarém.",
+    "importance": "Segundo o governo, 41 aldeias dependem apenas de transporte aéreo. A logística pesa na continuidade do atendimento; o anúncio descreve o alcance previsto, não um balanço de visitas já realizadas.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-08T10:05:44Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Brazil plans health-service reinforcement for 86 villages in western Pará",
+        "dek": "The plan is part of the response to the effects of drought and wildfires.",
+        "summary": "On December 7, Brazil’s presidential chief of staff’s office said the national public health response force and the Indigenous health secretariat plan to reinforce care in 86 villages in Santarém, Belterra and Óbidos. Two phases were initially scheduled for December 7–21 and January 5–19. The plan followed a meeting of federal agencies in Santarém.",
+        "importance": "The government says 41 villages can be reached only by air. Transport affects continuity of care. The announcement gives the planned scope, not a count of visits already completed."
+      },
+      "zh-CN": {
+        "title": "巴西联邦政府拟加强帕拉州西部86个村落的医疗服务",
+        "dek": "这项安排旨在应对干旱和野火造成的影响。",
+        "summary": "巴西总统府民事办公室12月7日表示，国家公共卫生应急队和原住民卫生部门计划加强圣塔伦、贝尔特拉和奥比杜斯三地86个村落的医疗服务。两阶段行动初步安排在12月7日至21日和1月5日至19日。计划是在联邦机构于圣塔伦开会后公布的。",
+        "importance": "据政府称，其中41个村落只能通过空中交通抵达。交通条件关系到医疗服务能否持续。公布的数字是计划覆盖范围，并非已经完成的走访次数。"
+      },
+      "ru": {
+        "title": "Бразилия планирует усилить медпомощь в 86 деревнях на западе штата Пара",
+        "dek": "Меры входят в план реагирования на последствия засухи и природных пожаров.",
+        "summary": "7 декабря ведомство при администрации президента Бразилии сообщило, что федеральная служба реагирования системы здравоохранения и секретариат по здоровью коренных народов намерены усилить помощь в 86 деревнях муниципалитетов Сантарен, Белтерра и Обидус. Два этапа предварительно намечены на 7–21 декабря и 5–19 января. План обнародовали после совещания федеральных ведомств в Сантарене.",
+        "importance": "По данным правительства, в 41 деревню можно добраться только по воздуху. От логистики зависит непрерывность помощи. В сообщении указаны планы, а не число уже проведённых выездов."
+      }
+    },
+    "sources": [
+      {
+        "name": "Casa Civil · plano federal para o oeste do Pará",
+        "url": "https://www.gov.br/casacivil/pt-br/assuntos/noticias/2026/dezembro/em-santarem-pa-representantes-do-governo-federal-definem-proximas-acoes-de-apoio-ao-para-no-combate-a-incendios",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "china-huang-yanping-nature-10-2026-12-08",
+    "title": "Nature inclui Huang Yanping em sua lista de 2026 por pesquisa sobre glúons",
+    "dek": "O reconhecimento destaca anos de trabalho com dados do experimento BESIII, em Pequim.",
+    "summary": "A revista Nature incluiu a física chinesa Huang Yanping em sua seleção editorial de dez pessoas que marcaram a ciência em 2026. O perfil destaca a participação dela na colaboração BESIII, que apresentou evidências de que o X(2370) é predominantemente um glueball, um estado associado a glúons.",
+    "importance": "Glúons transmitem a interação forte, que mantém quarks ligados. A notícia desta semana é a seleção da Nature; os resultados citados já haviam sido apresentados em 2026 e foram obtidos em colaboração internacional.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-08T10:05:43Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Nature names Huang Yanping to its 2026 list for research on gluons",
+        "dek": "The recognition highlights years of work with data from Beijing’s BESIII experiment.",
+        "summary": "Nature included Chinese physicist Huang Yanping in its editorial selection of ten people who shaped science in 2026. The profile highlights her work with the BESIII collaboration, which presented evidence that X(2370) is predominantly a glueball, a state associated with gluons.",
+        "importance": "Gluons carry the strong interaction that binds quarks. This week’s news is Nature’s selection; the underlying findings were presented earlier in 2026 and came from an international collaboration."
+      },
+      "zh-CN": {
+        "title": "黄燕萍因胶球研究入选《自然》2026年度科学人物名单",
+        "dek": "这项认可聚焦她多年来利用北京谱仪Ⅲ实验数据开展的研究。",
+        "summary": "《自然》杂志将中国物理学家黄燕萍列入其2026年度十大科学人物编辑名单。报道重点介绍了她在北京谱仪Ⅲ国际合作组的工作。该合作组公布的证据表明，X(2370)的主要成分为胶球，这是一种与胶子有关的束缚态。",
+        "importance": "胶子传递将夸克束缚在一起的强相互作用。本周的新消息是《自然》公布入选名单；相关研究结果已于2026年早些时候公布，出自国际合作。"
+      },
+      "ru": {
+        "title": "Nature включил Хуан Яньпин в список 2026 года за исследования глюонов",
+        "dek": "Редакция отметила её многолетнюю работу с данными пекинского эксперимента BESIII.",
+        "summary": "Журнал Nature включил китайского физика Хуан Яньпин в редакционный список десяти человек, повлиявших на науку в 2026 году. В материале отмечен её вклад в работу коллаборации BESIII, представившей данные о том, что X(2370) по своему составу преимущественно является глюболом — состоянием, связанным с глюонами.",
+        "importance": "Глюоны переносят сильное взаимодействие, связывающее кварки. Новость этой недели — включение в список Nature; сами результаты международной коллаборации представили ранее в 2026 году."
+      }
+    },
+    "sources": [
+      {
+        "name": "Nature · perfil de Huang Yanping",
+        "url": "https://www.nature.com/articles/d41586-026-03732-6",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "Instituto de Física de Altas Energias da China · comunicado",
+        "url": "https://www.ihep.cas.cn/xwdt2022/rd/202612/t20261208_8322636.html",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "BESIII · resultados do experimento",
+        "url": "https://english.ihep.cas.cn/bes/co/ne/202608/t20260813_1187890.html",
+        "publishedAt": "2026-08-13"
+      }
+    ]
+  },
+  {
+    "id": "eua-doe-consorcio-agua-energia-bridges-2026-12-08",
+    "title": "EUA anunciam dois projetos de pesquisa para sistemas de água e energia",
+    "dek": "Quatro laboratórios nacionais participam da iniciativa BRIDGES.",
+    "summary": "O Departamento de Energia dos EUA anunciou em 7 de dezembro que o consórcio BRIDGES iniciou dois projetos de pesquisa sobre a relação entre os sistemas de água e energia. A iniciativa reúne Lawrence Berkeley, NETL, Oak Ridge e Sandia, selecionados em uma chamada lançada em 2026.",
+    "importance": "Muitas usinas dependem de água, e redes de abastecimento dependem de eletricidade. A pesquisa busca soluções para diferentes regiões; o anúncio marca o início dos projetos, sem resultados de economia ou redução de custos.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-08T10:05:42Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "U.S. announces two research projects on water and energy systems",
+        "dek": "Four national laboratories are taking part in the BRIDGES initiative.",
+        "summary": "On December 7, the U.S. Department of Energy announced that the BRIDGES consortium had launched two projects examining how water and energy systems interact. Lawrence Berkeley, NETL, Oak Ridge and Sandia were selected through a call issued in 2026.",
+        "importance": "Many power plants rely on water, and water systems need electricity. The research aims to develop region-specific solutions. The announcement marks the launch of the projects and does not report savings or cost reductions."
+      },
+      "zh-CN": {
+        "title": "美国宣布启动两个水与能源系统研究项目",
+        "dek": "四家美国国家实验室参与BRIDGES计划。",
+        "summary": "美国能源部12月7日宣布，BRIDGES联盟已启动两个项目，研究水系统和能源系统如何相互影响。参与机构包括劳伦斯伯克利国家实验室、国家能源技术实验室、橡树岭国家实验室和桑迪亚国家实验室，均通过2026年发布的征集程序入选。",
+        "importance": "许多发电设施需要用水，供水系统也依赖电力。研究旨在探索适合不同地区的方案。此次公告标志着项目启动，并未公布节约资源或降低成本的成果。"
+      },
+      "ru": {
+        "title": "США объявили о двух проектах по изучению водных и энергетических систем",
+        "dek": "В программе BRIDGES участвуют четыре национальные лаборатории.",
+        "summary": "7 декабря Министерство энергетики США сообщило, что консорциум BRIDGES запустил два исследования взаимосвязи водных и энергетических систем. В программу вошли лаборатории имени Лоуренса в Беркли, NETL, Ок-Ридж и Сандия. Их отобрали по итогам конкурса, объявленного в 2026 году.",
+        "importance": "Многим электростанциям нужна вода, а системы водоснабжения зависят от электричества. Цель исследований — найти решения для разных регионов. В сообщении говорится о запуске проектов, а не о достигнутой экономии или снижении затрат."
+      }
+    },
+    "sources": [
+      {
+        "name": "Departamento de Energia dos EUA · lançamento do BRIDGES",
+        "url": "https://www.energy.gov/cmei/water/articles/hydropower-and-hydrokinetic-office-announces-new-lab-consortium-secure-american",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "russia-cbr-retoma-repo-mensal-dez-2026",
+    "title": "Banco da Rússia retoma leilão de liquidez de um mês e contrata 2 trilhões de rublos",
+    "dek": "A demanda somou cerca de 3,35 trilhões de rublos na operação de 7 de dezembro.",
+    "summary": "O Banco da Rússia retomou os leilões de recompra de títulos de um mês e contratou 2 trilhões de rublos no primeiro deles, em 7 de dezembro. Segundo o resultado oficial, a taxa média ponderada foi de 14,1333% ao ano. A liquidação está marcada para 9 de dezembro, com encerramento em 13 de janeiro.",
+    "importance": "O banco central atribuiu a retomada à expectativa de que os fluxos do governo no fim do ano distribuam a liquidez de forma desigual entre os bancos. A taxa informada é a do leilão e não uma mudança na taxa básica.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-08T10:05:41Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Bank of Russia resumes one-month liquidity auctions with 2 trillion rubles allotted",
+        "dek": "Bids totaled about 3.35 trillion rubles at the December 7 operation.",
+        "summary": "The Bank of Russia resumed one-month repurchase auctions, allotting 2 trillion rubles at the first operation on December 7. Official results put the weighted average rate at 14.1333% a year. The transaction is due to settle on December 9 and mature on January 13.",
+        "importance": "The central bank said it expects year-end government flows to leave liquidity unevenly distributed among banks. The published rate is for the auction and does not represent a change in the policy rate."
+      },
+      "zh-CN": {
+        "title": "俄罗斯央行重启一个月期回购拍卖，成交2万亿卢布",
+        "dek": "12月7日操作的投标需求约为3.35万亿卢布。",
+        "summary": "俄罗斯央行重启一个月期回购拍卖，12月7日举行的首场操作成交2万亿卢布。官方结果显示，加权平均年利率为14.1333%。交易定于12月9日结算，1月13日到期。",
+        "importance": "央行表示，预计年末财政资金流动会加剧银行间流动性分布不均。公布的利率仅为此次拍卖利率，并非政策利率调整。"
+      },
+      "ru": {
+        "title": "Банк России возобновил аукционы месячного репо и заключил сделки на 2 трлн рублей",
+        "dek": "Спрос на аукционе 7 декабря составил около 3,35 трлн рублей.",
+        "summary": "Банк России возобновил аукционы репо сроком на месяц. На первом аукционе, который прошёл 7 декабря, регулятор заключил сделки на 2 трлн рублей по средневзвешенной ставке 14,1333% годовых. Первая часть сделок запланирована на 9 декабря, вторая — на 13 января.",
+        "importance": "Регулятор объяснил возобновление аукционов тем, что бюджетные потоки в конце года могут усилить неравномерность распределения ликвидности между банками. Опубликованная ставка относится к аукциону и не означает изменения ключевой ставки."
+      }
+    },
+    "sources": [
+      {
+        "name": "Banco da Rússia · resultado do leilão de 7/12",
+        "url": "https://www.cbr.ru/hd_base/repo/?UniDbQuery.Posted=True&UniDbQuery.From=07.12.2026&UniDbQuery.To=07.12.2026",
+        "publishedAt": "2026-12-07"
+      },
+      {
+        "name": "Assessoria do Banco da Rússia · retomada dos leilões",
+        "url": "https://www.cbr.ru/eng/press/pr/?file=639318345979440968ENG_BOR.htm",
+        "publishedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
     "id": "nba-cup-semifinais-dez-2026",
     "translations": {
       "en": {
