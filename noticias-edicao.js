@@ -1,6 +1,50 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "goias-fita-crepe-oculos-meta-ai-glasses-20261208",
+    "title": "Estudantes de Goiás vencem desafio da Meta com óculos de IA para vistoria de imóveis",
+    "dek": "Equipe Fita Crepe, com alunos da UFG e da PUC Goiás, apresentou o protótipo Já Estava na final do AI Glasses Brasil em setembro.",
+    "summary": "Em 18 de setembro de 2026, a equipe goiana Fita Crepe venceu o hackathon AI Glasses Brasil na sede da Meta, em São Paulo. O Já Estava usa a câmera e o microfone dos óculos inteligentes para associar fotos aos comentários do vistoriador. O sistema organiza esses registros e ajuda a comparar o estado do imóvel com o laudo anterior. O programa, anunciado em julho pelo CEIA-UFG em parceria com a Meta, ofereceu formação a participantes de todo o Brasil.",
+    "importance": "O protótipo mostra como um vistoriador pode registrar fotos e observações sem segurar o celular a cada etapa. O projeto premiado foi uma demonstração, não um produto anunciado para venda. A final foi em setembro, não em dezembro.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Students from Goiás win Meta challenge with AI glasses for property inspections",
+        "dek": "Team Fita Crepe, with students from UFG and PUC Goiás, presented its Já Estava prototype at the AI Glasses Brasil final in September.",
+        "summary": "On September 18, 2026, the Goiás team Fita Crepe won the AI Glasses Brasil hackathon at Meta’s São Paulo office. The prototype pairs photos from smart glasses with the inspector’s spoken observations and helps compare the property’s condition with the earlier report. CEIA-UFG announced the program with Meta in July and offered training to participants across Brazil.",
+        "importance": "The prototype shows how inspectors can collect photos and observations without holding a phone at every step. It was a demonstration, not a product announced for sale. The final took place in September, not December."
+      },
+      "zh-CN": {
+        "title": "巴西戈亚斯州学生用AI眼镜做房屋查验，赢得Meta挑战赛",
+        "dek": "由戈亚斯联邦大学和戈亚斯天主教大学学生组成的Fita Crepe团队，9月在AI Glasses Brasil决赛中展示了Já Estava原型。",
+        "summary": "2026年9月18日，戈亚斯州的Fita Crepe团队在Meta圣保罗办公室举行的AI Glasses Brasil编程马拉松中夺冠。原型利用智能眼镜的相机和麦克风，将照片与查验人员的口述记录关联，帮助对照此前的房屋查验报告。戈亚斯联邦大学人工智能卓越中心与Meta于7月公布该计划，面向巴西各地参与者提供培训。",
+        "importance": "这款原型展示了让查验人员腾出双手、无需每一步都手持手机即可记录的办法。这是演示项目，并非宣布上市的产品。决赛是在9月，不是12月。"
+      },
+      "ru": {
+        "title": "Студенты из Гояса выиграли конкурс Meta с ИИ-очками для осмотра жилья",
+        "dek": "Команда Fita Crepe со студентами UFG и PUC Goiás представила прототип Já Estava в сентябрьском финале AI Glasses Brasil.",
+        "summary": "18 сентября 2026 года команда Fita Crepe из штата Гояс выиграла хакатон AI Glasses Brasil в офисе Meta в Сан-Паулу. Прототип связывает снимки с камеры умных очков с комментариями инспектора и помогает сравнить состояние жилья с прежним актом осмотра. Центр CEIA при Федеральном университете Гояса и Meta объявили о программе в июле и предложили обучение участникам со всей Бразилии.",
+        "importance": "Прототип показывает, как инспектор может фотографировать и делать заметки, не держа телефон на каждом этапе. Это демонстрационный проект, а не анонс продаж. Финал состоялся в сентябре, а не в декабре."
+      }
+    },
+    "sources": [
+      {
+        "name": "Embrapii · lançamento do programa nacional",
+        "url": "https://embrapii.org.br/unidade-embrapii-ceia-e-meta-lancam-programa-nacional-para-impulsionar-desenvolvimento-de-experiencias-para-ai-glasses-no-brasil/",
+        "publishedAt": "2026-07-31"
+      },
+      {
+        "name": "Jornal Opção · final e projeto vencedor",
+        "url": "https://www.jornalopcao.com.br/ultimas-noticias/estudantes-de-goias-vencem-desafio-da-meta-com-oculos-de-ia-para-vistoria-de-imoveis-871134/",
+        "publishedAt": "2026-09-23"
+      }
+    ],
+    "publishedAt": "2026-12-08T20:50:04Z"
+  },
+  {
     "id": "xiaomi-smart-speaker-2-pro-super-xiaoai-reserva-china-20261208",
     "title": "Xiaomi abre reservas na China para caixa com tela e assistente Super XiaoAI",
     "dek": "A Smart Speaker 2 Pro lembra a linha Echo Show, mas usa o assistente da própria Xiaomi, não a Alexa.",
