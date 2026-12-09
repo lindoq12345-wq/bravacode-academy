@@ -1251,6 +1251,61 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
 
+    def test_cover_reel_supports_theme_buttons_keyboard_and_touch(self):
+        fake = {"checkedAt": "2026-12-09T10:00:00Z", "sources": [],
+                "items": [
+                    {"id": "1111111111111111", "title": "Nova ferramenta",
+                     "source": "Fonte", "category": "tech", "region": "mundo", "lang": "pt-BR",
+                     "dek": "Resumo da ferramenta", "publishedAt": "2026-12-09T10:00:00Z"},
+                    {"id": "2222222222222222", "title": "Notícia do Brasil",
+                     "source": "Fonte", "category": "economia", "region": "brasil", "lang": "pt-BR",
+                     "publishedAt": "2026-12-09T09:00:00Z"},
+                    {"id": "3333333333333333", "title": "Jogo de hoje",
+                     "source": "Fonte", "category": "esportes", "region": "brasil", "lang": "pt-BR",
+                     "publishedAt": "2026-12-09T08:00:00Z"},
+                ]}
+        context = self.browser.new_context(viewport={"width": 320, "height": 850},
+                                           has_touch=True, is_mobile=True, reduced_motion="reduce",
+                                           service_workers="block")
+        self.addCleanup(context.close)
+        context.route("**/api/noticias", lambda route: route.fulfill(json=fake))
+        page = context.new_page()
+        page.goto(self.url)
+        reel = page.locator("[data-cover-reel]")
+        technology = reel.get_by_role("button", name="Tecnologia")
+        brazil = reel.get_by_role("button", name="Brasil")
+        sports = reel.get_by_role("button", name="Esportes")
+        expect(technology).to_have_attribute("aria-pressed", "true")
+        expect(reel.locator(".portal-reel-summary")).to_have_text("Resumo da ferramenta")
+        background = reel.evaluate("el => getComputedStyle(el).backgroundImage")
+        brazil.tap()
+        expect(reel).to_have_attribute("data-scene", "brasil")
+        self.assertNotEqual(background, reel.evaluate("el => getComputedStyle(el).backgroundImage"))
+        expect(reel.get_by_role("link", name="Notícia do Brasil")).to_have_attribute(
+            "href", "/noticia-2222222222222222.html")
+        expect(reel.locator(".portal-hero-copy")).to_have_css("animation-name", "none")
+        brazil.press("ArrowRight")
+        expect(sports).to_be_focused()
+        expect(reel.get_by_role("heading", name="Jogo de hoje")).to_be_visible()
+
+        copy = reel.locator(".portal-hero-copy")
+        copy.scroll_into_view_if_needed()
+        box = copy.bounding_box()
+        x, y = int(box["x"] + 245), int(box["y"] + 58)
+        cdp = context.new_cdp_session(page)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        for i in (25, 55, 85, 120):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x - i, "y": y}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(reel).to_have_attribute("data-scene", "tecnologia")
+        expect(reel.get_by_role("heading", name="Nova ferramenta")).to_be_visible()
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
+        self.assertEqual(page.url, self.url)
+
+        page.locator("#portal-topics").get_by_role("button", name="Esportes").click()
+        expect(reel).to_have_count(0)
+        expect(page.locator(".portal-hero h2")).to_have_text("Jogo de hoje")
+
     def test_video_palette_is_shared_and_readable_across_the_academy(self):
         routes = ("", "#cursos", "#python-01", "noticias.html", "estudar.html",
                   "ingles-entrevistas.html", "vagas-tech.html", "verificar.html")

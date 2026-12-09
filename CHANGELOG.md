@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Capa inicial: esteira de manchetes com temas, gesto no celular e navegação por teclado, sem rotação automática.
+
 - Rádio Brava: player integrado aos dois Radares, com catálogo mundial, comandos por voz e modo automático opcional.
 
 - Cada matéria do Radar tem endereço próprio e uma capa com manchete e resumo para compartilhar nas redes sociais.
