@@ -1,5 +1,13 @@
 # BravaCode Academy
 
+Plataforma autoral de educação tecnológica gratuita em português. Criei a BravaCode para que quem está começando consiga praticar programação e automação com IA direto no navegador, sem precisar configurar um ambiente para a primeira atividade.
+
+- **Experimente:** abra o [catálogo de cursos](https://bravacode-academy.vercel.app/#cursos) e procure **Automação com IA na prática**. Teste a triagem de um caso fictício e veja o fluxo para n8n.
+- **Explore o código:** o laboratório roda Python no navegador com Pyodide. O repositório inclui testes automatizados em JavaScript, Python e no navegador.
+- **Rode localmente:** clone o [repositório](https://github.com/lindoq12345-wq/bravacode-academy), use Node.js 22 ou superior, execute `npm start` e abra o endereço mostrado no terminal.
+
+---
+
 **Live site: https://bravacode-academy.vercel.app**
 
 Free Portuguese learning platform — start from zero: programming logic, Python in the browser, and advance to AI. 12 free courses (480h): Python, web, automation, AI, LLMs, Ollama, RAG, agents, APIs/MCP, and English for US tech interviews, plus a tech jobs board and a daily tech & sports news Radar. All content is free; no account needed.
