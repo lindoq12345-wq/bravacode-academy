@@ -1,0 +1,39 @@
+.radio-radar {
+  box-sizing: border-box; margin: 1rem 0 1.4rem; padding: 0.9rem 1rem;
+  color: #172449; background: #f2f6ff; border: 1px solid #becdf5;
+  border-left: 0.3rem solid #4269d0; border-radius: 1rem;
+  scroll-margin-top: 7rem;
+}
+.radio-radar summary { cursor: pointer; font-weight: 800; font-size: 1.06rem; }
+.radio-radar summary::marker { color: #4269d0; }
+.radio-radar p { margin: 0.5rem 0; }
+.radio-radar form, .radio-radar .radio-controls {
+  display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin: .8rem 0;
+}
+.radio-radar label { display: grid; gap: .22rem; flex: 1 1 10rem; min-width: 0; font-weight: 650; }
+.radio-radar label:nth-child(2) { flex-grow: 2; }
+.radio-radar button, .radio-radar input, .radio-radar select {
+  box-sizing: border-box; min-height: 2.75rem; max-width: 100%; font: inherit;
+  border: 1px solid #637cb8; border-radius: .55rem; padding: .45rem .7rem;
+  color: #172449; background: #fff;
+}
+.radio-radar select { width: 100%; }
+.radio-radar button { cursor: pointer; }
+.radio-radar button:is([data-voice],[type=submit]), .radio-radar button[aria-pressed=true] {
+  background: #254493; color: white; border-color: #254493; font-weight: 700;
+}
+.radio-radar button:disabled { cursor: not-allowed; opacity: .65; }
+.radio-radar :focus-visible { outline: .2rem solid #ad5b00; outline-offset: .15rem; }
+.radio-radar audio { width: min(33rem,100%); display: block; }
+.radio-radar ul { list-style: none; padding: 0; display: flex; gap: .45rem; flex-wrap: wrap; }
+.radio-radar li { min-width: 0; max-width: 100%; }
+.radio-radar li button { overflow-wrap: anywhere; text-align: start; }
+.radio-radar [data-now] { overflow-wrap: anywhere; }
+.radio-radar [hidden] { display: none; }
+[data-theme=dark] .radio-radar {
+  color: #f2f6ff; background: #151f36; border-color: #4968ad;
+  color-scheme: dark;
+}
+[data-theme=dark] .radio-radar :is(button,input,select):not([aria-pressed=true]):not([data-voice]):not([type=submit]) {
+  background: #1f2e50; color: #fff; border-color: #8198c9;
+}

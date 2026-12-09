@@ -34,6 +34,8 @@
   <meta name="twitter:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
   <!-- fim: previa social -->
   <link rel="stylesheet" href="./radar-banner.css?v=2">
+  <link rel="stylesheet" href="./radio-radar.css?v=1">
+  <script type="module" src="./radio-radar.js?v=1"></script>
 </head>
 <body class="carreira-page revista-page">
   <a class="skip" href="#main" data-radar-text="skip">Ir ao conteúdo</a>
@@ -46,7 +48,7 @@
       <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
         <a data-nav-tone="radar" href="./noticias.html" aria-current="page">Radar Brava</a>
         <a data-nav-tone="radar" href="./radar-esporte.html" data-radar-text="sport">Radar do Esporte</a>
-        <a data-nav-tone="radio" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="radio">Rádio Brava</span><span class="sr-only" data-radar-text="newTab"> (abre em nova aba)</span></a>
+        <a data-nav-tone="radio" href="#radio-brava"><span data-radar-text="radio">Rádio Brava</span></a>
         <a data-nav-tone="courses" href="./#cursos" data-radar-text="cursos">Cursos</a>
         <details id="revista-menu-extra" class="radar-menu-extra">
           <summary><span data-radar-text="moreNav">Mais</span><span class="radar-chevron" aria-hidden="true"></span></summary>
@@ -77,6 +79,28 @@
     </div>
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
+    <details id="radio-brava" class="radio-radar" lang="pt-BR">
+      <summary>📻 Rádio Brava · Ouvir e pedir uma estação</summary>
+      <p>Rádios do mundo inteiro, sem sair do Radar.</p>
+      <div class="radio-controls">
+        <button type="button" data-voice aria-pressed="false" disabled>🎙 Pedir por voz</button>
+        <button type="button" data-auto aria-pressed="false">Tocar automático</button>
+        <button type="button" data-next disabled>Próxima rádio</button>
+      </div>
+      <p data-voice-help>Diga “tocar jazz do Brasil”, “próxima rádio” ou “parar”. O microfone só é acionado pelo botão; o navegador pode usar um serviço de reconhecimento de voz.</p>
+      <form>
+        <label>País <select name="countrycode"><option value="">Mundo inteiro</option></select></label>
+        <label>Nome da estação <input name="name" type="search" maxlength="80" placeholder="Ex.: Rádio Cultura"></label>
+        <label>Gênero <select name="tag"><option value="">Todos</option><option value="ambient">Ambiente</option><option value="jazz">Jazz</option><option value="rock">Rock</option><option value="sertanejo">Sertanejo</option><option value="samba">Samba</option><option value="mpb">MPB</option><option value="news">Notícias</option><option value="classical">Clássica</option></select></label>
+        <button type="submit">Buscar rádios</button>
+      </form>
+      <p><strong>Estação: </strong><span data-now>Nenhuma selecionada</span></p>
+      <audio controls preload="none" aria-label="Player da Rádio Brava"></audio>
+      <p role="status" aria-live="polite"></p>
+      <ul aria-label="Estações encontradas"></ul>
+      <button type="button" data-more hidden>Mais estações</button>
+      <noscript>Ative o JavaScript para carregar as estações e usar o player.</noscript>
+    </details>
     <div id="revista-home">
       <section class="revista-hero" aria-labelledby="revista-title">
         <div>
@@ -144,7 +168,7 @@
     <article id="revista-artigo" class="revista-artigo" hidden></article>
     <aside class="revista-canais" aria-labelledby="revista-canais-title">
       <h2 id="revista-canais-title" data-radar-text="channels">Canais da BravaCode</h2>
-      <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer"><span data-radar-text="listen">Ouvir Rádio Brava</span> <span aria-hidden="true">↗</span></a>
+      <a href="#radio-brava"><span data-radar-text="listen">Ouvir Rádio Brava</span></a>
       <div><a class="carreira-button radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer"><span data-radar-text="whatsapp">Seguir no WhatsApp</span> <span aria-hidden="true">↗</span></a></div>
     </aside>
     <details class="revista-idiomas-ajuda" id="revista-idiomas-ajuda" hidden>
