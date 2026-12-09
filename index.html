@@ -39,6 +39,12 @@
   <link rel="stylesheet" href="./home-animado.css?v=home1">
   <link rel="stylesheet" href="./brava-nav.css?v=capa2">
   <link rel="stylesheet" href="./brava-press.css?v=1">
+  <link rel="stylesheet" href="./radio-radar.css?v=mini2">
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=cazefontes1">
+  <link rel="stylesheet" href="./home-brava-media.css?v=1">
+  <script type="module" src="./radio-radar.js?v=mini2"></script>
+  <script type="module" src="./brava-tv-esporte.js?v=janela1"></script>
+  <script type="module" src="./home-brava-media.js?v=1"></script>
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./brava-motion.js?v=reel1"></script>
   <script type="module" src="./home-animado.js?v=home1"></script>
@@ -48,9 +54,9 @@
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=clique1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=esteira1"></script>
+  <script type="module" src="app.js?v=capa7h1"></script>
 </head>
-<body class="portal-edition">
+<body class="portal-edition academy-home-media">
   <div class="home-backdrop" aria-hidden="true"><span class="tema-radar is-on"></span><span></span></div>
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
   <header class="site-header academy-header">
@@ -152,47 +158,88 @@
     </section>
   </main>
   <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span><a href="#cursos">Cursos</a> · <a href="./verificar.html">Verificar certificado</a> · <a href="#apoio">Apoio</a> · <a href="./noticias.html#radio-brava" lang="pt-BR">Rádio Brava</a></span><span lang="pt-BR">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
-  <div class="ambient-player" id="ambient-player">
-    <button type="button" id="ambient-toggle" class="ambient-toggle" aria-pressed="false" aria-label="Tocar música ambiente" title="Música ambiente para estudar — Groove Salad, SomaFM">
-      <span class="ambient-icon" aria-hidden="true">♪</span>
-      <span id="ambient-label">Música ambiente</span>
-    </button>
-    <audio id="ambient-audio" preload="none" src="https://ice4.somafm.com/groovesalad-128-mp3"></audio>
-  </div>
-  <noscript><style>#ambient-player{display:none!important}</style></noscript>
-  <style>
-    .ambient-player{position:fixed;right:1rem;bottom:1rem;z-index:60}
-    .ambient-toggle{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,13,26,.92);color:#fff;font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 .25rem 1rem rgba(0,0,0,.35)}
-    .ambient-toggle:hover,.ambient-toggle:focus-visible{border-color:#fff;outline:none}
-    .ambient-toggle.is-playing{border-color:#7dd3fc}
-    .ambient-icon{font-size:1.1rem;line-height:1}
-  </style>
-  <script>
-    (function () {
-      var audio = document.getElementById("ambient-audio");
-      var button = document.getElementById("ambient-toggle");
-      var label = document.getElementById("ambient-label");
-      if (!audio || !button || !label) return;
-      audio.volume = 0.6;
-      function setState(playing) {
-        button.setAttribute("aria-pressed", playing ? "true" : "false");
-        button.setAttribute("aria-label", playing ? "Pausar música ambiente" : "Tocar música ambiente");
-        label.textContent = playing ? "Pausar música" : "Música ambiente";
-        button.classList.toggle("is-playing", playing);
-      }
-      button.addEventListener("click", function () {
-        if (audio.paused) {
-          var play = audio.play();
-          if (play && play.catch) play.catch(function () { setState(false); label.textContent = "Rádio indisponível"; });
-        } else {
-          audio.pause();
-        }
-      });
-      audio.addEventListener("play", function () { setState(true); });
-      audio.addEventListener("pause", function () { setState(false); });
-      audio.addEventListener("error", function () { setState(false); label.textContent = "Rádio indisponível"; });
-    })();
-  </script>
+  <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Brava Ao Vivo: Rádio, TV e música ambiente">
+    <div class="radio-mini">
+      <button type="button" data-voice class="radio-mic" aria-pressed="false" aria-label="Pedir por voz" title="Pedir por voz — diga o nome da estação" disabled><span aria-hidden="true">🎙</span></button>
+      <button type="button" data-mini-play aria-label="Tocar Rádio Brava" title="Tocar ou pausar" disabled><span aria-hidden="true">▸</span></button>
+      <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
+      <div class="radio-mini-screen" title="Rádio Brava">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 8 18 3"/><rect x="3" y="8" width="18" height="12" rx="2"/><circle cx="8" cy="14" r="2.2"/><path d="M13 12h4m-4 4h4"/>
+        </svg>
+        <span class="brava-radio-sr-only" data-now>Rádio Brava</span>
+      </div>
+      <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Estações e voz" disabled><span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span></button>
+      <button id="ambient-toggle" type="button" aria-pressed="false" aria-label="Tocar música ambiente" title="Tocar música ambiente" hidden><span aria-hidden="true">♪</span></button>
+      <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" title="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 3 4 4 4-4"/><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M10 10.5v6l5-3z"/></svg><span>Brava TV</span>
+      </button>
+    </div>
+    <p class="radio-mini-status" role="status" aria-live="polite"></p>
+    <div id="radio-brava-options" class="radio-options" role="region" aria-labelledby="radio-search-title" hidden>
+      <header class="radio-search-heading">
+        <strong id="radio-search-title">Buscar esta&ccedil;&otilde;es</strong>
+        <button type="button" data-radio-close aria-label="Fechar busca de r&aacute;dios">&times;</button>
+      </header>
+      <div class="radio-controls">
+        <button type="button" data-auto aria-pressed="false">Tocar automático</button>
+        <details class="radio-voice-tips"><summary>Dicas de voz</summary><p data-voice-help>Diga “tocar jazz do Brasil”, “próxima rádio” ou “parar”. O microfone só é acionado pelo botão; o navegador pode usar um serviço de reconhecimento de voz.</p></details>
+      </div>
+      <form>
+        <label>País <select name="countrycode"><option value="">Mundo inteiro</option></select></label>
+        <label>Nome da estação <input name="name" type="search" maxlength="80" placeholder="Ex.: Rádio Cultura"></label>
+        <label>Gênero <select name="tag"><option value="">Todos</option><option value="ambient">Ambiente</option><option value="jazz">Jazz</option><option value="rock">Rock</option><option value="sertanejo">Sertanejo</option><option value="samba">Samba</option><option value="mpb">MPB</option><option value="news">Notícias</option><option value="classical">Clássica</option></select></label>
+        <button type="submit">Buscar rádios</button>
+      </form>
+      <ul aria-label="Estações encontradas"></ul>
+      <button type="button" data-more hidden>Mais estações</button>
+      <audio controls preload="none" aria-label="Player da Rádio Brava"></audio>
+    </div>
+  </section>
+  <audio id="ambient-audio" preload="none" data-stream="https://ice4.somafm.com/groovesalad-128-mp3"></audio>
+  <noscript><style>#radio-brava{display:none!important}</style></noscript>
+  <dialog id="brava-tv" aria-labelledby="brava-tv-title">
+    <div class="brava-tv-head">
+      <div><p class="brava-tv-kicker">TRANSMISSÕES OFICIAIS</p><h2 id="brava-tv-title">Brava TV Esportes</h2></div>
+      <div class="brava-tv-window-actions">
+        <button type="button" data-tv-float aria-label="Janela fora do Radar" title="Flutuar sobre outros aplicativos. Mantenha esta aba aberta." disabled hidden>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg>
+        </button>
+        <button type="button" data-tv-mini aria-label="Minimizar Brava TV">−</button>
+        <button type="button" data-tv-close aria-label="Fechar Brava TV">×</button>
+      </div>
+    </div>
+    <p class="brava-tv-intro">Escolha uma transmissão. A exibição depende da disponibilidade de cada canal.</p>
+    <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis">
+      <button type="button" data-tv-id="kg6fXDHklIE" data-tv-name="CazéTV" data-tv-kind="Rayo Vallecano × Athletic Bilbao: transmissão de 9 dez." aria-pressed="false">CazéTV · sinal 1 <small>Rayo Vallecano × Athletic Bilbao · transmissão de 9 dez.</small></button>
+      <details class="brava-tv-alternativas"><summary>Mais transmissões da CazéTV</summary>
+        <div class="brava-tv-sources">
+          <button type="button" data-tv-id="LnOd8ncLZFQ" data-tv-name="CazéTV" data-tv-kind="Palmeiras × Botafogo: reprise do Mundial 2025" aria-pressed="false">CazéTV · sinal 2 <small>Palmeiras × Botafogo · reprise do Mundial 2025</small></button>
+          <button type="button" data-tv-id="4VLuNQPebFI" data-tv-name="CazéTV" data-tv-kind="Hugo Calderano e Bruna Takahashi: reprise do WTT Finals" aria-pressed="false">CazéTV · sinal 3 <small>Hugo Calderano e Bruna Takahashi · reprise do WTT Finals</small></button>
+          <button type="button" data-tv-id="ILzmyXr_alw" data-tv-name="CazéTV" data-tv-kind="Flamengo × Ferroviária: reprise da Copinha Feminina" aria-pressed="false">CazéTV · sinal 4 <small>Flamengo × Ferroviária · reprise da Copinha Feminina</small></button>
+          <button type="button" data-tv-id="P0d18ewyL34" data-tv-name="CazéTV" data-tv-kind="Sevilla × Málaga: reprise de LaLiga" aria-pressed="false">CazéTV · sinal 5 <small>Sevilla × Málaga · reprise de LaLiga</small></button>
+        </div>
+      </details>
+      <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Palmeiras × Toluca · narração sem imagens</small></button>
+      <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Palmeiras × Toluca · narração sem imagens</small></button>
+      <button type="button" data-tv-id="tTVrv_ljmHU" data-tv-name="Xsports" data-tv-kind="reprise oficial: Magnus × Joinville" aria-pressed="false">Xsports <small>Magnus × Joinville · reprise oficial da final da LNF</small></button>
+      <button type="button" data-tv-id="aN1HSGvMQgU" data-tv-name="Canal GOAT" data-tv-kind="reprise oficial: Elversberg × Stuttgart" aria-pressed="false">Canal GOAT <small>Elversberg × Stuttgart · reprise oficial</small></button>
+      <button type="button" data-tv-id="LFOjqjDr_2I" data-tv-name="Canal GOAT" data-tv-kind="Al Diriyah × Al Fayha, programado para 10 dez." aria-pressed="false">Canal GOAT <small>Al Diriyah × Al Fayha · programado para 10 dez.</small></button>
+      <button type="button" data-tv-id="p_TH5mAn1BQ" data-tv-name="ge tv" data-tv-kind="Brasil × Alemanha, futsal de 9 dez." aria-pressed="false">ge tv <small>Brasil × Alemanha · futsal de 9 dez.</small></button>
+      <button type="button" data-tv-id="5XOm801fd_c" data-tv-name="ge tv" data-tv-kind="Palmeiras × Mamelodi Sundowns, programado para 12 dez." aria-pressed="false">ge tv <small>Palmeiras × Mamelodi Sundowns · programado para 12 dez.</small></button>
+    </div>
+    <p class="brava-tv-group-title" id="brava-tv-radios-title">Rádios pelo Brasil</p>
+    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-radios-title">
+      <button type="button" data-tv-audio="https://cast4.audiostream.com.br:20010/stream" data-tv-group="radios-br" data-tv-name="Sagres 730" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Sagres 730 <small>Goiás · rádio ao vivo</small></button>
+      <button type="button" data-tv-audio="https://stream.radioriomarfm.com.br:8443/stream" data-tv-group="radios-br" data-tv-name="Rádio Rio Mar" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Rádio Rio Mar <small>Amazonas · rádio ao vivo</small></button>
+      <button type="button" data-tv-audio="https://ice-br.fabricahost.com.br/play/bandabctb" data-tv-group="radios-br" data-tv-name="Banda B" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Banda B <small>Paraná · rádio ao vivo</small></button>
+      <button type="button" data-tv-id="CClwx2p-ero" data-tv-group="radios-br" data-tv-name="Rádio Jornal" data-tv-kind="programação da Rádio Jornal pelo YouTube" aria-pressed="false">Rádio Jornal <small>Pernambuco · rádio ao vivo no YouTube</small></button>
+      <button type="button" data-tv-id="bjQFMu1B-TA" data-tv-group="radios-br" data-tv-name="Itatiaia" data-tv-kind="reprise do programa Rádio Esportes" aria-pressed="false">Itatiaia <small>Minas Gerais · Rádio Esportes (reprise no YouTube)</small></button>
+      <button type="button" data-tv-id="EtdXGPWlHjQ" data-tv-group="radios-br" data-tv-name="Rádio Gaúcha" data-tv-kind="reprise do programa Sala de Redação" aria-pressed="false">Rádio Gaúcha <small>Rio Grande do Sul · Sala de Redação (reprise no YouTube)</small></button>
+    </div>
+    <p data-tv-status role="status"></p>
+    <div data-tv-outlet></div>
+  </dialog>
 </body>
 </html>
 
