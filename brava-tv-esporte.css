@@ -44,9 +44,9 @@
 #brava-tv .brava-tv-sources { display: grid; gap: .3rem; }
 #brava-tv button { color: var(--tv-ink); background: var(--tv-chip); border: 1px solid var(--tv-line); min-height: 44px; border-radius: .55rem; cursor: pointer; }
 #brava-tv :is([data-tv-mini], [data-tv-close]) { width: 44px; flex: 0 0 44px; font-size: 1.15rem; }
-#brava-tv [data-tv-id] { padding: .3rem .55rem; text-align: left; font-size: .82rem; font-weight: 700; }
-#brava-tv [data-tv-id] small { display: block; font-weight: 500; color: var(--tv-muted); }
-#brava-tv [data-tv-id][aria-pressed="true"] { box-shadow: inset .19rem 0 var(--tv-focus); border-color: var(--tv-focus); }
+ #brava-tv :is([data-tv-id], [data-tv-audio]) { padding: .3rem .55rem; text-align: left; font-size: .82rem; font-weight: 700; }
+ #brava-tv :is([data-tv-id], [data-tv-audio]) small { display: block; font-weight: 500; color: var(--tv-muted); }
+ #brava-tv :is([data-tv-id], [data-tv-audio])[aria-pressed="true"] { box-shadow: inset .19rem 0 var(--tv-focus); border-color: var(--tv-focus); }
 #brava-tv-open:focus-visible, #brava-tv button:focus-visible { outline: 2px solid #d45ca5; outline-offset: 2px; }
 #brava-tv [data-tv-outlet]:empty { display: none; }
 #brava-tv iframe { display: block; width: 100%; border: 0; margin-top: .55rem; aspect-ratio: 16 / 9; min-height: 200px; background: #0c1221; }
@@ -68,11 +68,12 @@
 .radar-esporte-page .radio-radar {
   right: var(--live-right);
   bottom: var(--live-bottom);
-  width: min(22rem, calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left))));
+  width: max-content;
+  max-width: calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left)));
 }
 .radar-esporte-page .radio-radar .radio-mini {
-  grid-template-columns: auto auto auto minmax(0, 1fr) auto auto;
-  gap: .2rem;
+  grid-template-columns: repeat(3, minmax(0, auto)) minmax(0, auto) repeat(2, minmax(0, auto));
+  gap: .14rem;
   padding: .22rem;
   border-color: #49597a;
   border-radius: .78rem;
@@ -80,13 +81,16 @@
   box-shadow: 0 .4rem 1rem #09112642;
 }
 .radar-esporte-page .radio-mini-screen {
-  padding-inline: .36rem;
+  position: relative;
+  width: 1.55rem; min-height: 1.9rem; align-self: center; place-items: center;
+  padding: 0;
   border-radius: .42rem;
   background: #0e1627;
+  color: #b1dbec;
 }
-.radar-esporte-page .radio-mini-screen strong {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.radar-esporte-page .brava-radio-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0;
+  border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
 .radar-esporte-page .radio-radar .radio-mini button {
   width: 44px;
@@ -111,8 +115,8 @@
   display: none;
 }
 .radar-esporte-page .radio-mini #brava-tv-open svg {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
   color: currentColor;
 }
 .radar-esporte-page .radio-mini #brava-tv-open span {
@@ -142,3 +146,8 @@
 #sports-news-editions[hidden] { display: none; }
 #sports-news-editions { margin-block: .65rem; }
 #sports-news-list details { margin-top: .5rem; }
+
+#brava-tv [data-tv-outlet] audio { display: block; width: 100%; margin-top: .55rem; }
+#brava-tv .brava-tv-group-title { margin: .6rem 0 .15rem; color: var(--tv-focus); font-size: .77rem; font-weight: 750; }
+#brava-tv .brava-tv-sources + .brava-tv-group-title { margin-top: .85rem; }
+#brava-tv[data-mini] .brava-tv-group-title { display: none; }
