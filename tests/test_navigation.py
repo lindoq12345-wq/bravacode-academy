@@ -151,6 +151,36 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#brava-tv iframe")).to_have_count(0)
         expect(self.page.locator("#radio-brava")).to_be_visible()
 
+    def test_sports_tv_plays_regional_radio_inside_panel(self):
+        self.context.add_init_script("""
+            HTMLMediaElement.prototype.play = async function() {
+                this.dispatchEvent(new Event('playing'));
+            };
+        """)
+        self.context.route("https://cast4.audiostream.com.br:20010/**",
+                           lambda route: route.fulfill(content_type="audio/mpeg", body=""))
+        api_requests = []
+        self.context.route("https://www.youtube.com/iframe_api",
+                           lambda route: (api_requests.append(route.request.url), route.abort()))
+        self.page.goto(self.url + "radar-esporte.html")
+        self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
+        dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        group = dial.get_by_role("group", name="Rádios pelo Brasil")
+        expect(group.get_by_role("button", name="Rádio Jornal", exact=False)).to_be_visible()
+        expect(group.get_by_role("button", name="Rádio Rio Mar", exact=False)).to_be_visible()
+        expect(group.get_by_role("button", name="Banda B", exact=False)).to_be_visible()
+        expect(dial.get_by_role("button", name="Canal GOAT", exact=False)).to_have_count(2)
+        expect(dial.get_by_role("button", name="ge tv", exact=False)).to_have_count(2)
+        group.get_by_role("button", name="Sagres 730", exact=False).click()
+        audio = dial.locator("audio")
+        expect(audio).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
+        expect(dial.get_by_role("status")).to_contain_text("Sagres 730")
+        self.assertEqual(api_requests, [])
+        dial.get_by_role("button", name="Minimizar Brava TV").click()
+        expect(audio).to_have_count(1)
+        dial.get_by_role("button", name="Fechar Brava TV").click()
+        expect(self.page.locator("#brava-tv audio")).to_have_count(0)
+
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
             for role in ("contentinfo", "navigation"):

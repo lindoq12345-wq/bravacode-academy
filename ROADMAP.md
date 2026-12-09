@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Separar as rádios por região de jogos e reprises na Brava TV; usar só fontes oficiais verificadas e não presumir cobertura contínua de futebol.
+
 - [x] Unificar Rádio e TV no Esporte, com leitura na própria página sem mudar as proteções do site.
 
 - [x] Adicionar Brava TV compacta ao Radar do Esporte, sem alterar o player da Rádio Brava. Atualizar os IDs das partidas conforme a programação oficial; sem redirecionamento externo.

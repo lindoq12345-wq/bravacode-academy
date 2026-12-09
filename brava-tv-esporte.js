@@ -5,15 +5,19 @@ if (launcher && panel && typeof panel.show === "function") setup();
 function setup() {
   const dock = launcher.closest("#radio-brava");
   const radio = dock?.querySelector("audio");
-  radio?.addEventListener("playing", () => player?.pauseVideo?.());
   const close = panel.querySelector("[data-tv-close]");
   const mini = panel.querySelector("[data-tv-mini]");
   const outlet = panel.querySelector("[data-tv-outlet]");
   const status = panel.querySelector("[data-tv-status]");
-  const sources = Array.from(panel.querySelectorAll("[data-tv-id]"));
+  const sources = Array.from(panel.querySelectorAll("[data-tv-id], [data-tv-audio]"));
   const loadingLimit = 14000;
   let ready;
   let player;
+  let nativeAudio;
+  radio?.addEventListener("playing", () => {
+    player?.pauseVideo?.();
+    nativeAudio?.pause();
+  });
   let timer;
   let generation = 0;
 
@@ -49,6 +53,12 @@ function setup() {
     clearTimeout(timer);
     try { player?.destroy(); } catch { /* Remover o iframe também encerra a reprodução. */ }
     player = undefined;
+    if (nativeAudio) {
+      nativeAudio.pause();
+      nativeAudio.removeAttribute("src");
+      nativeAudio.load();
+      nativeAudio = undefined;
+    }
     outlet.replaceChildren();
   }
 
@@ -64,6 +74,46 @@ function setup() {
     const name = source.dataset.tvName;
     const kind = source.dataset.tvKind;
     status.textContent = switched ? `Sinal anterior indisponível. Tentando ${name}: ${kind}.` : `Carregando ${name}: ${kind}…`;
+    const advance = () => {
+      if (generation === turn && panel.open) void play(remaining, true);
+    };
+    if (source.dataset.tvAudio) {
+      let stream;
+      try { stream = new URL(source.dataset.tvAudio); } catch { advance(); return; }
+      if (stream.protocol !== "https:" || stream.username || stream.password) { advance(); return; }
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.setAttribute("aria-label", `Áudio: ${name}`);
+      audio.addEventListener("playing", () => {
+        if (generation !== turn) return;
+        clearTimeout(timer);
+        radio?.pause();
+        status.textContent = `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
+      });
+      audio.addEventListener("error", advance);
+      const stalled = () => {
+        if (generation !== turn || audio.paused) return;
+        clearTimeout(timer);
+        timer = setTimeout(advance, loadingLimit);
+      };
+      audio.addEventListener("waiting", stalled);
+      audio.addEventListener("stalled", stalled);
+      audio.addEventListener("pause", () => { if (generation === turn) clearTimeout(timer); });
+      nativeAudio = audio;
+      audio.src = stream.href;
+      outlet.append(audio);
+      timer = setTimeout(advance, loadingLimit);
+      try { await audio.play(); } catch (error) {
+        if (generation !== turn) return;
+        if (error?.name === "NotAllowedError") {
+          clearTimeout(timer);
+          status.textContent = `${name}: toque em Play para iniciar o áudio.`;
+        } else advance();
+      }
+      return;
+    }
+    if (!/^[A-Za-z0-9_-]{11}$/.test(source.dataset.tvId || "")) { advance(); return; }
     let api;
     try { api = await getAPI(); } catch {
       if (generation === turn && panel.open) {
@@ -84,9 +134,6 @@ function setup() {
     frame.src = url.href;
     outlet.append(frame);
 
-    const advance = () => {
-      if (generation === turn && panel.open) void play(remaining, true);
-    };
     timer = setTimeout(advance, loadingLimit);
     try {
       player = new api.Player(frame, {
@@ -148,6 +195,7 @@ function setup() {
     launcher.focus({ preventScroll: true });
   });
   for (const button of sources) button.addEventListener("click", () => {
-    void play([button, ...sources.filter((source) => source !== button)]);
+    const group = button.dataset.tvGroup;
+    void play([button, ...sources.filter((source) => source !== button && source.dataset.tvGroup === group)]);
   });
 }

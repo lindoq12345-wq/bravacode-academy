@@ -44,9 +44,9 @@
 #brava-tv .brava-tv-sources { display: grid; gap: .3rem; }
 #brava-tv button { color: var(--tv-ink); background: var(--tv-chip); border: 1px solid var(--tv-line); min-height: 44px; border-radius: .55rem; cursor: pointer; }
 #brava-tv :is([data-tv-mini], [data-tv-close]) { width: 44px; flex: 0 0 44px; font-size: 1.15rem; }
-#brava-tv [data-tv-id] { padding: .3rem .55rem; text-align: left; font-size: .82rem; font-weight: 700; }
-#brava-tv [data-tv-id] small { display: block; font-weight: 500; color: var(--tv-muted); }
-#brava-tv [data-tv-id][aria-pressed="true"] { box-shadow: inset .19rem 0 var(--tv-focus); border-color: var(--tv-focus); }
+ #brava-tv :is([data-tv-id], [data-tv-audio]) { padding: .3rem .55rem; text-align: left; font-size: .82rem; font-weight: 700; }
+ #brava-tv :is([data-tv-id], [data-tv-audio]) small { display: block; font-weight: 500; color: var(--tv-muted); }
+ #brava-tv :is([data-tv-id], [data-tv-audio])[aria-pressed="true"] { box-shadow: inset .19rem 0 var(--tv-focus); border-color: var(--tv-focus); }
 #brava-tv-open:focus-visible, #brava-tv button:focus-visible { outline: 2px solid #d45ca5; outline-offset: 2px; }
 #brava-tv [data-tv-outlet]:empty { display: none; }
 #brava-tv iframe { display: block; width: 100%; border: 0; margin-top: .55rem; aspect-ratio: 16 / 9; min-height: 200px; background: #0c1221; }
@@ -142,3 +142,8 @@
 #sports-news-editions[hidden] { display: none; }
 #sports-news-editions { margin-block: .65rem; }
 #sports-news-list details { margin-top: .5rem; }
+
+#brava-tv [data-tv-outlet] audio { display: block; width: 100%; margin-top: .55rem; }
+#brava-tv .brava-tv-group-title { margin: .6rem 0 .15rem; color: var(--tv-focus); font-size: .77rem; font-weight: 750; }
+#brava-tv .brava-tv-sources + .brava-tv-group-title { margin-top: .85rem; }
+#brava-tv[data-mini] .brava-tv-group-title { display: none; }
