@@ -1,5 +1,307 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+    {
+      "id": "goiania-fim-intercontinental-games-25-paises-20261209",
+      "title": "Goiânia espera pilotos de 25 países para os Jogos Intercontinentais de motociclismo",
+      "dek": "O Autódromo Ayrton Senna recebe a competição de 11 a 13 de dezembro, com provas de circuito e motocross.",
+      "summary": "O governo de Goiás informou em 8 de dezembro que espera mais de 70 pilotos de 25 países para o Goiás FIM Intercontinental Games. As provas serão no Autódromo Internacional Ayrton Senna, em Goiânia, de sexta a domingo. É uma competição diferente da etapa da MotoGP prevista para abril de 2027.",
+      "importance": "Quem acompanha motociclismo em Goiás tem um evento internacional no calendário deste fim de semana, sem precisar esperar a próxima etapa da MotoGP.",
+      "category": "esportes",
+      "region": "brasil",
+      "brazilRegion": "centro-oeste",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Goiânia expects riders from 25 countries for the FIM Intercontinental Games",
+          "dek": "The Ayrton Senna circuit hosts road racing and motocross from December 11 to 13.",
+          "summary": "On December 8, the Goiás government said more than 70 riders from 25 countries were expected at the Goiás FIM Intercontinental Games. Races are scheduled from Friday to Sunday at Goiânia’s Ayrton Senna International Circuit. The event is separate from the MotoGP round scheduled for April 2027.",
+          "importance": "Motorcycle racing fans in Goiás have an international event this weekend without waiting for the next MotoGP round."
+        },
+        "zh-CN": {
+          "title": "巴西戈亚尼亚洲际摩托车运动会预计迎来25个国家的车手",
+          "dek": "比赛将于12月11日至13日在塞纳赛道举行，包括公路赛和越野摩托车赛。",
+          "summary": "戈亚斯州政府12月8日表示，预计超过70名来自25个国家的车手将参加国际摩联戈亚斯洲际运动会。比赛从周五到周日在戈亚尼亚的艾尔顿·塞纳国际赛道举行。这与计划于2027年4月举办的MotoGP分站赛是两项不同的赛事。",
+          "importance": "戈亚斯州的摩托车运动爱好者本周末就能关注一项国际赛事，不必等到下一场MotoGP。"
+        },
+        "ru": {
+          "title": "В Гоянии ждут мотогонщиков из 25 стран на Межконтинентальные игры FIM",
+          "dek": "С 11 по 13 декабря трасса имени Айртона Сенны примет кольцевые мотогонки и мотокросс.",
+          "summary": "8 декабря правительство штата Гояс сообщило, что на Межконтинентальных играх FIM ожидается более 70 гонщиков из 25 стран. Соревнования пройдут с пятницы по воскресенье на международном автодроме имени Айртона Сенны в Гоянии. Это отдельное соревнование, не этап MotoGP, намеченный на апрель 2027 года.",
+          "importance": "Любители мотоспорта в Гоясе смогут следить за международными гонками уже в эти выходные, не дожидаясь следующего этапа MotoGP."
+        }
+      },
+      "sources": [
+        {
+          "name": "Governo de Goiás · programação e delegações",
+          "url": "https://goias.gov.br/em-alta-no-turismo-mundial-goiania-recebe-competicao-com-pilotos-de-25-paises/",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "final-nba-cup-celtics-spurs-indianapolis-20261209",
+      "title": "Celtics e Spurs vão decidir a Copa da NBA em Indianápolis",
+      "dek": "Boston passou pelo Atlanta por 111 a 97, e San Antonio venceu Memphis por 109 a 91 nas semifinais.",
+      "summary": "Boston Celtics e San Antonio Spurs conquistaram as vagas na noite de 8 de dezembro. Boston derrotou o Atlanta Hawks por 111 a 97; San Antonio bateu o Memphis Grizzlies por 109 a 91. A final será na sexta-feira, dia 11, às 22h de Brasília, no Hinkle Fieldhouse.",
+      "importance": "As semifinais definiram quem joga pelo título da Copa da NBA. O troféu é separado do campeonato decidido nos playoffs da liga.",
+      "category": "esportes",
+      "region": "mundo",
+      "country": "eua",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Celtics and Spurs to meet in NBA Cup final in Indianapolis",
+          "dek": "Boston beat Atlanta 111–97 and San Antonio defeated Memphis 109–91 in the semifinals.",
+          "summary": "The Boston Celtics and San Antonio Spurs booked their places on December 8. Boston beat the Atlanta Hawks 111–97, while San Antonio defeated the Memphis Grizzlies 109–91. The final is set for Friday, December 11, at 8 p.m. Eastern time (10 p.m. Brasília time) at Hinkle Fieldhouse.",
+          "importance": "The semifinal winners will play for the NBA Cup, a trophy separate from the league championship decided in the playoffs."
+        },
+        "zh-CN": {
+          "title": "凯尔特人与马刺将在印第安纳波利斯争夺NBA杯冠军",
+          "dek": "半决赛中，波士顿以111比97击败亚特兰大，圣安东尼奥以109比91战胜孟菲斯。",
+          "summary": "12月8日晚，波士顿凯尔特人和圣安东尼奥马刺分别击败亚特兰大老鹰和孟菲斯灰熊，晋级NBA杯决赛。决赛定于12月11日星期五美国东部时间20点（巴西利亚时间22点）在欣克尔球馆举行。",
+          "importance": "半决赛胜者将争夺NBA杯。这项奖杯不同于通过季后赛决出的NBA总冠军。"
+        },
+        "ru": {
+          "title": "«Бостон» и «Сан-Антонио» сыграют в финале Кубка НБА в Индианаполисе",
+          "dek": "В полуфиналах «Бостон» обыграл «Атланту» со счётом 111:97, а «Сан-Антонио» победил «Мемфис» — 109:91.",
+          "summary": "8 декабря «Бостон Селтикс» и «Сан-Антонио Спёрс» вышли в финал, победив «Атланта Хокс» и «Мемфис Гриззлис» соответственно. Финал пройдёт в пятницу, 11 декабря, в 20:00 по восточному времени США (22:00 по времени Бразилиа) на арене Hinkle Fieldhouse.",
+          "importance": "Победители полуфиналов разыграют Кубок НБА. Это отдельный трофей, не чемпионский титул, который разыгрывается в плей-офф."
+        }
+      },
+      "sources": [
+        {
+          "name": "NBA · calendário atualizado com os finalistas",
+          "url": "https://www.nba.com//news/emirates-nba-cup-key-dates-schedule",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "NBA · súmula de Celtics e Hawks",
+          "url": "https://www.nba.com/game/0022601229",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "NBA · súmula de Spurs e Grizzlies",
+          "url": "https://www.nba.com/game/0022601230",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "goias-profisco-iii-bid-comissao-senado-20261209",
+      "title": "Comissão do Senado aprova proposta de empréstimo de US$ 90,4 milhões para Goiás",
+      "dek": "O financiamento do BID prevê modernizar a gestão fiscal do estado. A proposta ainda tramita no Senado.",
+      "summary": "A Comissão de Assuntos Econômicos aprovou em 8 de dezembro a proposta que autoriza Goiás a contratar até US$ 90.366.254 com o Banco Interamericano de Desenvolvimento, com garantia da União. O dinheiro é destinado ao Profisco III, programa de modernização da gestão fiscal. O PRS 66/2026 ainda não estava aprovado pelo plenário na tramitação consultada.",
+      "importance": "A votação na comissão faz o projeto avançar, mas não significa que o empréstimo foi contratado ou que o dinheiro já foi liberado.",
+      "category": "economia",
+      "region": "brasil",
+      "brazilRegion": "centro-oeste",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Senate committee backs proposed $90.4 million loan for Goiás",
+          "dek": "The IDB financing would modernize the Brazilian state’s fiscal administration. The proposal remains before the Senate.",
+          "summary": "On December 8, the Economic Affairs Committee approved a proposal allowing Goiás to borrow up to US$90,366,254 from the Inter-American Development Bank with a federal guarantee. The funding is intended for Profisco III, a program to modernize fiscal administration. The full Senate had not yet approved PRS 66/2026 at the time of the check.",
+          "importance": "The committee vote moves the proposal forward. It does not mean the loan has been signed or the money disbursed."
+        },
+        "zh-CN": {
+          "title": "巴西参议院委员会支持戈亚斯州约9040万美元贷款提案",
+          "dek": "美洲开发银行的融资拟用于改善该州财政管理，提案仍在参议院审议。",
+          "summary": "12月8日，巴西参议院经济事务委员会通过提案，授权戈亚斯州在联邦政府担保下向美洲开发银行借款，最高金额为90,366,254美元，资金拟用于财政管理现代化项目Profisco III。截至核查时，参议院全体会议尚未通过PRS 66/2026号提案。",
+          "importance": "委员会表决使提案向前推进，但并不意味着贷款已经签约或款项已经拨付。"
+        },
+        "ru": {
+          "title": "Комитет Сената Бразилии поддержал проект займа на 90,4 млн долларов для Гояса",
+          "dek": "Средства Межамериканского банка развития планируется направить на модернизацию управления финансами штата. Проект ещё рассматривается.",
+          "summary": "8 декабря комитет по экономическим вопросам одобрил предложение разрешить штату Гояс занять до 90 366 254 долларов США у Межамериканского банка развития под гарантию федерального правительства. Средства предназначены для программы модернизации финансового управления Profisco III. На момент проверки проект PRS 66/2026 ещё не был одобрен полным составом Сената.",
+          "importance": "Голосование комитета продвинуло проект, но не означает, что договор уже подписан или средства перечислены."
+        }
+      },
+      "sources": [
+        {
+          "name": "Agência Senado · aprovação na comissão",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/vai-a-plenario-emprestimo-de-us-90-mi-para-goias-modernizar-gestao-fiscal",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Senado Federal · tramitação do PRS 66/2026",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176801",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "china-ipc-ppi-novembro-2026-nbs-20261209",
+      "title": "Preços ao consumidor sobem 0,6% na China; preços na indústria avançam 5,3%",
+      "dek": "Os dados de novembro comparam os dois índices com o mesmo mês de 2025.",
+      "summary": "O órgão de estatísticas da China divulgou em 9 de dezembro que o índice de preços ao consumidor subiu 0,6% em novembro frente a um ano antes. Os preços na saída das fábricas aumentaram 5,3% na mesma comparação, mas recuaram 0,3% em relação a outubro.",
+      "importance": "Os indicadores medem etapas diferentes da economia. A alta na indústria não implica um repasse imediato da mesma magnitude para o consumidor.",
+      "category": "economia",
+      "region": "mundo",
+      "country": "china",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "China’s consumer prices rise 0.6% as factory-gate prices climb 5.3%",
+          "dek": "The November figures compare both indexes with the same month in 2025.",
+          "summary": "China’s statistics bureau reported on December 9 that the consumer price index rose 0.6% in November from a year earlier. Factory-gate prices rose 5.3% year on year but fell 0.3% from October.",
+          "importance": "The indexes track different stages of the economy. Higher factory-gate prices do not mean consumers will immediately face increases of the same size."
+        },
+        "zh-CN": {
+          "title": "中国11月CPI同比上涨0.6%，工业生产者出厂价格上涨5.3%",
+          "dek": "两个指标均与2025年11月相比。",
+          "summary": "中国国家统计局12月9日发布数据：11月居民消费价格指数同比上涨0.6%，工业生产者出厂价格同比上涨5.3%，但较10月下降0.3%。",
+          "importance": "这两个指标衡量经济活动的不同环节。出厂价格上涨不意味着消费者价格会立即出现同等幅度的上涨。"
+        },
+        "ru": {
+          "title": "Потребительские цены в Китае выросли на 0,6%, отпускные цены производителей — на 5,3%",
+          "dek": "Ноябрьские показатели сопоставлены с тем же месяцем 2025 года.",
+          "summary": "9 декабря статистическое ведомство Китая сообщило, что индекс потребительских цен в ноябре вырос на 0,6% год к году. Отпускные цены промышленных производителей выросли на 5,3% в годовом выражении, но снизились на 0,3% по сравнению с октябрём.",
+          "importance": "Индексы измеряют цены на разных этапах экономики. Рост отпускных цен не означает, что розничные цены сразу вырастут на столько же."
+        }
+      },
+      "sources": [
+        {
+          "name": "Departamento Nacional de Estatísticas da China · preços ao consumidor",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "Departamento Nacional de Estatísticas da China · preços ao produtor",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html",
+          "publishedAt": "2026-12-09"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "china-russia-pequim-consulta-estrategica-20261209",
+      "title": "China e Rússia discutem cooperação em segurança em Pequim",
+      "dek": "Wang Yi e Sergei Shoigu conduziram a 21ª rodada de consultas estratégicas entre os dois países.",
+      "summary": "O chanceler chinês Wang Yi e o secretário do Conselho de Segurança da Rússia, Sergei Shoigu, se reuniram em Pequim em 8 de dezembro. Segundo o governo chinês, os dois lados concordaram em aprofundar a coordenação. A Reuters registrou que Shoigu também se reuniu separadamente com a autoridade chinesa Chen Wenqing.",
+      "importance": "A reunião indica que o diálogo entre Pequim e Moscou continua ativo. O comunicado sobre a rodada não detalha um novo tratado nem estabelece um cronograma de execução.",
+      "category": "politica",
+      "region": "mundo",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "China and Russia discuss security cooperation in Beijing",
+          "dek": "Wang Yi and Sergei Shoigu led the 21st round of strategic consultations between the two countries.",
+          "summary": "Chinese Foreign Minister Wang Yi and Russian Security Council Secretary Sergei Shoigu met in Beijing on December 8. The Chinese government said the sides agreed to deepen coordination. Reuters reported that Shoigu also held separate talks with Chinese official Chen Wenqing.",
+          "importance": "The meeting shows that dialogue between Beijing and Moscow remains active. The statement on the talks did not detail a new treaty or set out a timetable for implementation."
+        },
+        "zh-CN": {
+          "title": "中俄在北京讨论安全合作",
+          "dek": "王毅和绍伊古共同主持了中俄第二十一轮战略安全磋商。",
+          "summary": "12月8日，中国外交部长王毅与俄罗斯联邦安全会议秘书谢尔盖·绍伊古在北京会晤。中方表示，双方同意深化协调。路透社报道，绍伊古还与中国官员陈文清另行会谈。",
+          "importance": "此次会晤表明中俄仍在保持对话。有关本轮磋商的通报未公布新条约细节或执行时间表。"
+        },
+        "ru": {
+          "title": "Китай и Россия обсудили сотрудничество в сфере безопасности в Пекине",
+          "dek": "Ван И и Сергей Шойгу провели 21-й раунд стратегических консультаций двух стран.",
+          "summary": "Глава МИД Китая Ван И и секретарь Совета безопасности России Сергей Шойгу встретились в Пекине 8 декабря. По заявлению китайской стороны, участники согласились углубить координацию. Reuters сообщило, что Шойгу также отдельно встретился с китайским чиновником Чэнь Вэньцином.",
+          "importance": "Встреча свидетельствует о продолжении диалога между Пекином и Москвой. В сообщении о консультациях нет подробностей нового договора или графика его реализации."
+        }
+      },
+      "sources": [
+        {
+          "name": "Ministério das Relações Exteriores da China · comunicado da reunião",
+          "url": "https://www.mfa.gov.cn/mfa_eng/wjbzhd/202612/t20261209_12075691.html",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Reuters · cobertura do encontro",
+          "url": "https://www.reuters.com/world/china/china-russia-pledge-closer-strategic-coordination-security-talks-beijing-2026-12-08/",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "eua-denuncia-exportacao-servidores-nvidia-20261209",
+      "title": "EUA ampliam denúncia sobre suposto desvio de servidores com chips Nvidia",
+      "dek": "Promotores federais incluíram mais um acusado no processo sobre exportações para a China.",
+      "summary": "O Departamento de Justiça dos Estados Unidos tornou pública em 8 de dezembro uma denúncia atualizada que inclui Shuwei Shao no caso. Promotores alegam que servidores de alto desempenho com tecnologia da Nvidia foram desviados para a China em violação aos controles de exportação dos EUA. Outros dois acusados já constavam do processo desde março. As acusações ainda precisam ser provadas.",
+      "importance": "O caso mostra que controles de exportação podem alcançar servidores completos, não apenas chips vendidos separadamente. A denúncia não equivale a uma condenação.",
+      "category": "tech",
+      "region": "mundo",
+      "country": "eua",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "US expands indictment over alleged diversion of servers with Nvidia chips",
+          "dek": "Federal prosecutors added another defendant to the case involving exports to China.",
+          "summary": "On December 8, the US Justice Department unsealed a superseding indictment adding Shuwei Shao to the case. Prosecutors allege that high-performance servers containing Nvidia technology were diverted to China in violation of US export controls. Two other defendants had been charged in March. The allegations have yet to be proven.",
+          "importance": "The case illustrates that export controls can apply to complete servers, not just chips sold separately. An indictment is not a conviction."
+        },
+        "zh-CN": {
+          "title": "美国扩大对涉嫌转运搭载英伟达芯片服务器案件的起诉",
+          "dek": "联邦检察官在这起涉及向中国出口的案件中新增一名被告。",
+          "summary": "美国司法部12月8日公布一份更新后的起诉书，将Shuwei Shao列为被告。检方指控，搭载英伟达技术的高性能服务器被违规转运至中国，涉嫌违反美国出口管制规定。另两名被告已于3月被起诉。相关指控仍有待证实。",
+          "importance": "此案说明出口管制可能适用于整台服务器，而不仅仅是单独销售的芯片。起诉并不等于定罪。"
+        },
+        "ru": {
+          "title": "США расширили обвинение по делу о предполагаемой поставке серверов с чипами Nvidia в Китай",
+          "dek": "Федеральная прокуратура добавила в дело ещё одного обвиняемого.",
+          "summary": "8 декабря Минюст США обнародовал обновлённое обвинительное заключение, включив в дело Шувэя Шао. По версии прокуратуры, высокопроизводительные серверы с технологиями Nvidia перенаправлялись в Китай в нарушение экспортных ограничений США. Двум другим фигурантам предъявили обвинения в марте. Обвинения ещё предстоит доказать.",
+          "importance": "Дело показывает, что экспортные ограничения могут распространяться на серверы целиком, а не только на отдельно продаваемые чипы. Обвинительное заключение не является приговором."
+        }
+      },
+      "sources": [
+        {
+          "name": "Departamento de Justiça dos EUA · denúncia atualizada",
+          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "amazonas-senado-autoriza-credito-bird-585-mi-20261209",
+      "title": "Senado aprova autorização para Amazonas contratar US$ 585 milhões com o Banco Mundial",
+      "dek": "O crédito externo tem garantia da União e se destina a um programa estadual de sustentabilidade.",
+      "summary": "O plenário do Senado aprovou em 8 de dezembro a proposta que autoriza o governo do Amazonas a contratar US$ 585 milhões com o Banco Internacional para Reconstrução e Desenvolvimento, do Grupo Banco Mundial. Segundo o Senado, a operação tem garantia federal e se destina ao programa estadual de sustentabilidade fiscal, econômica, social e ambiental.",
+      "importance": "A aprovação dá aval à contratação do crédito. Ela não comprova que os recursos tenham sido transferidos ao estado.",
+      "category": "economia",
+      "region": "brasil",
+      "brazilRegion": "norte",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Brazil’s Senate approves authorization for Amazonas to borrow $585 million from the World Bank",
+          "dek": "The federally guaranteed loan is intended to support a state sustainability program.",
+          "summary": "On December 8, the full Senate approved a proposal authorizing Amazonas to borrow US$585 million from the International Bank for Reconstruction and Development, part of the World Bank Group. The Senate said the federally guaranteed loan would support the state’s fiscal, economic, social and environmental sustainability program.",
+          "importance": "The vote authorizes the borrowing. It does not establish that the funds have been transferred to the state."
+        },
+        "zh-CN": {
+          "title": "巴西参议院批准亚马孙州向世界银行借款5.85亿美元",
+          "dek": "这笔由联邦政府担保的对外贷款拟用于州级可持续发展项目。",
+          "summary": "12月8日，巴西参议院全体会议通过提案，授权亚马孙州政府向世界银行集团旗下的国际复兴开发银行借款5.85亿美元。参议院表示，这笔由联邦政府担保的贷款拟用于该州财政、经济、社会和环境可持续发展项目。",
+          "importance": "此次表决批准借款，但并不代表资金已经拨付给该州。"
+        },
+        "ru": {
+          "title": "Сенат Бразилии разрешил штату Амазонас занять 585 млн долларов у Всемирного банка",
+          "dek": "Внешний заём под федеральную гарантию предназначен для программы устойчивого развития штата.",
+          "summary": "8 декабря Сенат Бразилии одобрил предложение разрешить правительству штата Амазонас занять 585 млн долларов США у Международного банка реконструкции и развития, входящего в Группу Всемирного банка. По данным Сената, заём под федеральную гарантию предназначен для программы финансовой, экономической, социальной и экологической устойчивости штата.",
+          "importance": "Голосование даёт разрешение на заём, но не подтверждает, что деньги уже перечислены штату."
+        }
+      },
+      "sources": [
+        {
+          "name": "Agência Senado · votação no plenário",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/senado-aprova-pedidos-de-emprestimo-internacional-para-uniao-estados-e-municipios",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Senado Federal · tramitação do PRS 68/2026",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176803",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
   {
     "id": "br-magalu-muse-compras-meta-20261208",
     "title": "Magalu integra catálogo ao Muse, agente de IA da Meta",
