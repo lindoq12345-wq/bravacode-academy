@@ -3,6 +3,9 @@ const panel = document.querySelector("#brava-tv");
 if (launcher && panel && typeof panel.show === "function") setup();
 
 function setup() {
+  const dock = launcher.closest("#radio-brava");
+  const radio = dock?.querySelector("audio");
+  radio?.addEventListener("playing", () => player?.pauseVideo?.());
   const close = panel.querySelector("[data-tv-close]");
   const mini = panel.querySelector("[data-tv-mini]");
   const outlet = panel.querySelector("[data-tv-outlet]");
@@ -104,6 +107,7 @@ function setup() {
             if (generation !== turn) return;
             clearTimeout(timer);
             if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
+            if (event.data === api.PlayerState.PLAYING) radio?.pause();
             if (event.data === api.PlayerState.PLAYING) status.textContent = `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
             if (event.data === api.PlayerState.ENDED) status.textContent = `${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`;
           },
@@ -120,6 +124,7 @@ function setup() {
 
   launcher.hidden = false;
   launcher.addEventListener("click", () => {
+    if (dock?.querySelector(".radio-options:not([hidden])")) dock.querySelector("[data-radio-close]")?.click();
     if (panel.open) {
       setMini(false);
       close.focus();

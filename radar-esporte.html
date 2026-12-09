@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="./radar-banner.css?v=azul1">
   <script type="module" src="./radar-esporte-tema.js?v=1"></script>
   <script type="module" src="./radar-campeonatos.js?v=2"></script>
-  <script type="module" src="./radar-esporte-noticias.js?v=mundo1"></script>
+  <script type="module" src="./radar-esporte-noticias.js?v=unida1"></script>
   <title>Radar do Esporte ao Vivo | BravaCode</title>
   <meta name="description" content="Notícias esportivas do Brasil e do mundo, com placares e agenda do futebol brasileiro.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/radar-esporte.html">
@@ -29,8 +29,8 @@
   <link rel="stylesheet" href="./brava-press.css?v=1">
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <link rel="stylesheet" href="./brava-tv-esporte.css?v=1">
-  <script type="module" src="./brava-tv-esporte.js?v=1"></script>
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=unida1">
+  <script type="module" src="./brava-tv-esporte.js?v=unida1"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -49,13 +49,16 @@
   </header>
 
   <main id="main" class="sports-shell" tabindex="-1">
-    <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Rádio Brava">
+    <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Brava Ao Vivo: Rádio e TV">
       <div class="radio-mini">
         <button type="button" data-voice class="radio-mic" aria-pressed="false" aria-label="Pedir por voz" title="Pedir por voz — diga o nome da estação" disabled><span aria-hidden="true">🎙</span></button>
         <button type="button" data-mini-play aria-label="Tocar Rádio Brava" title="Tocar ou pausar" disabled><span aria-hidden="true">▸</span></button>
         <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
         <div class="radio-mini-screen"><strong>Rádio Brava</strong><span data-now>Ao vivo</span></div>
         <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Estações e voz" disabled><span aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></span></button>
+        <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M10 8v6l5-3z"/></svg><span>Brava TV</span>
+          </button>
       </div>
       <p class="radio-mini-status" role="status" aria-live="polite"></p>
       <div id="radio-brava-options" class="radio-options" role="region" aria-labelledby="radio-search-title" hidden>
@@ -107,6 +110,10 @@
         <div><p class="sports-eyebrow">REDAÇÃO BRAVACODE</p><h2 id="sports-news-title">Notícias do esporte</h2></div>
         <a href="./noticias.html?tema=esportes">Mais notícias de esporte</a>
         <a href="./noticias.html?tema=esportes#idiomas">Idiomas das notícias no Radar Brava</a>
+      </div>
+      <div id="sports-news-editions" class="sports-news-filters sports-news-filter-list" role="group" aria-label="Editorias sem sair do Esporte" hidden>
+        <button type="button" data-radar-edition="esportes" aria-pressed="true">Esportes</button>
+        <button type="button" data-radar-edition="all" aria-pressed="false">Todas as editorias</button>
       </div>
       <fieldset id="sports-news-filters" class="sports-news-filters" hidden>
         <legend>Filtrar notícias por local</legend>
@@ -312,9 +319,6 @@
 
   </main>
 
-  <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M10 8v6l5-3z"/></svg><span>Brava TV</span>
-  </button>
   <dialog id="brava-tv" aria-labelledby="brava-tv-title">
     <div class="brava-tv-head">
       <div><p class="brava-tv-kicker">TRANSMISSÕES OFICIAIS</p><h2 id="brava-tv-title">Brava TV Esportes</h2></div>
@@ -323,11 +327,12 @@
         <button type="button" data-tv-close aria-label="Fechar Brava TV">×</button>
       </div>
     </div>
-    <p class="brava-tv-intro">Palmeiras × Toluca · edição de 9 dez. A exibição depende da disponibilidade de cada canal.</p>
-    <div class="brava-tv-sources" role="group" aria-label="Canais da partida">
-      <button type="button" data-tv-id="lwnBB9FYKnc" data-tv-name="CazéTV" data-tv-kind="vídeo" aria-pressed="false">CazéTV <small>Com imagens</small></button>
-      <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Narração, sem imagens do jogo</small></button>
-      <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Narração, sem imagens do jogo</small></button>
+    <p class="brava-tv-intro">Escolha uma transmissão. A exibição depende da disponibilidade de cada canal.</p>
+    <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis">
+      <button type="button" data-tv-id="lwnBB9FYKnc" data-tv-name="CazéTV" data-tv-kind="vídeo" aria-pressed="false">CazéTV <small>Palmeiras × Toluca · com imagens</small></button>
+      <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Palmeiras × Toluca · narração sem imagens</small></button>
+      <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Palmeiras × Toluca · narração sem imagens</small></button>
+      <button type="button" data-tv-id="tTVrv_ljmHU" data-tv-name="Xsports" data-tv-kind="reprise oficial: Magnus × Joinville" aria-pressed="false">Xsports <small>Magnus × Joinville · reprise oficial da final da LNF</small></button>
     </div>
     <p data-tv-status role="status"></p>
     <div data-tv-outlet></div>

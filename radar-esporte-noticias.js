@@ -4,6 +4,7 @@ import { radarLocale } from './radar-idiomas.js?v=acervo1';
 import { displayRadarStory } from './radar-acervo.js';
 
 const list = document.getElementById('sports-news-list');
+const editions = document.getElementById('sports-news-editions');
 const status = document.getElementById('sports-news-status');
 const filters = document.getElementById('sports-news-filters');
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'medium', timeZone: 'America/Sao_Paulo' });
@@ -12,7 +13,7 @@ function browserStorage() {
   try { return window.localStorage; } catch { return null; }
 }
 const locale = radarLocale(new URL(location.href).searchParams.get('idioma'), browserStorage());
-let pending = false, last = 0, items = null, active = 'all', unavailable = false;
+let pending = false, last = 0, items = null, active = 'all', edition = 'esportes', unavailable = false;
 
 function make(tag, text, css) {
   const element = document.createElement(tag);
@@ -50,6 +51,16 @@ function card(original) {
     summary.lang = item.lang;
     li.append(summary);
   }
+  if (edition === 'all' && typeof item.summary === 'string' && item.summary.trim()) {
+    const details = make('details');
+    details.append(make('summary', 'Ler sem sair'), make('p', item.summary.trim()));
+    li.append(details);
+  }
+  if (edition === 'all') {
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = 'Abrir matéria completa em nova aba';
+  }
   return li;
 }
 
@@ -61,9 +72,13 @@ function matches(item) {
 
 function render() {
   if (!items) return;
-  const featured = items.filter(matches).slice(0, 6);
+  const featured = items.filter(item => (edition === 'all' || item.category === 'esportes') && matches(item)).slice(0, 6);
   list.replaceChildren(...featured.map(card));
   const area = filters.querySelector('[aria-pressed="true"]').textContent;
+  if (edition === 'all') {
+    status.textContent = !featured.length ? 'Nenhuma notícia para este filtro.' : unavailable ? 'Mostrando a última edição disponível.' : 'Leia o resumo aqui sem parar a Rádio ou a TV.';
+    return;
+  }
   status.textContent = !featured.length
     ? active === 'all' ? 'Nenhuma notícia de esporte na edição atual.' : 'Nenhuma notícia de esporte para ' + area + ' na edição atual.'
     : unavailable ? 'Exibindo notícias da última consulta. Não foi possível atualizar.' :
@@ -81,7 +96,7 @@ async function refresh() {
     if (!Array.isArray(feed?.items)) throw new Error('Edição inválida');
     const unique = new Map();
     for (const item of feed.items) {
-      if (item?.category !== 'esportes' || !/^[a-f0-9]{16}$/.test(item.id ?? '') ||
+      if (!/^[a-f0-9]{16}$/.test(item?.id ?? '') ||
           typeof item.title !== 'string' || !item.title.trim() || !Number.isFinite(Date.parse(item.publishedAt))) continue;
       if (!unique.has(item.id)) unique.set(item.id, item);
     }
@@ -97,6 +112,16 @@ async function refresh() {
 
 if (list && status && filters) {
   filters.hidden = false;
+  if (editions) {
+    editions.hidden = false;
+    editions.addEventListener('click', event => {
+      const button = event.target.closest('button[data-radar-edition]');
+      if (!button || button.dataset.radarEdition === edition) return;
+      edition = button.dataset.radarEdition;
+      for (const option of editions.querySelectorAll('button')) option.setAttribute('aria-pressed', String(option === button));
+      render();
+    });
+  }
   filters.addEventListener('click', event => {
     const pressed = event.target.closest('button[data-sports-region]');
     if (!pressed || pressed.dataset.sportsRegion === active) return;
