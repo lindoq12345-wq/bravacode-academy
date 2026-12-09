@@ -25,6 +25,8 @@
   <meta property="og:url" content="https://bravacode-academy.vercel.app/radar-esporte.html">
   <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./radio-radar.css?v=1">
+  <script type="module" src="./radio-radar.js?v=1"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -38,11 +40,33 @@
       <a href="./noticias.html">Radar Brava</a>
       <a href="./radar-esporte.html" aria-current="page">Esportes</a>
       <a class="radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a>
-      <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Rádio Brava</a>
+      <a href="#radio-brava">Rádio Brava</a>
     </nav>
   </header>
 
   <main id="main" class="sports-shell" tabindex="-1">
+    <details id="radio-brava" class="radio-radar" lang="pt-BR">
+      <summary>📻 Rádio Brava · Ouvir e pedir uma estação</summary>
+      <p>Rádios do mundo inteiro, sem sair do Radar.</p>
+      <div class="radio-controls">
+        <button type="button" data-voice aria-pressed="false" disabled>🎙 Pedir por voz</button>
+        <button type="button" data-auto aria-pressed="false">Tocar automático</button>
+        <button type="button" data-next disabled>Próxima rádio</button>
+      </div>
+      <p data-voice-help>Diga “tocar jazz do Brasil”, “próxima rádio” ou “parar”. O microfone só é acionado pelo botão; o navegador pode usar um serviço de reconhecimento de voz.</p>
+      <form>
+        <label>País <select name="countrycode"><option value="">Mundo inteiro</option></select></label>
+        <label>Nome da estação <input name="name" type="search" maxlength="80" placeholder="Ex.: Rádio Cultura"></label>
+        <label>Gênero <select name="tag"><option value="">Todos</option><option value="ambient">Ambiente</option><option value="jazz">Jazz</option><option value="rock">Rock</option><option value="sertanejo">Sertanejo</option><option value="samba">Samba</option><option value="mpb">MPB</option><option value="news">Notícias</option><option value="classical">Clássica</option></select></label>
+        <button type="submit">Buscar rádios</button>
+      </form>
+      <p><strong>Estação: </strong><span data-now>Nenhuma selecionada</span></p>
+      <audio controls preload="none" aria-label="Player da Rádio Brava"></audio>
+      <p role="status" aria-live="polite"></p>
+      <ul aria-label="Estações encontradas"></ul>
+      <button type="button" data-more hidden>Mais estações</button>
+      <noscript>Ative o JavaScript para carregar as estações e usar o player.</noscript>
+    </details>
     <section class="sports-hero" aria-labelledby="sports-title">
       <div class="sports-hero-copy">
         <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>
@@ -264,7 +288,7 @@
       </div>
       <p class="sports-feed-intro">Confira a programação de cada emissora. A disponibilidade da narração varia por partida.</p>
       <div class="sports-hero-actions">
-        <a class="sports-button sports-button-quiet" href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir Rádio Brava</a>
+        <a class="sports-button sports-button-quiet" href="#radio-brava">Abrir Rádio Brava</a>
         <a class="sports-button sports-button-quiet" href="https://www.maisradios.com.br/futebol" target="_blank" rel="noopener noreferrer">Buscar transmissões</a>
       </div>
     </section>

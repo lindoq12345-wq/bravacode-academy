@@ -71,51 +71,59 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
-    def test_radio_brava_link_in_footer_is_keyboard_accessible(self):
-        target = "https://radio-brava.vercel.app/"
-        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
+    def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
-            with self.subTest(width=width):
-                self.page.set_viewport_size({"width": width, "height": 844})
-                footer = self.page.get_by_role("contentinfo")
-                link = footer.get_by_role("link", name="Rádio Brava (abre em nova aba)")
-                expect(link).to_be_visible()
-                expect(link).to_have_attribute("href", target)
-                expect(link).to_have_attribute("rel", "noopener noreferrer")
-                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                link.focus()
-                expect(link).to_be_focused()
-                with self.page.expect_popup() as opened:
+            for role in ("contentinfo", "navigation"):
+                with self.subTest(width=width, role=role):
+                    self.page.set_viewport_size({"width": width, "height": 844})
+                    self.page.goto(self.url)
+                    if role == "navigation" and width == 320:
+                        self.page.locator("#nav-toggle").click()
+                    link = self.page.locator("#primary-nav").get_by_role("link", name="Rádio Brava", exact=True) if role == "navigation" else self.page.get_by_role(role).get_by_role("link", name="Rádio Brava", exact=True)
+                    expect(link).to_have_attribute("href", "./noticias.html#radio-brava")
                     link.press("Enter")
-                popup = opened.value
-                expect(popup).to_have_url(target)
-                popup.close()
-                expect(self.page).to_have_url(self.url)
+                    expect(self.page).to_have_url(self.url + "noticias.html#radio-brava")
+                    expect(self.page.locator("#radio-brava").get_by_role("button", name="Buscar rádios")).to_be_visible()
+                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
 
-    def test_radio_brava_is_the_only_live_media_link_on_the_home_menu(self):
-        target = "https://radio-brava.vercel.app/"
-        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
-        for width in (320, 390, 1153, 1281, 1440):
-            with self.subTest(width=width):
+    def test_radio_voice_and_search_work_in_both_radares(self):
+        def catalog(route):
+            params = parse_qs(urlparse(route.request.url).query)
+            if params.get("lista") == ["paises"]:
+                return route.fulfill(json=[{"name": "Brasil", "code": "BR"}])
+            self.radio_queries.append(params)
+            return route.fulfill(json={"stations": [
+                {"id": "fixture-a", "name": "Jazz Brasil", "country": "Brasil", "url": "https://audio.example.org/jazz"},
+                {"id": "fixture-b", "name": "Bossa Nova", "country": "Brasil", "url": "https://audio.example.org/bossa"}],
+                "nextOffset": 18, "hasMore": False})
+        self.radio_queries = []
+        self.context.route("**/api/radio-radar?*", catalog)
+        self.context.route("https://audio.example.org/**", lambda route: route.fulfill(body=""))
+        self.context.add_init_script("""
+            class MockRecognition {
+              start() {
+                this.onstart();
+                this.onresult({results: [[{transcript: 'tocar jazz do Brasil'}]]});
+                this.onend();
+              }
+              abort() {}
+            }
+            window.SpeechRecognition = MockRecognition;
+            HTMLMediaElement.prototype.play = async function () { this.dispatchEvent(new Event('playing')); };
+        """)
+        for path in ("noticias.html", "radar-esporte.html"):
+            for width in (320, 1440):
                 self.page.set_viewport_size({"width": width, "height": 844})
-                self.page.goto(self.url)
-                if width in (320, 390):
-                    self.page.locator("#nav-toggle").click()
-                nav = self.page.locator("#primary-nav")
-                links = nav.get_by_role("link")
-                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(0)
-                link = links.nth(1)
-                expect(link).to_have_accessible_name("Rádio Brava (abre em nova aba)")
-                expect(link).to_have_attribute("href", target)
-                expect(link).to_have_attribute("rel", "noopener noreferrer")
-                expect(link).to_be_in_viewport(ratio=1)
+                self.page.goto(self.url + path + "#radio-brava")
+                panel = self.page.locator("#radio-brava")
+                expect(panel.locator("select[name=countrycode] option[value=BR]")).to_have_count(1)
+                panel.get_by_role("button", name="Pedir por voz").click()
+                expect(panel.locator("[data-now]")).to_have_text("Jazz Brasil")
+                self.assertIn({"tag": ["jazz"], "countrycode": ["BR"], "offset": ["0"]}, self.radio_queries)
+                panel.get_by_role("button", name="Próxima rádio").click()
+                expect(panel.locator("[data-now]")).to_have_text("Bossa Nova")
+                expect(self.page).to_have_url(self.url + path + "#radio-brava")
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                with self.page.expect_popup() as opened:
-                    link.click()
-                popup = opened.value
-                expect(popup).to_have_url(target)
-                popup.close()
-                expect(self.page).to_have_url(self.url)
 
     def test_sports_route_keeps_home_menu_within_the_viewport(self):
         for width in (320, 1152, 1153, 1345, 1440, 1537, 1920):
@@ -169,7 +177,7 @@ class NavigationTest(unittest.TestCase):
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
-                for label, url in (("Abrir Rádio Brava", "https://radio-brava.vercel.app/"),
+                for label, url in (("Abrir Rádio Brava", "#radio-brava"),
                                    ("Abrir canal do WhatsApp", "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41")):
                     expect(self.page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", url)
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
@@ -543,8 +551,6 @@ class NavigationTest(unittest.TestCase):
             expect(page.locator("html")).to_have_attribute("lang", "pt-BR")
 
     def test_radar_has_color_coded_academy_menu(self):
-        target = "https://radio-brava.vercel.app/"
-        self.context.route(target, lambda route: route.fulfill(body="Rádio Brava"))
         for width in (320, 390, 1024, 1440):
             with self.subTest(width=width):
                 self.page.set_viewport_size({"width": width, "height": 844})
@@ -563,12 +569,10 @@ class NavigationTest(unittest.TestCase):
                 expect(nav.get_by_role("link", name="Brava TV")).to_have_count(0)
                 expect(self.page.locator("#revista-tema")).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                radio = nav.get_by_role("link", name="Rádio Brava (abre em nova aba)")
-                expect(radio).to_have_attribute("href", target)
-                with self.page.expect_popup() as opened:
-                    radio.click()
-                expect(opened.value).to_have_url(target)
-                opened.value.close()
+                radio = nav.get_by_role("link", name="Rádio Brava", exact=True)
+                expect(radio).to_have_attribute("href", "#radio-brava")
+                radio.click()
+                expect(self.page.locator("#radio-brava").get_by_role("button", name="Buscar rádios")).to_be_visible()
                 if width <= 1152:
                     toggle.click()
                     self.page.keyboard.press("Escape")
