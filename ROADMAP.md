@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Agrupar os sinais oficiais de áudio ao vivo da Bandeirantes Goiânia e Sagres 730, sem vídeos gravados.
+
 - [x] Unir o ícone de rádio ao botão de busca para encurtar a barra dos dois Radares sem mudar sua função.
 
 - [x] Unificar o visual da barra de Rádio e TV no Radar de Notícias e no Esporte, com a semifinal oficial da Copinha Feminina nos dois catálogos.

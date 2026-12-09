@@ -232,7 +232,9 @@ class NavigationTest(unittest.TestCase):
         expect(group.get_by_role("button", name="Banda B", exact=False)).to_be_visible()
         expect(dial.get_by_role("button", name="Canal GOAT", exact=False)).to_have_count(2)
         expect(dial.get_by_role("button", name="ge tv", exact=False)).to_have_count(2)
-        group.get_by_role("button", name="Sagres 730", exact=False).click()
+        goias = dial.get_by_role("group", name="Rádios de Goiás")
+        expect(goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False)).to_be_visible()
+        goias.get_by_role("button", name="Sagres 730", exact=False).click()
         audio = dial.locator("audio")
         expect(audio).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
         expect(dial.get_by_role("status")).to_contain_text("Sagres 730")
@@ -241,6 +243,31 @@ class NavigationTest(unittest.TestCase):
         expect(audio).to_have_count(1)
         dial.get_by_role("button", name="Fechar Brava TV").click()
         expect(self.page.locator("#brava-tv audio")).to_have_count(0)
+
+    def test_goias_radio_uses_only_live_audio_and_local_fallback(self):
+        self.context.add_init_script("""
+            HTMLMediaElement.prototype.play = async function () {
+                if (this.src.includes("suaradionanet.net"))
+                    throw new DOMException("Simulated source failure", "NotSupportedError");
+                this.dispatchEvent(new Event("playing"));
+            };
+        """)
+        for domain in ("https://casthttps.suaradionanet.net/**", "https://cast4.audiostream.com.br:20010/**"):
+            self.context.route(domain, lambda route: route.fulfill(content_type="audio/mpeg", body=""))
+        for path in ("noticias.html", "radar-esporte.html"):
+            with self.subTest(path=path):
+                self.page.goto(self.url + path, wait_until="domcontentloaded")
+                self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
+                dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+                goias = dial.get_by_role("group", name="Rádios de Goiás")
+                expect(goias.locator("[data-tv-id]")).to_have_count(0)
+                expect(goias.locator("[data-tv-audio]")).to_have_count(2)
+                expect(dial.locator("audio, iframe")).to_have_count(0)
+                goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False).click()
+                expect(dial.get_by_role("status")).to_contain_text("Sinal alternativo: Sagres 730")
+                expect(dial.locator("audio")).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
+                expect(dial.locator("iframe")).to_have_count(0)
+                expect(self.page).to_have_url(self.url + path)
 
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
