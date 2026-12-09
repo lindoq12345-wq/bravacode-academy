@@ -193,6 +193,13 @@ if (root) {
       if (focusInside) expand.focus();
     }
   });
+  panel.querySelector("[data-radio-close]")?.addEventListener("click", ()=>{
+    showOptions(false);
+    expand.focus();
+  });
+  document.addEventListener("click",event=>{
+    if (event.target.closest?.('a[href="#radio-brava"]')) showOptions(true);
+  });
   miniPlay.disabled = false;
   miniPlay.addEventListener("click",()=>{
     if (!audio.paused || loadingStream) { audio.pause(); loadingStream=false; updateTransport(); return; }
