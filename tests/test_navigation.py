@@ -80,7 +80,7 @@ class NavigationTest(unittest.TestCase):
                 Player: class {
                   constructor(frame, opts) {
                     setTimeout(() => {
-                      if ((location.pathname.endsWith("/radar-esporte.html") && frame.src.includes("yph4XbYqzSA")) || ["kg6fXDHklIE","LnOd8ncLZFQ","4VLuNQPebFI","ILzmyXr_alw","P0d18ewyL34"].some(id => frame.src.includes(id))) {
+                      if (frame.src.includes("p_TH5mAn1BQ")) {
                         opts.events.onError({data: 101});
                       } else {
                         opts.events.onReady();
@@ -108,21 +108,23 @@ class NavigationTest(unittest.TestCase):
         expect(news_launcher).to_be_visible()
         self.assertEqual([], requested)
         news_launcher.click()
-        news_tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        news_tv = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
         expect(news_tv.locator("iframe")).to_have_count(0)
-        news_tv.get_by_role("button", name="CazéTV · Copinha Feminina", exact=False).click()
-        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/yph4XbYqzSA"))
-        expect(news_tv.get_by_role("status")).to_contain_text("Fluminense × Internacional")
+        expect(news_tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
+        expect(news_tv.get_by_role("link", name="Abrir na Record News (YouTube)")).to_have_attribute("href", "https://www.youtube.com/watch?v=1-M9Wlf7o3o")
+        news_tv.get_by_role("button", name="Xsports", exact=False).click()
+        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
+        expect(news_tv.get_by_role("status")).to_contain_text("Magnus × Joinville")
         news_tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(news_tv).to_have_attribute("data-mini", "")
         expect(news_tv.locator("iframe")).to_be_in_viewport()
         expect(self.page).to_have_url(self.url + "noticias.html")
-        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("embed/yph4XbYqzSA"))
-        self.assertEqual(["/embed/yph4XbYqzSA"], requested)
+        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("embed/tTVrv_ljmHU"))
+        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
         requested.clear()
         self.page.set_viewport_size({"width": 320, "height": 640})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
-        launcher = self.page.get_by_role("button", name="Abrir Brava TV Esportes")
+        launcher = self.page.get_by_role("button", name="Abrir Brava TV Notícias e Esportes")
         expect(launcher).to_be_visible()
         self.page.locator(".sports-footer").scroll_into_view_if_needed()
         launcher_box = launcher.bounding_box()
@@ -132,22 +134,23 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(launcher_box["x"] + launcher_box["width"], radio_box["x"] + radio_box["width"])
         self.assertGreaterEqual(launcher_box["height"], 44)
         launcher.press("Enter")
-        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        tv = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
         expect(tv).to_be_visible()
         expect(tv.locator("iframe")).to_have_count(0)
         self.assertEqual([], requested)
-        expect(tv.get_by_role("link")).to_have_count(0)
+        expect(tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
+        expect(tv.get_by_role("link", name="Abrir na Record News (YouTube)")).to_have_attribute("target", "_blank")
         self.assertLessEqual(tv.bounding_box()["x"] + tv.bounding_box()["width"], 320)
         tv.get_by_role("button", name="Xsports", exact=False).click()
         expect(tv.get_by_role("status")).to_contain_text("reprise oficial")
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
-        tv.get_by_role("button", name="CazéTV · sinal 1", exact=False).click()
+        tv.get_by_role("button", name=re.compile(r"ge tv Brasil × Alemanha")).click()
         expect(tv.get_by_role("status")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
         expect(tv.get_by_role("status")).to_contain_text("narração sem imagens do jogo")
         expect(tv.locator("iframe")).to_have_count(1)
         expect(tv.locator("iframe")).to_have_attribute("allowfullscreen", "")
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/yph4XbYqzSA", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(tv).to_have_attribute("data-mini", "")
         self.page.locator("#classificacao").scroll_into_view_if_needed()
@@ -156,7 +159,7 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.get_by_text("Resumo visivel sem sair da pagina.")).to_be_visible()
         expect(tv.locator("iframe")).to_be_in_viewport()
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/yph4XbYqzSA", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Restaurar Brava TV").click()
         expect(tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
         self.page.keyboard.press("Escape")
@@ -183,7 +186,7 @@ class NavigationTest(unittest.TestCase):
             content_type="text/html", body="<p>Outro site de teste</p>"))
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         self.page.locator("#brava-tv-open").click()
-        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        tv = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
         pip = tv.get_by_role("button", name="Janela fora do Radar")
         if not self.page.evaluate("Boolean(window.documentPictureInPicture?.requestWindow)"):
             expect(pip).not_to_be_visible()
@@ -224,8 +227,8 @@ class NavigationTest(unittest.TestCase):
         self.context.route("https://www.youtube.com/iframe_api",
                            lambda route: (api_requests.append(route.request.url), route.abort()))
         self.page.goto(self.url + "radar-esporte.html")
-        self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
-        dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        self.page.get_by_role("button", name="Abrir Brava TV Notícias e Esportes").click()
+        dial = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
         group = dial.get_by_role("group", name="Rádios pelo Brasil")
         expect(group.get_by_role("button", name="Rádio Jornal", exact=False)).to_be_visible()
         expect(group.get_by_role("button", name="Rádio Rio Mar", exact=False)).to_be_visible()
@@ -257,8 +260,8 @@ class NavigationTest(unittest.TestCase):
         for path in ("noticias.html", "radar-esporte.html"):
             with self.subTest(path=path):
                 self.page.goto(self.url + path, wait_until="domcontentloaded")
-                self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
-                dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+                self.page.locator("#brava-tv-open").click()
+                dial = self.page.locator("#brava-tv")
                 goias = dial.get_by_role("group", name="Rádios de Goiás")
                 expect(goias.locator("[data-tv-id]")).to_have_count(0)
                 expect(goias.locator("[data-tv-audio]")).to_have_count(2)
@@ -268,6 +271,49 @@ class NavigationTest(unittest.TestCase):
                 expect(dial.locator("audio")).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
                 expect(dial.locator("iframe")).to_have_count(0)
                 expect(self.page).to_have_url(self.url + path)
+
+    def test_media_docks_offer_news_and_sports_across_all_three_pages(self):
+        camara = "https://www2.camara.leg.br/camaranoticias/tv/embedAoVivo.html"
+        frame_requests = []
+        def mock_camara(route):
+            frame_requests.append(route.request.url)
+            route.fulfill(content_type="text/html", body="<p>Canal institucional de teste</p>")
+        self.context.route(camara, mock_camara)
+        self.page.goto(self.url + "noticias.html")
+        self.page.locator("#brava-tv-open").click()
+        dial = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
+        news = dial.get_by_role("group", name="Canais de Notícias")
+        self.assertEqual([], frame_requests)
+        links = dial.get_by_role("group", name="Mais canais de jornalismo nas emissoras")
+        for name in ("SBT News", "Record News", "BandNews TV", "CNN Brasil"):
+            expect(links.get_by_role("link", name=re.compile(name))).to_have_attribute("target", "_blank")
+        news.get_by_role("button", name=re.compile("TV Câmara")).click()
+        frame = dial.locator("iframe")
+        expect(frame).to_have_attribute("src", camara)
+        expect(frame).to_have_attribute("allowfullscreen", "")
+        expect(dial.get_by_role("status")).to_contain_text("use o Play do player oficial")
+        expect(frame.content_frame.get_by_text("Canal institucional de teste")).to_be_visible()
+        self.assertEqual([camara], frame_requests)
+        dial.get_by_role("button", name="Minimizar Brava TV").click()
+        expect(links).not_to_be_visible()
+        expect(frame).to_be_visible()
+        dial.get_by_role("button", name="Fechar Brava TV").click()
+        expect(frame).to_have_count(0)
+        for path in ("index.html", "radar-esporte.html"):
+            self.page.goto(self.url + path)
+            self.page.locator("#brava-tv-open").click()
+            menu = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
+            expect(menu.locator("[data-tv-name='CazéTV']")).to_have_count(0)
+            expect(menu.get_by_role("group", name="Canais de Esportes")).to_be_visible()
+            news_group = menu.get_by_role("group", name="Canais de Notícias")
+            expect(news_group).to_be_visible()
+            expect(menu.get_by_role("link", name=re.compile("CNN Brasil"))).to_be_visible()
+            if path == "index.html":
+                news_group.get_by_role("button", name=re.compile("TV Câmara")).click()
+                expect(menu.locator("iframe")).to_have_attribute("src", camara)
+            else:
+                expect(news_group.get_by_role("link", name=re.compile("TV Câmara"))).to_have_attribute("href", "https://www2.camara.leg.br/camaranoticias/tv/aoVivo.html")
+                expect(menu.locator("iframe")).to_have_count(0)
 
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
@@ -1491,8 +1537,8 @@ class NavigationTest(unittest.TestCase):
             expect(dock.get_by_role("button", name="Tocar Rádio Brava")).to_be_visible()
             expect(dock.get_by_role("button", name="Tocar música ambiente")).to_be_visible()
             self.assertEqual(requests, [])
-            dock.get_by_role("button", name="Abrir Brava TV Esportes").click()
-            dialog = self.page.get_by_role("dialog", name="Brava TV Esportes")
+            dock.get_by_role("button", name="Abrir Brava TV Notícias e Esportes").click()
+            dialog = self.page.get_by_role("dialog", name="Brava TV Notícias e Esportes")
             expect(dialog.get_by_role("button", name="Canal GOAT", exact=False).first).to_be_visible()
             expect(dialog.locator("iframe")).to_have_count(0)
             self.assertEqual(requests, [])
