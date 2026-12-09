@@ -38,8 +38,8 @@
   <link rel="stylesheet" href="./brava-press.css?v=1">
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <link rel="stylesheet" href="./brava-tv-esporte.css?v=sinaisoficiais1">
-  <script type="module" src="./brava-tv-esporte.js?v=sinaisoficiais1"></script>
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=radioemoji1">
+  <script type="module" src="./brava-tv-esporte.js?v=janela1"></script>
 </head>
 <body class="carreira-page revista-page brava-media-news">
   <a class="skip" href="#main" data-radar-text="skip">Ir ao conteúdo</a>
@@ -90,7 +90,7 @@
         <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
         <span class="brava-radio-sr-only" data-now>Rádio Brava</span>
         <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Buscar rádios e usar voz" disabled><span class="brava-radio-search-icon" aria-hidden="true">📻</span></button>
-        <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Notícias e Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
+        <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 3 4 4 4-4"/><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M10 10.5v6l5-3z"/></svg><span>Brava TV</span>
           </button>
       </div>
@@ -198,7 +198,7 @@
   </main>
   <dialog id="brava-tv" aria-labelledby="brava-tv-title">
     <div class="brava-tv-head">
-      <div><p class="brava-tv-kicker">TRANSMISSÕES OFICIAIS</p><h2 id="brava-tv-title">Brava TV Notícias e Esportes</h2></div>
+      <div><p class="brava-tv-kicker">TRANSMISSÕES OFICIAIS</p><h2 id="brava-tv-title">Brava TV Esportes</h2></div>
       <div class="brava-tv-window-actions">
         <button type="button" data-tv-float aria-label="Janela fora do Radar" title="Flutuar sobre outros aplicativos. Mantenha esta aba aberta." disabled hidden>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg>
@@ -208,20 +208,7 @@
       </div>
     </div>
     <p class="brava-tv-intro">Escolha uma transmissão. A exibição depende da disponibilidade de cada canal.</p>
-    <p class="brava-tv-group-title" id="brava-tv-jornalismo-title">Canais de Notícias</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-jornalismo-title">
-      <button type="button" data-tv-official-frame="https://www2.camara.leg.br/camaranoticias/tv/embedAoVivo.html" data-tv-group="tv-jornalismo" data-tv-name="TV Câmara" data-tv-kind="sinal oficial" aria-pressed="false">TV Câmara <small>Programação ao vivo · player oficial dentro do Radar</small></button>
-    </div>
-    <div class="brava-tv-canais-externos" role="group" aria-label="Mais canais de jornalismo nas emissoras">
-      <p>Mais jornalismo nas páginas oficiais (abrem em outra aba):</p>
-      <a target="_blank" rel="noopener noreferrer" href="https://sbtnews.sbt.com.br/videos/ao-vivo">SBT News <span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@recordnews/streams">Record News · transmissões <span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.band.com.br/ao-vivo">Band · programação ao vivo <span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.band.com.br/tudo-sobre/bandnews-tv">BandNews TV · página do canal <span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.cnnbrasil.com.br/ao-vivo/">CNN Brasil · ao vivo <span aria-hidden="true">↗</span></a>
-    </div>
-    <p class="brava-tv-group-title" id="brava-tv-esporte-title">Canais de Esportes</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-esporte-title">
+    <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis">
       <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Palmeiras × Toluca · narração sem imagens</small></button>
       <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Palmeiras × Toluca · narração sem imagens</small></button>
       <button type="button" data-tv-id="tTVrv_ljmHU" data-tv-name="Xsports" data-tv-kind="reprise oficial: Magnus × Joinville" aria-pressed="false">Xsports <small>Magnus × Joinville · reprise oficial da final da LNF</small></button>
@@ -242,11 +229,6 @@
       <button type="button" data-tv-id="CClwx2p-ero" data-tv-group="radios-br" data-tv-name="Rádio Jornal" data-tv-kind="programação da Rádio Jornal pelo YouTube" aria-pressed="false">Rádio Jornal <small>Pernambuco · rádio ao vivo no YouTube</small></button>
       <button type="button" data-tv-id="bjQFMu1B-TA" data-tv-group="radios-br" data-tv-name="Itatiaia" data-tv-kind="reprise do programa Rádio Esportes" aria-pressed="false">Itatiaia <small>Minas Gerais · Rádio Esportes (reprise no YouTube)</small></button>
       <button type="button" data-tv-id="EtdXGPWlHjQ" data-tv-group="radios-br" data-tv-name="Rádio Gaúcha" data-tv-kind="reprise do programa Sala de Redação" aria-pressed="false">Rádio Gaúcha <small>Rio Grande do Sul · Sala de Redação (reprise no YouTube)</small></button>
-    </div>
-    <div class="brava-tv-canais-externos" role="group" aria-label="Transmissão oficial fora do player">
-      <p>Copinha Feminina · Internacional × Fluminense · 9 dez. 2026</p>
-      <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=1-M9Wlf7o3o">Abrir na Record News (YouTube) <span aria-hidden="true">↗</span></a>
-      <a target="_blank" rel="noopener noreferrer" href="https://tvbrasil.ebc.com.br/webtv/">Sinal geral da TV Brasil <span aria-hidden="true">↗</span></a>
     </div>
     <p data-tv-status role="status"></p>
     <div data-tv-outlet></div>

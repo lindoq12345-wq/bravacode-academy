@@ -11,8 +11,7 @@ function setup() {
   const floatingAPI = window.documentPictureInPicture;
   const outlet = panel.querySelector("[data-tv-outlet]");
   const status = panel.querySelector("[data-tv-status]");
-  const sources = Array.from(panel.querySelectorAll("[data-tv-id], [data-tv-audio], [data-tv-official-frame]"));
-  const camaraFeed = "https://www2.camara.leg.br/camaranoticias/tv/embedAoVivo.html";
+  const sources = Array.from(panel.querySelectorAll("[data-tv-id], [data-tv-audio]"));
   const loadingLimit = 14000;
   const pendingAPI = new WeakMap();
   let floatingWindow;
@@ -20,14 +19,7 @@ function setup() {
   let opening = false;
   let player;
   let nativeAudio;
-  let officialFrame;
   radio?.addEventListener("playing", () => {
-    if (officialFrame) {
-      stop();
-      for (const button of sources) button.setAttribute("aria-pressed", "false");
-      report("Rádio Brava em reprodução. Escolha uma transmissão para voltar à TV.");
-      return;
-    }
     player?.pauseVideo?.();
     nativeAudio?.pause();
   });
@@ -78,7 +70,6 @@ function setup() {
       nativeAudio.load();
       nativeAudio = undefined;
     }
-    officialFrame = undefined;
     outlet.replaceChildren();
     floatingWindow?.outlet.replaceChildren();
   }
@@ -88,7 +79,7 @@ function setup() {
     stop();
     const turn = generation;
     const [source, ...remaining] = order;
-    if ((source?.dataset.tvAudio || source?.dataset.tvOfficialFrame) && floatingWindow) dismissFloating();
+    if (source?.dataset.tvAudio && floatingWindow) dismissFloating();
     if (floating) floating.disabled = !source?.dataset.tvId || opening;
     const activeHost = floatingWindow?.host || window;
     const activeOutlet = floatingWindow?.outlet || outlet;
@@ -137,20 +128,6 @@ function setup() {
           report(`${name}: toque em Play para iniciar o áudio.`);
         } else advance();
       }
-      return;
-    }
-    if (source.dataset.tvOfficialFrame) {
-      if (source.dataset.tvOfficialFrame !== camaraFeed) { advance(); return; }
-      radio?.pause();
-      const frame = document.createElement("iframe");
-      frame.title = name;
-      frame.src = camaraFeed;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      frame.allowFullscreen = true;
-      frame.addEventListener("error", advance);
-      officialFrame = frame;
-      outlet.append(frame);
-      report(`${name}: use o Play do player oficial. A programação é da emissora.`);
       return;
     }
     if (!/^[A-Za-z0-9_-]{11}$/.test(source.dataset.tvId || "")) { advance(); return; }

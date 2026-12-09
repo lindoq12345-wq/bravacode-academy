@@ -2,7 +2,7 @@
 
 ## Prioridade editorial
 
-- [x] Retirar os sinais não funcionais da CazéTV, oferecer alternativa oficial da partida e separar canais de notícias e de esportes na capa e nos dois Radares.
+- [x] Manter a Brava TV no player salvo, sem redirecionar para o YouTube nem relistar sinais indisponíveis.
 
 - [x] Agrupar os sinais oficiais de áudio ao vivo da Bandeirantes Goiânia e Sagres 730, sem vídeos gravados.
 
