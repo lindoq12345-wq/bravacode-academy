@@ -180,3 +180,45 @@
 :root[data-theme="dark"] .portal-front [data-topic="economia"],:root[data-theme="dark"] .portal-front [data-news-topic="economia"]{--topic:#ffda9d;--topic-bg:#483823}
 :root[data-theme="dark"] .portal-front [data-topic="esportes"],:root[data-theme="dark"] .portal-front [data-news-topic="esportes"]{--topic:#acebb9;--topic-bg:#203d2c}
 .portal-front .portal-breaking{display:inline-block;width:fit-content;margin-inline-end:.5rem;padding:.22rem .5rem;border-radius:.3rem;background:#7b2034;color:#fff1f3;font-size:.75rem}
+
+/* Esteira editorial: o gesto horizontal não captura a rolagem da página. */
+.portal-front .portal-hero[data-cover-reel] {
+  --reel-color: #9865e1;
+  background: radial-gradient(ellipse at 100% 3%, color-mix(in srgb, var(--reel-color) 20%, transparent), transparent 73%), var(--surface);
+  border-color: color-mix(in srgb, var(--reel-color) 44%, var(--line));
+  touch-action: pan-y pinch-zoom;
+}
+.portal-front .portal-hero[data-scene="brasil"] { --reel-color: #13aa91; }
+.portal-front .portal-hero[data-scene="esportes"] { --reel-color: #df9260; }
+.portal-front .portal-hero[data-scene="tecnologia"] { --reel-color: #9166e9; }
+.portal-front .portal-hero[data-cover-reel] .portal-hero-copy { min-height: 0; }
+.portal-front .portal-hero[data-cover-reel] h2 { display: block; overflow: visible; }
+.portal-reel-summary { max-width: 52ch; color: var(--text); margin: .65rem 0 0; font-size: .88rem; line-height: 1.45; }
+.portal-reel-controls {
+  padding: .45rem clamp(.85rem, 2.7vw, 1.8rem) .8rem;
+  border-block-start: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 89%, var(--reel-color));
+}
+.portal-reel-scenes { display: flex; flex-wrap: wrap; gap: .35rem; }
+.portal-reel-scenes .portal-reel-tab {
+  min-height: 44px; min-width: 44px; padding: .35rem .65rem;
+  border: 1px solid var(--line); border-radius: .6rem;
+  background: var(--surface); color: var(--text); font: inherit;
+  font-weight: 750; font-size: .75rem; cursor: pointer;
+}
+.portal-reel-scenes .portal-reel-tab[aria-pressed="true"] {
+  border-color: var(--reel-color);
+  box-shadow: inset 0 -3px var(--reel-color);
+}
+.portal-reel-scenes .portal-reel-tab:focus-visible { outline-offset: 2px; }
+.portal-reel-hint { margin: .42rem 0 0; color: var(--muted); font-size: .72rem; }
+@media (hover: hover) and (pointer: fine) {
+  .portal-reel-hint { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portal-reel-enter { animation: portal-scene-reveal .28s ease-out both; }
+  @keyframes portal-scene-reveal {
+    from { opacity: .7; transform: translateX(.45rem); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}

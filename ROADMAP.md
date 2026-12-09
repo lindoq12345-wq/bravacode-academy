@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Esteira na capa inicial com Tecnologia, Brasil e Esportes, respeitando movimento reduzido.
+
 - [x] Gerar automaticamente a prévia de compartilhamento de cada matéria com sua manchete e resumo.
 
 - Preservar contraste nos dois Radares e manter a imagem de radar funcional sem depender de serviços externos.

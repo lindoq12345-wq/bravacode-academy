@@ -77,6 +77,106 @@ function story(item, lead = false) {
   container.append(copy);
   return container;
 }
+const scenes = [
+  ['tecnologia', 'Tecnologia', item => ['ia', 'tech'].includes(item.category)],
+  ['brasil', 'Brasil', item => item.region === 'brasil' && item.category !== 'esportes'],
+  ['esportes', 'Esportes', item => item.category === 'esportes'],
+];
+function coverStories(items, lead) {
+  // Keep the editorial lead first. If it already represents a scene, reuse it there.
+  const leadScene = scenes.find(([, , includes]) => includes(lead));
+  const result = [{ id: leadScene?.[0] || 'agora', label: leadScene?.[1] || 'Agora', item: lead }];
+  const used = new Set([lead.id]);
+  for (const [id, label, includes] of scenes) {
+    if (id === leadScene?.[0]) continue;
+    const matches = items.filter(item => !used.has(item.id) && includes(item));
+    const item = matches.find(item => item.lang === 'pt-BR') || matches[0];
+    if (item) {
+      result.push({ id, label, item });
+      used.add(item.id);
+    }
+  }
+  return result;
+}
+function coverReel(items, lead) {
+  const slides = coverStories(items, lead);
+  const card = story(lead, true);
+  if (slides.length < 2) return card;
+  card.dataset.coverReel = '';
+  card.setAttribute('aria-label', 'Manchetes em destaque');
+  const controls = el('div', 'portal-reel-controls');
+  const menu = el('div', 'portal-reel-scenes');
+  menu.setAttribute('role', 'group');
+  menu.setAttribute('aria-label', 'Escolher tema em destaque');
+  const announcer = el('span', 'sr-only');
+  announcer.setAttribute('role', 'status');
+  const buttons = slides.map(scene => {
+    const button = el('button', 'portal-reel-tab', scene.label);
+    button.type = 'button';
+    menu.append(button);
+    return button;
+  });
+  const hint = el('p', 'portal-reel-hint', 'Deslize ou escolha um tema');
+  controls.append(menu, hint, announcer);
+  card.append(controls);
+  let current = 0;
+  function apply(index, announce = true) {
+    current = (index + slides.length) % slides.length;
+    const slide = slides[current];
+    const old = card.querySelector('.portal-hero-copy');
+    const copy = story(slide.item, true).querySelector('.portal-hero-copy');
+    const summary = typeof slide.item.dek === 'string' ? slide.item.dek.trim() : '';
+    if (summary) {
+      const words = summary.length > 210 ? summary.slice(0, 208).replace(/\s+\S*$/u, '') + '…' : summary;
+      const note = el('p', 'portal-reel-summary', words);
+      note.lang = slide.item.lang;
+      copy.insertBefore(note, copy.querySelector('.portal-meta'));
+    }
+    old.replaceWith(copy);
+    card.dataset.scene = slide.id;
+    card.dataset.topic = slide.item.category;
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
+    if (announce) {
+      copy.classList.add('portal-reel-enter');
+      announcer.textContent = slide.label + ': ' + slide.item.title;
+    }
+  }
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    if (index !== current) apply(index);
+  }));
+  menu.addEventListener('keydown', event => {
+    if (!buttons.includes(event.target) || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    const index = buttons.indexOf(event.target);
+    apply(event.key === 'Home' ? 0 : event.key === 'End' ? slides.length - 1 : index + (event.key === 'ArrowRight' ? 1 : -1));
+    buttons[current].focus();
+  });
+  let start = null;
+  let suppress = false;
+  card.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'touch' && event.isPrimary && !event.target.closest('.portal-reel-controls')) {
+      start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    }
+  });
+  card.addEventListener('pointercancel', () => { start = null; });
+  card.addEventListener('pointerup', event => {
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    start = null;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    suppress = true;
+    if (card.contains(document.activeElement) && !menu.contains(document.activeElement)) {
+      buttons[current].focus({ preventScroll: true });
+    }
+    apply(current + (dx < 0 ? 1 : -1));
+    window.setTimeout(() => { suppress = false; }, 350);
+  });
+  card.addEventListener('click', event => {
+    if (suppress && event.detail && event.target.closest('a')) event.preventDefault();
+  }, { capture: true });
+  apply(0, false);
+  return card;
+}
 function fetchFront() {
   if (snapshot && Date.now() - snapshot.received < 120000) return Promise.resolve(snapshot);
   if (request) return request;
@@ -119,7 +219,7 @@ export function bindFront(root) {
       if (another) rest[3] = another;
     }
     const stage = el('div', 'portal-stage');
-    stage.append(story(lead, true));
+    stage.append(active === 'all' ? coverReel(items, lead) : story(lead, true));
     if (rest.length) {
       const latest = el('section', 'portal-latest');
       latest.setAttribute('aria-labelledby','portal-latest-heading');
