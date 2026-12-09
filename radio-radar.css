@@ -63,12 +63,11 @@
 }
 .radio-radar .radio-mini button:hover:not(:disabled) { background: rgb(8 14 27 / .5); }
 .radio-radar .radio-mini button:disabled { cursor: not-allowed; opacity: .55; }
-/* Microfone na frente: maior que os outros, gradiente quente, pulsa ouvindo.
-   Ele ultrapassa a barra para cima e para baixo (margem negativa), então a
-   barra continua compacta (<= 54px de altura, <= 290px de largura, como o
-   teste do player exige) e o microfone mesmo assim domina o visual. */
+/* Microfone na frente, mas micro: menor que os outros botões, sem estourar
+   a barra (a altura dela fica só nos botões de 2,5 rem + padding = 52,8 px,
+   dentro do limite de 54 px que o teste exige). */
 .radio-radar .radio-mini button.radio-mic {
-  width: 3.4rem; height: 3.4rem; min-height: 3.4rem; margin: -.5rem 0; font-size: 1.5rem;
+  width: 2rem; height: 2rem; min-height: 2rem; font-size: 1rem;
   background: linear-gradient(135deg, #f59e0b, #ef4444 55%, #db2777);
   box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 .25rem .75rem rgb(0 0 0 / .3);
 }
