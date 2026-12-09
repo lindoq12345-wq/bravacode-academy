@@ -65,3 +65,114 @@
   .revista-header[data-nav-ready] > #revista-tema { min-inline-size:44px;padding-inline:.55rem;justify-content:center; }
   .revista-header[data-nav-ready] #revista-tema-label { position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden; }
 }
+
+/* A navegação usa o mesmo brilho, bordas e temas da esteira da capa. */
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) {
+  --menu-panel: var(--surface, #fff);
+  --menu-text: var(--text, #23192f);
+  --menu-line: var(--line, #dacbe5);
+  --menu-lilac: #9166e9;
+  --menu-mint: #13aa91;
+  --menu-coral: #e26991;
+  --menu-peach: #df9260;
+  --menu-focus: #5936a5;
+  background:
+    radial-gradient(ellipse at 84% -85%, color-mix(in srgb,var(--menu-lilac) 24%,transparent),transparent 76%),
+    var(--menu-panel);
+  border-block-end: 1px solid transparent;
+  border-image: linear-gradient(90deg,var(--menu-coral),var(--menu-lilac),var(--menu-mint)) 1;
+}
+:root[data-theme="dark"] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) {
+  --menu-focus:#dfcdff;
+}
+:root[data-theme] .sports-header {
+  --menu-panel: var(--sports-panel, #fff);
+  --menu-text: var(--sports-text, #14283a);
+  --menu-line: var(--sports-line, #dce0eb);
+}
+:is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) {
+  --menu-active: var(--menu-lilac);
+}
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
+  :is(nav a[href],.radar-menu-extra>summary,button,select,.radar-language,.profile-menu>summary):not(.radar-whatsapp,[hidden]),
+:root[data-theme] .study-header>a:not(.brand) {
+  min-block-size:44px;
+  border:1px solid color-mix(in srgb,var(--menu-active) 52%,var(--menu-line));
+  border-radius:.65rem;
+  color:var(--menu-text);
+  background-color:color-mix(in srgb,var(--menu-panel) 93%,var(--menu-active));
+}
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href]:not(.radar-whatsapp),
+:root[data-theme] .study-header>a:not(.brand) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap:.35rem;
+  padding:.3rem .67rem;
+  font-weight:720;
+  font-size:.8rem;
+  line-height:1.18;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href*="noticias.html"]:not([href*="#radio-brava"]) { --menu-active:var(--menu-coral); }
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href*="radar-esporte.html"] { --menu-active:var(--menu-peach); }
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) a:is([href$="#cursos"],[href$="#radio-brava"],[href$="estudar.html"]) { --menu-active:var(--menu-mint); }
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href$="#apoio"] { --menu-active:var(--menu-peach); }
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
+  :is(nav a[href],.radar-menu-extra>summary,button,.profile-menu>summary):not(.radar-whatsapp):hover,
+:root[data-theme] .study-header>a:not(.brand):hover {
+  border-color:var(--menu-active);
+  background-color:color-mix(in srgb,var(--menu-panel) 84%,var(--menu-active));
+}
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header)
+  :is(nav a[aria-current="page"],nav a[aria-current="location"],button[aria-expanded="true"],.radar-menu-extra[open]>summary) {
+  border-color:var(--menu-active);
+  box-shadow:inset 0 -3px var(--menu-active);
+}
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
+  :is(a[href],button,select,summary):focus-visible {
+  outline:2px solid var(--menu-focus);
+  outline-offset:2px;
+}
+:root[data-theme] :is(.academy-header,.revista-header) :is(.nav-panel,.radar-nav-panel) nav,
+:root[data-theme] .revista-header .radar-menu-extra-panel,
+:root[data-theme] .academy-header .profile-popover {
+  --menu-glow:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--menu-lilac) 13%,transparent),transparent 72%);
+}
+:root[data-theme] .revista-header .radar-menu-extra-panel,
+:root[data-theme] .academy-header .profile-popover {
+  background:var(--menu-glow),var(--menu-panel);
+}
+:root[data-theme] .revista-header .radar-header-tools #revista-idioma {
+  /* A lista nativa continua sobreposta ao controle, sem receber borda própria. */
+  border:0;
+  background:transparent;
+}
+@media(max-width:72rem) {
+  :root[data-theme] :is(.academy-header,.revista-header)[data-nav-ready] #primary-nav:not([hidden]) {
+    border:1px solid var(--menu-line);
+    border-radius:.85rem;
+    background:var(--menu-glow),var(--menu-panel);
+  }
+}
+@media(max-width:420px) {
+  :root[data-theme] .sports-header nav { gap:.35rem; }
+  :root[data-theme] .sports-header nav a:not(.radar-whatsapp) { padding-inline:.5rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
+    :is(nav a[href],button,.radar-menu-extra>summary):not(.radar-whatsapp) {
+    transition:background-color .18s ease,border-color .18s ease;
+  }
+  @media(max-width:72rem) {
+    :root[data-theme] :is(.academy-header,.revista-header)[data-nav-ready] #primary-nav:not([hidden]):not(:focus-within) {
+      animation:menu-capa-enter .2s ease-out both;
+    }
+  }
+  @keyframes menu-capa-enter {
+    from {opacity:.84;}
+    to {opacity:1;}
+  }
+}

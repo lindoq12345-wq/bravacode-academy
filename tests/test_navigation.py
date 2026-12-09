@@ -1306,6 +1306,48 @@ class NavigationTest(unittest.TestCase):
         expect(reel).to_have_count(0)
         expect(page.locator(".portal-hero h2")).to_have_text("Jogo de hoje")
 
+    def test_cover_navigation_is_shared_and_keeps_tablet_and_mobile_access(self):
+        story = self.page.request.get(self.url + "api/noticias").json()["items"][0]
+        routes = (
+            ("", ".academy-header", "#nav-toggle", ".brava-nav a[href='#cursos']"),
+            ("noticias.html", ".revista-header", "#nav-toggle", ".brava-nav a[href='./noticias.html']"),
+            ("noticia-" + story["id"] + ".html", ".revista-header", "#nav-toggle", ".brava-nav a[href='./noticias.html']"),
+            ("radar-esporte.html", ".sports-header", None, "nav a[href='./radar-esporte.html']"),
+            ("estudar.html", ".study-header", None, "a[href='./#cursos']"),
+            ("ingles-entrevistas.html", ".carreira-header", None, "nav a[href='./ingles-entrevistas.html']"),
+            ("vagas-tech.html", ".carreira-header", None, "nav a[href='./vagas-tech.html']"),
+            ("verificar.html", ".carreira-header", None, "nav a[href='./#cursos']"),
+        )
+        for width, theme in ((320, "light"), (390, "dark"), (1159, "light"), (1440, "dark")):
+            context = self.browser.new_context(viewport={"width": width, "height": 900},
+                                               color_scheme=theme, reduced_motion="reduce",
+                                               service_workers="block")
+            self.addCleanup(context.close)
+            context.add_init_script(f'localStorage.setItem("bravacode.theme", JSON.stringify("{theme}"))')
+            page = context.new_page()
+            for route, region, toggle, selector in routes:
+                with self.subTest(route=route, width=width, theme=theme):
+                    response = page.goto(self.url + route, wait_until="domcontentloaded")
+                    self.assertTrue(response.ok)
+                    header = page.locator(region)
+                    expect(page.locator('link[href="./brava-nav.css?v=capa2"]')).to_have_count(1)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    expect(header).to_have_css("border-image-source",
+                                              "linear-gradient(90deg, rgb(226, 105, 145), rgb(145, 102, 233), rgb(19, 170, 145))")
+                    trigger = header.locator(toggle) if toggle and width < 1152 else None
+                    if trigger:
+                        trigger.click()
+                    link = header.locator(selector)
+                    expect(link).to_be_visible()
+                    self.assertGreaterEqual(link.bounding_box()["height"], 44)
+                    link.focus()
+                    expect(link).to_be_focused()
+                    if trigger:
+                        link.press("Escape")
+                        expect(trigger).to_be_focused()
+                        expect(trigger).to_have_attribute("aria-expanded", "false")
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+
     def test_video_palette_is_shared_and_readable_across_the_academy(self):
         routes = ("", "#cursos", "#python-01", "noticias.html", "estudar.html",
                   "ingles-entrevistas.html", "vagas-tech.html", "verificar.html")
