@@ -1348,6 +1348,64 @@ class NavigationTest(unittest.TestCase):
                         expect(trigger).to_have_attribute("aria-expanded", "false")
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_press_feedback_preserves_native_actions_and_reduced_motion(self):
+        for motion in ("no-preference", "reduce"):
+            with self.subTest(motion=motion):
+                context = self.browser.new_context(viewport={"width": 390, "height": 844},
+                                                   reduced_motion=motion, service_workers="block")
+                self.addCleanup(context.close)
+                page = context.new_page()
+                page.goto(self.url)
+                expect(page.locator('link[href="./brava-press.css?v=1"]')).to_have_count(1)
+                trigger = page.locator("#nav-toggle")
+                box = trigger.bounding_box()
+                page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                page.mouse.down()
+                expect(trigger).to_have_css("filter", "brightness(0.84) saturate(1.14)")
+                expect(trigger).to_have_css("scale", "0.975" if motion == "no-preference" else "none")
+                page.mouse.up()
+                expect(trigger).to_have_css("filter", "none")
+                expect(trigger).to_have_attribute("aria-expanded", "true")
+                trigger.focus()
+                page.keyboard.down("Space")
+                expect(trigger).to_have_css("filter", "brightness(0.84) saturate(1.14)")
+                page.keyboard.up("Space")
+                expect(trigger).to_have_attribute("aria-expanded", "false")
+                link = page.locator(".portal-ctas a").first
+                link.scroll_into_view_if_needed()
+                box = link.bounding_box()
+                page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
+                page.mouse.down()
+                expect(link).to_have_css("filter", "brightness(0.84) saturate(1.14)")
+                page.mouse.up()
+                expect(page).to_have_url(self.url + "noticias.html")
+
+    def test_touch_press_feedback_clears_on_scroll_and_retains_menu_click(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844},
+                                           has_touch=True, is_mobile=True, service_workers="block")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.goto(self.url)
+        trigger = page.locator("#nav-toggle")
+        expect(trigger).to_be_visible()
+        box = trigger.bounding_box()
+        point = {"x": box["x"] + box["width"] / 2, "y": box["y"] + box["height"] / 2}
+        cdp = context.new_cdp_session(page)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+        expect(trigger).to_have_attribute("data-press-touch", "")
+        expect(trigger).to_have_css("scale", "0.975")
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(trigger).to_have_attribute("aria-expanded", "true")
+        expect(trigger).not_to_have_attribute("data-press-touch", "")
+
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [point]})
+        expect(trigger).to_have_attribute("data-press-touch", "")
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove",
+                                            "touchPoints": [{"x": point["x"], "y": point["y"] + 70}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchCancel", "touchPoints": []})
+        expect(trigger).not_to_have_attribute("data-press-touch", "")
+        expect(trigger).to_have_attribute("aria-expanded", "true")
+
     def test_video_palette_is_shared_and_readable_across_the_academy(self):
         routes = ("", "#cursos", "#python-01", "noticias.html", "estudar.html",
                   "ingles-entrevistas.html", "vagas-tech.html", "verificar.html")
