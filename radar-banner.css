@@ -1,11 +1,11 @@
 /* Ilustração decorativa: não representa localização ou dados ao vivo. */
 .radar-display {
-  --radar-grid: rgb(111 242 185 / .12);
-  --radar-ring: rgb(137 255 202 / .57);
-  --radar-glow: rgb(55 250 154 / .34);
-  --radar-point: #baffdc;
-  --radar-bg: #05231d;
-  --radar-edge: #051713;
+  --radar-grid: rgb(137 173 224 / .12);
+  --radar-ring: rgb(156 190 235 / .52);
+  --radar-glow: rgb(104 147 210 / .32);
+  --radar-point: #c5d9f6;
+  --radar-bg: #14253e;
+  --radar-edge: #0b1528;
   position: relative;
   display: grid;
   place-items: center;
@@ -17,12 +17,12 @@
     radial-gradient(ellipse at 50% 50%, var(--radar-bg), var(--radar-edge));
 }
 :root[data-theme="light"] .radar-display {
-  --radar-grid: rgb(0 94 65 / .13);
-  --radar-ring: rgb(0 89 58 / .54);
-  --radar-glow: rgb(0 140 84 / .42);
-  --radar-point: #086943;
-  --radar-bg: #e5fff1;
-  --radar-edge: #b7e5d2;
+  --radar-grid: rgb(42 79 133 / .13);
+  --radar-ring: rgb(51 88 140 / .45);
+  --radar-glow: rgb(74 123 190 / .37);
+  --radar-point: #345986;
+  --radar-bg: #f0f5fc;
+  --radar-edge: #d1dff1;
 }
 .radar-dial {
   position: relative;

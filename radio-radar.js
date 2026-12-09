@@ -10,6 +10,10 @@ if (root) {
   const voice = root.querySelector("[data-voice]");
   const auto = root.querySelector("[data-auto]");
   const next = root.querySelector("[data-next]");
+  const miniPlay = root.querySelector("[data-mini-play]");
+  const expand = root.querySelector("[data-expand]");
+  const panel = root.querySelector("#radio-brava-options");
+  let loadingStream = false;
   const more = root.querySelector("[data-more]");
   const country = form.elements.countrycode;
   const storageKey = "bravacode-radar-radio-auto";
@@ -18,6 +22,11 @@ if (root) {
   let recognizer, pending, playback = 0, attempted = new Set();
 
   const say = message => { status.textContent = message; };
+  function updateTransport() {
+    const playing = !audio.paused || loadingStream;
+    miniPlay.setAttribute("aria-label", playing ? "Pausar Rádio Brava" : "Tocar Rádio Brava");
+    miniPlay.firstElementChild.textContent = playing ? "❚❚" : "▸";
+  }
   function setAuto(enabled) {
     auto.setAttribute("aria-pressed", String(enabled));
     auto.textContent = enabled ? "Auto: ligado" : "Tocar automático";
@@ -46,13 +55,17 @@ if (root) {
     active = index;
     now.textContent = station.name;
     audio.src = station.url;
+    loadingStream = true;
+    updateTransport();
     show();
     say("Conectando à estação…");
     try { await audio.play(); }
     catch (error) {
       if (token !== playback || error.name === "AbortError") return;
-      if (error.name === "NotAllowedError") say("Toque no botão de reprodução do player para iniciar o áudio.");
+      if (error.name === "NotAllowedError") say("Toque em Play de novo para iniciar o áudio.");
       else if (!audio.error) say("Não foi possível iniciar esta estação. Experimente a próxima.");
+    } finally {
+      if (token === playback) { loadingStream = false; updateTransport(); }
     }
   }
   function step(failed = false) {
@@ -90,7 +103,7 @@ if (root) {
       say(stations.length ? stations.length + " estação(ões) encontradas." : "Nenhuma estação encontrada. Tente outro nome, país ou gênero.");
       if (!append && stations.length && (start || autoEnabled())) { attempted.clear(); await play(0); }
     } catch (error) { if (error.name !== "AbortError") say("O catálogo está indisponível agora. Tente novamente."); }
-    finally { if (pending === own) more.disabled = false; }
+    finally { if (pending === own) { pending = undefined; more.disabled = false; } }
   }
 
   form.addEventListener("submit",event=>{
@@ -99,13 +112,16 @@ if (root) {
   });
   next.addEventListener("click",()=>step());
   more.addEventListener("click",()=>void search(filters,{append:true}));
-  audio.addEventListener("playing",()=>say("No ar: " + now.textContent));
-  audio.addEventListener("pause",()=>{ if (audio.getAttribute("src") && !audio.error) say("Reprodução pausada."); });
+  audio.addEventListener("playing",()=>{ loadingStream = false; updateTransport(); say("No ar: " + now.textContent); });
+  audio.addEventListener("play",updateTransport);
+  audio.addEventListener("pause",()=>{ loadingStream = false; updateTransport(); if (audio.getAttribute("src") && !audio.error) say("Reprodução pausada."); });
   audio.addEventListener("error",()=>{
+    loadingStream = false;
+    updateTransport();
     if (autoEnabled()) step(true);
     else say("Esta estação está sem sinal. Tente outra ou use Próxima rádio.");
   });
-  audio.addEventListener("ended",()=>{ if (autoEnabled()) step(true); });
+  audio.addEventListener("ended",()=>{ updateTransport(); if (autoEnabled()) step(true); });
   auto.addEventListener("click",()=>{
     const enabled = !autoEnabled();
     setAuto(enabled);
@@ -151,17 +167,37 @@ if (root) {
     } catch { /* station search remains available */ }
   }
 
-  function init() {
-    if (root.dataset.radioReady) return;
-    root.dataset.radioReady = "true";
-    let saved=false;
-    try { saved = localStorage.getItem(storageKey) === "on"; } catch { /* optional */ }
-    setAuto(saved);
-    void loadCountries();
-    void search({});
+  let saved=false;
+  try { saved = localStorage.getItem(storageKey) === "on"; } catch { /* optional */ }
+  setAuto(saved);
+
+  function showOptions(open) {
+    panel.hidden = !open;
+    expand.setAttribute("aria-expanded",String(open));
+    if (open && !root.dataset.radioReady) {
+      root.dataset.radioReady = "true";
+      void loadCountries();
+      if (!stations.length && !pending) void search({});
+    }
   }
-  root.addEventListener("toggle",()=>{ if (root.open) init(); });
-  function onHash() { if (window.location.hash === "#radio-brava") { root.open=true; init(); } }
+  expand.disabled = false;
+  expand.addEventListener("click",()=>showOptions(panel.hidden));
+  root.addEventListener("keydown",event=>{
+    if (event.key === "Escape" && !panel.hidden) { showOptions(false); expand.focus(); }
+  });
+  miniPlay.disabled = false;
+  miniPlay.addEventListener("click",()=>{
+    if (!audio.paused || loadingStream) { audio.pause(); loadingStream=false; updateTransport(); return; }
+    if (audio.getAttribute("src") && !audio.error) {
+      void audio.play().catch(()=>say("Use o controle de reprodução nas opções da rádio."));
+    } else if (stations.length) {
+      attempted.clear();
+      void play(Math.max(active,0));
+    } else if (!pending) {
+      void search({}, {start:true});
+    }
+  });
+  function onHash() { if (window.location.hash === "#radio-brava") { showOptions(true); } }
   window.addEventListener("hashchange",onHash);
   window.addEventListener("pagehide",()=>{ recognizer?.abort(); pending?.abort(); audio.pause(); });
   onHash();
