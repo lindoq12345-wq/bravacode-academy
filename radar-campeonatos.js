@@ -1,6 +1,10 @@
-import { championships, standings } from "./radar-campeonatos-dados.js?v=1";
-import { clubQuery, confirmsClub, safeClub, standingsGroups } from "./radar-tabelas-data.js?v=1";
-import { addAgendaClub, request } from "./radar-placar.js?v=2";
+import { championships, standings } from "./radar-campeonatos-dados.js?v=times1";
+import { clubQuery, confirmsClub, safeClub, standingsGroups } from "./radar-tabelas-data.js?v=times1";
+import { addAgendaClub, request } from "./radar-placar.js?v=times1";
+
+import { matchTeams, teamLabel } from "./radar-escudos.js?v=1";
+
+import { setChampionLogos } from "./radar-champions.js?v=1";
 
 const byId = id => document.getElementById(id);
 const tourney = byId("sports-competition");
@@ -53,7 +57,7 @@ function renderGroup(group, index, total) {
   const table=el("table","","sports-points-table");
   table.append(el("caption",group.name || (total>1 ? "Fase ou grupo "+(index+1) : "Classificação por pontos")));
   const head=el("thead"), hr=el("tr");
-  const cols=[["#","Posição"],["Clube","Clube"],["Pts","Pontos"],["J","Jogos"],["V","Vitórias"],["E","Empates"],["D","Derrotas"],["SG","Saldo de gols"]];
+  const cols=[["#","Posição"],["Clube","Clube"],["Pts","Pontos"],["J","Jogos"],["V","Vitórias"],["E","Empates"],["D","Derrotas"],["GP","Gols feitos"],["GC","Gols sofridos"],["SG","Saldo de gols"],["Forma","Últimos jogos conforme a fonte"]];
   for (const [short,long] of cols) {
     const th=el("th",short); th.scope="col"; th.title=long; hr.append(th);
   }
@@ -67,7 +71,8 @@ function renderGroup(group, index, total) {
     const team=el("th"); team.scope="row";
     if (row.slug) {
       addAgendaClub(row.slug,row.team);
-      const b=el("button",row.team,"sports-club-link");
+      const b=el("button","","sports-club-link");
+      b.append(teamLabel(row.team,row.logo));
       b.type="button";
       b.setAttribute("aria-label","Ver agenda: "+row.team);
       b.addEventListener("click",()=>{
@@ -75,12 +80,23 @@ function renderGroup(group, index, total) {
         byId("sports-agenda-title").focus();
       });
       team.append(b);
-    } else team.textContent=row.team;
+    } else team.append(teamLabel(row.team,row.logo));
     if (row.label) team.append(el("span",row.label,"sports-zone-label"));
     tr.append(team);
-    for (const [i,n] of [row.pts,row.played,row.wins,row.draws,row.losses,row.difference].entries()) {
+    for (const [i,n] of [row.pts,row.played,row.wins,row.draws,row.losses,row.goalsFor,row.goalsAgainst,row.difference].entries()) {
       tr.append(el("td",n===null?"–":String(n),i===0?"sports-points":""));
     }
+    const form=el("td",row.form ? "" : "–");
+    if(row.form) {
+      const formRow=el("span","","sports-form");
+      const states={W:["V","Vitória"],D:["E","Empate"],L:["D","Derrota"]};
+      for(const state of row.form) {
+        const pill=el("span",states[state][0]); pill.title=states[state][1]; pill.dataset.result=state;
+        formRow.append(pill);
+      }
+      form.append(formRow);
+    }
+    tr.append(form);
     body.append(tr);
   }
   table.append(body); block.append(table);
@@ -144,6 +160,29 @@ async function setTable(refresh = false) {
   }
 }
 
+const ucl="uefa-champions-league";
+const uclPanel=byId("champions");
+uclPanel?.querySelector(".sports-ucl-widget")?.addEventListener("toggle",event=>{
+  const details=event.currentTarget;
+  if(details.open && !details.querySelector("iframe").hasAttribute("src")) {
+    details.querySelector("iframe").src=widgetUrl("EurocupsUEFAChampionsLeague");
+  }
+});
+byId("sports-ucl-standings")?.addEventListener("click",()=>{
+  tableSelect.value=ucl;
+  void setTable();
+});
+if(uclPanel && "IntersectionObserver" in window) {
+  const observer=new IntersectionObserver(entries=>{
+    if (!entries.some(entry=>entry.isIntersecting)) return;
+    observer.disconnect();
+    void request("standings",{slug:ucl}).then(data=>{
+      if(data.competition_slug===ucl) setChampionLogos(data);
+    }).catch(()=>{/* As siglas não dependem da fonte de imagens. */});
+  },{rootMargin:"150px"});
+  observer.observe(uclPanel);
+}
+
 for (const [group, rows] of Object.entries(championships)) {
   const a=el("optgroup"), b=el("optgroup"); a.label=group; b.label=group;
   for (const [id,label] of rows) {
@@ -191,6 +230,10 @@ byId("sports-club-search").addEventListener("submit",async event=>{
 const goianaoClub = byId("sports-goianao-club");
 const goianaoList = byId("sports-goianao-games");
 const goianaoFilter = byId("sports-goianao-filter");
+for(const match of document.querySelectorAll("#goianao .sports-game-list strong, #mundial .sports-game-list strong")) {
+  const teams = match.textContent.split(" × ");
+  if(teams.length === 2) match.replaceChildren(matchTeams(...teams));
+}
 const goianaoStandings = byId("sports-goianao-standings");
 if (goianaoClub && goianaoList && goianaoFilter && goianaoStandings) {
   const games = [...goianaoList.children];
@@ -210,5 +253,14 @@ if (goianaoClub && goianaoList && goianaoFilter && goianaoStandings) {
   goianaoStandings.addEventListener("click", () => {
     tableSelect.value = "brazilian-campeonato-goiano";
     void setTable();
+  });
+}
+
+for (const button of document.querySelectorAll("[data-sports-club-shortcut]")) {
+  button.replaceChildren(teamLabel(button.textContent));
+  button.addEventListener("click",()=>{
+    if (!goianaoClub) return;
+    goianaoClub.value=button.dataset.sportsClubShortcut;
+    goianaoClub.dispatchEvent(new Event("change"));
   });
 }

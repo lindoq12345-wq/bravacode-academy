@@ -456,6 +456,10 @@ class NavigationTest(unittest.TestCase):
                         url="/football/match/palmeiras-vs-santos/l5ergphkoxvxr8k/")
         old = dict(upcoming, away="Jogo antigo", time=(now - timedelta(days=1)).isoformat(),
                    url="/football/match/old/a1b2c3d4e5/")
+        finished = dict(live, status="finished", away="Time visitante", time=(now-timedelta(days=2)).isoformat(),
+                        home_logo="https://img.thesports.com/football/team/5d83fbd4a22c445080c53e8ab832a889.png",
+                        url="/football/match/gremio-vs-time-visitante/a1b2c3d4e6/")
+        self.context.route("https://img.thesports.com/**", lambda route: route.fulfill(status=404))
         live_stale = dict(live, away="Jogo desatualizado", time=(now-timedelta(days=1)).isoformat(),
                           url="/football/match/stale/b1c2d3e4f5/")
 
@@ -471,7 +475,7 @@ class NavigationTest(unittest.TestCase):
                 if slug == "gremio-rs":
                     route.fulfill(status=503, headers=headers)
                 else:
-                    route.fulfill(headers=headers, json={"team": {"slug": slug}, "matches": [old, upcoming]})
+                    route.fulfill(headers=headers, json={"team": {"slug": slug}, "matches": [old, upcoming, finished]})
             else:
                 match_id = parse_qs(url.query)["id"][0]
                 data = upcoming if match_id == "l5ergphkoxvxr8k" else live
@@ -490,11 +494,17 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#sports-live-matches")).not_to_contain_text("Jogo desatualizado")
         expect(self.page.locator("#sports-event-list li").first).to_contain_text("67′")
         expect(self.page.locator("#sports-event-list li").first).to_contain_text("Gol · Jogador A")
-        expect(self.page.locator("#sports-agenda-matches")).to_contain_text("Palmeiras × Santos")
+        expect(self.page.get_by_role("button",name="Ver detalhes: Palmeiras × Santos")).to_be_visible()
         expect(self.page.locator("#sports-agenda-matches")).not_to_contain_text("Jogo antigo")
         self.page.get_by_role("button",name="Ver detalhes: Palmeiras × Santos").press("Enter")
         expect(self.page.locator("#sports-event-title")).to_be_focused()
         expect(self.page.locator("#sports-event-info")).to_have_text("A partida ainda não começou.")
+        self.page.locator("#agenda").get_by_role("button",name="Encerrados",exact=True).click()
+        expect(self.page.get_by_role("button",name="Ver detalhes: Grêmio × Time visitante")).to_be_visible()
+        expect(self.page.locator("#sports-agenda-matches .sports-match-separator")).to_have_text("1 × 2")
+        expect(self.page.locator("#sports-agenda-matches .sports-team-mark").first).to_be_visible()
+        self.page.locator("#agenda").get_by_role("button",name="Próximos",exact=True).click()
+        expect(self.page.get_by_role("button",name="Ver detalhes: Palmeiras × Santos")).to_be_visible()
         self.page.locator("#sports-team").select_option("gremio-rs")
         expect(self.page.locator("#sports-agenda-info")).to_contain_text("calendário alternativo")
         expect(self.page.get_by_role("link", name="Powered by SportScore")).to_be_visible()
@@ -526,7 +536,7 @@ class NavigationTest(unittest.TestCase):
         self.page.set_viewport_size({"width":320,"height":850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         leagues=self.page.locator("#sports-competition")
-        expect(leagues.locator("option")).to_have_count(108)
+        expect(leagues.locator("option")).to_have_count(109)
         leagues.select_option("BrazilGoiano1")
         expect(self.page.locator("#sports-competition-frame")).to_have_attribute("title","Agenda e resultados: Campeonato Goiano")
         expect(self.page.locator("#sports-competition-source")).to_have_attribute("href","https://football-mania.com/pt-BR/fixtures/BrazilGoiano1")
@@ -545,6 +555,30 @@ class NavigationTest(unittest.TestCase):
         expect(section.locator("table")).to_have_count(0)
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),320)
 
+    def test_champions_league_complete_schedule_and_draw_phases(self):
+        self.page.set_viewport_size({"width": 390, "height": 840})
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        self.page.get_by_role("link", name="Champions League", exact=True).click()
+        box=self.page.locator("#champions")
+        matches=box.locator("#sports-ucl-matches li")
+        box.get_by_role("button",name="Todos",exact=True).click()
+        expect(matches).to_have_count(144)
+        expect(box.locator("#sports-ucl-team option")).to_have_count(37)
+        box.locator("#sports-ucl-round").select_option("6")
+        expect(matches).to_have_count(18)
+        box.locator("#sports-ucl-team").select_option("Barcelona")
+        expect(matches).to_have_count(1)
+        expect(matches.first.locator(".sports-match-separator")).to_have_text("2 × 1")
+        expect(matches.first.get_by_role("link", name="Detalhes na UEFA: Barcelona × Manchester City")).to_be_visible()
+        expect(box.locator("iframe")).not_to_have_attribute("src",re.compile(".+"))
+        box.get_by_text("Placar e calendário atualizados pela fonte", exact=True).click()
+        expect(box.locator("iframe")).to_have_attribute("src",re.compile("league=EurocupsUEFAChampionsLeague"))
+        box.get_by_text("Eliminatórias e caminho até a final", exact=True).click()
+        expect(box.get_by_text("5 de junho, Estadio Metropolitano, Madri",exact=True)).to_be_visible()
+        box.get_by_role("link", name="Ver tabela da Champions").click()
+        expect(self.page.locator("#sports-standings-competition")).to_have_value("uefa-champions-league")
+        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),390)
+
     def test_goianao_filters_three_local_clubs_and_uses_white_text(self):
         self.page.set_viewport_size({"width": 320, "height": 850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
@@ -552,6 +586,9 @@ class NavigationTest(unittest.TestCase):
         tournament = self.page.locator("#mundial")
         expect(tournament.get_by_role("heading")).to_contain_text("pode cruzar com o PSG")
         expect(tournament).to_contain_text("16 dez. · 13h")
+        self.page.locator(".sports-club-strip").get_by_role("link", name="Vila Nova", exact=True).click()
+        expect(self.page.locator("#sports-goianao-club")).to_have_value("vila")
+        self.page.locator("#sports-goianao-club").select_option("")
         self.page.get_by_role("link", name="Goianão", exact=True).click()
         section = self.page.locator("#goianao")
         expect(section.get_by_role("heading", name="Goianão 2027")).to_be_visible()

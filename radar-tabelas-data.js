@@ -1,3 +1,5 @@
+import { safeTeamLogo } from "./radar-escudos.js?v=1";
+
 const zone = {
   "promotion": ["up","Acesso"],
   "upgrade team": ["up","Acesso"],
@@ -31,8 +33,9 @@ export function standingsGroups(data, slug) {
       if (pos===null || pos<1 || !team || pts===null) return [];
       const raw = bounded(row.promo_name).toLowerCase();
       const classification = Object.hasOwn(zone,raw) ? zone[raw] : ["", ""];
-      return [{pos, team, slug:safeClub(row.team_slug)?row.team_slug:"", pts, played:stat(row.p),
-        wins:stat(row.w), draws:stat(row.d), losses:stat(row.l), difference:stat(row.gd),
+      return [{pos, team, logo:safeTeamLogo(row.team_logo), slug:safeClub(row.team_slug)?row.team_slug:"", pts, played:stat(row.p),
+        wins:stat(row.w), draws:stat(row.d), losses:stat(row.l), goalsFor:stat(row.gf), goalsAgainst:stat(row.ga), difference:stat(row.gd),
+        form: /^[WDL]{1,5}$/.test(row.form || "") ? row.form : "",
         tone:classification[0], label:classification[1]}];
     }).sort((a,b)=>a.pos-b.pos);
     return rows.length ? [{name:bounded(table.group).replace(/^Group\b/i,"Grupo").replace(/^Regular season$/i,"Fase de pontos"), rows}] : [];

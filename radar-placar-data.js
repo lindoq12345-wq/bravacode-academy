@@ -1,3 +1,5 @@
+import { safeTeamLogo } from "./radar-escudos.js?v=1";
+
 const matchPath = /^\/football\/match\/[a-z0-9-]+\/([a-z0-9]{8,32})\/$/;
 const matchId = /^[a-z0-9]{8,32}$/;
 const live = new Set(["live", "in_play", "halftime", "extra_time", "penalties"]);
@@ -30,6 +32,7 @@ export function normalizeMatch(raw, now = Date.now()) {
   const homeScore = number(raw.home_score, 99), awayScore = number(raw.away_score, 99);
   return {
     id, home, away, time, status, homeScore, awayScore,
+    homeLogo: safeTeamLogo(raw.home_logo), awayLogo: safeTeamLogo(raw.away_logo),
     minute: number(raw.live_minute, 180),
     competition: competitions[text(raw.competition_slug)] || text(raw.competition),
     isBrazil: raw.country_slug === "brazil",

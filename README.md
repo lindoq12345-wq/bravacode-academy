@@ -154,3 +154,7 @@ O atendente usa respostas predefinidas no navegador sobre cursos, Python, projet
 ## Publicação
 
 A versão anterior está em [bravacode-academy.vercel.app](https://bravacode-academy.vercel.app/). A versão atual pode ser hospedada como site estático; veja a configuração dos cabeçalhos em `vercel.json` e revise os arquivos enviados antes de publicar.
+
+### Identificação dos clubes no Radar do Esporte
+
+Os escudos exibidos com as tabelas e os jogos vêm dos campos de imagem do SportScore, com crédito visível na página. Os atalhos do Goianão usam os arquivos de referência do [Vila Nova](https://commons.wikimedia.org/wiki/File:Vila_Nova_Logo_Oficial.svg), do [Atlético-GO](https://commons.wikimedia.org/wiki/File:Atl%C3%A9tico_Clube_Goianiense_logo.svg) e do [Goiás](https://commons.wikimedia.org/wiki/File:Goi%C3%A1s_EC_2021.svg) no Wikimedia Commons. Essas marcas identificam os clubes na cobertura esportiva e não indicam vínculo ou patrocínio. A tabela sempre conserva o nome de cada clube, inclusive quando uma imagem não está disponível.

@@ -7,11 +7,11 @@
   <link rel="icon" href="./icon.svg">
   <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
   <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./radar-esporte.css?v=mundo1">
+  <link rel="stylesheet" href="./radar-esporte.css?v=times1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./radar-banner.css?v=azul1">
   <script type="module" src="./radar-esporte-tema.js?v=1"></script>
-  <script type="module" src="./radar-campeonatos.js?v=2"></script>
+  <script type="module" src="./radar-campeonatos.js?v=times1"></script>
   <script type="module" src="./radar-esporte-noticias.js?v=unida1"></script>
   <title>Radar do Esporte ao Vivo | BravaCode</title>
   <meta name="description" content="Notícias esportivas do Brasil e do mundo, com placares e agenda do futebol brasileiro.">
@@ -93,6 +93,7 @@
         <div class="sports-hero-actions">
           <a class="sports-button sports-button-primary" href="#agora">Ao vivo</a>
           <a class="sports-button sports-button-quiet" href="#noticias-esporte">Notícias</a>
+          <a class="sports-button sports-button-quiet" href="#champions">Champions League</a>
           <a class="sports-button sports-button-quiet" href="#mundial">Mundial 2026</a>
           <a class="sports-button sports-button-quiet" href="#goianao">Goianão</a>
           <a class="sports-button sports-button-quiet" href="#agenda">Agenda de jogos</a>
@@ -102,6 +103,94 @@
         </div>
         <p class="sports-free-note">Sempre gratuito · contribuição voluntária opcional · <a href="./#apoio">Apoiar a BravaCode</a></p>
       </div>
+    </section>
+
+    <section class="sports-club-strip" aria-label="Destaques de Goiás">
+      <a href="#goianao" class="sports-club-banner" data-sports-club-shortcut="vila">Vila Nova</a>
+      <a href="#goianao" class="sports-club-banner" data-sports-club-shortcut="atletico">Atlético-GO</a>
+      <a href="#goianao" class="sports-club-banner" data-sports-club-shortcut="goias">Goiás</a>
+    </section>
+    <div class="sports-board">
+    <section id="classificacao" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-standings-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">CLASSIFICAÇÃO</p><h2 id="sports-standings-title">Tabelas de pontos</h2></div>
+      </div>
+      <label for="sports-standings-competition" class="sports-team-label">Campeonato da tabela</label>
+      <select id="sports-standings-competition" class="sports-team-filter"></select>
+      <ul class="sports-zone-legend" aria-label="Legenda da classificação">
+        <li data-zone="leader">Líder do grupo</li><li data-zone="up">Acesso</li>
+        <li data-zone="cup">Vaga ou classificação</li><li data-zone="down">Rebaixamento ou playoff de permanência</li>
+      </ul>
+      <p class="sports-feed-intro">As faixas são exibidas somente quando a fonte informa a zona. Toque no nome de um clube para abrir a agenda.</p>
+      <p id="sports-standings-status" class="sports-feed-intro" role="status">Preparando a classificação…</p>
+      <div id="sports-standings-results"></div>
+      <p class="sports-source">Tabelas detalhadas: <a href="https://sportscore.com/" rel="dofollow" title="Sports data by SportScore">Dados do SportScore</a>. Outras tabelas: <a href="https://football-mania.com/widgets" target="_blank" rel="noopener noreferrer">Football Mania</a>.</p>
+      <noscript><p><a href="https://sportscore.com/football/country/brazil/">Abrir classificações brasileiras na fonte</a>.</p></noscript>
+    </section>
+      <section id="agenda" class="sports-section sports-live-panel" aria-labelledby="sports-agenda-title">
+        <div class="sports-section-heading">
+          <div><p class="sports-eyebrow">JOGOS DO CLUBE</p><h2 id="sports-agenda-title" tabindex="-1">Agenda de jogos</h2></div>
+        </div>
+        <label for="sports-team" class="sports-team-label">Escolha o clube</label>
+        <select id="sports-team" class="sports-team-filter">
+          <option value="palmeiras-sp">Palmeiras</option>
+          <option value="flamengo-rj">Flamengo</option>
+          <option value="corinthians-sp">Corinthians</option>
+          <option value="gremio-rs">Grêmio</option>
+        </select>
+        <form id="sports-club-search" class="sports-club-search">
+          <label for="sports-club-name" class="sports-team-label">Buscar outro clube brasileiro</label>
+          <div class="sports-search-row">
+            <input id="sports-club-name" name="clube" type="search" maxlength="120" placeholder="Ex.: São Paulo - SP" required>
+            <button type="submit" class="sports-button sports-button-quiet">Buscar clube</button>
+          </div>
+          <p id="sports-club-search-status" class="sports-feed-intro" role="status"></p>
+        </form>
+        <div class="sports-agenda-modes" role="group" aria-label="Filtrar partidas por situação">
+          <button type="button" aria-pressed="true" data-agenda-mode="next">Próximos</button>
+          <button type="button" aria-pressed="false" data-agenda-mode="finished">Encerrados</button>
+        </div>
+        <p id="sports-agenda-info" class="sports-feed-intro" role="status">Preparando a agenda…</p>
+        <ul id="sports-agenda-matches" class="sports-game-list"></ul>
+        <p class="sports-feed-intro"><a href="https://football-mania.com/pt-BR/matches/brazil" target="_blank" rel="noopener noreferrer">Ver calendário geral do futebol brasileiro</a> (fonte externa).</p>
+        <noscript><p class="sports-feed-intro">Ative o JavaScript para ver a agenda por clube aqui. O link do calendário geral funciona sem JavaScript.</p></noscript>
+      </section>
+    </div>
+
+    <section id="champions" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-ucl-title">
+      <div class="sports-section-heading">
+        <div><p class="sports-eyebrow">FUTEBOL EUROPEU</p><h2 id="sports-ucl-title">Champions League 2026/27</h2></div>
+        <a href="#classificacao" id="sports-ucl-standings">Ver tabela da Champions</a>
+      </div>
+      <p class="sports-feed-intro">Os 144 confrontos da fase de liga, com filtros por clube e rodada. O painel abaixo acompanha a agenda e os resultados mais recentes da fonte.</p>
+      <div class="sports-ucl-controls">
+        <label>Rodada<select id="sports-ucl-round" class="sports-team-filter"><option value="">Todas as rodadas</option></select></label>
+        <label>Clube<select id="sports-ucl-team" class="sports-team-filter"><option value="">Todos os clubes</option></select></label>
+      </div>
+      <div class="sports-agenda-modes sports-ucl-modes" role="group" aria-label="Filtrar jogos da Champions">
+        <button type="button" data-ucl-mode="next" aria-pressed="true">Próximos</button>
+        <button type="button" data-ucl-mode="finished" aria-pressed="false">Encerrados</button>
+        <button type="button" data-ucl-mode="" aria-pressed="false">Todos</button>
+      </div>
+      <p id="sports-ucl-status" role="status" class="sports-feed-intro"></p>
+      <ul class="sports-game-list sports-ucl-list" id="sports-ucl-matches" aria-label="Jogos da fase de liga"></ul>
+      <details class="sports-feed sports-ucl-widget">
+        <summary>Placar e calendário atualizados pela fonte</summary>
+        <iframe class="sports-score-frame" title="Champions League: próximos jogos e resultados recentes" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+        <p class="sports-source"><a href="https://football-mania.com/pt-BR/fixtures/EurocupsUEFAChampionsLeague">Temporada completa no Football Mania</a>.</p>
+      </details>
+      <details class="sports-feed">
+        <summary>Eliminatórias e caminho até a final</summary>
+        <dl class="sports-ucl-phases">
+          <div><dt>Playoffs</dt><dd>16, 17, 23 e 24 de fevereiro de 2027</dd></div>
+          <div><dt>Oitavas</dt><dd>9, 10, 16 e 17 de março</dd></div>
+          <div><dt>Quartas</dt><dd>6, 7, 13 e 14 de abril</dd></div>
+          <div><dt>Semifinais</dt><dd>27 e 28 de abril; 4 e 5 de maio</dd></div>
+          <div><dt>Final</dt><dd>5 de junho, Estadio Metropolitano, Madri</dd></div>
+        </dl>
+        <p class="sports-source"><a href="https://www.uefa.com/uefachampionsleague/news/02a6-20d57cfcd03e-407c22a7f465-1000--2026-27-champions-league-teams-dates-draws-format-final/">Datas e regulamento na UEFA</a>.</p>
+      </details>
+      <p class="sports-source"><a href="https://www.uefa.com/uefachampionsleague/fixtures-results/">Calendário oficial da temporada na UEFA, inclusive classificatórias e mata-mata</a>.</p>
     </section>
 
     <section id="noticias-esporte" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-news-title">
@@ -133,7 +222,7 @@
       <div class="sports-section-heading">
         <div><p class="sports-eyebrow">FUTEBOL INTERNACIONAL</p><h2 id="sports-world-agenda-title">Calendários fora do Brasil</h2></div>
       </div>
-      <p class="sports-feed-intro">Consulte as datas nas fontes abaixo. Os placares ao vivo e a agenda exibidos no Radar continuam voltados ao futebol brasileiro.</p>
+      <p class="sports-feed-intro">Consulte as datas nas fontes abaixo. A cobertura dá preferência ao futebol brasileiro. A Champions também está disponível nas tabelas de pontos.</p>
       <ul class="sports-game-list sports-news-list">
         <li class="sports-live-card sports-news-card"><strong>China</strong><a href="https://www.thecfa.cn/qttz/20261106/38395.html">Calendário 2027 da Federação Chinesa de Futebol (em chinês)</a></li>
         <li class="sports-live-card sports-news-card"><strong>Rússia</strong><a href="https://pt.uefa.com/nationalassociations/rus/domestic/league/1050/matches/">Calendário da liga russa na UEFA</a></li>
@@ -177,30 +266,7 @@
         <ol id="sports-event-list" class="sports-event-list"></ol>
       </section>
 
-      <section id="agenda" class="sports-section sports-live-panel" aria-labelledby="sports-agenda-title">
-        <div class="sports-section-heading">
-          <div><p class="sports-eyebrow">PRÓXIMAS PARTIDAS</p><h2 id="sports-agenda-title" tabindex="-1">Agenda de jogos</h2></div>
-        </div>
-        <label for="sports-team" class="sports-team-label">Escolha o clube</label>
-        <select id="sports-team" class="sports-team-filter">
-          <option value="palmeiras-sp">Palmeiras</option>
-          <option value="flamengo-rj">Flamengo</option>
-          <option value="corinthians-sp">Corinthians</option>
-          <option value="gremio-rs">Grêmio</option>
-        </select>
-        <form id="sports-club-search" class="sports-club-search">
-          <label for="sports-club-name" class="sports-team-label">Buscar outro clube brasileiro</label>
-          <div class="sports-search-row">
-            <input id="sports-club-name" name="clube" type="search" maxlength="120" placeholder="Ex.: São Paulo - SP" required>
-            <button type="submit" class="sports-button sports-button-quiet">Buscar clube</button>
-          </div>
-          <p id="sports-club-search-status" class="sports-feed-intro" role="status"></p>
-        </form>
-        <p id="sports-agenda-info" class="sports-feed-intro" role="status">Preparando a agenda…</p>
-        <ul id="sports-agenda-matches" class="sports-game-list"></ul>
-        <p class="sports-feed-intro"><a href="https://football-mania.com/pt-BR/matches/brazil" target="_blank" rel="noopener noreferrer">Ver calendário geral do futebol brasileiro</a> (fonte externa).</p>
-        <noscript><p class="sports-feed-intro">Ative o JavaScript para ver a agenda por clube e os lances aqui. O link do calendário geral funciona sem JavaScript.</p></noscript>
-      </section>
+
       <p class="sports-source sports-live-credit">Agenda, ao vivo e lances: <a href="https://sportscore.com/" rel="dofollow" title="Sports data by SportScore">Powered by SportScore</a>.</p>
     </div>
 
@@ -250,7 +316,7 @@
 
     <section id="campeonatos" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-competition-title">
       <div class="sports-section-heading">
-        <div><p class="sports-eyebrow">NACIONAIS, ESTADUAIS, FEMININO E BASE</p><h2 id="sports-competition-title">Agenda por campeonato</h2></div>
+        <div><p class="sports-eyebrow">NACIONAIS, INTERNACIONAIS, FEMININO E BASE</p><h2 id="sports-competition-title">Agenda por campeonato</h2></div>
       </div>
       <label for="sports-competition" class="sports-team-label">Escolha a competição</label>
       <select id="sports-competition" class="sports-team-filter"></select>
@@ -259,22 +325,7 @@
       <p class="sports-source"><a id="sports-competition-source" href="https://football-mania.com/pt-BR/matches/brazil" target="_blank" rel="noopener noreferrer">Ver o calendário geral no Football Mania</a>.</p>
     </section>
 
-    <section id="classificacao" class="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-standings-title">
-      <div class="sports-section-heading">
-        <div><p class="sports-eyebrow">CLASSIFICAÇÃO</p><h2 id="sports-standings-title">Tabelas de pontos</h2></div>
-      </div>
-      <label for="sports-standings-competition" class="sports-team-label">Campeonato da tabela</label>
-      <select id="sports-standings-competition" class="sports-team-filter"></select>
-      <ul class="sports-zone-legend" aria-label="Legenda da classificação">
-        <li data-zone="leader">Líder do grupo</li><li data-zone="up">Acesso</li>
-        <li data-zone="cup">Vaga ou classificação</li><li data-zone="down">Rebaixamento ou playoff de permanência</li>
-      </ul>
-      <p class="sports-feed-intro">As faixas são exibidas somente quando a fonte informa a zona. Toque no nome de um clube para abrir a agenda.</p>
-      <p id="sports-standings-status" class="sports-feed-intro" role="status">Preparando a classificação…</p>
-      <div id="sports-standings-results"></div>
-      <p class="sports-source">Tabelas detalhadas: <a href="https://sportscore.com/" rel="dofollow" title="Sports data by SportScore">Dados do SportScore</a>. Outras tabelas: <a href="https://football-mania.com/widgets" target="_blank" rel="noopener noreferrer">Football Mania</a>.</p>
-      <noscript><p><a href="https://sportscore.com/football/country/brazil/">Abrir classificações brasileiras na fonte</a>.</p></noscript>
-    </section>
+
 
     <section id="ao-vivo" class="sports-section sports-scores" aria-labelledby="live-title">
       <div class="sports-section-heading">

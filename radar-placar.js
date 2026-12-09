@@ -1,4 +1,6 @@
-import { isFresh, normalizeEvents, normalizeList, normalizeMatch } from "./radar-placar-data.js?v=1";
+import { isFresh, normalizeEvents, normalizeList, normalizeMatch } from "./radar-placar-data.js?v=times1";
+
+import { matchTeams } from "./radar-escudos.js?v=1";
 
 const base = "https://sportscore.com/api/widget/";
 const $ = (id) => document.getElementById(id);
@@ -11,6 +13,7 @@ const timeFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeS
 const minute = 60_000;
 const requests = new Map();
 let selected = null, timelineIsLive = false, detailRevision = 0, teamRevision = 0;
+let agendaMode = "next", agendaItems = [];
 let liveBusy = false, lastLiveRequest = 0, lastDetailRequest = 0, lastAgendaRequest = 0;
 
 function el(tag, value, css = "") {
@@ -53,10 +56,10 @@ function badge(m) {
 
 function matchCard(match, mode) {
   const item = el("li", "", "sports-live-card");
-  item.append(el("p", `${match.competition || "Futebol"} · ${badge(match)}`, "sports-match-meta"), el("strong", summary(match)));
-  if ((match.isLive || match.isFinished) && match.homeScore !== null && match.awayScore !== null) {
-    item.append(el("p", `${match.homeScore} × ${match.awayScore}`, "sports-live-score"));
-  }
+  const score = (match.isLive || match.isFinished) && match.homeScore !== null && match.awayScore !== null ?
+    `${match.homeScore} × ${match.awayScore}` : "×";
+  item.append(el("p", `${match.competition || "Futebol"} · ${badge(match)}`, "sports-match-meta"),
+    matchTeams(match.home,match.away,score,match.homeLogo,match.awayLogo));
   const b = el("button", mode === "schedule" ? "Ver detalhes" : "Ver lances", "sports-button sports-button-quiet");
   b.type = "button";
   b.setAttribute("aria-label", `${b.textContent}: ${summary(match)}`);
@@ -96,12 +99,32 @@ async function refreshLive() {
   }
 }
 
+function renderAgenda() {
+  const finished = agendaMode === "finished";
+  const list = agendaItems.filter(m => finished ? m.isFinished && m.time <= Date.now() : m.isUpcoming)
+    .sort((a,b) => finished ? b.time - a.time : a.time - b.time).slice(0,8);
+  schedule.replaceChildren(...list.map(m => matchCard(m,"schedule")));
+  scheduleInfo.textContent = list.length ? finished ? "Resultados disponíveis na fonte." : "Horários de Brasília. A programação pode mudar." :
+    finished ? "Nenhum resultado recente disponível para este clube." : "A fonte ainda não informou próximos jogos para este clube.";
+}
+
+for (const control of document.querySelectorAll("[data-agenda-mode]")) {
+  control.addEventListener("click",()=>{
+    agendaMode = control.dataset.agendaMode;
+    for (const item of document.querySelectorAll("[data-agenda-mode]")) {
+      item.setAttribute("aria-pressed", String(control === item));
+    }
+    renderAgenda();
+  });
+}
+
 async function refreshAgenda() {
   const slug = teamSelect.value;
   if (!teams.has(slug)) return;
   const revision = ++teamRevision;
   lastAgendaRequest = Date.now();
   if (schedule.dataset.slug !== slug) {
+    agendaItems = [];
     schedule.replaceChildren();
     schedule.dataset.slug = slug;
     scheduleInfo.textContent = "Buscando os próximos jogos…";
@@ -110,9 +133,8 @@ async function refreshAgenda() {
     const data = await request("team", { slug, limit: "15" });
     if (revision !== teamRevision) return;
     if (data.team?.slug !== slug) throw new Error("Clube não confirmado");
-    const list = normalizeList(data.matches).filter(m => m.isUpcoming).sort((a,b) => a.time - b.time).slice(0, 8);
-    schedule.replaceChildren(...list.map(m => matchCard(m, "schedule")));
-    scheduleInfo.textContent = list.length ? "Horários de Brasília. A programação pode mudar." : "A fonte ainda não informou próximos jogos para este clube.";
+    agendaItems = normalizeList(data.matches);
+    renderAgenda();
     if (!selected) {
       const last = normalizeList(data.matches).filter(m => m.isFinished && m.time <= Date.now()).sort((a,b) => b.time - a.time)[0];
       if (last) selectMatch(last, false);
@@ -128,7 +150,7 @@ function selectMatch(match, focus) {
   selected = match;
   timelineIsLive = match.isLive;
   lastDetailRequest = 0;
-  matchTitle.textContent = summary(match);
+  matchTitle.replaceChildren(matchTeams(match.home,match.away,"×",match.homeLogo,match.awayLogo));
   timeline.replaceChildren();
   eventInfo.textContent = "Buscando os eventos da partida…";
   if (focus) $("sports-event-title").focus();

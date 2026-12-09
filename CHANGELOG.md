@@ -183,3 +183,7 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 - Lighthouse da home: desempenho desktop 96 → 99, mobile 71 → 95; acessibilidade, boas práticas e SEO 100 nos dois perfis. Não publicado.
 
 - Radar do Esporte: capa inferior duplicada removida; cabeçalho e atalhos preservados.
+
+- Radar do Esporte: novo painel com classificação e agenda lado a lado, escudos nos jogos, filtros Próximos/Encerrados e atalhos do Goianão.
+
+- Champions League 2026/27: 144 jogos da fase de liga, filtros por rodada e clube, datas do mata-mata e acesso ao calendário atualizado.
