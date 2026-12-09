@@ -24,7 +24,7 @@ if (radio && ambient && toggle && tv && status) {
   ambient.volume = 0.6;
   radio.addEventListener("playing", pauseAmbient);
   tv.addEventListener("click", (event) => {
-    if (event.target.closest("[data-tv-id], [data-tv-audio]")) pauseAmbient();
+    if (event.target.closest("[data-tv-id], [data-tv-audio], [data-tv-official-frame]")) pauseAmbient();
   });
   ambient.addEventListener("playing", () => {
     radio.pause();
