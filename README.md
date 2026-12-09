@@ -2,7 +2,9 @@
 
 **Live site: https://bravacode-academy.vercel.app**
 
-Free Portuguese learning platform — start from zero: programming logic, Python in the browser, and advance to AI. 12 free courses (480h): Python, web, automation, AI, LLMs, Ollama, RAG, agents, APIs/MCP, and English for US tech interviews, plus a tech jobs board. All content is free; no account needed.
+Free Portuguese learning platform — start from zero: programming logic, Python in the browser, and advance to AI. 12 free courses (480h): Python, web, automation, AI, LLMs, Ollama, RAG, agents, APIs/MCP, and English for US tech interviews, plus a tech jobs board and a daily tech & sports news Radar. All content is free; no account needed.
+
+Static site (JavaScript, Node build) deployed on Vercel.
 
 > 🇧🇷 Versão em português abaixo.
 
