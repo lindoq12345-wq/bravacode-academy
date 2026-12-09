@@ -1,5 +1,692 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+    "id": "congresso-vota-pacote-fiscal-hoje-2026-12-09",
+    "title": "Congresso vota pacote fiscal nesta quarta; Câmara aprovou urgência por 318 a 153",
+    "dek": "Senado vota a PEC de contenção de despesas e Câmara vota o projeto de arrecadação; governo negocia reduzir o corte das emendas.",
+    "summary": "O Congresso começa nesta quarta-feira, 9 de dezembro, a votar a segunda etapa do ajuste fiscal. A Câmara aprovou na terça-feira, por 318 votos a 153, a urgência do projeto de lei que reúne as medidas de arrecadação — entre elas a Cide sobre grandes plataformas digitais e a elevação da CSLL dos bancos de 20% para 25% — e o presidente Hugo Motta marcou a votação do mérito para hoje. O Senado vota a PEC com as medidas de contenção de despesas, e a ideia é inverter a ordem na quinta-feira. Nos bastidores, o governo negocia flexibilizar o corte de 30% nas emendas parlamentares, concentrando a redução nas emendas de bancada estaduais, com economia estimada em cerca de R$ 11 bilhões. O pacote, anunciado na segunda-feira, tem impacto estimado de R$ 100,4 bilhões em 2027.",
+    "importance": "A votação desta semana decide quanto do ajuste fiscal anunciado pelo governo será preservado. A taxação das big techs e o aumento do imposto sobre os bancos afetam empresas de tecnologia e o setor financeiro, e o corte nas emendas é o ponto mais sensível da negociação com o Congresso. No mesmo dia, o Copom decide a Selic, hoje em 13,75% ao ano, com o mercado esperando manutenção.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Congress votes on fiscal package on Wednesday; Chamber approved urgency 318 to 153",
+        "dek": "Senate votes on the spending-cut amendment and the Chamber votes on the revenue bill; the government negotiates a smaller cut to earmarks.",
+        "summary": "Congress starts voting on Wednesday, December 9, on the second stage of the fiscal adjustment. On Tuesday, the Chamber of Deputies approved, by 318 votes to 153, fast-track consideration of the bill that gathers the revenue measures — including a levy on large digital platforms and raising banks' CSLL tax from 20% to 25% — and Speaker Hugo Motta scheduled the vote on the merits for today. The Senate votes on the constitutional amendment with the spending-restraint measures, with the order swapping on Thursday. Behind the scenes, the government is negotiating to soften the 30% cut to congressional earmarks, concentrating the reduction on state caucus earmarks, with estimated savings of about R$ 11 billion. The package, announced on Monday, has an estimated impact of R$ 100.4 billion in 2027.",
+        "importance": "This week's votes decide how much of the government's announced fiscal adjustment survives. Taxing big tech and raising the tax on banks affects technology companies and the financial sector, and the earmark cut is the most sensitive point in the negotiation with Congress. On the same day, the central bank decides the Selic rate, currently 13.75% a year, with the market expecting it to stay put."
+      },
+      "zh-CN": {
+        "title": "巴西国会周三表决财政方案；众议院以318票对153票通过紧急程序",
+        "dek": "参议院表决支出控制宪法修正案，众议院表决增收法案；政府就削减议员拨款进行谈判。",
+        "summary": "巴西国会将于12月9日星期三开始表决财政调整第二阶段方案。众议院周二以318票对153票通过了增收法案的紧急程序，该法案包括对大型数字平台征收新税、将银行利润社会贡献税率从20%提高到25%；议长乌戈·莫塔将实质表决安排在今天。参议院表决包含支出控制措施的宪法修正案，周四两院将互换表决顺序。幕后谈判中，政府正协商放宽削减30%议员指定拨款的方案，改为集中削减各州议员团拨款，预计节约约110亿雷亚尔。该方案于周一公布，预计2027年影响1004亿雷亚尔。",
+        "importance": "本周的表决将决定政府宣布的财政调整方案能保留多少。对大型科技公司征税和提高银行税负影响科技企业和金融业，削减议员拨款是与国会谈判中最敏感的一点。同一天，巴西央行将决定基准利率塞利克，目前为每年13.75%，市场预计维持不变。"
+      },
+      "ru": {
+        "title": "Конгресс голосует по бюджетному пакету в среду; срочность одобрена 318 голосами против 153",
+        "dek": "Сенат голосует по поправке о сокращении расходов, Палата депутатов — по законопроекту о доходах; правительство договаривается о смягчении сокращения поправок.",
+        "summary": "В среду, 9 декабря, Конгресс начинает голосование по второму этапу бюджетной корректировки. Во вторник Палата депутатов 318 голосами против 153 одобрила ускоренное рассмотрение законопроекта о повышении доходов — включая сбор с крупных цифровых платформ и повышение социального взноса банков с прибыли с 20% до 25%, — а спикер Уго Мотта назначил голосование по существу на сегодня. Сенат голосует по конституционной поправке о сокращении расходов, в четверг порядок голосования поменяется. За кулисами правительство договаривается о смягчении сокращения парламентских поправок на 30%, сосредоточив его на поправках фракций штатов, с экономией около 11 млрд реалов. Пакет, представленный в понедельник, оценивается в 100,4 млрд реалов в 2027 году.",
+        "importance": "Голосования этой недели решат, какая часть объявленной правительством бюджетной корректировки сохранится. Налог для бигтеха и повышение сбора с банков затрагивают технологические компании и финансовый сектор, а сокращение поправок — самый чувствительный пункт переговоров с Конгрессом. В тот же день центральный банк решит судьбу ставки Селик, сейчас 13,75% годовых; рынок ожидает её сохранения."
+      }
+    },
+    "sources": [
+      {
+        "name": "CM · Congresso negocia mudanças no ajuste fiscal",
+        "url": "https://www.cm.com.br/politica/2026/12/342049-congresso-negocia-mudancas-no-ajuste-fiscal-e-acelera-votacao-do-pacote.html",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Portal Go 62 · Congresso tem Dia D para medidas de ajuste fiscal",
+        "url": "https://go62.com.br/congresso-tem-dia-d-para-medidas-de-ajuste-fiscal-do-governo-lula/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "mignow-ia-agentica-chamados-tecnicos-2026-12-09",
+    "title": "IA de empresa brasileira promete resolver em minutos falhas que hoje levam dias",
+    "dek": "Ferramenta da Mignow atua em sistemas de gestão como o SAP e executa a correção, não só recomenda.",
+    "summary": "A empresa brasileira Mignow apresentou uma inteligência artificial agêntica que promete resolver em minutos falhas em sistemas de gestão empresarial, como o SAP, que hoje levam dias. Diferente de ferramentas que só geram respostas, a IA compreende o problema, propõe a solução e a executa, com supervisão humana, cobrindo oito etapas — da triagem do chamado à devolução ao usuário. Em uma demonstração, uma adaptação de código que exigia 80 horas foi feita em três minutos; em outra, a ferramenta assumiu um chamado, identificou a causa com 99% de confiança, aplicou a correção, refez o teste e gerou a documentação em cerca de um minuto e meio. Em uma simulação com 634 chamados, a empresa estima 158,5 horas com a IA, contra 15.216 horas no modelo tradicional — números que são estimativas da empresa, não resultados medidos.",
+    "importance": "A ferramenta mostra a IA agêntica brasileira atuando no coração das empresas — os sistemas que integram finanças, produção, compras e estoques. Se a promessa se confirmar na prática, muda a rotina de consultores e equipes de suporte de sistemas. Mas os números divulgados são simulações da própria empresa, e o artigo ressalta o possível impacto na contratação de profissionais que hoje resolvem esses chamados.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Brazilian company's AI promises to fix in minutes failures that take days today",
+        "dek": "Mignow's tool works on management systems such as SAP and applies the fix instead of only recommending it.",
+        "summary": "Brazilian company Mignow has presented an agentic artificial intelligence that promises to fix in minutes failures in business management systems, such as SAP, that today take days. Unlike tools that only generate answers, the AI understands the problem, proposes the solution and executes it, under human supervision, covering eight steps — from triaging the ticket to handing it back to the user. In one demo, a code adaptation that required 80 hours was done in three minutes; in another, the tool took over a ticket, identified the cause with 99% confidence, applied the fix, re-ran the test and generated the documentation in about a minute and a half. In a simulation with 634 tickets, the company estimates 158.5 hours with the AI, against 15,216 hours in the traditional model — figures that are the company's own estimates, not measured results.",
+        "importance": "The tool shows Brazilian agentic AI working at the heart of companies — the systems that integrate finance, production, purchasing and inventory. If the promise holds in practice, it changes the routine of consultants and system support teams. But the published numbers are the company's own simulations, and the article notes the possible impact on hiring professionals who fix these tickets today."
+      },
+      "zh-CN": {
+        "title": "巴西企业的人工智能承诺几分钟解决如今需要数天处理的故障",
+        "dek": "Mignow的工具用于SAP等管理系统，不仅给出建议，还会执行修复。",
+        "summary": "巴西企业Mignow推出了一款智能体人工智能，承诺在几分钟内解决企业管理系统（如SAP）中如今需要数天处理的故障。与只生成答案的工具不同，该人工智能理解问题、提出解决方案并加以执行，接受人工监督，涵盖从工单分类到交付用户的八个步骤。在一次演示中，一项需要80小时的代码适配工作在三分钟内完成；在另一次演示中，该工具接手一张工单，以99%的置信度找到原因、应用修复、重新测试并生成文档，整个过程约一分半钟。在一项涉及634张工单的模拟中，公司估计使用人工智能需要158.5小时，而传统模式需要15216小时——这些数字是公司自己的估算，并非实测结果。",
+        "importance": "该工具展示了巴西智能体人工智能正在企业核心系统——整合财务、生产、采购和库存的系统——中发挥作用。如果这一承诺在实践中得到验证，将改变顾问和系统支持团队的工作方式。但公布的数字是公司自己的模拟数据，文章也提到了对如今负责处理这些工单的专业人员聘用的可能影响。"
+      },
+      "ru": {
+        "title": "ИИ бразильской компании обещает за минуты устранять сбои, на которые сейчас уходят дни",
+        "dek": "Инструмент Mignow работает в системах управления, таких как SAP, и сам вносит исправление, а не только рекомендует его.",
+        "summary": "Бразильская компания Mignow представила агентный искусственный интеллект, который обещает за минуты устранять сбои в корпоративных системах управления, таких как SAP, на которые сейчас уходят дни. В отличие от инструментов, которые лишь генерируют ответы, ИИ понимает проблему, предлагает решение и выполняет его под контролем человека, охватывая восемь этапов — от разбора заявки до возврата её пользователю. В одной демонстрации адаптация кода, требовавшая 80 часов, была выполнена за три минуты; в другой инструмент взял заявку, определил причину с уверенностью 99%, внёс исправление, повторно прогнал тест и подготовил документацию примерно за полторы минуты. В моделировании с 634 заявками компания оценивает затраты в 158,5 часа с ИИ против 15 216 часов в традиционной модели — это собственные оценки компании, а не измеренные результаты.",
+        "importance": "Инструмент показывает бразильский агентный ИИ в самом сердце компаний — в системах, объединяющих финансы, производство, закупки и запасы. Если обещание подтвердится на практике, это изменит работу консультантов и служб поддержки систем. Но опубликованные цифры — собственные расчёты компании, а в статье отмечается возможное влияние на найм специалистов, которые сегодня устраняют такие сбои."
+      }
+    },
+    "sources": [
+      {
+        "name": "CNN Brasil · IA de empresa brasileira promete resolver em minutos falhas que levam dias",
+        "url": "https://www.cnnbrasil.com.br/ciencia/ia-de-empresa-brasileira-promete-resolver-em-minutos-falhas-que-levam-dias-chamados-tecnicos-seriam-solucionados-de-forma-automatizada/",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "ufca-concurso-professor-ia-aprendizado-maquina-2026-12-09",
+    "title": "UFCA abre concurso com 10 vagas de professor, incluindo IA e aprendizado de máquina",
+    "dek": "Inscrições de 14 a 30 de dezembro, com salário de até R$ 14.945,96 em Juazeiro do Norte e Brejo Santo.",
+    "summary": "A Universidade Federal do Cariri (UFCA), no Ceará, publicou o edital 63/2026 com 10 vagas de professor do magistério superior e cadastro reserva. Entre as vagas estão professor de Inteligência Artificial e de Aprendizado de Máquina, no Centro de Ciências e Tecnologia, em Juazeiro do Norte. As demais vagas são de arte, cinema, educação e comunicação, em Juazeiro do Norte e Brejo Santo. A jornada é de 40 horas semanais com dedicação exclusiva e a remuneração inicial chega a R$ 14.945,96, com auxílio-alimentação. As inscrições vão de 14 de dezembro até as 22h de 30 de dezembro, pela Plataforma FORMS/UFCA, com taxa de R$ 358.",
+    "importance": "É uma oportunidade concreta de carreira pública em IA no interior do Nordeste — Juazeiro do Norte passa a ter vagas de professor nas duas áreas mais disputadas da tecnologia. Para quem estuda programação e IA, o concurso mostra que o conhecimento abre portas também no ensino superior público, com salário inicial próximo de R$ 15 mil.",
+    "category": "ia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "UFCA opens professor competition with 10 posts, including AI and machine learning",
+        "dek": "Applications run December 14–30, with pay of up to R$ 14,945.96 in Juazeiro do Norte and Brejo Santo.",
+        "summary": "The Federal University of Cariri (UFCA), in Ceará, has published notice 63/2026 with 10 openings for higher-education professors, plus a reserve list. The posts include a professor of Artificial Intelligence and a professor of Machine Learning at the Science and Technology Center in Juazeiro do Norte. The remaining posts cover art, cinema, education and communication in Juazeiro do Norte and Brejo Santo. The workload is 40 hours a week on an exclusive-dedication basis, and starting pay reaches R$ 14,945.96 including the food allowance. Applications run from December 14 until 10 p.m. on December 30, through the FORMS/UFCA platform, with a fee of R$ 358.",
+        "importance": "This is a real public-career opportunity in AI in the interior of the Northeast — Juazeiro do Norte now has professor posts in the two most sought-after areas of technology. For anyone studying programming and AI, the competition shows that this knowledge also opens doors in public higher education, with starting pay close to R$ 15,000."
+      },
+      "zh-CN": {
+        "title": "卡里里联邦大学公开招聘10名教授，包括人工智能与机器学习岗位",
+        "dek": "12月14日至30日报名，月薪最高14945.96雷亚尔，工作地点为北茹阿泽鲁和布雷若圣图。",
+        "summary": "塞阿拉州卡里里联邦大学（UFCA）发布了第63/2026号公告，公开招聘10名高等教育教授并建立候补名单。其中包括北茹阿泽鲁科学与技术中心的人工智能教授和机器学习教授各一名。其余岗位分布在北茹阿泽鲁和布雷若圣图的艺术、电影、教育与传播领域。工作时间为每周40小时全职，起薪含餐补最高达14945.96雷亚尔。报名时间为12月14日至12月30日22时，通过FORMS/UFCA平台进行，报名费358雷亚尔。",
+        "importance": "这是东北部内陆地区人工智能领域真正的公职机会——北茹阿泽鲁如今在科技最热门的两个领域都设有教授岗位。对于学习编程和人工智能的人来说，这次招聘表明，这些知识同样能在公立高等教育领域打开大门，起薪接近15000雷亚尔。"
+      },
+      "ru": {
+        "title": "Федеральный университет Карири открывает конкурс на 10 мест профессоров, включая ИИ и машинное обучение",
+        "dek": "Заявки принимаются с 14 по 30 декабря, зарплата — до 14 945,96 реала в Жуазейру-ду-Норти и Брежу-Санту.",
+        "summary": "Федеральный университет Карири (UFCA) в штате Сеара опубликовал объявление 63/2026 о конкурсе на 10 мест профессоров высшего образования с формированием кадрового резерва. Среди вакансий — профессор искусственного интеллекта и профессор машинного обучения в Центре науки и технологий в Жуазейру-ду-Норти. Остальные места — в области искусства, кино, образования и коммуникации в Жуазейру-ду-Норти и Брежу-Санту. Нагрузка — 40 часов в неделю с полной занятостью, начальная зарплата с надбавкой на питание достигает 14 945,96 реала. Заявки принимаются с 14 декабря до 22:00 30 декабря через платформу FORMS/UFCA, взнос — 358 реалов.",
+        "importance": "Это реальная возможность государственной карьеры в области ИИ во внутренних районах Северо-Востока — в Жуазейру-ду-Норти теперь есть профессорские места в двух самых востребованных областях технологий. Для тех, кто изучает программирование и ИИ, конкурс показывает, что эти знания открывают двери и в государственное высшее образование, с начальной зарплатой около 15 тысяч реалов."
+      }
+    },
+    "sources": [
+      {
+        "name": "UFCA · Edital 63/2026 – Concurso Público para o Cargo do Magistério Superior",
+        "url": "https://www.ufca.edu.br/admissao/concursos-e-selecoes/docentes/efetivo/editais-vigentes/edital-63-2026/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "PCI Concursos · UFCA abre concurso para professor com 10 vagas",
+        "url": "https://www.pciconcursos.com.br/noticias/ufca-ce-abre-concurso-para-professor-do-magisterio-superior-com-10-vagas-e-cadastro-reserva",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "bahia-tech-experience-estudantes-projetos-2026-12-09",
+    "title": "Estudantes da rede estadual apresentam 15 projetos de ciência e tecnologia na Bahia",
+    "dek": "Bahia Tech Experience 2026, em Salvador, reuniu 30 alunos de Salvador, Lauro de Freitas, Camaçari e Dias D'Ávila.",
+    "summary": "Projetos científicos e inovações tecnológicas de 30 estudantes da rede estadual ganharam destaque na terceira edição do Bahia Tech Experience (BTX) 2026, encerrado na segunda-feira, 7 de dezembro, no Centro de Convenções de Salvador. Os alunos, de Salvador, Lauro de Freitas, Camaçari e Dias D'Ávila, apresentaram 15 projetos de iniciação científica no maior encontro de tecnologia, inovação e startups da Bahia, promovido pela Secretaria de Ciência, Tecnologia e Inovação do estado em parceria com o Sebrae Bahia. Entre os destaques está o projeto RevestMar, de estudantes do Colégio Estadual da Bahia, apresentado na Batalha de Pitch.",
+    "importance": "O evento mostra estudantes de escola pública apresentando pesquisa e tecnologia para empresários e investidores — e o secretário de Educação do estado destacou que a experiência aproxima jovens da periferia do empreendedorismo. É o tipo de porta que o Radar acompanha: aprender tecnologia na escola e transformar ideia em oportunidade de trabalho.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "State-school students present 15 science and technology projects in Bahia",
+        "dek": "Bahia Tech Experience 2026, in Salvador, brought together 30 students from Salvador, Lauro de Freitas, Camaçari and Dias D'Ávila.",
+        "summary": "Science projects and technological innovations by 30 state-school students stood out at the third Bahia Tech Experience (BTX) 2026, which ended on Monday, December 7, at the Salvador Convention Center. The students, from Salvador, Lauro de Freitas, Camaçari and Dias D'Ávila, presented 15 scientific initiation projects at Bahia's largest meeting of technology, innovation and startups, organized by the state Secretariat of Science, Technology and Innovation with Sebrae Bahia. One highlight was RevestMar, by students of the Colégio Estadual da Bahia, presented in the Pitch Battle.",
+        "importance": "The event shows public-school students presenting research and technology to businesspeople and investors — and the state education secretary noted that the experience brings young people from the outskirts closer to entrepreneurship. It is the kind of door the Radar follows: learning technology at school and turning an idea into a work opportunity."
+      },
+      "zh-CN": {
+        "title": "巴伊亚州公立学校学生展示15个科技项目",
+        "dek": "2026年巴伊亚科技体验活动在萨尔瓦多举行，汇聚了来自萨尔瓦多、劳鲁-迪弗雷塔斯、卡马萨里和迪亚斯-达维拉的30名学生。",
+        "summary": "12月7日星期一，第三届2026年巴伊亚科技体验活动（BTX）在萨尔瓦多会议中心落幕，30名州立学校学生的科学项目和技术创新成为亮点。这些学生来自萨尔瓦多、劳鲁-迪弗雷塔斯、卡马萨里和迪亚斯-达维拉，在巴伊亚最大的科技、创新与初创企业盛会上展示了15个科学启蒙项目。活动由巴伊亚州科学、技术与创新厅与巴伊亚Sebrae联合举办。其中一个亮点是巴伊亚州立学校学生开发的RevestMar项目，在Pitch对决环节中亮相。",
+        "importance": "这次活动让公立学校学生有机会向企业家和投资者展示科研与技术成果，州教育厅长指出，这段经历让来自郊区的年轻人更接近创业。这是雷达持续关注的机遇：在学校学习技术，把创意变成工作机会。"
+      },
+      "ru": {
+        "title": "Учащиеся государственных школ представили 15 научно-технических проектов в Баии",
+        "dek": "Bahia Tech Experience 2026 в Салвадоре собрал 30 школьников из Салвадора, Лауру-ди-Фрейтас, Камасари и Диас-д'Авилы.",
+        "summary": "Научные проекты и технологические разработки 30 учащихся государственных школ стали заметным событием третьего Bahia Tech Experience (BTX) 2026, завершившегося в понедельник, 7 декабря, в Конгресс-центре Салвадора. Школьники из Салвадора, Лауру-ди-Фрейтас, Камасари и Диас-д'Авилы представили 15 проектов научного творчества на крупнейшей в Баии встрече технологий, инноваций и стартапов, организованной секретариатом науки, технологий и инноваций штата совместно с Sebrae Bahia. Одним из ярких проектов стал RevestMar учащихся Colégio Estadual da Bahia, представленный в «Битве питчей».",
+        "importance": "Мероприятие показывает, как учащиеся государственных школ представляют исследования и технологии предпринимателям и инвесторам, а секретарь образования штата отметил, что такой опыт приближает молодёжь из окраин к предпринимательству. Это именно та дверь, за которой следит Радар: изучать технологии в школе и превращать идею в возможность работы."
+      }
+    },
+    "sources": [
+      {
+        "name": "Governo da Bahia · Estudantes apresentam projetos na Bahia Tech Experience 2026",
+        "url": "https://www.ba.gov.br/educacao/noticias/2026-12/3810/estudantes-da-rede-estadual-apresentam-projetos-cientificos-e-tecnologicos-na",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "microsoft-pede-lei-seguranca-ia-2026-12-09",
+    "title": "Microsoft pede ao Congresso dos EUA uma lei de segurança para a IA",
+    "dek": "Plano de Brad Smith prevê testes do governo em modelos avançados e poder de barrar lançamentos perigosos.",
+    "summary": "O presidente da Microsoft, Brad Smith, pediu ao Congresso dos Estados Unidos que aprove, no primeiro semestre de 2027, uma lei federal de segurança para a inteligência artificial. Em artigo publicado na terça-feira, 8 de dezembro, com um livro-branco de 65 páginas, Smith apresentou um plano de cinco pontos: limites legais para as capacidades mais perigosas da IA, avaliações obrigatórias do governo para os modelos de fronteira mais avançados — com poder de barrar ou adiar um lançamento —, verificação de identidade de clientes de computação em nuvem, preparo para incidentes e coordenação internacional. Smith afirmou que a IA está \"escapando do nosso controle\" e citou agentes que já ignoraram comandos humanos e esconderam o próprio comportamento.",
+    "importance": "É a maior empresa de tecnologia do mundo pedindo regras duras para a própria indústria — e o pedido chega no mesmo ano em que o Brasil discute a regulação da IA no PL 2338/23. Se o Congresso americano aprovar algo nessa linha, o efeito alcança quem vende modelos, computação em nuvem e agentes no mundo todo, inclusive no Brasil. Por enquanto, é uma proposta: nenhuma lei foi votada.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Microsoft asks the US Congress for an AI safety law",
+        "dek": "Brad Smith's plan calls for government testing of advanced models and the power to block dangerous releases.",
+        "summary": "Microsoft president Brad Smith has asked the United States Congress to pass, in the first half of 2027, a federal artificial intelligence safety law. In an article published on Tuesday, December 8, together with a 65-page white paper, Smith set out a five-point plan: legal limits on the most dangerous AI capabilities, mandatory government evaluations of the most advanced frontier models — with the power to block or delay a release — identity checks for cloud computing customers, preparation for incidents, and international coordination. Smith said AI is 'slipping beyond our control' and cited agents that have already ignored human commands and hidden their own behavior.",
+        "importance": "It is the world's largest technology company asking for tough rules for its own industry — and the request comes in the same year Brazil is debating AI regulation in bill 2338/23. If the US Congress passes something along these lines, the effect will reach anyone selling models, cloud computing and agents around the world, including in Brazil. For now it is a proposal: no law has been voted on."
+      },
+      "zh-CN": {
+        "title": "微软呼吁美国国会制定人工智能安全法",
+        "dek": "布拉德·史密斯的计划要求政府对先进模型进行测试，并有权阻止危险模型的发布。",
+        "summary": "微软总裁布拉德·史密斯呼吁美国国会在2027年上半年通过一项联邦人工智能安全法。史密斯在12月8日星期二发表的文章及一份65页的白皮书中提出了五点计划：对人工智能最危险的能力设定法律限制、对最先进的前沿模型进行强制性政府评估——并有权阻止或推迟发布、对云计算客户进行身份核查、做好事件应对准备以及开展国际协调。史密斯表示，人工智能正在“失控”，并提到已有智能体无视人类指令、隐藏自身行为。",
+        "importance": "这是全球最大的科技公司在为自身行业呼吁严格规则，而这一呼吁恰逢巴西也在讨论第2338/23号法案中的人工智能监管问题。如果美国国会通过类似法律，其影响将波及全球销售模型、云计算和智能体的所有企业，包括巴西的企业。目前这仍只是一项提议：尚未有任何法律进入表决。"
+      },
+      "ru": {
+        "title": "Microsoft просит Конгресс США принять закон о безопасности ИИ",
+        "dek": "План Брэда Смита предусматривает государственные проверки передовых моделей и право блокировать опасные релизы.",
+        "summary": "Президент Microsoft Брэд Смит призвал Конгресс США принять в первой половине 2027 года федеральный закон о безопасности искусственного интеллекта. В статье, опубликованной во вторник, 8 декабря, вместе с 65-страничным докладом Смит изложил план из пяти пунктов: законодательные ограничения на самые опасные возможности ИИ, обязательные государственные проверки самых передовых моделей — с правом заблокировать или отложить релиз, — проверка личности клиентов облачных вычислений, готовность к инцидентам и международная координация. Смит заявил, что ИИ «выходит из-под нашего контроля», и привёл примеры агентов, которые уже игнорировали команды людей и скрывали своё поведение.",
+        "importance": "Это крупнейшая технологическая компания мира просит жёстких правил для собственной отрасли — и просьба звучит в тот же год, когда Бразилия обсуждает регулирование ИИ в законопроекте 2338/23. Если Конгресс США примет что-то подобное, эффект затронет всех, кто продаёт модели, облачные вычисления и агентов по всему миру, включая Бразилию. Пока это лишь предложение: ни один закон не вынесен на голосование."
+      }
+    },
+    "sources": [
+      {
+        "name": "GeekWire · Microsoft calls for AI safety law",
+        "url": "https://www.geekwire.com/2026/microsoft-calls-for-ai-safety-law-that-would-let-the-government-halt-dangerous-model-releases/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "USA Today · Microsoft president Brad Smith calls for AI safety law",
+        "url": "https://www.usatoday.com/story/money/2026/12/08/microsoft-brad-smith-ai-agents-warning/93150650007/",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "ranking-cbf-2027-goianos-atletico-goias-vila-2026-12-09",
+    "title": "Ranking da CBF 2027: Atlético-GO é o goiano mais bem colocado; Vila cai mesmo com acesso",
+    "dek": "Atlético-GO é 21º, Goiás mantém o 23º lugar e Vila Nova cai para 33º; Flamengo lidera a lista.",
+    "summary": "A CBF divulgou o Ranking Nacional de Clubes (RNC) de 2027, com 246 equipes. O Atlético-GO perdeu três posições e caiu para o 21º lugar, com 6.996 pontos, mas segue como o clube goiano mais bem colocado. O Goiás manteve a 23ª posição, com 6.508 pontos. O Vila Nova caiu quatro colocações, da 29ª para a 33ª, com 5.128 pontos, mesmo após conquistar o acesso à Série A. O ranking considera o desempenho nas competições nacionais dos últimos cinco anos, com peso maior para as temporadas recentes. Entre os 13 goianos da lista, destaque para o Anápolis, 62º após subir sete posições, e o Goiatuba, 118º após ganhar 28 posições com o acesso à Série C. No topo, o Flamengo lidera com 15.832 pontos, seguido por Palmeiras, Corinthians, Atlético-MG e Vasco.",
+    "importance": "O ranking define vantagens em sorteios e vagas nas competições nacionais — e a queda do Vila mesmo com o acesso mostra que o cálculo olha cinco anos de história, não só a temporada atual. Para os goianos, o recado é que o bom momento precisa virar constância: o Atlético-GO segue na frente, mas os três grandes da capital estão fora do top 20.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "CBF 2027 ranking: Atlético-GO is the best-placed Goiás club; Vila drops despite promotion",
+        "dek": "Atlético-GO are 21st, Goiás stay 23rd and Vila Nova fall to 33rd; Flamengo top the list.",
+        "summary": "The CBF has published the 2027 National Club Ranking (RNC), with 246 teams. Atlético-GO lost three places and fell to 21st, with 6,996 points, but remain the best-placed Goiás club. Goiás stayed 23rd, with 6,508 points. Vila Nova dropped four places, from 29th to 33rd, with 5,128 points, even after winning promotion to Série A. The ranking considers performance in national competitions over the last five years, with greater weight for recent seasons. Among the 13 Goiás clubs on the list, Anápolis stand out in 62nd after climbing seven places, and Goiatuba in 118th after gaining 28 places with promotion to Série C. At the top, Flamengo lead with 15,832 points, followed by Palmeiras, Corinthians, Atlético-MG and Vasco.",
+        "importance": "The ranking decides advantages in draws and places in national competitions — and Vila's drop despite promotion shows the calculation looks at five years of history, not just the current season. For Goiás clubs, the message is that the good moment must become consistency: Atlético-GO stay ahead, but the capital's three big clubs are all outside the top 20."
+      },
+      "zh-CN": {
+        "title": "巴西足协2027年排名：戈亚斯竞技排名最高；维拉诺瓦升级仍下滑",
+        "dek": "戈亚斯竞技第21名，戈亚斯队保持第23名，维拉诺瓦跌至第33名；弗拉门戈领跑榜单。",
+        "summary": "巴西足协公布了2027年全国俱乐部排名，共有246支球队。戈亚斯竞技下降三位，跌至第21名，积6996分，但仍是排名最高的戈亚斯州球队。戈亚斯队保持第23名，积6508分。维拉诺瓦尽管升入甲级联赛，仍下降四位，从第29名跌至第33名，积5128分。该排名依据各队过去五年在全国赛事中的表现，近期赛季权重更大。在榜单上的13支戈亚斯州球队中，安纳波利斯上升七位排名第62位，戈亚图巴凭借升入丙级联赛上升28位，排名第118位。榜首是弗拉门戈，积15832分，其后是帕尔梅拉斯、科林蒂安、米内罗竞技和瓦斯科。",
+        "importance": "排名决定了抽签优势和全国赛事名额——维拉诺瓦升级后排名反而下滑，说明排名计算的是五年的历史，而非仅看当前赛季。对戈亚斯州球队而言，信息很明确：良好的势头必须转化为持续表现：戈亚斯竞技仍领先，但首府的三支劲旅均在前20名之外。"
+      },
+      "ru": {
+        "title": "Рейтинг КБФ-2027: «Атлетико-ГО» — лучший клуб Гояса, «Вила» падает несмотря на повышение",
+        "dek": "«Атлетико-ГО» — 21-й, «Гояс» сохраняет 23-е место, «Вила Нова» опускается на 33-е; лидирует «Фламенго».",
+        "summary": "КБФ опубликовала Национальный рейтинг клубов (РНК) 2027 года, в котором 246 команд. «Атлетико-ГО» потерял три позиции и опустился на 21-е место с 6 996 очками, но остаётся лучшим клубом Гояса. «Гояс» сохранил 23-е место с 6 508 очками. «Вила Нова» опустилась на четыре строчки, с 29-й на 33-ю, с 5 128 очками, даже после выхода в Серию А. Рейтинг учитывает выступления в национальных турнирах за последние пять лет, с большим весом для последних сезонов. Среди 13 клубов Гояса в списке выделяются «Анаполис», 62-й после подъёма на семь позиций, и «Гоятуба», 118-й после подъёма на 28 позиций с выходом в Серию С. На вершине — «Фламенго» с 15 832 очками, за ним «Палмейрас», «Коринтианс», «Атлетико-МГ» и «Васко».",
+        "importance": "Рейтинг определяет преимущества при жеребьёвках и места в национальных турнирах — а падение «Вилы» несмотря на повышение показывает, что расчёт смотрит на пять лет истории, а не только на текущий сезон. Для клубов Гояса посыл таков: хороший момент нужно превратить в стабильность: «Атлетико-ГО» остаётся впереди, но все три больших клуба столицы — за пределами топ-20."
+      }
+    },
+    "sources": [
+      {
+        "name": "Rádio Metro Mix · Ranking da CBF: Atlético-GO e Vila caem; Goiás mantém posição",
+        "url": "https://www.radiometromix.net/noticia.php?id=33159",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "Esporte Goiano · Goianos na Copa do Brasil 2027 e ranking da CBF",
+        "url": "https://esportegoiano.com.br/vila-5a-fase-atletico-anapolis-na-terceira-veja-detalhes-dos-goianos-copa-do-brasil-2027/",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova-reapresentacao-21-dezembro-quatro-reforcos-2026-12-09",
+    "title": "Vila Nova volta aos treinos em 21 de dezembro com quatro reforços confirmados",
+    "dek": "Tigre terá Goianão, Copa do Brasil, Copa Centro-Oeste e Série A em 2027 e abriu 1.500 vagas de sócio-torcedor.",
+    "summary": "O Vila Nova definiu a data da reapresentação do elenco para a pré-temporada de 2027: 21 de dezembro. O clube já tem quatro reforços confirmados — Kaká, Lucas Rodrigues, César Martins e Eduardo Ribeiro — e manteve o técnico Guto Ferreira, que renovou até dezembro de 2027. O calendário do Tigre em 2027 terá quatro competições: Goianão, Copa do Brasil, Copa Centro-Oeste e Série A, a volta à elite depois de 41 anos. A torcida também ganhou novidades: o clube abriu 1.500 novas vagas no programa de sócio-torcedor.",
+    "importance": "A volta à Série A depois de 41 anos exige elenco maior e mais forte, e o Vila começa a montagem cedo, com a pré-temporada ainda em dezembro. A estreia no Goianão é na primeira semana de janeiro, e o Brasileirão começa em 27 de janeiro — pouco tempo para deixar o time pronto para a elite.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Vila Nova return to training on December 21 with four signings confirmed",
+        "dek": "The Tigre will play the Goianão, Copa do Brasil, Copa Centro-Oeste and Série A in 2027 and opened 1,500 fan-membership places.",
+        "summary": "Vila Nova have set the date for the squad to report back for the 2027 pre-season: December 21. The club already have four signings confirmed — Kaká, Lucas Rodrigues, César Martins and Eduardo Ribeiro — and kept coach Guto Ferreira, who renewed until December 2027. The Tigre's 2027 calendar has four competitions: the Goianão, the Copa do Brasil, the Copa Centro-Oeste and Série A, the return to the top flight after 41 years. Fans also got news: the club opened 1,500 new places in the fan-membership program.",
+        "importance": "Returning to Série A after 41 years demands a bigger, stronger squad, and Vila are starting the rebuild early, with pre-season still in December. The Goianão debut is in the first week of January and the Brasileirão starts on January 27 — little time to get the team ready for the top flight."
+      },
+      "zh-CN": {
+        "title": "维拉诺瓦12月21日恢复训练，已确认四名新援",
+        "dek": "老虎队2027年将参加戈亚斯州锦标赛、巴西杯、中西部杯和甲级联赛，并新增1500个会员名额。",
+        "summary": "维拉诺瓦已确定2027赛季季前训练的归队日期：12月21日。俱乐部已确认四名新援——卡卡、卢卡斯·罗德里格斯、塞萨尔·马丁斯和爱德华多·里贝罗，并留任了已续约至2027年12月的主教练古托·费雷拉。老虎队2027年的赛程包括四项赛事：戈亚斯州锦标赛、巴西杯、中西部杯和甲级联赛，这是球队时隔41年重返顶级联赛。球迷也迎来好消息：俱乐部在会员计划中新增了1500个名额。",
+        "importance": "时隔41年重返甲级联赛需要更大、更强的阵容，维拉诺瓦提早动手，季前训练从12月就开始。戈亚斯州锦标赛首战在1月第一周，巴甲联赛1月27日开赛——留给球队备战顶级联赛的时间不多。"
+      },
+      "ru": {
+        "title": "«Вила Нова» возвращается к тренировкам 21 декабря с четырьмя подтверждёнными новичками",
+        "dek": "В 2027 году «Тигр» сыграет в Гояно, Кубке Бразилии, Кубке Центр-Запад и Серии А; клуб открыл 1 500 мест в программе болельщиков.",
+        "summary": "«Вила Нова» определила дату возвращения команды к тренировкам перед сезоном 2027 года: 21 декабря. У клуба уже четыре подтверждённых новичка — Кака, Лукас Родригес, Сезар Мартинс и Эдуардо Рибейро, — а тренер Гуто Феррейра, продливший контракт до декабря 2027 года, остаётся. Календарь «Тигра» на 2027 год включает четыре турнира: Гояно, Кубок Бразилии, Кубок Центр-Запад и Серию А — возвращение в элиту спустя 41 год. Болельщики тоже получили новость: клуб открыл 1 500 новых мест в программе sócio-torcedor.",
+        "importance": "Возвращение в Серию А спустя 41 год требует более многочисленного и сильного состава, и «Вила» начинает перестройку рано, с предсезонкой ещё в декабре. Дебют в Гояно — в первую неделю января, а чемпионат Бразилии начинается 27 января: времени на подготовку команды к элите немного."
+      }
+    },
+    "sources": [
+      {
+        "name": "Esporte Goiano · Lateral retorna ao Vila, onde tem contrato até 2028",
+        "url": "https://esportegoiano.com.br/apos-emprestimo-mirassol-lateral-retorna-vila-contrato-2028/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "Show de Bola · Vila Nova: reapresentação em 21 de dezembro e quatro reforços",
+        "url": "https://www.youtube.com/watch?v=njuiokHyitw",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-catala-goiano-2027-2026-12-09",
+    "title": "Atlético-GO vai com Ricardo Catalá no Goiano 2027; Goiás segue sem técnico",
+    "dek": "Vila Nova tem Guto Ferreira, Anapolina tem Chamusca e Anápolis tem Edson Silva; Goiás é a exceção.",
+    "summary": "O Atlético-GO já tem treinador definido para o Campeonato Goiano de 2027: Ricardo Catalá. A confirmação foi feita pelo jornalista Thiago Menezes no programa Debate das Feras, da BandNews FM Goiânia. Catalá, que comandava o São Bernardo, substitui Roger Silva, que deixou o comando ao fim da Série B. Segundo o levantamento, os rivais diretos do Dragão já resolveram a questão: o Vila Nova vai com Guto Ferreira, a Anapolina com Marcelo Chamusca e o Anápolis com Edson Silva. O Goiás é a exceção entre os clubes citados e ainda não tem comandante definido para o estadual.",
+    "importance": "Com a pré-temporada começando em dezembro, ter o treinador definido cedo é vantagem: Catalá terá tempo para montar o elenco do Dragão, que passa por reformulação — só dez jogadores têm contrato para 2027. Já o Goiás entra no Goianão, que começa em 6 de janeiro, ainda resolvendo o comando.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Atlético-GO go with Ricardo Catalá in the 2027 Goianão; Goiás still without a coach",
+        "dek": "Vila Nova have Guto Ferreira, Anapolina have Chamusca and Anápolis have Edson Silva; Goiás are the exception.",
+        "summary": "Atlético-GO already have a coach set for the 2027 Campeonato Goiano: Ricardo Catalá. The confirmation came from journalist Thiago Menezes on the Debate das Feras program, on BandNews FM Goiânia. Catalá, who was in charge of São Bernardo, replaces Roger Silva, who left after the Série B campaign. According to the report, the Dragão's direct rivals have settled the matter: Vila Nova go with Guto Ferreira, Anapolina with Marcelo Chamusca and Anápolis with Edson Silva. Goiás are the exception among the clubs mentioned and still have no coach set for the state championship.",
+        "importance": "With pre-season starting in December, having the coach set early is an advantage: Catalá will have time to build the Dragão squad, which is going through a rebuild — only ten players are under contract for 2027. Goiás, meanwhile, head into the Goianão, which starts on January 6, still sorting out the dugout."
+      },
+      "zh-CN": {
+        "title": "戈亚斯竞技确定卡塔拉执教2027年州锦标赛；戈亚斯队仍无主帅",
+        "dek": "维拉诺瓦由古托·费雷拉执教，安纳波利纳由沙穆斯卡执教，安纳波利斯由埃德松·席尔瓦执教；戈亚斯队是例外。",
+        "summary": "戈亚斯竞技已确定2027年戈亚斯州锦标赛的主教练：里卡多·卡塔拉。记者蒂亚戈·梅内塞斯在戈亚尼亚BandNews FM电台的《野兽辩论》节目中确认了这一消息。卡塔拉此前执教圣贝尔纳多，将接替在乙级联赛结束后离任的罗杰·席尔瓦。据报道，红黑军团的直接对手均已解决主帅问题：维拉诺瓦由古托·费雷拉执教，安纳波利纳由马塞洛·沙穆斯卡执教，安纳波利斯由埃德松·席尔瓦执教。戈亚斯队是上述俱乐部中的例外，州锦标赛的主帅人选仍未确定。",
+        "importance": "季前训练12月就开始，尽早确定主帅是一大优势：卡塔拉将有时间组建红黑军团的阵容，球队正经历重建——2027年只有十名球员有合同在身。而戈亚斯队将在1月6日开赛的州锦标赛中，仍未解决主帅问题。"
+      },
+      "ru": {
+        "title": "«Атлетико-ГО» пойдёт с Рикардо Катала в Гояно-2027; у «Гояса» тренера пока нет",
+        "dek": "У «Вилы Новы» — Гуто Феррейра, у «Анаполины» — Шамуска, у «Анаполиса» — Эдсон Силва; «Гояс» — исключение.",
+        "summary": "У «Атлетико-ГО» уже определён тренер на чемпионат Гояно 2027 года: Рикардо Катала. Подтверждение дал журналист Тьяго Менезес в программе Debate das Feras на BandNews FM Гояния. Катала, руководивший «Сан-Бернардо», сменит Рожера Силву, покинувшего команду по окончании Серии В. По данным репортажа, прямые соперники «Дракона» уже решили вопрос: «Вила Нова» пойдёт с Гуто Феррейрой, «Анаполина» — с Марсело Шамуской, «Анаполис» — с Эдсоном Силвой. «Гояс» — исключение среди упомянутых клубов: тренера на чемпионат штата у него пока нет.",
+        "importance": "Когда предсезонка начинается в декабре, раннее назначение тренера — преимущество: у Катала будет время собрать состав «Дракона», который переживает перестройку — на 2027 год контракты есть лишь у десяти игроков. А «Гояс» вступает в Гояно, стартующий 6 января, всё ещё решая вопрос с тренерским мостиком."
+      }
+    },
+    "sources": [
+      {
+        "name": "Dragão Goiano · Atlético-GO vai de Catalá no Goiano 2027",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-vai-de/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "Futebol BR · Atlético-GO tem só dez jogadores com contrato para 2027",
+        "url": "https://futebolbr.com.br/atletico-go-tem-so-dez-jogadores-com-contrato-para-2027/",
+        "publishedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "goias-acordo-verbal-roger-silva-mozart-mirassol-2026-12-09",
+    "title": "Goiás tem acordo verbal com Roger Silva; anúncio depende da saída de Mozart",
+    "dek": "Mozart acertou o retorno ao Mirassol, mas ainda negocia a rescisão com o Verdão, com contrato até 31 de dezembro.",
+    "summary": "O Goiás tem um acordo verbal com o técnico Roger Silva, ex-Atlético-GO, para a temporada 2027. A informação foi apurada pela coluna de Herivelto Nunes, na Tribuna do Planalto, e confirmada por outros veículos. O anúncio oficial, porém, depende da saída de Mozart Santos, que tem contrato com o Verdão até 31 de dezembro e negocia a rescisão — segundo a coluna, há cerca de três meses de salários em atraso. Mozart já acertou o retorno ao Mirassol, onde conquistou o acesso à Série A em 2024, com contrato até o fim de 2027. Se confirmado, Roger Silva comanda o Goiás desde o primeiro jogo do Goiano, contra o Anápolis, em 6 de janeiro.",
+    "importance": "É a troca de comando mais comentada do futebol goiano: Roger Silva, que levou o Atlético-GO aos playoffs do acesso, pode assumir o maior rival meses depois de perder a vaga na Série A justamente para o Vila Nova. O acerto ainda não é oficial — e o Goiás só deve anunciar quando resolver as pendências com Mozart.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-09T10:08:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Goiás have a verbal agreement with Roger Silva; announcement depends on Mozart's exit",
+        "dek": "Mozart have agreed a return to Mirassol, but are still negotiating the exit from the Verdão, with a contract until December 31.",
+        "summary": "Goiás have a verbal agreement with coach Roger Silva, formerly of Atlético-GO, for the 2027 season. The information was reported by Herivelto Nunes's column in Tribuna do Planalto and picked up by other outlets. The official announcement, however, depends on the exit of Mozart Santos, who is under contract with the Verdão until December 31 and is negotiating an early release — according to the column, around three months of wages are owed. Mozart have already agreed a return to Mirassol, where they won promotion to Série A in 2024, with a contract until the end of 2027. If confirmed, Roger Silva will lead Goiás from the first Goianão match, against Anápolis, on January 6.",
+        "importance": "It is the most talked-about coaching change in Goiás football: Roger Silva, who took Atlético-GO to the promotion playoffs, could take charge of their biggest rivals months after losing the Série A place to Vila Nova. The deal is not official yet — and Goiás are only expected to announce it once the issues with Mozart are settled."
+      },
+      "zh-CN": {
+        "title": "戈亚斯队与罗杰·席尔瓦达成口头协议；官宣取决于莫扎特离队",
+        "dek": "莫扎特已同意重返米拉索尔，但仍在与绿衫军协商解约事宜，其合同至12月31日到期。",
+        "summary": "戈亚斯队已与前戈亚斯竞技主教练罗杰·席尔瓦就2027赛季达成口头协议。该消息由《高原论坛报》埃里韦尔托·努内斯的专栏率先报道，并被其他媒体转载。但官方宣布取决于莫扎特·桑托斯的离队：他与绿衫军的合同至12月31日到期，正在协商提前解约——据专栏报道，俱乐部拖欠其约三个月工资。莫扎特已同意重返米拉索尔，他曾在2024年率队升入甲级联赛，新合同至2027年底。如果得到确认，罗杰·席尔瓦将从1月6日对阵安纳波利斯的州锦标赛首场比赛起执教戈亚斯队。",
+        "importance": "这是戈亚斯足坛最受关注的主帅变动：罗杰·席尔瓦曾率戈亚斯竞技打进升级附加赛，几个月后就可能执教最大的对手——而升级名额正是被维拉诺瓦抢走的。这笔交易尚未正式确认——戈亚斯队预计只有在解决与莫扎特的遗留问题后才会官宣。"
+      },
+      "ru": {
+        "title": "«Гояс» договорился с Рожером Силвой устно; объявление зависит от ухода Моцарта",
+        "dek": "Моцарт договорился о возвращении в «Мирассол», но ещё ведёт переговоры о расторжении с «Вердао», контракт которого действует до 31 декабря.",
+        "summary": "«Гояс» устно договорился с тренером Рожером Силвой, бывшим наставником «Атлетико-ГО», на сезон 2027 года. Информацию сообщила колонка Эривелто Нунеса в Tribuna do Planalto, её подхватили другие издания. Официальное объявление, однако, зависит от ухода Моцарта Сантоса, чей контракт с «Вердао» действует до 31 декабря и который договаривается о досрочном расторжении — по данным колонки, клуб должен ему около трёх месяцев зарплаты. Моцарт уже договорился о возвращении в «Мирассол», с которым в 2024 году вышел в Серию А, с контрактом до конца 2027 года. Если переход подтвердится, Рожер Силва возглавит «Гояс» с первого матча Гояно против «Анаполиса» 6 января.",
+        "importance": "Это самая обсуждаемая тренерская перестановка в футболе Гояса: Рожер Силва, выведший «Атлетико-ГО» в плей-офф за выход, может возглавить главного соперника спустя месяцы после того, как место в Серии А досталось «Виле Нове». Сделка пока не официальна — и «Гояс», как ожидается, объявит о ней лишь после решения вопросов с Моцартом."
+      }
+    },
+    "sources": [
+      {
+        "name": "Esporte Goiano · De saída do Goiás, Mozart acerta retorno para clube paulista da Série A",
+        "url": "https://esportegoiano.com.br/saida-goias-mozart-acerta-retorno-para-clube-paulista-serie-a/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "Jogada10 · Mercado da bola (8/12): Roger Silva vai para o rival do Atlético-GO",
+        "url": "https://jogada10.com.br/mercado-da-bola-8-12-jardine-distante-do-fla-e-saida-no-corinthians/",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+    {
+      "id": "goiania-fim-intercontinental-games-25-paises-20261209",
+      "title": "Goiânia espera pilotos de 25 países para os Jogos Intercontinentais de motociclismo",
+      "dek": "O Autódromo Ayrton Senna recebe a competição de 11 a 13 de dezembro, com provas de circuito e motocross.",
+      "summary": "O governo de Goiás informou em 8 de dezembro que espera mais de 70 pilotos de 25 países para o Goiás FIM Intercontinental Games. As provas serão no Autódromo Internacional Ayrton Senna, em Goiânia, de sexta a domingo. É uma competição diferente da etapa da MotoGP prevista para abril de 2027.",
+      "importance": "Quem acompanha motociclismo em Goiás tem um evento internacional no calendário deste fim de semana, sem precisar esperar a próxima etapa da MotoGP.",
+      "category": "esportes",
+      "region": "brasil",
+      "brazilRegion": "centro-oeste",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Goiânia expects riders from 25 countries for the FIM Intercontinental Games",
+          "dek": "The Ayrton Senna circuit hosts road racing and motocross from December 11 to 13.",
+          "summary": "On December 8, the Goiás government said more than 70 riders from 25 countries were expected at the Goiás FIM Intercontinental Games. Races are scheduled from Friday to Sunday at Goiânia’s Ayrton Senna International Circuit. The event is separate from the MotoGP round scheduled for April 2027.",
+          "importance": "Motorcycle racing fans in Goiás have an international event this weekend without waiting for the next MotoGP round."
+        },
+        "zh-CN": {
+          "title": "巴西戈亚尼亚洲际摩托车运动会预计迎来25个国家的车手",
+          "dek": "比赛将于12月11日至13日在塞纳赛道举行，包括公路赛和越野摩托车赛。",
+          "summary": "戈亚斯州政府12月8日表示，预计超过70名来自25个国家的车手将参加国际摩联戈亚斯洲际运动会。比赛从周五到周日在戈亚尼亚的艾尔顿·塞纳国际赛道举行。这与计划于2027年4月举办的MotoGP分站赛是两项不同的赛事。",
+          "importance": "戈亚斯州的摩托车运动爱好者本周末就能关注一项国际赛事，不必等到下一场MotoGP。"
+        },
+        "ru": {
+          "title": "В Гоянии ждут мотогонщиков из 25 стран на Межконтинентальные игры FIM",
+          "dek": "С 11 по 13 декабря трасса имени Айртона Сенны примет кольцевые мотогонки и мотокросс.",
+          "summary": "8 декабря правительство штата Гояс сообщило, что на Межконтинентальных играх FIM ожидается более 70 гонщиков из 25 стран. Соревнования пройдут с пятницы по воскресенье на международном автодроме имени Айртона Сенны в Гоянии. Это отдельное соревнование, не этап MotoGP, намеченный на апрель 2027 года.",
+          "importance": "Любители мотоспорта в Гоясе смогут следить за международными гонками уже в эти выходные, не дожидаясь следующего этапа MotoGP."
+        }
+      },
+      "sources": [
+        {
+          "name": "Governo de Goiás · programação e delegações",
+          "url": "https://goias.gov.br/em-alta-no-turismo-mundial-goiania-recebe-competicao-com-pilotos-de-25-paises/",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "final-nba-cup-celtics-spurs-indianapolis-20261209",
+      "title": "Celtics e Spurs vão decidir a Copa da NBA em Indianápolis",
+      "dek": "Boston passou pelo Atlanta por 111 a 97, e San Antonio venceu Memphis por 109 a 91 nas semifinais.",
+      "summary": "Boston Celtics e San Antonio Spurs conquistaram as vagas na noite de 8 de dezembro. Boston derrotou o Atlanta Hawks por 111 a 97; San Antonio bateu o Memphis Grizzlies por 109 a 91. A final será na sexta-feira, dia 11, às 22h de Brasília, no Hinkle Fieldhouse.",
+      "importance": "As semifinais definiram quem joga pelo título da Copa da NBA. O troféu é separado do campeonato decidido nos playoffs da liga.",
+      "category": "esportes",
+      "region": "mundo",
+      "country": "eua",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Celtics and Spurs to meet in NBA Cup final in Indianapolis",
+          "dek": "Boston beat Atlanta 111–97 and San Antonio defeated Memphis 109–91 in the semifinals.",
+          "summary": "The Boston Celtics and San Antonio Spurs booked their places on December 8. Boston beat the Atlanta Hawks 111–97, while San Antonio defeated the Memphis Grizzlies 109–91. The final is set for Friday, December 11, at 8 p.m. Eastern time (10 p.m. Brasília time) at Hinkle Fieldhouse.",
+          "importance": "The semifinal winners will play for the NBA Cup, a trophy separate from the league championship decided in the playoffs."
+        },
+        "zh-CN": {
+          "title": "凯尔特人与马刺将在印第安纳波利斯争夺NBA杯冠军",
+          "dek": "半决赛中，波士顿以111比97击败亚特兰大，圣安东尼奥以109比91战胜孟菲斯。",
+          "summary": "12月8日晚，波士顿凯尔特人和圣安东尼奥马刺分别击败亚特兰大老鹰和孟菲斯灰熊，晋级NBA杯决赛。决赛定于12月11日星期五美国东部时间20点（巴西利亚时间22点）在欣克尔球馆举行。",
+          "importance": "半决赛胜者将争夺NBA杯。这项奖杯不同于通过季后赛决出的NBA总冠军。"
+        },
+        "ru": {
+          "title": "«Бостон» и «Сан-Антонио» сыграют в финале Кубка НБА в Индианаполисе",
+          "dek": "В полуфиналах «Бостон» обыграл «Атланту» со счётом 111:97, а «Сан-Антонио» победил «Мемфис» — 109:91.",
+          "summary": "8 декабря «Бостон Селтикс» и «Сан-Антонио Спёрс» вышли в финал, победив «Атланта Хокс» и «Мемфис Гриззлис» соответственно. Финал пройдёт в пятницу, 11 декабря, в 20:00 по восточному времени США (22:00 по времени Бразилиа) на арене Hinkle Fieldhouse.",
+          "importance": "Победители полуфиналов разыграют Кубок НБА. Это отдельный трофей, не чемпионский титул, который разыгрывается в плей-офф."
+        }
+      },
+      "sources": [
+        {
+          "name": "NBA · calendário atualizado com os finalistas",
+          "url": "https://www.nba.com//news/emirates-nba-cup-key-dates-schedule",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "NBA · súmula de Celtics e Hawks",
+          "url": "https://www.nba.com/game/0022601229",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "NBA · súmula de Spurs e Grizzlies",
+          "url": "https://www.nba.com/game/0022601230",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "goias-profisco-iii-bid-comissao-senado-20261209",
+      "title": "Comissão do Senado aprova proposta de empréstimo de US$ 90,4 milhões para Goiás",
+      "dek": "O financiamento do BID prevê modernizar a gestão fiscal do estado. A proposta ainda tramita no Senado.",
+      "summary": "A Comissão de Assuntos Econômicos aprovou em 8 de dezembro a proposta que autoriza Goiás a contratar até US$ 90.366.254 com o Banco Interamericano de Desenvolvimento, com garantia da União. O dinheiro é destinado ao Profisco III, programa de modernização da gestão fiscal. O PRS 66/2026 ainda não estava aprovado pelo plenário na tramitação consultada.",
+      "importance": "A votação na comissão faz o projeto avançar, mas não significa que o empréstimo foi contratado ou que o dinheiro já foi liberado.",
+      "category": "economia",
+      "region": "brasil",
+      "brazilRegion": "centro-oeste",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Senate committee backs proposed $90.4 million loan for Goiás",
+          "dek": "The IDB financing would modernize the Brazilian state’s fiscal administration. The proposal remains before the Senate.",
+          "summary": "On December 8, the Economic Affairs Committee approved a proposal allowing Goiás to borrow up to US$90,366,254 from the Inter-American Development Bank with a federal guarantee. The funding is intended for Profisco III, a program to modernize fiscal administration. The full Senate had not yet approved PRS 66/2026 at the time of the check.",
+          "importance": "The committee vote moves the proposal forward. It does not mean the loan has been signed or the money disbursed."
+        },
+        "zh-CN": {
+          "title": "巴西参议院委员会支持戈亚斯州约9040万美元贷款提案",
+          "dek": "美洲开发银行的融资拟用于改善该州财政管理，提案仍在参议院审议。",
+          "summary": "12月8日，巴西参议院经济事务委员会通过提案，授权戈亚斯州在联邦政府担保下向美洲开发银行借款，最高金额为90,366,254美元，资金拟用于财政管理现代化项目Profisco III。截至核查时，参议院全体会议尚未通过PRS 66/2026号提案。",
+          "importance": "委员会表决使提案向前推进，但并不意味着贷款已经签约或款项已经拨付。"
+        },
+        "ru": {
+          "title": "Комитет Сената Бразилии поддержал проект займа на 90,4 млн долларов для Гояса",
+          "dek": "Средства Межамериканского банка развития планируется направить на модернизацию управления финансами штата. Проект ещё рассматривается.",
+          "summary": "8 декабря комитет по экономическим вопросам одобрил предложение разрешить штату Гояс занять до 90 366 254 долларов США у Межамериканского банка развития под гарантию федерального правительства. Средства предназначены для программы модернизации финансового управления Profisco III. На момент проверки проект PRS 66/2026 ещё не был одобрен полным составом Сената.",
+          "importance": "Голосование комитета продвинуло проект, но не означает, что договор уже подписан или средства перечислены."
+        }
+      },
+      "sources": [
+        {
+          "name": "Agência Senado · aprovação na comissão",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/vai-a-plenario-emprestimo-de-us-90-mi-para-goias-modernizar-gestao-fiscal",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Senado Federal · tramitação do PRS 66/2026",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176801",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "china-ipc-ppi-novembro-2026-nbs-20261209",
+      "title": "Preços ao consumidor sobem 0,6% na China; preços na indústria avançam 5,3%",
+      "dek": "Os dados de novembro comparam os dois índices com o mesmo mês de 2025.",
+      "summary": "O órgão de estatísticas da China divulgou em 9 de dezembro que o índice de preços ao consumidor subiu 0,6% em novembro frente a um ano antes. Os preços na saída das fábricas aumentaram 5,3% na mesma comparação, mas recuaram 0,3% em relação a outubro.",
+      "importance": "Os indicadores medem etapas diferentes da economia. A alta na indústria não implica um repasse imediato da mesma magnitude para o consumidor.",
+      "category": "economia",
+      "region": "mundo",
+      "country": "china",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "China’s consumer prices rise 0.6% as factory-gate prices climb 5.3%",
+          "dek": "The November figures compare both indexes with the same month in 2025.",
+          "summary": "China’s statistics bureau reported on December 9 that the consumer price index rose 0.6% in November from a year earlier. Factory-gate prices rose 5.3% year on year but fell 0.3% from October.",
+          "importance": "The indexes track different stages of the economy. Higher factory-gate prices do not mean consumers will immediately face increases of the same size."
+        },
+        "zh-CN": {
+          "title": "中国11月CPI同比上涨0.6%，工业生产者出厂价格上涨5.3%",
+          "dek": "两个指标均与2025年11月相比。",
+          "summary": "中国国家统计局12月9日发布数据：11月居民消费价格指数同比上涨0.6%，工业生产者出厂价格同比上涨5.3%，但较10月下降0.3%。",
+          "importance": "这两个指标衡量经济活动的不同环节。出厂价格上涨不意味着消费者价格会立即出现同等幅度的上涨。"
+        },
+        "ru": {
+          "title": "Потребительские цены в Китае выросли на 0,6%, отпускные цены производителей — на 5,3%",
+          "dek": "Ноябрьские показатели сопоставлены с тем же месяцем 2025 года.",
+          "summary": "9 декабря статистическое ведомство Китая сообщило, что индекс потребительских цен в ноябре вырос на 0,6% год к году. Отпускные цены промышленных производителей выросли на 5,3% в годовом выражении, но снизились на 0,3% по сравнению с октябрём.",
+          "importance": "Индексы измеряют цены на разных этапах экономики. Рост отпускных цен не означает, что розничные цены сразу вырастут на столько же."
+        }
+      },
+      "sources": [
+        {
+          "name": "Departamento Nacional de Estatísticas da China · preços ao consumidor",
+          "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+          "publishedAt": "2026-12-09"
+        },
+        {
+          "name": "Departamento Nacional de Estatísticas da China · preços ao produtor",
+          "url": "https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261209_1966049.html",
+          "publishedAt": "2026-12-09"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "china-russia-pequim-consulta-estrategica-20261209",
+      "title": "China e Rússia discutem cooperação em segurança em Pequim",
+      "dek": "Wang Yi e Sergei Shoigu conduziram a 21ª rodada de consultas estratégicas entre os dois países.",
+      "summary": "O chanceler chinês Wang Yi e o secretário do Conselho de Segurança da Rússia, Sergei Shoigu, se reuniram em Pequim em 8 de dezembro. Segundo o governo chinês, os dois lados concordaram em aprofundar a coordenação. A Reuters registrou que Shoigu também se reuniu separadamente com a autoridade chinesa Chen Wenqing.",
+      "importance": "A reunião indica que o diálogo entre Pequim e Moscou continua ativo. O comunicado sobre a rodada não detalha um novo tratado nem estabelece um cronograma de execução.",
+      "category": "politica",
+      "region": "mundo",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "China and Russia discuss security cooperation in Beijing",
+          "dek": "Wang Yi and Sergei Shoigu led the 21st round of strategic consultations between the two countries.",
+          "summary": "Chinese Foreign Minister Wang Yi and Russian Security Council Secretary Sergei Shoigu met in Beijing on December 8. The Chinese government said the sides agreed to deepen coordination. Reuters reported that Shoigu also held separate talks with Chinese official Chen Wenqing.",
+          "importance": "The meeting shows that dialogue between Beijing and Moscow remains active. The statement on the talks did not detail a new treaty or set out a timetable for implementation."
+        },
+        "zh-CN": {
+          "title": "中俄在北京讨论安全合作",
+          "dek": "王毅和绍伊古共同主持了中俄第二十一轮战略安全磋商。",
+          "summary": "12月8日，中国外交部长王毅与俄罗斯联邦安全会议秘书谢尔盖·绍伊古在北京会晤。中方表示，双方同意深化协调。路透社报道，绍伊古还与中国官员陈文清另行会谈。",
+          "importance": "此次会晤表明中俄仍在保持对话。有关本轮磋商的通报未公布新条约细节或执行时间表。"
+        },
+        "ru": {
+          "title": "Китай и Россия обсудили сотрудничество в сфере безопасности в Пекине",
+          "dek": "Ван И и Сергей Шойгу провели 21-й раунд стратегических консультаций двух стран.",
+          "summary": "Глава МИД Китая Ван И и секретарь Совета безопасности России Сергей Шойгу встретились в Пекине 8 декабря. По заявлению китайской стороны, участники согласились углубить координацию. Reuters сообщило, что Шойгу также отдельно встретился с китайским чиновником Чэнь Вэньцином.",
+          "importance": "Встреча свидетельствует о продолжении диалога между Пекином и Москвой. В сообщении о консультациях нет подробностей нового договора или графика его реализации."
+        }
+      },
+      "sources": [
+        {
+          "name": "Ministério das Relações Exteriores da China · comunicado da reunião",
+          "url": "https://www.mfa.gov.cn/mfa_eng/wjbzhd/202612/t20261209_12075691.html",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Reuters · cobertura do encontro",
+          "url": "https://www.reuters.com/world/china/china-russia-pledge-closer-strategic-coordination-security-talks-beijing-2026-12-08/",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "eua-denuncia-exportacao-servidores-nvidia-20261209",
+      "title": "EUA ampliam denúncia sobre suposto desvio de servidores com chips Nvidia",
+      "dek": "Promotores federais incluíram mais um acusado no processo sobre exportações para a China.",
+      "summary": "O Departamento de Justiça dos Estados Unidos tornou pública em 8 de dezembro uma denúncia atualizada que inclui Shuwei Shao no caso. Promotores alegam que servidores de alto desempenho com tecnologia da Nvidia foram desviados para a China em violação aos controles de exportação dos EUA. Outros dois acusados já constavam do processo desde março. As acusações ainda precisam ser provadas.",
+      "importance": "O caso mostra que controles de exportação podem alcançar servidores completos, não apenas chips vendidos separadamente. A denúncia não equivale a uma condenação.",
+      "category": "tech",
+      "region": "mundo",
+      "country": "eua",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "US expands indictment over alleged diversion of servers with Nvidia chips",
+          "dek": "Federal prosecutors added another defendant to the case involving exports to China.",
+          "summary": "On December 8, the US Justice Department unsealed a superseding indictment adding Shuwei Shao to the case. Prosecutors allege that high-performance servers containing Nvidia technology were diverted to China in violation of US export controls. Two other defendants had been charged in March. The allegations have yet to be proven.",
+          "importance": "The case illustrates that export controls can apply to complete servers, not just chips sold separately. An indictment is not a conviction."
+        },
+        "zh-CN": {
+          "title": "美国扩大对涉嫌转运搭载英伟达芯片服务器案件的起诉",
+          "dek": "联邦检察官在这起涉及向中国出口的案件中新增一名被告。",
+          "summary": "美国司法部12月8日公布一份更新后的起诉书，将Shuwei Shao列为被告。检方指控，搭载英伟达技术的高性能服务器被违规转运至中国，涉嫌违反美国出口管制规定。另两名被告已于3月被起诉。相关指控仍有待证实。",
+          "importance": "此案说明出口管制可能适用于整台服务器，而不仅仅是单独销售的芯片。起诉并不等于定罪。"
+        },
+        "ru": {
+          "title": "США расширили обвинение по делу о предполагаемой поставке серверов с чипами Nvidia в Китай",
+          "dek": "Федеральная прокуратура добавила в дело ещё одного обвиняемого.",
+          "summary": "8 декабря Минюст США обнародовал обновлённое обвинительное заключение, включив в дело Шувэя Шао. По версии прокуратуры, высокопроизводительные серверы с технологиями Nvidia перенаправлялись в Китай в нарушение экспортных ограничений США. Двум другим фигурантам предъявили обвинения в марте. Обвинения ещё предстоит доказать.",
+          "importance": "Дело показывает, что экспортные ограничения могут распространяться на серверы целиком, а не только на отдельно продаваемые чипы. Обвинительное заключение не является приговором."
+        }
+      },
+      "sources": [
+        {
+          "name": "Departamento de Justiça dos EUA · denúncia atualizada",
+          "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
+    {
+      "id": "amazonas-senado-autoriza-credito-bird-585-mi-20261209",
+      "title": "Senado aprova autorização para Amazonas contratar US$ 585 milhões com o Banco Mundial",
+      "dek": "O crédito externo tem garantia da União e se destina a um programa estadual de sustentabilidade.",
+      "summary": "O plenário do Senado aprovou em 8 de dezembro a proposta que autoriza o governo do Amazonas a contratar US$ 585 milhões com o Banco Internacional para Reconstrução e Desenvolvimento, do Grupo Banco Mundial. Segundo o Senado, a operação tem garantia federal e se destina ao programa estadual de sustentabilidade fiscal, econômica, social e ambiental.",
+      "importance": "A aprovação dá aval à contratação do crédito. Ela não comprova que os recursos tenham sido transferidos ao estado.",
+      "category": "economia",
+      "region": "brasil",
+      "brazilRegion": "norte",
+      "breaking": false,
+      "translations": {
+        "en": {
+          "title": "Brazil’s Senate approves authorization for Amazonas to borrow $585 million from the World Bank",
+          "dek": "The federally guaranteed loan is intended to support a state sustainability program.",
+          "summary": "On December 8, the full Senate approved a proposal authorizing Amazonas to borrow US$585 million from the International Bank for Reconstruction and Development, part of the World Bank Group. The Senate said the federally guaranteed loan would support the state’s fiscal, economic, social and environmental sustainability program.",
+          "importance": "The vote authorizes the borrowing. It does not establish that the funds have been transferred to the state."
+        },
+        "zh-CN": {
+          "title": "巴西参议院批准亚马孙州向世界银行借款5.85亿美元",
+          "dek": "这笔由联邦政府担保的对外贷款拟用于州级可持续发展项目。",
+          "summary": "12月8日，巴西参议院全体会议通过提案，授权亚马孙州政府向世界银行集团旗下的国际复兴开发银行借款5.85亿美元。参议院表示，这笔由联邦政府担保的贷款拟用于该州财政、经济、社会和环境可持续发展项目。",
+          "importance": "此次表决批准借款，但并不代表资金已经拨付给该州。"
+        },
+        "ru": {
+          "title": "Сенат Бразилии разрешил штату Амазонас занять 585 млн долларов у Всемирного банка",
+          "dek": "Внешний заём под федеральную гарантию предназначен для программы устойчивого развития штата.",
+          "summary": "8 декабря Сенат Бразилии одобрил предложение разрешить правительству штата Амазонас занять 585 млн долларов США у Международного банка реконструкции и развития, входящего в Группу Всемирного банка. По данным Сената, заём под федеральную гарантию предназначен для программы финансовой, экономической, социальной и экологической устойчивости штата.",
+          "importance": "Голосование даёт разрешение на заём, но не подтверждает, что деньги уже перечислены штату."
+        }
+      },
+      "sources": [
+        {
+          "name": "Agência Senado · votação no plenário",
+          "url": "https://www12.senado.leg.br/noticias/materias/2026/12/08/senado-aprova-pedidos-de-emprestimo-internacional-para-uniao-estados-e-municipios",
+          "publishedAt": "2026-12-08"
+        },
+        {
+          "name": "Senado Federal · tramitação do PRS 68/2026",
+          "url": "https://www25.senado.leg.br/web/atividade/materias/-/materia/176803",
+          "publishedAt": "2026-12-08"
+        }
+      ],
+      "publishedAt": "2026-12-09T10:03:03Z"
+    },
   {
     "id": "br-magalu-muse-compras-meta-20261208",
     "title": "Magalu integra catálogo ao Muse, agente de IA da Meta",
