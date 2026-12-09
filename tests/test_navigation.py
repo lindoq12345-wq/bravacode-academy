@@ -282,11 +282,13 @@ class NavigationTest(unittest.TestCase):
                     expect(expand).to_have_attribute("aria-expanded", "false")
                     expect(panel.locator(".radio-options")).to_be_hidden()
                     self.assertLessEqual(bar.bounding_box()["height"], 54)
-                    self.assertLessEqual(bar.bounding_box()["width"], 268)
-                    if path == "radar-esporte.html":
-                        expect(bar.locator(".radio-mini-screen svg")).to_be_visible()
-                        expect(bar.locator(".radio-mini-screen [data-now]")).to_have_attribute("class", "brava-radio-sr-only")
-                        self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 44)
+                    self.assertLessEqual(bar.bounding_box()["width"], 240)
+                    expect(bar.locator(".radio-mini-screen")).to_have_count(0)
+                    expect(bar.locator("[data-now]")).to_have_attribute("class", "brava-radio-sr-only")
+                    expect(expand.locator(".brava-radio-search-icon")).to_have_text("📻")
+                    expect(expand.locator(".brava-radio-search-icon")).to_be_visible()
+                    self.assertGreaterEqual(expand.bounding_box()["width"], 44)
+                    self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 44)
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                     original_y = bar.bounding_box()["y"]
                     self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
