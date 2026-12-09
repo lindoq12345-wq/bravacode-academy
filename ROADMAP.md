@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] A capa reaproveita a barra compacta e prioriza a edição nova das 7h de Brasília; notícias de última hora válidas conservam prioridade.
+
 - [x] Adicionar janela nativa fora do Radar para vídeos nos navegadores compatíveis; manter miniatura interna quando indisponível.
 
 - [x] Encurtar a barra de mídia do Esporte com ícone de rádio e alvos de toque preservados.

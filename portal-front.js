@@ -10,6 +10,31 @@ const topics = Object.freeze({
 const dateLong = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' });
 const dateShort = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' });
 const clock = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const editionClock = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit',
+  hourCycle: 'h23', timeZone: 'America/Sao_Paulo',
+});
+const refreshInterval = 60_000;
+const breakingWindow = 6 * 3600_000;
+function editionDay(instant) {
+  const parts = Object.fromEntries(editionClock.formatToParts(instant).map(part => [part.type, part.value]));
+  return Date.UTC(+parts.year, +parts.month - 1, +parts.day - (+parts.hour < 7 ? 1 : 0));
+}
+function isUrgent(item, now) {
+  const age = now - Date.parse(item.publishedAt);
+  return item.breaking === true && age >= 0 && age < breakingWindow;
+}
+export function rankCover(items, now = Date.now()) {
+  return items.map(item => {
+    const published = Date.parse(item.publishedAt);
+    return { item, published, day: editionDay(published), urgent: isUrgent(item, now) };
+  }).sort((a, b) => Number(b.urgent) - Number(a.urgent) ||
+    b.day - a.day ||
+    Number(b.item.lang === 'pt-BR') - Number(a.item.lang === 'pt-BR') ||
+    Number(b.item.featured === true) - Number(a.item.featured === true) ||
+    b.published - a.published)
+    .map(entry => entry.item);
+}
 const field = (root, selector) => root.querySelector(selector);
 let snapshot = null;
 let request = null;
@@ -71,7 +96,7 @@ function story(item, lead = false) {
   link.href = articlePath(item.id);
   link.lang = item.lang;
   heading.append(link);
-  if (item.breaking === true && Date.now() - Date.parse(item.publishedAt) < 6 * 3600_000) copy.append(el('strong', 'portal-breaking', 'Última hora'));
+  if (isUrgent(item, Date.now())) copy.append(el('strong', 'portal-breaking', 'Última hora'));
   else if (item.featured === true) copy.append(el('strong', 'portal-breaking', 'Destaque'));
   copy.append(el('p', 'portal-kicker', topics[item.category]), heading, stamp(item));
   container.append(copy);
@@ -98,7 +123,7 @@ function coverStories(items, lead) {
   }
   return result;
 }
-function coverReel(items, lead) {
+function coverReel(items, lead, previousScene) {
   const slides = coverStories(items, lead);
   const card = story(lead, true);
   if (slides.length < 2) return card;
@@ -137,6 +162,7 @@ function coverReel(items, lead) {
     card.dataset.topic = slide.item.category;
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === current)));
     if (announce) {
+      card.dataset.manualScene = slide.id;
       copy.classList.add('portal-reel-enter');
       announcer.textContent = slide.label + ': ' + slide.item.title;
     }
@@ -174,14 +200,16 @@ function coverReel(items, lead) {
   card.addEventListener('click', event => {
     if (suppress && event.detail && event.target.closest('a')) event.preventDefault();
   }, { capture: true });
-  apply(0, false);
+  const restored = slides.findIndex(scene => scene.id === previousScene);
+  if (restored >= 0) card.dataset.manualScene = previousScene;
+  apply(Math.max(0, restored), false);
   return card;
 }
-function fetchFront() {
-  if (snapshot && Date.now() - snapshot.received < 120000) return Promise.resolve(snapshot);
+function fetchFront(force = false) {
+  if (!force && snapshot && Date.now() - snapshot.received < refreshInterval) return Promise.resolve(snapshot);
   if (request) return request;
   request = (async () => {
-    const response = await fetch('./api/noticias', { signal: AbortSignal.timeout(15000) });
+    const response = await fetch('./api/noticias', { cache: 'no-cache', signal: AbortSignal.timeout(15000) });
     if (!response.ok) throw new Error('notícias indisponíveis');
     const data = await response.json();
     if (!Array.isArray(data.items) || !Array.isArray(data.sources)) throw new Error('notícias inválidas');
@@ -202,10 +230,23 @@ export function bindFront(root) {
 
   const reserve = () => { menu.hidden = false; menu.disabled = true; menu.classList.add('portal-topics-pending'); };
   reserve();
-  let active = 'all', feed;
-  function render() {
-    const items = feed.items.filter(item => active === 'all' || item.category === active);
-    const lead = items.find(item => item.lang === 'pt-BR') || items[0];
+  let active = 'all', feed, loadInFlight = false, renderKey, updateAfterFocus = false;
+  function render(quiet = false) {
+    const now = Date.now();
+    const items = rankCover(feed.items.filter(item => active === 'all' || item.category === active), now);
+    const nextKey = JSON.stringify([active, feed.checked, items.map(item => [
+      item.id, item.title, item.dek, item.source, item.publishedAt, item.lang, item.category, item.region,
+      item.featured === true, isUrgent(item, now),
+    ])]);
+    if (nextKey === renderKey) return;
+    if (quiet && content.contains(document.activeElement)) {
+      updateAfterFocus = true;
+      return;
+    }
+    updateAfterFocus = false;
+    renderKey = nextKey;
+    const previousScene = quiet ? content.querySelector('[data-cover-reel]')?.dataset.manualScene : undefined;
+    const lead = items[0];
     if (!lead) {
       content.replaceChildren(el('p', 'portal-empty', 'Sem manchetes recentes neste tema. Explore os outros filtros ou abra o Radar.'));
       status.textContent = 'Nenhuma manchete exibida.';
@@ -219,7 +260,7 @@ export function bindFront(root) {
       if (another) rest[3] = another;
     }
     const stage = el('div', 'portal-stage');
-    stage.append(active === 'all' ? coverReel(items, lead) : story(lead, true));
+    stage.append(active === 'all' ? coverReel(items, lead, previousScene) : story(lead, true));
     if (rest.length) {
       const latest = el('section', 'portal-latest');
       latest.setAttribute('aria-labelledby','portal-latest-heading');
@@ -232,12 +273,18 @@ export function bindFront(root) {
     status.textContent = `${rest.length + 1} manchetes na capa` +
       (feed.checked ? ' · Edição publicada às ' + clock.format(feed.checked) + ' (Brasília)' : '') + '.';
   }
-  async function load() {
-    retry.hidden = true;
-    content.setAttribute('aria-busy','true');
-    status.textContent = 'Carregando a edição da BravaCode…';
+  async function load({ quiet = false, force = false } = {}) {
+    if (loadInFlight) return;
+    loadInFlight = true;
+    if (!quiet) {
+      retry.hidden = true;
+      content.setAttribute('aria-busy','true');
+      if (!feed) status.textContent = 'Carregando a edição da BravaCode…';
+    }
     try {
-      feed = await fetchFront();
+      const refreshed = await fetchFront(force);
+      if (quiet && feed?.checked && (!refreshed.checked || refreshed.checked < feed.checked)) return;
+      feed = refreshed;
       if (!root.isConnected) return;
       if (feed.checked) {
         edition.textContent = dateLong.format(feed.checked);
@@ -245,9 +292,14 @@ export function bindFront(root) {
       }
       menu.disabled = !feed.items.length;
       if (feed.items.length) menu.classList.remove('portal-topics-pending');
-      render();
+      retry.hidden = true;
+      render(quiet);
     } catch {
       if (!root.isConnected) return;
+      if (feed?.items.length) {
+        retry.hidden = false;
+        return;
+      }
       const alternate = el('section','portal-empty');
       alternate.append(el('h2','', 'O Radar continua disponível.'));
       alternate.append(el('p','', 'Não conseguimos carregar a edição agora. Abra o blog ou tente novamente; os cursos continuam abaixo.'));
@@ -258,6 +310,7 @@ export function bindFront(root) {
       status.textContent = 'Manchetes indisponíveis neste momento.';
       retry.hidden = false;
     } finally {
+      loadInFlight = false;
       content.setAttribute('aria-busy','false');
     }
   }
@@ -268,6 +321,22 @@ export function bindFront(root) {
     for (const control of menu.querySelectorAll('button')) control.setAttribute('aria-pressed', String(control === button));
     render();
   });
-  retry.addEventListener('click', load);
+  retry.addEventListener('click', () => void load({ force: true }));
+  content.addEventListener('focusout', () => {
+    queueMicrotask(() => {
+      if (updateAfterFocus && !content.contains(document.activeElement)) render(true);
+    });
+  });
+  const refresh = (force = false) => {
+    if (!root.isConnected) {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', onVisibility);
+      return;
+    }
+    if (!document.hidden) void load({ quiet: true, force });
+  };
+  const onVisibility = () => refresh();
+  const timer = window.setInterval(() => refresh(true), refreshInterval);
+  document.addEventListener('visibilitychange', onVisibility);
   void load();
 }

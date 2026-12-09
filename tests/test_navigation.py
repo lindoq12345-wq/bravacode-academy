@@ -80,7 +80,7 @@ class NavigationTest(unittest.TestCase):
                 Player: class {
                   constructor(frame, opts) {
                     setTimeout(() => {
-                      if (frame.src.includes("lwnBB9FYKnc") || frame.src.includes("rYjPe4Bj81Y")) {
+                      if (["kg6fXDHklIE","LnOd8ncLZFQ","4VLuNQPebFI","ILzmyXr_alw","P0d18ewyL34"].some(id => frame.src.includes(id))) {
                         opts.events.onError({data: 101});
                       } else {
                         opts.events.onReady();
@@ -126,13 +126,13 @@ class NavigationTest(unittest.TestCase):
         tv.get_by_role("button", name="Xsports", exact=False).click()
         expect(tv.get_by_role("status")).to_contain_text("reprise oficial")
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
-        tv.get_by_role("button", name="CazéTV", exact=False).click()
+        tv.get_by_role("button", name="CazéTV · sinal 1", exact=False).click()
         expect(tv.get_by_role("status")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
         expect(tv.get_by_role("status")).to_contain_text("narração sem imagens do jogo")
         expect(tv.locator("iframe")).to_have_count(1)
         expect(tv.locator("iframe")).to_have_attribute("allowfullscreen", "")
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/lwnBB9FYKnc", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(tv).to_have_attribute("data-mini", "")
         self.page.locator("#classificacao").scroll_into_view_if_needed()
@@ -141,7 +141,7 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.get_by_text("Resumo visivel sem sair da pagina.")).to_be_visible()
         expect(tv.locator("iframe")).to_be_in_viewport()
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/lwnBB9FYKnc", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Restaurar Brava TV").click()
         expect(tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
         self.page.keyboard.press("Escape")
@@ -1410,6 +1410,51 @@ class NavigationTest(unittest.TestCase):
         page.reload()
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
+
+    def test_home_refreshes_headline_after_brasilia_edition(self):
+        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+        self.addCleanup(context.close)
+        page = context.new_page()
+        page.clock.install(time=datetime(2026, 12, 9, 9, 59, 40, tzinfo=timezone.utc))
+        prior = {"id": "ba11111111111111", "title": "Destaque fixado de ontem", "featured": True,
+                 "lang": "pt-BR", "source": "Fonte", "category": "tech", "region": "mundo",
+                 "publishedAt": "2026-12-08T18:00:00Z"}
+        fresh = {"id": "ba22222222222222", "title": "Manchete da nova edicao", "lang": "pt-BR",
+                 "source": "Fonte", "category": "economia", "region": "brasil",
+                 "publishedAt": "2026-12-09T10:00:10Z"}
+        feed = {"items": [prior], "sources": [{"name": "Redação", "ok": True}],
+                "checkedAt": prior["publishedAt"]}
+        context.route("**/api/noticias", lambda route: route.fulfill(json=feed))
+        page.goto(self.url)
+        hero = page.locator(".portal-hero h2")
+        expect(hero).to_have_text(prior["title"])
+        feed.update({"items": [prior, fresh], "checkedAt": fresh["publishedAt"]})
+        page.clock.fast_forward(65000)
+        expect(hero).to_have_text(fresh["title"])
+        expect(page.locator(".portal-hero h2 a")).to_have_attribute("href", "/noticia-ba22222222222222.html")
+        expect(page.locator("#portal-status")).to_contain_text("Edição publicada")
+        self.assertEqual(page.url, self.url)
+
+    def test_home_dock_integrates_tv_radio_and_existing_ambient_audio(self):
+        requests = []
+        self.context.route("https://ice4.somafm.com/**", lambda route: (requests.append("ambient"), route.abort()))
+        self.context.route("https://www.youtube.com/iframe_api", lambda route: (requests.append("video"), route.abort()))
+        self.context.route("**/api/radio-radar?*", lambda route: (requests.append("radio"), route.fulfill(json=[])))
+        for width in (320, 1440):
+            self.page.set_viewport_size({"width": width, "height": 844})
+            self.page.goto(self.url + "#inicio", wait_until="domcontentloaded")
+            dock = self.page.locator("#radio-brava .radio-mini")
+            expect(dock.get_by_role("button", name="Tocar Rádio Brava")).to_be_visible()
+            expect(dock.get_by_role("button", name="Tocar música ambiente")).to_be_visible()
+            self.assertEqual(requests, [])
+            dock.get_by_role("button", name="Abrir Brava TV Esportes").click()
+            dialog = self.page.get_by_role("dialog", name="Brava TV Esportes")
+            expect(dialog.get_by_role("button", name="Canal GOAT", exact=False).first).to_be_visible()
+            expect(dialog.locator("iframe")).to_have_count(0)
+            self.assertEqual(requests, [])
+            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+            dialog.get_by_role("button", name="Fechar Brava TV").click()
+            expect(dialog).not_to_be_visible()
 
     def test_cover_reel_supports_theme_buttons_keyboard_and_touch(self):
         fake = {"checkedAt": "2026-12-09T10:00:00Z", "sources": [],
