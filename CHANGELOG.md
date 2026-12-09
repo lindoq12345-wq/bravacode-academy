@@ -4,7 +4,7 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
-- Brava TV: alternativa oficial para a Copinha e menus separados de notícias e esportes na capa e nos dois Radares.
+- Restaurado o player integrado da Brava TV nas três páginas, sem atalhos que abrem outra aba nem sinais da CazéTV indisponíveis.
 
 - Brava TV dos dois Radares: área Rádios de Goiás com áudio ao vivo da Bandeirantes Goiânia e da Sagres 730.
 
