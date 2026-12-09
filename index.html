@@ -146,6 +146,47 @@
     </section>
   </main>
   <footer class="site-footer"><span data-i18n="footerEducation">BravaCode Academy · Educação gratuita · Conteúdo original.</span><span><a href="#cursos">Cursos</a> · <a href="./verificar.html">Verificar certificado</a> · <a href="#apoio">Apoio</a> · <a href="https://radio-brava.vercel.app/" target="_blank" rel="noopener noreferrer" lang="pt-BR">Rádio Brava <span aria-hidden="true">↗</span><span class="sr-only">(abre em nova aba)</span></a></span><span lang="pt-BR">Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <div class="ambient-player" id="ambient-player">
+    <button type="button" id="ambient-toggle" class="ambient-toggle" aria-pressed="false" aria-label="Tocar música ambiente" title="Música ambiente para estudar — Groove Salad, SomaFM">
+      <span class="ambient-icon" aria-hidden="true">♪</span>
+      <span id="ambient-label">Música ambiente</span>
+    </button>
+    <audio id="ambient-audio" preload="none" src="https://ice4.somafm.com/groovesalad-128-mp3"></audio>
+  </div>
+  <noscript><style>#ambient-player{display:none!important}</style></noscript>
+  <style>
+    .ambient-player{position:fixed;right:1rem;bottom:1rem;z-index:60}
+    .ambient-toggle{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(11,13,26,.92);color:#fff;font:inherit;font-size:.95rem;cursor:pointer;box-shadow:0 .25rem 1rem rgba(0,0,0,.35)}
+    .ambient-toggle:hover,.ambient-toggle:focus-visible{border-color:#fff;outline:none}
+    .ambient-toggle.is-playing{border-color:#7dd3fc}
+    .ambient-icon{font-size:1.1rem;line-height:1}
+  </style>
+  <script>
+    (function () {
+      var audio = document.getElementById("ambient-audio");
+      var button = document.getElementById("ambient-toggle");
+      var label = document.getElementById("ambient-label");
+      if (!audio || !button || !label) return;
+      audio.volume = 0.6;
+      function setState(playing) {
+        button.setAttribute("aria-pressed", playing ? "true" : "false");
+        button.setAttribute("aria-label", playing ? "Pausar música ambiente" : "Tocar música ambiente");
+        label.textContent = playing ? "Pausar música" : "Música ambiente";
+        button.classList.toggle("is-playing", playing);
+      }
+      button.addEventListener("click", function () {
+        if (audio.paused) {
+          var play = audio.play();
+          if (play && play.catch) play.catch(function () { setState(false); label.textContent = "Rádio indisponível"; });
+        } else {
+          audio.pause();
+        }
+      });
+      audio.addEventListener("play", function () { setState(true); });
+      audio.addEventListener("pause", function () { setState(false); });
+      audio.addEventListener("error", function () { setState(false); label.textContent = "Rádio indisponível"; });
+    })();
+  </script>
 </body>
 </html>
 

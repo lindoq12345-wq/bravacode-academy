@@ -24,6 +24,14 @@
       "headers": [{ "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }]
     },
     {
+      "source": "/",
+      "headers": [{ "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }]
+    },
+    {
+      "source": "/index.html",
+      "headers": [{ "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }]
+    },
+    {
       "source": "/radar-esporte.html",
       "headers": [
         { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" },
