@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <link rel="stylesheet" href="./radar-esporte.css?v=mundo1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
-  <link rel="stylesheet" href="./radar-banner.css?v=1">
+  <link rel="stylesheet" href="./radar-banner.css?v=azul1">
   <script type="module" src="./radar-esporte-tema.js?v=1"></script>
   <script type="module" src="./radar-campeonatos.js?v=2"></script>
   <script type="module" src="./radar-esporte-noticias.js?v=mundo1"></script>
@@ -25,8 +25,8 @@
   <meta property="og:url" content="https://bravacode-academy.vercel.app/radar-esporte.html">
   <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./radio-radar.css?v=1">
-  <script type="module" src="./radio-radar.js?v=1"></script>
+  <link rel="stylesheet" href="./radio-radar.css?v=mini1">
+  <script type="module" src="./radio-radar.js?v=mini1"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -45,28 +45,32 @@
   </header>
 
   <main id="main" class="sports-shell" tabindex="-1">
-    <details id="radio-brava" class="radio-radar" lang="pt-BR">
-      <summary>📻 Rádio Brava · Ouvir e pedir uma estação</summary>
-      <p>Rádios do mundo inteiro, sem sair do Radar.</p>
-      <div class="radio-controls">
-        <button type="button" data-voice aria-pressed="false" disabled>🎙 Pedir por voz</button>
-        <button type="button" data-auto aria-pressed="false">Tocar automático</button>
-        <button type="button" data-next disabled>Próxima rádio</button>
+    <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Rádio Brava">
+      <div class="radio-mini">
+        <button type="button" data-mini-play aria-label="Tocar Rádio Brava" title="Tocar ou pausar" disabled><span aria-hidden="true">▸</span></button>
+        <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
+        <div class="radio-mini-screen"><strong>Rádio Brava</strong><span data-now>Ao vivo</span></div>
+        <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Estações e voz" disabled><span aria-hidden="true">☰</span></button>
       </div>
-      <p data-voice-help>Diga “tocar jazz do Brasil”, “próxima rádio” ou “parar”. O microfone só é acionado pelo botão; o navegador pode usar um serviço de reconhecimento de voz.</p>
-      <form>
-        <label>País <select name="countrycode"><option value="">Mundo inteiro</option></select></label>
-        <label>Nome da estação <input name="name" type="search" maxlength="80" placeholder="Ex.: Rádio Cultura"></label>
-        <label>Gênero <select name="tag"><option value="">Todos</option><option value="ambient">Ambiente</option><option value="jazz">Jazz</option><option value="rock">Rock</option><option value="sertanejo">Sertanejo</option><option value="samba">Samba</option><option value="mpb">MPB</option><option value="news">Notícias</option><option value="classical">Clássica</option></select></label>
-        <button type="submit">Buscar rádios</button>
-      </form>
-      <p><strong>Estação: </strong><span data-now>Nenhuma selecionada</span></p>
-      <audio controls preload="none" aria-label="Player da Rádio Brava"></audio>
-      <p role="status" aria-live="polite"></p>
-      <ul aria-label="Estações encontradas"></ul>
-      <button type="button" data-more hidden>Mais estações</button>
-      <noscript>Ative o JavaScript para carregar as estações e usar o player.</noscript>
-    </details>
+      <p class="radio-mini-status" role="status" aria-live="polite"></p>
+      <div id="radio-brava-options" class="radio-options" hidden>
+        <div class="radio-controls">
+          <button type="button" data-voice aria-pressed="false" disabled>🎙 Pedir por voz</button>
+          <button type="button" data-auto aria-pressed="false">Tocar automático</button>
+        </div>
+        <p data-voice-help>Diga “tocar jazz do Brasil”, “próxima rádio” ou “parar”. O microfone só é acionado pelo botão; o navegador pode usar um serviço de reconhecimento de voz.</p>
+        <form>
+          <label>País <select name="countrycode"><option value="">Mundo inteiro</option></select></label>
+          <label>Nome da estação <input name="name" type="search" maxlength="80" placeholder="Ex.: Rádio Cultura"></label>
+          <label>Gênero <select name="tag"><option value="">Todos</option><option value="ambient">Ambiente</option><option value="jazz">Jazz</option><option value="rock">Rock</option><option value="sertanejo">Sertanejo</option><option value="samba">Samba</option><option value="mpb">MPB</option><option value="news">Notícias</option><option value="classical">Clássica</option></select></label>
+          <button type="submit">Buscar rádios</button>
+        </form>
+        <audio controls preload="none" aria-label="Player da Rádio Brava"></audio>
+        <ul aria-label="Estações encontradas"></ul>
+        <button type="button" data-more hidden>Mais estações</button>
+      </div>
+      <noscript>Ative o JavaScript para ouvir a Rádio Brava.</noscript>
+    </section>
     <section class="sports-hero" aria-labelledby="sports-title">
       <div class="sports-hero-copy">
         <p class="sports-eyebrow"><span class="sports-live-dot" aria-hidden="true"></span> RADAR DO ESPORTE</p>

@@ -86,6 +86,51 @@ class NavigationTest(unittest.TestCase):
                     expect(self.page.locator("#radio-brava").get_by_role("button", name="Buscar rádios")).to_be_visible()
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_radio_miniplayer_is_compact_and_keeps_extra_controls_closed(self):
+        def catalog(route):
+            if "lista=paises" in route.request.url:
+                return route.fulfill(json=[])
+            return route.fulfill(json={"stations": [{"id": "mini", "name": "Estação Teste",
+                "country": "Brasil", "url": "https://audio.example.org/test"}], "hasMore": False})
+        self.context.route("**/api/radio-radar?*", catalog)
+        self.context.route("https://audio.example.org/**", lambda route: route.fulfill(body=""))
+        self.context.add_init_script("""
+            Object.defineProperty(HTMLMediaElement.prototype, 'paused', {get() { return !this.testPlaying; }});
+            HTMLMediaElement.prototype.play = async function () { this.testPlaying = true; this.dispatchEvent(new Event('playing')); };
+            HTMLMediaElement.prototype.pause = function () { this.testPlaying = false; this.dispatchEvent(new Event('pause')); };
+        """)
+        for path in ("noticias.html", "radar-esporte.html"):
+            for width in (320, 1440):
+                with self.subTest(path=path, width=width):
+                    self.page.set_viewport_size({"width": width, "height": 844})
+                    self.page.goto(self.url + path)
+                    panel = self.page.locator("#radio-brava")
+                    bar = panel.locator(".radio-mini")
+                    expand = bar.get_by_role("button", name="Estações e voz")
+                    expect(bar.get_by_role("button", name="Tocar Rádio Brava")).to_be_enabled()
+                    expect(expand).to_have_attribute("aria-expanded", "false")
+                    expect(panel.locator(".radio-options")).to_be_hidden()
+                    self.assertLessEqual(bar.bounding_box()["height"], 54)
+                    self.assertLessEqual(bar.bounding_box()["width"], 290)
+                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                    original_y = bar.bounding_box()["y"]
+                    self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    self.page.wait_for_function("window.scrollY > 200")
+                    self.assertAlmostEqual(bar.bounding_box()["y"], original_y, delta=1)
+                    self.page.evaluate("window.scrollTo(0, 0)")
+                    self.page.wait_for_function("window.scrollY === 0")
+                    self.assertAlmostEqual(bar.bounding_box()["y"], original_y, delta=1)
+                    expand.press("Enter")
+                    expect(panel.get_by_role("button", name="Buscar rádios")).to_be_visible()
+                    self.page.keyboard.press("Escape")
+                    expect(panel.locator(".radio-options")).to_be_hidden()
+                    expect(expand).to_be_focused()
+                    bar.get_by_role("button", name="Tocar Rádio Brava").click()
+                    expect(panel.locator("[data-now]")).to_have_text("Estação Teste")
+                    bar.get_by_role("button", name="Pausar Rádio Brava").click()
+                    expect(bar.get_by_role("button", name="Tocar Rádio Brava")).to_be_enabled()
+                    expect(panel.locator(".radio-options")).to_be_hidden()
+
     def test_radio_voice_and_search_work_in_both_radares(self):
         def catalog(route):
             params = parse_qs(urlparse(route.request.url).query)
