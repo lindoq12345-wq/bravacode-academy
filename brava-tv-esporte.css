@@ -58,20 +58,20 @@
   #brava-tv-open { bottom: calc(max(.65rem, env(safe-area-inset-bottom)) + 3.1rem); }
 }
 
-/* Brava Ao Vivo: TV e rádio no mesmo controle, apenas no Esporte. */
-.radar-esporte-page {
+/* Brava Ao Vivo: TV e rádio no mesmo controle nos dois Radares. */
+:is(.radar-esporte-page, .brava-media-news) {
   --live-bottom: max(.65rem, env(safe-area-inset-bottom));
   --live-right: max(.65rem, env(safe-area-inset-right));
   --live-dock-height: 3.25rem;
 }
-.radar-esporte-page:has(.radio-radar) { padding-bottom: 4rem; }
-.radar-esporte-page .radio-radar {
+:is(.radar-esporte-page, .brava-media-news):has(.radio-radar) { padding-bottom: 4rem; }
+:is(.radar-esporte-page, .brava-media-news) .radio-radar {
   right: var(--live-right);
   bottom: var(--live-bottom);
   width: max-content;
   max-width: calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left)));
 }
-.radar-esporte-page .radio-radar .radio-mini {
+:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini {
   grid-template-columns: repeat(3, minmax(0, auto)) minmax(0, auto) repeat(2, minmax(0, auto));
   gap: .14rem;
   padding: .22rem;
@@ -80,7 +80,7 @@
   background: #151e30;
   box-shadow: 0 .4rem 1rem #09112642;
 }
-.radar-esporte-page .radio-mini-screen {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini-screen {
   position: relative;
   width: 1.55rem; min-height: 1.9rem; align-self: center; place-items: center;
   padding: 0;
@@ -88,20 +88,20 @@
   background: #0e1627;
   color: #b1dbec;
 }
-.radar-esporte-page .brava-radio-sr-only {
+:is(.radar-esporte-page, .brava-media-news) .brava-radio-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
   border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
-.radar-esporte-page .radio-radar .radio-mini button {
+:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini button {
   width: 44px;
   min-height: 44px;
   height: 44px;
   border-radius: .48rem;
 }
-.radar-esporte-page .radio-radar .radio-mini button:focus-visible {
+:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini button:focus-visible {
   outline-offset: -3px;
 }
-.radar-esporte-page .radio-mini #brava-tv-open {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open {
   position: static;
   z-index: auto;
   margin-left: 0;
@@ -111,23 +111,23 @@
   color: #f0ddff;
   box-shadow: none;
 }
-.radar-esporte-page .radio-mini #brava-tv-open[hidden] {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open[hidden] {
   display: none;
 }
-.radar-esporte-page .radio-mini #brava-tv-open svg {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open svg {
   width: 19px;
   height: 19px;
   color: currentColor;
 }
-.radar-esporte-page .radio-mini #brava-tv-open span {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open span {
   display: none;
 }
-.radar-esporte-page .radio-mini #brava-tv-open[aria-expanded="true"] {
+:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open[aria-expanded="true"] {
   color: #291a4b;
   background: #eedfff;
 }
-.radar-esporte-page #brava-tv,
-.radar-esporte-page #brava-tv[data-mini] {
+:is(.radar-esporte-page, .brava-media-news) #brava-tv,
+:is(.radar-esporte-page, .brava-media-news) #brava-tv[data-mini] {
   z-index: 71;
   right: var(--live-right);
   left: auto;
@@ -135,14 +135,14 @@
   max-height: calc(100dvh - var(--live-bottom) - var(--live-dock-height) - 1rem);
   border-radius: .85rem;
 }
-.radar-esporte-page #brava-tv {
+:is(.radar-esporte-page, .brava-media-news) #brava-tv {
   width: min(30rem, calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left))));
 }
-.radar-esporte-page #brava-tv[data-mini] {
+:is(.radar-esporte-page, .brava-media-news) #brava-tv[data-mini] {
   width: min(19.6rem, calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left))));
 }
 
-.radar-esporte-page:has(#radio-brava-options:not([hidden])) #brava-tv { visibility: hidden; }
+:is(.radar-esporte-page, .brava-media-news):has(#radio-brava-options:not([hidden])) #brava-tv { visibility: hidden; }
 #sports-news-editions[hidden] { display: none; }
 #sports-news-editions { margin-block: .65rem; }
 #sports-news-list details { margin-top: .5rem; }

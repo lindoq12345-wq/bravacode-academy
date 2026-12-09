@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar de Noticias e Esporte: barra compacta de radio e TV com a semifinal da Copinha Feminina na CazeTV.
+
 - Radar do Esporte: botão flutuante Brava TV, com player oficial de vídeo/narração e troca de sinal quando uma fonte falha.
 
 - Botões: retorno visual ao pressionar, com contraste sem escala quando o usuário reduz movimentos.
