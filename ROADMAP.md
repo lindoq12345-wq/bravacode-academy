@@ -142,3 +142,5 @@ A validação de interface usou Chromium com dimensões de celular, tablet e des
 - Capa escura original, temas persistentes, caminhos de estudo e navegação responsiva. HTML sem JavaScript e laboratório preservados.
 - Lighthouse antes → depois (Performance/Acessibilidade/Boas práticas/SEO): desktop 96/100/100/100 → 99/100/100/100; mobile 71/100/100/100 → 95/100/100/100. Build, lint, 54 testes JS, 140 casos Python e 16 Playwright em dist passaram.
 - Aguarda aprovação antes de push ou deploy. Em homologação, conferir Android físico, conta de aluno, conexão Supabase, Pix bancário real (se autorizado) e uma emissão assinada fictícia. O CLS móvel ainda pode baixar de 0,120 para 0,100 ou menos.
+
+- Radar do Esporte: manter um único banner no topo, preservando os atalhos existentes.

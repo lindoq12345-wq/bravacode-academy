@@ -181,3 +181,5 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 - Capa original com notícias na frente, trilhas, laboratório, progresso, certificados, apoio e FAQ. Base escura e modo claro preservado.
 - Playwright cobre navegação, tema, idioma, PWA, QR/cópia Pix com dados de teste e execução real do laboratório.
 - Lighthouse da home: desempenho desktop 96 → 99, mobile 71 → 95; acessibilidade, boas práticas e SEO 100 nos dois perfis. Não publicado.
+
+- Radar do Esporte: capa inferior duplicada removida; cabeçalho e atalhos preservados.
