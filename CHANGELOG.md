@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Nos dois Radares, o ícone 📻 ocupa o botão de busca no lugar da lupa, sem mudar a função.
+
 - Radar de Noticias e Esporte: barra compacta de radio e TV com a semifinal da Copinha Feminina na CazeTV.
 
 - Radar do Esporte: botão flutuante Brava TV, com player oficial de vídeo/narração e troca de sinal quando uma fonte falha.

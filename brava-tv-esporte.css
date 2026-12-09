@@ -72,7 +72,7 @@
   max-width: calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left)));
 }
 :is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini {
-  grid-template-columns: repeat(3, minmax(0, auto)) minmax(0, auto) repeat(2, minmax(0, auto));
+  grid-template-columns: repeat(5, minmax(0, auto));
   gap: .14rem;
   padding: .22rem;
   border-color: #49597a;
@@ -80,13 +80,8 @@
   background: #151e30;
   box-shadow: 0 .4rem 1rem #09112642;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini-screen {
-  position: relative;
-  width: 1.55rem; min-height: 1.9rem; align-self: center; place-items: center;
-  padding: 0;
-  border-radius: .42rem;
-  background: #0e1627;
-  color: #b1dbec;
+:is(.radar-esporte-page, .brava-media-news) .brava-radio-search-icon {
+  font-size: 1.05rem; line-height: 1;
 }
 :is(.radar-esporte-page, .brava-media-news) .brava-radio-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
