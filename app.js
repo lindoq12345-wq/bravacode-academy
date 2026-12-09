@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup } from './portal-front.js?v=previa1';
+import { bindFront, frontMarkup } from './portal-front.js?v=home1';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { aprendaMaisCourses, escolaVirtualCourses, findAprendaMaisCourses, findEscolaVirtualCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=gov1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
@@ -248,6 +248,7 @@ function homeMarkup() {
  const progress = tr('certificateProgress').replace('{done}', completed).replace('{total}', lessons.length);
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
  return `<section class="home-intro localized-home" ${lang}>
+  <div class="home-floats" aria-hidden="true"><span class="home-float">while</span><span class="home-float">import</span><span class="home-float">for</span><span class="home-float">AI</span><span class="home-float">def</span><span class="home-float">&lt;/&gt;</span></div>
   <div class="home-copy">
    <p class="eyebrow">ACADEMY · ENSINO GRATUITO</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
    <p>${esc(tr('heroDescription'))}</p>

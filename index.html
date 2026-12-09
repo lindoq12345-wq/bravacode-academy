@@ -37,16 +37,19 @@
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <link rel="stylesheet" href="./brava-nav.css?v=atalhos1">
   <link rel="stylesheet" href="./radar-banner.css?v=azul1">
+  <link rel="stylesheet" href="./home-animado.css?v=home1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
+  <script type="module" src="./home-animado.js?v=home1"></script>
   <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
   <noscript><style>
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
   <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=radar-fundo1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=previa1"></script>
+  <script type="module" src="app.js?v=home1"></script>
 </head>
 <body class="portal-edition">
+  <div class="home-backdrop" aria-hidden="true"><span class="tema-radar is-on"></span><span></span></div>
   <a class="skip" href="#main" data-i18n="skip">Ir ao conteúdo</a>
   <header class="site-header academy-header">
     <a class="brand" href="#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span><span>BravaCode <small>ACADEMY</small></span></a>
@@ -95,6 +98,7 @@
     <section class="portal-front" id="portal-front" data-static-cover lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
       <div class="portal-edition" id="inicio"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
       <div class="portal-masthead">
+        <div class="home-floats" aria-hidden="true"><span class="home-float">&lt;/&gt;</span><span class="home-float">print()</span><span class="home-float">{ }</span><span class="home-float">def</span><span class="home-float">=&gt;</span><span class="home-float">AI</span></div>
         <div>
           <h1 id="portal-title">Notícias do Brasil e do mundo</h1>
           <p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p>
