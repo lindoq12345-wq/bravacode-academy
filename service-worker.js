@@ -1,6 +1,6 @@
-const CACHE_NAME = "bravacode-shell-esteira1";
+const CACHE_NAME = "bravacode-shell-menu-capa2";
 const PRECACHE = [
-  "./brava-cinema.css?v=reel1", "./brava-nav.css?v=atalhos1", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
+  "./brava-cinema.css?v=reel1", "./brava-nav.css?v=capa2", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
   "./style.css?v=0.4.0-visual1", "./visual-refresh.css?v=0.4.1-nav1", "./course-catalog.css?v=oficinas-ia1", "./python-lab.css?v=0.4.0-pratica4", "./app.js?v=esteira1", "./home-animado.js?v=home1", "./home-animado.css?v=home1", "./assistant-faq.js?v=0.4.0-faq1", "./ai-architecture.js?v=1", "./ai-workshops.js?v=1", "./triagem-de-pautas.json",
