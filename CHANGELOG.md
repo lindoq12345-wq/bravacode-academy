@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar do Esporte: botão flutuante Brava TV, com player oficial de vídeo/narração e troca de sinal quando uma fonte falha.
+
 - Botões: retorno visual ao pressionar, com contraste sem escala quando o usuário reduz movimentos.
 
 - Navegação: menus nas páginas da Academy e do Radar seguem a paleta e os controles da capa, com suporte a teclado e movimento reduzido.

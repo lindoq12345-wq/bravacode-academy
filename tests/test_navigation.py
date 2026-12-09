@@ -71,6 +71,72 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
+    def test_brava_tv_only_on_sports_with_local_fallback(self):
+        requested = []
+        def fake_player(route):
+            route.fulfill(content_type="application/javascript", body=r"""
+              window.YT = {
+                PlayerState: {BUFFERING: 3, PLAYING: 1, ENDED: 0},
+                Player: class {
+                  constructor(frame, opts) {
+                    setTimeout(() => {
+                      if (frame.src.includes("lwnBB9FYKnc") || frame.src.includes("rYjPe4Bj81Y")) {
+                        opts.events.onError({data: 101});
+                      } else {
+                        opts.events.onReady();
+                        opts.events.onStateChange({data: 1});
+                      }
+                    }, 40);
+                  }
+                  destroy() {}
+                }
+              };
+              window.onYouTubeIframeAPIReady();
+            """)
+        def mock_frame(route):
+            requested.append(urlparse(route.request.url).path)
+            route.fulfill(content_type="text/html", body="<p>Player de teste</p>")
+        self.context.route("https://www.youtube.com/iframe_api", fake_player)
+        self.context.route("https://www.youtube-nocookie.com/embed/**", mock_frame)
+        self.page.goto(self.url + "noticias.html", wait_until="domcontentloaded")
+        expect(self.page.locator("#brava-tv-open")).to_have_count(0)
+        self.page.set_viewport_size({"width": 320, "height": 640})
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        launcher = self.page.get_by_role("button", name="Abrir Brava TV Esportes")
+        expect(launcher).to_be_visible()
+        self.page.locator(".sports-footer").scroll_into_view_if_needed()
+        launcher_box = launcher.bounding_box()
+        radio_box = self.page.locator("#radio-brava").bounding_box()
+        self.assertLessEqual(launcher_box["x"] + launcher_box["width"], radio_box["x"])
+        launcher.press("Enter")
+        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        expect(tv).to_be_visible()
+        expect(tv.locator("iframe")).to_have_count(0)
+        self.assertEqual([], requested)
+        expect(tv.get_by_role("link")).to_have_count(0)
+        self.assertLessEqual(tv.bounding_box()["x"] + tv.bounding_box()["width"], 320)
+        tv.get_by_role("button", name="CazéTV", exact=False).click()
+        expect(tv.get_by_role("status")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
+        expect(tv.get_by_role("status")).to_contain_text("narração sem imagens do jogo")
+        expect(tv.locator("iframe")).to_have_count(1)
+        expect(tv.locator("iframe")).to_have_attribute("allowfullscreen", "")
+        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        self.assertEqual(["/embed/lwnBB9FYKnc", "/embed/-n3OMD6Evk8"], requested)
+        tv.get_by_role("button", name="Minimizar Brava TV").click()
+        expect(tv).to_have_attribute("data-mini", "")
+        self.page.locator("#classificacao").scroll_into_view_if_needed()
+        expect(tv.locator("iframe")).to_be_in_viewport()
+        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        self.assertEqual(["/embed/lwnBB9FYKnc", "/embed/-n3OMD6Evk8"], requested)
+        tv.get_by_role("button", name="Restaurar Brava TV").click()
+        expect(tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
+        self.page.keyboard.press("Escape")
+        expect(tv).not_to_be_visible()
+        expect(launcher).to_be_focused()
+        expect(launcher).to_have_attribute("aria-expanded", "false")
+        expect(self.page.locator("#brava-tv iframe")).to_have_count(0)
+        expect(self.page.locator("#radio-brava")).to_be_visible()
+
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
             for role in ("contentinfo", "navigation"):
@@ -205,7 +271,7 @@ class NavigationTest(unittest.TestCase):
                 self.page.set_viewport_size({"width": width, "height": 844})
                 response = self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
                 self.assertEqual(response.headers["cross-origin-embedder-policy"], "unsafe-none")
-                self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com; connect-src 'self' https://sportscore.com")
+                self.assertEqual(response.headers["content-security-policy"], "frame-src https://football-mania.com https://www.youtube-nocookie.com; connect-src 'self' https://sportscore.com")
                 intro = self.page.get_by_role("heading", name="Placares, agenda e resultados")
                 expect(intro).to_be_visible()
                 expect(self.page.get_by_text("Equipe editorial")).to_have_count(0)
