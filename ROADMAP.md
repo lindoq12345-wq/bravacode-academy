@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Encurtar a barra de mídia do Esporte com ícone de rádio e alvos de toque preservados.
+
 - [x] Separar as rádios por região de jogos e reprises na Brava TV; usar só fontes oficiais verificadas e não presumir cobertura contínua de futebol.
 
 - [x] Unificar Rádio e TV no Esporte, com leitura na própria página sem mudar as proteções do site.

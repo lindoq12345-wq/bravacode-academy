@@ -221,7 +221,11 @@ class NavigationTest(unittest.TestCase):
                     expect(expand).to_have_attribute("aria-expanded", "false")
                     expect(panel.locator(".radio-options")).to_be_hidden()
                     self.assertLessEqual(bar.bounding_box()["height"], 54 if path == "radar-esporte.html" else 43)
-                    self.assertLessEqual(bar.bounding_box()["width"], 352 if path == "radar-esporte.html" else 238)
+                    self.assertLessEqual(bar.bounding_box()["width"], 268 if path == "radar-esporte.html" else 238)
+                    if path == "radar-esporte.html":
+                        expect(bar.locator(".radio-mini-screen svg")).to_be_visible()
+                        expect(bar.locator(".radio-mini-screen [data-now]")).to_have_attribute("class", "brava-radio-sr-only")
+                        self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 44)
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                     original_y = bar.bounding_box()["y"]
                     self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
