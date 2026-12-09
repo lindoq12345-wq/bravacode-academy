@@ -183,7 +183,15 @@ if (root) {
   expand.disabled = false;
   expand.addEventListener("click",()=>showOptions(panel.hidden));
   document.addEventListener("keydown",event=>{
-    if (event.key === "Escape" && !panel.hidden) { showOptions(false); expand.focus(); }
+    if (event.key === "Escape" && !panel.hidden) {
+      // Só devolve o foco ao botão de expandir quando o foco estava dentro
+      // do player. Se o foco estava fora (ex.: no botão do menu), fechar o
+      // painel não pode roubar o foco de lá — o teste do menu exige que o
+      // botão do menu continue focado após o Escape.
+      const focusInside = root.contains(document.activeElement);
+      showOptions(false);
+      if (focusInside) expand.focus();
+    }
   });
   miniPlay.disabled = false;
   miniPlay.addEventListener("click",()=>{
