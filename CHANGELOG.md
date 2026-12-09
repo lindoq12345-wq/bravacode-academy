@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Botões: retorno visual ao pressionar, com contraste sem escala quando o usuário reduz movimentos.
+
 - Navegação: menus nas páginas da Academy e do Radar seguem a paleta e os controles da capa, com suporte a teclado e movimento reduzido.
 
 - Capa inicial: esteira de manchetes com temas, gesto no celular e navegação por teclado, sem rotação automática.

@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Oferecer retorno visual ao pressionar controles, sem mudar suas ações.
+
 - [x] Aplicar a identidade visual da capa aos menus da Academy, notícias, esportes e carreira.
 
 - [x] Esteira na capa inicial com Tecnologia, Brasil e Esportes, respeitando movimento reduzido.

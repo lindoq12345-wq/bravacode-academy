@@ -1,0 +1,23 @@
+/* Retorno tátil visual: só acontece enquanto o controle estiver pressionado. */
+:where(button,input:is([type="button"],[type="submit"],[type="reset"],[type="image"]),
+  [role="button"],details>summary,.academy-header nav a[href],.revista-header nav a[href],
+  .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),
+  a:is(.button,.quiet-button,.text-button,.btn,.cta,.primary,.secondary,.carreira-button,.sports-button,.portal-archive,
+      .radar-whatsapp,.radio-button,.renew-button,.revista-button,.action-button)):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
+  filter:brightness(.84) saturate(1.14);
+}
+@media (prefers-reduced-motion:no-preference) {
+  :where(button,input:is([type="button"],[type="submit"],[type="reset"],[type="image"]),
+    [role="button"],details>summary,.academy-header nav a[href],.revista-header nav a[href],
+    .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),
+    a:is(.button,.quiet-button,.text-button,.btn,.cta,.primary,.secondary,.carreira-button,.sports-button,.portal-archive,
+        .radar-whatsapp,.radio-button,.renew-button,.revista-button,.action-button)):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
+    scale:.975;
+  }
+}
+@media (forced-colors:active) {
+  :where(button,input:is([type="button"],[type="submit"],[type="reset"]),[role="button"],details>summary):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
+    outline:2px solid Highlight;
+    outline-offset:2px;
+  }
+}
