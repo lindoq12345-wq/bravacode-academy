@@ -71,7 +71,7 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
-    def test_brava_tv_only_on_sports_with_local_fallback(self):
+    def test_brava_tv_on_both_radares_with_local_fallback(self):
         requested = []
         def fake_player(route):
             route.fulfill(content_type="application/javascript", body=r"""
@@ -80,7 +80,7 @@ class NavigationTest(unittest.TestCase):
                 Player: class {
                   constructor(frame, opts) {
                     setTimeout(() => {
-                      if (["kg6fXDHklIE","LnOd8ncLZFQ","4VLuNQPebFI","ILzmyXr_alw","P0d18ewyL34"].some(id => frame.src.includes(id))) {
+                      if ((location.pathname.endsWith("/radar-esporte.html") && frame.src.includes("yph4XbYqzSA")) || ["kg6fXDHklIE","LnOd8ncLZFQ","4VLuNQPebFI","ILzmyXr_alw","P0d18ewyL34"].some(id => frame.src.includes(id))) {
                         opts.events.onError({data: 101});
                       } else {
                         opts.events.onReady();
@@ -104,7 +104,22 @@ class NavigationTest(unittest.TestCase):
              "category": "tecnologia", "publishedAt": "2026-12-09T13:01:00Z"},
         ]}))
         self.page.goto(self.url + "noticias.html", wait_until="domcontentloaded")
-        expect(self.page.locator("#brava-tv-open")).to_have_count(0)
+        news_launcher = self.page.locator("#radio-brava .radio-mini #brava-tv-open")
+        expect(news_launcher).to_be_visible()
+        self.assertEqual([], requested)
+        news_launcher.click()
+        news_tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        expect(news_tv.locator("iframe")).to_have_count(0)
+        news_tv.get_by_role("button", name="CazéTV · Copinha Feminina", exact=False).click()
+        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/yph4XbYqzSA"))
+        expect(news_tv.get_by_role("status")).to_contain_text("Fluminense × Internacional")
+        news_tv.get_by_role("button", name="Minimizar Brava TV").click()
+        expect(news_tv).to_have_attribute("data-mini", "")
+        expect(news_tv.locator("iframe")).to_be_in_viewport()
+        expect(self.page).to_have_url(self.url + "noticias.html")
+        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("embed/yph4XbYqzSA"))
+        self.assertEqual(["/embed/yph4XbYqzSA"], requested)
+        requested.clear()
         self.page.set_viewport_size({"width": 320, "height": 640})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         launcher = self.page.get_by_role("button", name="Abrir Brava TV Esportes")
@@ -132,7 +147,7 @@ class NavigationTest(unittest.TestCase):
         expect(tv.locator("iframe")).to_have_count(1)
         expect(tv.locator("iframe")).to_have_attribute("allowfullscreen", "")
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/yph4XbYqzSA", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(tv).to_have_attribute("data-mini", "")
         self.page.locator("#classificacao").scroll_into_view_if_needed()
@@ -141,7 +156,7 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.get_by_text("Resumo visivel sem sair da pagina.")).to_be_visible()
         expect(tv.locator("iframe")).to_be_in_viewport()
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
+        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/kg6fXDHklIE", "/embed/yph4XbYqzSA", "/embed/LnOd8ncLZFQ", "/embed/4VLuNQPebFI", "/embed/ILzmyXr_alw", "/embed/P0d18ewyL34", "/embed/-n3OMD6Evk8"], requested)
         tv.get_by_role("button", name="Restaurar Brava TV").click()
         expect(tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
         self.page.keyboard.press("Escape")
@@ -266,8 +281,8 @@ class NavigationTest(unittest.TestCase):
                     expect(bar.get_by_role("button", name="Tocar Rádio Brava")).to_be_enabled()
                     expect(expand).to_have_attribute("aria-expanded", "false")
                     expect(panel.locator(".radio-options")).to_be_hidden()
-                    self.assertLessEqual(bar.bounding_box()["height"], 54 if path == "radar-esporte.html" else 43)
-                    self.assertLessEqual(bar.bounding_box()["width"], 268 if path == "radar-esporte.html" else 238)
+                    self.assertLessEqual(bar.bounding_box()["height"], 54)
+                    self.assertLessEqual(bar.bounding_box()["width"], 268)
                     if path == "radar-esporte.html":
                         expect(bar.locator(".radio-mini-screen svg")).to_be_visible()
                         expect(bar.locator(".radio-mini-screen [data-now]")).to_have_attribute("class", "brava-radio-sr-only")

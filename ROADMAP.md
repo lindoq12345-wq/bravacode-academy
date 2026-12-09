@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Unificar o visual da barra de Rádio e TV no Radar de Notícias e no Esporte, com a semifinal oficial da Copinha Feminina nos dois catálogos.
+
 - [x] A capa reaproveita a barra compacta e prioriza a edição nova das 7h de Brasília; notícias de última hora válidas conservam prioridade.
 
 - [x] Adicionar janela nativa fora do Radar para vídeos nos navegadores compatíveis; manter miniatura interna quando indisponível.
