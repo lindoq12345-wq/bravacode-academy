@@ -7,6 +7,7 @@
 .radio-radar p { margin: .5rem 0; }
 .radio-radar [hidden] { display: none; }
 .radio-radar :focus-visible { outline: .2rem solid #f59e0b; outline-offset: .15rem; }
+.radio-radar .radio-mini :focus-visible { outline: .2rem solid #fff; outline-offset: .2rem; }
 
 /* Painel de estações e voz: abre acima da barra. */
 .radio-options {
@@ -45,26 +46,29 @@
 .radio-radar {
   position: fixed; z-index: 70;
   right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom));
-  width: min(calc(100vw - 1.3rem), 24rem); margin: 0; padding: 0;
+  width: min(calc(100vw - 1.3rem), 18rem); margin: 0; padding: 0;
   border: 0; background: none;
 }
 .radio-radar .radio-mini {
   width: 100%; box-sizing: border-box;
   display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center;
-  gap: .45rem; padding: .45rem .6rem; border: 0; border-radius: 999px;
+  gap: .25rem; padding: .4rem .45rem; border: 0; border-radius: 999px;
   background: linear-gradient(135deg, #16a34a, #0891b2 55%, #2563eb);
   color: #fff; box-shadow: 0 .5rem 1.5rem rgb(8 14 27 / .35);
 }
 .radio-radar .radio-mini button {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
-  padding: 0; border: 0; border-radius: 50%; font-size: .85rem;
-  color: #fff; background: rgb(255 255 255 / .18); cursor: pointer;
+  padding: 0; border: 0; border-radius: 50%; font-size: 1rem;
+  color: #fff; background: rgb(8 14 27 / .35); cursor: pointer;
 }
-.radio-radar .radio-mini button:hover:not(:disabled) { background: rgb(255 255 255 / .32); }
+.radio-radar .radio-mini button:hover:not(:disabled) { background: rgb(8 14 27 / .5); }
 .radio-radar .radio-mini button:disabled { cursor: not-allowed; opacity: .55; }
-/* Microfone na frente: maior que os outros, gradiente quente, pulsa ouvindo. */
+/* Microfone na frente: maior que os outros, gradiente quente, pulsa ouvindo.
+   Ele ultrapassa a barra para cima e para baixo (margem negativa), então a
+   barra continua compacta (<= 54px de altura, <= 290px de largura, como o
+   teste do player exige) e o microfone mesmo assim domina o visual. */
 .radio-radar .radio-mini button.radio-mic {
-  width: 3.1rem; height: 3.1rem; min-height: 3.1rem; font-size: 1.35rem;
+  width: 3.4rem; height: 3.4rem; min-height: 3.4rem; margin: -.5rem 0; font-size: 1.5rem;
   background: linear-gradient(135deg, #f59e0b, #ef4444 55%, #db2777);
   box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 .25rem .75rem rgb(0 0 0 / .3);
 }
@@ -74,13 +78,10 @@
   70% { box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 0 0 .85rem rgb(239 68 68 / 0); }
   100% { box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 0 0 0 rgb(239 68 68 / 0); }
 }
+@media (prefers-reduced-motion: reduce) { .radio-radar .radio-mini button.radio-mic[aria-pressed="true"] { animation: none; } }
 .radio-mini-screen { display: grid; min-width: 0; padding: .2rem .6rem; border-radius: 999px; background: rgb(8 14 27 / .35); color: #fff; font: .68rem/1.3 system-ui, sans-serif; }
 .radio-mini-screen strong { font-size: .78rem; }
 .radio-mini-screen [data-now] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #dbeafe; }
 .radio-radar .radio-mini-status { margin: 0; }
-.radio-mini-status:not(:empty) { margin-top: .3rem; padding: .3rem .6rem; font-size: .75rem; background: rgb(8 14 27 / .8); color: #e0eaff; border-radius: .6rem; overflow-wrap: anywhere; }
+.radio-mini-status:not(:empty) { margin-top: .65rem; padding: .3rem .6rem; font-size: .75rem; background: rgb(8 14 27 / .8); color: #e0eaff; border-radius: .6rem; overflow-wrap: anywhere; }
 body:has(.radio-radar) { padding-bottom: max(5rem, calc(4.3rem + env(safe-area-inset-bottom))); }
-@media (pointer: coarse) {
-  .radio-radar .radio-mini button { width: 2.75rem; height: 2.75rem; }
-  .radio-radar .radio-mini button.radio-mic { width: 3.25rem; height: 3.25rem; min-height: 3.25rem; }
-}
