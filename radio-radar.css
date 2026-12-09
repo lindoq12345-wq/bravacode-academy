@@ -1,8 +1,4 @@
-/* Rádio Brava flutuante — barra colorida, microfone grande na frente.
-   A lógica mora em radio-radar.js: os ganchos data-* abaixo não podem mudar
-   de nome (data-voice, data-mini-play, data-next, data-expand, data-auto,
-   data-now, data-more) nem a ordem do microfone no DOM, pois o JS pega o
-   primeiro [data-voice] que encontrar. */
+/* Mini-player Rádio Brava: visor escuro e controles coloridos. */
 .radio-radar { box-sizing: border-box; scroll-margin-top: 7rem; }
 .radio-radar p { margin: .5rem 0; }
 .radio-radar [hidden] { display: none; }
@@ -12,17 +8,26 @@
 /* Painel de estações e voz: abre acima da barra. */
 .radio-options {
   position: absolute; right: 0; bottom: calc(100% + .45rem); margin: 0;
-  box-sizing: border-box; width: min(calc(100vw - 1.3rem), 27rem);
-  max-height: min(65dvh, 32rem); overflow: auto; overscroll-behavior: contain;
-  padding: .8rem; border: 1px solid #becdf5; border-top: .35rem solid #0891b2;
+  box-sizing: border-box; width: min(calc(100vw - 1.3rem), 19rem);
+  max-height: min(60dvh, 23rem); overflow: auto; overscroll-behavior: contain;
+  padding: .75rem; border: 1px solid #becdf5; border-top: .15rem solid #0891b2;
   border-radius: .8rem; background: #f2f6ff; color: #172449;
   box-shadow: 0 .75rem 2rem rgb(8 14 27 / .25);
 }
 .radio-options form, .radio-options .radio-controls {
-  display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin: .8rem 0;
+  display: flex; flex-wrap: wrap; align-items: end; gap: .4rem; margin: .45rem 0;
 }
-.radio-options label { display: grid; gap: .22rem; flex: 1 1 10rem; min-width: 0; font-weight: 650; }
-.radio-options label:nth-child(2) { flex-grow: 2; }
+.radio-search-heading { display: flex; justify-content: space-between; align-items: center; gap: .35rem; }
+.radio-options .radio-search-heading button { min-height: 2rem; width: 2rem; padding: 0; }
+.radio-options form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.radio-options label { display: grid; min-width: 0; gap: .15rem; font-size: .75rem; font-weight: 650; }
+.radio-options label:nth-child(2) { grid-column: 1 / -1; grid-row: 1; }
+.radio-options form button { grid-column: 1 / -1; }
+.radio-options [data-voice-help] { font-size: .73rem; line-height: 1.35; }
+.radio-voice-tips { flex: 1 1 7rem; align-self: center; font-size: .75rem; }
+.radio-voice-tips summary { cursor: pointer; }
+.radio-voice-tips[open] { flex-basis: 100%; }
+.radio-options .radio-controls button { min-height: 2rem; font-size: .75rem; }
 .radio-options button, .radio-options input, .radio-options select {
   box-sizing: border-box; min-height: 2.75rem; max-width: 100%; font: inherit;
   border: 1px solid #637cb8; border-radius: .55rem; padding: .45rem .7rem;
@@ -34,43 +39,40 @@
   background: #254493; color: #fff; border-color: #254493; font-weight: 700;
 }
 .radio-options button:disabled { cursor: not-allowed; opacity: .65; }
-.radio-options audio { width: min(33rem, 100%); display: block; }
-.radio-options ul { list-style: none; padding: 0; display: flex; gap: .45rem; flex-wrap: wrap; max-height: 10rem; overflow-y: auto; padding: .15rem; }
+.radio-options audio { width: 100%; display: block; margin-block-start: .35rem; }
+.radio-options audio:not([src]) { display: none; }
+.radio-options ul { list-style: none; padding: 0; display: grid; gap: .3rem; max-height: 7.5rem; overflow-y: auto; padding: .15rem; }
 .radio-options li { min-width: 0; max-width: 100%; }
 .radio-options li button { overflow-wrap: anywhere; text-align: start; }
 .radio-options [data-now] { overflow-wrap: anywhere; }
 [data-theme="dark"] .radio-options { background: #151f36; border-color: #4968ad; color: #f2f6ff; color-scheme: dark; }
 [data-theme="dark"] .radio-options :is(button, input, select):not([aria-pressed="true"]):not([type="submit"]) { background: #1f2e50; color: #fff; border-color: #8198c9; }
 
-/* Barra flutuante colorida. */
+/* Barra discreta: a cor fica só nos comandos. */
 .radio-radar {
   position: fixed; z-index: 70;
   right: max(.65rem, env(safe-area-inset-right)); bottom: max(.65rem, env(safe-area-inset-bottom));
-  width: min(calc(100vw - 1.3rem), 18rem); margin: 0; padding: 0;
+  width: min(calc(100vw - 1.3rem), 14.75rem); margin: 0; padding: 0;
   border: 0; background: none;
 }
 .radio-radar .radio-mini {
   width: 100%; box-sizing: border-box;
   display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center;
-  gap: .25rem; padding: .4rem .45rem; border: 0; border-radius: 999px;
-  background: linear-gradient(135deg, #16a34a, #0891b2 55%, #2563eb);
-  color: #fff; box-shadow: 0 .5rem 1.5rem rgb(8 14 27 / .35);
+  gap: .18rem; padding: .2rem; border: 1px solid #39445b; border-radius: .65rem;
+  background: #111826;
+  color: #fff; box-shadow: 0 .22rem .75rem rgb(8 14 27 / .28);
 }
 .radio-radar .radio-mini button {
-  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; min-height: 2.5rem;
-  padding: 0; border: 0; border-radius: 50%; font-size: 1rem;
-  color: #fff; background: rgb(8 14 27 / .35); cursor: pointer;
+  display: grid; place-items: center; width: 2.15rem; height: 2.15rem; min-height: 2.15rem;
+  padding: 0; border: 0; border-radius: .37rem; font-size: .9rem;
+  color: #c5ddff; background: #22314b; cursor: pointer;
 }
-.radio-radar .radio-mini button:hover:not(:disabled) { background: rgb(8 14 27 / .5); }
+.radio-radar .radio-mini button:hover:not(:disabled) { filter: brightness(1.25); }
+.radio-radar .radio-mini button[data-mini-play] { background: #16483e; color: #b1ffd7; }
+.radio-radar .radio-mini button[data-expand] { background: #29355c; color: #d2dcff; }
+.radio-radar .radio-mini button[data-expand] span { display: grid; place-items: center; }
 .radio-radar .radio-mini button:disabled { cursor: not-allowed; opacity: .55; }
-/* Microfone na frente, mas micro: menor que os outros botões, sem estourar
-   a barra (a altura dela fica só nos botões de 2,5 rem + padding = 52,8 px,
-   dentro do limite de 54 px que o teste exige). */
-.radio-radar .radio-mini button.radio-mic {
-  width: 2rem; height: 2rem; min-height: 2rem; font-size: 1rem;
-  background: linear-gradient(135deg, #f59e0b, #ef4444 55%, #db2777);
-  box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 .25rem .75rem rgb(0 0 0 / .3);
-}
+.radio-radar .radio-mini button.radio-mic { background: #643248; color: #ffe0eb; }
 .radio-radar .radio-mini button.radio-mic[aria-pressed="true"] { animation: radio-mic-pulse 1.2s ease-out infinite; }
 @keyframes radio-mic-pulse {
   0% { box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 0 0 0 rgb(239 68 68 / .55); }
@@ -78,9 +80,10 @@
   100% { box-shadow: 0 0 0 .15rem rgb(255 255 255 / .55), 0 0 0 0 rgb(239 68 68 / 0); }
 }
 @media (prefers-reduced-motion: reduce) { .radio-radar .radio-mini button.radio-mic[aria-pressed="true"] { animation: none; } }
-.radio-mini-screen { display: grid; min-width: 0; padding: .2rem .6rem; border-radius: 999px; background: rgb(8 14 27 / .35); color: #fff; font: .68rem/1.3 system-ui, sans-serif; }
-.radio-mini-screen strong { font-size: .78rem; }
+.radio-mini-screen { display: grid; min-width: 0; padding: .16rem .27rem; border-radius: .25rem; background: #0b1220; color: #fff; font: .68rem/1.3 system-ui, sans-serif; }
+.radio-mini-screen strong { white-space: nowrap; font-size: .67rem; }
 .radio-mini-screen [data-now] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #dbeafe; }
-.radio-radar .radio-mini-status { margin: 0; }
-.radio-mini-status:not(:empty) { margin-top: .65rem; padding: .3rem .6rem; font-size: .75rem; background: rgb(8 14 27 / .8); color: #e0eaff; border-radius: .6rem; overflow-wrap: anywhere; }
-body:has(.radio-radar) { padding-bottom: max(5rem, calc(4.3rem + env(safe-area-inset-bottom))); }
+.radio-radar .radio-mini-status { position: absolute; right: 0; bottom: calc(100% + .3rem); width: max-content; max-width: min(19rem, calc(100vw - 1.3rem)); box-sizing: border-box; margin: 0; }
+.radio-mini-status:not(:empty) { padding: .26rem .45rem; font-size: .75rem; background: rgb(8 14 27 / .8); color: #e0eaff; border-radius: .6rem; overflow-wrap: anywhere; }
+.radio-radar:has(.radio-mini-status:not(:empty)) .radio-options { bottom: calc(100% + 2.75rem); }
+body:has(.radio-radar) { padding-bottom: max(3.4rem, calc(3rem + env(safe-area-inset-bottom))); }
