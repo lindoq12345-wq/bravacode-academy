@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Adicionar os programas oficiais da BandNews e Bandeirantes Goiânia a Rádios de Goiás, com a Sagres 730 como alternativa local.
+
 - [x] Unir o ícone de rádio ao botão de busca para encurtar a barra dos dois Radares sem mudar sua função.
 
 - [x] Unificar o visual da barra de Rádio e TV no Radar de Notícias e no Esporte, com a semifinal oficial da Copinha Feminina nos dois catálogos.

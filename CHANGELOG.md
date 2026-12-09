@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Brava TV dos dois Radares: área Rádios de Goiás com BandNews Goiânia, Bandeirantes Goiânia e Sagres 730.
+
 - Nos dois Radares, o ícone 📻 ocupa o botão de busca no lugar da lupa, sem mudar a função.
 
 - Radar de Noticias e Esporte: barra compacta de radio e TV com a semifinal da Copinha Feminina na CazeTV.

@@ -232,7 +232,10 @@ class NavigationTest(unittest.TestCase):
         expect(group.get_by_role("button", name="Banda B", exact=False)).to_be_visible()
         expect(dial.get_by_role("button", name="Canal GOAT", exact=False)).to_have_count(2)
         expect(dial.get_by_role("button", name="ge tv", exact=False)).to_have_count(2)
-        group.get_by_role("button", name="Sagres 730", exact=False).click()
+        goias = dial.get_by_role("group", name="Rádios de Goiás")
+        expect(goias.get_by_role("button", name="BandNews Goiânia", exact=False)).to_be_visible()
+        expect(goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False)).to_be_visible()
+        goias.get_by_role("button", name="Sagres 730", exact=False).click()
         audio = dial.locator("audio")
         expect(audio).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
         expect(dial.get_by_role("status")).to_contain_text("Sagres 730")
@@ -241,6 +244,36 @@ class NavigationTest(unittest.TestCase):
         expect(audio).to_have_count(1)
         dial.get_by_role("button", name="Fechar Brava TV").click()
         expect(self.page.locator("#brava-tv audio")).to_have_count(0)
+
+    def test_goias_radio_shows_use_official_yt_and_local_fallback(self):
+        self.context.route("https://www.youtube.com/iframe_api", lambda route:
+            route.fulfill(content_type="application/javascript", body=r"""
+              window.YT = {
+                PlayerState: {PLAYING: 1},
+                Player: class {
+                  constructor(frame, opts) {
+                    setTimeout(() => frame.src.includes("kxzE2slABTg")
+                      ? opts.events.onError({data: 101})
+                      : opts.events.onStateChange({data: 1}), 20);
+                  }
+                  destroy() {}
+                }
+              };
+              window.onYouTubeIframeAPIReady();
+            """))
+        self.context.route("https://www.youtube-nocookie.com/embed/**", lambda route:
+            route.fulfill(content_type="text/html", body="<p>Player oficial simulado</p>"))
+        for path in ("noticias.html", "radar-esporte.html"):
+            with self.subTest(path=path):
+                self.page.goto(self.url + path, wait_until="domcontentloaded")
+                self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
+                dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+                goias = dial.get_by_role("group", name="Rádios de Goiás")
+                expect(dial.locator("iframe")).to_have_count(0)
+                goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False).click()
+                expect(dial.get_by_role("status")).to_contain_text("Sinal alternativo: BandNews Goiânia")
+                expect(dial.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/BgxSAe9HL_Y"))
+                expect(self.page).to_have_url(self.url + path)
 
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
