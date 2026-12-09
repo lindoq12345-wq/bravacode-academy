@@ -29,6 +29,8 @@
   <link rel="stylesheet" href="./brava-press.css?v=1">
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=1">
+  <script type="module" src="./brava-tv-esporte.js?v=1"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -309,6 +311,27 @@
     </section>
 
   </main>
+
+  <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2"/><path d="M8 21h8M10 8v6l5-3z"/></svg><span>Brava TV</span>
+  </button>
+  <dialog id="brava-tv" aria-labelledby="brava-tv-title">
+    <div class="brava-tv-head">
+      <div><p class="brava-tv-kicker">TRANSMISSÕES OFICIAIS</p><h2 id="brava-tv-title">Brava TV Esportes</h2></div>
+      <div class="brava-tv-window-actions">
+        <button type="button" data-tv-mini aria-label="Minimizar Brava TV">−</button>
+        <button type="button" data-tv-close aria-label="Fechar Brava TV">×</button>
+      </div>
+    </div>
+    <p class="brava-tv-intro">Palmeiras × Toluca · edição de 9 dez. A exibição depende da disponibilidade de cada canal.</p>
+    <div class="brava-tv-sources" role="group" aria-label="Canais da partida">
+      <button type="button" data-tv-id="lwnBB9FYKnc" data-tv-name="CazéTV" data-tv-kind="vídeo" aria-pressed="false">CazéTV <small>Com imagens</small></button>
+      <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Narração, sem imagens do jogo</small></button>
+      <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Narração, sem imagens do jogo</small></button>
+    </div>
+    <p data-tv-status role="status"></p>
+    <div data-tv-outlet></div>
+  </dialog>
 
   <footer class="sports-footer"><span>Radar do Esporte · BravaCode Academy · Acesso sempre gratuito, com doação voluntária opcional</span><a href="./#apoio">Apoiar voluntariamente</a><a href="./noticias.html">Voltar ao Radar Brava</a></footer>
 </body>

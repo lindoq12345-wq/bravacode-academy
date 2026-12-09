@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Adicionar Brava TV compacta ao Radar do Esporte, sem alterar o player da Rádio Brava. Atualizar os IDs das partidas conforme a programação oficial; sem redirecionamento externo.
+
 - [x] Oferecer retorno visual ao pressionar controles, sem mudar suas ações.
 
 - [x] Aplicar a identidade visual da capa aos menus da Academy, notícias, esportes e carreira.
