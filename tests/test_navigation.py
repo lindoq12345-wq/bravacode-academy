@@ -151,6 +151,52 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#brava-tv iframe")).to_have_count(0)
         expect(self.page.locator("#radio-brava")).to_be_visible()
 
+    def test_external_picture_in_picture_keeps_official_referrer(self):
+        requests = []
+        self.context.route("https://www.youtube.com/iframe_api",
+            lambda route: route.fulfill(content_type="application/javascript", body="""
+            window.YT = {PlayerState: {BUFFERING:3, PLAYING:1, ENDED:0},
+              Player: class {constructor(_frame, options) {
+                setTimeout(() => { options.events.onReady(); options.events.onStateChange({data:1}); }, 30);
+              } getCurrentTime() { return 42.5; } destroy() {} }};
+            window.onYouTubeIframeAPIReady();"""))
+        def mock_frame(route):
+            requests.append((route.request.url, route.request.all_headers().get("referer")))
+            route.fulfill(content_type="text/html", body="<p>Player de teste</p>")
+        self.context.route("https://www.youtube-nocookie.com/embed/**", mock_frame)
+        self.context.route("https://example.com/**", lambda route: route.fulfill(
+            content_type="text/html", body="<p>Outro site de teste</p>"))
+        self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
+        self.page.locator("#brava-tv-open").click()
+        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        pip = tv.get_by_role("button", name="Janela fora do Radar")
+        if not self.page.evaluate("Boolean(window.documentPictureInPicture?.requestWindow)"):
+            expect(pip).not_to_be_visible()
+            self.skipTest("Picture-in-picture externo não é suportado neste ambiente.")
+        expect(pip).to_be_disabled()
+        tv.get_by_role("button", name="Xsports", exact=False).click()
+        expect(tv.get_by_role("status")).to_contain_text("reprise oficial")
+        expect(pip).to_be_enabled()
+        pip.click()
+        self.page.wait_for_function("""() => !!window.documentPictureInPicture.window?.document.querySelector('iframe')""", timeout=6000)
+        expect(tv.get_by_role("status")).to_contain_text("Janela externa aberta")
+        expect(tv.locator("iframe")).to_have_count(0)
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('start=42')""")
+        self.assertGreaterEqual(len(requests), 2)
+        self.assertEqual(requests[-1][1], self.url)
+        self.assertEqual(urlparse(requests[-1][0]).netloc, "www.youtube-nocookie.com")
+        other = self.context.new_page()
+        other.goto("https://example.com/other")
+        other.bring_to_front()
+        expect(other.get_by_text("Outro site de teste")).to_be_visible()
+        self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window.closed"))
+        self.page.evaluate("window.documentPictureInPicture.window.document.querySelector('button').click()")
+        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("start=42"))
+        expect(tv.get_by_role("status")).not_to_contain_text("Janela externa aberta")
+        self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window"))
+        tv.get_by_role("button", name="Minimizar Brava TV").click()
+        expect(tv).to_have_attribute("data-mini", "")
+
     def test_sports_tv_plays_regional_radio_inside_panel(self):
         self.context.add_init_script("""
             HTMLMediaElement.prototype.play = async function() {

@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Adicionar janela nativa fora do Radar para vídeos nos navegadores compatíveis; manter miniatura interna quando indisponível.
+
 - [x] Encurtar a barra de mídia do Esporte com ícone de rádio e alvos de toque preservados.
 
 - [x] Separar as rádios por região de jogos e reprises na Brava TV; usar só fontes oficiais verificadas e não presumir cobertura contínua de futebol.

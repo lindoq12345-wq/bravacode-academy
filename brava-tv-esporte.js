@@ -7,11 +7,16 @@ function setup() {
   const radio = dock?.querySelector("audio");
   const close = panel.querySelector("[data-tv-close]");
   const mini = panel.querySelector("[data-tv-mini]");
+  const floating = panel.querySelector("[data-tv-float]");
+  const floatingAPI = window.documentPictureInPicture;
   const outlet = panel.querySelector("[data-tv-outlet]");
   const status = panel.querySelector("[data-tv-status]");
   const sources = Array.from(panel.querySelectorAll("[data-tv-id], [data-tv-audio]"));
   const loadingLimit = 14000;
-  let ready;
+  const pendingAPI = new WeakMap();
+  let floatingWindow;
+  let lastOrder = [];
+  let opening = false;
   let player;
   let nativeAudio;
   radio?.addEventListener("playing", () => {
@@ -21,31 +26,37 @@ function setup() {
   let timer;
   let generation = 0;
 
-  function getAPI() {
-    if (window.YT?.Player) return Promise.resolve(window.YT);
-    if (ready) return ready;
-    ready = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
+  function report(message) {
+    status.textContent = floatingWindow ? `${message} Janela externa aberta: mantenha esta aba aberta.` : message;
+    if (floatingWindow) floatingWindow.status.textContent = message;
+  }
+
+  function getAPI(host) {
+    if (host.YT?.Player) return Promise.resolve(host.YT);
+    if (pendingAPI.has(host)) return pendingAPI.get(host);
+    const promise = new Promise((resolve, reject) => {
+      const script = host.document.createElement("script");
       script.src = "https://www.youtube.com/iframe_api";
-      const prior = window.onYouTubeIframeAPIReady;
+      const prior = host.onYouTubeIframeAPIReady;
       const timeout = setTimeout(fail, loadingLimit);
       function fail() {
         clearTimeout(timeout);
         script.remove();
-        window.onYouTubeIframeAPIReady = prior;
-        ready = undefined;
+        if (!host.closed) host.onYouTubeIframeAPIReady = prior;
+        pendingAPI.delete(host);
         reject(new Error("Player indisponível"));
       }
-      window.onYouTubeIframeAPIReady = () => {
+      host.onYouTubeIframeAPIReady = () => {
         clearTimeout(timeout);
-        window.onYouTubeIframeAPIReady = prior;
+        host.onYouTubeIframeAPIReady = prior;
         if (typeof prior === "function") prior();
-        resolve(window.YT);
+        resolve(host.YT);
       };
       script.addEventListener("error", fail, { once: true });
-      document.head.append(script);
+      host.document.head.append(script);
     });
-    return ready;
+    pendingAPI.set(host, promise);
+    return promise;
   }
 
   function stop() {
@@ -60,20 +71,26 @@ function setup() {
       nativeAudio = undefined;
     }
     outlet.replaceChildren();
+    floatingWindow?.outlet.replaceChildren();
   }
 
-  async function play(order, switched = false) {
+  async function play(order, switched = false, startAt = 0) {
+    lastOrder = order;
     stop();
     const turn = generation;
     const [source, ...remaining] = order;
+    if (source?.dataset.tvAudio && floatingWindow) dismissFloating();
+    if (floating) floating.disabled = !source?.dataset.tvId || opening;
+    const activeHost = floatingWindow?.host || window;
+    const activeOutlet = floatingWindow?.outlet || outlet;
     for (const button of sources) button.setAttribute("aria-pressed", String(button === source));
     if (!source) {
-      status.textContent = "Nenhum sinal abriu desta vez. Escolha um canal para tentar novamente.";
+      report("Nenhum sinal abriu desta vez. Escolha um canal para tentar novamente.");
       return;
     }
     const name = source.dataset.tvName;
     const kind = source.dataset.tvKind;
-    status.textContent = switched ? `Sinal anterior indisponível. Tentando ${name}: ${kind}.` : `Carregando ${name}: ${kind}…`;
+    report(switched ? `Sinal anterior indisponível. Tentando ${name}: ${kind}.` : `Carregando ${name}: ${kind}…`);
     const advance = () => {
       if (generation === turn && panel.open) void play(remaining, true);
     };
@@ -89,7 +106,7 @@ function setup() {
         if (generation !== turn) return;
         clearTimeout(timer);
         radio?.pause();
-        status.textContent = `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
+        report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
       });
       audio.addEventListener("error", advance);
       const stalled = () => {
@@ -108,32 +125,37 @@ function setup() {
         if (generation !== turn) return;
         if (error?.name === "NotAllowedError") {
           clearTimeout(timer);
-          status.textContent = `${name}: toque em Play para iniciar o áudio.`;
+          report(`${name}: toque em Play para iniciar o áudio.`);
         } else advance();
       }
       return;
     }
     if (!/^[A-Za-z0-9_-]{11}$/.test(source.dataset.tvId || "")) { advance(); return; }
-    let api;
-    try { api = await getAPI(); } catch {
-      if (generation === turn && panel.open) {
-        status.textContent = "O player não carregou. Confira a conexão e toque em um canal para tentar de novo.";
-        source.setAttribute("aria-pressed", "false");
-      }
-      return;
-    }
-    if (generation !== turn || !panel.open) return;
-
-    const frame = document.createElement("iframe");
+    const frame = activeHost.document.createElement("iframe");
     frame.title = `${name}: ${kind}`;
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     const url = new URL(`https://www.youtube-nocookie.com/embed/${source.dataset.tvId}`);
     url.search = new URLSearchParams({ enablejsapi: "1", origin: location.origin, playsinline: "1", autoplay: "1" });
+    if (startAt > 0) url.searchParams.set("start", String(startAt));
     frame.src = url.href;
-    outlet.append(frame);
-
+    const popout = floatingWindow;
+    if (popout) {
+      popout.resume = startAt;
+      activeOutlet.append(frame);
+      report(`${name} · ${kind}. Use o controle oficial se não iniciar sozinho.`);
+    }
+    let api;
+    try { api = await getAPI(activeHost); } catch {
+      if (generation === turn && panel.open && !popout) {
+        report("O player não carregou. Confira a conexão e toque em um canal para tentar de novo.");
+        source.setAttribute("aria-pressed", "false");
+      }
+      return;
+    }
+    if (generation !== turn || !panel.open) return;
+    if (!popout) activeOutlet.append(frame);
     timer = setTimeout(advance, loadingLimit);
     try {
       player = new api.Player(frame, {
@@ -142,25 +164,100 @@ function setup() {
             if (generation !== turn) return;
             clearTimeout(timer);
             timer = setTimeout(advance, loadingLimit);
-            status.textContent = switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`;
+            report(switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
           },
-          onError: advance,
+          onError(event) {
+            if (event.data === 153 && floatingWindow?.host === activeHost) {
+              returnFromFloating(floatingWindow);
+              return;
+            }
+            advance();
+          },
           onAutoplayBlocked() {
             if (generation !== turn) return;
             clearTimeout(timer);
-            status.textContent = `${name} · ${kind}. Toque em Play para ouvir ou assistir.`;
+            report(`${name} · ${kind}. Toque em Play para ouvir ou assistir.`);
           },
           onStateChange(event) {
             if (generation !== turn) return;
             clearTimeout(timer);
             if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
             if (event.data === api.PlayerState.PLAYING) radio?.pause();
-            if (event.data === api.PlayerState.PLAYING) status.textContent = `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
-            if (event.data === api.PlayerState.ENDED) status.textContent = `${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`;
+            if (event.data === api.PlayerState.PLAYING) report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
+            if (event.data === api.PlayerState.ENDED) report(`${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`);
           },
         },
       });
     } catch { advance(); }
+  }
+
+  function resumePosition() {
+    if (!lastOrder[0]?.dataset.tvKind?.toLowerCase().includes("reprise")) return 0;
+    try { return Math.max(0, Math.floor(Number(player?.getCurrentTime?.()) || 0)); }
+    catch { return 0; }
+  }
+
+  function dismissFloating() {
+    const view = floatingWindow;
+    floatingWindow = undefined;
+    if (view && !view.host.closed) view.host.close();
+  }
+
+  function returnFromFloating(view) {
+    if (floatingWindow !== view) return;
+    const resume = player ? resumePosition() : view.resume || 0;
+    dismissFloating();
+    if (panel.open && lastOrder[0]) void play(lastOrder, false, resume);
+  }
+
+  async function openFloating() {
+    if (!floatingAPI || opening || !lastOrder[0]?.dataset.tvId) return;
+    if (floatingWindow && !floatingWindow.host.closed) {
+      floatingWindow.host.focus();
+      return;
+    }
+    const previous = generation;
+    const resume = resumePosition();
+    opening = true;
+    floating.disabled = true;
+    let host;
+    try {
+      host = await floatingAPI.requestWindow({ width: 400, height: 300 });
+      if (generation !== previous || !panel.open) {
+        host.close();
+        return;
+      }
+      const doc = host.document;
+      // Cria o documento da janela a partir deste mesmo Radar. Assim o
+      // navegador envia a origem real ao iframe oficial, sem forjar cabeçalhos.
+      doc.open();
+      doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brava TV</title></head><body></body></html>');
+      doc.close();
+      const style = doc.createElement("style");
+      style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px}p{margin:0}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:34px;padding:4px 8px;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}';
+      doc.head.append(style);
+      const header = doc.createElement("header");
+      const caption = doc.createElement("p");
+      caption.setAttribute("role", "status");
+      const back = doc.createElement("button");
+      back.type = "button";
+      back.textContent = "Voltar ao Radar";
+      const screen = doc.createElement("main");
+      screen.setAttribute("aria-label", "Brava TV na janela flutuante");
+      header.append(caption, back);
+      doc.body.append(header, screen);
+      const view = { host, status: caption, outlet: screen };
+      floatingWindow = view;
+      host.addEventListener("pagehide", () => returnFromFloating(view), { once: true });
+      back.addEventListener("click", () => returnFromFloating(view));
+      void play(lastOrder, false, resume);
+    } catch {
+      if (host && !host.closed) host.close();
+      report("O navegador não abriu a janela externa. Use − para minimizar dentro do Radar.");
+    } finally {
+      opening = false;
+      floating.disabled = !lastOrder[0]?.dataset.tvId;
+    }
   }
 
   function setMini(compact) {
@@ -169,6 +266,10 @@ function setup() {
     mini.textContent = compact ? "↗" : "−";
   }
 
+  if (floating && floatingAPI && typeof floatingAPI.requestWindow === "function") {
+    floating.hidden = false;
+    floating.addEventListener("click", () => void openFloating());
+  }
   launcher.hidden = false;
   launcher.addEventListener("click", () => {
     if (dock?.querySelector(".radio-options:not([hidden])")) dock.querySelector("[data-radio-close]")?.click();
@@ -180,7 +281,7 @@ function setup() {
     panel.show();
     close.focus();
     launcher.setAttribute("aria-expanded", "true");
-    status.textContent = "Escolha vídeo ou narração. O player só carrega depois do seu toque.";
+    report("Escolha vídeo ou narração. O player só carrega depois do seu toque.");
   });
   mini.addEventListener("click", () => setMini(!panel.hasAttribute("data-mini")));
   close.addEventListener("click", () => panel.close());
@@ -189,6 +290,9 @@ function setup() {
   });
   panel.addEventListener("close", () => {
     stop();
+    dismissFloating();
+    lastOrder = [];
+    if (floating) floating.disabled = true;
     for (const button of sources) button.setAttribute("aria-pressed", "false");
     launcher.setAttribute("aria-expanded", "false");
     setMini(false);

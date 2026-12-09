@@ -151,3 +151,7 @@
 #brava-tv .brava-tv-group-title { margin: .6rem 0 .15rem; color: var(--tv-focus); font-size: .77rem; font-weight: 750; }
 #brava-tv .brava-tv-sources + .brava-tv-group-title { margin-top: .85rem; }
 #brava-tv[data-mini] .brava-tv-group-title { display: none; }
+
+#brava-tv [data-tv-float] { width: 44px; display: grid; place-items: center; }
+#brava-tv [data-tv-float][hidden] { display: none; }
+#brava-tv [data-tv-float]:disabled { opacity: .55; cursor: default; }
