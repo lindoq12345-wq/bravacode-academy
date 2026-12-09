@@ -1,0 +1,225 @@
+/* Home animada estilo Sushi Verse: elementos de código flutuando, fundos que mudam
+   com a seção em foco e cartões vivos. Tudo é decorativo: sem JavaScript ou com
+   movimento reduzido, o conteúdo continua completo e legível. */
+
+/* 1. Backdrop fixo: duas camadas em crossfade, uma por tema de seção. */
+.home-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.home-backdrop span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+
+.home-backdrop span.is-on { opacity: 1; }
+
+.home-backdrop span.tema-radar {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 88% -4rem, rgb(99 68 187 / .34), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at -6% 108%, rgb(255 135 150 / .28), transparent 70%);
+}
+
+.home-backdrop span.tema-academy {
+  background:
+    radial-gradient(ellipse 36rem 28rem at 12% -6rem, rgb(198 177 255 / .32), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at 104% 106%, rgb(146 243 205 / .26), transparent 70%);
+}
+
+.home-backdrop span.tema-trilhas {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 90% 4rem, rgb(103 232 249 / .26), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at 0 100%, rgb(96 165 250 / .28), transparent 70%);
+}
+
+.home-backdrop span.tema-cursos {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 8% -4rem, rgb(96 165 250 / .3), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at 100% 108%, rgb(167 139 250 / .28), transparent 70%);
+}
+
+.home-backdrop span.tema-carreira {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 88% -4rem, rgb(250 204 21 / .22), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at -4% 106%, rgb(103 232 249 / .24), transparent 70%);
+}
+
+.home-backdrop span.tema-ferramentas {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 10% -4rem, rgb(146 243 205 / .26), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at 102% 106%, rgb(198 177 255 / .28), transparent 70%);
+}
+
+.home-backdrop span.tema-apoio {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 90% -4rem, rgb(255 135 150 / .3), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at -6% 108%, rgb(251 113 133 / .22), transparent 70%);
+}
+
+.home-backdrop span.tema-progresso {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 12% -6rem, rgb(250 204 21 / .22), transparent 70%),
+    radial-gradient(ellipse 30rem 24rem at 100% 106%, rgb(198 177 255 / .26), transparent 70%);
+}
+
+.home-backdrop span.tema-faq {
+  background:
+    radial-gradient(ellipse 34rem 26rem at 50% -8rem, rgb(167 139 250 / .22), transparent 75%),
+    radial-gradient(ellipse 28rem 22rem at 50% 112%, rgb(103 232 249 / .16), transparent 75%);
+}
+
+:root[data-theme="light"] .home-backdrop { opacity: .55; }
+
+/* 2. Elementos de código flutuando (ingredientes flutuantes do Sushi Verse). */
+.portal-masthead { position: relative; }
+
+.home-floats {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.home-float {
+  position: absolute;
+  font: 700 1rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--brava-lilas);
+  white-space: nowrap;
+  opacity: .5;
+  user-select: none;
+  animation: home-flutuar 7s ease-in-out infinite alternate;
+}
+
+.home-float:nth-child(3n+2) { color: var(--brava-menta); }
+.home-float:nth-child(3n) { color: var(--brava-coral); }
+
+.portal-masthead .home-float:nth-child(1) { top: 6%; right: 4%; font-size: 1.25rem; animation-duration: 6s; }
+.portal-masthead .home-float:nth-child(2) { top: 58%; right: 1%; font-size: .85rem; animation-duration: 8.5s; animation-delay: -2s; }
+.portal-masthead .home-float:nth-child(3) { top: 12%; right: 26%; font-size: .95rem; animation-duration: 7.4s; animation-delay: -4s; }
+.portal-masthead .home-float:nth-child(4) { top: 74%; right: 12%; font-size: 1.1rem; animation-duration: 9s; animation-delay: -1s; }
+.portal-masthead .home-float:nth-child(5) { top: 0; right: 44%; font-size: .8rem; animation-duration: 6.6s; animation-delay: -3s; }
+.portal-masthead .home-float:nth-child(6) { top: 82%; right: 32%; font-size: .9rem; animation-duration: 8s; animation-delay: -5s; }
+
+.home-intro .home-float:nth-child(1) { top: 4%; right: 6%; font-size: 1.15rem; animation-duration: 7s; }
+.home-intro .home-float:nth-child(2) { top: 26%; right: 44%; font-size: .85rem; animation-duration: 8.6s; animation-delay: -2.5s; }
+.home-intro .home-float:nth-child(3) { top: 58%; right: 2%; font-size: 1rem; animation-duration: 6.4s; animation-delay: -1.5s; }
+.home-intro .home-float:nth-child(4) { top: 84%; right: 38%; font-size: .9rem; animation-duration: 9.2s; animation-delay: -4s; }
+.home-intro .home-float:nth-child(5) { top: 10%; right: 58%; font-size: .8rem; animation-duration: 7.8s; animation-delay: -3.2s; }
+.home-intro .home-float:nth-child(6) { top: 68%; right: 52%; font-size: 1.05rem; animation-duration: 6.8s; animation-delay: -.8s; }
+
+.home-intro .home-copy,
+.home-intro .study-card { position: relative; z-index: 1; }
+
+@keyframes home-flutuar {
+  from { transform: translateY(-7px) rotate(-2deg); }
+  to { transform: translateY(9px) rotate(2deg); }
+}
+
+/* 3. Cartões vivos: trilhas, ferramentas e catálogo estático. */
+.renew-card,
+#cursos.catalog > ul > li,
+.home-intro .study-card {
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.renew-card:hover,
+.renew-card:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--brava-card-tone);
+  box-shadow: 0 16px 36px rgb(0 0 0 / .38);
+}
+
+.home-intro .study-card:hover { transform: translateY(-3px); }
+
+.portal-ctas .portal-archive { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+.portal-ctas .portal-archive:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / .28); }
+
+/* Catálogo estático (sem JavaScript): lista vira grade de cartões numerados. */
+#cursos.catalog > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: home-curso;
+}
+
+#cursos.catalog > ul > li {
+  counter-increment: home-curso;
+  position: relative;
+  padding: 1rem 1rem 1rem 3.1rem;
+  border: 1px solid var(--line);
+  border-radius: .8rem;
+  background: var(--surface);
+}
+
+#cursos.catalog > ul > li::before {
+  content: counter(home-curso, decimal-leading-zero);
+  position: absolute;
+  left: .85rem;
+  top: 1rem;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: .45rem;
+  background: var(--brava-lilas-surface);
+  color: var(--brava-lilas);
+  font: 700 .8rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#cursos.catalog > ul > li:nth-child(3n+2)::before {
+  background: var(--brava-menta-surface);
+  color: var(--brava-menta);
+}
+
+#cursos.catalog > ul > li:nth-child(3n)::before {
+  background: var(--brava-coral-surface);
+  color: var(--brava-coral);
+}
+
+#cursos.catalog > ul > li a { display: block; font-weight: 700; }
+
+#cursos.catalog > ul > li:hover {
+  transform: translateY(-4px);
+  border-color: var(--brava-lilas);
+  box-shadow: 0 14px 30px rgb(0 0 0 / .4);
+}
+
+/* 4. Telas pequenas: menos flutuação, nada sobre o texto. */
+@media (max-width: 720px) {
+  .portal-masthead .home-floats { display: none; }
+}
+
+@media (max-width: 560px) {
+  .home-intro .home-float:nth-child(n+4) { display: none; }
+  .home-intro .home-float { font-size: .8rem; }
+}
+
+/* 5. Movimento reduzido e impressão: tudo parado, nada escondido. */
+@media (prefers-reduced-motion: reduce) {
+  .home-float { animation: none; }
+  .home-backdrop span { transition: none; }
+  .renew-card,
+  #cursos.catalog > ul > li,
+  .home-intro .study-card,
+  .portal-ctas .portal-archive { transition: none; }
+  .renew-card:hover,
+  .renew-card:focus-within,
+  #cursos.catalog > ul > li:hover,
+  .home-intro .study-card:hover,
+  .portal-ctas .portal-archive:hover { transform: none; }
+}
+
+@media print {
+  .home-backdrop,
+  .home-floats { display: none; }
+}

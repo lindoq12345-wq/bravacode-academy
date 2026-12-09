@@ -18,6 +18,7 @@ export function frontMarkup() {
   return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
     <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
+      <div class="home-floats" aria-hidden="true"><span class="home-float">&lt;/&gt;</span><span class="home-float">print()</span><span class="home-float">{ }</span><span class="home-float">def</span><span class="home-float">=&gt;</span><span class="home-float">AI</span></div>
       <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p></div>
       <div class="portal-ctas"><a class="portal-archive portal-archive--accent" href="./noticias.html">Ver todas as notícias <span aria-hidden="true">›</span></a><a class="portal-archive portal-archive--accent" href="./radar-esporte.html">Radar do Esporte <span aria-hidden="true">›</span></a><a class="portal-archive" href="./noticias.html#regioes">Brasil por região</a><a class="portal-archive radar-whatsapp" href="https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41" target="_blank" rel="noopener noreferrer">Canal WhatsApp</a></div>
     </div>
