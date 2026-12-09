@@ -182,7 +182,7 @@ if (root) {
   }
   expand.disabled = false;
   expand.addEventListener("click",()=>showOptions(panel.hidden));
-  root.addEventListener("keydown",event=>{
+  document.addEventListener("keydown",event=>{
     if (event.key === "Escape" && !panel.hidden) { showOptions(false); expand.focus(); }
   });
   miniPlay.disabled = false;
