@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { clubQuery, confirmsClub, standingsGroups } from "./radar-tabelas-data.js";
 import { championships } from "./radar-campeonatos-dados.js";
 
-test("catálogo inclui 108 competições distintas sem perder feminino e base", () => {
+test("catálogo inclui 109 competições distintas sem perder feminino e base", () => {
   const rows=Object.values(championships).flat();
-  assert.equal(new Set(rows.map(r=>r[0])).size,108);
+  assert.equal(new Set(rows.map(r=>r[0])).size,109);
   assert.ok(championships.Feminino.some(r=>r[0]==="BrazilBrasileiroWomen"));
   assert.ok(championships["Categorias de base"].some(r=>r[0]==="BrazilCBFBrasileiroU20"));
 });

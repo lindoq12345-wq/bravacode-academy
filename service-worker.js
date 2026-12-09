@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-playersalvo1";
+const CACHE_NAME = "bravacode-shell-times1";
 const PRECACHE = [
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=capa2", "./brava-press.css?v=1", "./brava-press.js?v=1", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
@@ -7,7 +7,7 @@ const PRECACHE = [
   "./home-brava-media.css?v=1", "./home-brava-media.js?v=1",
   "./portal-front.js?v=capa7h1", "./portal-front.css?v=esteira1", "./portal-art.svg", "./portal-art-light.svg", "./theme-switch.css?v=1", "./theme.js?v=2",
   "./radar-idiomas.js?v=acervo1", "./radar-traducoes.js", "./radar-traducoes.js?v=mundoextra1", "./radar-acervo.js", "./radar-translation-schema.js", "./radar-acervo-editorial.js", "./radar-acervo-revisao.js", "./radar-acervo-revisoes.js", "./i18n.js", "./news-geography.js", "./news-links.js", "./news-community.js?v=previa1", "./news-community.js?v=idiomas1", "./noticias.html", "./noticias.js?v=acervo1", "./noticias.css?v=cabecalho1",
-  "./brava-tv-esporte.css?v=cazefontes1", "./brava-tv-esporte.css?v=radioemoji1", "./brava-tv-esporte.js?v=janela1", "./radar-esporte.html", "./radar-esporte-noticias.js?v=unida1", "./radar-esporte.css?v=mundo1", "./radar-banner.css?v=1", "./radar-banner.css?v=azul1", "./radio-radar.css?v=mini2", "./radio-radar.js?v=mini2", "./radio-radar-core.js", "./radar-banner.css?v=fundo1", "./radar-esporte-tema.js?v=1", "./radar-placar.js?v=2", "./radar-placar-data.js?v=1", "./radar-campeonatos.js?v=2", "./radar-campeonatos-dados.js?v=1", "./radar-tabelas-data.js?v=1",
+  "./brava-tv-esporte.css?v=cazefontes1", "./brava-tv-esporte.css?v=radioemoji1", "./brava-tv-esporte.js?v=janela1", "./radar-esporte.html", "./radar-esporte-noticias.js?v=unida1", "./radar-esporte.css?v=times1", "./radar-banner.css?v=1", "./radar-banner.css?v=azul1", "./radio-radar.css?v=mini2", "./radio-radar.js?v=mini2", "./radio-radar-core.js", "./radar-banner.css?v=fundo1", "./radar-esporte-tema.js?v=1", "./radar-escudos.js?v=1", "./radar-champions.js?v=1", "./radar-champions-dados.js?v=1", "./radar-placar.js?v=times1", "./radar-placar-data.js?v=times1", "./radar-campeonatos.js?v=times1", "./radar-campeonatos-dados.js?v=times1", "./radar-tabelas-data.js?v=times1",
   "./ingles-entrevistas.html", "./ingles-entrevistas.js", "./vagas-tech.html", "./vagas-tech.js?v=1", "./carreira.css", "./carreira.css?v=1", "./theme.js",
   "./estudar.html", "./sala-de-estudo.js?v=4", "./cursos-abertos.js?v=3", "./cursos-abertos.js?v=gov1", "./sala-de-estudo.css?v=1",
   "./practice-answer-key.js?v=0.1.0",

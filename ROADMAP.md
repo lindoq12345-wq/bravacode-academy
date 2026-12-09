@@ -144,3 +144,7 @@ A validação de interface usou Chromium com dimensões de celular, tablet e des
 - Aguarda aprovação antes de push ou deploy. Em homologação, conferir Android físico, conta de aluno, conexão Supabase, Pix bancário real (se autorizado) e uma emissão assinada fictícia. O CLS móvel ainda pode baixar de 0,120 para 0,100 ou menos.
 
 - Radar do Esporte: manter um único banner no topo, preservando os atalhos existentes.
+
+- Painel esportivo: manter a cobertura das competições existentes e aplicar escudos de identificação só quando fornecidos pela fonte; preservar siglas e nomes como alternativa.
+
+- Champions: revisar resultados da fase de liga após as novas rodadas; o painel Football Mania continua exibindo a agenda atualizada.
