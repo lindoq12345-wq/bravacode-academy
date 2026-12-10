@@ -1,0 +1,185 @@
+{
+  "groups": [
+    {
+      "id": "transmissoes",
+      "items": [
+        {
+          "channelHandle": null,
+          "channelId": "UCF453hXTROcm9CfCERYUjtQ",
+          "date": "2026-12-09",
+          "detail": "Palmeiras × Toluca · narração sem imagens",
+          "id": "bandeirantes-palmeiras-toluca",
+          "kind": "narração sem imagens do jogo",
+          "name": "Rádio Bandeirantes",
+          "status": "narracao",
+          "type": "video",
+          "videoId": "-n3OMD6Evk8"
+        },
+        {
+          "channelHandle": null,
+          "channelId": "UC0QZA42o3-fhHhTlqoF4S-Q",
+          "date": "2026-12-09",
+          "detail": "Palmeiras × Toluca · narração sem imagens",
+          "id": "verdao-palmeiras-toluca",
+          "kind": "narração sem imagens do jogo",
+          "name": "Web Rádio Verdão",
+          "status": "narracao",
+          "type": "video",
+          "videoId": "rYjPe4Bj81Y"
+        },
+        {
+          "channelHandle": null,
+          "channelId": "UCH-BU-Os3JSo2L8lBQ",
+          "date": null,
+          "detail": "Magnus × Joinville · reprise oficial da final da LNF",
+          "id": "xsports-magnus-joinville",
+          "kind": "reprise oficial: Magnus × Joinville",
+          "name": "Xsports",
+          "status": "reprise",
+          "type": "video",
+          "videoId": "tTVrv_ljmHU"
+        },
+        {
+          "channelHandle": "goatbr",
+          "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
+          "date": null,
+          "detail": "Elversberg × Stuttgart · reprise oficial",
+          "id": "goat-elversberg-stuttgart",
+          "kind": "reprise oficial: Elversberg × Stuttgart",
+          "name": "Canal GOAT",
+          "status": "reprise",
+          "type": "video",
+          "videoId": "aN1HSGvMQgU"
+        },
+        {
+          "channelHandle": "goatbr",
+          "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
+          "date": "2026-12-10",
+          "detail": "Al Diriyah × Al Fayha · programado para 10 dez.",
+          "id": "goat-aldiriyah-alfayha",
+          "kind": "Al Diriyah × Al Fayha, programado para 10 dez.",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "LFOjqjDr_2I"
+        },
+        {
+          "channelHandle": "getv",
+          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+          "date": "2026-12-09",
+          "detail": "Brasil × Alemanha · futsal de 9 dez.",
+          "id": "getv-brasil-alemanha",
+          "kind": "Brasil × Alemanha, futsal de 9 dez.",
+          "name": "ge tv",
+          "status": "aired",
+          "type": "video",
+          "videoId": "p_TH5mAn1BQ"
+        },
+        {
+          "channelHandle": "getv",
+          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+          "date": "2026-12-12",
+          "detail": "Palmeiras × Mamelodi Sundowns · programado para 12 dez.",
+          "id": "getv-palmeiras-mamelodi",
+          "kind": "Palmeiras × Mamelodi Sundowns, programado para 12 dez.",
+          "name": "ge tv",
+          "status": "programado",
+          "type": "video",
+          "videoId": "5XOm801fd_c"
+        }
+      ],
+      "title": null
+    },
+    {
+      "id": "radios-go",
+      "items": [
+        {
+          "date": null,
+          "detail": "98,7 FM · áudio ao vivo",
+          "id": "bandeirantes-goiania",
+          "kind": "rádio ao vivo; esporte conforme programação",
+          "name": "Bandeirantes Goiânia",
+          "status": "radio",
+          "streamUrl": "https://casthttps.suaradionanet.net/13633/stream",
+          "type": "audio"
+        },
+        {
+          "date": null,
+          "detail": "Goiás · rádio ao vivo",
+          "id": "sagres-730",
+          "kind": "rádio ao vivo; futebol conforme programação",
+          "name": "Sagres 730",
+          "status": "radio",
+          "streamUrl": "https://cast4.audiostream.com.br:20010/stream",
+          "type": "audio"
+        }
+      ],
+      "title": "Rádios de Goiás"
+    },
+    {
+      "id": "radios-br",
+      "items": [
+        {
+          "date": null,
+          "detail": "Amazonas · rádio ao vivo",
+          "id": "radio-rio-mar",
+          "kind": "rádio ao vivo; futebol conforme programação",
+          "name": "Rádio Rio Mar",
+          "status": "radio",
+          "streamUrl": "https://stream.radioriomarfm.com.br:8443/stream",
+          "type": "audio"
+        },
+        {
+          "date": null,
+          "detail": "Paraná · rádio ao vivo",
+          "id": "banda-b",
+          "kind": "rádio ao vivo; futebol conforme programação",
+          "name": "Banda B",
+          "status": "radio",
+          "streamUrl": "https://ice-br.fabricahost.com.br/play/bandabctb",
+          "type": "audio"
+        },
+        {
+          "channelHandle": null,
+          "channelId": null,
+          "date": null,
+          "detail": "Pernambuco · rádio ao vivo no YouTube",
+          "id": "radio-jornal",
+          "kind": "programação da Rádio Jornal pelo YouTube",
+          "name": "Rádio Jornal",
+          "status": "radio",
+          "type": "video",
+          "videoId": "CClwx2p-ero"
+        },
+        {
+          "channelHandle": null,
+          "channelId": "UC9T0ZAarQHL4cJGFzORVsFg",
+          "date": null,
+          "detail": "Minas Gerais · Rádio Esportes (reprise no YouTube)",
+          "id": "itatiaia",
+          "kind": "reprise do programa Rádio Esportes",
+          "name": "Itatiaia",
+          "status": "reprise",
+          "type": "video",
+          "videoId": "bjQFMu1B-TA"
+        },
+        {
+          "channelHandle": null,
+          "channelId": "UCRC3upGcj_decdPi7JXT7Bg",
+          "date": null,
+          "detail": "Rio Grande do Sul · Sala de Redação (reprise no YouTube)",
+          "id": "gaucha",
+          "kind": "reprise do programa Sala de Redação",
+          "name": "Rádio Gaúcha",
+          "status": "reprise",
+          "type": "video",
+          "videoId": "EtdXGPWlHjQ"
+        }
+      ],
+      "title": "Rádios pelo Brasil"
+    }
+  ],
+  "note": "Fonte única das transmissões de esporte: a hero da BravaTV (bravatv.html) e o painel Brava TV da barra flutuante (brava-tv-esporte.js) leem este arquivo. Para atualizar a agenda, edite só aqui: datas em ISO (AAAA-MM-DD), status programado | reprise | narracao | aired | radio. Nunca marque um jogo passado como programado.",
+  "updated": "2026-12-09",
+  "version": 1
+}

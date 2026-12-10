@@ -40,6 +40,14 @@ export const BRAVA_TV_CHANNELS = Object.freeze([
 
 const VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
 
+// Valida o parâmetro ?ids= da verificação de incorporação: até 50 IDs de
+// vídeo válidos, sem repetição. Entrada inválida vira lista vazia.
+export function parseVideoIdsParam(value) {
+  if (typeof value !== "string") return [];
+  const ids = value.split(",").map((id) => id.trim()).filter((id) => VIDEO_ID.test(id));
+  return [...new Set(ids)].slice(0, 50);
+}
+
 // A lista de uploads de um canal é "UU" + o ID do canal sem o prefixo "UC"
 // (conferido em 2026-12-09: UUZiYbVptd3PVPf4f6eR6UaQ resolve para
 // "Uploads from CazéTV", canal UCZiYbVptd3PVPf4f6eR6UaQ).
@@ -146,8 +154,44 @@ export default async function handler(request, response) {
     send(response, 503, {
       error: "youtube_api_key_missing",
       message: "Verificação ao vivo pendente: falta configurar a chave da API do YouTube (YOUTUBE_API_KEY).",
+      videos: [],
       channels: BRAVA_TV_CHANNELS.map((channel) => ({ ...channel, live: null, upcoming: false })),
     }, "no-store", head);
+    return;
+  }
+  // Verificação de incorporação (?ids=): devolve só status.embeddable por
+  // vídeo (1 unidade de cota por chamada, até 50 IDs). A janela flutuante
+  // usa isso para mostrar "não permite incorporação" em vez de abrir o
+  // YouTube. Fica antes do cache de canais, que tem outro formato.
+  const idsParam = new URL(request.url || "", "http://localhost").searchParams.get("ids");
+  if (idsParam !== null) {
+    const ids = parseVideoIdsParam(idsParam);
+    if (ids.length === 0) {
+      send(response, 400, {
+        error: "invalid_ids",
+        message: "Informe até 50 IDs de vídeo válidos em ?ids=.",
+        videos: [],
+      }, "no-store", head);
+      return;
+    }
+    try {
+      const videos = await fetchJson(
+        `${YOUTUBE_API}/videos?part=status,snippet&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`,
+      );
+      send(response, 200, {
+        videos: (videos.items || []).map((video) => ({
+          videoId: video.id,
+          title: video.snippet?.title || "",
+          embeddable: video.status?.embeddable !== false,
+        })),
+      }, "public, max-age=60, s-maxage=300", head);
+    } catch {
+      send(response, 502, {
+        error: "youtube_api_error",
+        message: "Não foi possível falar com a API do YouTube agora.",
+        videos: [],
+      }, "no-store", head);
+    }
     return;
   }
   const now = Date.now();

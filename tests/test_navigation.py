@@ -112,14 +112,34 @@ class NavigationTest(unittest.TestCase):
         expect(news_tv.locator("iframe")).to_have_count(0)
         expect(news_tv.get_by_role("link")).to_have_count(0)
         expect(news_tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
-        news_tv.get_by_role("button", name="Xsports", exact=False).click()
-        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
-        expect(news_tv.get_by_role("status")).to_contain_text("Magnus × Joinville")
+        # O painel minimiza e restaura sem tocar em nada.
         news_tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(news_tv).to_have_attribute("data-mini", "")
-        expect(news_tv.locator("iframe")).to_be_in_viewport()
-        expect(self.page).to_have_url(self.url + "noticias.html")
-        expect(news_tv.locator("iframe")).to_have_attribute("src", re.compile("embed/tTVrv_ljmHU"))
+        news_tv.get_by_role("button", name="Restaurar Brava TV").click()
+        expect(news_tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
+        # O vídeo abre na janela flutuante da barra, nunca dentro do painel.
+        flutuante = self.page.locator("#brava-tv-flutuante")
+        news_tv.get_by_role("button", name="Xsports", exact=False).click()
+        expect(news_tv).not_to_be_visible()
+        expect(flutuante).to_be_visible()
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Magnus × Joinville")
+        expect(flutuante.locator("[data-flutuante-title]")).to_contain_text("Xsports")
+        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
+        # Minimizar vira barrinha compacta e o vídeo segue montado; restaurar volta.
+        flutuante.get_by_role("button", name="Minimizar player").click()
+        expect(flutuante).to_have_attribute("data-mini", "")
+        expect(flutuante.locator("iframe")).to_have_count(1)
+        expect(flutuante.locator("[data-flutuante-title]")).to_be_visible()
+        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
+        flutuante.get_by_role("button", name="Restaurar player").click()
+        expect(flutuante).not_to_have_attribute("data-mini", "")
+        expect(flutuante.locator("iframe")).to_be_visible()
+        # Fechar para o vídeo.
+        flutuante.get_by_role("button", name="Fechar player").click()
+        expect(flutuante).not_to_be_visible()
+        expect(flutuante.locator("iframe")).to_have_count(0)
+        expect(self.page.locator("#radio-brava")).to_be_visible()
         self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
         requested.clear()
         self.page.set_viewport_size({"width": 320, "height": 640})
@@ -142,33 +162,32 @@ class NavigationTest(unittest.TestCase):
         expect(tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
         self.assertLessEqual(tv.bounding_box()["x"] + tv.bounding_box()["width"], 320)
         tv.get_by_role("button", name="Xsports", exact=False).click()
-        expect(tv.get_by_role("status")).to_contain_text("reprise oficial")
-        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("reprise oficial")
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
+        # Fecha a janela para clicar na próxima transmissão no painel.
+        flutuante.get_by_role("button", name="Fechar player").click()
+        expect(flutuante).not_to_be_visible()
+        launcher.click()
+        expect(tv).to_be_visible()
         tv.get_by_role("button", name=re.compile(r"ge tv Brasil × Alemanha")).click()
-        expect(tv.get_by_role("status")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
-        expect(tv.get_by_role("status")).to_contain_text("narração sem imagens do jogo")
-        expect(tv.locator("iframe")).to_have_count(1)
-        expect(tv.locator("iframe")).to_have_attribute("allowfullscreen", "")
-        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("narração sem imagens do jogo")
+        expect(flutuante.locator("iframe")).to_have_count(1)
+        expect(flutuante.locator("iframe")).to_have_attribute("allowfullscreen", "")
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
         self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
-        tv.get_by_role("button", name="Minimizar Brava TV").click()
-        expect(tv).to_have_attribute("data-mini", "")
+        # A janela acompanha a navegação na página.
         self.page.locator("#classificacao").scroll_into_view_if_needed()
         self.page.get_by_role("button", name="Todas as editorias").click()
         self.page.locator("#sports-news-list").get_by_text("Ler sem sair").click()
         expect(self.page.get_by_text("Resumo visivel sem sair da pagina.")).to_be_visible()
-        expect(tv.locator("iframe")).to_be_in_viewport()
-        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        expect(flutuante.locator("iframe")).to_be_in_viewport()
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
         self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
-        tv.get_by_role("button", name="Restaurar Brava TV").click()
-        expect(tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
-        self.page.keyboard.press("Escape")
-        expect(tv).not_to_be_visible()
-        expect(launcher).to_be_focused()
-        expect(launcher).to_have_attribute("aria-expanded", "false")
-        expect(self.page.locator("#brava-tv iframe")).to_have_count(0)
+        flutuante.get_by_role("button", name="Fechar player").click()
+        expect(flutuante.locator("iframe")).to_have_count(0)
         expect(self.page.locator("#radio-brava")).to_be_visible()
-
+        expect(launcher).to_have_attribute("aria-expanded", "false")
     def test_external_picture_in_picture_keeps_official_referrer(self):
         requests = []
         self.context.route("https://www.youtube.com/iframe_api",
@@ -176,7 +195,7 @@ class NavigationTest(unittest.TestCase):
             window.YT = {PlayerState: {BUFFERING:3, PLAYING:1, ENDED:0},
               Player: class {constructor(_frame, options) {
                 setTimeout(() => { options.events.onReady(); options.events.onStateChange({data:1}); }, 30);
-              } getCurrentTime() { return 42.5; } destroy() {} }};
+              } getCurrentTime() { return 42.5; } destroy() {}; }};
             window.onYouTubeIframeAPIReady();"""))
         def mock_frame(route):
             requests.append((route.request.url, route.request.all_headers().get("referer")))
@@ -192,13 +211,16 @@ class NavigationTest(unittest.TestCase):
             expect(pip).not_to_be_visible()
             self.skipTest("Picture-in-picture externo não é suportado neste ambiente.")
         expect(pip).to_be_disabled()
+        flutuante = self.page.locator("#brava-tv-flutuante")
         tv.get_by_role("button", name="Xsports", exact=False).click()
-        expect(tv.get_by_role("status")).to_contain_text("reprise oficial")
-        expect(pip).to_be_enabled()
-        pip.click()
+        expect(flutuante).to_be_visible()
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("reprise oficial")
+        external = flutuante.get_by_role("button", name="Janela fora do site")
+        expect(external).to_be_enabled()
+        external.click()
         self.page.wait_for_function("""() => !!window.documentPictureInPicture.window?.document.querySelector('iframe')""", timeout=6000)
-        expect(tv.get_by_role("status")).to_contain_text("Janela externa aberta")
-        expect(tv.locator("iframe")).to_have_count(0)
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('[role="status"]')?.textContent.includes('Janela externa aberta')""", timeout=6000)
+        expect(flutuante).not_to_be_visible()
         self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('start=42')""")
         self.assertGreaterEqual(len(requests), 2)
         self.assertEqual(requests[-1][1], self.url)
@@ -209,12 +231,11 @@ class NavigationTest(unittest.TestCase):
         expect(other.get_by_text("Outro site de teste")).to_be_visible()
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window.closed"))
         self.page.evaluate("window.documentPictureInPicture.window.document.querySelector('button').click()")
-        expect(tv.locator("iframe")).to_have_attribute("src", re.compile("start=42"))
-        expect(tv.get_by_role("status")).not_to_contain_text("Janela externa aberta")
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("start=42"))
+        expect(flutuante.locator("[data-flutuante-status]")).not_to_contain_text("Janela externa aberta")
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window"))
-        tv.get_by_role("button", name="Minimizar Brava TV").click()
-        expect(tv).to_have_attribute("data-mini", "")
-
+        flutuante.get_by_role("button", name="Minimizar player").click()
+        expect(flutuante).to_have_attribute("data-mini", "")
     def test_sports_tv_plays_regional_radio_inside_panel(self):
         self.context.add_init_script("""
             HTMLMediaElement.prototype.play = async function() {
@@ -905,6 +926,78 @@ class NavigationTest(unittest.TestCase):
         page.locator("#nav-toggle").click()
         expect(page.locator("#primary-nav").get_by_role("link", name="Brava TV")).to_have_attribute("aria-current", "page")
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
+
+    def test_brava_tv_hero_opens_floating_window_inside_bar(self):
+        self.context.add_init_script("""
+            HTMLMediaElement.prototype.play = async function() {
+                this.dispatchEvent(new Event('playing'));
+            };
+        """)
+        def fake_player(route):
+            route.fulfill(content_type="application/javascript", body="""
+                window.YT = {
+                  PlayerState: {BUFFERING: 3, PLAYING: 1, ENDED: 0},
+                  Player: class {
+                    constructor(frame, opts) {
+                      setTimeout(() => {
+                        opts.events.onReady();
+                        opts.events.onStateChange({data: 1});
+                      });
+                    }
+                    destroy() {}
+                  }
+                };
+                window.onYouTubeIframeAPIReady();
+            """)
+        self.context.route("https://www.youtube.com/iframe_api", fake_player)
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: route.fulfill(content_type="text/html", body="<p>Player de teste</p>"))
+        self.context.route("https://casthttps.suaradionanet.net/**",
+                           lambda route: route.fulfill(content_type="audio/mpeg", body=""))
+        page = self.page
+        page.goto(self.url + "bravatv.html")
+        expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
+        expect(page.locator("#bravatv-esportes")).to_be_visible()
+        expect(page.locator("#esportes-destaque")).not_to_have_attribute("hidden", "")
+        # Nada na BravaTV aponta para o YouTube.
+        expect(page.locator('a[href*="youtube.com"]')).to_have_count(0)
+        expect(page.locator(".bravatv-card a")).to_have_count(0)
+        # A barra flutuante está na página.
+        expect(page.locator("#radio-brava")).to_be_visible()
+        expect(page.get_by_role("button", name="Abrir Brava TV Esportes")).to_be_visible()
+        flutuante = page.locator("#brava-tv-flutuante")
+        expect(flutuante).not_to_be_visible()
+        # O destaque (Al Diriyah × Al Fayha, 10 dez.) abre na janela da barra.
+        page.locator("#esportes-destaque").get_by_role("button", name="Assistir").click()
+        expect(flutuante).to_be_visible()
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
+        expect(flutuante.locator("[data-flutuante-title]")).to_contain_text("Al Diriyah")
+        # Minimizar vira barrinha, restaurar volta o vídeo.
+        flutuante.get_by_role("button", name="Minimizar player").click()
+        expect(flutuante).to_have_attribute("data-mini", "")
+        expect(flutuante.locator("iframe")).to_have_count(1)
+        flutuante.get_by_role("button", name="Restaurar player").click()
+        expect(flutuante).not_to_have_attribute("data-mini", "")
+        expect(flutuante.locator("iframe")).to_be_visible()
+        # Tela cheia e volta.
+        flutuante.get_by_role("button", name="Tela cheia").click()
+        page.wait_for_function("() => document.fullscreenElement?.id === 'brava-tv-flutuante'", timeout=5000)
+        flutuante.get_by_role("button", name="Sair da tela cheia").click()
+        page.wait_for_function("() => !document.fullscreenElement", timeout=5000)
+        # Fechar para o vídeo; outro cartão abre de novo na mesma janela.
+        flutuante.get_by_role("button", name="Fechar player").click()
+        expect(flutuante).not_to_be_visible()
+        expect(flutuante.locator("iframe")).to_have_count(0)
+        page.locator("#esportes-lista").get_by_role("button", name="Assistir").first.click()
+        expect(flutuante).to_be_visible()
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        flutuante.get_by_role("button", name="Fechar player").click()
+        # A rádio de Goiás toca dentro da barra, com o painel aberto.
+        page.locator("#esportes-radios-go").get_by_role("button", name="Ouvir na barra").first.click()
+        dialog = page.get_by_role("dialog", name="Brava TV Esportes")
+        expect(dialog).to_be_visible()
+        expect(dialog.locator("audio")).to_have_attribute("src", "https://casthttps.suaradionanet.net/13633/stream")
+        expect(dialog.get_by_role("status")).to_contain_text("Bandeirantes Goiânia")
 
     def test_social_article_is_readable_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False)
@@ -1612,7 +1705,7 @@ class NavigationTest(unittest.TestCase):
             expect(self.page.locator("body")).to_have_attribute("data-youtube-volume", "0")
             expect(self.page.locator("#radio-brava audio")).to_have_js_property("volume", 0)
             slider.press("Escape")
-            dialog.get_by_role("button", name="Fechar Brava TV").click()
+            # O vídeo fecha o painel sozinho ao abrir na janela flutuante.
             expect(dialog).not_to_be_visible()
 
     def test_cover_reel_supports_theme_buttons_keyboard_and_touch(self):

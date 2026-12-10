@@ -17,7 +17,7 @@ const publicFiles = [
   // Visual assets
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "portal-art.svg", "portal-art-light.svg", "bravacode-social.png", "capa-radar-bravacode.jpg",
-  "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-brava-media.js", "noticias.css", "portal-front.css",
+  "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "bravatv-esportes.js", "bravatv-esportes.json", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-brava-media.js", "noticias.css", "portal-front.css",
   "python-lab.css", "radio-radar.css", "radar-banner.css", "radar-esporte.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
   // Browser modules, workers and public config defaults
   "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
