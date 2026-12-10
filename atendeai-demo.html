@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <link rel="stylesheet" href="./theme-switch.css?v=1">
+  <link rel="stylesheet" href="./brava-nav.css?v=capa2">
+  <title>AtendeAI — Demonstração | BravaCode Academy</title>
+  <meta name="description" content="Demonstração do AtendeAI: converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/atendeai-demo.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="BravaCode Academy">
+  <meta property="og:title" content="AtendeAI — Demonstração">
+  <meta property="og:description" content="Converse com o atendente automático do AtendeAI nesta demonstração. Os dados da empresa são fictícios.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/atendeai-demo.html">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AtendeAI — Demonstração">
+  <meta name="twitter:description" content="Converse com o atendente automático do AtendeAI nesta demonstração. Os dados da empresa são fictícios.">
+  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <style>
+    .demo-hero { max-width: 56rem; margin: 0 auto 1.5rem; }
+    .demo-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7ee2a0; margin: 0 0 .5rem; }
+    .demo-hero h1 { margin: 0 0 .5rem; }
+    .demo-hero p { margin: .4rem 0; }
+    .demo-aviso { border: 1px solid #d9a441; border-radius: .5rem; padding: .75rem 1rem; background: rgba(217, 164, 65, .12); }
+    .demo-chat-card { max-width: 56rem; margin: 0 auto 1.5rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: .75rem; padding: 1rem; background: rgba(255, 255, 255, .04); }
+    .demo-status { font-size: .9rem; }
+    .demo-status--online { color: #7ee2a0; }
+    .demo-status--offline { color: #f2a541; }
+    .demo-messages { display: flex; flex-direction: column; gap: .75rem; min-height: 12rem; max-height: 26rem; overflow-y: auto; padding: .5rem 0; }
+    .demo-msg { max-width: 85%; border-radius: .75rem; padding: .6rem .85rem; }
+    .demo-msg-user { align-self: flex-end; background: #1d5c38; color: #fff; }
+    .demo-msg-bot { align-self: flex-start; background: rgba(255, 255, 255, .08); color: inherit; }
+    .demo-msg p { margin: .25rem 0; }
+    .demo-msg-meta { font-size: .82rem; opacity: .85; }
+    .demo-msg-faq { font-size: .82rem; opacity: .85; }
+    .demo-msg-humano { font-size: .9rem; font-weight: 700; color: #ffd27d; }
+    .demo-msg-digitando { opacity: .7; font-style: italic; }
+    .demo-sugestoes-titulo { margin: 1rem 0 .4rem; font-size: .9rem; font-weight: 700; }
+    .demo-sugestoes { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .demo-sugestoes button { cursor: pointer; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: .4rem .8rem; background: transparent; color: inherit; font-size: .9rem; }
+    .demo-form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+    .demo-form label { flex-basis: 100%; font-weight: 700; }
+    .demo-form input { flex: 1 1 16rem; min-width: 0; padding: .6rem .8rem; border-radius: .5rem; border: 1px solid rgba(255, 255, 255, .25); background: rgba(0, 0, 0, .25); color: inherit; font-size: 1rem; }
+    .demo-form button[type="submit"] { cursor: pointer; padding: .6rem 1.1rem; border-radius: .5rem; border: 0; background: #1d5c38; color: #fff; font-size: 1rem; font-weight: 700; }
+    .demo-form button[disabled] { opacity: .55; cursor: wait; }
+    .demo-hint { font-size: .85rem; opacity: .8; }
+    .demo-passos { max-width: 56rem; margin: 0 auto 1.5rem; }
+    .demo-passos code { overflow-wrap: anywhere; }
+    .demo-apoio { max-width: 56rem; margin: 0 auto; }
+  </style>
+</head>
+<body class="carreira-page revista-page">
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="carreira-header revista-header">
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
+    <button id="nav-toggle" class="radar-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <span class="menu-glyph" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <div class="radar-nav-panel">
+      <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="radar" href="./noticias.html">Radar Brava</a>
+        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
+        <a data-nav-tone="radar" href="./bravatv.html">Brava TV</a>
+        <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio Brava</a>
+        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+        <a data-nav-tone="courses" href="./atendeai-demo.html" aria-current="page">AtendeAI — Demonstração</a>
+        <a data-nav-tone="support" href="./#apoio"><span aria-hidden="true">💚</span> Apoie via Pix</a>
+      </nav>
+    </div>
+    <div class="radar-header-tools">
+      <button id="demo-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="demo-tema-label">Escuro</span></button>
+    </div>
+  </header>
+  <main class="carreira-shell" id="main" tabindex="-1">
+    <section class="demo-hero" aria-labelledby="demo-title">
+      <p class="demo-kicker">Demonstração · Teste local</p>
+      <h1 id="demo-title">AtendeAI — Demonstração</h1>
+      <p>Converse com o atendente automático do AtendeAI: ele classifica a sua mensagem, responde com base nas perguntas frequentes e encaminha os casos sensíveis para um atendente humano.</p>
+      <p class="demo-aviso"><strong>Demonstração:</strong> a empresa, os pedidos e as respostas da FAQ são <strong>dados fictícios</strong>, só para demonstrar o atendimento. Nenhuma compra, pagamento ou cancelamento real acontece aqui.</p>
+    </section>
+
+    <section class="demo-chat-card" aria-labelledby="demo-chat-title">
+      <h2 id="demo-chat-title">Conversa de demonstração</h2>
+      <p id="demo-api-status" class="demo-status" role="status">Verificando a API de demonstração…</p>
+      <div id="demo-messages" class="demo-messages" role="log" aria-live="polite" aria-label="Mensagens da demonstração"></div>
+      <p class="demo-sugestoes-titulo">Experimente:</p>
+      <div class="demo-sugestoes">
+        <button type="button" data-demo-sugestao="Meu pedido está atrasado e ainda não chegou">Meu pedido está atrasado e ainda não chegou</button>
+        <button type="button" data-demo-sugestao="Meu pedido atrasou e quero cancelar">Meu pedido atrasou e quero cancelar</button>
+        <button type="button" data-demo-sugestao="Meu pedido veio errado">Meu pedido veio errado</button>
+      </div>
+      <form id="demo-form" class="demo-form">
+        <label for="demo-input">Sua mensagem</label>
+        <input id="demo-input" name="mensagem" type="text" minlength="3" maxlength="1000" placeholder="Ex.: Meu pedido está atrasado e ainda não chegou" autocomplete="off" required>
+        <button type="submit" id="demo-send">Enviar</button>
+      </form>
+      <p class="demo-hint">A mensagem precisa ter de 3 a 1000 caracteres.</p>
+      <noscript><p class="demo-hint">Ative o JavaScript para conversar com a demonstração.</p></noscript>
+    </section>
+
+    <section class="demo-passos" aria-labelledby="demo-passos-title">
+      <h2 id="demo-passos-title">Como testar no seu computador</h2>
+      <ol>
+        <li>No repositório do AtendeAI, suba a API: <code>docker compose up -d</code> e confira com <code>docker compose ps</code> se o serviço <code>atendeai-api</code> está em execução (porta 8000).</li>
+        <li>Neste repositório (branch da demonstração), rode <code>npm start</code> e abra <a href="http://127.0.0.1:3001/atendeai-demo.html">http://127.0.0.1:3001/atendeai-demo.html</a>.</li>
+        <li>Envie as três mensagens de teste: “Meu pedido está atrasado e ainda não chegou”, “Meu pedido atrasou e quero cancelar” e “Meu pedido veio errado”. Cada uma deve ser respondida em poucos segundos, com a categoria detectada — e o cancelamento deve aparecer como encaminhado para um atendente humano.</li>
+      </ol>
+      <p>Se a API estiver no ar e o navegador mesmo assim bloquear a conexão, falta liberar o CORS na API do AtendeAI: o navegador só aceita a resposta quando a API permite a origem da página.</p>
+    </section>
+
+    <section class="demo-apoio" aria-label="Apoie a BravaCode Academy">
+      <p>💚 Apoie via Pix 👉 <a href="https://bravacode-academy.vercel.app/#apoio">bravacode-academy.vercel.app/#apoio</a></p>
+      <p><a href="./#inicio">← Voltar para a página inicial</a> · <a href="./noticias.html">Radar Brava</a> · <a href="./bravatv.html">Brava TV</a></p>
+    </section>
+  </main>
+  <footer class="carreira-footer"><p>BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <script type="module">
+    import { bindTheme } from './theme.js';
+    import { bindNavigation } from './navigation.js';
+
+    // =====================================================================
+    // ENDEREÇO DA API DO ATENDEAI — TROQUE AQUI PARA MUDAR O DESTINO
+    // ---------------------------------------------------------------------
+    // Teste local (padrão): a demonstração fala com a API que roda no seu
+    // computador, em http://localhost:8000 (docker compose up -d no
+    // repositório do AtendeAI).
+    // API pública hospedada (depois): troque o valor abaixo pela URL pública
+    // da API, com https:// — por exemplo, "https://atendeai.exemplo.com".
+    // Atenção: se a página estiver em https://, a API também precisa estar
+    // em https://, senão o navegador bloqueia a conexão.
+    // =====================================================================
+    const ATENDEAI_API_BASE_URL = "http://localhost:8000";
+
+    const CATEGORY_LABELS = {
+      atraso_entrega: "Atraso na entrega",
+      pedido_errado: "Pedido errado",
+      pagamento: "Pagamento",
+      cancelamento: "Cancelamento",
+      outros: "Outros",
+    };
+
+    const statusEl = document.querySelector("#demo-api-status");
+    const messagesEl = document.querySelector("#demo-messages");
+    const formEl = document.querySelector("#demo-form");
+    const inputEl = document.querySelector("#demo-input");
+    const sendButton = document.querySelector("#demo-send");
+    const temaButton = document.querySelector("#demo-tema");
+    const temaLabel = document.querySelector("#demo-tema-label");
+
+    const toggleTheme = bindTheme((theme) => {
+      temaLabel.textContent = theme === "dark" ? "Escuro" : "Claro";
+    });
+    temaButton.hidden = false;
+    temaButton.addEventListener("click", toggleTheme);
+    bindNavigation(document, window);
+
+    function addMessage(role, lines) {
+      const bubble = document.createElement("div");
+      bubble.className = `demo-msg demo-msg-${role}`;
+      for (const line of lines) {
+        const p = document.createElement("p");
+        if (line.className) p.className = line.className;
+        p.textContent = line.text;
+        bubble.appendChild(p);
+      }
+      messagesEl.appendChild(bubble);
+      bubble.scrollIntoView({ block: "nearest" });
+      return bubble;
+    }
+
+    function showTyping() {
+      return addMessage("bot", [{ text: "AtendeAI está digitando…", className: "demo-msg-digitando" }]);
+    }
+
+    function setStatus(online, version) {
+      statusEl.classList.toggle("demo-status--online", online);
+      statusEl.classList.toggle("demo-status--offline", !online);
+      statusEl.textContent = online
+        ? `API de demonstração online — AtendeAI v${version || "?"}.`
+        : "API de demonstração offline — rode o AtendeAI no seu computador (docker compose up -d) e recarregue a página.";
+    }
+
+    async function checkApiStatus() {
+      try {
+        const response = await fetch(`${ATENDEAI_API_BASE_URL}/`, { signal: AbortSignal.timeout(3000) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        setStatus(data && data.project === "AtendeAI", data && data.version);
+      } catch {
+        setStatus(false);
+      }
+    }
+
+    async function sendMessage(text) {
+      const message = text.trim();
+      if (message.length < 3 || message.length > 1000) {
+        addMessage("bot", [{ text: "Escreva uma mensagem de 3 a 1000 caracteres para enviar." }]);
+        return;
+      }
+      addMessage("user", [{ text: message }]);
+      inputEl.value = "";
+      inputEl.disabled = true;
+      sendButton.disabled = true;
+      const typing = showTyping();
+      try {
+        const response = await fetch(`${ATENDEAI_API_BASE_URL}/assist`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message }),
+          signal: AbortSignal.timeout(15000),
+        });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        typing.remove();
+        const answer = (data.faq_match && data.faq_match.answer) || data.suggested_reply || "Não consegui formular uma resposta para essa mensagem.";
+        const lines = [{ text: answer }];
+        if (data.category) {
+          const label = CATEGORY_LABELS[data.category] || data.category;
+          const priority = data.priority ? ` · Prioridade: ${data.priority}` : "";
+          lines.push({ text: `Categoria detectada: ${label}${priority}`, className: "demo-msg-meta" });
+        }
+        if (data.faq_match && data.faq_match.question) {
+          lines.push({ text: `Fonte: FAQ — “${data.faq_match.question}”`, className: "demo-msg-faq" });
+        }
+        if (data.human_review_required) {
+          lines.push({ text: "↪ Encaminhado para um atendente humano", className: "demo-msg-humano" });
+          if (data.review_reason) lines.push({ text: data.review_reason, className: "demo-msg-meta" });
+        }
+        addMessage("bot", lines);
+      } catch {
+        typing.remove();
+        addMessage("bot", [{ text: "Não consegui falar com a API de demonstração. Confira se o AtendeAI está rodando no seu computador (docker compose up -d) e recarregue a página." }]);
+        setStatus(false);
+      } finally {
+        inputEl.disabled = false;
+        sendButton.disabled = false;
+        inputEl.focus();
+      }
+    }
+
+    formEl.addEventListener("submit", (event) => {
+      event.preventDefault();
+      sendMessage(inputEl.value);
+    });
+
+    document.querySelectorAll("[data-demo-sugestao]").forEach((button) => {
+      button.addEventListener("click", () => sendMessage(button.dataset.demoSugestao));
+    });
+
+    addMessage("bot", [{ text: "Olá! Sou o atendente de demonstração do AtendeAI. Pergunte sobre um pedido — por exemplo, se ele atrasou, veio errado ou se você quer cancelar." }]);
+    checkApiStatus();
+  </script>
+</body>
+</html>
