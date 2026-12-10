@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- A capa troca a lupa por 📻 e a música ambiente por 🔊, com volume único para as rádios da barra, inclusive as da Brava TV.
+
 - Restaurado o player integrado da Brava TV nas três páginas, sem atalhos que abrem outra aba nem sinais da CazéTV indisponíveis.
 
 - Brava TV dos dois Radares: área Rádios de Goiás com áudio ao vivo da Bandeirantes Goiânia e da Sagres 730.

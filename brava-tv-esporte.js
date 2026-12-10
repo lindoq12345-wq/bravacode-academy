@@ -19,6 +19,20 @@ function setup() {
   let opening = false;
   let player;
   let nativeAudio;
+  let dockVolume;
+
+  function applyVolume(target = player) {
+    if (dockVolume === undefined) return;
+    if (nativeAudio) nativeAudio.volume = dockVolume / 100;
+    // O player oficial pode receber o volume só depois de onReady.
+    try { target?.setVolume?.(dockVolume); } catch { /* Player ainda iniciando. */ }
+  }
+
+  panel.addEventListener("brava-volume-change", ({ detail }) => {
+    if (!Number.isFinite(detail) || detail < 0 || detail > 100) return;
+    dockVolume = detail;
+    applyVolume();
+  });
   radio?.addEventListener("playing", () => {
     player?.pauseVideo?.();
     nativeAudio?.pause();
@@ -118,6 +132,7 @@ function setup() {
       audio.addEventListener("stalled", stalled);
       audio.addEventListener("pause", () => { if (generation === turn) clearTimeout(timer); });
       nativeAudio = audio;
+      applyVolume();
       audio.src = stream.href;
       outlet.append(audio);
       timer = setTimeout(advance, loadingLimit);
@@ -160,8 +175,9 @@ function setup() {
     try {
       player = new api.Player(frame, {
         events: {
-          onReady() {
+          onReady(event) {
             if (generation !== turn) return;
+            applyVolume(event?.target);
             clearTimeout(timer);
             timer = setTimeout(advance, loadingLimit);
             report(switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
