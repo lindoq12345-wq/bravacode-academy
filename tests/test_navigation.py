@@ -1519,24 +1519,78 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#portal-status")).to_contain_text("Edição publicada")
         self.assertEqual(page.url, self.url)
 
-    def test_home_dock_integrates_tv_radio_and_existing_ambient_audio(self):
+    def test_home_dock_replaces_ambient_with_shared_radio_volume(self):
         requests = []
-        self.context.route("https://ice4.somafm.com/**", lambda route: (requests.append("ambient"), route.abort()))
-        self.context.route("https://www.youtube.com/iframe_api", lambda route: (requests.append("video"), route.abort()))
+        self.context.add_init_script("""
+            HTMLMediaElement.prototype.play = async function () {
+                this.dispatchEvent(new Event('playing'));
+            };
+        """)
+        def fake_player(route):
+            requests.append("video")
+            route.fulfill(content_type="application/javascript", body="""
+                window.YT = {
+                    PlayerState: {BUFFERING: 3, PLAYING: 1, ENDED: 0},
+                    Player: class {
+                        constructor(frame, opts) {
+                            setTimeout(() => {
+                                opts.events.onReady({ target: this });
+                                opts.events.onStateChange({ data: 1 });
+                            });
+                        }
+                        setVolume(value) { document.body.dataset.youtubeVolume = value; }
+                        destroy() {}
+                    }
+                };
+                window.onYouTubeIframeAPIReady();
+            """)
+        self.context.route("https://www.youtube.com/iframe_api", fake_player)
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: route.fulfill(content_type="text/html", body="<p>Player</p>"))
         self.context.route("**/api/radio-radar?*", lambda route: (requests.append("radio"), route.fulfill(json=[])))
         for width in (320, 1440):
+            requests.clear()
             self.page.set_viewport_size({"width": width, "height": 844})
-            self.page.goto(self.url + "#inicio", wait_until="domcontentloaded")
+            self.page.goto(f"{self.url}?viewport={width}#inicio", wait_until="domcontentloaded")
             dock = self.page.locator("#radio-brava .radio-mini")
+            search = dock.get_by_role("button", name="Estações e voz")
+            volume = dock.get_by_role("button", name="Volume da barra Brava")
+            expect(search).to_have_text("📻")
+            expect(volume).to_have_text("🔊")
             expect(dock.get_by_role("button", name="Tocar Rádio Brava")).to_be_visible()
-            expect(dock.get_by_role("button", name="Tocar música ambiente")).to_be_visible()
+            expect(dock.get_by_role("button", name="Tocar música ambiente")).to_have_count(0)
+            expect(self.page.locator("#ambient-audio")).to_have_count(0)
+            expect(dock.locator("button")).to_have_count(6)
             self.assertEqual(requests, [])
+            search.click()
+            expect(self.page.get_by_role("searchbox", name="Nome da estação")).to_be_visible()
+
+            volume.click()
+            slider = self.page.get_by_role("slider", name="Volume")
+            expect(slider).to_be_focused()
+            expect(self.page.get_by_role("searchbox", name="Nome da estação")).to_have_count(0)
+            slider.fill("35")
+            expect(slider).to_have_attribute("aria-valuetext", "35%")
+            expect(self.page.locator("#radio-brava audio")).to_have_js_property("volume", .35)
+            slider.press("Escape")
+            expect(volume).to_be_focused()
+            expect(slider).not_to_be_visible()
+            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+
             dock.get_by_role("button", name="Abrir Brava TV Esportes").click()
             dialog = self.page.get_by_role("dialog", name="Brava TV Esportes")
-            expect(dialog.get_by_role("button", name="Canal GOAT", exact=False).first).to_be_visible()
             expect(dialog.locator("iframe")).to_have_count(0)
-            self.assertEqual(requests, [])
-            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+            for station in ("Sagres 730", "Rádio Rio Mar"):
+                dialog.get_by_role("button", name=station, exact=False).click()
+                expect(dialog.locator("audio")).to_have_js_property("volume", .35)
+            dialog.get_by_role("button", name="Rádio Jornal", exact=False).click()
+            expect(self.page.locator("body")).to_have_attribute("data-youtube-volume", "35")
+            volume.click()
+            slider.fill("0")
+            expect(volume).to_have_text("🔇")
+            expect(self.page.locator("body")).to_have_attribute("data-youtube-volume", "0")
+            expect(self.page.locator("#radio-brava audio")).to_have_js_property("volume", 0)
+            slider.press("Escape")
             dialog.get_by_role("button", name="Fechar Brava TV").click()
             expect(dialog).not_to_be_visible()
 

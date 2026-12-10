@@ -12,7 +12,7 @@
   max-width: calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left)));
 }
 .academy-home-media .radio-radar .radio-mini {
-  grid-template-columns: repeat(3, minmax(0, auto)) minmax(0, auto) repeat(3, minmax(0, auto));
+  grid-template-columns: repeat(6, minmax(0, auto));
   gap: .14rem;
   padding: .22rem;
   border-color: #49597a;
@@ -20,14 +20,7 @@
   background: #151e30;
   box-shadow: 0 .4rem 1rem #09112642;
 }
-.academy-home-media .radio-mini-screen {
-  position: relative;
-  width: 1.55rem; min-height: 1.9rem; align-self: center; place-items: center;
-  padding: 0;
-  border-radius: .42rem;
-  background: #0e1627;
-  color: #b1dbec;
-}
+.academy-home-media .brava-radio-search-icon { font-size: 1.05rem; line-height: 1; }
 .academy-home-media .brava-radio-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
   border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
@@ -84,28 +77,27 @@
 
 .academy-home-media:has(#radio-brava-options:not([hidden])) #brava-tv { visibility: hidden; }
 
-.academy-home-media .radio-radar .radio-mini #ambient-toggle {
+.academy-home-media .radio-radar .radio-mini #brava-volume-toggle {
   color: #fce9af;
   background: #514227;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
-.academy-home-media .radio-radar .radio-mini #ambient-toggle[hidden] { display: none; }
-.academy-home-media .radio-radar .radio-mini #ambient-toggle[aria-pressed="true"] {
+.academy-home-media .radio-radar .radio-mini #brava-volume-toggle[hidden] { display: none; }
+.academy-home-media .radio-radar .radio-mini #brava-volume-toggle[aria-expanded="true"] {
   color: #2a230f;
   background: #fce9af;
 }
-
-@media (max-width: 360px) {
-  .academy-home-media .radio-radar .radio-mini {
-    grid-template-columns: repeat(6, 44px);
-    gap: .12rem;
-  }
-  .academy-home-media .radio-mini-screen {
-    position: absolute;
-    width: 1px;
-    min-height: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+.academy-home-media .radio-radar:has(#brava-volume-panel:not([hidden])) { z-index: 72; }
+#brava-volume-panel:not([hidden]) {
+  position: absolute; right: 0; bottom: calc(100% + .45rem);
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  width: min(13rem, 100%); box-sizing: border-box; padding: .65rem .8rem;
+  border: 1px solid #49597a; border-radius: .72rem;
+  background: #151e30; color: #fff; box-shadow: 0 .4rem 1rem #09112642;
+  font: 650 .85rem/1.4 system-ui, sans-serif;
+}
+#brava-volume-panel output { color: #fce9af; font-variant-numeric: tabular-nums; }
+#brava-volume-level {
+  grid-column: 1 / -1; width: 100%; min-width: 0; min-height: 32px;
+  margin: 0; accent-color: #fce9af; cursor: pointer;
 }

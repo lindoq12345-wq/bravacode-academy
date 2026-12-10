@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Compactar a barra da capa e oferecer controle único de volume para as rádios, sem alterar a busca.
+
 - [x] Manter a Brava TV no player salvo, sem redirecionar para o YouTube nem relistar sinais indisponíveis.
 
 - [x] Agrupar os sinais oficiais de áudio ao vivo da Bandeirantes Goiânia e Sagres 730, sem vídeos gravados.
