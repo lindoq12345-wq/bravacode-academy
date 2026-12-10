@@ -4,6 +4,12 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Botões e menus ganharam ícones contextuais decorativos sem alterar nomes acessíveis ou ações.
+
+- O menu Apoie via Pix abre o QR estático atual validado e o Pix Copia e Cola, com a confirmação do valor no banco.
+
+- BravaTV: catálogo retira a CazéTV e destaca FIFA+ na DAZN, UEFA.tv e a lista oficial de emissoras da Champions como links externos.
+
 - Radar: calendário da FIFA com Mundial Sub-17 e Copa Intercontinental, matéria em quatro idiomas e semifinais da CazéTV na BravaTV.
 
 - BravaTV: hero preservado, tela cheia ajustada, miniatura persistente e troca entre sinais oficiais confirmados pela API.

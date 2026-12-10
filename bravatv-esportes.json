@@ -64,30 +64,6 @@
           "videoId": "LFOjqjDr_2I"
         },
         {
-          "channelHandle": "CazeTV",
-          "date": "2026-12-10",
-          "detail": "Espanha × Senegal · semifinal do Mundial Sub-17",
-          "id": "cazetv-sub17-espanha-senegal",
-          "kind": "Semifinal do Mundial Sub-17 · sinal oficial",
-          "name": "CazéTV",
-          "status": "programado",
-          "type": "video",
-          "videoId": "TC94Vtkif4w",
-          "liveOnly": true
-        },
-        {
-          "channelHandle": "CazeTV",
-          "date": "2026-12-10",
-          "detail": "França × Itália · semifinal do Mundial Sub-17",
-          "id": "cazetv-sub17-franca-italia",
-          "kind": "Semifinal do Mundial Sub-17 · sinal oficial",
-          "name": "CazéTV",
-          "status": "programado",
-          "type": "video",
-          "videoId": "YqlnlWuI280",
-          "liveOnly": true
-        },
-        {
           "channelHandle": "getv",
           "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
           "date": "2026-12-09",

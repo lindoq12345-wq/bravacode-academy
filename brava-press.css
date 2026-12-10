@@ -1,7 +1,7 @@
 /* Retorno tátil visual: só acontece enquanto o controle estiver pressionado. */
 :where(button,input:is([type="button"],[type="submit"],[type="reset"],[type="image"]),
   [role="button"],details>summary,.academy-header nav a[href],.revista-header nav a[href],
-  .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),
+  .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),.study-header nav a[href],
   a:is(.button,.quiet-button,.text-button,.btn,.cta,.primary,.secondary,.carreira-button,.sports-button,.portal-archive,
       .radar-whatsapp,.radio-button,.renew-button,.revista-button,.action-button)):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
   filter:brightness(.84) saturate(1.14);
@@ -9,7 +9,7 @@
 @media (prefers-reduced-motion:no-preference) {
   :where(button,input:is([type="button"],[type="submit"],[type="reset"],[type="image"]),
     [role="button"],details>summary,.academy-header nav a[href],.revista-header nav a[href],
-    .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),
+    .sports-header nav a[href],.carreira-header nav a[href],.study-header>a:not(.brand),.study-header nav a[href],
     a:is(.button,.quiet-button,.text-button,.btn,.cta,.primary,.secondary,.carreira-button,.sports-button,.portal-archive,
         .radar-whatsapp,.radio-button,.renew-button,.revista-button,.action-button)):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
     scale:.975;
@@ -19,5 +19,29 @@
   :where(button,input:is([type="button"],[type="submit"],[type="reset"]),[role="button"],details>summary):not(:disabled,[aria-disabled="true"],.is-disabled):is(:active,[data-press-touch]) {
     outline:2px solid Highlight;
     outline-offset:2px;
+  }
+}
+
+/* An aria-hidden badge keeps the control's accessible label and behavior intact. */
+[data-brava-emoji] {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 auto;
+  inline-size:1.05em;
+  min-inline-size:1.05em;
+  block-size:1em;
+  margin-inline-end:.38em;
+  pointer-events:none;
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",system-ui,sans-serif;
+  font-size:.88em;
+  font-weight:400;
+  line-height:1;
+  vertical-align:-.04em;
+}
+[data-brava-emoji]::before { content:attr(data-brava-emoji); }
+@media (min-width:801px) and (max-width:1180px) {
+  :is(.academy-header,.revista-header,.sports-header,.carreira-header) [data-brava-emoji] {
+    font-size:.78em;
+    margin-inline-end:.22em;
   }
 }

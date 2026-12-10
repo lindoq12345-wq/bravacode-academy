@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="./brava-nav.css?v=capa2">
   <script type="module" src="./bravatv.js?v=4"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <script type="module" src="./brava-tv-esporte.js?v=tela1"></script>
+  <script type="module" src="./brava-tv-esporte.js?v=fifa2"></script>
   <script type="module" src="./home-brava-media.js?v=volume1"></script>
   <title>BravaTV — Canais ao vivo grátis | BravaCode Academy</title>
   <meta name="description" content="BravaTV: canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
@@ -30,6 +30,8 @@
   <meta name="twitter:title" content="BravaTV — Canais ao vivo grátis">
   <meta name="twitter:description" content="Canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
   <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <link rel="stylesheet" href="./brava-press.css?v=icones1">
+  <script type="module" src="./brava-press.js?v=icones1"></script>
 </head>
 <body class="carreira-page revista-page bravatv-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -45,6 +47,7 @@
         <a data-nav-tone="radar" href="./bravatv.html" aria-current="page">Brava TV</a>
         <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio Brava</a>
         <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+        <a data-nav-tone="support" href="./#apoio"><span aria-hidden="true">💚</span> Apoie via Pix</a>
       </nav>
     </div>
     <div class="radar-header-tools">
@@ -64,6 +67,11 @@
         <p class="esportes-kicker">BRAVA TV ESPORTES · TRANSMISSÕES OFICIAIS</p>
         <h2 id="bravatv-esportes-title">Jogos, narrações e rádios de esporte</h2>
         <p class="esportes-sub">Destaques da semana no YouTube e nas rádios — tudo grátis. Toque para assistir ou ouvir.</p>
+        <section id="bravatv-fontes-oficiais" class="esportes-fontes" aria-labelledby="bravatv-fontes-title">
+          <h3 id="bravatv-fontes-title">Onde assistir: FIFA e UEFA</h3>
+          <p>Estas opções abrem a plataforma oficial. O acesso depende do jogo e da região.</p>
+          <p><a class="carreira-button" href="https://www.dazn.com/pt-BR/help/articles/36059662270877-o-fifa-agora-esta-na-dazn"><span aria-hidden="true">⚽</span> FIFA+ na DAZN</a> <a class="carreira-button" href="https://www.uefa.tv/"><span aria-hidden="true">🏆</span> UEFA.tv</a> <a class="carreira-button" href="https://pt.uefa.com/uefachampionsleague/news/0257-0e9532e6bd9d-f0435ad3b137-1000--onde-ver-a-uefa-champions-league-parceiros-tv-e-streams-/"><span aria-hidden="true">📺</span> Champions League: onde assistir</a></p>
+        </section>
         <article id="esportes-destaque" class="esportes-destaque" hidden></article>
         <div id="esportes-lista" class="esportes-lista" role="list"></div>
         <h3 class="esportes-group-title">Rádios de Goiás</h3>
@@ -84,20 +92,13 @@
     </section>
 
     <div class="bravatv-filters" role="group" aria-label="Filtrar por categoria">
-      <button type="button" data-filter="todos" aria-pressed="true">Todos · 14</button>
-      <button type="button" data-filter="esportes" aria-pressed="false">Esportes · 4</button>
+      <button type="button" data-filter="todos" aria-pressed="true">Todos · 13</button>
+      <button type="button" data-filter="esportes" aria-pressed="false">Esportes · 3</button>
       <button type="button" data-filter="noticias" aria-pressed="false">Notícias · 6</button>
       <button type="button" data-filter="fast" aria-pressed="false">FAST TV · 4</button>
     </div>
 
     <div id="bravatv-grade" class="bravatv-grade">
-      <article class="bravatv-card" data-channel-id="UCZiYbVptd3PVPf4f6eR6UaQ" data-handle="CazeTV" data-name="CazéTV" data-category="esportes">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">C</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">CazéTV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
       <article class="bravatv-card" data-channel-id="UCs-6sCz2LJm1PrWQN4ErsPw" data-handle="TNTSportsBR" data-name="TNT Sports Brasil" data-category="esportes">
         <button type="button" class="bravatv-card-main" data-play>
           <span class="bravatv-thumb" aria-hidden="true">T</span>
