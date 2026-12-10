@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
   <script type="module" src="./brava-motion.js?v=reel1"></script>
-  <script type="module" src="./noticias.js?v=acervo1"></script>
+  <script type="module" src="./noticias.js?v=arquivo1"></script>
   <!-- inicio: previa social -->
   <title>Radar BravaCode | Notícias do Brasil e do mundo</title>
   <meta name="description" content="Notícias do Brasil e do mundo em política, economia, esportes, tecnologia e IA, com textos da BravaCode e links para as fontes.">
@@ -178,6 +178,10 @@
         <button type="button" id="revista-tentar" hidden data-radar-text="retry">Tentar novamente</button>
         <div id="revista-lista" class="revista-grid"></div>
         <button type="button" id="revista-mais" hidden data-radar-text="more">Mostrar mais notícias</button>
+        <nav aria-label="Arquivo de notícias" data-radar-label="archive" class="carreira-actions">
+          <a class="carreira-button" id="revista-arquivo" href="./noticias.html?arquivo=1" data-radar-text="archive">Arquivo de notícias</a>
+          <a class="carreira-button" id="revista-arquivo-mais" href="./noticias.html?arquivo=1" hidden data-radar-text="older">Notícias mais antigas</a>
+        </nav>
         <noscript><p>Ative o JavaScript para ler a edição atual. A BravaCode não republica manchetes, textos ou imagens de terceiros.</p></noscript>
       </section>
     </div>

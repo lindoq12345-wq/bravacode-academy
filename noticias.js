@@ -1,5 +1,5 @@
 import { articlePath } from './news-links.js';
-import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=acervo1';
+import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=arquivo1';
 import { displayRadarStory } from './radar-acervo.js';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
@@ -31,7 +31,11 @@ const retry = $('revista-tentar'), theme = $('revista-tema');
 const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
 const geography = { brasil: 'Brasil', mundo: 'Mundo' };
 const brazilRegions = { norte: 'Norte', nordeste: 'Nordeste', 'centro-oeste': 'Centro-Oeste', sudeste: 'Sudeste', sul: 'Sul' };
-const initialLocale = new URL(location.href).searchParams.get('idioma');
+const incomingUrl = new URL(location.href);
+const initialLocale = incomingUrl.searchParams.get('idioma');
+const isArchive = incomingUrl.searchParams.get('arquivo') === '1';
+const legacyId = incomingUrl.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1] || incomingUrl.searchParams.get('noticia');
+const legacyArticle = /^[a-f0-9]{16}$/.test(legacyId ?? '') ? articlePath(legacyId) : null;
 let locale = radarLocale(initialLocale, browserStorage());
 let pinnedPortuguese = initialLocale === 'pt-BR';
 let date, time, sourceDate;
@@ -62,12 +66,26 @@ function applyLocale() {
     option.textContent = option.dataset.worldRegion ? t(option.dataset.worldRegion) : t(option.dataset.worldCountry) + ' · ' + t('allRegions');
   });
   updateThemeLabel(document.documentElement.dataset.theme);
-  $('revista-feed-title').textContent = t('latest');
+  $('revista-feed-title').textContent = t(isArchive ? 'archive' : 'latest');
+  updateArchiveLinks();
   document.title = t('title');
   if (!loaded || failed) status.textContent = t(failed ? 'failed' : 'pending');
   if (loaded && !failed) { render(); route(); }
 }
-let items = [], checked, limit = 9, loaded = false, failed = false, lastCard;
+let items = [], checked, limit = 9, loaded = false, failed = false, lastCard, archiveCursor = null;
+function updateArchiveLinks() {
+  const start = $('revista-arquivo');
+  const moreArchive = $('revista-arquivo-mais');
+  start.href = carryLocale(isArchive ? './noticias.html' : './noticias.html?arquivo=1');
+  start.textContent = t(isArchive ? 'latest' : 'archive');
+  moreArchive.hidden = !isArchive || !archiveCursor;
+  if (isArchive && archiveCursor) {
+    const next = new URL(carryLocale('./noticias.html?arquivo=1&antes=' + archiveCursor), location.href);
+    if (filter.value !== 'all') next.searchParams.set('tema', filter.value);
+    if (region.value !== 'all') next.searchParams.set('regiao', region.value);
+    moreArchive.href = next.pathname + next.search;
+  }
+}
 const communityControls = new Map();
 let account = Object.freeze({ ready: false, available: false, canWrite: false });
 let accountKey;
@@ -337,7 +355,12 @@ async function load() {
   list.setAttribute('aria-busy', 'true');
   status.textContent = t('pending');
   try {
-    const response = await fetch('/api/noticias', { signal: AbortSignal.timeout(12000) });
+    const api = new URL('/api/noticias', location.href);
+    if (isArchive) {
+      api.searchParams.set('arquivo', '1');
+      if (incomingUrl.searchParams.has('antes')) api.searchParams.set('antes', incomingUrl.searchParams.get('antes'));
+    }
+    const response = await fetch(api, { signal: AbortSignal.timeout(12000) });
     if (!response.ok) throw new Error('edição indisponível');
     const data = await response.json();
     if (!Array.isArray(data.items)) throw new Error('edição inválida');
@@ -346,6 +369,13 @@ async function load() {
       if (!unique.has(entry.id)) unique.set(entry.id, entry);
     }
     items = [...unique.values()];
+    if (legacyArticle && !unique.has(legacyId)) {
+      location.replace(carryLocale(legacyArticle));
+      return;
+    }
+    if (legacyArticle) history.replaceState(history.state, '', carryLocale(legacyArticle));
+    archiveCursor = isArchive && /^[a-f0-9]{16}$/.test(data.nextBefore ?? '') ? data.nextBefore : null;
+    updateArchiveLinks();
     checked = Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null;
     loaded = true;
     failed = false;
@@ -353,6 +383,10 @@ async function load() {
     render();
     route(Boolean(location.pathname.startsWith("/noticia-")));
   } catch {
+    if (legacyArticle) {
+      location.replace(carryLocale(legacyArticle));
+      return;
+    }
     failed = true;
     home.hidden = false;
     article.hidden = true;
@@ -360,13 +394,13 @@ async function load() {
     retry.hidden = false;
   } finally { list.removeAttribute('aria-busy'); }
 }
-filter.addEventListener('change', () => { limit = 9; render(); });
+filter.addEventListener('change', () => { limit = 9; render(); updateArchiveLinks(); });
 region.addEventListener('change', () => {
   const url = new URL(location.href);
   if (region.value !== 'all') url.searchParams.set('regiao', region.value);
   else url.searchParams.delete('regiao');
   history.replaceState(history.state, '', url);
-  limit = 9; render();
+  limit = 9; render(); updateArchiveLinks();
 });
 more.addEventListener('click', () => {
   const previous = list.children.length;
@@ -395,7 +429,6 @@ for (const [key, country] of Object.entries(worldCountries)) {
   }
   region.append(group);
 }
-const incomingUrl = new URL(location.href);
 const incomingTopic = incomingUrl.searchParams.get('tema');
 if (Object.hasOwn(label, incomingTopic)) filter.value = incomingTopic;
 const incomingRegion = incomingUrl.searchParams.get('regiao');
@@ -413,8 +446,6 @@ selector.addEventListener('change', () => {
   applyLocale();
 });
 applyLocale();
-const oldId = incomingUrl.hash.match(/^#noticia-([a-f0-9]{16})$/)?.[1] || incomingUrl.searchParams.get('noticia');
-if (/^[a-f0-9]{16}$/.test(oldId ?? '')) history.replaceState(history.state, '', carryLocale(articlePath(oldId)));
 const embedded = $('revista-dados');
 if (embedded) {
   items = [JSON.parse(embedded.textContent)];

@@ -1285,6 +1285,32 @@ class NavigationTest(unittest.TestCase):
         expect(article.get_by_role("heading", level=1)).to_have_text("Segunda notícia")
         expect(page).to_have_url(self.url + "noticia-bbbbbbbbbbbbbbbb.html")
 
+    def test_archive_keeps_older_shared_urls_and_language_without_the_feed(self):
+        article_id = "6a1303b262698613"
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json={"items": []}))
+        for old in (f"noticias.html?idioma=en#noticia-{article_id}",
+                    f"noticias.html?noticia={article_id}&idioma=en"):
+            self.page.goto(self.url + old)
+            expect(self.page).to_have_url(self.url + f"noticia-{article_id}.html?idioma=en")
+            expect(self.page.locator("html")).to_have_attribute("lang", "en")
+            expect(self.page.locator("#revista-artigo h1")).to_contain_text("U-17 World Cup")
+            share = self.page.locator("#revista-artigo").get_by_role("link", name="WhatsApp")
+            expect(share).to_have_attribute("href", re.compile("noticia-" + article_id))
+
+    def test_public_archive_paginates_in_chronological_order(self):
+        self.page.goto(self.url + "noticias.html?arquivo=1", wait_until="domcontentloaded")
+        page1 = self.page.request.get(self.url + "api/noticias?arquivo=1").json()
+        self.assertEqual(len(page1["items"]), 30)
+        before = page1["nextBefore"]
+        older = self.page.get_by_role("link", name="Notícias mais antigas")
+        expect(older).to_have_attribute("href", re.compile("antes=" + before))
+        older.click()
+        expect(self.page.locator("#revista-lista article").first).to_be_visible()
+        page2 = self.page.request.get(self.url + "api/noticias?arquivo=1&antes=" + before).json()
+        self.assertFalse({x["id"] for x in page1["items"]} & {x["id"] for x in page2["items"]})
+        self.assertGreaterEqual(page1["items"][-1]["publishedAt"], page2["items"][0]["publishedAt"])
+        expect(self.page.locator("#revista-lista article").first).to_contain_text(page2["items"][0]["title"])
+
     def test_community_guest_cannot_write_and_can_share_without_backend(self):
         page = self.community_page()
         first = page.locator("#revista-lista > article").first

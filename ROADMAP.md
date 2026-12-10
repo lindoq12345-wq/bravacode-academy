@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Preservar matérias e links antigos além das 100 entradas do feed, com arquivo paginado.
+
 - [x] Indicar FIFA+ e UEFA.tv na agenda e no catálogo, sem incorporar sinal não verificado.
 
 - [x] Unificar os ícones dos controles no site e oferecer o QR e o Pix Copia e Cola pelo menu em todas as áreas.

@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar: arquivo cronológico paginado e recuperação dos links antigos sem ampliar o feed da capa.
+
 - Botões e menus ganharam ícones contextuais decorativos sem alterar nomes acessíveis ou ações.
 
 - O menu Apoie via Pix abre o QR estático atual validado e o Pix Copia e Cola, com a confirmação do valor no banco.

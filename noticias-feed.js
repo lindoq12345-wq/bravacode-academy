@@ -64,17 +64,39 @@ function normalizeItem(item, now) {
   };
 }
 
-export function fetchNews({ items = editorialItems, now = Date.now() } = {}) {
+function uniqueArticles(items, now) {
   const articles = new Map();
   for (const record of items) {
     const article = normalizeItem(record, now);
     if (article && !articles.has(article.id)) articles.set(article.id, article);
   }
-  const current = [...articles.values()]
+  return [...articles.values()];
+}
+
+export function fetchNews({ items = editorialItems, now = Date.now() } = {}) {
+  const current = uniqueArticles(items, now)
     .sort((a, b) => Number(b.breaking) - Number(a.breaking) || Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 100);
   return {
     items: current, sources: [{ name: 'Redação BravaCode', ok: true }],
     checkedAt: current.reduce((latest, item) => !latest || item.publishedAt > latest ? item.publishedAt : latest, null),
   };
+}
+
+export function fetchArchive({ items = editorialItems, now = Date.now(), before = null } = {}) {
+  const records = uniqueArticles(items, now).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt) || b.id.localeCompare(a.id));
+  if (before !== null && (typeof before !== 'string' || !/^[a-f0-9]{16}$/.test(before))) return null;
+  const start = before === null ? 0 : records.findIndex(item => item.id === before) + 1;
+  if (before !== null && start === 0) return null;
+  const page = records.slice(start, start + 30);
+  return {
+    items: page, checkedAt: records[0]?.publishedAt ?? null,
+    sources: [{ name: 'Redação BravaCode', ok: true }],
+    nextBefore: start + page.length < records.length ? page.at(-1).id : null,
+  };
+}
+
+export function readNews(params) {
+  return params.get('arquivo') === '1' ? fetchArchive({ before: params.get('antes') }) : fetchNews();
 }

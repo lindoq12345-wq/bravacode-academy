@@ -7,7 +7,7 @@ import { publicPixConfig } from "./pix-config.js";
 import articleHandler from "./api/noticia.js";
 import radioHandler from "./api/radio-radar.js";
 import youtubeLiveHandler from "./api/youtube-live.js";
-import { fetchNews, NEWS_CACHE } from "./noticias-feed.js";
+import { readNews, NEWS_CACHE } from "./noticias-feed.js";
 import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
 const root = new URL("./", import.meta.url);
@@ -73,7 +73,12 @@ createServer(async (request, response) => {
     return;
   }
   if (path === "/api/noticias") {
-    const body = await fetchNews();
+    const body = readNews(new URL(request.url, 'http://localhost').searchParams);
+    if (!body) {
+      response.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
+      response.end(request.method === "HEAD" ? undefined : JSON.stringify({ items: [], error: "Página do arquivo não encontrada." }));
+      return;
+    }
     response.writeHead(body.sources.some(source => source.ok) ? 200 : 503, {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": body.sources.every(source => source.ok) ? NEWS_CACHE : "no-store",
