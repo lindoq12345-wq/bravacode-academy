@@ -333,7 +333,15 @@ class NavigationTest(unittest.TestCase):
                     expect(expand).to_have_attribute("aria-expanded", "false")
                     expect(panel.locator(".radio-options")).to_be_hidden()
                     self.assertLessEqual(bar.bounding_box()["height"], 54)
-                    self.assertLessEqual(bar.bounding_box()["width"], 240)
+                    # O Esporte ganhou um único botão adicional de 44px: volume.
+                    sports = path == "radar-esporte.html"
+                    expect(bar.locator("button")).to_have_count(6 if sports else 5)
+                    self.assertLessEqual(bar.bounding_box()["width"], 286 if sports else 240)
+                    self.assertLessEqual(bar.bounding_box()["x"] + bar.bounding_box()["width"], width)
+                    if sports:
+                        volume = bar.get_by_role("button", name="Volume da barra Brava")
+                        expect(volume).to_be_visible()
+                        self.assertGreaterEqual(volume.bounding_box()["width"], 44)
                     expect(bar.locator(".radio-mini-screen")).to_have_count(0)
                     expect(bar.locator("[data-now]")).to_have_attribute("class", "brava-radio-sr-only")
                     expect(expand.locator(".brava-radio-search-icon")).to_have_text("📻")
