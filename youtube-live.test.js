@@ -15,7 +15,7 @@ test("identifica transmissão ao vivo, agendada, encerrada e vídeo comum", () =
     id: "dQw4w9WgXcQ",
     status: { embeddable: true },
     snippet: { title: "Jogo ao vivo", thumbnails: { medium: { url: "https://i.ytimg.com/vi/x/mqdefault.jpg" } } },
-    liveStreamingDetails: { actualLiveStartTime: "2026-12-09T20:00:00Z", concurrentViewers: "1234" },
+    liveStreamingDetails: { actualStartTime: "2026-12-09T20:00:00Z", concurrentViewers: "1234" },
   });
   assert.deepEqual(live, {
     videoId: "dQw4w9WgXcQ",
@@ -42,18 +42,18 @@ test("identifica transmissão ao vivo, agendada, encerrada e vídeo comum", () =
   const ended = parseLiveStatus({
     id: "dQw4w9WgXcQ",
     snippet: { title: "Jogo de ontem" },
-    liveStreamingDetails: { actualLiveStartTime: "2026-12-08T20:00:00Z", actualEndTime: "2026-12-08T22:00:00Z" },
+    liveStreamingDetails: { actualStartTime: "2026-12-08T20:00:00Z", actualEndTime: "2026-12-08T22:00:00Z" },
   });
   assert.equal(ended, null);
 
   assert.equal(parseLiveStatus({ id: "dQw4w9WgXcQ", snippet: { title: "Vídeo comum" } }), null);
-  assert.equal(parseLiveStatus({ id: "curto", liveStreamingDetails: { actualLiveStartTime: "2026-12-09T20:00:00Z" } }), null);
+  assert.equal(parseLiveStatus({ id: "curto", liveStreamingDetails: { actualStartTime: "2026-12-09T20:00:00Z" } }), null);
 });
 
 test("prefere a transmissão ao vivo e, sem ela, a próxima agendada", () => {
   const videos = [
     { id: "AAAAAAAAAAA", snippet: { title: "Agendado" }, liveStreamingDetails: { scheduledStartTime: "2026-12-10T20:00:00Z" } },
-    { id: "BBBBBBBBBBB", snippet: { title: "Ao vivo" }, liveStreamingDetails: { actualLiveStartTime: "2026-12-09T20:00:00Z", concurrentViewers: "7" } },
+    { id: "BBBBBBBBBBB", snippet: { title: "Ao vivo" }, liveStreamingDetails: { actualStartTime: "2026-12-09T20:00:00Z", concurrentViewers: "7" } },
     { id: "CCCCCCCCCCC", snippet: { title: "Comum" } },
   ];
   assert.equal(pickLiveVideo(videos).videoId, "BBBBBBBBBBB");
@@ -106,8 +106,8 @@ test("?ids= devolve incorporação e diferencia ao vivo de encerrado", async () 
     return {
       ok: true,
       json: async () => ({ items: [
-        { id: "dQw4w9WgXcQ", status: { embeddable: false }, snippet: { title: "Sem embed" }, liveStreamingDetails: { actualLiveStartTime: "2026-12-10T13:00Z", actualEndTime: "2026-12-10T14:00Z" } },
-        { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Com embed" }, liveStreamingDetails: { actualLiveStartTime: "2026-12-10T13:00Z" } },
+        { id: "dQw4w9WgXcQ", status: { embeddable: false }, snippet: { title: "Sem embed" }, liveStreamingDetails: { actualStartTime: "2026-12-10T13:00Z", actualEndTime: "2026-12-10T14:00Z" } },
+        { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Com embed" }, liveStreamingDetails: { actualStartTime: "2026-12-10T13:00Z" } },
       ] }),
     };
   };

@@ -4,7 +4,7 @@
 // por ciclo, em vez de 100 do search.list):
 //   1. playlistItems da lista de uploads do canal (1 unidade)
 //   2. videos com liveStreamingDetails dos 3 vídeos mais recentes (1 unidade)
-// Um vídeo está ao vivo quando liveStreamingDetails tem actualLiveStartTime
+// Um vídeo está ao vivo quando liveStreamingDetails tem actualStartTime
 // e ainda não tem actualEndTime.
 //
 // A chave da API fica SOMENTE na variável de ambiente YOUTUBE_API_KEY
@@ -76,7 +76,7 @@ export function parseLiveStatus(video) {
     thumbnail: thumbnail(video.snippet),
     embeddable,
   };
-  if (details.actualLiveStartTime) {
+  if (details.actualStartTime) {
     return { ...base, live: true, upcoming: false, viewers: Number(details.concurrentViewers || 0) || 0, scheduledStartTime: null };
   }
   if (details.scheduledStartTime) {
