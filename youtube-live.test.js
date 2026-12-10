@@ -97,17 +97,17 @@ function callHandler(method, url) {
   });
 }
 
-test("?ids= devolve só a incorporação de cada vídeo", async () => {
+test("?ids= devolve incorporação e diferencia ao vivo de encerrado", async () => {
   const previousKey = process.env.YOUTUBE_API_KEY;
   const previousFetch = globalThis.fetch;
   process.env.YOUTUBE_API_KEY = "chave-de-teste";
   globalThis.fetch = async (url) => {
-    assert.match(url, /\/videos\?part=status,snippet&id=dQw4w9WgXcQ,AAAAAAAAAAA&key=chave-de-teste/);
+    assert.match(url, /\/videos\?part=status,snippet,liveStreamingDetails&id=dQw4w9WgXcQ,AAAAAAAAAAA&key=chave-de-teste/);
     return {
       ok: true,
       json: async () => ({ items: [
-        { id: "dQw4w9WgXcQ", status: { embeddable: false }, snippet: { title: "Sem embed" } },
-        { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Com embed" } },
+        { id: "dQw4w9WgXcQ", status: { embeddable: false }, snippet: { title: "Sem embed" }, liveStreamingDetails: { actualLiveStartTime: "2026-12-10T13:00Z", actualEndTime: "2026-12-10T14:00Z" } },
+        { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Com embed" }, liveStreamingDetails: { actualLiveStartTime: "2026-12-10T13:00Z" } },
       ] }),
     };
   };
@@ -115,8 +115,8 @@ test("?ids= devolve só a incorporação de cada vídeo", async () => {
     const body = await callHandler("GET", "/api/youtube-live?ids=dQw4w9WgXcQ,AAAAAAAAAAA");
     assert.equal(body.status, 200);
     assert.deepEqual(body.json, { videos: [
-      { videoId: "dQw4w9WgXcQ", title: "Sem embed", embeddable: false },
-      { videoId: "AAAAAAAAAAA", title: "Com embed", embeddable: true },
+      { videoId: "dQw4w9WgXcQ", title: "Sem embed", embeddable: false, live: false, upcoming: false, ended: true, scheduledStartTime: null },
+      { videoId: "AAAAAAAAAAA", title: "Com embed", embeddable: true, live: true, upcoming: false, ended: false, scheduledStartTime: null },
     ] });
     const invalid = await callHandler("GET", "/api/youtube-live?ids=curto");
     assert.equal(invalid.status, 400);

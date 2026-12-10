@@ -159,7 +159,7 @@ export default async function handler(request, response) {
     }, "no-store", head);
     return;
   }
-  // Verificação de incorporação (?ids=): devolve só status.embeddable por
+  // Verificação direta (?ids=): devolve estado ao vivo e incorporação por
   // vídeo (1 unidade de cota por chamada, até 50 IDs). A janela flutuante
   // usa isso para mostrar "não permite incorporação" em vez de abrir o
   // YouTube. Fica antes do cache de canais, que tem outro formato.
@@ -176,14 +176,22 @@ export default async function handler(request, response) {
     }
     try {
       const videos = await fetchJson(
-        `${YOUTUBE_API}/videos?part=status,snippet&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`,
+        `${YOUTUBE_API}/videos?part=status,snippet,liveStreamingDetails&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`,
       );
       send(response, 200, {
-        videos: (videos.items || []).map((video) => ({
-          videoId: video.id,
-          title: video.snippet?.title || "",
-          embeddable: video.status?.embeddable !== false,
-        })),
+        videos: (videos.items || []).map((video) => {
+          const details = video.liveStreamingDetails;
+          const parsed = parseLiveStatus(video);
+          return {
+            videoId: video.id,
+            title: video.snippet?.title || "",
+            embeddable: video.status?.embeddable !== false,
+            live: parsed?.live === true,
+            upcoming: parsed?.upcoming === true,
+            ended: Boolean(details?.actualEndTime),
+            scheduledStartTime: parsed?.scheduledStartTime ?? null,
+          };
+        }),
       }, "public, max-age=60, s-maxage=300", head);
     } catch {
       send(response, 502, {

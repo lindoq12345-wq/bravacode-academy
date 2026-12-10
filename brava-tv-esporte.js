@@ -77,6 +77,7 @@ async function setup() {
 
   function setFlutuanteMini(compact) {
     flutuante.element.toggleAttribute("data-mini", compact);
+    flutuante.body.inert = compact;
     flutuante.miniButton.textContent = compact ? "↗" : "−";
     flutuante.miniButton.setAttribute("aria-label", compact ? "Restaurar player" : "Minimizar player");
   }
@@ -92,16 +93,17 @@ async function setup() {
       return;
     }
     try {
+      if (flutuante.element.hasAttribute("data-mini")) setFlutuanteMini(false);
       await flutuante.element.requestFullscreen();
     } catch {
       report("A tela cheia não está disponível neste navegador.");
     }
   }
 
-  function openFlutuanteVideo(name, detail) {
+  function openFlutuanteVideo(name, detail, keepMini = false) {
     flutuante.element.hidden = false;
     flutuanteOpen = true;
-    setFlutuanteMini(false);
+    setFlutuanteMini(keepMini);
     flutuante.title.textContent = detail ? `${name} · ${detail}` : name;
     flutuante.external.disabled = false;
     flutuante.body.replaceChildren();
@@ -118,6 +120,8 @@ async function setup() {
   function closeFlutuante() {
     if (document.fullscreenElement === flutuante.element) void document.exitFullscreen().catch(() => {});
     stopVideo();
+    dismissFloating();
+    lastOrder = [];
     flutuante.element.hidden = true;
     flutuanteOpen = false;
     setFlutuanteMini(false);
@@ -231,7 +235,7 @@ async function setup() {
       return { type: "audio", streamUrl: source.streamUrl, name: source.name || "Rádio", detail: source.detail || "", button: null };
     }
     if (source.type === "video" && isValidVideoId(source.videoId)) {
-      return { type: "video", videoId: source.videoId, name: source.name || "Transmissão", detail: source.detail || "", embeddable: source.embeddable, button: null };
+      return { type: "video", videoId: source.videoId, name: source.name || "Transmissão", detail: source.detail || "", embeddable: source.embeddable, liveOnly: source.liveOnly === true, button: null };
     }
     return null;
   }
@@ -314,6 +318,7 @@ async function setup() {
   async function play(order, switched = false, startAt = 0) {
     const queue = (Array.isArray(order) ? order : []).map(normalizeSource).filter(Boolean);
     lastOrder = queue;
+    const keepMini = switched && flutuante.element.hasAttribute("data-mini");
     stop();
     const [source, ...remaining] = queue;
     const isVideo = source?.type === "video";
@@ -324,7 +329,7 @@ async function setup() {
     } else if (isVideo) {
       // O vídeo mora na janela flutuante da barra: abre a janela e fecha o
       // painel para o visitante navegar com o vídeo visível.
-      openFlutuanteVideo(source.name, source.detail);
+      openFlutuanteVideo(source.name, source.detail, keepMini);
       if (panel.open) panel.close();
     } else {
       flutuante.element.hidden = true;
@@ -343,7 +348,19 @@ async function setup() {
     const kind = source.detail;
     report(switched ? `Sinal anterior indisponível. Tentando ${name}: ${kind}.` : `Carregando ${name}: ${kind}…`);
     const advance = () => {
-      if (generation === turn && (panel.open || flutuanteOpen || floatingWindow)) void play(remaining, true);
+      if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
+      if (!remaining.length && isVideo) {
+        stopVideo();
+        lastOrder = [];
+        flutuante.external.disabled = true;
+        const message = source.liveOnly
+          ? "Sem outro sinal oficial ao vivo agora. Confira a agenda ou escolha uma rádio."
+          : "Nenhum sinal abriu desta vez. Escolha outro canal para tentar novamente.";
+        showFlutuanteMessage(message);
+        report(message);
+        return;
+      }
+      void play(remaining, true);
     };
     if (source.type === "audio") {
       let stream;
@@ -389,6 +406,7 @@ async function setup() {
       if (generation !== turn) return;
     }
     if (source.embeddable === false) {
+      if (source.liveOnly && remaining.length) { advance(); return; }
       showFlutuanteMessage("Este vídeo não permite incorporação.");
       report(`${name}: este vídeo não permite incorporação.`);
       return;
@@ -412,6 +430,7 @@ async function setup() {
       if (generation === turn && (panel.open || flutuanteOpen) && !popout) {
         report("O player não carregou. Confira a conexão e toque em um canal para tentar de novo.");
         source.button?.setAttribute("aria-pressed", "false");
+        if (source.liveOnly && remaining.length) advance();
       }
       return;
     }
@@ -446,7 +465,10 @@ async function setup() {
             if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
             if (event.data === api.PlayerState.PLAYING) radio?.pause();
             if (event.data === api.PlayerState.PLAYING) report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
-            if (event.data === api.PlayerState.ENDED) report(`${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`);
+            if (event.data === api.PlayerState.ENDED) {
+              if (source.liveOnly) advance();
+              else report(`${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`);
+            }
           },
         },
       });
@@ -537,6 +559,12 @@ async function setup() {
   window.addEventListener("brava-tv:play", (event) => {
     const detail = event?.detail || {};
     if (!isValidVideoId(detail.videoId)) return;
+    if (detail.liveOnly === true) {
+      const live = [{ ...detail, type: "video" }, ...(Array.isArray(detail.fallbacks) ? detail.fallbacks : [])];
+      void play(live.filter((item, index) => item.liveOnly === true && isValidVideoId(item.videoId)
+        && live.findIndex((other) => other.videoId === item.videoId) === index));
+      return;
+    }
     const matched = sources.find((button) => button.dataset.tvId === detail.videoId);
     if (matched) {
       const group = matched.dataset.tvGroup;

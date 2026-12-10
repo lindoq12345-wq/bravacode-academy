@@ -955,6 +955,7 @@ class NavigationTest(unittest.TestCase):
         self.context.route("https://casthttps.suaradionanet.net/**",
                            lambda route: route.fulfill(content_type="audio/mpeg", body=""))
         page = self.page
+        page.clock.install(time=datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc))
         page.goto(self.url + "bravatv.html")
         expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
         expect(page.locator("#bravatv-esportes")).to_be_visible()
@@ -972,18 +973,30 @@ class NavigationTest(unittest.TestCase):
         expect(flutuante).to_be_visible()
         expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
         expect(flutuante.locator("[data-flutuante-title]")).to_contain_text("Al Diriyah")
-        # Minimizar vira barrinha, restaurar volta o vídeo.
+        # Minimizar vira barrinha, restaurar volta o mesmo frame.
+        frame = flutuante.locator("iframe")
+        frame.evaluate("(frame) => frame.dataset.sameFrame = 'yes'")
         flutuante.get_by_role("button", name="Minimizar player").click()
         expect(flutuante).to_have_attribute("data-mini", "")
         expect(flutuante.locator("iframe")).to_have_count(1)
         flutuante.get_by_role("button", name="Restaurar player").click()
         expect(flutuante).not_to_have_attribute("data-mini", "")
         expect(flutuante.locator("iframe")).to_be_visible()
-        # Tela cheia e volta.
-        flutuante.get_by_role("button", name="Tela cheia").click()
-        page.wait_for_function("() => document.fullscreenElement?.id === 'brava-tv-flutuante'", timeout=5000)
-        flutuante.get_by_role("button", name="Sair da tela cheia").click()
-        page.wait_for_function("() => !document.fullscreenElement", timeout=5000)
+        # Tela cheia a partir da barra minimizada, em telefone e desktop.
+        for width, height in ((390, 844), (1440, 900)):
+            page.set_viewport_size({"width": width, "height": height})
+            flutuante.get_by_role("button", name="Minimizar player").click()
+            flutuante.get_by_role("button", name="Tela cheia").click()
+            page.wait_for_function("() => document.fullscreenElement?.id === 'brava-tv-flutuante'", timeout=5000)
+            expect(flutuante).not_to_have_attribute("data-mini", "")
+            rect = frame.bounding_box()
+            viewport = page.evaluate("({width: innerWidth, height: innerHeight})")
+            self.assertGreaterEqual(rect["width"], viewport["width"] - 2)
+            self.assertGreaterEqual(rect["height"], viewport["height"] * .75)
+            self.assertAlmostEqual(rect["x"], 0, delta=2)
+            flutuante.get_by_role("button", name="Sair da tela cheia").click()
+            page.wait_for_function("() => !document.fullscreenElement", timeout=5000)
+            expect(frame).to_have_attribute("data-same-frame", "yes")
         # Fechar para o vídeo; outro cartão abre de novo na mesma janela.
         flutuante.get_by_role("button", name="Fechar player").click()
         expect(flutuante).not_to_be_visible()
@@ -998,6 +1011,49 @@ class NavigationTest(unittest.TestCase):
         expect(dialog).to_be_visible()
         expect(dialog.locator("audio")).to_have_attribute("src", "https://casthttps.suaradionanet.net/13633/stream")
         expect(dialog.get_by_role("status")).to_contain_text("Bandeirantes Goiânia")
+        page.get_by_role("button", name="Volume da barra Brava").click()
+        page.get_by_role("slider", name="Volume").fill("40")
+        expect(dialog.locator("audio")).to_have_js_property("volume", .4)
+        page.get_by_role("slider", name="Volume").press("Escape")
+
+
+    def test_brava_tv_live_keeps_mini_on_next_confirmed_signal(self):
+        self.context.route("**/api/youtube-live", lambda route: route.fulfill(json={"channels": []}))
+        self.context.route("**/api/youtube-live?ids=*", lambda route: route.fulfill(json={"videos": [
+            {"videoId": "LFOjqjDr_2I", "live": True, "embeddable": True},
+            {"videoId": "5XOm801fd_c", "live": True, "embeddable": True},
+            {"videoId": "-n3OMD6Evk8", "live": False, "ended": True, "embeddable": True},
+        ]}))
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: route.fulfill(content_type="text/html", body="<p>Player</p>"))
+        self.context.route("https://www.youtube.com/iframe_api", lambda route: route.fulfill(
+            content_type="application/javascript", body="""
+                window.YT = {
+                  PlayerState: {BUFFERING: 3, PLAYING: 1, ENDED: 0},
+                  Player: class {
+                    constructor(frame, opts) {
+                      window.endFakeLive = () => opts.events.onStateChange({data: 0});
+                      setTimeout(() => opts.events.onStateChange({data: 1}));
+                    }
+                    destroy() {}
+                  }
+                };
+                window.onYouTubeIframeAPIReady();
+            """))
+        page = self.page
+        page.clock.install(time=datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc))
+        page.goto(self.url + "bravatv.html")
+        page.locator("#esportes-destaque").get_by_role("button", name="Assistir ao vivo").click()
+        floater = page.get_by_role("dialog", name="Player de vídeo Brava TV")
+        expect(floater.locator("iframe")).to_have_attribute("src", re.compile("embed/LFOjqjDr_2I"))
+        floater.get_by_role("button", name="Minimizar player").click()
+        page.evaluate("window.endFakeLive()")
+        expect(floater.locator("iframe")).to_have_attribute("src", re.compile("embed/5XOm801fd_c"))
+        expect(floater).to_have_attribute("data-mini", "")
+        page.evaluate("window.endFakeLive()")
+        expect(floater.locator("iframe")).to_have_count(0)
+        floater.get_by_role("button", name="Restaurar player").click()
+        expect(floater).to_contain_text("Sem outro sinal oficial ao vivo agora")
 
     def test_social_article_is_readable_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False)

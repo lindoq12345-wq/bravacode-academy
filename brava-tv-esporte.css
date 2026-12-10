@@ -174,7 +174,7 @@
 .brava-tv-flutuante-head p { margin: 0; font-size: .82rem; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .brava-tv-flutuante-actions { display: flex; gap: .3rem; flex: none; }
 .brava-tv-flutuante-actions button {
-  width: 40px; min-height: 40px; border: 1px solid #58698e; border-radius: .5rem;
+  width: 44px; min-height: 44px; border: 1px solid #58698e; border-radius: .5rem;
   background: #202c44; color: #f7f8ff; font-size: 1rem; cursor: pointer;
   display: grid; place-items: center;
 }
@@ -192,8 +192,45 @@
 .brava-tv-flutuante[data-mini] { width: min(19.6rem, calc(100vw - 1.3rem)); }
 .brava-tv-flutuante[data-mini] .brava-tv-flutuante-body { height: 0; aspect-ratio: auto; overflow: hidden; }
 .brava-tv-flutuante[data-mini] .brava-tv-flutuante-status { display: none; }
-/* Tela cheia: a janela ocupa a tela e o vídeo preenche; minimizar some. */
-.brava-tv-flutuante:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; display: flex; flex-direction: column; }
-.brava-tv-flutuante:fullscreen .brava-tv-flutuante-body { flex: 1; aspect-ratio: auto; min-height: 0; }
-.brava-tv-flutuante:fullscreen .brava-tv-flutuante-body iframe { height: 100%; }
-.brava-tv-flutuante:fullscreen [data-flutuante-mini] { display: none; }
+/* A janela usa o viewport inteiro: a grade dá ao iframe uma altura real.
+   As barras superior e inferior não competem com o quadro do vídeo. */
+#brava-tv-flutuante:fullscreen {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  box-sizing: border-box; background: #090e18;
+}
+#brava-tv-flutuante:fullscreen .brava-tv-flutuante-body {
+  position: relative; grid-row: 2; display: block;
+  width: 100%; height: auto; min-height: 0; min-width: 0; aspect-ratio: auto;
+}
+#brava-tv-flutuante:fullscreen .brava-tv-flutuante-body iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+}
+#brava-tv-flutuante:fullscreen [data-flutuante-mini] { display: none; }
+
+/* O volume faz parte da mesma barra em todas as páginas que o oferecem. */
+:is(.radar-esporte-page, .bravatv-page) .radio-radar .radio-mini:has(#brava-volume-toggle) {
+  grid-template-columns: repeat(6, minmax(0, auto));
+}
+.radio-radar .radio-mini #brava-volume-toggle {
+  color: #fce9af; background: #514227; font-size: 1.05rem;
+}
+.radio-radar .radio-mini #brava-volume-toggle[hidden] { display: none; }
+.radio-radar .radio-mini #brava-volume-toggle[aria-expanded="true"] { color: #2a230f; background: #fce9af; }
+#brava-volume-panel:not([hidden]) {
+  position: absolute; right: 0; bottom: calc(100% + .45rem); z-index: 73;
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  width: min(13rem, 100%); box-sizing: border-box; padding: .65rem .8rem;
+  border: 1px solid #49597a; border-radius: .72rem;
+  background: #151e30; color: #fff; box-shadow: 0 .4rem 1rem #09112642;
+  font: 650 .85rem/1.4 system-ui, sans-serif;
+}
+#brava-volume-panel output { color: #fce9af; font-variant-numeric: tabular-nums; }
+#brava-volume-level {
+  grid-column: 1 / -1; width: 100%; min-width: 0; min-height: 32px;
+  margin: 0; accent-color: #fce9af; cursor: pointer;
+}
+body:has(#brava-volume-panel:not([hidden])) #radio-brava { z-index: 73; }
+#radio-brava:has(#radio-brava-options:not([hidden])) #brava-tv-flutuante { visibility: hidden; }

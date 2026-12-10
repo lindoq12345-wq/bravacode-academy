@@ -61,6 +61,57 @@ let currentFilter = "todos";
 let lastCheck = 0;
 let featuredVideoId = null;
 let lastData = null;
+let agendaVideos = [];
+let agendaStates = new Map();
+let agendaCheck = 0;
+
+async function refreshAgenda() {
+  const ids = [...new Set(agendaVideos.map((item) => item.videoId).filter((id) => VIDEO_ID.test(id || "")))];
+  if (!ids.length) return;
+  const ticket = ++agendaCheck;
+  try {
+    const response = await fetch(`/api/youtube-live?ids=${ids.join(",")}`, {
+      headers: { accept: "application/json" }, signal: AbortSignal.timeout(7000),
+    });
+    const result = await response.json();
+    if (!response.ok || !Array.isArray(result?.videos)) throw new Error("Verificação indisponível.");
+    if (ticket !== agendaCheck) return;
+    agendaStates = new Map(result.videos.map((item) => [item.videoId, item]));
+  } catch {
+    if (ticket !== agendaCheck) return;
+    agendaStates.clear();
+  }
+  updateHeroLive();
+}
+
+function liveSources(category) {
+  const source = (name, info, detail) => ({
+    type: "video", liveOnly: true, videoId: info.videoId, name,
+    detail: detail || info.title || name, embeddable: true,
+  });
+  const channels = (lastData?.channels || [])
+    .filter((item) => item.category === category && item.live === true
+      && item.embeddable === true && VIDEO_ID.test(item.videoId || ""))
+    .map((item) => source(item.name, item));
+  if (category === "esportes") {
+    for (const item of agendaVideos) {
+      const status = agendaStates.get(item.videoId);
+      if (status?.live === true && status.embeddable === true) channels.push(source(item.name, status, item.detail));
+    }
+  }
+  return channels;
+}
+
+function playAgendaVideo(item) {
+  const direct = agendaStates.get(item.videoId);
+  const info = typeof direct?.live === "boolean"
+    ? direct : lastData?.channels?.find((entry) => entry.videoId === item.videoId);
+  requestTvPlay({
+    videoId: item.videoId, name: item.name, detail: item.detail,
+    liveOnly: info?.live === true, embeddable: info?.embeddable,
+    category: "esportes",
+  });
+}
 
 function setStatus(message, tone = "") {
   statusLine.textContent = message;
@@ -75,7 +126,10 @@ function requestTvPlay(detail) {
     setStatus("A barra Brava TV não carregou nesta página. Recarregue e tente de novo.", "warn");
     return;
   }
-  window.dispatchEvent(new CustomEvent("brava-tv:play", { detail }));
+  const fallbacks = detail.liveOnly === true
+    ? liveSources(detail.category).filter((item) => item.videoId !== detail.videoId)
+    : [];
+  window.dispatchEvent(new CustomEvent("brava-tv:play", { detail: { ...detail, fallbacks } }));
 }
 
 function requestTvRadio(detail) {
@@ -151,9 +205,7 @@ function buildDestaque(item) {
   link.type = "button";
   link.className = "esportes-cta";
   link.textContent = "▶ Assistir";
-  link.addEventListener("click", () => requestTvPlay({
-    videoId: item.videoId, title: item.detail, name: item.name, detail: item.detail,
-  }));
+  link.addEventListener("click", () => playAgendaVideo(item));
   linkWrap.append(link);
   info.append(label, badgeElement(statusFor(item), item.videoId), title, meta, linkWrap);
   fragment.append(thumb, info);
@@ -183,9 +235,7 @@ function buildVideoCard(item) {
   link.type = "button";
   link.className = "esportes-card-action";
   link.textContent = "▶ Assistir";
-  link.addEventListener("click", () => requestTvPlay({
-    videoId: item.videoId, title: item.detail, name: item.name, detail: item.detail,
-  }));
+  link.addEventListener("click", () => playAgendaVideo(item));
   card.append(thumb, body, link);
   return card;
 }
@@ -220,8 +270,8 @@ function updateHeroLive() {
   }
   const cta = esportesDestaque.querySelector(".esportes-cta");
   if (cta) cta.textContent = "▶ Assistir";
-  if (!lastData?.channels) return;
-  const byVideo = new Map(lastData.channels.filter((c) => c.videoId).map((c) => [c.videoId, c]));
+  const byVideo = new Map((lastData?.channels || []).filter((c) => c.videoId).map((c) => [c.videoId, c]));
+  for (const [id, info] of agendaStates) if (typeof info.live === "boolean") byVideo.set(id, info);
   for (const badge of document.querySelectorAll(".esportes-badge[data-video-id]")) {
     const info = byVideo.get(badge.dataset.videoId);
     if (!info) continue;
@@ -231,6 +281,9 @@ function updateHeroLive() {
         ? `AO VIVO · ${viewersFormat.format(info.viewers)} assistindo`
         : "AO VIVO";
       if (badge.dataset.videoId === heroFeaturedId && cta) cta.textContent = "▶ Assistir ao vivo";
+    } else if (info.ended && badge.dataset.defaultTone === "upcoming") {
+      badge.dataset.tone = "aired";
+      badge.textContent = "Transmissão encerrada";
     } else if (info.upcoming) {
       badge.dataset.tone = "upcoming";
       const when = info.scheduledStartTime ? timeFormat.format(new Date(info.scheduledStartTime)) : "";
@@ -250,6 +303,7 @@ async function renderHero() {
   }
   const groups = new Map(data.groups.map((group) => [group.id, group.items]));
   const videos = groups.get("transmissoes") || [];
+  agendaVideos = videos;
   const featuredItem = pickFeatured(videos);
   heroFeaturedId = featuredItem?.videoId || null;
   if (featuredItem) {
@@ -260,6 +314,7 @@ async function renderHero() {
   const radios = (groups.get("radios-go") || []).filter((item) => item.type === "audio");
   esportesRadios.replaceChildren(...radios.map(buildRadioCard));
   updateHeroLive();
+  void refreshAgenda();
 }
 
 function showCard(card, info) {
@@ -308,6 +363,8 @@ function showFeatured(card, info) {
     name: card.name,
     detail: info.title || card.name,
     embeddable: info.embeddable,
+    liveOnly: true,
+    category: card.category,
   };
   featured.hidden = false;
   player.replaceChildren();
@@ -346,6 +403,7 @@ playerPlay.addEventListener("click", () => {
 
 async function refresh(manual = false) {
   if (document.hidden && !manual) return;
+  if (lastCheck > 0) void refreshAgenda();
   setStatus("Verificando quem está ao vivo…");
   let payload;
   try {
@@ -355,7 +413,9 @@ async function refresh(manual = false) {
   } catch (error) {
     const pending = error?.payload?.error === "youtube_api_key_missing";
     for (const card of cards) showCard(card, { live: pending ? null : false });
+    lastData = null;
     hideFeatured();
+    updateHeroLive();
     lastCheck = Date.now();
     applyFilter();
     if (pending) {
@@ -415,6 +475,8 @@ for (const card of cards) {
         name: card.name,
         detail: info.title || card.name,
         embeddable: info.embeddable,
+        liveOnly: true,
+        category: card.category,
       });
       return;
     }
