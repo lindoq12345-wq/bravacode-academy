@@ -1,5 +1,242 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+  {
+    "id": "copom-mantem-selic-1375-ultima-reuniao-2026-12-10",
+    "title": "Copom encerra 2026 com Selic em 13,75%",
+    "dek": "O Banco Central manteve a taxa básica pela segunda reunião seguida.",
+    "summary": "Na última reunião de 2026, o Copom decidiu por unanimidade manter o juro básico em 13,75% ao ano. A decisão de 9 de dezembro deixou a taxa no patamar adotado em setembro, após uma sequência de cinco cortes.",
+    "importance": "A manutenção prolonga o período de juros elevados. A Selic influencia o custo do crédito, mas não determina sozinha a taxa cobrada de cada consumidor.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-10T10:00:05Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Brazil's central bank ends 2026 with the Selic at 13.75%",
+        "dek": "The central bank kept its benchmark rate steady for a second consecutive meeting.",
+        "summary": "At its final meeting of 2026, Brazil's monetary policy committee unanimously held the benchmark rate at 13.75% a year. The December 9 decision left it at the level set in September after five successive cuts.",
+        "importance": "The decision extends a period of high rates. The Selic influences borrowing costs but does not by itself determine the rate each consumer pays."
+      },
+      "zh-CN": {
+        "title": "巴西央行年内最后一次议息将基准利率维持在13.75%",
+        "dek": "巴西央行连续第二次会议维持基准利率不变。",
+        "summary": "巴西货币政策委员会在2026年最后一次会议上一致决定将基准利率维持在年化13.75%。12月9日的决定延续了9月连续第五次降息后确定的利率水平。",
+        "importance": "这一决定延长了高利率时期。塞利克利率会影响借贷成本，但并不单独决定每位消费者实际支付的利率。"
+      },
+      "ru": {
+        "title": "Центробанк Бразилии завершает 2026 год со ставкой 13,75%",
+        "dek": "Регулятор сохранил базовую ставку без изменений второе заседание подряд.",
+        "summary": "На последнем заседании 2026 года комитет по денежно-кредитной политике Бразилии единогласно сохранил базовую ставку на уровне 13,75% годовых. Решение от 9 декабря оставило ее на уровне, установленном в сентябре после пяти снижений подряд.",
+        "importance": "Решение продлевает период высоких ставок. Ставка Selic влияет на стоимость кредитов, но сама по себе не определяет ставку для каждого заемщика."
+      }
+    },
+    "sources": [
+      {
+        "name": "Agência Brasil",
+        "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/copom-mantem-juros-basicos-em-1375-ao-ano-por-segunda-vez-seguida",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "palmeiras-vence-toluca-mamelodi-semifinal-2026-12-10",
+    "title": "Palmeiras passa pelo Toluca e pega o Mamelodi na Intercontinental",
+    "dek": "Flaco López e Ramón Sosa marcaram no 2 a 1 em Doha; próximo jogo é sábado, às 14h de Brasília.",
+    "summary": "O Palmeiras venceu o Toluca por 2 a 1 na quarta-feira (9), em Doha, e conquistou o troféu do Dérbi das Américas. No sábado (12), enfrenta o Mamelodi Sundowns, da África do Sul, às 14h de Brasília.",
+    "importance": "O confronto de sábado vale a Copa Challenger e uma vaga na final da Copa Intercontinental. O triunfo diante do Toluca não decidiu o título principal.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-10T10:00:04Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Palmeiras beats Toluca to set up Mamelodi clash at Intercontinental Cup",
+        "dek": "Flaco López and Ramón Sosa scored in the 2–1 win in Doha. The next match is Saturday at 2 p.m. Brasília time.",
+        "summary": "Palmeiras beat Toluca 2–1 on Wednesday, December 9, in Doha to lift the Derby of the Americas trophy. It faces South Africa's Mamelodi Sundowns on Saturday, December 12, at 2 p.m. Brasília time.",
+        "importance": "Saturday's match is for the Challenger Cup and a place in the Intercontinental Cup final. Beating Toluca did not decide the main title."
+      },
+      "zh-CN": {
+        "title": "帕尔梅拉斯击败托卢卡，洲际杯将对阵马梅洛迪日落",
+        "dek": "弗拉科·洛佩斯和拉蒙·索萨在多哈的2比1胜利中进球；下一场比赛为巴西利亚时间周六14时。",
+        "summary": "12月9日周三，帕尔梅拉斯在多哈以2比1击败托卢卡，夺得美洲德比奖杯。球队将在12月12日周六巴西利亚时间14时迎战南非的马梅洛迪日落。",
+        "importance": "周六的比赛将决定挑战者杯归属和一张洲际杯决赛门票。击败托卢卡并未决定洲际杯冠军。"
+      },
+      "ru": {
+        "title": "«Палмейрас» обыграл «Толуку» и встретится с «Мамелоди» в Межконтинентальном кубке",
+        "dek": "Флако Лопес и Рамон Соса забили в матче в Дохе, завершившемся со счетом 2:1. Следующая игра начнется в субботу в 14:00 по времени Бразилиа.",
+        "summary": "В среду, 9 декабря, «Палмейрас» выиграл у «Толуки» со счетом 2:1 в Дохе и завоевал трофей Дерби Америк. В субботу, 12 декабря, он сыграет с южноафриканским «Мамелоди Сандаунз» в 14:00 по времени Бразилиа.",
+        "importance": "В субботнем матче будут разыграны Кубок претендентов и путевка в финал Межконтинентального кубка. Победа над «Толукой» не определила обладателя главного трофея."
+      }
+    },
+    "sources": [
+      {
+        "name": "Palmeiras",
+        "url": "https://www.palmeiras.com.br/noticias/palmeiras-vence-toluca-por-2-a-1-e-conquista-trofeu-derbi-das-americas-da-fifa/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "FIFA",
+        "url": "https://www.fifa.com/en/tournaments/mens/intercontinentalcup/2026/articles/palmeiras-toluca-highlights-report",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "fed-sobe-juros-eua-dezembro-2026-12-10",
+    "title": "Fed eleva juros dos EUA para a faixa de 4% a 4,25%",
+    "dek": "Comitê aprovou alta de 0,25 ponto percentual por unanimidade.",
+    "summary": "Em 9 de dezembro, o banco central dos Estados Unidos elevou em 0,25 ponto percentual a faixa-alvo dos juros. No comunicado, o Fed avaliou que a atividade seguia forte e que a inflação ainda estava elevada ante a meta de 2%.",
+    "importance": "A taxa serve de referência para o crédito nos EUA. Sua mudança também pode afetar o dólar e as condições financeiras em outros países, sem determinar sozinha a direção desses mercados.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-10T10:00:03Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Fed raises US benchmark rates to a 4%–4.25% range",
+        "dek": "The committee unanimously backed a quarter-point increase.",
+        "summary": "On December 9, the US central bank raised its target range by 0.25 percentage points. Its statement described economic activity as strong and inflation as still elevated relative to the 2% target.",
+        "importance": "The rate is a benchmark for US borrowing. A change can also affect the dollar and financial conditions abroad, but does not by itself determine how those markets move."
+      },
+      "zh-CN": {
+        "title": "美联储将目标利率区间上调至4%至4.25%",
+        "dek": "联邦公开市场委员会一致通过加息0.25个百分点。",
+        "summary": "12月9日，美联储将目标利率区间上调0.25个百分点。美联储在声明中称，经济活动仍然强劲，通胀相较于2%的目标仍处于高位。",
+        "importance": "这一利率是美国借贷的参考基准。利率变动也可能影响美元和其他国家的金融环境，但并不单独决定市场走向。"
+      },
+      "ru": {
+        "title": "ФРС повысила ставку в США до диапазона 4–4,25%",
+        "dek": "Комитет единогласно одобрил повышение на 0,25 процентного пункта.",
+        "summary": "9 декабря Федеральная резервная система США повысила целевой диапазон ставки на 0,25 процентного пункта. В заявлении ФРС отметила устойчивую экономическую активность и инфляцию, которая остается повышенной относительно цели в 2%.",
+        "importance": "Ставка служит ориентиром для кредитования в США. Ее изменение может повлиять на доллар и финансовые условия за рубежом, но не определяет движение рынков само по себе."
+      }
+    },
+    "sources": [
+      {
+        "name": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm?v=2",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "inmet-calor-interior-nordeste-producao-2026-12-10",
+    "title": "Calor acima de 40 °C exige atenção no interior nordestino",
+    "dek": "Estações de seis estados do Nordeste registraram 40 °C ou mais na quarta, segundo o Inmet.",
+    "summary": "São João do Piauí chegou a 41,5 °C em 9 de dezembro. O Inmet prevê calor persistente no interior nordestino e emitiu aviso vermelho de onda de calor inicialmente até o dia 14 para parte da Bahia e do norte de Minas Gerais. O aviso não abrange todo o Nordeste.",
+    "importance": "O Inmet aponta possíveis efeitos sobre a agropecuária e condições favoráveis à propagação do fogo onde o calor se combina com baixa umidade e vento.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-10T10:00:02Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Temperatures above 40°C put Brazil's northeastern interior on alert",
+        "dek": "Weather stations in six northeastern states recorded at least 40°C on Wednesday, Inmet said.",
+        "summary": "São João do Piauí reached 41.5°C on December 9. Inmet expects heat to persist across parts of the northeastern interior. Its red heatwave alert covers parts of Bahia and northern Minas Gerais, initially through December 14, not the entire Northeast.",
+        "importance": "Inmet warns of possible effects on farming and says heat, low humidity and wind can help fires spread."
+      },
+      "zh-CN": {
+        "title": "巴西东北部内陆多地超40摄氏度，需关注持续高温",
+        "dek": "巴西国家气象研究所称，周三东北部六个州有气象站测得40摄氏度或以上。",
+        "summary": "12月9日，圣若昂杜皮奥伊测得41.5摄氏度。巴西国家气象研究所预计东北部部分内陆地区高温持续，并对巴伊亚州和米纳斯吉拉斯州北部的部分地区发布暂定至12月14日的高温红色预警。预警不涵盖整个东北部。",
+        "importance": "该机构提醒，高温可能影响农业和畜牧业；当高温伴随低湿度和大风时，火势更容易蔓延。"
+      },
+      "ru": {
+        "title": "Жара выше 40 °C требует внимания во внутренних районах северо-востока Бразилии",
+        "dek": "По данным Inmet, в среду станции в шести штатах северо-востока зафиксировали 40 °C и выше.",
+        "summary": "9 декабря в Сан-Жуан-ду-Пиауи температура достигла 41,5 °C. Inmet прогнозирует сохранение жары в отдельных внутренних районах северо-востока. Красное предупреждение, первоначально действующее до 14 декабря, охватывает часть Баии и севера Минас-Жерайса, а не весь северо-восток.",
+        "importance": "Inmet предупреждает о возможном воздействии на сельское хозяйство: жара в сочетании с низкой влажностью и ветром может способствовать распространению пожаров."
+      }
+    },
+    "sources": [
+      {
+        "name": "Instituto Nacional de Meteorologia",
+        "url": "https://portal.inmet.gov.br/noticias/em-meio-%C3%A0-onda-de-calor-nordeste-registra-temperaturas-de-at%C3%A9-41-c-nos-pr%C3%B3ximos-dias",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "russia-pesquisa-economistas-inflacao-dezembro-2026-12-10",
+    "title": "Economistas elevam previsão de inflação na Rússia para 7,4% em 2026",
+    "dek": "A mediana coletada pelo Banco da Rússia subiu 0,3 ponto percentual em relação a outubro.",
+    "summary": "Na pesquisa de dezembro, atualizada no dia 9, a mediana de 32 previsões passou de 7,1% para 7,4% para o fechamento de 2026. Para 2027, foi de 5% para 5,2%. São estimativas dos participantes, não leituras oficiais da inflação nem previsões do banco central.",
+    "importance": "A comparação mostra que os economistas consultados projetam queda da inflação em 2027, mas agora esperam que ela termine o ano mais distante da meta de 4%.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-10T10:00:01Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Economists raise Russia's 2026 inflation forecast to 7.4%",
+        "dek": "The median in the Bank of Russia survey rose 0.3 percentage points from October.",
+        "summary": "The December survey, updated on December 9, showed the median of 32 forecasts rising from 7.1% to 7.4% for year-end 2026. For 2027, it went from 5% to 5.2%. These are respondents' forecasts, not official inflation readings or the central bank's own projections.",
+        "importance": "The economists surveyed still expect inflation to ease in 2027, but now see it ending the year further from the 4% target."
+      },
+      "zh-CN": {
+        "title": "经济学家将俄罗斯2026年通胀预期调高至7.4%",
+        "dek": "俄罗斯央行调查的预测中位数比10月高0.3个百分点。",
+        "summary": "12月9日更新的12月调查显示，32位经济学家对2026年末通胀预测的中位数从7.1%升至7.4%，2027年末预测从5%升至5.2%。这些数字是受访者的预估，不是官方通胀统计，也不是央行自身的预测。",
+        "importance": "受访经济学家仍预计通胀在2027年回落，但现在认为年末通胀距离4%的目标更远。"
+      },
+      "ru": {
+        "title": "Экономисты повысили прогноз инфляции в России на 2026 год до 7,4%",
+        "dek": "Медианный прогноз в опросе Банка России вырос на 0,3 процентного пункта по сравнению с октябрем.",
+        "summary": "В декабрьском опросе, обновленном 9 декабря, медиана 32 прогнозов инфляции на конец 2026 года выросла с 7,1% до 7,4%, а на конец 2027 года — с 5% до 5,2%. Это оценки участников, а не официальные данные об инфляции или собственный прогноз регулятора.",
+        "importance": "Опрошенные экономисты по-прежнему ожидают замедления инфляции в 2027 году, но теперь считают, что к концу года она будет дальше от цели в 4%."
+      }
+    },
+    "sources": [
+      {
+        "name": "Banco da Rússia",
+        "url": "https://www.cbr.ru/eng/statistics/ddkp/mo_br",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "china-plano-industria-laticinios-2030-2026-12-10",
+    "title": "China traça plano para modernizar o setor de laticínios até 2030",
+    "dek": "Diretrizes de cinco órgãos miram fornecimento estável e maior produção local de ingredientes.",
+    "summary": "Em diretrizes divulgadas em 8 de dezembro, cinco órgãos chineses estabeleceram que, até 2030, mais de 90% do leite cru usado por empresas acima de determinado porte venha de fontes estáveis. O documento também mira cerca de 50% de autossuficiência em insumos funcionais considerados estratégicos.",
+    "importance": "As metas indicam quais elos da cadeia o governo quer fortalecer, do fornecimento de leite ao processamento. São objetivos para 2030, não resultados já atingidos.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-10T10:00:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "China sets out a plan to modernize its dairy industry by 2030",
+        "dek": "Guidelines from five government bodies target steadier milk supplies and more domestic production of key ingredients.",
+        "summary": "Under guidelines released on December 8, China aims by 2030 for more than 90% of raw milk used by firms above a specified size to come from reliable sources. The document also targets about 50% self-sufficiency in key functional ingredients.",
+        "importance": "The targets highlight which parts of the supply chain the government wants to strengthen, from milk supply to processing. They are goals for 2030, not results already achieved."
+      },
+      "zh-CN": {
+        "title": "中国提出到2030年推进乳制品产业升级",
+        "dek": "五部门发布指导意见，着眼稳定奶源并提升关键原料的国内供给能力。",
+        "summary": "12月8日发布的指导意见提出，到2030年，规模以上乳企的稳定奶源比例达到90%以上，关键功能基料自给率提高到约50%。",
+        "importance": "这些指标体现了从奶源供应到加工环节的政策重点，是2030年的目标，并非已经实现的成绩。"
+      },
+      "ru": {
+        "title": "Китай наметил модернизацию молочной отрасли к 2030 году",
+        "dek": "Рекомендации пяти ведомств нацелены на стабильные поставки молока и рост выпуска ключевых ингредиентов внутри страны.",
+        "summary": "Согласно рекомендациям, опубликованным 8 декабря, к 2030 году более 90% сырого молока, используемого компаниями выше установленного размера, должно поступать из стабильных источников. Еще одна цель — обеспечить около 50% потребности в ключевых функциональных ингредиентах за счет собственного производства.",
+        "importance": "Цели показывают, какие звенья цепочки власти намерены укрепить: от снабжения сырьем до переработки. Это ориентиры на 2030 год, а не уже достигнутые показатели."
+      }
+    },
+    "sources": [
+      {
+        "name": "Ministério da Indústria e Tecnologia da Informação da China",
+        "url": "https://www.miit.gov.cn/xwfb/gxdt/sjdt/art/2026/art_bc40c77971a24ca482ef003d155179df.html",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
 {
     "id": "congresso-vota-pacote-fiscal-hoje-2026-12-09",
     "title": "Congresso vota pacote fiscal nesta quarta; Câmara aprovou urgência por 318 a 153",
