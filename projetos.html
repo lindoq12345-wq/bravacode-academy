@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
+  <link rel="stylesheet" href="./visual-refresh.css?v=0.4.1-nav1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <link rel="stylesheet" href="./brava-nav.css?v=capa2">
+  <link rel="stylesheet" href="./brava-press.css?v=icones1">
+  <script type="module" src="./brava-press.js?v=icones1"></script>
+  <title>Nossos Projetos · BravaCode Academy</title>
+  <meta name="description" content="Conheça os projetos do time BravaCode: AtendeAI, Rádio Brava, BravaTV, SoloOS, claudeos e time-agentes-local. Vitrine dos projetos, com o estado real de cada um.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/projetos.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="BravaCode Academy">
+  <meta property="og:title" content="Nossos Projetos · BravaCode Academy">
+  <meta property="og:description" content="Projetos do time BravaCode: atendente de IA no WhatsApp, rádio do mundo inteiro, TV ao vivo e agentes de IA locais.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/projetos.html">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nossos Projetos · BravaCode Academy">
+  <meta name="twitter:description" content="Projetos do time BravaCode: atendente de IA no WhatsApp, rádio do mundo inteiro, TV ao vivo e agentes de IA locais.">
+  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:image:alt" content="BravaCode Academy: educação gratuita em tecnologia">
+  <style>
+    .projetos-grade { max-width: 72rem; margin: 1.5rem auto 0; padding: 0 1.25rem 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+    .projeto-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 1.1rem 1.1rem 1rem; display: flex; flex-direction: column; gap: .6rem; }
+    .projeto-card h2 { font-size: 1.25rem; margin: 0; }
+    .projeto-card p { margin: 0; }
+    .projeto-status { align-self: flex-start; font-size: .8rem; font-weight: 700; padding: .2rem .6rem; border-radius: 999px; border: 1px solid var(--line); }
+    .projeto-status--live { color: #4ade80; border-color: #16a34a; }
+    .projeto-status--testing { color: var(--accent-gold); border-color: var(--accent-gold); }
+    .projeto-status--experimental { color: #7dd3fc; border-color: #0284c7; }
+    .projeto-status--local { color: #4ade80; border-color: #16a34a; }
+    .projeto-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .4rem; }
+    .projeto-note { font-size: .9rem; opacity: .85; }
+    @media (max-width: 520px) { .projetos-grade { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="carreira-page">
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <header class="site-header carreira-header">
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span><span>BravaCode <small>ACADEMY</small></span></a>
+    <div class="radar-nav-panel">
+      <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="radar" href="./noticias.html">Radar Brava</a>
+        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
+        <a data-nav-tone="radar" href="./bravatv.html">Brava TV</a>
+        <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio Brava</a>
+        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+        <a data-nav-tone="courses" href="./projetos.html" aria-current="page">Projetos</a>
+        <a data-nav-tone="support" href="./#apoio"><span aria-hidden="true">💚</span> Apoie via Pix</a>
+      </nav>
+    </div>
+  </header>
+  <main class="carreira-shell" id="conteudo" tabindex="-1">
+    <section class="carreira-hero" aria-labelledby="projetos-titulo">
+      <p class="carreira-eyebrow">TIME DE AGENTES · VITRINE</p>
+      <h1 id="projetos-titulo">Nossos Projetos</h1>
+      <p>Projetos que o time BravaCode está construindo e aprendendo em público. Cada cartão mostra o estado real do projeto e onde acompanhar o código. Nada aqui está à venda.</p>
+    </section>
+
+    <div class="projetos-grade">
+      <article class="projeto-card" aria-labelledby="projeto-atendeai">
+        <span class="projeto-status projeto-status--testing">Em testes</span>
+        <h2 id="projeto-atendeai">AtendeAI</h2>
+        <p>Atendente de IA no WhatsApp para comércios locais: entende a mensagem do cliente, responde com a informação certa e passa os casos sensíveis para um humano.</p>
+        <p class="projeto-note">Ainda sem demonstração pública.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="projeto-card" aria-labelledby="projeto-radio-brava">
+        <span class="projeto-status projeto-status--live">No ar</span>
+        <h2 id="projeto-radio-brava">Rádio Brava</h2>
+        <p>Catálogo gratuito de rádios do mundo inteiro: busca por nome, país e gênero, favoritos, timer de sono e mapa interativo.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="https://radio-brava.vercel.app" target="_blank" rel="noopener noreferrer">Ouvir agora ↗</a>
+          <a class="carreira-button" href="https://github.com/lindoq12345-wq/radio-brava" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="projeto-card" aria-labelledby="projeto-bravatv">
+        <span class="projeto-status projeto-status--live">No ar</span>
+        <h2 id="projeto-bravatv">BravaTV</h2>
+        <p>Canais ao vivo gratuitos de esporte, notícias e FAST TV, assistidos dentro do próprio site, sem abrir o YouTube.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="./bravatv.html">Assistir agora ›</a>
+        </div>
+      </article>
+
+      <article class="projeto-card" aria-labelledby="projeto-soloos">
+        <span class="projeto-status projeto-status--experimental">Experimental</span>
+        <h2 id="projeto-soloos">SoloOS</h2>
+        <p>Time de agentes de IA local para o empreendedor solo: um agente sênior distribui o trabalho entre especialistas de Finanças, Vendas, Operações, Conteúdo, Jurídico e Mercado. Roda 100% no PC, sem assinatura.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="https://github.com/lindoq12345-wq/soloos" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="projeto-card" aria-labelledby="projeto-claudeos">
+        <span class="projeto-status projeto-status--experimental">Experimental</span>
+        <h2 id="projeto-claudeos">claudeos</h2>
+        <p>Camada de IA local para Linux: terminal com IA, verificação de drivers e monitoramento de segurança. Roda 100% no PC.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="https://github.com/lindoq12345-wq/claudeos" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="projeto-card" aria-labelledby="projeto-time-agentes">
+        <span class="projeto-status projeto-status--local">Funciona no PC</span>
+        <h2 id="projeto-time-agentes">time-agentes-local</h2>
+        <p>Chat com vários agentes de IA no próprio PC — pesquisa, escrita, dados, código e suporte — sem API paga e sem nuvem.</p>
+        <div class="projeto-links">
+          <a class="carreira-button" href="https://github.com/lindoq12345-wq/time-agentes-local" target="_blank" rel="noopener noreferrer">Ver no GitHub ↗</a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer carreira-footer"><span>BravaCode Academy · Educação gratuita · Projetos do time.</span><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+</body>
+</html>
