@@ -29,8 +29,9 @@
   <link rel="stylesheet" href="./brava-press.css?v=1">
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <link rel="stylesheet" href="./brava-tv-esporte.css?v=radioemoji1">
-  <script type="module" src="./brava-tv-esporte.js?v=esportes2"></script>
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=tela1">
+  <script type="module" src="./brava-tv-esporte.js?v=tela1"></script>
+  <script type="module" src="./home-brava-media.js?v=volume1"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -57,9 +58,15 @@
         <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
         <span class="brava-radio-sr-only" data-now>Rádio Brava</span>
         <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Buscar rádios e usar voz" disabled><span class="brava-radio-search-icon" aria-hidden="true">📻</span></button>
+        <button id="brava-volume-toggle" type="button" aria-expanded="false" aria-controls="brava-volume-panel" aria-label="Volume da barra Brava" title="Volume da barra Brava" hidden><span aria-hidden="true">🔊</span></button>
         <button id="brava-tv-open" type="button" aria-label="Abrir Brava TV Esportes" aria-haspopup="dialog" aria-expanded="false" aria-controls="brava-tv" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m8 3 4 4 4-4"/><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M10 10.5v6l5-3z"/></svg><span>Brava TV</span>
           </button>
+      </div>
+      <div id="brava-volume-panel" role="group" aria-label="Controle de volume da barra Brava" hidden>
+        <label for="brava-volume-level">Volume</label>
+        <output for="brava-volume-level" aria-hidden="true">100%</output>
+        <input id="brava-volume-level" type="range" min="0" max="100" step="5" value="100" aria-valuetext="100%">
       </div>
       <p class="radio-mini-status" role="status" aria-live="polite"></p>
       <div id="radio-brava-options" class="radio-options" role="region" aria-labelledby="radio-search-title" hidden>

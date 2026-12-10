@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Unificar a janela do hero da BravaTV com a barra do Radar do Esporte e testar o tamanho do quadro em tela cheia.
+
 - [x] Compactar a barra da capa e oferecer controle único de volume para as rádios, sem alterar a busca.
 
 - [x] Manter a Brava TV no player salvo, sem redirecionar para o YouTube nem relistar sinais indisponíveis.

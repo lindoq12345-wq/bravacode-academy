@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- BravaTV: hero preservado, tela cheia ajustada, miniatura persistente e troca entre sinais oficiais confirmados pela API.
+
 - A capa troca a lupa por 📻 e a música ambiente por 🔊, com volume único para as rádios da barra, inclusive as da Brava TV.
 
 - Restaurado o player integrado da Brava TV nas três páginas, sem atalhos que abrem outra aba nem sinais da CazéTV indisponíveis.
