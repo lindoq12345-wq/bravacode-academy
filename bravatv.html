@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <link rel="stylesheet" href="./bravatv.css?v=1">
+  <link rel="stylesheet" href="./theme-switch.css?v=1">
+  <link rel="stylesheet" href="./brava-nav.css?v=capa2">
+  <script type="module" src="./bravatv.js?v=1"></script>
+  <title>BravaTV — Canais ao vivo grátis | BravaCode Academy</title>
+  <meta name="description" content="BravaTV: canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/bravatv.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="BravaCode Academy">
+  <meta property="og:title" content="BravaTV — Canais ao vivo grátis">
+  <meta property="og:description" content="Canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/bravatv.html">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BravaTV — Canais ao vivo grátis">
+  <meta name="twitter:description" content="Canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
+  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+</head>
+<body class="carreira-page revista-page">
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="carreira-header revista-header">
+    <a class="brand" href="./#inicio" aria-label="BravaCode Academy, início"><span class="brand-mark">&lt;/&gt;</span> BravaCode <small>ACADEMY</small></a>
+    <button id="nav-toggle" class="radar-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <span class="menu-glyph" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <div class="radar-nav-panel">
+      <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="radar" href="./noticias.html">Radar Brava</a>
+        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
+        <a data-nav-tone="radar" href="./bravatv.html" aria-current="page">Brava TV</a>
+        <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio Brava</a>
+        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+      </nav>
+    </div>
+    <div class="radar-header-tools">
+      <button id="bravatv-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="bravatv-tema-label">Escuro</span></button>
+    </div>
+  </header>
+  <main class="carreira-shell" id="main" tabindex="-1">
+    <section class="bravatv-hero" aria-labelledby="bravatv-title">
+      <p class="bravatv-kicker">TRANSMISSÕES OFICIAIS · GRÁTIS</p>
+      <h1 id="bravatv-title">BravaTV — Canais ao vivo grátis</h1>
+      <p>Esportes, notícias e FAST TV transmitindo agora no YouTube. Toque em um canal ao vivo para assistir aqui mesmo; quando estiver fora do ar, o link abre o canal no YouTube.</p>
+      <p class="bravatv-note">A verificação ao vivo usa a API oficial do YouTube e atualiza a cada 5 minutos. A exibição depende da disponibilidade de cada canal.</p>
+    </section>
+
+    <p id="bravatv-status" class="bravatv-status" role="status">Verificando quem está ao vivo…</p>
+    <noscript><p class="bravatv-status">Ative o JavaScript para saber quem está ao vivo agora. Os canais abaixo abrem direto no YouTube.</p></noscript>
+
+    <section id="bravatv-destaque" class="bravatv-destaque" aria-labelledby="bravatv-destaque-title" hidden>
+      <h2 id="bravatv-destaque-title">Agora ao vivo</h2>
+      <div id="bravatv-player" class="bravatv-player"></div>
+      <p class="bravatv-player-title"><strong data-player-title></strong> <span data-player-meta></span></p>
+      <p><a data-player-link href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a></p>
+    </section>
+
+    <div class="bravatv-filters" role="group" aria-label="Filtrar por categoria">
+      <button type="button" data-filter="todos" aria-pressed="true">Todos · 14</button>
+      <button type="button" data-filter="esportes" aria-pressed="false">Esportes · 4</button>
+      <button type="button" data-filter="noticias" aria-pressed="false">Notícias · 6</button>
+      <button type="button" data-filter="fast" aria-pressed="false">FAST TV · 4</button>
+    </div>
+
+    <div id="bravatv-grade" class="bravatv-grade">
+      <article class="bravatv-card" data-channel-id="UCZiYbVptd3PVPf4f6eR6UaQ" data-handle="CazeTV" data-name="CazéTV" data-category="esportes">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">C</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">CazéTV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@CazeTV" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCs-6sCz2LJm1PrWQN4ErsPw" data-handle="TNTSportsBR" data-name="TNT Sports Brasil" data-category="esportes">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">T</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">TNT Sports Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@TNTSportsBR" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCgCKagVhzGnZcuP9bSMgMCg" data-handle="getv" data-name="ge tv" data-category="esportes">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">g</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">ge tv</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@getv" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCF1GPnfUJwl7nm6NLB_iggg" data-handle="goatbr" data-name="GOAT" data-category="esportes">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">G</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">GOAT</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@goatbr" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCvdwhh_fDyWccR42-rReZLw" data-handle="CNNBrasil" data-name="CNN Brasil" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">C</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">CNN Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@CNNBrasil" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCP391YRAjSOdM_bwievgaZA" data-handle="JovemPanNews" data-name="Jovem Pan News" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">J</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">Jovem Pan News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@JovemPanNews" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCuiLR4p6wQ3xLEm15pEn1Xw" data-handle="recordnews" data-name="Record News" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">R</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">Record News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@recordnews" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UC376n347Ob5Lwzq2WGzF1AA" data-handle="SBTNews" data-name="SBT News" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">S</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">SBT News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@SBTNews" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCSv9d0kQegylHWpP83jWSQg" data-handle="tvbrasil" data-name="TV Brasil" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">T</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">TV Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias e programação pública ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@tvbrasil" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCz_jIYbW-ULxvA7V6VpncMA" data-handle="BandNews" data-name="BandNews TV" data-category="noticias">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">B</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">BandNews TV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@BandNews" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCd7VVhgnd2eCv9JEghvR_1w" data-handle="redetv" data-name="RedeTV" data-category="fast">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">R</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">RedeTV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Programação aberta ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@redetv" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCjOJvvYe6tyEHY21OD33h8A" data-handle="tvcultura" data-name="TV Cultura" data-category="fast">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">T</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">TV Cultura</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Programação pública ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@tvcultura" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UC2xQ98KO_xFimN0G3qwxBaw" data-handle="PlutoTVBrasil" data-name="Pluto TV Brasil" data-category="fast">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">P</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">Pluto TV Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Canais gratuitos de filmes e séries</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@PlutoTVBrasil" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+      <article class="bravatv-card" data-channel-id="UCetITyXUBHTTv0P8UJET7tQ" data-handle="netmovies" data-name="Super Cinema" data-category="fast">
+        <button type="button" class="bravatv-card-main" data-play>
+          <span class="bravatv-thumb" aria-hidden="true">S</span>
+          <span class="bravatv-card-text"><strong class="bravatv-name">Super Cinema</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Filmes gratuitos ao vivo</span></span>
+          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
+        </button>
+        <a class="bravatv-youtube" href="https://www.youtube.com/@netmovies" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+      </article>
+    </div>
+
+    <p class="bravatv-empty" id="bravatv-empty" hidden>Nenhum canal nesta categoria está ao vivo agora. Toque em outro filtro ou abra o canal no YouTube.</p>
+
+    <section class="bravatv-apoio" aria-label="Apoie a BravaCode Academy">
+      <p>💚 Apoie via Pix 👉 <a href="https://bravacode-academy.vercel.app/#apoio">bravacode-academy.vercel.app/#apoio</a></p>
+      <p><a href="./#inicio">← Voltar para a página inicial</a> · <a href="./noticias.html">Radar Brava</a> · <a href="./radar-esporte.html">Radar do Esporte</a></p>
+    </section>
+  </main>
+  <footer class="carreira-footer"><p>BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+</body>
+</html>
