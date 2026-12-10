@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { BRAVA_TV_CHANNELS, parseLiveStatus, pickLiveVideo, uploadsPlaylistId } from "./api/youtube-live.js";
+import handler, { BRAVA_TV_CHANNELS, parseLiveStatus, parseVideoIdsParam, pickLiveVideo, uploadsPlaylistId } from "./api/youtube-live.js";
 
 test("a lista de uploads é UU + o ID do canal sem o prefixo UC", () => {
   assert.equal(uploadsPlaylistId("UCZiYbVptd3PVPf4f6eR6UaQ"), "UUZiYbVptd3PVPf4f6eR6UaQ");
@@ -62,8 +62,7 @@ test("prefere a transmissão ao vivo e, sem ela, a próxima agendada", () => {
   assert.equal(pickLiveVideo(null), null);
 });
 
-test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {
-  assert.equal(BRAVA_TV_CHANNELS.length, 14);
+test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 14);
   const ids = new Set();
   for (const channel of BRAVA_TV_CHANNELS) {
     assert.match(channel.id, /^UC[A-Za-z0-9_-]{22}$/, channel.name);
@@ -73,5 +72,58 @@ test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", ()
     assert.match(channel.handle, /^[A-Za-z0-9_]+$/, channel.name);
     assert.equal(typeof channel.name, "string");
     assert.notEqual(channel.name.length, 0);
+  }
+});
+
+test("o parâmetro ?ids= aceita até 50 IDs válidos, sem repetição", () => {
+  assert.deepEqual(
+    parseVideoIdsParam("dQw4w9WgXcQ,dQw4w9WgXcQ, curto ,AAAAAAAAAAA"),
+    ["dQw4w9WgXcQ", "AAAAAAAAAAA"],
+  );
+  assert.deepEqual(parseVideoIdsParam(""), []);
+  assert.deepEqual(parseVideoIdsParam(null), []);
+  assert.deepEqual(parseVideoIdsParam(undefined), []);
+  const sixty = Array.from({ length: 60 }, (_, i) => `AAAAAAAAA${String(i).padStart(2, "0")}`).join(",");
+  assert.equal(parseVideoIdsParam(sixty).length, 50);
+});
+
+function callHandler(method, url) {
+  return new Promise((resolve) => {
+    const response = {
+      writeHead(status, headers) { this.status = status; this.headers = headers; },
+      end(data) { resolve({ status: this.status, headers: this.headers, json: data ? JSON.parse(data) : null }); },
+    };
+    void handler({ method, url }, response);
+  });
+}
+
+test("?ids= devolve só a incorporação de cada vídeo", async () => {
+  const previousKey = process.env.YOUTUBE_API_KEY;
+  const previousFetch = globalThis.fetch;
+  process.env.YOUTUBE_API_KEY = "chave-de-teste";
+  globalThis.fetch = async (url) => {
+    assert.match(url, /\/videos\?part=status,snippet&id=dQw4w9WgXcQ,AAAAAAAAAAA&key=chave-de-teste/);
+    return {
+      ok: true,
+      json: async () => ({ items: [
+        { id: "dQw4w9WgXcQ", status: { embeddable: false }, snippet: { title: "Sem embed" } },
+        { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Com embed" } },
+      ] }),
+    };
+  };
+  try {
+    const body = await callHandler("GET", "/api/youtube-live?ids=dQw4w9WgXcQ,AAAAAAAAAAA");
+    assert.equal(body.status, 200);
+    assert.deepEqual(body.json, { videos: [
+      { videoId: "dQw4w9WgXcQ", title: "Sem embed", embeddable: false },
+      { videoId: "AAAAAAAAAAA", title: "Com embed", embeddable: true },
+    ] });
+    const invalid = await callHandler("GET", "/api/youtube-live?ids=curto");
+    assert.equal(invalid.status, 400);
+    assert.equal(invalid.json.error, "invalid_ids");
+  } finally {
+    if (previousKey === undefined) delete process.env.YOUTUBE_API_KEY;
+    else process.env.YOUTUBE_API_KEY = previousKey;
+    globalThis.fetch = previousFetch;
   }
 });

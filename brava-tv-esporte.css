@@ -58,20 +58,20 @@
   #brava-tv-open { bottom: calc(max(.65rem, env(safe-area-inset-bottom)) + 3.1rem); }
 }
 
-/* Brava Ao Vivo: TV e rádio no mesmo controle nos dois Radares. */
-:is(.radar-esporte-page, .brava-media-news) {
+/* Brava Ao Vivo: TV e rádio no mesmo controle nos dois Radares e na BravaTV. */
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) {
   --live-bottom: max(.65rem, env(safe-area-inset-bottom));
   --live-right: max(.65rem, env(safe-area-inset-right));
   --live-dock-height: 3.25rem;
 }
-:is(.radar-esporte-page, .brava-media-news):has(.radio-radar) { padding-bottom: 4rem; }
-:is(.radar-esporte-page, .brava-media-news) .radio-radar {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page):has(.radio-radar) { padding-bottom: 4rem; }
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-radar {
   right: var(--live-right);
   bottom: var(--live-bottom);
   width: max-content;
   max-width: calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left)));
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-radar .radio-mini {
   grid-template-columns: repeat(5, minmax(0, auto));
   gap: .14rem;
   padding: .22rem;
@@ -80,23 +80,23 @@
   background: #151e30;
   box-shadow: 0 .4rem 1rem #09112642;
 }
-:is(.radar-esporte-page, .brava-media-news) .brava-radio-search-icon {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .brava-radio-search-icon {
   font-size: 1.05rem; line-height: 1;
 }
-:is(.radar-esporte-page, .brava-media-news) .brava-radio-sr-only {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .brava-radio-sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
   border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini button {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-radar .radio-mini button {
   width: 44px;
   min-height: 44px;
   height: 44px;
   border-radius: .48rem;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-radar .radio-mini button:focus-visible {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-radar .radio-mini button:focus-visible {
   outline-offset: -3px;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-mini #brava-tv-open {
   position: static;
   z-index: auto;
   margin-left: 0;
@@ -106,23 +106,23 @@
   color: #f0ddff;
   box-shadow: none;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open[hidden] {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-mini #brava-tv-open[hidden] {
   display: none;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open svg {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-mini #brava-tv-open svg {
   width: 19px;
   height: 19px;
   color: currentColor;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open span {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-mini #brava-tv-open span {
   display: none;
 }
-:is(.radar-esporte-page, .brava-media-news) .radio-mini #brava-tv-open[aria-expanded="true"] {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) .radio-mini #brava-tv-open[aria-expanded="true"] {
   color: #291a4b;
   background: #eedfff;
 }
-:is(.radar-esporte-page, .brava-media-news) #brava-tv,
-:is(.radar-esporte-page, .brava-media-news) #brava-tv[data-mini] {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) #brava-tv,
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) #brava-tv[data-mini] {
   z-index: 71;
   right: var(--live-right);
   left: auto;
@@ -130,14 +130,14 @@
   max-height: calc(100dvh - var(--live-bottom) - var(--live-dock-height) - 1rem);
   border-radius: .85rem;
 }
-:is(.radar-esporte-page, .brava-media-news) #brava-tv {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) #brava-tv {
   width: min(30rem, calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left))));
 }
-:is(.radar-esporte-page, .brava-media-news) #brava-tv[data-mini] {
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page) #brava-tv[data-mini] {
   width: min(19.6rem, calc(100vw - var(--live-right) - max(.65rem, env(safe-area-inset-left))));
 }
 
-:is(.radar-esporte-page, .brava-media-news):has(#radio-brava-options:not([hidden])) #brava-tv { visibility: hidden; }
+:is(.radar-esporte-page, .brava-media-news, .bravatv-page):has(#radio-brava-options:not([hidden])) #brava-tv { visibility: hidden; }
 #sports-news-editions[hidden] { display: none; }
 #sports-news-editions { margin-block: .65rem; }
 #sports-news-list details { margin-top: .5rem; }
@@ -154,3 +154,46 @@
 #brava-tv .brava-tv-alternativas { border: 1px solid var(--tv-line); border-radius: .55rem; padding: 0 .5rem; }
 #brava-tv .brava-tv-alternativas summary { display: list-item; padding: .58rem 0; min-height: 44px; cursor: pointer; color: var(--tv-muted); font-size: .79rem; font-weight: 700; }
 #brava-tv .brava-tv-alternativas > div { padding-bottom: .45rem; }
+
+/* Janela flutuante do vídeo: vive DENTRO da barra (#radio-brava), acima
+   dela, e fica visível enquanto o visitante navega. Quando visível, a
+   barra sobe acima do painel para a janela não ficar atrás dele. */
+#radio-brava:has(#brava-tv-flutuante:not([hidden])) { z-index: 72; }
+.brava-tv-flutuante {
+  position: fixed; z-index: 72;
+  right: max(.65rem, env(safe-area-inset-right));
+  bottom: calc(max(.65rem, env(safe-area-inset-bottom)) + 3.6rem);
+  width: min(30rem, calc(100vw - 1.3rem));
+  border: 1px solid #58698e; border-radius: .9rem;
+  background: #111826; color: #f7f8ff;
+  box-shadow: 0 14px 45px #0007;
+  overflow: hidden;
+}
+.brava-tv-flutuante[hidden] { display: none; }
+.brava-tv-flutuante-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .5rem .5rem .8rem; }
+.brava-tv-flutuante-head p { margin: 0; font-size: .82rem; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.brava-tv-flutuante-actions { display: flex; gap: .3rem; flex: none; }
+.brava-tv-flutuante-actions button {
+  width: 40px; min-height: 40px; border: 1px solid #58698e; border-radius: .5rem;
+  background: #202c44; color: #f7f8ff; font-size: 1rem; cursor: pointer;
+  display: grid; place-items: center;
+}
+.brava-tv-flutuante-actions button:disabled { opacity: .5; cursor: default; }
+.brava-tv-flutuante-actions button[data-full="true"] { background: #38295d; border-color: #fca5c5; }
+.brava-tv-flutuante-actions button:focus-visible { outline: 2px solid #d45ca5; outline-offset: 2px; }
+.brava-tv-flutuante-body { aspect-ratio: 16 / 9; background: #0c1221; }
+.brava-tv-flutuante-body:empty { display: none; }
+.brava-tv-flutuante-body iframe { display: block; width: 100%; height: 100%; border: 0; }
+.brava-tv-flutuante-msg { display: grid; place-items: center; min-height: 8rem; margin: 0; padding: 1rem; color: #c0cde5; font-size: .85rem; text-align: center; }
+.brava-tv-flutuante-status { margin: 0; padding: .45rem .8rem; color: #c0cde5; font-size: .75rem; }
+.brava-tv-flutuante-status:empty { display: none; }
+/* Minimizada: vira barrinha compacta. O corpo fica com altura zero (sem
+   display:none) para o iframe continuar montado e o vídeo seguir tocando. */
+.brava-tv-flutuante[data-mini] { width: min(19.6rem, calc(100vw - 1.3rem)); }
+.brava-tv-flutuante[data-mini] .brava-tv-flutuante-body { height: 0; aspect-ratio: auto; overflow: hidden; }
+.brava-tv-flutuante[data-mini] .brava-tv-flutuante-status { display: none; }
+/* Tela cheia: a janela ocupa a tela e o vídeo preenche; minimizar some. */
+.brava-tv-flutuante:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; display: flex; flex-direction: column; }
+.brava-tv-flutuante:fullscreen .brava-tv-flutuante-body { flex: 1; aspect-ratio: auto; min-height: 0; }
+.brava-tv-flutuante:fullscreen .brava-tv-flutuante-body iframe { height: 100%; }
+.brava-tv-flutuante:fullscreen [data-flutuante-mini] { display: none; }

@@ -30,7 +30,7 @@
   <script type="module" src="./brava-press.js?v=1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
   <link rel="stylesheet" href="./brava-tv-esporte.css?v=radioemoji1">
-  <script type="module" src="./brava-tv-esporte.js?v=janela1"></script>
+  <script type="module" src="./brava-tv-esporte.js?v=esportes2"></script>
 </head>
 <body class="radar-esporte-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -382,28 +382,11 @@
       </div>
     </div>
     <p class="brava-tv-intro">Escolha uma transmissão. A exibição depende da disponibilidade de cada canal.</p>
-    <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis">
-      <button type="button" data-tv-id="-n3OMD6Evk8" data-tv-name="Rádio Bandeirantes" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Rádio Bandeirantes <small>Palmeiras × Toluca · narração sem imagens</small></button>
-      <button type="button" data-tv-id="rYjPe4Bj81Y" data-tv-name="Web Rádio Verdão" data-tv-kind="narração sem imagens do jogo" aria-pressed="false">Web Rádio Verdão <small>Palmeiras × Toluca · narração sem imagens</small></button>
-      <button type="button" data-tv-id="tTVrv_ljmHU" data-tv-name="Xsports" data-tv-kind="reprise oficial: Magnus × Joinville" aria-pressed="false">Xsports <small>Magnus × Joinville · reprise oficial da final da LNF</small></button>
-      <button type="button" data-tv-id="aN1HSGvMQgU" data-tv-name="Canal GOAT" data-tv-kind="reprise oficial: Elversberg × Stuttgart" aria-pressed="false">Canal GOAT <small>Elversberg × Stuttgart · reprise oficial</small></button>
-      <button type="button" data-tv-id="LFOjqjDr_2I" data-tv-name="Canal GOAT" data-tv-kind="Al Diriyah × Al Fayha, programado para 10 dez." aria-pressed="false">Canal GOAT <small>Al Diriyah × Al Fayha · programado para 10 dez.</small></button>
-      <button type="button" data-tv-id="p_TH5mAn1BQ" data-tv-name="ge tv" data-tv-kind="Brasil × Alemanha, futsal de 9 dez." aria-pressed="false">ge tv <small>Brasil × Alemanha · futsal de 9 dez.</small></button>
-      <button type="button" data-tv-id="5XOm801fd_c" data-tv-name="ge tv" data-tv-kind="Palmeiras × Mamelodi Sundowns, programado para 12 dez." aria-pressed="false">ge tv <small>Palmeiras × Mamelodi Sundowns · programado para 12 dez.</small></button>
-    </div>
+    <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis" data-tv-group-list="transmissoes"></div>
     <p class="brava-tv-group-title" id="brava-tv-go-title">Rádios de Goiás</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-go-title">
-      <button type="button" data-tv-audio="https://casthttps.suaradionanet.net/13633/stream" data-tv-group="radios-go" data-tv-name="Bandeirantes Goiânia" data-tv-kind="rádio ao vivo; esporte conforme programação" aria-pressed="false">Bandeirantes Goiânia <small>98,7 FM · áudio ao vivo</small></button>
-      <button type="button" data-tv-audio="https://cast4.audiostream.com.br:20010/stream" data-tv-group="radios-go" data-tv-name="Sagres 730" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Sagres 730 <small>Goiás · rádio ao vivo</small></button>
-    </div>
+    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-go-title" data-tv-group-list="radios-go"></div>
     <p class="brava-tv-group-title" id="brava-tv-radios-title">Rádios pelo Brasil</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-radios-title">
-      <button type="button" data-tv-audio="https://stream.radioriomarfm.com.br:8443/stream" data-tv-group="radios-br" data-tv-name="Rádio Rio Mar" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Rádio Rio Mar <small>Amazonas · rádio ao vivo</small></button>
-      <button type="button" data-tv-audio="https://ice-br.fabricahost.com.br/play/bandabctb" data-tv-group="radios-br" data-tv-name="Banda B" data-tv-kind="rádio ao vivo; futebol conforme programação" aria-pressed="false">Banda B <small>Paraná · rádio ao vivo</small></button>
-      <button type="button" data-tv-id="CClwx2p-ero" data-tv-group="radios-br" data-tv-name="Rádio Jornal" data-tv-kind="programação da Rádio Jornal pelo YouTube" aria-pressed="false">Rádio Jornal <small>Pernambuco · rádio ao vivo no YouTube</small></button>
-      <button type="button" data-tv-id="bjQFMu1B-TA" data-tv-group="radios-br" data-tv-name="Itatiaia" data-tv-kind="reprise do programa Rádio Esportes" aria-pressed="false">Itatiaia <small>Minas Gerais · Rádio Esportes (reprise no YouTube)</small></button>
-      <button type="button" data-tv-id="EtdXGPWlHjQ" data-tv-group="radios-br" data-tv-name="Rádio Gaúcha" data-tv-kind="reprise do programa Sala de Redação" aria-pressed="false">Rádio Gaúcha <small>Rio Grande do Sul · Sala de Redação (reprise no YouTube)</small></button>
-    </div>
+    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-radios-title" data-tv-group-list="radios-br"></div>
     <p data-tv-status role="status"></p>
     <div data-tv-outlet></div>
   </dialog>
