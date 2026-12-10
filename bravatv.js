@@ -108,7 +108,7 @@ function playAgendaVideo(item) {
     ? direct : lastData?.channels?.find((entry) => entry.videoId === item.videoId);
   requestTvPlay({
     videoId: item.videoId, name: item.name, detail: item.detail,
-    liveOnly: info?.live === true, embeddable: info?.embeddable,
+    liveEvent: item.liveOnly === true, liveOnly: info?.live === true, embeddable: info?.embeddable,
     category: "esportes",
   });
 }
@@ -275,7 +275,7 @@ function updateHeroLive() {
   for (const badge of document.querySelectorAll(".esportes-badge[data-video-id]")) {
     const info = byVideo.get(badge.dataset.videoId);
     if (!info) continue;
-    if (info.live) {
+    if (info.live && info.embeddable !== false) {
       badge.dataset.tone = "live";
       badge.textContent = info.viewers > 0
         ? `AO VIVO · ${viewersFormat.format(info.viewers)} assistindo`

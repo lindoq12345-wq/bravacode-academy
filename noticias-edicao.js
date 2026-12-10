@@ -1,6 +1,49 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "fifa-sub17-semifinais-franca-italia-espanha-senegal-2026-12-10",
+    "title": "Mundial Sub-17 define finalistas no Catar nesta quinta",
+    "dek": "Espanha enfrenta Senegal, e França joga contra a Itália. A final está marcada para domingo (13).",
+    "summary": "As duas semifinais da Copa do Mundo Sub-17 de 2026 acontecem nesta quinta-feira (10), no Catar. A Itália avançou ao eliminar o Brasil nos pênaltis, e a França passou pelo Japão. Espanha e Senegal também se classificaram nos pênaltis contra Argentina e Mali, respectivamente.",
+    "importance": "O torneio terá novo campeão da categoria. A tabela oficial da FIFA reúne horários e resultados; na BravaTV, a disponibilidade do vídeo depende do sinal oficial.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-10T12:36:00Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "U-17 World Cup semifinals decide the finalists in Qatar on Thursday",
+        "dek": "Spain faces Senegal, and France plays Italy. The final is scheduled for Sunday, December 13.",
+        "summary": "Both semifinals of the 2026 FIFA U-17 World Cup take place on Thursday, December 10, in Qatar. Italy advanced by beating Brazil on penalties, while France went through against Japan. Spain and Senegal also won shootouts, against Argentina and Mali respectively.",
+        "importance": "The tournament will crown a new champion. FIFA's official schedule has kickoff times and results; video availability on BravaTV depends on the official feed."
+      },
+      "zh-CN": {
+        "title": "U17世界杯周四在卡塔尔决出决赛球队",
+        "dek": "西班牙对阵塞内加尔，法国对阵意大利。决赛定于12月13日周日举行。",
+        "summary": "2026年国际足联U17世界杯的两场半决赛于12月10日周四在卡塔尔举行。意大利在点球大战中淘汰巴西，法国击败日本晋级。西班牙和塞内加尔也分别通过点球大战淘汰阿根廷和马里。",
+        "importance": "本届赛事将产生新的冠军。国际足联官方赛程提供开球时间及赛果；BravaTV能否播放视频取决于官方转播信号。"
+      },
+      "ru": {
+        "title": "В четверг в Катаре определятся финалисты чемпионата мира U17",
+        "dek": "Испания сыграет с Сенегалом, а Франция — с Италией. Финал назначен на воскресенье, 13 декабря.",
+        "summary": "Оба полуфинала чемпионата мира по футболу среди игроков до 17 лет пройдут в Катаре в четверг, 10 декабря. Италия выбила Бразилию по пенальти, а Франция обыграла Японию. Испания и Сенегал также прошли дальше по пенальти, победив Аргентину и Мали соответственно.",
+        "importance": "Турнир определит нового чемпиона. В официальном расписании ФИФА указаны время матчей и результаты. Доступность видео на BravaTV зависит от официальной трансляции."
+      }
+    },
+    "sources": [
+      {
+        "name": "FIFA · prévia das semifinais",
+        "url": "https://www.fifa.com/pt/tournaments/mens/u17worldcup/qatar-2026/articles/semifinais-mundial-sub-17-2026-previa",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "FIFA · tabela do Mundial Sub-17",
+        "url": "https://www.fifa.com/pt/tournaments/mens/u17worldcup/qatar-2026/articles/tabela-jogos-mundial-sub-17-2026",
+        "publishedAt": "2026-11-19"
+      }
+    ]
+  },
+  {
     "id": "camara-aprova-pacote-fiscal-senado-adia-pec-2026-12-10",
     "title": "Câmara aprova pacote fiscal por 361 a 122; Senado adia PEC para hoje",
     "dek": "Texto-base taxa big techs e bancos; corte de emendas cai de 30% para 10% e votação da PEC ficou para as 10h.",

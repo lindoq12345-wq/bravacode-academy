@@ -188,6 +188,7 @@ async function setup() {
     if (item.type === "video") button.dataset.tvId = item.videoId;
     else button.dataset.tvAudio = item.streamUrl;
     if (groupId === "radios-go" || groupId === "radios-br") button.dataset.tvGroup = groupId;
+    if (item.liveOnly === true) button.dataset.tvLiveEvent = "true";
     button.dataset.tvName = item.name;
     button.dataset.tvKind = item.kind || item.detail || "";
     button.setAttribute("aria-pressed", "false");
@@ -553,12 +554,53 @@ async function setup() {
     mini.textContent = compact ? "↗" : "−";
   }
 
+  let liveRequest = 0;
+  async function playLiveEvent(videoId) {
+    const eligible = sources.filter((button) => button.dataset.tvLiveEvent === "true");
+    const selected = eligible.find((button) => button.dataset.tvId === videoId);
+    if (!selected) return;
+    if (!panel.open) {
+      panel.show();
+      launcher.setAttribute("aria-expanded", "true");
+      close.focus();
+    }
+    const request = ++liveRequest;
+    const turn = generation;
+    const active = () => request === liveRequest && turn === generation && panel.open;
+    report("Conferindo se o sinal oficial está ao vivo…");
+    try {
+      const ids = eligible.map((button) => button.dataset.tvId);
+      const response = await fetch(`/api/youtube-live?ids=${ids.join(",")}`, {
+        headers: { accept: "application/json" }, signal: AbortSignal.timeout(7000),
+      });
+      if (!response.ok) throw new Error("Verificação indisponível");
+      const data = await response.json();
+      if (!Array.isArray(data?.videos)) throw new Error("Verificação inválida");
+      if (!active()) return;
+      const current = data.videos.find((entry) => entry.videoId === videoId);
+      if (!current) { report("Sinal oficial ainda não confirmado. Confira a agenda."); return; }
+      if (current.ended === true) { report("Esta transmissão terminou. Escolha outro evento na agenda."); return; }
+      if (current.upcoming === true) { report("Esta transmissão ainda não começou."); return; }
+      if (current.live !== true) { report("Sinal oficial fora do ar no momento."); return; }
+      const order = [selected, ...eligible.filter((button) => button !== selected)]
+        .filter((button) => data.videos.some((entry) => entry.videoId === button.dataset.tvId
+          && entry.live === true && entry.embeddable === true))
+        .map((button) => ({ type: "video", videoId: button.dataset.tvId, name: button.dataset.tvName,
+          detail: button.dataset.tvKind, embeddable: true, liveOnly: true }));
+      if (!order.length) { report("Nenhum sinal oficial ao vivo permite reprodução aqui."); return; }
+      void play(order);
+    } catch {
+      if (active()) report("Não foi possível confirmar o sinal oficial. Tente novamente em instantes.");
+    }
+  }
+
   // Pedidos da hero e dos cartões da BravaTV: o vídeo toca na janela
   // flutuante da barra, nunca no YouTube. Quando o vídeo existe no painel,
   // usa o botão dele (com a cadeia de fallback); senão, toca direto.
   window.addEventListener("brava-tv:play", (event) => {
     const detail = event?.detail || {};
     if (!isValidVideoId(detail.videoId)) return;
+    if (detail.liveEvent === true) { void playLiveEvent(detail.videoId); return; }
     if (detail.liveOnly === true) {
       const live = [{ ...detail, type: "video" }, ...(Array.isArray(detail.fallbacks) ? detail.fallbacks : [])];
       void play(live.filter((item, index) => item.liveOnly === true && isValidVideoId(item.videoId)
@@ -618,6 +660,7 @@ async function setup() {
     if (event.key === "Escape" && !document.fullscreenElement) panel.close();
   });
   panel.addEventListener("close", () => {
+    liveRequest += 1;
     // Fechar o painel NÃO para o vídeo da janela flutuante: o visitante
     // continua navegando com o vídeo visível. Só o áudio do painel para.
     stopAudio();
@@ -636,6 +679,8 @@ async function setup() {
     launcher.focus({ preventScroll: true });
   });
   for (const button of sources) button.addEventListener("click", () => {
+    if (button.dataset.tvLiveEvent === "true") { void playLiveEvent(button.dataset.tvId); return; }
+    liveRequest += 1;
     const group = button.dataset.tvGroup;
     void play([button, ...sources.filter((source) => source !== button && source.dataset.tvGroup === group)]);
   });

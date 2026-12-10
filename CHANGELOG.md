@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar: calendário da FIFA com Mundial Sub-17 e Copa Intercontinental, matéria em quatro idiomas e semifinais da CazéTV na BravaTV.
+
 - BravaTV: hero preservado, tela cheia ajustada, miniatura persistente e troca entre sinais oficiais confirmados pela API.
 
 - A capa troca a lupa por 📻 e a música ambiente por 🔊, com volume único para as rádios da barra, inclusive as da Brava TV.

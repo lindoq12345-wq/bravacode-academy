@@ -45,6 +45,7 @@ const rows = {
   intro: ['O que aconteceu no Brasil e no mundo, por que importa e onde conferir. Abra a notícia para ler nossa apuração e acessar as fontes.', 'What happened in Brazil and around the world, why it matters and where to verify it. Open any story to read our reporting and its sources.', '了解巴西与世界发生了什么、为什么重要，以及如何查证。打开报道即可查看原文与来源。', 'Что произошло в Бразилии и мире, почему это важно и где проверить факты. Откройте статью, чтобы прочитать материал и свериться с источниками.'],
   edition: ['Curadoria original · Fontes em cada notícia', 'Original reporting · Sources in every story', '原创报道 · 每篇提供来源', 'Собственные материалы · Источники в каждой статье'],
   whatsapp: ['Seguir no WhatsApp', 'Follow on WhatsApp', '在 WhatsApp 上关注', 'Подписаться в WhatsApp'],
+  fifaEvents: ['Eventos da FIFA', 'FIFA events', '国际足联赛事', 'Турниры ФИФА'],
   brazilBy: ['Brasil por região', 'Brazil by region', '按地区浏览巴西', 'Регионы Бразилии'],
   worldBy: ['Mundo por país', 'World by country', '按国家浏览国际新闻', 'Новости мира по странам'],
   regionLabel: ['País ou região', 'Country or region', '国家或地区', 'Страна или регион'],
