@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-tv-tela1";
+const CACHE_NAME = "bravacode-shell-tv-fifa1";
 const PRECACHE = [
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=capa2", "./brava-press.css?v=1", "./brava-press.js?v=1", "./style.css?v=0.4.1-certificado1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
