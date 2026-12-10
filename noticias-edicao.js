@@ -1,6 +1,100 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "mundial-sub17-final-espanha-italia-2026-12-10",
+    "title": "Espanha e Itália disputam a final do Mundial Sub-17 no domingo",
+    "dek": "A decisão no Catar está marcada para 13h de Brasília. A Itália venceu a França, e a Espanha passou pelo Senegal nos pênaltis.",
+    "summary": "A Itália venceu a França por 3 a 0 na semifinal. Na outra partida, a Espanha eliminou o Senegal nos pênaltis. A final será no Estádio Ahmad bin Ali, no Catar, neste domingo (13), às 19h locais, 13h no horário de Brasília.",
+    "importance": "A agenda oficial da FIFA é a referência para o horário. A BravaTV aponta onde assistir quando há indicação oficial; não há promessa de transmissão no player do Radar.",
+    "category": "esportes",
+    "region": "mundo",
+    "translations": {
+      "en": {
+        "title": "Spain and Italy meet in Sunday’s U-17 World Cup final",
+        "dek": "Kick-off in Qatar is at 19:00 local time (16:00 UTC).",
+        "summary": "Italy beat France 3–0, while Spain advanced past Senegal in a penalty shootout. The final takes place at Ahmad bin Ali Stadium on December 13.",
+        "importance": "Check the official FIFA schedule. Playback on BravaTV is not guaranteed."
+      },
+      "zh-CN": {
+        "title": "西班牙与意大利将争夺U17世界杯冠军",
+        "dek": "决赛将于周日在卡塔尔举行，当地时间19时开球。",
+        "summary": "意大利在半决赛中以3比0战胜法国，西班牙在点球大战中淘汰塞内加尔。决赛定于12月13日在艾哈迈德·本·阿里体育场举行。",
+        "importance": "开球时间以国际足联官方赛程为准，BravaTV不保证提供直播。"
+      },
+      "ru": {
+        "title": "Испания и Италия сыграют в финале чемпионата мира U17",
+        "dek": "Матч пройдёт в воскресенье в Катаре, начало в 19:00 по местному времени.",
+        "summary": "Италия обыграла Францию со счётом 3:0, а Испания победила Сенегал по пенальти. Финал состоится 13 декабря на стадионе «Ахмад бин Али».",
+        "importance": "Время матча указано в расписании ФИФА. Трансляция в BravaTV не гарантирована."
+      }
+    },
+    "sources": [
+      {
+        "name": "FIFA · Itália x França",
+        "url": "https://www.fifa.com/it/tournaments/mens/u17worldcup/qatar-2026/articles/semifinali-mondiali-u17-qatar-2026-italia-francia-highlights",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "FIFA · Espanha x Senegal",
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/semi-final-round-up-doha",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "FIFA · calendário oficial",
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/match-schedule-revealed",
+        "publishedAt": "2026-06-05"
+      }
+    ],
+    "publishedAt": "2026-12-10T22:32:39Z",
+    "breaking": false,
+    "featuredUntil": "2026-12-11T10:00:00Z"
+  },
+  {
+    "id": "senado-aprova-pec-26-ajuste-fiscal-camara-2026-12-10",
+    "title": "Senado aprova PEC do ajuste fiscal; texto vai à Câmara",
+    "dek": "A proposta prevê conter despesas quando a dívida pública subir em proporção do PIB. Ainda não é lei.",
+    "summary": "O Senado aprovou nesta quinta (10) a PEC 26/2026 em dois turnos: 68 votos a 7 no primeiro e 66 a 8 no segundo. O texto prevê mecanismos de contenção de despesas se a dívida pública crescer de um ano para outro em relação ao Produto Interno Bruto. A proposta segue agora para análise da Câmara.",
+    "importance": "A aprovação encerra a votação no Senado, não a tramitação. As medidas propostas ainda não estão em vigor.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "translations": {
+      "en": {
+        "title": "Brazilian Senate passes fiscal adjustment amendment; bill heads to lower house",
+        "dek": "The proposal would restrain spending if public debt rises as a share of GDP. It is not law.",
+        "summary": "The Senate approved PEC 26/2026 on December 10, by 68–7 and 66–8 in two rounds. The Chamber of Deputies will review it next.",
+        "importance": "The Senate vote does not put the proposed measures into effect."
+      },
+      "zh-CN": {
+        "title": "巴西参议院通过财政调整修宪提案，交众议院审议",
+        "dek": "如果公共债务占GDP比重上升，提案将限制支出。提案尚未生效。",
+        "summary": "12月10日，巴西参议院以68比7和66比8两轮表决通过第26/2026号修宪提案，下一步由众议院审议。",
+        "importance": "参议院表决并不意味着相关措施已经生效。"
+      },
+      "ru": {
+        "title": "Сенат Бразилии одобрил бюджетную поправку; далее её рассмотрят депутаты",
+        "dek": "Поправка предусматривает сдерживание расходов при росте госдолга относительно ВВП. Она ещё не вступила в силу.",
+        "summary": "10 декабря Сенат одобрил PEC 26/2026 в двух чтениях: 68 голосов против 7 и 66 против 8. Теперь документ рассмотрит Палата депутатов.",
+        "importance": "Одобрение Сенатом не вводит предложенные меры в действие."
+      }
+    },
+    "sources": [
+      {
+        "name": "Senado Notícias · aprovação da PEC",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/10/senado-aprova-pec-do-ajuste-fiscal-texto-vai-a-camara",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "TV Senado · votação e medidas",
+        "url": "https://www12.senado.leg.br/tv/programas/noticias-1/2026/12/pec-aprovada-no-senado-preve-corte-de-gastos-quando-a-divida-publica-crescer",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "publishedAt": "2026-12-10T22:32:39Z",
+    "breaking": false,
+    "featuredUntil": "2026-12-11T10:00:00Z"
+  },
+  {
     "id": "fifa-sub17-semifinais-franca-italia-espanha-senegal-2026-12-10",
     "title": "Mundial Sub-17 define finalistas no Catar nesta quinta",
     "dek": "Espanha enfrenta Senegal, e França joga contra a Itália. A final está marcada para domingo (13).",

@@ -95,6 +95,8 @@ const rows = {
   portal: ['BravaCode Academy · Portal gratuito de educação e carreira em tecnologia.', 'BravaCode Academy · Free technology education and career resources.', 'BravaCode Academy · 免费科技教育与职业资源。', 'BravaCode Academy · Бесплатные ресурсы по образованию и карьере в технологиях.'],
   disclaimer: ['Curso livre; não equivale a diploma reconhecido pelo MEC.', 'These independent courses are not diplomas accredited by Brazil’s Ministry of Education.', '这些开放课程不等同于巴西教育部认可的文凭。', 'Эти независимые курсы не равнозначны диплому, признанному Министерством образования Бразилии.'],
   title: ['Radar BravaCode | Notícias do Brasil e do mundo', 'Radar BravaCode | Brazil and world news', 'Radar BravaCode｜巴西与世界新闻', 'Radar BravaCode | Новости Бразилии и мира'],
+  archive: ['Arquivo de notícias', 'News archive', '新闻存档', 'Архив новостей'],
+  older: ['Notícias mais antigas', 'Older stories', '更早的报道', 'Более ранние новости'],
   latest: ['Últimas notícias', 'Latest news', '最新报道', 'Последние новости'],
   breaking: ['Última hora', 'Breaking news', '突发新闻', 'Срочно'],
   featured: ['Destaque', 'Featured', '重点报道', 'Главное'],

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { fetchNews } from './noticias-feed.js';
+import { fetchNews, fetchArchive, publishedArticle } from './noticias-feed.js';
 import { createHash } from 'node:crypto';
 
 const now = Date.parse('2026-12-03T15:00:00Z');
@@ -90,4 +90,26 @@ test('mantém país e região compatíveis sem alterar a divisão Brasil/Mundo',
   const brazil = get({ region: 'brasil', brazilRegion: 'nordeste', country: 'eua', worldRegion: 'sul' });
   assert.equal(brazil.brazilRegion, 'nordeste');
   assert.equal(brazil.country, undefined);
+});
+
+test('o arquivo percorre mais de 100 registros sem alterar o feed nem as URLs', () => {
+  const items = Array.from({ length: 112 }, (_, i) => ({
+    ...story, id: `pauta-teste-${i}`,
+    publishedAt: new Date(now - i * 60000).toISOString().replace(".000Z", "Z"),
+  }));
+  const expectedPublic = items.map(item => createHash('sha256').update(item.id).digest('hex').slice(0, 16));
+  assert.equal(fetchNews({ items, now }).items.length, 100);
+  const archive = [];
+  let before = null;
+  for (let i = 0; i < 4; i++) {
+    const page = fetchArchive({ items, now, before });
+    archive.push(...page.items.map(item => item.id));
+    before = page.nextBefore;
+  }
+  assert.equal(before, null);
+  assert.deepEqual(archive, expectedPublic);
+  assert.equal(fetchArchive({ items, now, before: 'https://x.test' }), null);
+  assert.equal(fetchArchive({ items, now, before: '0000000000000000' }), null);
+  const realArticle = fetchArchive({ now: Date.parse('2026-12-11T00:00:00Z') }).items.at(0);
+  assert.equal(publishedArticle(realArticle.id, Date.parse('2026-12-11T00:00:00Z')).id, realArticle.id);
 });
