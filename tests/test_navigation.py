@@ -1021,6 +1021,22 @@ class NavigationTest(unittest.TestCase):
             page.wait_for_function("() => !document.fullscreenElement", timeout=5000)
             expect(frame).to_have_attribute("data-same-frame", "yes")
         # Fechar para o vídeo; outro cartão abre de novo na mesma janela.
+        # A saída da tela cheia pode deixar a janela em reflow; só fecha
+        # quando o quadro está estável para o clique não cair no botão vizinho.
+        page.wait_for_function(
+            """() => {
+              if (document.fullscreenElement) return false;
+              const el = document.querySelector("#brava-tv-flutuante");
+              if (!el) return false;
+              const first = el.getBoundingClientRect().toJSON();
+              return new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => {
+                const second = el.getBoundingClientRect().toJSON();
+                resolve(first.x === second.x && first.y === second.y
+                  && first.width === second.width && first.height === second.height);
+              })));
+            }""",
+            timeout=5000,
+        )
         flutuante.get_by_role("button", name="Fechar player").click()
         expect(flutuante).not_to_be_visible()
         expect(flutuante.locator("iframe")).to_have_count(0)
