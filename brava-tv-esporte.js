@@ -117,8 +117,13 @@ async function setup() {
     flutuante.body.append(text);
   }
 
-  function closeFlutuante() {
-    if (document.fullscreenElement === flutuante.element) void document.exitFullscreen().catch(() => {});
+  // Fechar espera a saída da tela cheia: enquanto a janela está em
+  // fullscreen, o CSS de :fullscreen (display: grid, com especificidade
+  // de ID) vence o [hidden] e a janela continuaria visível.
+  async function closeFlutuante() {
+    if (document.fullscreenElement === flutuante.element) {
+      try { await document.exitFullscreen(); } catch { /* Já saiu da tela cheia. */ }
+    }
     stopVideo();
     dismissFloating();
     lastOrder = [];
@@ -134,7 +139,7 @@ async function setup() {
   flutuante.miniButton.addEventListener("click", () => setFlutuanteMini(!flutuante.element.hasAttribute("data-mini")));
   flutuante.fullButton.addEventListener("click", () => void toggleFlutuanteFull());
   flutuante.external.addEventListener("click", () => void openFloating());
-  flutuante.closeButton.addEventListener("click", () => closeFlutuante());
+  flutuante.closeButton.addEventListener("click", () => void closeFlutuante());
   document.addEventListener("fullscreenchange", () => {
     setFlutuanteFull(document.fullscreenElement === flutuante.element);
   });
