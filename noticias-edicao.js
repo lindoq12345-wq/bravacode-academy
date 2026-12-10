@@ -1,6 +1,236 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "camara-aprova-pacote-fiscal-senado-adia-pec-2026-12-10",
+    "title": "Câmara aprova pacote fiscal por 361 a 122; Senado adia PEC para hoje",
+    "dek": "Texto-base taxa big techs e bancos; corte de emendas cai de 30% para 10% e votação da PEC ficou para as 10h.",
+    "summary": "A Câmara aprovou na noite de quarta-feira (9), por 361 votos a 122, o texto-base do projeto de lei do pacote fiscal. O texto cria a Cide-Digital, de 5% sobre a receita bruta no Brasil de grandes empresas de tecnologia, eleva a CSLL dos bancos de 20% para 25% e passa a cobrar 5% de Imposto de Renda sobre novas emissões de LCI, LCA, CRI e CRA. Um destaque aprovado barrou a liberação dos cigarros eletrônicos, e a cobrança do Imposto de Renda mínimo de 10% para produtores rurais acima de R$ 600 mil por ano ficou fora do texto. O projeto segue para o Senado. Já a PEC com o corte de despesas teve a votação adiada para as 10h desta quinta-feira (10): nas negociações, o corte nas emendas parlamentares caiu de 30% para 10%, e a economia estimada com ele recuou de R$ 17,2 bilhões para R$ 5,7 bilhões.",
+    "importance": "A votação decide quanto do ajuste fiscal anunciado pelo governo na segunda-feira será preservado. A taxação das big techs e o aumento do imposto sobre os bancos afetam empresas de tecnologia e o setor financeiro, e o corte nas emendas era o ponto mais sensível da negociação com o Congresso. O texto ainda precisa passar pelo Senado e, no caso da PEC, por duas votações em cada Casa.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Câmara aprova ajuste fiscal com taxação de big techs",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/09/camara-aprova-texto-base-de-projeto-de-ajuste-fiscal.htm",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Portal das Rádios · Senado adia PEC fiscal, que reduz corte em emendas e flexibiliza 5 X 2",
+        "url": "https://portaldasradios.com.br/noticias/senado-adia-pec-fiscal-que-reduz-corte-em-emendas-e-flexibiliza-5-x-2-1796876597371-259",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "senado-cct-ia-educacao-digital-escolas-2026-12-10",
+    "title": "Senado aprova IA na educação digital das escolas; texto segue para a Comissão de Educação",
+    "dek": "PL 731/2025 inclui inteligência artificial ao lado de programação e robótica na LDB, com uso crítico nas escolas públicas.",
+    "summary": "A Comissão de Ciência e Tecnologia (CCT) do Senado aprovou nesta quarta-feira (9) o projeto que inclui expressamente a inteligência artificial entre os temas da educação digital nas escolas. O PL 731/2025, relatado pelo senador Jorge Seif (PL-SC), integra a IA à educação digital prevista na Lei de Diretrizes e Bases da Educação Nacional, ao lado de computação, programação e robótica, com abordagem transversal e progressiva conforme a idade e a etapa de ensino. O texto também prevê que o poder público incentive os alunos de escolas públicas a usar as ferramentas de forma crítica. O projeto original, do ex-senador Mecias de Jesus (RR), previa a IA como disciplina específica. Aprovado na CCT, o texto segue para votação final na Comissão de Educação do Senado.",
+    "importance": "A decisão aproxima o currículo escolar da tecnologia que os estudantes já usam todos os dias — mais da metade das escolas de ensino médio permite o uso de IA generativa pelos alunos, segundo a pesquisa TIC Educação 2025. Ensinar como esses sistemas funcionam ajuda os jovens a questionar respostas geradas por máquinas, verificar informações e reconhecer vieses, em vez de apenas consumir o resultado.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "360 Fatos · CCT aprova ênfase em inteligência artificial na educação digital das escolas",
+        "url": "https://360fatos.com.br/politica-nacional/cct-aprova-enfase-em-inteligencia-artificial-na-educacao-digital-das-escolas/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Guia de TI · CCT do Senado aprova projeto para incluir IA na educação digital das escolas",
+        "url": "https://guiadeti.com.br/noticias/cct-senado-aprova-inclusao-ia-educacao-digital-escolas/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "cae-incentivo-fiscal-capacitacao-jovens-tic-2026-12-10",
+    "title": "Senado aprova dedução de IR para empresas que capacitarem jovens em tecnologia e IA",
+    "dek": "PL 3.040/2025 permite deduzir até 5% do IRPJ; meta é capacitar cerca de 60 mil jovens por ano.",
+    "summary": "A Comissão de Assuntos Econômicos (CAE) do Senado aprovou na terça-feira (8) o projeto que cria incentivo fiscal para empresas que investirem na capacitação de jovens em tecnologia da informação e comunicação. O PL 3.040/2025, do senador Marcelo Castro (MDB-PI), permite que empresas tributadas pelo lucro real deduzam até 5% do Imposto de Renda devido por período de apuração, com impacto orçamentário limitado a R$ 100 milhões por ano. Os programas devem atender empregados de 18 a 29 anos em áreas como programação, desenvolvimento de software, redes, segurança da informação, análise de dados e inteligência artificial, em parceria com instituições públicas de ensino superior, institutos federais, escolas técnicas públicas ou o Senai. A estimativa do autor é capacitar cerca de 60 mil jovens por ano, 360 mil em seis anos. O texto segue para a Câmara.",
+    "importance": "O incentivo liga diretamente a formação de jovens ao mercado de trabalho em tecnologia, área com escassez de profissionais e salários em alta. Para quem estuda programação e IA, a medida pode abrir portas de primeiro emprego com capacitação paga pela empresa — e para as empresas, reduz o custo de formar os profissionais que elas mesmas precisam contratar.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TeleSíntese · Comissão do Senado aprova incentivo fiscal à capacitação em TIC",
+        "url": "https://telesintese.com.br/cae-aprova-incentivo-fiscal-a-capacitacao-em-tic/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "My2cents · Notícias de IA: 9 de dezembro de 2026",
+        "url": "https://www.my2cents.ai/pt-br/news/2026-12-09/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "google-nano-banana-3-edicao-objetos-imagem-2026-12-10",
+    "title": "Google lança Nano Banana 3, que edita cada objeto de uma imagem sem refazer a cena",
+    "dek": "Novo modelo do Gemini isola objetos por toque, desenho ou texto e gera arquivos vetoriais editáveis.",
+    "summary": "O Google lançou na terça-feira (8) o Nano Banana 3, nova geração do modelo de criação e edição de imagens do Gemini. Em vez de tratar a cena como um conjunto único, o modelo identifica objetos, pessoas e textos individualmente e permite selecionar um elemento por toque, desenho ou instrução escrita para movê-lo, mudar sua cor por código hexadecimal, trocar a fonte, redimensionar ou apagá-lo, sem reconstruir o restante da imagem. O modelo também separa fundo, objetos e textos em camadas, cria fundos transparentes e, na API do Gemini e no Google Flow, exporta arquivos SVG com texto editável. O Nano Banana 3 está disponível no aplicativo Gemini — inclusive gratuito, para maiores de 18 anos —, na Busca, no AI Studio, no Flow e no Antigravity. As imagens levam marca d'água digital SynthID e credenciais de conteúdo C2PA.",
+    "importance": "A edição por objeto muda o fluxo de quem cria imagens com IA: em vez de gerar a imagem inteira de novo a cada ajuste, o criador corrige só o detalhe errado. Para estudantes e pequenos criadores, o acesso gratuito no Gemini e a exportação em vetor abrem caminho para materiais de estudo, capas e posts com acabamento profissional sem software pago.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Blog do Google · Nano Banana 3 traz novas ferramentas de imagem para o Gemini",
+        "url": "https://blog.google/intl/pt-br/novidades/tecnologia/nano-banana-3-gemini-app/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "Tecnoblog · Google lança Nano Banana 3, que permite editar cada objeto de uma imagem",
+        "url": "https://tecnoblog.net/noticias/google-lanca-nano-banana-3-que-agora-permite-editar-objetos-separadamente/",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "ia-generativa-pesquisa-produtos-brasil-2026-12-10",
+    "title": "Uso de IA generativa para pesquisar produtos salta de 2% para 32% no Brasil",
+    "dek": "Levantamento da PYMNTS com a Visa ouviu 2.273 consumidores; 53% já usaram IA em alguma etapa da compra.",
+    "summary": "O uso de ferramentas de IA generativa para pesquisar produtos saltou de 2% em 2024 para 32% em 2026 no Brasil, segundo o Global Digital Shopping Index 2026, levantamento da PYMNTS Intelligence em colaboração com a Visa Acceptance Solutions. A pesquisa ouviu 2.273 consumidores e 501 estabelecimentos comerciais brasileiros em março de 2026. No mesmo estudo, 53% dos brasileiros disseram já ter usado inteligência artificial em alguma etapa da jornada de compra, acima dos 46% registrados entre consumidores norte-americanos, e 74% dos lojistas esperam que agentes de IA representem pelo menos 5% das vendas digitais em dois anos. O levantamento também aponta um gargalo: só 15% dos varejistas têm dados de produtos estruturados para leitura por agentes de IA.",
+    "importance": "A pesquisa mostra que a busca por produtos está mudando de endereço: do buscador tradicional para o chatbot. Para quem vende online ou estuda tecnologia, o recado é direto — lojas que não estruturam seus dados para serem lidas por agentes de IA podem ficar invisíveis na próxima onda do comércio digital.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Circuito Aberto · Estudo reúne estratégias para a adoção de IA no varejo",
+        "url": "https://circuitoaberto.com/noticia/1898/estudo-reune-estrategias-para-a-adocao-de-ia-no-varejo/amp",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Ecommerce Brasil · A busca do consumidor online mudou de endereço",
+        "url": "https://www.ecommercebrasil.com.br/artigos/a-busca-do-consumidor-online-mudou-de-endereco-e-a-estrategia-precisa-acompanhar",
+        "publishedAt": "2026-12-01"
+      }
+    ]
+  },
+  {
+    "id": "spotify-corta-400-empregos-era-ia-2026-12-10",
+    "title": "Spotify corta 400 empregos em reestruturação para a era da IA e mantém São Paulo como polo",
+    "dek": "Corte é de 5% da força de trabalho; outros 250 cargos podem ser afetados em 2027.",
+    "summary": "O Spotify anunciou nesta quarta-feira (9) o corte de cerca de 400 funcionários, 5% da força de trabalho, em uma reestruturação para a era da inteligência artificial generativa. Em mensagem aos funcionários, os co-CEOs Alex Norström e Gustav Söderström disseram que o setor passa pela maior mudança desde a pirataria e a migração para o celular, com faixas geradas por IA inundando os catálogos e levantando preocupações com pirataria e direitos autorais. A empresa também propôs mudanças em alguns países que podem afetar cerca de 250 cargos em 2027, vai fechar o escritório na Holanda e reduzir a engenharia na Alemanha, concentrando as equipes em seis cidades-polo — entre elas São Paulo, ao lado de Estocolmo, Londres, Nova York, Singapura e Los Angeles. O Spotify prevê registrar de 40 milhões a 45 milhões de euros em custos com rescisões no quarto trimestre.",
+    "importance": "O corte mostra o outro lado da IA no mercado de trabalho: enquanto a tecnologia cria funções novas, empresas que vivem dela reorganizam equipes inteiras. Para quem busca carreira em tecnologia, o sinal é duplo — São Paulo segue entre os polos globais da empresa, mas a disputa por vagas fica mais seletiva e exige adaptação constante.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Reuters · Spotify corta 5% dos postos de trabalho ao reestruturar operações para era da IA",
+        "url": "https://www.reuters.com/pt/entretenimento/6NNBFIXBKZLATFA3JIPVPUFBEQ-2026-12-09/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Morningstar · Spotify to Cut 5% of Workforce as Music Streaming Shifts Amid AI",
+        "url": "https://www.morningstar.com/news/dow-jones/202612095449/spotify-to-cut-5-of-workforce-as-music-streaming-shifts-amid-ai",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "ciclone-extratropical-temporais-sul-alerta-laranja-2026-12-10",
+    "title": "Ciclone extratropical põe Sul em alerta laranja, com temporais, granizo e vento de até 90 km/h",
+    "dek": "Inmet prevê até 100 mm de chuva em 24 horas no Rio Grande do Sul; rajadas podem passar de 100 km/h na Serra.",
+    "summary": "O Instituto Nacional de Meteorologia (Inmet) emitiu alerta laranja de perigo para tempestades no Paraná, em Santa Catarina e em áreas do centro e do norte do Rio Grande do Sul nesta quarta-feira (9). Um ciclone extratropical deve se formar entre a noite de quarta e quinta-feira (10), entre a Argentina e o Uruguai, intensificando temporais com chuva volumosa, granizo e rajadas de vento. A Defesa Civil gaúcha prevê acumulados de até 100 milímetros em 24 horas e ventos de até 90 km/h no Rio Grande do Sul; em Santa Catarina e no Paraná, as rajadas podem chegar a 70 km/h, e nas áreas mais elevadas da Serra Catarinense podem superar os 100 km/h. Os maiores volumes previstos incluem Santa Helena (PR), com até 97 mm, e Bandeirante (SC), com até 85 mm. Os avisos de tempestade também alcançam Mato Grosso do Sul e parte do Sudeste.",
+    "importance": "O alerta cobre os três estados do Sul ao mesmo tempo e vale também para esta quinta-feira, com precipitações concentradas no Paraná e em Santa Catarina. Quem mora nas áreas sob aviso deve acompanhar os alertas da Defesa Civil — os temporais trazem risco de destelhamentos, queda de árvores, alagamentos e estragos em plantações. Em emergência, os telefones são 199 (Defesa Civil) e 193 (Corpo de Bombeiros).",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agrolink · Ciclone pode provocar granizo e chuva intensa no Sul",
+        "url": "https://www.agrolink.com.br/noticias/ciclone-pode-provocar-granizo-e-chuva-intensa-no-sul_522089.html",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "RedePT · Inmet emite alerta laranja: ciclone ameaça provocar temporais no Sul e Sudeste do Brasil",
+        "url": "https://redept.com.br/blogosfera/inmet-emite-alerta-laranja-ciclone-ameaca-provocar-temporais-no-sul-e-sudeste-do-brasil/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Jornal Colabore · Chuvas fortes e ciclone extratropical ameaçam o Sul nesta quarta",
+        "url": "https://jornalcolabore.com.br/seguranca/09/chuvas-fortes-e-ciclone-extratropical-ameacam-o-sul-nesta-quarta/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova-nao-avanca-dudu-contrato-2026-12-10",
+    "title": "Vila Nova desiste de Dudu após conhecer valores do contrato com o Atlético-MG",
+    "dek": "Vice-presidente Hugo Jorge Bravo conversou com o atacante, que demonstrou abertura, mas o custo travou a negociação.",
+    "summary": "O Vila Nova não vai avançar na contratação do atacante Dudu, do Atlético-MG. Em entrevista à Rádio Bandeirantes, divulgada pelo No Ataque em 9 de dezembro, o vice-presidente colorado, Hugo Jorge Bravo, contou que conversou com o jogador sobre uma possível ida ao clube goiano e que Dudu, torcedor do Vila, demonstrou abertura para conversar — mas que ele próprio desistiu de levar a conversa adiante ao conhecer os valores do vínculo com o Galo. Dudu tem contrato com o Atlético-MG até dezembro de 2027 e, em 2026, somou 38 partidas, quatro gols e duas assistências. Ao explicar o planejamento do Vila para a Série A, Bravo disse que o clube vai trabalhar na faixa de R$ 3,5 milhões, com custo total da operação estimado em cerca de R$ 4,8 milhões — números do planejamento do clube, não do contrato de Dudu.",
+    "importance": "A desistência mostra o tamanho do salto que o Vila precisa dar para a Série A: recém-promovido depois de 41 anos, o clube monta o elenco com orçamento enxuto e precisa pesar cada contratação. O Tigre já confirmou quatro reforços para 2027 e se reapresenta em 21 de dezembro, com estreia no Goianão na primeira semana de janeiro, contra a Jataiense.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Brasileirão.com.br · Vila Nova não avança por Dudu: o que pesou no contrato?",
+        "url": "https://www.brasileirao.com.br/vila-nova-nao-avanca-por-dudu-o-que-pesou-no-contrato",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-adson-explica-catala-joao-paulo-sanches-2026-12-10",
+    "title": "Adson defende Catalá no Atlético-GO e traz João Paulo Sanches como executivo de futebol",
+    "dek": "Presidente cita os acessos de Mirassol e São Bernardo; novo executivo coordenará o departamento de futebol.",
+    "summary": "O presidente do Atlético-GO, Adson Batista, defendeu a escolha de Ricardo Catalá para comandar o Dragão em 2027. Em entrevista coletiva, o dirigente lembrou que Catalá levou Mirassol e São Bernardo a subir de divisão, afirmou que o nome já estava no radar do clube antes da contratação e destacou o perfil ofensivo do trabalho do treinador — além de dizer que o Atlético precisa apostar em nomes compatíveis com o próprio orçamento. Catalá substitui Roger Silva, que deixou o comando ao fim da Série B. Ao lado do treinador, o clube trouxe de volta João Paulo Sanches, ex-técnico e ex-assistente da comissão permanente, agora como executivo de futebol: ele vai coordenar o departamento e fazer a ligação entre a comissão técnica e a presidência. Sanches estava no Ceará, onde trabalhou de 2023 a 2026, e passou pelo Bahia em 2022.",
+    "importance": "Depois de perder o acesso para o Vila Nova, o Dragão reorganiza o futebol para 2027 com técnico e executivo novos. A aposta em Catalá e Sanches — ambos com histórico de acessos — mostra a estratégia do clube: subir de divisão sem estourar o orçamento, com um elenco que ainda será remontado, já que muitos jogadores devem deixar o clube.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Dragão Goiano · Atlético-GO: Adson explica o que pesou na escolha de novo técnico",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-go-adson-explica-o-que-pesou-na-escolha-de-novo-tecnico/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "goias-busca-executivo-futebol-michel-alves-2026-12-10",
+    "title": "Goiás busca substituto de Michel Alves e quer anunciar novo executivo até quinta-feira",
+    "dek": "Lucas Drubscky e Marcos Braz são ventilados; diretoria se reúne com três nomes nesta quarta-feira.",
+    "summary": "O Goiás já está no mercado para contratar um novo executivo de futebol após a saída de Michel Alves, que aceitou proposta do Vitória-BA. Nesta quarta-feira (9), a nova diretoria esmeraldina, que tomou posse em 1º de dezembro, tem reuniões com três nomes para fechar acordo, e a intenção é anunciar o novo diretor de futebol até esta quinta-feira (10). Um nome conhecido é Lucas Drubscky, ex-diretor de futebol do Ceará que também trabalhou em Guarani, Sport, Bahia e Cruzeiro — e filho de Ricardo Drubscky, ex-técnico do Goiás em 2014. Outro ventilado é Marcos Braz, que fez sucesso no Flamengo e trabalhou por último no Remo, bem-visto dentro do clube, mas cujo alto salário pode dificultar a negociação. O Goiás já tem um acerto encaminhado com o técnico Roger Silva, ex-Atlético-GO, para 2027, dependendo da rescisão de Mozart Santos.",
+    "importance": "A troca no departamento de futebol acontece no momento em que o Goiás monta o elenco para a quarta Série B consecutiva, sequência inédita na história do clube. Quem assumir vai comandar o planejamento ao lado do presidente Geraldo Neto e do vice de futebol Henrique Motta — e terá de resolver rápido a definição do técnico para a estreia no Goianão, em 6 de janeiro, contra o Anápolis.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-10T10:10:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Esporte Goiano · Goiás busca substituto de Michel Alves",
+        "url": "https://esportegoiano.com.br/goias-inicia-marca-reunioes-outros-executivos-futebol-substituir-michel-alves/",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Esmeraldino · Comentarista explica por que aprova Roger Silva no Goiás",
+        "url": "https://esmeraldino.com/comentarista-goias-roger/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
     "id": "copom-mantem-selic-1375-ultima-reuniao-2026-12-10",
     "title": "Copom encerra 2026 com Selic em 13,75%",
     "dek": "O Banco Central manteve a taxa básica pela segunda reunião seguida.",
