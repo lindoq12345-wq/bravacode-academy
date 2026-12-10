@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { publicPixConfig } from './pix-config.js';
-import { bindPixQRCode } from './apoio-pix.js';
+import { readFileSync } from 'node:fs';
+import { bindPixQRCode, normalizePixPayload, renderPixQRCode } from './apoio-pix.js';
+
+const fixture = JSON.parse(readFileSync(new URL('./tests/pix-fixture.json', import.meta.url), 'utf8'));
 
 test('publica só a chave aleatória e o nome autorizados', () => {
   const key = '12345678-1234-4321-abcd-123456789abc';
@@ -25,12 +28,32 @@ const FIXTURE_ENV = {
   BRAVACODE_PIX_PUBLIC_RECIPIENT: 'Apenas teste',
 };
 
-test('um PNG íntegro e autorizado fica disponível em data URL sem terceiros', async () => {
-  const { renderPixQRCode } = await import('./apoio-pix.js');
-  const config = publicPixConfig({ ...FIXTURE_ENV, BRAVACODE_PIX_PUBLIC_QR_PNG_BASE64: PNG_FORMAT_FIXTURE });
-  assert.equal(config.qrImage, true);
-  assert.equal(config.qrImageSrc, 'data:image/png;base64,' + PNG_FORMAT_FIXTURE);
+test('publica o Pix Copia e Cola exato quando a imagem codifica o Pix estático da chave autorizada', () => {
+  const config = publicPixConfig({ ...FIXTURE_ENV, BRAVACODE_PIX_PUBLIC_QR_PNG_BASE64: fixture.qrImageSrc.split(',')[1] });
+  assert.deepEqual(config, { ...fixture, recipient: FIXTURE_ENV.BRAVACODE_PIX_PUBLIC_RECIPIENT });
   assert.match(renderPixQRCode(config), /<img src="data:image\/png;base64,/);
+  assert.equal(normalizePixPayload(fixture.pixPayload, fixture.key), fixture.pixPayload);
+  assert.equal(normalizePixPayload(fixture.pixPayload.slice(0, -4) + '0000', fixture.key), null);
+});
+
+test('rejeita Pix com valor fixo mesmo com CRC correto', () => {
+  const base = fixture.pixPayload.slice(0, -4).replace('5303986', '530398654041.00');
+  let crc = 0xffff;
+  for (const char of Buffer.from(base)) {
+    crc ^= char << 8;
+    for (let bit = 0; bit < 8; bit++) crc = ((crc << 1) ^ (crc & 0x8000 ? 0x1021 : 0)) & 0xffff;
+  }
+  assert.equal(normalizePixPayload(base + crc.toString(16).toUpperCase().padStart(4, '0'), fixture.key), null);
+});
+
+test('não publica PNG sem QR nem QR de outra chave', () => {
+  for (const [key, png] of [
+    [FIXTURE_ENV.BRAVACODE_PIX_PUBLIC_KEY, PNG_FORMAT_FIXTURE],
+    ['00000000-0000-4000-8000-000000000001', fixture.qrImageSrc.split(',')[1]],
+  ]) {
+    assert.deepEqual(publicPixConfig({ ...FIXTURE_ENV, BRAVACODE_PIX_PUBLIC_KEY: key,
+      BRAVACODE_PIX_PUBLIC_QR_PNG_BASE64: png }), { key, recipient: FIXTURE_ENV.BRAVACODE_PIX_PUBLIC_RECIPIENT, qrImage: false });
+  }
 });
 
 test('QR inválido não é exibido e não desativa a chave manual', async () => {

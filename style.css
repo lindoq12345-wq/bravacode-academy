@@ -139,3 +139,5 @@ body{background:var(--bg);color:var(--text);letter-spacing:.005em}#python-code,#
 .python-workspace-link{display:none}
 @media(max-width:760px){.python-workspace-link{display:inline-flex;margin-bottom:1rem}}
 @media print{html,body{min-height:0!important;height:auto!important;margin:0!important}.language-notice{display:none!important}.certificate-print{min-height:0;height:166mm;max-height:166mm;width:100%;padding:10mm 12mm;margin:0;overflow-wrap:anywhere}.certificate-print h1{font-size:28pt}.certificate-recipient{font-size:22pt;margin:2mm auto 5mm}.certificate-print h2{font-size:18pt}.certificate-date{margin-top:5mm}.certificate-signature{margin-top:8mm}.certificate-disclaimer{margin-top:6mm}}
+
+.pix-copy-block{max-width:34rem;margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:8px;background:var(--raised)}.pix-copy-block details{margin-top:.65rem}.pix-copy-block summary{cursor:pointer;font-weight:650}.pix-copy-block label{display:block;margin-top:.55rem}.pix-copy-block textarea{width:100%;max-width:100%;min-width:0;resize:vertical}.pix-panel .pix-qr img{max-width:100%;height:auto;background:white;image-rendering:pixelated}

@@ -1,11 +1,9 @@
 """Testes de navegação em Chromium com servidor e armazenamento isolados."""
-import base64
 from datetime import datetime, timedelta, timezone
 import faulthandler
+import json
 import os
 import re
-import struct
-import zlib
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 import socket
@@ -111,9 +109,7 @@ class NavigationTest(unittest.TestCase):
         news_tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
         expect(news_tv.locator("iframe")).to_have_count(0)
         expect(news_tv.get_by_role("link")).to_have_count(0)
-        expect(news_tv.locator('[data-tv-name="CazéTV"]')).to_have_count(2)
-        expect(news_tv.locator('[data-tv-id="TC94Vtkif4w"][data-tv-live-event="true"]')).to_contain_text("Espanha × Senegal")
-        expect(news_tv.locator('[data-tv-id="YqlnlWuI280"][data-tv-live-event="true"]')).to_contain_text("França × Itália")
+        expect(news_tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
         # O painel minimiza e restaura sem tocar em nada.
         news_tv.get_by_role("button", name="Minimizar Brava TV").click()
         expect(news_tv).to_have_attribute("data-mini", "")
@@ -161,9 +157,7 @@ class NavigationTest(unittest.TestCase):
         expect(tv.locator("iframe")).to_have_count(0)
         self.assertEqual([], requested)
         expect(tv.get_by_role("link")).to_have_count(0)
-        expect(tv.locator('[data-tv-name="CazéTV"]')).to_have_count(2)
-        expect(tv.locator('[data-tv-id="TC94Vtkif4w"][data-tv-live-event="true"]')).to_contain_text("Espanha × Senegal")
-        expect(tv.locator('[data-tv-id="YqlnlWuI280"][data-tv-live-event="true"]')).to_contain_text("França × Itália")
+        expect(tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
         self.assertLessEqual(tv.bounding_box()["x"] + tv.bounding_box()["width"], 320)
         tv.get_by_role("button", name="Xsports", exact=False).click()
         expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("reprise oficial")
@@ -612,6 +606,21 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("#sports-standings-competition")).to_have_value("uefa-champions-league")
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),390)
 
+    def test_fifa_and_uefa_official_sources_do_not_embed_unconfirmed_video(self):
+        for path, area in (("bravatv.html", "#bravatv-fontes-oficiais"),
+                           ("radar-esporte.html#mundial", "#mundial")):
+            self.page.goto(self.url + path, wait_until="domcontentloaded")
+            section = self.page.locator(area)
+            expect(section.get_by_role("link", name=re.compile(r"FIFA\+ na DAZN"))).to_have_attribute(
+                "href", "https://www.dazn.com/pt-BR/help/articles/36059662270877-o-fifa-agora-esta-na-dazn")
+            expect(section.locator("iframe")).to_have_count(0)
+        self.page.goto(self.url + "bravatv.html", wait_until="domcontentloaded")
+        section = self.page.locator("#bravatv-fontes-oficiais")
+        expect(section.get_by_role("link", name="UEFA.tv", exact=True)).to_have_attribute("href", "https://www.uefa.tv/")
+        expect(self.page.locator('#bravatv-grade [data-handle="CazeTV"]')).to_have_count(0)
+        expect(section.get_by_role("link", name=re.compile("Champions League: onde assistir"))).to_have_attribute(
+            "href", "https://pt.uefa.com/uefachampionsleague/news/0257-0e9532e6bd9d-f0435ad3b137-1000--onde-ver-a-uefa-champions-league-parceiros-tv-e-streams-/")
+
     def test_goianao_filters_three_local_clubs_and_uses_white_text(self):
         self.page.set_viewport_size({"width": 320, "height": 850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
@@ -925,16 +934,16 @@ class NavigationTest(unittest.TestCase):
         page = self.page
         page.goto(self.url + "bravatv.html")
         expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
-        expect(page.locator(".bravatv-card")).to_have_count(14)
+        expect(page.locator(".bravatv-card")).to_have_count(13)
         # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
         # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
         expect(page.locator("#bravatv-status")).to_contain_text("Verificação ao vivo pendente: falta configurar a chave da API do YouTube.")
-        page.get_by_role("button", name="Esportes · 4").click()
-        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(4)
+        page.get_by_role("button", name="Esportes · 3").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(3)
         page.get_by_role("button", name="FAST TV · 4").click()
         expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(4)
-        page.get_by_role("button", name="Todos · 14").click()
-        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(14)
+        page.get_by_role("button", name="Todos · 13").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(13)
         expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
         # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
         page.locator("#nav-toggle").click()
@@ -1875,6 +1884,44 @@ class NavigationTest(unittest.TestCase):
                         expect(trigger).to_have_attribute("aria-expanded", "false")
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_emojis_follow_controls_across_routes_without_relabeling(self):
+        routes = (
+            "", "estudar.html", "ingles-entrevistas.html", "noticias.html",
+            "noticia-6a1303b262698613.html", "radar-esporte.html", "bravatv.html",
+            "vagas-tech.html", "verificar.html",
+        )
+        for width in (390, 1366):
+            self.page.set_viewport_size({"width": width, "height": 844})
+            for route in routes:
+                with self.subTest(route=route, width=width):
+                    response = self.page.goto(self.url + route, wait_until="domcontentloaded")
+                    self.assertTrue(response.ok)
+                    badge = self.page.locator("[data-brava-emoji]:visible").first
+                    expect(badge).to_have_attribute("aria-hidden", "true")
+                    self.assertNotIn(badge.evaluate('(el) => getComputedStyle(el,"::before").content'),
+                                     ("none", "normal"))
+                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                    if route == "bravatv.html":
+                        expect(self.page.locator("[data-expand]")).to_have_text("📻")
+                        filt = self.page.get_by_role("button", name=re.compile(r"^Esportes · [0-9]+$"))
+                        filt.click()
+                        expect(filt).to_have_attribute("aria-pressed", "true")
+
+        self.page.goto(self.url)
+        self.page.evaluate('''() => {
+          const button = document.createElement("button");
+          button.id = "test-dynamic-emoji";
+          button.textContent = "Compartilhar";
+          button.addEventListener("click", () => { button.textContent = "Copiar link"; });
+          document.body.append(button);
+        }''')
+        button = self.page.get_by_role("button", name="Compartilhar", exact=True)
+        expect(button.locator("[data-brava-emoji]")).to_have_attribute("data-brava-emoji", "📤")
+        button.click()
+        renamed = self.page.get_by_role("button", name="Copiar link", exact=True)
+        expect(renamed.locator("[data-brava-emoji]")).to_have_attribute("data-brava-emoji", "📋")
+        expect(renamed).to_have_text("Copiar link")
+
     def test_press_feedback_preserves_native_actions_and_reduced_motion(self):
         for motion in ("no-preference", "reduce"):
             with self.subTest(motion=motion):
@@ -1883,7 +1930,7 @@ class NavigationTest(unittest.TestCase):
                 self.addCleanup(context.close)
                 page = context.new_page()
                 page.goto(self.url)
-                expect(page.locator('link[href="./brava-press.css?v=1"]')).to_have_count(1)
+                expect(page.locator('link[href="./brava-press.css?v=icones1"]')).to_have_count(1)
                 trigger = page.locator("#nav-toggle")
                 box = trigger.bounding_box()
                 page.mouse.move(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
@@ -2024,26 +2071,30 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator('#primary-nav a[href="#planos"]')).to_have_count(0)
 
     def test_pix_copy_and_bank_qr_when_configured(self):
-        def chunk(kind, body):
-            return (struct.pack(">I", len(body)) + kind + body +
-                    struct.pack(">I", zlib.crc32(kind + body)))
-        sample_png = (b"\x89PNG\r\n\x1a\n" +
-                      chunk(b"IHDR", struct.pack(">IIBBBBB", 128, 128, 8, 0, 0, 0, 0)) +
-                      chunk(b"IDAT", zlib.compress((b"\x00"+b"\xff"*128)*128)) + chunk(b"IEND",b""))
-        key = "12345678-1234-4321-8123-123456789abc"
-        image = "data:image/png;base64," + base64.b64encode(sample_png).decode()
-        context = self.browser.new_context(service_workers="block")
+        fixture = json.loads((ROOT / "tests/pix-fixture.json").read_text())
+        context = self.browser.new_context(service_workers="block", viewport={"width":390,"height":844})
         self.addCleanup(context.close)
         context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.url.rstrip("/"))
         page = context.new_page()
-        page.route("**/api/pix-config", lambda route: route.fulfill(
-            json={"key":key,"recipient":"Recebedor fictício","qrImage":True,"qrImageSrc":image}))
-        page.goto(self.url + "#apoio")
-        expect(page.get_by_text("Recebedor fictício", exact=False).first).to_be_visible()
+        page.route("**/api/pix-config", lambda route: route.fulfill(json=fixture))
+        for path in ("radar-esporte.html", "bravatv.html", "estudar.html", "ingles-entrevistas.html", "vagas-tech.html", "verificar.html"):
+            page.goto(self.url + path)
+            link = page.locator('header a[href="./#apoio"]')
+            if not link.is_visible():
+                page.locator("#nav-toggle").click()
+            link.click()
+            expect(page).to_have_url(self.url + "#apoio")
+            expect(page.get_by_role("heading", name="Apoie via Pix")).to_be_visible()
+        expect(page.get_by_text(fixture["recipient"], exact=False).first).to_be_visible()
         expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário à BravaCode Academy")).to_be_visible()
+        page.get_by_role("button", name="Copiar código Pix").click()
+        expect(page.locator("#pix-payload-status")).to_contain_text("Código copiado")
+        self.assertEqual(page.evaluate("navigator.clipboard.readText()"), fixture["pixPayload"])
         page.get_by_role("button", name="Copiar chave Pix").click()
         expect(page.locator("#pix-status")).to_contain_text("Chave copiada")
-        self.assertEqual(page.evaluate("navigator.clipboard.readText()"),key)
+        self.assertEqual(page.evaluate("navigator.clipboard.readText()"), fixture["key"])
+        page.get_by_text("Mostrar código para copiar manualmente", exact=True).click()
+        expect(page.get_by_label("Código Pix Copia e Cola")).to_have_value(fixture["pixPayload"])
 
     def test_install_prompt_and_fallback(self):
         self.page.locator("#nav-toggle").click()

@@ -18,7 +18,6 @@ export const YOUTUBE_API = "https://www.googleapis.com/youtube/v3";
 // em 2026-12-09 com yt-dlp (@handle -> channel_id); o handle é a fonte da
 // verdade se um ID parecer errado.
 export const BRAVA_TV_CHANNELS = Object.freeze([
-  { id: "UCZiYbVptd3PVPf4f6eR6UaQ", handle: "CazeTV", name: "CazéTV", category: "esportes" },
   { id: "UCs-6sCz2LJm1PrWQN4ErsPw", handle: "TNTSportsBR", name: "TNT Sports Brasil", category: "esportes" },
   // ge tv: o handle canônico é @getv.
   { id: "UCgCKagVhzGnZcuP9bSMgMCg", handle: "getv", name: "ge tv", category: "esportes" },
@@ -49,8 +48,7 @@ export function parseVideoIdsParam(value) {
 }
 
 // A lista de uploads de um canal é "UU" + o ID do canal sem o prefixo "UC"
-// (conferido em 2026-12-09: UUZiYbVptd3PVPf4f6eR6UaQ resolve para
-// "Uploads from CazéTV", canal UCZiYbVptd3PVPf4f6eR6UaQ).
+// usando os 22 caracteres após o prefixo UC.
 export function uploadsPlaylistId(channelId) {
   if (typeof channelId !== "string" || !/^UC[A-Za-z0-9_-]{22}$/.test(channelId)) return null;
   return `UU${channelId.slice(2)}`;

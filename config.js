@@ -1,4 +1,4 @@
-import { normalizePixQrSrc } from "./apoio-pix.js";
+import { normalizePixPayload, normalizePixQrSrc } from "./apoio-pix.js?v=pix-menu1";
 
 // Use a URL do projeto e a chave pública publishable para o navegador.
 export const supabaseConfig = {
@@ -31,7 +31,8 @@ export function normalizePixSettings(value) {
   const key = value.key.trim(), recipient = value.recipient.trim();
   if (!key || key.length > 77 || !recipient || recipient.length > 120) return null;
   const qrImageSrc = value.qrImage === true ? normalizePixQrSrc(value.qrImageSrc) : null;
-  return qrImageSrc ? { key, recipient, qrImage: true, qrImageSrc } : { key, recipient, qrImage: value.qrImage === true };
+  const pixPayload = qrImageSrc && normalizePixPayload(value.pixPayload, key);
+  return qrImageSrc ? { key, recipient, qrImage: true, qrImageSrc, ...(pixPayload ? { pixPayload } : {}) } : { key, recipient, qrImage: value.qrImage === true };
 }
 
 export async function loadPixSettings() {

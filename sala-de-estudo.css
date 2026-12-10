@@ -1,5 +1,6 @@
 .site-header.study-header { display: flex; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
-.study-header > a:last-child { font-size: .95rem; }
+.study-header nav { display:flex; flex:0 1 auto; flex-wrap:wrap; gap:.45rem; }
+.study-header nav a { display:inline-flex; align-items:center; gap:.35rem; min-height:44px; padding:.3rem .67rem; font-size:.85rem; font-weight:720; text-decoration:none; }
 .study-page { max-width: 72rem; }
 .study-page h1 { max-width: 30ch; margin: .45rem 0 .7rem; }
 .study-page h2 { font-size: 1.35rem; margin: 0 0 .5rem; }

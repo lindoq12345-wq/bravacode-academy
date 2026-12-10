@@ -62,7 +62,7 @@ test("prefere a transmissão ao vivo e, sem ela, a próxima agendada", () => {
   assert.equal(pickLiveVideo(null), null);
 });
 
-test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 14);
+test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 13);
   const ids = new Set();
   for (const channel of BRAVA_TV_CHANNELS) {
     assert.match(channel.id, /^UC[A-Za-z0-9_-]{22}$/, channel.name);

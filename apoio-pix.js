@@ -1,4 +1,4 @@
-// O formato de imagem é validado, não o conteúdo ou o titular do QR bancário.
+// A imagem é validada antes de renderizar. O comprovante e o titular são confirmados no app do banco.
 const PNG_DATA_PREFIX = 'data:image/png;base64,';
 const MAX_BASE64_LENGTH = 32768;
 const PNG_SIGNATURE = '\x89PNG\r\n\x1a\n';
@@ -64,10 +64,46 @@ export function normalizePixQrSrc(value) {
   return pixPngDataUrl(value.slice(PNG_DATA_PREFIX.length));
 }
 
+function emvFields(input) {
+  const fields = new Map();
+  for (let offset = 0; offset < input.length;) {
+    const tag = input.slice(offset, offset + 2), size = input.slice(offset + 2, offset + 4);
+    if (!/^\d{2}$/.test(tag) || !/^\d{2}$/.test(size) || fields.has(tag)) return null;
+    const end = offset + 4 + Number(size);
+    if (end > input.length) return null;
+    fields.set(tag, input.slice(offset + 4, end));
+    offset = end;
+  }
+  return fields;
+}
+
+// Accept only an amount-free static BR Code pointing to the public EVP already configured.
+export function normalizePixPayload(payload, key) {
+  if (typeof payload !== 'string' || !/^[ -~]{40,512}$/.test(payload) ||
+      typeof key !== 'string' || !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(key) ||
+      !payload.startsWith('000201') || !/6304[0-9A-F]{4}$/.test(payload)) return null;
+  let crc = 0xffff;
+  for (const char of payload.slice(0, -4)) {
+    crc ^= char.charCodeAt(0) << 8;
+    for (let bit = 0; bit < 8; bit++) crc = ((crc << 1) ^ (crc & 0x8000 ? 0x1021 : 0)) & 0xffff;
+  }
+  if (Number.parseInt(payload.slice(-4), 16) !== crc) return null;
+  const fields = emvFields(payload);
+  if (!fields || fields.get('00') !== '01' || fields.get('53') !== '986' || fields.get('58') !== 'BR' ||
+      !fields.get('59')?.trim() || !fields.get('60')?.trim() ||
+      fields.has('54') || (fields.has('01') && fields.get('01') !== '11')) return null;
+  const accounts = [...fields].filter(([tag]) => Number(tag) >= 2 && Number(tag) <= 51);
+  if (accounts.length !== 1 || Number(accounts[0][0]) < 26) return null;
+  const account = emvFields(accounts[0][1]);
+  if (!account || account.get('00')?.toLowerCase() !== 'br.gov.bcb.pix' ||
+      account.get('01')?.toLowerCase() !== key.toLowerCase() || account.has('25')) return null;
+  return payload;
+}
+
 export function renderPixQRCode(pix) {
   const src = pix?.qrImage === true ? (pix.qrImageSrc === './pix-qr.png' ? pix.qrImageSrc : normalizePixQrSrc(pix.qrImageSrc)) : null;
   if (!src) return '';
-  return `<figure class="pix-qr"><img src="${src}" width="220" height="220" decoding="async" alt="QR Code Pix para apoio voluntário à BravaCode Academy"><figcaption>Escaneie com o aplicativo do seu banco. Confira se o recebedor e o valor são os esperados antes de confirmar. Se estiver neste mesmo celular, use a chave acima.</figcaption></figure>`;
+  return `<figure class="pix-qr"><img src="${src}" width="220" height="220" decoding="async" alt="QR Code Pix para apoio voluntário à BravaCode Academy"><figcaption>Escaneie com o aplicativo do seu banco. Confira se o recebedor e o valor são os esperados antes de confirmar. ${pix.pixPayload ? 'Se estiver neste mesmo celular, use o Pix Copia e Cola.' : 'Se estiver neste mesmo celular, use a chave Pix.'}</figcaption></figure>`;
 }
 
 export function bindPixQRCode(root) {

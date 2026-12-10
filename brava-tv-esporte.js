@@ -202,9 +202,9 @@ async function setup() {
   async function renderTransmissions() {
     let data;
     try {
-      data = await loadTransmissions();
+      data = await loadTransmissions((url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(6500) }));
     } catch {
-      report("Não foi possível carregar as transmissões agora. Feche e abra a Brava TV novamente.");
+      report("Não foi possível carregar o catálogo agora. Recarregue a página para tentar de novo.");
       return;
     }
     const lists = new Map(
@@ -558,11 +558,14 @@ async function setup() {
   async function playLiveEvent(videoId) {
     const eligible = sources.filter((button) => button.dataset.tvLiveEvent === "true");
     const selected = eligible.find((button) => button.dataset.tvId === videoId);
-    if (!selected) return;
     if (!panel.open) {
       panel.show();
       launcher.setAttribute("aria-expanded", "true");
       close.focus();
+    }
+    if (!selected) {
+      report("Não foi possível localizar este sinal no catálogo. Recarregue a página ou confira a agenda oficial.");
+      return;
     }
     const request = ++liveRequest;
     const turn = generation;
@@ -652,7 +655,9 @@ async function setup() {
     panel.show();
     close.focus();
     launcher.setAttribute("aria-expanded", "true");
-    report("Escolha vídeo ou narração. O player só carrega depois do seu toque.");
+    report(sources.length
+      ? "Escolha vídeo ou narração. O player só carrega depois do seu toque."
+      : "Não foi possível carregar o catálogo agora. Recarregue a página para tentar de novo.");
   });
   mini.addEventListener("click", () => setMini(!panel.hasAttribute("data-mini")));
   close.addEventListener("click", () => panel.close());
