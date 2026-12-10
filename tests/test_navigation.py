@@ -863,7 +863,8 @@ class NavigationTest(unittest.TestCase):
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
                 expect(nav.get_by_role("link", name="Radar Brava")).to_have_attribute("aria-current", "page")
-                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(0)
+                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(1)
+                expect(nav.get_by_role("link", name="Brava TV")).to_have_attribute("href", "./bravatv.html")
                 expect(self.page.locator("#revista-tema")).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 radio = nav.get_by_role("link", name="Rádio Brava", exact=True)
@@ -884,6 +885,26 @@ class NavigationTest(unittest.TestCase):
         self.page.locator("#revista-menu-extra summary").click()
         self.page.get_by_role("link", name="Ajuda", exact=True).click()
         expect(self.page.locator("#assistant-panel")).to_be_visible()
+
+    def test_brava_tv_page_lists_free_channels_without_api_key(self):
+        page = self.page
+        page.goto(self.url + "bravatv.html")
+        expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
+        expect(page.locator(".bravatv-card")).to_have_count(14)
+        # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
+        # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
+        expect(page.locator("#bravatv-status")).to_contain_text("Verificação ao vivo pendente: falta configurar a chave da API do YouTube.")
+        page.get_by_role("button", name="Esportes · 4").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(4)
+        page.get_by_role("button", name="FAST TV · 4").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(4)
+        page.get_by_role("button", name="Todos · 14").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(14)
+        expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
+        # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
+        page.locator("#nav-toggle").click()
+        expect(page.locator("#primary-nav").get_by_role("link", name="Brava TV")).to_have_attribute("aria-current", "page")
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_social_article_is_readable_without_javascript(self):
         context = self.browser.new_context(java_script_enabled=False)

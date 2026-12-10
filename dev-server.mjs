@@ -6,6 +6,7 @@ import { publicCertificateKey } from "./certificado-assinado.js";
 import { publicPixConfig } from "./pix-config.js";
 import articleHandler from "./api/noticia.js";
 import radioHandler from "./api/radio-radar.js";
+import youtubeLiveHandler from "./api/youtube-live.js";
 import { fetchNews, NEWS_CACHE } from "./noticias-feed.js";
 import { fetchVagas, VAGAS_CACHE_CONTROL } from "./vagas-feed.js";
 import { publicRuntimeConfig } from "./runtime-config.js";
@@ -35,8 +36,9 @@ const privateFiles = new Set(["package.json", "package-lock.json"]);
 createServer(async (request, response) => {
   response.setHeader("Cross-Origin-Opener-Policy", "same-origin");
   const path = new URL(request.url, "http://127.0.0.1").pathname;
-  response.setHeader("Cross-Origin-Embedder-Policy", ["/estudar.html", "/radar-esporte.html", "/noticias.html"].includes(path) ? "unsafe-none" : "require-corp");
+  response.setHeader("Cross-Origin-Embedder-Policy", ["/estudar.html", "/radar-esporte.html", "/noticias.html", "/bravatv.html"].includes(path) ? "unsafe-none" : "require-corp");
   if (path === "/radar-esporte.html") response.setHeader("Content-Security-Policy", "frame-src https://football-mania.com https://www.youtube-nocookie.com; connect-src 'self' https://sportscore.com");
+  if (path === "/bravatv.html") response.setHeader("Content-Security-Policy", "frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com data:; connect-src 'self'");
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   response.setHeader("Cache-Control", "no-store");
@@ -64,6 +66,10 @@ createServer(async (request, response) => {
   }
   if (path === "/api/radio-radar") {
     await radioHandler(request,response);
+    return;
+  }
+  if (path === "/api/youtube-live") {
+    await youtubeLiveHandler(request, response);
     return;
   }
   if (path === "/api/noticias") {

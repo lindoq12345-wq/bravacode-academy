@@ -124,28 +124,35 @@ export function clearLiveCache() {
   cache = { at: 0, data: null };
 }
 
+// Estilo cru do Node (writeHead/end), como api/noticia.js e api/radio-radar.js:
+// funciona tanto na Vercel quanto no dev-server local.
+function send(response, status, body, cacheControl, head = false) {
+  response.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": cacheControl,
+    "X-Content-Type-Options": "nosniff",
+  });
+  response.end(head ? undefined : JSON.stringify(body));
+}
+
 export default async function handler(request, response) {
-  response.setHeader("X-Content-Type-Options", "nosniff");
-  if (request.method !== "GET") {
-    response.setHeader("Allow", "GET");
-    response.setHeader("Cache-Control", "no-store");
-    response.status(405).end();
+  const head = request.method === "HEAD";
+  if (request.method !== "GET" && !head) {
+    response.writeHead(405, { Allow: "GET", "Cache-Control": "no-store" }).end();
     return;
   }
   const apiKey = process.env.YOUTUBE_API_KEY;
   if (!apiKey) {
-    response.setHeader("Cache-Control", "no-store");
-    response.status(503).json({
+    send(response, 503, {
       error: "youtube_api_key_missing",
       message: "Verificação ao vivo pendente: falta configurar a chave da API do YouTube (YOUTUBE_API_KEY).",
       channels: BRAVA_TV_CHANNELS.map((channel) => ({ ...channel, live: null, upcoming: false })),
-    });
+    }, "no-store", head);
     return;
   }
   const now = Date.now();
   if (cache.data && now - cache.at < LIVE_CACHE_MS) {
-    response.setHeader("Cache-Control", "public, max-age=60, s-maxage=300");
-    response.status(200).json({ ...cache.data, cached: true });
+    send(response, 200, { ...cache.data, cached: true }, "public, max-age=60, s-maxage=300", head);
     return;
   }
   const settled = await Promise.all(BRAVA_TV_CHANNELS.map(async (channel) => {
@@ -157,16 +164,14 @@ export default async function handler(request, response) {
   }));
   const failed = settled.filter((channel) => channel.error === "unavailable");
   if (failed.length === BRAVA_TV_CHANNELS.length) {
-    response.setHeader("Cache-Control", "no-store");
-    response.status(502).json({
+    send(response, 502, {
       error: "youtube_api_error",
       message: "Não foi possível falar com a API do YouTube agora. Tente atualizar a página.",
       channels: settled,
-    });
+    }, "no-store", head);
     return;
   }
   const data = { updatedAt: new Date(now).toISOString(), cached: false, channels: settled };
   cache = { at: now, data };
-  response.setHeader("Cache-Control", "public, max-age=60, s-maxage=300");
-  response.status(200).json(data);
+  send(response, 200, data, "public, max-age=60, s-maxage=300", head);
 }
