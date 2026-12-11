@@ -148,12 +148,18 @@
 
     <section class="demo-passos" aria-labelledby="demo-passos-title">
       <h2 id="demo-passos-title">Como testar no seu computador</h2>
+      <p>É simples: o chat acima responde quando a API do AtendeAI está ligada no seu computador.</p>
       <ol>
-        <li>No repositório do AtendeAI, suba a API: <code>docker compose up -d</code> e confira com <code>docker compose ps</code> se o serviço <code>atendeai-api</code> está em execução (porta 8000).</li>
-        <li>Com a API no ar, abra esta página no mesmo computador — ou rode o site localmente com <code>npm start</code> e abra <a href="http://127.0.0.1:3001/atendeai-demo.html">http://127.0.0.1:3001/atendeai-demo.html</a>.</li>
-        <li>Envie as três mensagens de teste: “Meu pedido está atrasado e ainda não chegou”, “Meu pedido atrasou e quero cancelar” e “Meu pedido veio errado”. Cada uma deve ser respondida em poucos segundos, com a categoria detectada — e o cancelamento deve aparecer como encaminhado para um atendente humano.</li>
+        <li>No repositório do AtendeAI, ligue a API com <code>docker compose up -d</code> (ela roda na porta 8000).</li>
+        <li>Abra <strong>esta mesma página</strong> no navegador desse computador e use o chat acima.</li>
+        <li>Envie as três mensagens de teste, uma de cada vez:
+          <ul>
+            <li>“Meu pedido está atrasado e ainda não chegou” — resposta automática em poucos segundos;</li>
+            <li>“Meu pedido atrasou e quero cancelar” — cancelamento é caso sensível: deve aparecer como encaminhado para um atendente humano;</li>
+            <li>“Meu pedido veio errado” — resposta automática, com a categoria detectada.</li>
+          </ul>
+        </li>
       </ol>
-      <p>Se a API estiver no ar e o navegador mesmo assim bloquear a conexão, falta liberar o CORS na API do AtendeAI: o navegador só aceita a resposta quando a API permite a origem da página.</p>
     </section>
 
     <section class="demo-apoio" aria-label="Apoie a BravaCode Academy">
