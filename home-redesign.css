@@ -125,7 +125,7 @@ body.portal-edition .academy-header {
   border: 0;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: blur(18px) saturate(1.35);
+  
   transition: min-height .3s var(--pro-ease), box-shadow .3s ease, background-color .3s ease;
 }
 body.portal-edition .academy-header.is-scrolled {
@@ -838,7 +838,7 @@ body.portal-edition .radio-radar {
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface) 88%, transparent);
   box-shadow: var(--pro-shadow);
-  backdrop-filter: blur(18px) saturate(1.35);
+  
   transition: transform .35s var(--pro-ease), box-shadow .35s ease, border-color .35s ease;
 }
 body.portal-edition .radio-radar:hover { border-color: color-mix(in srgb, var(--pro-brand) 45%, var(--line)); }
@@ -852,8 +852,8 @@ html.js-redesign body.portal-edition [data-reveal]:not(.is-revealed) {
 }
 html.js-redesign body.portal-edition [data-reveal] {
   transition:
-    opacity .45s var(--pro-ease) var(--reveal-delay, 0ms),
-    transform .45s var(--pro-ease) var(--reveal-delay, 0ms),
+    opacity .28s var(--pro-ease) var(--reveal-delay, 0ms),
+    transform .28s var(--pro-ease) var(--reveal-delay, 0ms),
     border-color .35s ease,
     box-shadow .35s ease;
 }
@@ -1050,7 +1050,7 @@ body.portal-edition .philosophy-block::before {
   width: 4px;
   background: linear-gradient(180deg, #d4af37, var(--pro-brand), var(--pro-accent));
   background-size: 100% 220%;
-  animation: pro-philosophy-line 7s ease-in-out infinite alternate;
+  
 }
 @keyframes pro-philosophy-line { to { background-position: 0 100%; } }
 body.portal-edition .philosophy-copy h2 {
@@ -1068,7 +1068,7 @@ body.portal-edition .philosophy-quote {
   border: 1px solid var(--line);
   border-radius: 24px;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
-  animation: pro-quote-float 7s ease-in-out infinite alternate;
+  
 }
 @keyframes pro-quote-float { to { transform: translateY(-7px); } }
 body.portal-edition .philosophy-mark {
