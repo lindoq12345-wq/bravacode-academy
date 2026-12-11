@@ -37,6 +37,8 @@ const revealSelector = [
   '.portal-story',
   '.renew-section',
   '.renew-card',
+  '.utility-hub',
+  '.utility-card',
   '.home-course',
   '.progress-panel',
   '.practice-workbench',
