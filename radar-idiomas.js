@@ -74,6 +74,7 @@ const rows = {
   siberia: ['Sibéria', 'Siberia', '西伯利亚', 'Сибирь'],
   'extremo-oriente': ['Extremo Oriente', 'Far East', '远东', 'Дальний Восток'],
   'meio-oeste': ['Meio-Oeste', 'Midwest', '中西部', 'Средний Запад'],
+  filosofia: ['Filosofia', 'Philosophy', '哲学', 'Философия'],
   politica: ['Política', 'Politics', '政治', 'Политика'],
   economia: ['Economia', 'Economy', '经济', 'Экономика'],
   esportes: ['Esportes', 'Sports', '体育', 'Спорт'],
