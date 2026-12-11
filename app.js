@@ -241,31 +241,73 @@ function bindCatalogControls() {
  });
  for (const panel of panels) panel.addEventListener('toggle', updateLabel);
 }
-function homeMarkup() {
+function academyHeroMarkup() {
  const nextLesson = lessons.find(lesson => !done.includes(lesson.id));
  const featured = nextLesson || lessons[0];
  const completed = lessons.filter(lesson => done.includes(lesson.id)).length;
  const progress = tr('certificateProgress').replace('{done}', completed).replace('{total}', lessons.length);
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
- return `<section class="home-intro localized-home" ${lang}>
+ return `<section class="home-intro localized-home" id="inicio" ${lang}>
   <div class="home-floats" aria-hidden="true"><span class="home-float">while</span><span class="home-float">import</span><span class="home-float">for</span><span class="home-float">AI</span><span class="home-float">def</span><span class="home-float">&lt;/&gt;</span></div>
   <div class="home-copy">
    <p class="eyebrow">ACADEMY · ENSINO GRATUITO</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
+   <p class="home-tagline">Da notícia ao próximo projeto.</p>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="#cursos">${esc(tr('exploreCourses'))}</a>
     <a class="text-button" href="#modulo-1">${esc(tr('startPython'))}</a></div>
    <div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>${modules.length}</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div>
   </div>
   <article class="study-card" aria-labelledby="featured-title">
-   <div class="study-card-head"><span>Python</span><span aria-hidden="true">&lt;/&gt;</span></div>
+   <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>
+   <div class="hero-code" aria-hidden="true"><div class="hero-code-bar"><i></i><i></i><i></i><span>primeiro-projeto.py</span></div><div class="hero-code-lines"><span class="hero-code-line" style="--line:0"><b>def</b> construir_futuro():</span><span class="hero-code-line" style="--line:1">&nbsp;&nbsp;ideia = <em>"aprender programação"</em></span><span class="hero-code-line" style="--line:2">&nbsp;&nbsp;<b>return</b> praticar(ideia) <span># todo dia</span></span></div></div>
    <h2 id="featured-title" lang="pt-BR" dir="ltr">${esc(featured.title)}</h2>
    <p lang="pt-BR" dir="ltr">${esc(featured.intro)}</p>
    <label for="python-track-progress">${esc(progress)}</label>
    <progress id="python-track-progress" value="${completed}" max="${lessons.length}"></progress>
    <a class="study-link" href="#${featured.id}">${esc(tr(nextLesson ? 'openLesson' : 'reviewFirstLesson'))}<span aria-hidden="true">→</span></a>
   </article>
- </section>
- ${learningPathwayMarkup()}
+ </section>`;
+}
+function utilityHubMarkup() {
+ return `<section class="utility-hub" lang="pt-BR" dir="ltr" aria-labelledby="utilidade-title">
+  <div class="renew-heading"><p class="eyebrow">CANIVETE SUÍÇO BRAVACODE</p><h2 id="utilidade-title">Tudo que ajuda no seu dia</h2><p>Cursos, notícias, vagas, rádio, TV e tecnologia em um só lugar — conteúdo útil, sem tragédia.</p></div>
+  <div class="utility-grid">
+   <a class="utility-card" href="./vagas-tech.html"><span class="utility-icon" aria-hidden="true">↗</span><strong>Vagas</strong><span>Oportunidades de trabalho e utilidade pública para acompanhar todo dia.</span><em>Ver vagas</em></a>
+   <a class="utility-card" href="./noticias.html"><span class="utility-icon" aria-hidden="true">◎</span><strong>Em alta</strong><span>Assuntos do momento das redes e do Brasil, com fontes e sem notícias de tragédia.</span><em>Ver o Radar</em></a>
+   <a class="utility-card" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⌁</span><strong>Tecnologia</strong><span>IA, TVs novas, celulares modernos e o que muda na sua vida digital.</span><em>Explorar tecnologia</em></a>
+   <a class="utility-card utility-card--entertainment" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">★</span><strong>Radar Entretenimento</strong><span>Marvel, DC, filmes e séries: novidades, curiosidades e atores, sem tragédia.</span><em>Ver entretenimento</em></a>
+   <a class="utility-card utility-card--auto" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⚡</span><strong>Radar Auto</strong><span>Carros elétricos, lançamentos, tecnologias e preços do mercado novo e usado.</span><em>Ver Radar Auto</em></a>
+  </div>
+ </section>`;
+}
+function philosophyMarkup() {
+ const quotes = [
+  ['Só sei que nada sei.', 'Sócrates', 'Grécia antiga · século V a.C.'],
+  ['Não importa o quão devagar você vá, desde que não pare.', 'Confúcio', 'China antiga · séculos VI–V a.C.'],
+  ['A felicidade da sua vida depende da qualidade dos seus pensamentos.', 'Marco Aurélio', 'Roma antiga · século II'],
+  ['Penso, logo existo.', 'René Descartes', 'França · século XVII'],
+  ['O céu estrelado acima de mim e a lei moral dentro de mim.', 'Immanuel Kant', 'Alemanha · século XVIII'],
+  ['Quem tem um porquê enfrenta quase qualquer como.', 'Friedrich Nietzsche', 'Alemanha · século XIX'],
+  ['A imaginação é mais importante que o conhecimento.', 'Albert Einstein', 'Alemanha/EUA · século XX'],
+ ];
+ const day = Math.floor(Date.now() / 86400000);
+ const [quote, author, era] = quotes[day % quotes.length];
+ return `<section class="philosophy-block" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
+  <div class="philosophy-copy">
+   <p class="eyebrow">FILOSOFIA · PENSAMENTO DO DIA</p>
+   <h2 id="filosofia-title">Frases dos grandes pensadores de todos os séculos</h2>
+   <p>Uma pausa para pensar antes de continuar aprendendo. Uma frase nova a cada dia.</p>
+  </div>
+  <figure class="philosophy-quote">
+   <span class="philosophy-mark" aria-hidden="true">“</span>
+   <blockquote>${esc(quote)}</blockquote>
+   <figcaption><strong>${esc(author)}</strong><span>${esc(era)}</span></figcaption>
+  </figure>
+ </section>`;
+}
+function homeRestMarkup() {
+ const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
+ return `${utilityHubMarkup()}${philosophyMarkup()}${learningPathwayMarkup()}
  <section class="home-course localized-home" ${lang}><div><h2>${esc(tr('courseTitle'))}</h2>
   <p>${esc(tr('courseDescription'))}</p></div>
   <form class="learning-search" role="search"><label for="lesson-query">${esc(tr('search'))}</label>
@@ -592,9 +634,10 @@ function render(){
   const cover = main.querySelector("#portal-front");
   if (cover) {
    for (const child of [...main.children]) if (child !== cover) child.remove();
-   main.insertAdjacentHTML('beforeend',homeMarkup());
+   cover.insertAdjacentHTML('beforebegin',academyHeroMarkup());
+   main.insertAdjacentHTML('beforeend',homeRestMarkup());
   } else {
-   main.innerHTML=frontMarkup()+homeMarkup();
+   main.innerHTML=academyHeroMarkup()+frontMarkup()+homeRestMarkup();
   }
   const edition = main.querySelector("#portal-front");
   if (!edition.dataset.enhanced) { edition.dataset.enhanced='true'; bindFront(edition); }

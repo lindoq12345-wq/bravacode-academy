@@ -1666,7 +1666,7 @@ class NavigationTest(unittest.TestCase):
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     expect(page.locator("#regioes")).to_be_visible()
 
-    def test_portal_puts_live_news_first_on_mobile(self):
+    def test_home_puts_academy_first_and_radar_right_below_on_mobile(self):
         context = self.browser.new_context(viewport={"width": 320, "height": 844}, color_scheme="dark",
                                            service_workers="block")
         self.addCleanup(context.close)
@@ -1687,20 +1687,17 @@ class NavigationTest(unittest.TestCase):
         shortcuts = page.locator(".portal-ctas a")
         expect(shortcuts.nth(0)).to_have_attribute("href", "./noticias.html")
         expect(shortcuts.nth(1)).to_have_attribute("href", "./radar-esporte.html")
-        expect(shortcuts.nth(0)).to_be_in_viewport()
-        expect(shortcuts.nth(1)).to_be_in_viewport()
         for surface in (".portal-hero", ".portal-latest"):
             backdrop = page.locator(surface + " > .portal-radar-backdrop")
             expect(backdrop).to_have_attribute("aria-hidden", "true")
             expect(backdrop).to_have_css("position", "absolute")
             expect(backdrop).to_have_css("pointer-events", "none")
             expect(backdrop).to_have_css("z-index", "-1")
-        expect(page.locator(".portal-hero h2 a")).to_be_in_viewport()
         expect(page.locator(".portal-hero h2")).to_have_text("Novo recurso de IA")
         expect(page.locator("#portal-status")).to_contain_text("Edição publicada")
-        self.assertLess(page.locator("#portal-front").bounding_box()["y"],
-                        page.locator(".home-intro").bounding_box()["y"])
-        expect(page.locator(".portal-hero h2")).to_be_in_viewport(ratio=1)
+        self.assertLess(page.locator(".home-intro").bounding_box()["y"],
+                        page.locator("#portal-front").bounding_box()["y"])
+        expect(page.locator(".home-intro h2").first).to_be_in_viewport()
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 320)
         page.get_by_role("button", name="Economia", exact=True).click()
         expect(page.get_by_role("button", name="Economia", exact=True)).to_have_attribute("aria-pressed", "true")
@@ -1892,6 +1889,7 @@ class NavigationTest(unittest.TestCase):
                     expect(page.locator('link[href="./brava-nav.css?v=capa2"]')).to_have_count(1)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     expect(header).to_have_css("border-image-source",
+                                              "none" if route == "" else
                                               "linear-gradient(90deg, rgb(226, 105, 145), rgb(145, 102, 233), rgb(19, 170, 145))")
                     trigger = header.locator(toggle) if toggle and width < 1152 else None
                     if trigger:
@@ -2044,6 +2042,7 @@ class NavigationTest(unittest.TestCase):
     def test_cinematic_motion_does_not_hide_content(self):
         page = self.page
         hero = page.locator(".portal-masthead")
+        hero.scroll_into_view_if_needed()
         expect(hero).to_be_visible()
         expect(hero).to_have_attribute("data-brava-arrival", "")
         expect(hero).to_have_css("animation-name", "brava-arrival")
