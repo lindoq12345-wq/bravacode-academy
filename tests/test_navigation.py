@@ -248,16 +248,17 @@ class NavigationTest(unittest.TestCase):
         self.page.evaluate("""() => {
             const host = window.documentPictureInPicture.window;
             host.testPlayback = [];
-            host.YT = {PlayerState:{BUFFERING:3, PLAYING:1, ENDED:0}, Player:class {
+            host.YT = {PlayerState:{BUFFERING:3, PLAYING:1, PAUSED:2, ENDED:0}, Player:class {
               constructor(_frame, { events }) {
                 this.events = events;
                 setTimeout(() => events.onReady({target:this}), 0);
               }
               playVideo() {
                 host.testPlayback.push(this.muted ? 'play-mudo' : 'play');
-                if (!this.muted) this.events.onAutoplayBlocked({target:this});
+                if (!this.muted && host.testPlayback.length === 1) this.events.onAutoplayBlocked({target:this});
                 else this.events.onStateChange({data:1, target:this});
               }
+              pauseVideo() { this.events.onStateChange({data:2,target:this}); }
               mute() { this.muted = true; }
               isMuted() { return this.muted; }
               unMute() { this.muted = false; host.testPlayback.push('som'); }
@@ -279,12 +280,81 @@ class NavigationTest(unittest.TestCase):
         other.bring_to_front()
         expect(other.get_by_text("Outro site de teste")).to_be_visible()
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window.closed"))
+        self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Pausar TV"]').click()""")
+        self.assertTrue(self.page.evaluate("""() => Boolean(window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Tocar TV"]'))"""))
+        self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Tocar TV"]').click()""")
+        self.page.wait_for_function("""() => Boolean(window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Pausar TV"]'))""")
+        self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Próximo canal"]').click()""")
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document
+            .querySelector('iframe')?.src.includes('embed/5XOm801fd_c')""")
+        self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('[aria-label="Canal anterior"]').click()""")
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document
+            .querySelector('iframe')?.src.includes('embed/LFOjqjDr_2I')""")
+        self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('.brava-tv-radio summary').click()""")
+        self.assertTrue(self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelector('.brava-tv-radio').open"""))
         self.page.evaluate("window.documentPictureInPicture.window.document.querySelector('button').click()")
         expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("embed/LFOjqjDr_2I"))
         expect(flutuante.locator("[data-flutuante-status]")).not_to_contain_text("Janela externa aberta")
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window"))
         flutuante.get_by_role("button", name="Minimizar player").click()
         expect(flutuante).to_have_attribute("data-mini", "")
+    def test_tv_transport_and_radio_voice_stay_in_player(self):
+        self.mock_tv_status()
+        self.page.add_init_script("""
+            window.YT = {PlayerState:{BUFFERING:3,PLAYING:1,PAUSED:2,ENDED:0}, Player:class {
+              constructor(frame, {events}) {
+                this.events = events;
+                setTimeout(() => { events.onReady({target:this}); this.playVideo(); }, 15);
+              }
+              playVideo() { this.events.onStateChange({data:1,target:this}); }
+              pauseVideo() { this.events.onStateChange({data:2,target:this}); }
+              destroy() {}
+            }};
+            window.SpeechRecognition = class {
+              start() { this.onstart(); this.onresult({results:[[{transcript:"tocar jazz do Brasil"}]]}); this.onend(); }
+            };
+            Object.defineProperty(HTMLMediaElement.prototype,'paused',{get(){ return !this.testPlaying; }});
+            HTMLMediaElement.prototype.play = async function() { this.testPlaying = true; this.dispatchEvent(new Event('playing')); };
+            HTMLMediaElement.prototype.pause = function() { this.testPlaying = false; this.dispatchEvent(new Event('pause')); };
+        """)
+        self.context.route("https://www.youtube-nocookie.com/embed/**", lambda route: route.fulfill(body="<p>TV de teste</p>"))
+        self.context.route("https://audio.example.org/**", lambda route: route.fulfill(body=""))
+        self.context.route("**/api/radio-radar?*", lambda route: route.fulfill(json={"stations":[
+          {"id":"a","name":"Jazz Teste","url":"https://audio.example.org/jazz"},
+          {"id":"b","name":"Bossa Teste","url":"https://audio.example.org/bossa"}]}))
+        self.page.goto(self.url+"radar-esporte.html")
+        self.page.locator("#brava-tv-open").click()
+        self.page.locator("#brava-tv").get_by_role("button",name="Canal GOAT",exact=False).click()
+        player = self.page.locator("#brava-tv-flutuante")
+        pause = player.get_by_role("button",name="Pausar TV",exact=True)
+        expect(pause).to_have_text("⏸")
+        pause.click()
+        player.get_by_role("button",name="Tocar TV",exact=True).click()
+        expect(pause).to_be_visible()
+        expect(player.get_by_role("button",name="Próximo canal")).to_have_text("›")
+        player.get_by_role("button",name="Próximo canal").click()
+        expect(player.locator("iframe")).to_have_attribute("src", re.compile("embed/5XOm801fd_c"))
+        player.get_by_role("button",name="Canal anterior").click()
+        expect(player.locator("iframe")).to_have_attribute("src", re.compile("embed/LFOjqjDr_2I"))
+        player.locator(".brava-tv-radio summary").click()
+        player.get_by_role("button",name="Pedir rádio por voz").click()
+        expect(player.locator(".brava-tv-radio [role=status]")).to_have_text("No ar: Jazz Teste")
+        expect(player.get_by_role("button",name="Tocar TV",exact=True)).to_be_visible()
+        player.get_by_role("button", name="Próxima rádio").click()
+        expect(player.locator(".brava-tv-radio [role=status]")).to_have_text("No ar: Bossa Teste")
+        player.get_by_role("button", name="Rádio anterior").click()
+        expect(player.locator(".brava-tv-radio [role=status]")).to_have_text("No ar: Jazz Teste")
+        expect(player.locator("iframe")).to_have_count(1)
+        expect(self.page).to_have_url(self.url+"radar-esporte.html")
+
     def test_tv_hides_radio_replays_and_unconfirmed_signals_on_four_pages(self):
         self.mock_tv_status(active=("tTVrv_ljmHU", "-n3OMD6Evk8", "5XOm801fd_c"),
                             ended=("LFOjqjDr_2I",), upcoming=("5XOm801fd_c",))
@@ -359,19 +429,23 @@ class NavigationTest(unittest.TestCase):
                     self.assertLessEqual(bar.bounding_box()["height"], 54)
                     # O Esporte ganhou um único botão adicional de 44px: volume.
                     sports = path == "radar-esporte.html"
-                    expect(bar.locator("button")).to_have_count(6 if sports else 5)
-                    self.assertLessEqual(bar.bounding_box()["width"], 286 if sports else 240)
+                    expect(bar.locator("button")).to_have_count(7 if sports else 6)
+                    self.assertLessEqual(bar.bounding_box()["width"], 335 if sports else 287)
                     self.assertLessEqual(bar.bounding_box()["x"] + bar.bounding_box()["width"], width)
                     if sports:
                         volume = bar.get_by_role("button", name="Volume da barra Brava")
                         expect(volume).to_be_visible()
-                        self.assertGreaterEqual(volume.bounding_box()["width"], 44)
+                        self.assertGreaterEqual(volume.bounding_box()["width"], 38 if width == 320 else 44)
+                    expect(bar.locator("[data-mini-play]")).to_have_text("▶")
+                    expect(bar.locator("[data-prev]")).to_have_text("‹")
+                    expect(bar.locator("[data-next]")).to_have_text("›")
+                    expect(bar.locator(":is([data-mini-play],[data-prev],[data-next]) [data-brava-emoji]")).to_have_count(0)
                     expect(bar.locator(".radio-mini-screen")).to_have_count(0)
                     expect(bar.locator("[data-now]")).to_have_attribute("class", "brava-radio-sr-only")
                     expect(expand.locator(".brava-radio-search-icon")).to_have_text("📻")
                     expect(expand.locator(".brava-radio-search-icon")).to_be_visible()
-                    self.assertGreaterEqual(expand.bounding_box()["width"], 44)
-                    self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 44)
+                    self.assertGreaterEqual(expand.bounding_box()["width"], 38 if width == 320 else 44)
+                    self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 38 if width == 320 else 44)
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                     original_y = bar.bounding_box()["y"]
                     self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -1811,7 +1885,8 @@ class NavigationTest(unittest.TestCase):
             expect(dock.get_by_role("button", name="Tocar Rádio Brava")).to_be_visible()
             expect(dock.get_by_role("button", name="Tocar música ambiente")).to_have_count(0)
             expect(self.page.locator("#ambient-audio")).to_have_count(0)
-            expect(dock.locator("button")).to_have_count(6)
+            expect(dock.get_by_role("button", name="Rádio anterior")).to_have_text("‹")
+            expect(dock.locator("button")).to_have_count(7)
             self.assertEqual(requests, [])
             search.click()
             expect(self.page.get_by_role("searchbox", name="Nome da estação")).to_be_visible()

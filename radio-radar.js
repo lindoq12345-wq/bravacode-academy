@@ -10,6 +10,7 @@ if (root) {
   const voice = root.querySelector("[data-voice]");
   const auto = root.querySelector("[data-auto]");
   const next = root.querySelector("[data-next]");
+  const previous = root.querySelector("[data-prev]");
   const miniPlay = root.querySelector("[data-mini-play]");
   const expand = root.querySelector("[data-expand]");
   const panel = root.querySelector("#radio-brava-options");
@@ -19,13 +20,21 @@ if (root) {
   const storageKey = "bravacode-radar-radio-auto";
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let stations = [], active = -1, filters = {}, offset = 0, canLoadMore = false;
-  let recognizer, pending, playback = 0, attempted = new Set();
+  let recognizer, voiceHost, voiceView, pending, playback = 0, attempted = new Set();
+  const views = new Set();
 
-  const say = message => { status.textContent = message; };
+  const say = message => {
+    status.textContent = message;
+    for (const view of views) view.status.textContent = message;
+  };
   function updateTransport() {
     const playing = !audio.paused || loadingStream;
     miniPlay.setAttribute("aria-label", playing ? "Pausar Rádio Brava" : "Tocar Rádio Brava");
-    miniPlay.firstElementChild.textContent = playing ? "❚❚" : "▸";
+    miniPlay.querySelector("[data-brava-own-icon]").textContent = playing ? "⏸" : "▶";
+    for (const view of views) {
+      view.play.firstElementChild.textContent = playing ? "⏸" : "▶";
+      view.play.ariaLabel = view.play.title = playing ? "Pausar Rádio Brava" : "Tocar Rádio Brava";
+    }
   }
   function setAuto(enabled) {
     auto.setAttribute("aria-pressed", String(enabled));
@@ -45,6 +54,8 @@ if (root) {
       return item;
     }));
     next.disabled = !stations.length;
+    if (previous) previous.disabled = stations.length < 2;
+    for (const view of views) updateChoices(view);
     more.hidden = !canLoadMore;
   }
   async function play(index) {
@@ -68,11 +79,12 @@ if (root) {
       if (token === playback) { loadingStream = false; updateTransport(); }
     }
   }
-  function step(failed = false) {
+  function step(failed = false, direction = 1) {
     if (!stations.length) return;
     if (!failed) attempted.clear();
     for (let shift=1;shift<=stations.length;shift++) {
-      const candidate = (active + shift) % stations.length;
+      const position = active < 0 ? (direction === 1 ? -1 : 0) : active;
+      const candidate = (position + shift * direction + stations.length) % stations.length;
       if (!attempted.has(candidate)) { void play(candidate); return; }
     }
     say("O sinal das estações não abriu. Busque outras rádios ou tente novamente.");
@@ -111,6 +123,7 @@ if (root) {
     void search(Object.fromEntries([...new FormData(form)].filter(([,value])=>value)));
   });
   next.addEventListener("click",()=>step());
+  previous?.addEventListener("click",()=>step(false,-1));
   more.addEventListener("click",()=>void search(filters,{append:true}));
   audio.addEventListener("playing",()=>{ loadingStream = false; updateTransport(); say("No ar: " + now.textContent); });
   audio.addEventListener("play",updateTransport);
@@ -131,29 +144,92 @@ if (root) {
     else void search({}, {start:true});
   });
 
+  const recognitionFor = host => host?.SpeechRecognition || host?.webkitSpeechRecognition;
+  function reflectVoice() {
+    voice.setAttribute("aria-pressed", String(!voiceView && voiceHost === window && Boolean(recognizer)));
+    for (const view of views) view.mic.setAttribute("aria-pressed", String(voiceView === view && Boolean(recognizer)));
+  }
+  function toggleVoice(host, view) {
+    if (recognizer) { recognizer.stop(); return; }
+    const Speech = recognitionFor(host);
+    if (!Speech) { say("O navegador não oferece busca por voz nesta janela."); return; }
+    const instance = new Speech();
+    recognizer = instance;
+    voiceHost = host;
+    voiceView = view;
+    instance.lang = "pt-BR";
+    const finish = () => {
+      if (recognizer !== instance) return;
+      recognizer = undefined;
+      voiceHost = voiceView = undefined;
+      reflectVoice();
+    };
+    instance.onstart = () => { reflectVoice(); say("Ouvindo…"); };
+    instance.onend = () => {
+      finish();
+      if (status.textContent === "Ouvindo…") say("Microfone desligado.");
+    };
+    instance.onerror = () => { finish(); say("Não consegui usar o microfone. Você pode pesquisar pelo teclado."); };
+    instance.onresult = event => {
+      const command = interpretRadioVoice(event.results[0][0].transcript);
+      if (command.action === "search") void search(command.filters,{start:true});
+      else if (command.action === "stop") { audio.pause(); say("Reprodução pausada."); }
+      else if (command.action === "next") step();
+      else if (command.action === "resume" && audio.getAttribute("src")) void audio.play().catch(()=>say("Use o botão de reprodução do player."));
+      else say("Tente dizer: tocar jazz do Brasil, próxima rádio ou parar.");
+    };
+    try { instance.start(); } catch { finish(); say("O microfone não abriu. Use a busca pelo teclado."); }
+  }
   if (Recognition) {
     voice.disabled = false;
-    voice.addEventListener("click",()=>{
-      if (recognizer) { recognizer.stop(); return; }
-      const instance = new Recognition();
-      recognizer = instance;
-      instance.lang = "pt-BR";
-      instance.onstart = () => { voice.setAttribute("aria-pressed","true"); say("Ouvindo…"); };
-      instance.onend = () => { recognizer = undefined; voice.setAttribute("aria-pressed","false"); };
-      instance.onerror = () => say("Não consegui usar o microfone. Você pode pesquisar pelo teclado.");
-      instance.onresult = event => {
-        const command = interpretRadioVoice(event.results[0][0].transcript);
-        if (command.action === "search") void search(command.filters,{start:true});
-        else if (command.action === "stop") { audio.pause(); say("Reprodução pausada."); }
-        else if (command.action === "next") step();
-        else if (command.action === "resume" && audio.getAttribute("src")) void audio.play().catch(()=>say("Use o botão de reprodução do player."));
-        else say("Tente dizer: tocar jazz do Brasil, próxima rádio ou parar.");
-      };
-      try { instance.start(); } catch { recognizer=undefined; say("O microfone não abriu. Use a busca pelo teclado."); }
-    });
+    voice.addEventListener("click",()=>toggleVoice(window));
   } else {
     root.querySelector("[data-voice-help]").textContent = "Este navegador não oferece busca por voz. Você pode usar o teclado e o player.";
   }
+
+  function updateChoices(view) {
+    view.select.replaceChildren(...stations.map((station,index) => {
+      const option = view.select.ownerDocument.createElement("option");
+      option.value = String(index);
+      option.textContent = station.name;
+      return option;
+    }));
+    view.select.selectedIndex = active;
+    view.select.disabled = !stations.length;
+    view.prev.disabled = view.next.disabled = stations.length < 2;
+  }
+  root.addEventListener("brava-radio:mount", ({detail}) => {
+    const {view, menu} = detail;
+    if (!menu?.isConnected || !view.host) return;
+    views.add(view);
+    view.mic.disabled = !recognitionFor(view.host);
+    view.mic.title = view.mic.disabled ? "Busca por voz indisponível neste navegador" : "Pedir rádio por voz";
+    view.mic.addEventListener("click",()=>toggleVoice(view.host,view));
+    view.play.addEventListener("click",toggleRadio);
+    view.prev.addEventListener("click",()=>step(false,-1));
+    view.next.addEventListener("click",()=>step());
+    view.form.addEventListener("submit",event=>{
+      event.preventDefault();
+      const name = view.input.value.trim();
+      if (name) void search({name},{start:true});
+    });
+    view.select.addEventListener("change",()=>{
+      attempted.clear();
+      void play(Number(view.select.value));
+    });
+    menu.addEventListener("toggle",()=>{
+      if (menu.open && !stations.length && !pending) void search({});
+      if (!menu.open && voiceView === view) recognizer?.abort();
+    });
+    view.status.textContent = status.textContent;
+    updateChoices(view);
+    updateTransport();
+    reflectVoice();
+    detail.dispose = () => {
+      views.delete(view);
+      if (voiceView === view) recognizer?.abort();
+    };
+  });
 
   async function loadCountries() {
     try {
@@ -201,7 +277,7 @@ if (root) {
     if (event.target.closest?.('a[href="#radio-brava"]')) showOptions(true);
   });
   miniPlay.disabled = false;
-  miniPlay.addEventListener("click",()=>{
+  function toggleRadio() {
     if (!audio.paused || loadingStream) { audio.pause(); loadingStream=false; updateTransport(); return; }
     if (audio.getAttribute("src") && !audio.error) {
       void audio.play().catch(()=>say("Use o controle de reprodução nas opções da rádio."));
@@ -211,7 +287,8 @@ if (root) {
     } else if (!pending) {
       void search({}, {start:true});
     }
-  });
+  }
+  miniPlay.addEventListener("click",toggleRadio);
   function onHash() { if (window.location.hash === "#radio-brava") { showOptions(true); } }
   window.addEventListener("hashchange",onHash);
   window.addEventListener("pagehide",()=>{ recognizer?.abort(); pending?.abort(); audio.pause(); });

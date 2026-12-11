@@ -41,7 +41,7 @@ window.addEventListener('pagehide', clearPress);
 // translation keys and click handlers. Continue to use a control's existing icon
 // where it already has one (particularly the compact live TV and radio controls).
 const emojiControl = control + ', .brava-nav a[href], .revista-pracas a[href], a[data-portal-category], a.revista-chip, [role="tab"]';
-const ownIcon = 'svg,img,.menu-glyph,.profile-avatar,.theme-icon,.material-icons';
+const ownIcon = '[data-brava-own-icon],svg,img,.menu-glyph,.profile-avatar,.theme-icon,.material-icons';
 const emojiOnly = /^(?:[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\s▶⏸⏵⏩⏭♪➜→←×✕✖□▣−+…↗•]+)$/u;
 const emojiStart = /^[\p{Extended_Pictographic}\p{Regional_Indicator}]/u;
 const semanticIcons = [
