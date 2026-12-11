@@ -292,7 +292,7 @@ function philosophyMarkup() {
  ];
  const day = Math.floor(Date.now() / 86400000);
  const [quote, author, era] = quotes[day % quotes.length];
- return `<section class="philosophy-block" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
+ return `<section class="philosophy-block" id="filosofia" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
   <div class="philosophy-copy">
    <p class="eyebrow">FILOSOFIA · PENSAMENTO DO DIA</p>
    <h2 id="filosofia-title">Frases dos grandes pensadores de todos os séculos</h2>
