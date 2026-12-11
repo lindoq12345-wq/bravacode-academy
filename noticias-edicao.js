@@ -182,7 +182,7 @@ export const editorialItems = [
   {
     "id": "filosofia-frase-do-dia-em-tudo-dai-gracas-2026-12-11",
     "title": "Filosofia · Frase do dia: “Em tudo dai graças”",
-    "dek": "Pensamento de gratidão registrado em 1 Tessalonicenses 5:18, texto do século I.",
+    "dek": "Pensamento de gratidão de 1 Tessalonicenses 5:18, carta do século I atribuída a Paulo.",
     "summary": "A frase do dia é “Em tudo dai graças”, de 1 Tessalonicenses 5:18, carta do Novo Testamento escrita no século I e atribuída ao apóstolo Paulo. Na tradução Almeida Revista e Atualizada, o versículo completo diz: “Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco”. O trecho faz parte de uma sequência de orientações curtas à comunidade de Tessalônica, que inclui viver contente e orar sem cessar. Outras traduções vertem a mesma ideia como dar graças em todas as circunstâncias, ou seja, gratidão como postura diante da vida, e não apenas quando tudo vai bem.",
     "importance": "Numa rotina de notícias rápidas e reclamações constantes, a frase propõe o movimento contrário: reconhecer o que já se tem antes de pedir mais. É um pensamento de quase dois mil anos que continua atual para quem trabalha, estuda e cuida da família. A BravaCode publica a frase com fonte e contexto, para o leitor conferir o texto original e tirar a própria conclusão.",
     "category": "politica",
