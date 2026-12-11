@@ -41,7 +41,7 @@ let request = null;
 
 export function frontMarkup() {
   return `<section class="portal-front" id="portal-front" lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
-    <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
+    <div class="portal-edition"><p><span aria-hidden="true"></span> LINDOQ NO RADAR</p><time id="portal-edition-date"></time></div>
     <div class="portal-masthead">
       <div class="home-floats" aria-hidden="true"><span class="home-float">&lt;/&gt;</span><span class="home-float">print()</span><span class="home-float">{ }</span><span class="home-float">def</span><span class="home-float">=&gt;</span><span class="home-float">AI</span></div>
       <div><h1 id="portal-title">Notícias do Brasil e do mundo</h1><p>Notícias com fontes e cobertura regional. No Radar do Esporte, confira placares, agenda de jogos e tabelas.</p></div>
@@ -56,7 +56,7 @@ export function frontMarkup() {
         <div class="portal-hero"><div class="portal-illustration radar-display portal-radar-backdrop" aria-hidden="true"><div class="radar-dial"></div></div><div class="portal-hero-copy"><span class="portal-placeholder"></span><span class="portal-placeholder"></span></div></div>
       </div>
     </div>
-    <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição da BravaCode…</p>
+    <p id="portal-status" class="portal-status" role="status" aria-live="polite">Carregando a edição do Lindoq no Radar…</p>
     <button type="button" id="portal-retry" class="portal-archive" hidden>Atualizar manchetes</button>
     <p class="portal-status"><a href="#cursos">Ver catálogo de cursos</a></p>
   </section>`;
@@ -279,7 +279,7 @@ export function bindFront(root) {
     if (!quiet) {
       retry.hidden = true;
       content.setAttribute('aria-busy','true');
-      if (!feed) status.textContent = 'Carregando a edição da BravaCode…';
+      if (!feed) status.textContent = 'Carregando a edição do Lindoq no Radar…';
     }
     try {
       const refreshed = await fetchFront(force);

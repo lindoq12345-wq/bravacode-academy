@@ -20,10 +20,10 @@ function hasAny(question, terms) {
 
 export function answerAssistantQuestion(value) {
   const question = normalizeQuestion(value);
-  if (!question) return "Escreva uma dúvida sobre cursos, estudos ou recursos da BravaCode.";
+  if (!question) return "Escreva uma dúvida sobre cursos, estudos ou recursos do Lindoq no Radar.";
 
   if (hasAny(question, ["certificado", "comprovante", "diploma"])) {
-    return "O comprovante de conclusão é gratuito e local. A BravaCode oferece cursos livres: ele não tem validação pública e não equivale a diploma reconhecido pelo MEC.";
+    return "O comprovante de conclusão é gratuito e local. O Lindoq no Radar oferece cursos livres: ele não tem validação pública e não equivale a diploma reconhecido pelo MEC.";
   }
 
   if (hasAny(question, ["pix", "apoio", "contribuir", "doar", "preco", "pagar", "pagamento", "gratuito", "gratuita", "gratuitos", "gratuitas", "gratis"])) {
@@ -39,7 +39,7 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["n8n", "automacao", "oficina"])) {
-    return "A BravaCode tem oficinas de automação com IA e n8n. Abra a seção Cursos e procure pelas oficinas para ver as atividades e os materiais disponíveis.";
+    return "O Lindoq no Radar tem oficinas de automação com IA e n8n. Abra a seção Cursos e procure pelas oficinas para ver as atividades e os materiais disponíveis.";
   }
 
   if (hasAny(question, ["arquitetura", "sistema"])) {

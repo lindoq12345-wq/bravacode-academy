@@ -78,7 +78,7 @@ export function fetchNews({ items = editorialItems, now = Date.now() } = {}) {
     .sort((a, b) => Number(b.breaking) - Number(a.breaking) || Number(b.featured) - Number(a.featured) || b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 100);
   return {
-    items: current, sources: [{ name: 'Redação BravaCode', ok: true }],
+    items: current, sources: [{ name: 'Redação Lindoq no Radar', ok: true }],
     checkedAt: current.reduce((latest, item) => !latest || item.publishedAt > latest ? item.publishedAt : latest, null),
   };
 }
@@ -92,7 +92,7 @@ export function fetchArchive({ items = editorialItems, now = Date.now(), before 
   const page = records.slice(start, start + 30);
   return {
     items: page, checkedAt: records[0]?.publishedAt ?? null,
-    sources: [{ name: 'Redação BravaCode', ok: true }],
+    sources: [{ name: 'Redação Lindoq no Radar', ok: true }],
     nextBefore: start + page.length < records.length ? page.at(-1).id : null,
   };
 }

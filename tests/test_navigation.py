@@ -395,7 +395,7 @@ class NavigationTest(unittest.TestCase):
                     self.page.goto(self.url)
                     if role == "navigation" and width == 320:
                         self.page.locator("#nav-toggle").click()
-                    link = self.page.locator("#primary-nav").get_by_role("link", name="Rádio Brava", exact=True) if role == "navigation" else self.page.get_by_role(role).get_by_role("link", name="Rádio Brava", exact=True)
+                    link = self.page.locator("#primary-nav").get_by_role("link", name="Rádio do Lindoq", exact=True) if role == "navigation" else self.page.get_by_role(role).get_by_role("link", name="Rádio do Lindoq", exact=True)
                     expect(link).to_have_attribute("href", "./noticias.html#radio-brava")
                     link.press("Enter")
                     expect(self.page).to_have_url(self.url + "noticias.html#radio-brava")
@@ -564,7 +564,7 @@ class NavigationTest(unittest.TestCase):
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
-                for label, url in (("Abrir Rádio Brava", "#radio-brava"),
+                for label, url in (("Abrir Rádio do Lindoq", "#radio-brava"),
                                    ("Abrir canal do WhatsApp", "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41")):
                     expect(self.page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", url)
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
@@ -1002,12 +1002,12 @@ class NavigationTest(unittest.TestCase):
                 for target_path in ("./#cursos", "./#progresso", "./#apoio",
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
-                expect(nav.get_by_role("link", name="Radar Brava")).to_have_attribute("aria-current", "page")
-                expect(nav.get_by_role("link", name="Brava TV")).to_have_count(1)
-                expect(nav.get_by_role("link", name="Brava TV")).to_have_attribute("href", "./bravatv.html")
+                expect(nav.get_by_role("link", name="Radar", exact=True)).to_have_attribute("aria-current", "page")
+                expect(nav.get_by_role("link", name="TV do Lindoq")).to_have_count(1)
+                expect(nav.get_by_role("link", name="TV do Lindoq")).to_have_attribute("href", "./bravatv.html")
                 expect(self.page.locator("#revista-tema")).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                radio = nav.get_by_role("link", name="Rádio Brava", exact=True)
+                radio = nav.get_by_role("link", name="Rádio do Lindoq", exact=True)
                 expect(radio).to_have_attribute("href", "#radio-brava")
                 radio.click()
                 expect(self.page.locator("#radio-brava").get_by_role("button", name="Buscar rádios")).to_be_visible()
@@ -1026,7 +1026,7 @@ class NavigationTest(unittest.TestCase):
     def test_brava_tv_page_lists_free_channels_without_api_key(self):
         page = self.page
         page.goto(self.url + "bravatv.html")
-        expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
+        expect(page.get_by_role("heading", level=1, name="TV do Lindoq — Canais ao vivo grátis")).to_be_visible()
         expect(page.locator(".bravatv-card")).to_have_count(13)
         # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
         # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
@@ -1040,7 +1040,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
         # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
         page.locator("#nav-toggle").click()
-        expect(page.locator("#primary-nav").get_by_role("link", name="Brava TV")).to_have_attribute("aria-current", "page")
+        expect(page.locator("#primary-nav").get_by_role("link", name="TV do Lindoq")).to_have_attribute("aria-current", "page")
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_brava_tv_hero_opens_floating_window_inside_bar(self):
@@ -1074,7 +1074,7 @@ class NavigationTest(unittest.TestCase):
         page = self.page
         page.clock.install(time=datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc))
         page.goto(self.url + "bravatv.html")
-        expect(page.get_by_role("heading", level=1, name="BravaTV — Canais ao vivo grátis")).to_be_visible()
+        expect(page.get_by_role("heading", level=1, name="TV do Lindoq — Canais ao vivo grátis")).to_be_visible()
         expect(page.locator("#bravatv-esportes")).to_be_visible()
         expect(page.locator("#esportes-destaque")).not_to_have_attribute("hidden", "")
         # Nada na BravaTV aponta para o YouTube.
@@ -1215,7 +1215,7 @@ class NavigationTest(unittest.TestCase):
         page.goto(self.url + "noticias.html")
         nav = page.get_by_role("navigation", name="Menu principal")
         expect(nav.get_by_role("link", name="Cursos")).to_be_visible()
-        expect(nav.get_by_role("link", name="Rádio Brava")).to_be_visible()
+        expect(nav.get_by_role("link", name="Rádio do Lindoq")).to_be_visible()
 
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
@@ -1676,7 +1676,7 @@ class NavigationTest(unittest.TestCase):
         second = {"name": "Instituto de pesquisa", "url": "https://example.net/verificacao", "publishedAt": "2026-12-03"}
         sample = {
             "checkedAt": "2026-12-03T12:00:00Z",
-            "sources": [{"name": "Redação BravaCode", "ok": True}],
+            "sources": [{"name": "Redação Lindoq no Radar", "ok": True}],
             "items": [{"id": "123456789012abcd", "title": "Novo recurso de IA", "summary": "Foi divulgado um projeto.",
                        "importance": "O recurso ajuda a discutir os próximos passos.", "region": "mundo",
                        "sources": [primary, second], "source": primary["name"], "category": "ia",
@@ -1686,7 +1686,7 @@ class NavigationTest(unittest.TestCase):
         page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
         page.goto(self.url)
         page.get_by_role("link", name="Ver todas as notícias").click()
-        expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
         page.locator("#revista-filtro").select_option("economia")
         expect(page.locator("#revista-status")).to_contain_text("Nenhuma notícia")
         page.locator("#revista-filtro").select_option("ia")
@@ -1703,7 +1703,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name=primary["name"], exact=True)).to_have_attribute("href", primary["url"])
         expect(page.get_by_role("link", name=second["name"])).to_have_attribute("href", second["url"])
         page.go_back()
-        expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
         page.locator("#nav-toggle").click()
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
@@ -1758,7 +1758,7 @@ class NavigationTest(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     hero = page.locator(".revista-hero")
                     radar = hero.locator(":scope > .revista-hero-radar")
-                    expect(hero.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
+                    expect(hero.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
                     expect(radar).to_be_visible()
                     expect(radar).to_have_attribute("aria-hidden", "true")
                     expect(hero.locator(".radar-dial")).to_have_count(1)
@@ -1774,7 +1774,7 @@ class NavigationTest(unittest.TestCase):
         self.addCleanup(context.close)
         page = context.new_page()
         fake = {"checkedAt": "2026-12-03T12:00:00Z",
-                "sources": [{"name": "Redação BravaCode", "ok": True}],
+                "sources": [{"name": "Redação Lindoq no Radar", "ok": True}],
                 "items": [
                     {"id": "123456789012abcd", "title": "Novo recurso de IA",
                      "source": "Fonte de teste", "category": "ia", "lang": "pt-BR",
@@ -2211,7 +2211,7 @@ class NavigationTest(unittest.TestCase):
             expect(page).to_have_url(self.url + "#apoio")
             expect(page.get_by_role("heading", name="Apoie via Pix")).to_be_visible()
         expect(page.get_by_text(fixture["recipient"], exact=False).first).to_be_visible()
-        expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário à BravaCode Academy")).to_be_visible()
+        expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário ao Lindoq no Radar")).to_be_visible()
         page.get_by_role("button", name="Copiar código Pix").click()
         expect(page.locator("#pix-payload-status")).to_contain_text("Código copiado")
         self.assertEqual(page.evaluate("navigator.clipboard.readText()"), fixture["pixPayload"])

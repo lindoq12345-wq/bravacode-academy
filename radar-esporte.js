@@ -191,7 +191,7 @@ async function checkEditor(user) {
     currentEditor = user;
     byId("editor-login").hidden = true;
     byId("editor-workspace").hidden = false;
-    byId("editor-welcome").textContent = `Sessão editorial ativa: ${user.email || "conta BravaCode"}`;
+    byId("editor-welcome").textContent = `Sessão editorial ativa: ${user.email || "conta Lindoq no Radar"}`;
     showEditorMessage("");
     renderEditorMatchOptions();
   } catch (error) {

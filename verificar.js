@@ -19,7 +19,7 @@ async function renderCertificate() {
   for (const field of ['recipient', 'course', 'issuedAt', 'id']) $('certificado-' + field).textContent = '';
   const hash = location.hash.slice(1);
   if (!hash) {
-    status.textContent = 'Abra o link completo de verificação enviado pela equipe da BravaCode Academy.';
+    status.textContent = 'Abra o link completo de verificação enviado pela equipe do Lindoq no Radar.';
     return;
   }
   const token = hash.startsWith('certificado=') ? hash.slice('certificado='.length) : '';
@@ -36,7 +36,7 @@ async function renderCertificate() {
     if (check !== checkNumber) return;
     if (result.status !== 'valid') {
       status.textContent = result.status === 'invalid'
-        ? 'Assinatura não confirmada. O link pode ter sido alterado ou não ter sido emitido pela BravaCode Academy.'
+        ? 'Assinatura não confirmada. O link pode ter sido alterado ou não ter sido emitido pelo Lindoq no Radar.'
         : unavailable;
       return;
     }
@@ -46,7 +46,7 @@ async function renderCertificate() {
     $('certificado-course').textContent = record.course;
     $('certificado-issuedAt').textContent = `${day}/${month}/${year}`;
     $('certificado-id').textContent = record.id;
-    status.textContent = 'Assinatura válida. Certificado emitido pela BravaCode Academy.';
+    status.textContent = 'Assinatura válida. Certificado emitido pelo Lindoq no Radar.';
     details.hidden = false;
   } catch {
     if (check === checkNumber) status.textContent = unavailable;
