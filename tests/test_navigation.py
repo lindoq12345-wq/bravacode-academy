@@ -2042,6 +2042,7 @@ class NavigationTest(unittest.TestCase):
     def test_cinematic_motion_does_not_hide_content(self):
         page = self.page
         hero = page.locator(".portal-masthead")
+        hero.scroll_into_view_if_needed()
         expect(hero).to_be_visible()
         expect(hero).to_have_attribute("data-brava-arrival", "")
         expect(hero).to_have_css("animation-name", "brava-arrival")
