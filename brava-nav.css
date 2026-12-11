@@ -205,3 +205,5 @@
     grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
   }
 }
+/* Âncora da Filosofia não fica escondida sob o cabeçalho fixo. */
+.philosophy-block { scroll-margin-block-start:5rem; }
