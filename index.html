@@ -53,8 +53,12 @@
   <noscript><style>
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
+    @media(max-width:72rem){
+      body.portal-edition .academy-header{position:static!important}
+      body.portal-edition .academy-header .nav-panel{position:static;grid-column:1/-1;grid-row:2;overflow:visible}
+    }
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=pro1").catch(()=>{}));</script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=pro2").catch(()=>{}));</script>
   <script type="module" src="app.js?v=pro1"></script>
   <script type="module" src="./home-redesign.js?v=pro1"></script>
 </head>
