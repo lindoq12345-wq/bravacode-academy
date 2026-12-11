@@ -2,11 +2,13 @@ import { bindNavigation } from "./navigation.js?v=radar-nav1";
 import { bindTheme } from "./theme.js?v=2";
 import {
   formatDateShort,
+  isConfirmedTvLive,
+  isTvCandidate,
   loadTransmissions,
   pickFeatured,
   statusFor,
   thumbnailUrl,
-} from "./bravatv-esportes.js?v=1";
+} from "./bravatv-esportes.js?v=aovivo1";
 
 bindNavigation(document, window);
 
@@ -90,13 +92,12 @@ function liveSources(category) {
     detail: detail || info.title || name, embeddable: true,
   });
   const channels = (lastData?.channels || [])
-    .filter((item) => item.category === category && item.live === true
-      && item.embeddable === true && VIDEO_ID.test(item.videoId || ""))
+    .filter((item) => item.category === category && isConfirmedTvLive(item))
     .map((item) => source(item.name, item));
   if (category === "esportes") {
     for (const item of agendaVideos) {
       const status = agendaStates.get(item.videoId);
-      if (status?.live === true && status.embeddable === true) channels.push(source(item.name, status, item.detail));
+      if (isConfirmedTvLive(status)) channels.push(source(item.name, status, item.detail));
     }
   }
   return channels;
@@ -106,9 +107,10 @@ function playAgendaVideo(item) {
   const direct = agendaStates.get(item.videoId);
   const info = typeof direct?.live === "boolean"
     ? direct : lastData?.channels?.find((entry) => entry.videoId === item.videoId);
+  if (!isConfirmedTvLive(info)) return;
   requestTvPlay({
     videoId: item.videoId, name: item.name, detail: item.detail,
-    liveEvent: item.liveOnly === true, liveOnly: info?.live === true, embeddable: info?.embeddable,
+    liveOnly: true, embeddable: true,
     category: "esportes",
   });
 }
@@ -130,14 +132,6 @@ function requestTvPlay(detail) {
     ? liveSources(detail.category).filter((item) => item.videoId !== detail.videoId)
     : [];
   window.dispatchEvent(new CustomEvent("brava-tv:play", { detail: { ...detail, fallbacks } }));
-}
-
-function requestTvRadio(detail) {
-  if (!document.querySelector("#radio-brava")) {
-    setStatus("A barra Brava TV não carregou nesta página. Recarregue e tente de novo.", "warn");
-    return;
-  }
-  window.dispatchEvent(new CustomEvent("brava-tv:radio", { detail }));
 }
 
 function applyFilter() {
@@ -166,9 +160,7 @@ for (const button of filterButtons) {
 // do painel Brava TV da barra flutuante.
 const esportesDestaque = document.getElementById("esportes-destaque");
 const esportesLista = document.getElementById("esportes-lista");
-const esportesRadios = document.getElementById("esportes-radios-go");
 const esportesAviso = document.getElementById("esportes-aviso");
-let heroFeaturedId = null;
 
 function badgeElement(status, videoId) {
   const badge = document.createElement("span");
@@ -204,7 +196,8 @@ function buildDestaque(item) {
   const link = document.createElement("button");
   link.type = "button";
   link.className = "esportes-cta";
-  link.textContent = "▶ Assistir";
+  link.textContent = "Aguardando sinal";
+  link.disabled = true;
   link.addEventListener("click", () => playAgendaVideo(item));
   linkWrap.append(link);
   info.append(label, badgeElement(statusFor(item), item.videoId), title, meta, linkWrap);
@@ -234,30 +227,10 @@ function buildVideoCard(item) {
   const link = document.createElement("button");
   link.type = "button";
   link.className = "esportes-card-action";
-  link.textContent = "▶ Assistir";
+  link.textContent = "Aguardando sinal";
+  link.disabled = true;
   link.addEventListener("click", () => playAgendaVideo(item));
   card.append(thumb, body, link);
-  return card;
-}
-
-function buildRadioCard(item) {
-  const card = document.createElement("div");
-  card.className = "esportes-radio";
-  const name = document.createElement("strong");
-  name.textContent = item.name;
-  const detail = document.createElement("span");
-  detail.textContent = item.detail;
-  const badge = badgeElement({ key: "radio", badge: "Áudio ao vivo" });
-  // As rádios também tocam dentro da barra: o botão pede à barra para
-  // tocar a estação (o painel abre mostrando o áudio).
-  const listen = document.createElement("button");
-  listen.type = "button";
-  listen.className = "esportes-cta";
-  listen.textContent = "▶ Ouvir na barra";
-  listen.addEventListener("click", () => requestTvRadio({
-    streamUrl: item.streamUrl, name: item.name, detail: item.detail,
-  }));
-  card.append(badge, name, detail, listen);
   return card;
 }
 
@@ -268,23 +241,25 @@ function updateHeroLive() {
     badge.dataset.tone = badge.dataset.defaultTone;
     badge.textContent = badge.dataset.defaultBadge;
   }
-  const cta = esportesDestaque.querySelector(".esportes-cta");
-  if (cta) cta.textContent = "▶ Assistir";
   const byVideo = new Map((lastData?.channels || []).filter((c) => c.videoId).map((c) => [c.videoId, c]));
   for (const [id, info] of agendaStates) if (typeof info.live === "boolean") byVideo.set(id, info);
   for (const badge of document.querySelectorAll(".esportes-badge[data-video-id]")) {
     const info = byVideo.get(badge.dataset.videoId);
-    if (!info) continue;
-    if (info.live && info.embeddable !== false) {
+    const card = badge.closest("article");
+    const button = card?.querySelector("button");
+    const live = isConfirmedTvLive(info);
+    if (button) {
+      button.disabled = !live;
+      button.textContent = live ? "▶ Assistir ao vivo" : "Aguardando sinal";
+    }
+    if (card && !live) card.hidden = info?.ended === true || badge.dataset.defaultTone === "aired";
+    if (card && live) card.hidden = false;
+    const label = card?.querySelector(".esportes-destaque-label");
+    if (label) label.textContent = live ? "AGORA AO VIVO" : "PRÓXIMO JOGO";
+    if (live) {
       badge.dataset.tone = "live";
-      badge.textContent = info.viewers > 0
-        ? `AO VIVO · ${viewersFormat.format(info.viewers)} assistindo`
-        : "AO VIVO";
-      if (badge.dataset.videoId === heroFeaturedId && cta) cta.textContent = "▶ Assistir ao vivo";
-    } else if (info.ended && badge.dataset.defaultTone === "upcoming") {
-      badge.dataset.tone = "aired";
-      badge.textContent = "Transmissão encerrada";
-    } else if (info.upcoming) {
+      badge.textContent = info.viewers > 0 ? `AO VIVO · ${viewersFormat.format(info.viewers)} assistindo` : "AO VIVO";
+    } else if (info?.upcoming) {
       badge.dataset.tone = "upcoming";
       const when = info.scheduledStartTime ? timeFormat.format(new Date(info.scheduledStartTime)) : "";
       badge.textContent = when ? `Em breve · ${when}` : "Em breve";
@@ -302,17 +277,14 @@ async function renderHero() {
     return;
   }
   const groups = new Map(data.groups.map((group) => [group.id, group.items]));
-  const videos = groups.get("transmissoes") || [];
+  const videos = (groups.get("transmissoes") || []).filter(isTvCandidate);
   agendaVideos = videos;
   const featuredItem = pickFeatured(videos);
-  heroFeaturedId = featuredItem?.videoId || null;
   if (featuredItem) {
     esportesDestaque.hidden = false;
     esportesDestaque.replaceChildren(buildDestaque(featuredItem));
   }
   esportesLista.replaceChildren(...videos.filter((item) => item !== featuredItem).map(buildVideoCard));
-  const radios = (groups.get("radios-go") || []).filter((item) => item.type === "audio");
-  esportesRadios.replaceChildren(...radios.map(buildRadioCard));
   updateHeroLive();
   void refreshAgenda();
 }
@@ -320,6 +292,7 @@ async function renderHero() {
 function showCard(card, info) {
   card.element.dataset.state = info.live === null ? "pending" : info.live ? "live" : info.upcoming ? "upcoming" : "offline";
   card.badge.hidden = info.live !== true;
+  card.play.disabled = !isConfirmedTvLive(info);
   if (info.live === true) {
     const viewers = typeof info.viewers === "number" && info.viewers > 0
       ? ` · ${viewersFormat.format(info.viewers)} assistindo`
@@ -354,7 +327,7 @@ function showCard(card, info) {
 let featuredInfo = null;
 
 function showFeatured(card, info) {
-  if (!info || !info.live || !VIDEO_ID.test(info.videoId || "")) return false;
+  if (!isConfirmedTvLive(info)) return false;
   if (featuredVideoId === info.videoId) return true;
   featuredVideoId = info.videoId;
   featuredInfo = {
@@ -446,10 +419,7 @@ async function refresh(manual = false) {
   const liveCards = cards.filter((card) => card.element.dataset.state === "live");
   const otherCards = cards.filter((card) => card.element.dataset.state !== "live");
   for (const card of [...liveCards, ...otherCards]) grid.append(card.element);
-  // Vitrine: prefere um ao vivo incorporável; sem ele, o primeiro ao vivo
-  // (o botão dele mostra a mensagem de não incorporável na janela).
-  const featuredPick = liveChannels.find(({ info }) => info.embeddable && VIDEO_ID.test(info.videoId || ""))
-    || liveChannels[0];
+  const featuredPick = liveChannels.find(({ info }) => isConfirmedTvLive(info));
   if (featuredPick) showFeatured(featuredPick.card, featuredPick.info);
   else hideFeatured();
   updateHeroLive();
@@ -466,7 +436,7 @@ async function refresh(manual = false) {
 for (const card of cards) {
   card.play.addEventListener("click", () => {
     const info = lastData?.channels?.find((channel) => channel.id === card.id);
-    if (info?.live && VIDEO_ID.test(info.videoId || "")) {
+    if (isConfirmedTvLive(info)) {
       // Ao vivo: abre a janela flutuante da barra. Sem incorporação, a
       // janela mostra a mensagem em vez de qualquer link externo.
       requestTvPlay({

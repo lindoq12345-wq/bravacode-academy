@@ -67,7 +67,7 @@ export function parseLiveStatus(video) {
   if (details.actualEndTime) return null;
   const id = video.id;
   if (typeof id !== "string" || !VIDEO_ID.test(id)) return null;
-  const embeddable = video.status?.embeddable !== false;
+  const embeddable = video.status?.embeddable === true;
   const base = {
     videoId: id,
     title: video.snippet?.title || "",
@@ -183,14 +183,14 @@ export default async function handler(request, response) {
           return {
             videoId: video.id,
             title: video.snippet?.title || "",
-            embeddable: video.status?.embeddable !== false,
+            embeddable: video.status?.embeddable === true,
             live: parsed?.live === true,
             upcoming: parsed?.upcoming === true,
             ended: Boolean(details?.actualEndTime),
             scheduledStartTime: parsed?.scheduledStartTime ?? null,
           };
         }),
-      }, "public, max-age=60, s-maxage=300", head);
+      }, "public, max-age=10, s-maxage=15", head);
     } catch {
       send(response, 502, {
         error: "youtube_api_error",

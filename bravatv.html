@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="./brava-tv-esporte.css?v=tela1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-nav.css?v=capa2">
-  <script type="module" src="./bravatv.js?v=4"></script>
+  <script type="module" src="./bravatv.js?v=aovivo1"></script>
   <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <script type="module" src="./brava-tv-esporte.js?v=fifa2"></script>
+  <script type="module" src="./brava-tv-esporte.js?v=aovivo1"></script>
   <script type="module" src="./home-brava-media.js?v=volume1"></script>
   <title>BravaTV — Canais ao vivo grátis | BravaCode Academy</title>
   <meta name="description" content="BravaTV: canais gratuitos de esportes, notícias e FAST TV ao vivo no YouTube. Veja quem está transmitindo agora.">
@@ -65,8 +65,8 @@
     <section id="bravatv-esportes" class="bravatv-esportes" aria-labelledby="bravatv-esportes-title">
       <div class="esportes-hero">
         <p class="esportes-kicker">BRAVA TV ESPORTES · TRANSMISSÕES OFICIAIS</p>
-        <h2 id="bravatv-esportes-title">Jogos, narrações e rádios de esporte</h2>
-        <p class="esportes-sub">Destaques da semana no YouTube e nas rádios — tudo grátis. Toque para assistir ou ouvir.</p>
+        <h2 id="bravatv-esportes-title">Jogos e agenda de transmissões</h2>
+        <p class="esportes-sub">Confira os próximos jogos. O botão de assistir é liberado só quando há sinal oficial ao vivo.</p>
         <section id="bravatv-fontes-oficiais" class="esportes-fontes" aria-labelledby="bravatv-fontes-title">
           <h3 id="bravatv-fontes-title">Onde assistir: FIFA e UEFA</h3>
           <p>Estas opções abrem a plataforma oficial. O acesso depende do jogo e da região.</p>
@@ -74,8 +74,6 @@
         </section>
         <article id="esportes-destaque" class="esportes-destaque" hidden></article>
         <div id="esportes-lista" class="esportes-lista" role="list"></div>
-        <h3 class="esportes-group-title">Rádios de Goiás</h3>
-        <div id="esportes-radios-go" class="esportes-radios"></div>
         <p id="esportes-aviso" class="esportes-aviso" role="status" hidden></p>
         <noscript><p class="esportes-aviso">Ative o JavaScript para ver as transmissões de esporte.</p></noscript>
       </div>
@@ -250,14 +248,9 @@
         <button type="button" data-tv-close aria-label="Fechar Brava TV">×</button>
       </div>
     </div>
-    <p class="brava-tv-intro">Escolha uma transmissão. A exibição depende da disponibilidade de cada canal.</p>
+    <p class="brava-tv-intro">Somente transmissões oficiais ao vivo. A Rádio Brava continua no botão 📻.</p>
     <div class="brava-tv-sources" role="group" aria-label="Transmissões disponíveis" data-tv-group-list="transmissoes"></div>
-    <p class="brava-tv-group-title" id="brava-tv-go-title">Rádios de Goiás</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-go-title" data-tv-group-list="radios-go"></div>
-    <p class="brava-tv-group-title" id="brava-tv-radios-title">Rádios pelo Brasil</p>
-    <div class="brava-tv-sources" role="group" aria-labelledby="brava-tv-radios-title" data-tv-group-list="radios-br"></div>
     <p data-tv-status role="status"></p>
-    <div data-tv-outlet></div>
   </dialog>
 </body>
 </html>

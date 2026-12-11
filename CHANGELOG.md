@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- O botão 📺 agora lista e reproduz somente vídeo oficial confirmado ao vivo, sem reprises ou fallback para rádio.
+
 - Radar: arquivo cronológico paginado e recuperação dos links antigos sem ampliar o feed da capa.
 
 - Botões e menus ganharam ícones contextuais decorativos sem alterar nomes acessíveis ou ações.

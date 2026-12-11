@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   embedUrl,
   formatDateShort,
+  isConfirmedTvLive,
+  isTvCandidate,
   isHttpsUrl,
   isValidVideoId,
   loadTransmissions,
@@ -109,4 +111,19 @@ test("carregamento usa o JSON e rejeita resposta com erro", async () => {
   const loaded = await loadTransmissions(async () => ({ ok: true, json: async () => data }));
   assert.deepEqual(loaded, data);
   await assert.rejects(loadTransmissions(async () => ({ ok: false, status: 404 })), /carregar as transmissões/);
+});
+
+
+test("TV exige confirmação positiva de um vídeo ao vivo incorporável", () => {
+  const videoId = "LFOjqjDr_2I";
+  assert.equal(isTvCandidate({type: "video", status: "programado", videoId}), true);
+  for (const status of ["radio", "reprise", "aired", "narracao"]) {
+    assert.equal(isTvCandidate({type: "video", status, videoId}), false);
+  }
+  assert.equal(isTvCandidate({type: "audio", status: "programado", videoId}), false);
+  assert.equal(isConfirmedTvLive({videoId, live: true, embeddable: true}), true);
+  for (const change of [{ live: false }, { live: null }, { embeddable: false },
+    { embeddable: undefined }, { ended: true }, { upcoming: true }, { videoId: "inválido" }]) {
+    assert.equal(isConfirmedTvLive({ videoId, live: true, embeddable: true, ...change }), false);
+  }
 });
