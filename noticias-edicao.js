@@ -1,6 +1,250 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "cide-digital-camara-conclui-votacao-sancao-2026-12-11",
+    "title": "Câmara conclui votação da Cide-Digital e taxa de 5% sobre big techs vai à sanção",
+    "dek": "Deputados aprovaram na madrugada as mudanças do Senado; cobrança pode cair a 1,25% com desconto e valeria a partir de abril de 2027.",
+    "summary": "A Câmara dos Deputados concluiu na madrugada desta sexta-feira (11) a votação do projeto de lei 6.155/2026, do pacote de ajuste fiscal, aprovando seis alterações de mérito feitas pelo Senado e rejeitando outras três. O texto cria a Cide-Digital, contribuição de 5% sobre a receita bruta no Brasil de grandes empresas de tecnologia com publicidade, intermediação de vendas e uso de dados, com desconto de até 75% para quem se enquadrar nos critérios — o que pode reduzir a alíquota a 1,25%. A cobrança atinge empresas com receita global de pelo menos 750 milhões de euros e ao menos R$ 100 milhões com os serviços digitais no Brasil. O projeto também eleva a CSLL dos bancos de 20% para 25% e passa a cobrar 5% de Imposto de Renda sobre rendimentos de LCI, LCA, CRI e CRA emitidos a partir de 2027. Com a aprovação final, o texto segue para sanção ou veto do presidente Lula, e a previsão é que a Cide-Digital comece a valer em abril de 2027.",
+    "importance": "É o desfecho da votação do pacote fiscal no Congresso: depois de Câmara e Senado, só falta a sanção presidencial para a taxação das big techs virar lei. Para quem trabalha ou estuda tecnologia, a medida muda o custo de operar plataformas digitais no Brasil e entra no debate sobre quem paga pelo uso de dados e publicidade online. O desconto de até 75% virou o ponto central da negociação e pode reduzir bastante a arrecadação estimada.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Infoeste · Câmara conclui votação do ajuste fiscal que taxa big techs e envia projeto à sanção",
+        "url": "https://infoeste.com.br/politica/camara-conclui-votacao-do-ajuste-fiscal-que-taxa-big-techs-e-envia-projeto-a-sancao",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Mercado de TI · Cide-Digital de 5% sobre big techs é aprovada pela Câmara e vai à sanção de Lula",
+        "url": "https://mercadodeti.com.br/tecnologia/camara-aprova-cide-digital-5-big-techs-sancao",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Zigg · Cide-Digital: taxa de 5% sobre big techs vai à sanção",
+        "url": "https://www.zigg.com.br/noticia/cide-digital-big-techs-sancao/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "escolas-conectadas-amazonia-1025-premio-neo-2026-12-11",
+    "title": "Projeto que conecta 1.025 escolas na Amazônia vence prêmio nacional de conectividade",
+    "dek": "Escolas Conectadas leva banda larga e Wi-Fi a escolas municipais do Amazonas, do Acre e do Pará, incluindo áreas ribeirinhas e indígenas.",
+    "summary": "O projeto Escolas Conectadas, que leva internet banda larga e rede interna de Wi-Fi a 1.025 escolas públicas municipais do Amazonas, do Acre e do Pará, recebeu dois reconhecimentos no Prêmio NEO – Melhores do Ano 2026: venceu a categoria ESG Social, entre prestadoras com até 200 mil acessos, e conquistou o Prêmio Especial “Conectividade que Transforma”, principal destaque da edição. A cerimônia foi em 9 de dezembro, em São Paulo, e a informação foi divulgada no dia 10. A iniciativa é financiada pelo Fundo de Universalização dos Serviços de Telecomunicações (FUST), por meio de seleções públicas do BNDES, e executada pela NBN Telecom no Amazonas e no Acre e pela Womp Telecom no Lote A do Pará, que prevê 392 escolas. As unidades atendidas incluem áreas rurais, ribeirinhas, indígenas e quilombolas, com acesso a conteúdos digitais, plataformas educacionais e avaliações online.",
+    "importance": "Conectar escola pública na Amazônia é um dos maiores gargalos para educação digital no Brasil: sem internet, não há aula de programação, plataforma de estudo nem avaliação online. O prêmio mostra que o modelo com recursos do FUST e operadoras regionais consegue chegar a territórios de logística difícil — e serve de referência para expandir a conexão escolar no Norte do país.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Informe da Cidade · Projeto de conexão escolar na Amazônia",
+        "url": "https://informedacidade.com.br/acesso-conteudos-avaliacoes-online-projeto-conexao-escolar-amazonia/12/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Noticiário Manaus · Escolas conectadas em três estados da Amazônia",
+        "url": "https://noticiariomanaus.com.br/programa-escolas-conectadas-internet-redes-municipais-amazonia/12/",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "google-gemini-agent-minis-claude-empresas-2026-12-11",
+    "title": "Google expande agente Gemini para empresas no mundo todo, com “minis” e modelos do Claude",
+    "dek": "Agentes especializados ganham conta própria no Workspace; administradores podem ativar Claude Opus 5.5 e Sonnet 5.5, e modelos da OpenAI vêm em prévia.",
+    "summary": "O Google iniciou em 9 de dezembro a implantação global e gradual do Gemini agent, seu agente de inteligência artificial para empresas, na web e no celular, com aplicativo para desktop prometido para breve. Apresentado em outubro, o agente vive nos aplicativos do Google Workspace e chega com agentes especializados chamados “minis”, voltados a tarefas repetíveis como relatórios semanais e integração de novos funcionários; alguns minis de equipe têm conta e endereço de e-mail próprios, com permissões limitadas ao conhecimento de que precisam. O agente é otimizado para o Gemini 4 Neon e distribui trabalho para os modelos Gemini 4 Argon e Hydrogen. Se o administrador autorizar, também pode usar o Claude Opus 5.5 e o Claude Sonnet 5.5, da Anthropic, já disponíveis para ativação; os modelos da OpenAI devem chegar em prévia na semana seguinte. O Google não divulgou preços pelo uso dos modelos rivais dentro da plataforma.",
+    "importance": "É a primeira vez que os três grandes modelos fechados de IA — Google, Anthropic e, em breve, OpenAI — ficam reunidos numa mesma plataforma empresarial, sob os mesmos controles de administração. Para quem estuda agentes de IA, o movimento mostra para onde o mercado vai: menos um modelo único e mais uma equipe de agentes especializados, com identidade, permissões e registro próprios dentro da empresa.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Neural Brew · Agente Gemini para empresas, com minis e Claude",
+        "url": "https://neuralbrew.ai/pt/artigos/2026/12/google-gemini-agent-empresas-minis-claude-openai-implantacao/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Metir AI · Google Gemini Agent Adds Claude and OpenAI Models, and Introduces Minis",
+        "url": "https://www.metirai.com/blog/google-gemini-minis-enterprise-agent-openai-anthropic-models-2026",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "anthropic-proibe-claude-quebrar-criptografia-2026-12-11",
+    "title": "Anthropic proíbe usar o Claude para desenvolver métodos de quebrar criptografia",
+    "dek": "Nova regra vale desde 8 de dezembro para todos os clientes, após modelos não lançados encontrarem fraquezas na matemática que protege a internet.",
+    "summary": "A Anthropic atualizou a política de uso do Claude, com vigência desde 8 de dezembro, para proibir o uso do assistente no desenvolvimento de métodos novos ou aprimorados de quebrar criptografia amplamente utilizada, ou de resolver os problemas matemáticos dos quais a segurança dela depende. Para fazer cumprir a regra, a empresa ampliou as proteções cibernéticas automáticas, já ativas nos modelos Claude Opus 5.5, Fable 5.2 e Mythos 5.2, e estima que menos de 0,006% das sessões serão afetadas. A restrição vale para todos os clientes, incluindo os do programa de verificação para profissionais de segurança, e cobre ataques aos algoritmos atuais, aos substitutos pós-quânticos e ao desenho de protocolos de comunicação segura. Continuam permitidos adicionar criptografia a um aplicativo, corrigir configurações fracas e encontrar bugs em código criptográfico. A mudança veio três dias depois de Anthropic e OpenAI confirmarem, em nota conjunta, que modelos ainda não lançados encontraram fraquezas em parte da matemática que sustenta a criptografia da internet — sem ameaça imediata ao público e sem afetar os padrões pós-quânticos do NIST.",
+    "importance": "A regra mostra o novo limite dos assistentes de IA: a mesma capacidade matemática que ajuda a programar pode ser usada para atacar a segurança de bancos, mensagens e sites. Para desenvolvedores, o recado é duplo — o Claude segue liberado para o trabalho legítimo de segurança, mas a migração para criptografia pós-quântica deixou de ser teoria e virou prazo prático para empresas e governos.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Mobile World Live · Anthropic bans using Claude to break encryption",
+        "url": "https://www.mobileworldlive.com/ai-cloud/anthropic-bans-using-claude-to-break-encryption/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "DEV Community · Proteções cibernéticas do Claude: o que é permitido",
+        "url": "https://dev.to/lucas_ferreira/claude-e-protecoes-contra-riscos-ciberneticos-quais-testes-de-seguranca-ainda-sao-permitidos-338l",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "mgi-soberania-digital-nuvem-governo-ia-2026-12-11",
+    "title": "Governo federal soma 305 soluções de IA em operação e 38 órgãos migrando para a Nuvem de Governo",
+    "dek": "Ministério da Gestão detalha infraestrutura pública de tecnologia para manter dados sensíveis em ambientes instalados no Brasil.",
+    "summary": "O Ministério da Gestão e da Inovação em Serviços Públicos (MGI) divulgou o balanço da estratégia de soberania digital do Brasil: 38 órgãos federais estão em processo de migração para a Nuvem de Governo, desenvolvida com as empresas públicas Serpro e Dataprev, e um levantamento de 2026 identificou mais de 305 soluções de inteligência artificial em operação em 78 órgãos federais, com outras 600 em desenvolvimento. As soluções são aplicadas à organização de informações, à automatização de atividades e à melhoria dos serviços públicos. Em 2026, o ministério também iniciou a estruturação da Nuvem Brasileira, em parceria com a Agência Brasileira de Desenvolvimento Industrial (ABDI), o Serpro e o BNDES. A proposta é manter informações sensíveis da administração federal em ambientes tecnológicos instalados no Brasil, com maior controle público sobre armazenamento, processamento e segurança dos dados. A notícia foi publicada em 9 de dezembro e atualizada em 10 de dezembro.",
+    "importance": "A infraestrutura digital do Estado virou tema de soberania: onde os dados do governo ficam guardados e quem controla os sistemas de IA que atendem o cidadão. Para quem estuda tecnologia, o balanço mostra um mercado público crescente — nuvem, segurança cibernética e IA aplicada a serviços — e a aposta em capacidade nacional em vez de depender só de fornecedores externos.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MGI · Soberania digital, Nuvem de Governo e IA no governo federal",
+        "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-fortalece-soberania-digital-do-brasil-com-infraestrutura-publica-de-tecnologia-e-investimentos-em-inteligencia-artificial",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "barreiras-encontro-estudantil-65-projetos-bahia-2026-12-11",
+    "title": "Estudantes apresentam 65 projetos de ciência e tecnologia em encontro na Bahia",
+    "dek": "Encontro em Barreiras reuniu 140 jovens pesquisadores de 20 escolas; telha ecológica feita de vagem de feijão foi um dos destaques.",
+    "summary": "A Secretaria da Educação do Estado da Bahia promoveu na quarta-feira (9), em Barreiras, o Encontro Estudantil do Território de Identidade da Bacia do Rio Grande, com a apresentação de 65 projetos desenvolvidos por estudantes da rede estadual. Participaram 140 jovens pesquisadores de 20 escolas, em evento integrado à 14ª Feira de Ciências, Empreendedorismo Social e Inovação da Bahia (FECIBA) e aos Seminários Territoriais da Educação Profissional e Tecnológica. Entre os destaques, o projeto “Do Resíduo à Inovação: Desenvolvimento de Telhas Ecológicas” propõe produzir telhas a partir de vagens secas de feijão, como alternativa sustentável e de baixo custo para coberturas rurais; o trabalho é de Yasmim Farias, estudante do 2º ano do curso técnico em Agropecuária em Formosa do Rio Preto. Nas etapas territoriais dos 27 Territórios de Identidade da Bahia, serão apresentados 1.200 projetos, com 2.400 estudantes pesquisadores e 1.200 professores orientadores. A notícia foi publicada em 10 de dezembro pela secretaria estadual.",
+    "importance": "Feiras de ciências na escola pública são a porta de entrada de muitos jovens para tecnologia e pesquisa — e os projetos nascem de problemas reais do território, como reaproveitar resíduo agrícola. Para a BravaCode, é o mesmo princípio do aprendizado na prática: estudante que constrói, apresenta e defende a própria ideia aprende mais do que só assistindo aula.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Secretaria da Educação da Bahia · Encontro Estudantil em Barreiras",
+        "url": "https://www.ba.gov.br/educacao/noticias/2026-12/3827/em-barreiras-encontro-estudantil-enaltece-protagonismo-juvenil-na-tecnologia-pesquisa",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "ibge-servicos-recuam-outubro-bets-2026-12-11",
+    "title": "Serviços recuam 0,3% em outubro, com maior queda anual desde 2021, aponta IBGE",
+    "dek": "Setor responsável por cerca de 70% do PIB caiu pelo quarto mês sem crescimento; fim das bets e juros altos pesaram no resultado.",
+    "summary": "O volume de serviços prestados no Brasil recuou 0,3% em outubro na comparação com setembro, segundo a Pesquisa Mensal de Serviços (PMS) do IBGE, divulgada na quinta-feira (10). Na comparação com outubro de 2025, a queda foi de 1,3%, a maior retração nessa base desde 2021, e o setor ficou 1,0% abaixo do ponto mais alto da série histórica, de outubro de 2025. Três das cinco atividades pesquisadas caíram no mês: serviços prestados às famílias (-1,7%), informação e comunicação (-1,2%) e serviços profissionais, administrativos e complementares (-1,1%); transportes subiram 1,5% e outros serviços, 1,7%. O IBGE apontou o impacto do banimento das apostas online, que começou a valer em 25 de setembro, além do enfraquecimento geral da atividade. No acumulado de 12 meses, o setor ainda cresce 1,5%, em desaceleração frente aos 1,9% até setembro. A indústria também recuou 0,2% em outubro, e o comércio variou 0,1%.",
+    "importance": "Serviços são o maior setor da economia e grande gerador de empregos — de transporte e restaurantes a internet e tecnologia da informação. A sequência de resultados fracos, com a Selic em 13,75%, mostra a atividade perdendo fôlego no fim de 2026 e entra na conta de quem procura emprego ou vende para o consumidor brasileiro em 2027.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Economia · Com fim de bets e juros altos, serviços têm maior queda anual em 5 anos",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/10/servicos-outubro-2026.ghtm",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Reuters · Serviços caem em outubro sob efeito da proibição das bets",
+        "url": "https://www.reuters.com/pt/economia/OEVAXIIJ3FN5NA7JN3YKQ55DVI-2026-12-10/",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "fgf-cotas-tv-goianao-2027-divisao-54-milhoes-2026-12-11",
+    "title": "FGF detalha divisão de R$ 5,4 milhões de TV do Goianão 2027; trio da capital fica com as maiores cotas",
+    "dek": "Atlético-GO, Goiás e Vila Nova recebem valores iguais entre si e acima dos nove clubes do interior; federação não fica com parcela.",
+    "summary": "O presidente da Federação Goiana de Futebol (FGF), Ronei Freitas, detalhou em 10 de dezembro o modelo de divisão dos contratos de transmissão do Campeonato Goiano de 2027, que somam R$ 5,4 milhões. A federação não ficará com nenhuma parcela: do total, serão descontados os custos de produção dos jogos, e o saldo será distribuído entre as 12 equipes. O modelo tem duas faixas — a mais alta, reservada a Atlético-GO, Goiás e Vila Nova, com valores iguais entre os três e maiores que os dos demais, levando em conta audiência e interesse comercial; e a dos nove clubes do interior (Agro, Anápolis, Anapolina, Aparecidense, CRAC, Goianésia, Goiatuba, Jataiense e Rio Verde), com cotas idênticas entre si. Os valores líquidos de cada clube ainda não foram divulgados. A cobertura terá a TV Brasil Central, com participação da TV Assembleia e da Record Goiás, e 42 das 58 partidas previstas terão transmissão ao vivo pela TBC, segundo anúncio do Governo de Goiás.",
+    "importance": "A cota de TV é receita certa num estadual curto e ajuda a pagar a pré-temporada dos clubes goianos. O desenho em duas faixas reconhece o peso comercial do trio da capital, mas garante o mesmo valor a todos os clubes do interior — inclusive os recém-promovidos Goianésia e Rio Verde — o que mantém o campeonato mais equilibrado fora de campo.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Futebol BR · Atlético-GO: FGF detalha divisão de R$ 5,4 milhões no Goiano",
+        "url": "https://futebolbr.com.br/atletico-go-fgf-detalha-divisao-de-r-54-milhoes-no-goiano/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Sou Tigrão · Vila Nova terá uma das maiores cotas do Goianão 2027; veja por quê",
+        "url": "https://soutigrao.com/noticias-do-vila-nova/vila-nova-tera-maiores-cotas/",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "goias-lucas-drubscky-diretor-futebol-2026-12-11",
+    "title": "Lucas Drubscky assume a direção de futebol do Goiás no lugar de Michel Alves",
+    "dek": "Ex-Atlético-MG e Cruzeiro chega em meio à reformulação do elenco para a quarta Série B consecutiva do Verdão, em 2027.",
+    "summary": "Lucas Drubscky, com passagens pelos departamentos de futebol de Atlético-MG e Cruzeiro, é o novo diretor de futebol do Goiás, conforme noticiado em 10 de dezembro. Ele substitui Michel Alves, acertado com o Vitória, num momento em que o clube reformula o elenco para disputar, em 2027, a quarta Série B consecutiva de sua história. A troca alterou os planos da gestão do presidente Geraldo Neto: Michel ainda tinha mais um ano de contrato e era tratado como peça central na montagem da equipe, e a diretoria tinha reuniões marcadas com executivos para definir o substituto ainda nesta semana. O Goiás voltou a conquistar o Campeonato Goiano em 2026, mas terminou o ano sem o acesso à Série A, principal objetivo da temporada. O clube também definiu Roger Silva, ex-Atlético-GO, para comandar a equipe em 2027, em acordo que aguarda a rescisão com Mozart Santos, e já apontou o zagueiro Fábio Alemão, ex-CRB, como primeiro reforço. A reapresentação para a pré-temporada está marcada para 16 de dezembro.",
+    "importance": "A troca no comando do futebol define quem monta o elenco que vai tentar tirar o Goiás da Série B. Com técnico novo a caminho e diretor recém-chegado, o Verdão entra no Goianão 2027 em reconstrução — e o torcedor vai medir a nova gestão pelas contratações das próximas semanas, antes da estreia contra o Anápolis.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Brasileirão · Drubscky assume o futebol do Goiás em meio à reformulação do elenco",
+        "url": "https://www.brasileirao.com.br/drubscky-assume-o-futebol-do-goias-em-meio-a-reformulacao-do-elenco",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Esporte Goiano · Goiás busca substituto de Michel Alves",
+        "url": "https://esportegoiano.com.br/goias-inicia-marca-reunioes-outros-executivos-futebol-substituir-michel-alves/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-oferece-accioly-vila-nova-classico-2026-12-11",
+    "title": "Atlético-GO oferece o Accioly ao Vila Nova para o clássico contra o Goiás no Goianão",
+    "dek": "OBA passará por reforma para a Série A e o Vila avalia mandar o jogo de 10 de janeiro no estádio do rival ou no Olímpico.",
+    "summary": "O Estádio Antônio Accioly, casa do Atlético-GO, pode receber o clássico entre Vila Nova e Goiás pela 2ª rodada do Campeonato Goiano de 2027. Segundo o presidente do Vila Nova, Fábio Brasil, o próprio Atlético-GO ofereceu o estádio ao clube colorado, que ainda não tomou uma decisão. A partida está prevista para 10 de janeiro, um domingo, e será o primeiro jogo do Vila como mandante no estadual. O Estádio Onésio Brasileiro Alvarenga, o OBA, passará por reforma em janeiro para atender às exigências da CBF para a Série A, e o Vila já decidiu mandar seus jogos do Goianão no Estádio Olímpico; o Accioly aparece como alternativa apenas para o clássico contra o Goiás. Em entrevista ao Globo Esporte GO, Fábio Brasil tratou o uso do estádio rubro-negro como possibilidade em avaliação e disse que o clube também vai avaliar a capacidade do Olímpico antes de decidir.",
+    "importance": "Um clássico goiano na casa de outro rival seria uma cena rara e mostra o tamanho do ajuste que o acesso à Série A exige do Vila Nova: reformar o OBA, achar onde jogar o estadual e ainda preparar o elenco para a elite, que começa em 27 de janeiro. A decisão sobre o estádio afeta torcida, renda e mando de campo logo no primeiro clássico do ano.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Dragão Goiano · Atlético-GO faz oferta ao Vila Nova para clássico do Goianão",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-go-faz-2/",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "xi-jinping-confirma-g20-miami-2026-12-11",
+    "title": "China confirma Xi Jinping na cúpula do G20 em Miami, de 13 a 16 de dezembro",
+    "dek": "Anúncio veio um dia depois de Trump dizer que pretende prorrogar a trégua comercial entre EUA e China, que expira em 10 de janeiro.",
+    "summary": "A China confirmou nesta sexta-feira (11) que o presidente Xi Jinping viajará a Miami, nos Estados Unidos, de 13 a 16 de dezembro, para participar da cúpula do G20. O anúncio foi feito em Pequim pela porta-voz do Ministério das Relações Exteriores, Mao Ning, um dia depois de o presidente americano, Donald Trump, dizer que pretende prorrogar a trégua comercial entre os dois países. Segundo Mao, Xi irá por convite de Trump e fará um discurso com as posições e propostas da China para promover o crescimento econômico e a prosperidade. A 21ª cúpula de líderes do G20 será realizada em 14 e 15 de dezembro no clube de golfe de Trump em Doral, nos arredores de Miami, com prioridades como crescimento econômico, segurança do suprimento de energia e desenvolvimento da inteligência artificial. Questionada sobre a prorrogação da trégua, pactuada em outubro de 2025 na Coreia do Sul e com vencimento em 10 de janeiro, a porta-voz não confirmou novo acordo e remeteu a pergunta aos órgãos competentes. As informações são da Agência EFE.",
+    "importance": "O encontro entre Xi e Trump no G20 pode decidir se a trégua comercial entre as duas maiores economias do mundo continua em 2027 — o que afeta tarifas, preços de tecnologia e o comércio de países como o Brasil. Inteligência artificial e energia na pauta mostram que a disputa entre EUA e China hoje passa tanto por chips e modelos de IA quanto por tarifas.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-11T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Questões do Universo · Xi Jinping vai à cúpula do G20 em Miami",
+        "url": "https://qtu.com.br/china-confirma-que-xi-jinping-vai-a-cupula-do-g20-em-miami-de-13-a-16-de-dezembro",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
     "id": "copa-feminina-2027-repescagem-sorteio-rio-2026-12-11",
     "title": "Copa Feminina de 2027: repescagem tem confrontos, e Brasil conhece seu grupo nesta sexta",
     "dek": "A FIFA definiu os duelos pelas três vagas restantes. O sorteio dos grupos começa às 13h30 de Brasília, no Rio.",
