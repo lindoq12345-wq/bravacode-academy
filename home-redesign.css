@@ -1024,3 +1024,73 @@ body.portal-edition .utility-card em {
 body.portal-edition .utility-card em::after { content: " →"; display: inline-block; transition: transform .25s var(--pro-ease); }
 body.portal-edition .utility-card:hover em::after { transform: translateX(5px); }
 @media (max-width: 1020px) { body.portal-edition .utility-grid { grid-template-columns: 1fr; } }
+
+/* Philosophy: elegant daily quote, serif and calm */
+body.portal-edition .philosophy-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(2rem, 5vw, 4rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, #d4af37 34%, var(--line));
+  border-radius: 30px;
+  background:
+    radial-gradient(34rem 22rem at 105% -20%, rgb(212 175 55 / .16), transparent 68%),
+    radial-gradient(30rem 20rem at -10% 115%, rgb(101 88 232 / .16), transparent 70%),
+    var(--surface);
+  box-shadow: var(--shadow-soft);
+}
+body.portal-edition .philosophy-block::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #d4af37, var(--pro-brand), var(--pro-accent));
+  background-size: 100% 220%;
+  animation: pro-philosophy-line 7s ease-in-out infinite alternate;
+}
+@keyframes pro-philosophy-line { to { background-position: 0 100%; } }
+body.portal-edition .philosophy-copy h2 {
+  margin: .4rem 0 .8rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4vw, 3.35rem);
+  font-weight: 650;
+  line-height: 1.08;
+}
+body.portal-edition .philosophy-copy p:last-child { color: var(--muted); line-height: 1.65; }
+body.portal-edition .philosophy-quote {
+  position: relative;
+  margin: 0;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  animation: pro-quote-float 7s ease-in-out infinite alternate;
+}
+@keyframes pro-quote-float { to { transform: translateY(-7px); } }
+body.portal-edition .philosophy-mark {
+  position: absolute;
+  top: -.55rem;
+  left: 1.15rem;
+  color: #d4af37;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5rem;
+  line-height: 1;
+  opacity: .9;
+}
+body.portal-edition .philosophy-quote blockquote {
+  margin: 1.4rem 0 1.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+  font-style: italic;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+}
+body.portal-edition .philosophy-quote figcaption { display: grid; gap: .18rem; }
+body.portal-edition .philosophy-quote figcaption strong { font-size: 1.02rem; }
+body.portal-edition .philosophy-quote figcaption span { color: var(--muted); font-size: .88rem; }
+@media (max-width: 900px) {
+  body.portal-edition .philosophy-block { grid-template-columns: 1fr; }
+}

@@ -39,6 +39,7 @@ const revealSelector = [
   '.renew-card',
   '.utility-hub',
   '.utility-card',
+  '.philosophy-block',
   '.home-course',
   '.progress-panel',
   '.practice-workbench',

@@ -278,9 +278,34 @@ function utilityHubMarkup() {
   </div>
  </section>`;
 }
+function philosophyMarkup() {
+ const quotes = [
+  ['Só sei que nada sei.', 'Sócrates', 'Grécia antiga · século V a.C.'],
+  ['Não importa o quão devagar você vá, desde que não pare.', 'Confúcio', 'China antiga · séculos VI–V a.C.'],
+  ['A felicidade da sua vida depende da qualidade dos seus pensamentos.', 'Marco Aurélio', 'Roma antiga · século II'],
+  ['Penso, logo existo.', 'René Descartes', 'França · século XVII'],
+  ['O céu estrelado acima de mim e a lei moral dentro de mim.', 'Immanuel Kant', 'Alemanha · século XVIII'],
+  ['Quem tem um porquê enfrenta quase qualquer como.', 'Friedrich Nietzsche', 'Alemanha · século XIX'],
+  ['A imaginação é mais importante que o conhecimento.', 'Albert Einstein', 'Alemanha/EUA · século XX'],
+ ];
+ const day = Math.floor(Date.now() / 86400000);
+ const [quote, author, era] = quotes[day % quotes.length];
+ return `<section class="philosophy-block" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
+  <div class="philosophy-copy">
+   <p class="eyebrow">FILOSOFIA · PENSAMENTO DO DIA</p>
+   <h2 id="filosofia-title">Frases dos grandes pensadores de todos os séculos</h2>
+   <p>Uma pausa para pensar antes de continuar aprendendo. Uma frase nova a cada dia.</p>
+  </div>
+  <figure class="philosophy-quote">
+   <span class="philosophy-mark" aria-hidden="true">“</span>
+   <blockquote>${esc(quote)}</blockquote>
+   <figcaption><strong>${esc(author)}</strong><span>${esc(era)}</span></figcaption>
+  </figure>
+ </section>`;
+}
 function homeRestMarkup() {
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
- return `${utilityHubMarkup()}${learningPathwayMarkup()}
+ return `${utilityHubMarkup()}${philosophyMarkup()}${learningPathwayMarkup()}
  <section class="home-course localized-home" ${lang}><div><h2>${esc(tr('courseTitle'))}</h2>
   <p>${esc(tr('courseDescription'))}</p></div>
   <form class="learning-search" role="search"><label for="lesson-query">${esc(tr('search'))}</label>
