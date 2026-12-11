@@ -42,12 +42,12 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Informe da Cidade · Acesso a conteúdos e avaliações online marca projeto de conexão escolar na Amazônia",
+        "name": "Informe da Cidade · Projeto de conexão escolar na Amazônia",
         "url": "https://informedacidade.com.br/acesso-conteudos-avaliacoes-online-projeto-conexao-escolar-amazonia/12/",
         "publishedAt": "2026-12-10"
       },
       {
-        "name": "Noticiário Manaus · Programa de escolas conectadas leva internet a redes municipais de três estados da Amazônia",
+        "name": "Noticiário Manaus · Escolas conectadas em três estados da Amazônia",
         "url": "https://noticiariomanaus.com.br/programa-escolas-conectadas-internet-redes-municipais-amazonia/12/",
         "publishedAt": "2026-12-10"
       }
@@ -65,7 +65,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Neural Brew · Google abre o agente Gemini para empresas do mundo todo, com “minis” e modelos da Anthropic e depois da OpenAI",
+        "name": "Neural Brew · Agente Gemini para empresas, com minis e Claude",
         "url": "https://neuralbrew.ai/pt/artigos/2026/12/google-gemini-agent-empresas-minis-claude-openai-implantacao/",
         "publishedAt": "2026-12-10"
       },
@@ -93,7 +93,7 @@ export const editorialItems = [
         "publishedAt": "2026-12-10"
       },
       {
-        "name": "DEV Community · Claude e proteções contra riscos cibernéticos: quais testes de segurança ainda são permitidos",
+        "name": "DEV Community · Proteções cibernéticas do Claude: o que é permitido",
         "url": "https://dev.to/lucas_ferreira/claude-e-protecoes-contra-riscos-ciberneticos-quais-testes-de-seguranca-ainda-sao-permitidos-338l",
         "publishedAt": "2026-12-10"
       }
@@ -111,7 +111,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Ministério da Gestão e da Inovação · MGI fortalece soberania digital do Brasil com infraestrutura pública de tecnologia e investimentos em inteligência artificial",
+        "name": "MGI · Soberania digital, Nuvem de Governo e IA no governo federal",
         "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/mgi-fortalece-soberania-digital-do-brasil-com-infraestrutura-publica-de-tecnologia-e-investimentos-em-inteligencia-artificial",
         "publishedAt": "2026-12-09"
       }
@@ -130,7 +130,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Secretaria da Educação da Bahia · Em Barreiras, Encontro Estudantil enaltece protagonismo juvenil na tecnologia, pesquisa e iniciação científica",
+        "name": "Secretaria da Educação da Bahia · Encontro Estudantil em Barreiras",
         "url": "https://www.ba.gov.br/educacao/noticias/2026-12/3827/em-barreiras-encontro-estudantil-enaltece-protagonismo-juvenil-na-tecnologia-pesquisa",
         "publishedAt": "2026-12-10"
       }
@@ -153,7 +153,7 @@ export const editorialItems = [
         "publishedAt": "2026-12-10"
       },
       {
-        "name": "Reuters · Serviços no Brasil têm queda inesperada em outubro sob efeito de proibição das bets, avalia IBGE",
+        "name": "Reuters · Serviços caem em outubro sob efeito da proibição das bets",
         "url": "https://www.reuters.com/pt/economia/OEVAXIIJ3FN5NA7JN3YKQ55DVI-2026-12-10/",
         "publishedAt": "2026-12-10"
       }
@@ -201,7 +201,7 @@ export const editorialItems = [
         "publishedAt": "2026-12-10"
       },
       {
-        "name": "Esporte Goiano · Goiás marca reuniões com executivos de futebol para definir o substituto de Michel Alves",
+        "name": "Esporte Goiano · Goiás busca substituto de Michel Alves",
         "url": "https://esportegoiano.com.br/goias-inicia-marca-reunioes-outros-executivos-futebol-substituir-michel-alves/",
         "publishedAt": "2026-12-09"
       }
@@ -238,7 +238,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Questões do Universo · China confirma que Xi Jinping vai à cúpula do G20 em Miami, de 13 a 16 de dezembro",
+        "name": "Questões do Universo · Xi Jinping vai à cúpula do G20 em Miami",
         "url": "https://qtu.com.br/china-confirma-que-xi-jinping-vai-a-cupula-do-g20-em-miami-de-13-a-16-de-dezembro",
         "publishedAt": "2026-12-11"
       }
