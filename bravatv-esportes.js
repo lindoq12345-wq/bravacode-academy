@@ -28,6 +28,16 @@ export function isValidVideoId(videoId) {
   return typeof videoId === "string" && VIDEO_ID.test(videoId);
 }
 
+// A lista gravada é apenas agenda. O player exige confirmação positiva da API.
+export function isTvCandidate(item) {
+  return item?.type === "video" && item.status === "programado" && isValidVideoId(item.videoId);
+}
+
+export function isConfirmedTvLive(item) {
+  return isValidVideoId(item?.videoId) && item.live === true && item.embeddable === true
+    && item.ended !== true && item.upcoming !== true;
+}
+
 export function isHttpsUrl(value) {
   try {
     const url = new URL(value);

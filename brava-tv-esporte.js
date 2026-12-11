@@ -1,22 +1,19 @@
-import { embedUrl, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=1";
+import { embedUrl, isConfirmedTvLive, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
 
 const launcher = document.querySelector("#brava-tv-open");
 const panel = document.querySelector("#brava-tv");
 if (launcher && panel && typeof panel.show === "function") void setup();
 
-async function setup() {
+function setup() {
   const dock = launcher.closest("#radio-brava");
   const radio = dock?.querySelector("audio");
   const close = panel.querySelector("[data-tv-close]");
   const mini = panel.querySelector("[data-tv-mini]");
   const floating = panel.querySelector("[data-tv-float]");
   const floatingAPI = window.documentPictureInPicture;
-  const outlet = panel.querySelector("[data-tv-outlet]");
   const status = panel.querySelector("[data-tv-status]");
   // A janela flutuante do vídeo vive DENTRO da barra: é filha do dock e
   // abre acima dele. O vídeo toca nela; o rádio continua na barra.
-  // Declaradas aqui, antes de renderTransmissions(), porque renderTransmissions
-  // pode chamar report(), que lê as duas.
   let flutuanteOpen = false;
   let floatingWindow;
 
@@ -144,21 +141,19 @@ async function setup() {
     setFlutuanteFull(document.fullscreenElement === flutuante.element);
   });
 
-  await renderTransmissions();
-  const sources = Array.from(panel.querySelectorAll("[data-tv-id], [data-tv-audio]"));
+  const list = panel.querySelector('[data-tv-group-list="transmissoes"]');
+  let sources = [];
+  let catalogRequest = 0;
   const loadingLimit = 14000;
   const pendingAPI = new WeakMap();
-  const embeddableCache = new Map();
   let lastOrder = [];
   let opening = false;
   let player;
-  let nativeAudio;
   let dockVolume;
 
 
   function applyVolume(target = player) {
     if (dockVolume === undefined) return;
-    if (nativeAudio) nativeAudio.volume = dockVolume / 100;
     // O player oficial pode receber o volume só depois de onReady.
     try { target?.setVolume?.(dockVolume); } catch { /* Player ainda iniciando. */ }
   }
@@ -170,9 +165,10 @@ async function setup() {
   });
   radio?.addEventListener("playing", () => {
     player?.pauseVideo?.();
-    nativeAudio?.pause();
   });
   let timer;
+  let activeCheck;
+  const waitMessage = "Sem transmissão oficial ao vivo agora.";
   let generation = 0;
 
   function report(message) {
@@ -184,89 +180,60 @@ async function setup() {
     if (flutuanteOpen && !panel.open) flutuante.statusLine.textContent = message;
   }
 
-  // Os botões do painel vêm de bravatv-esportes.json, a mesma fonte da hero
-  // da BravaTV. A marcação gerada é igual à que existia no HTML: mesmos
-  // atributos data-tv-*, mesma ordem e mesmos textos.
-  function renderButton(item, groupId) {
-    const button = document.createElement("button");
-    button.type = "button";
-    if (item.type === "video") button.dataset.tvId = item.videoId;
-    else button.dataset.tvAudio = item.streamUrl;
-    if (groupId === "radios-go" || groupId === "radios-br") button.dataset.tvGroup = groupId;
-    if (item.liveOnly === true) button.dataset.tvLiveEvent = "true";
-    button.dataset.tvName = item.name;
-    button.dataset.tvKind = item.kind || item.detail || "";
-    button.setAttribute("aria-pressed", "false");
-    button.append(document.createTextNode(`${item.name} `));
-    const detail = document.createElement("small");
-    detail.textContent = item.detail || "";
-    button.append(detail);
-    return button;
+  function videoSource(entry) {
+    if (!isValidVideoId(entry?.videoId)) return null;
+    return { videoId: entry.videoId, name: entry.name || "Transmissão", detail: entry.title || entry.detail || "" };
   }
 
-  async function renderTransmissions() {
-    let data;
-    try {
-      data = await loadTransmissions((url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(6500) }));
-    } catch {
-      report("Não foi possível carregar o catálogo agora. Recarregue a página para tentar de novo.");
-      return;
-    }
-    const lists = new Map(
-      Array.from(panel.querySelectorAll("[data-tv-group-list]"))
-        .map((list) => [list.dataset.tvGroupList, list]),
-    );
-    for (const group of data.groups) {
-      const list = lists.get(group.id);
-      if (!list) continue;
-      for (const item of group.items) list.append(renderButton(item, group.id));
-    }
+  async function liveStatuses(ids) {
+    if (!ids.length) return [];
+    const response = await fetch(`/api/youtube-live?ids=${ids.join(",")}`, {
+      headers: { accept: "application/json" }, cache: "no-store",
+      signal: AbortSignal.timeout(6000),
+    });
+    if (!response.ok) throw new Error("Verificação indisponível");
+    const data = await response.json();
+    if (!Array.isArray(data?.videos)) throw new Error("Verificação inválida");
+    return data.videos;
   }
 
-  // Uma fonte pode ser um botão do painel ou um pedido direto (hero e
-  // cartões da BravaTV passam { type, videoId, name, detail, embeddable }).
-  // A normalização mantém a cadeia de fallback igual para os dois casos.
-  function normalizeSource(source) {
-    if (!source || typeof source !== "object") return null;
-    if (source instanceof Element) {
-      if (source.dataset.tvAudio) {
-        return { type: "audio", streamUrl: source.dataset.tvAudio, name: source.dataset.tvName, detail: source.dataset.tvKind, button: source };
-      }
-      if (source.dataset.tvId) {
-        return { type: "video", videoId: source.dataset.tvId, name: source.dataset.tvName, detail: source.dataset.tvKind, button: source };
-      }
-      return null;
-    }
-    if (source.type === "audio" && typeof source.streamUrl === "string") {
-      return { type: "audio", streamUrl: source.streamUrl, name: source.name || "Rádio", detail: source.detail || "", button: null };
-    }
-    if (source.type === "video" && isValidVideoId(source.videoId)) {
-      return { type: "video", videoId: source.videoId, name: source.name || "Transmissão", detail: source.detail || "", embeddable: source.embeddable, liveOnly: source.liveOnly === true, button: null };
-    }
-    return null;
-  }
-
-  // Incorporação (status.embeddable): 1 unidade de cota por vídeo, com
-  // cache na sessão. Sem resposta, assume incorporável e deixa o player
-  // tentar — nunca travar a reprodução por causa desta checagem.
-  async function checkEmbeddable(videoId) {
-    if (embeddableCache.has(videoId)) return embeddableCache.get(videoId);
-    let embeddable = true;
-    try {
-      const response = await fetch(`/api/youtube-live?ids=${encodeURIComponent(videoId)}`, {
-        headers: { accept: "application/json" },
-        signal: AbortSignal.timeout(5000),
-      });
-      const payload = await response.json();
-      if (response.ok && Array.isArray(payload?.videos)) {
-        const found = payload.videos.find((video) => video.videoId === videoId);
-        if (found) embeddable = found.embeddable !== false;
-      }
-    } catch {
-      embeddable = true;
-    }
-    embeddableCache.set(videoId, embeddable);
-    return embeddable;
+  async function refreshSources() {
+    const request = ++catalogRequest;
+    report("Verificando transmissões ao vivo…");
+    const [catalog, channels] = await Promise.allSettled([
+      loadTransmissions((url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(6500) })),
+      fetch("/api/youtube-live", { headers: { accept: "application/json" }, signal: AbortSignal.timeout(9000) })
+        .then(async (response) => {
+          if (!response.ok) throw new Error("Verificação indisponível");
+          const data = await response.json();
+          if (!Array.isArray(data?.channels)) throw new Error("Verificação inválida");
+          return data.channels;
+        }),
+    ]);
+    const agenda = catalog.status === "fulfilled"
+      ? (catalog.value.groups.find((group) => group.id === "transmissoes")?.items || []).filter(isTvCandidate)
+      : [];
+    const listed = channels.status === "fulfilled" ? channels.value.filter(isConfirmedTvLive) : [];
+    const candidates = [...new Map([...listed, ...agenda].map((item) => [item.videoId, videoSource(item)])).values()].slice(0, 50);
+    let statuses;
+    try { statuses = await liveStatuses(candidates.map((item) => item.videoId)); }
+    catch { statuses = null; }
+    if (request !== catalogRequest || !panel.open) return;
+    sources = candidates.filter((item) => statuses?.some((info) => info.videoId === item.videoId && isConfirmedTvLive(info)));
+    list.replaceChildren(...sources.map((source) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.tvId = source.videoId;
+      button.dataset.tvName = source.name;
+      button.append(document.createTextNode(source.name + " "));
+      const detail = document.createElement("small");
+      detail.textContent = source.detail ? "AO VIVO · " + source.detail : "AO VIVO";
+      button.append(detail);
+      button.addEventListener("click", () => void play([source, ...sources.filter((item) => item !== source)]));
+      return button;
+    }));
+    report(sources.length ? "Escolha um sinal oficial ao vivo." : statuses ? waitMessage
+      : "Não foi possível confirmar o sinal ao vivo agora.");
   }
 
   function getAPI(host) {
@@ -300,123 +267,52 @@ async function setup() {
   function stopVideo() {
     generation += 1;
     clearTimeout(timer);
+    clearInterval(activeCheck);
     try { player?.destroy(); } catch { /* Remover o iframe também encerra a reprodução. */ }
     player = undefined;
     flutuante.body.replaceChildren();
     floatingWindow?.outlet.replaceChildren();
   }
 
-  function stopAudio() {
-    if (nativeAudio) {
-      nativeAudio.pause();
-      nativeAudio.removeAttribute("src");
-      nativeAudio.load();
-      nativeAudio = undefined;
-    }
-    outlet.replaceChildren();
-  }
-
-  function stop() {
-    stopVideo();
-    stopAudio();
-  }
-
-  async function play(order, switched = false, startAt = 0) {
-    const queue = (Array.isArray(order) ? order : []).map(normalizeSource).filter(Boolean);
+  async function play(order, switched = false) {
+    const queue = [...new Map(order.map(videoSource).filter(Boolean).map((item) => [item.videoId, item])).values()];
     lastOrder = queue;
     const keepMini = switched && flutuante.element.hasAttribute("data-mini");
-    stop();
+    stopVideo();
     const [source, ...remaining] = queue;
-    const isVideo = source?.type === "video";
-    if (isVideo && floatingWindow) {
-      // O vídeo vai para a janela externa (PiP); a flutuante da página fica oculta.
+    if (!source) {
+      lastOrder = [];
+      if (floating) floating.disabled = true;
+      flutuante.external.disabled = true;
+      if (floatingWindow) dismissFloating();
+      if (flutuanteOpen) {
+        flutuante.element.hidden = false;
+        showFlutuanteMessage(waitMessage);
+      }
+      report("Sem outro sinal oficial ao vivo agora.");
+      return;
+    }
+    const {name, detail: kind} = source;
+    if (floatingWindow) {
       flutuante.element.hidden = true;
       flutuanteOpen = true;
-    } else if (isVideo) {
-      // O vídeo mora na janela flutuante da barra: abre a janela e fecha o
-      // painel para o visitante navegar com o vídeo visível.
-      openFlutuanteVideo(source.name, source.detail, keepMini);
-      if (panel.open) panel.close();
     } else {
-      flutuante.element.hidden = true;
-      flutuanteOpen = false;
+      openFlutuanteVideo(name, kind, keepMini);
+      if (panel.open) panel.close();
     }
-    // O fechamento do painel acima pode mexer na geração; o turno é lido depois.
     const turn = generation;
-    if (floating) floating.disabled = !isVideo || opening;
-    for (const button of sources) button.setAttribute("aria-pressed", String(button === source?.button));
-    if (!source) {
-      report("Nenhum sinal abriu desta vez. Escolha um canal para tentar novamente.");
-      if (flutuanteOpen) showFlutuanteMessage("Nenhum sinal abriu desta vez. Escolha outro canal.");
-      return;
-    }
-    const name = source.name;
-    const kind = source.detail;
-    report(switched ? `Sinal anterior indisponível. Tentando ${name}: ${kind}.` : `Carregando ${name}: ${kind}…`);
-    const advance = () => {
-      if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
-      if (!remaining.length && isVideo) {
-        stopVideo();
-        lastOrder = [];
-        flutuante.external.disabled = true;
-        const message = source.liveOnly
-          ? "Sem outro sinal oficial ao vivo agora. Confira a agenda ou escolha uma rádio."
-          : "Nenhum sinal abriu desta vez. Escolha outro canal para tentar novamente.";
-        showFlutuanteMessage(message);
-        report(message);
-        return;
-      }
-      void play(remaining, true);
-    };
-    if (source.type === "audio") {
-      let stream;
-      try { stream = new URL(source.streamUrl); } catch { advance(); return; }
-      if (stream.protocol !== "https:" || stream.username || stream.password) { advance(); return; }
-      if (floatingWindow) dismissFloating();
-      const audio = document.createElement("audio");
-      audio.controls = true;
-      audio.preload = "none";
-      audio.setAttribute("aria-label", `Áudio: ${name}`);
-      audio.addEventListener("playing", () => {
-        if (generation !== turn) return;
-        clearTimeout(timer);
-        radio?.pause();
-        report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
-      });
-      audio.addEventListener("error", advance);
-      const stalled = () => {
-        if (generation !== turn || audio.paused) return;
-        clearTimeout(timer);
-        timer = setTimeout(advance, loadingLimit);
-      };
-      audio.addEventListener("waiting", stalled);
-      audio.addEventListener("stalled", stalled);
-      audio.addEventListener("pause", () => { if (generation === turn) clearTimeout(timer); });
-      nativeAudio = audio;
-      applyVolume();
-      audio.src = stream.href;
-      outlet.append(audio);
-      timer = setTimeout(advance, loadingLimit);
-      try { await audio.play(); } catch (error) {
-        if (generation !== turn) return;
-        if (error?.name === "NotAllowedError") {
-          clearTimeout(timer);
-          report(`${name}: toque em Play para iniciar o áudio.`);
-        } else advance();
-      }
-      return;
-    }
-    if (!isValidVideoId(source.videoId)) { advance(); return; }
-    if (source.embeddable === undefined) {
-      source.embeddable = await checkEmbeddable(source.videoId);
-      if (generation !== turn) return;
-    }
-    if (source.embeddable === false) {
-      if (source.liveOnly && remaining.length) { advance(); return; }
-      showFlutuanteMessage("Este vídeo não permite incorporação.");
-      report(`${name}: este vídeo não permite incorporação.`);
-      return;
-    }
+    if (floating) floating.disabled = true;
+    flutuante.external.disabled = true;
+    report(switched ? `Sinal anterior indisponível. Tentando ${name}…` : `Conferindo se ${name} está ao vivo…`);
+    const active = () => generation === turn && (panel.open || flutuanteOpen || floatingWindow);
+    const advance = () => { if (active()) void play(remaining, true); };
+    try {
+      const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
+      if (!active()) return;
+      if (!isConfirmedTvLive(info)) { advance(); return; }
+    } catch { advance(); return; }
+    if (floating) floating.disabled = opening;
+    flutuante.external.disabled = false;
     const activeHost = floatingWindow?.host || window;
     const activeOutlet = floatingWindow?.outlet || flutuante.body;
     const frame = activeHost.document.createElement("iframe");
@@ -424,25 +320,30 @@ async function setup() {
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = embedUrl(source.videoId, { startAt });
+    frame.src = embedUrl(source.videoId);
     const popout = floatingWindow;
     if (popout) {
-      popout.resume = startAt;
       activeOutlet.append(frame);
       report(`${name} · ${kind}. Use o controle oficial se não iniciar sozinho.`);
     }
     let api;
     try { api = await getAPI(activeHost); } catch {
-      if (generation === turn && (panel.open || flutuanteOpen) && !popout) {
-        report("O player não carregou. Confira a conexão e toque em um canal para tentar de novo.");
-        source.button?.setAttribute("aria-pressed", "false");
-        if (source.liveOnly && remaining.length) advance();
-      }
+      advance();
       return;
     }
     if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
     if (!popout) activeOutlet.append(frame);
     timer = setTimeout(advance, loadingLimit);
+    let checking = false;
+    activeCheck = setInterval(async () => {
+      if (!active() || checking) return;
+      checking = true;
+      try {
+        const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
+        if (!isConfirmedTvLive(info)) advance();
+      } catch { advance(); }
+      finally { checking = false; }
+    }, 60000);
     try {
       player = new api.Player(frame, {
         events: {
@@ -454,6 +355,7 @@ async function setup() {
             report(switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
           },
           onError(event) {
+            if (!active()) return;
             if (event.data === 153 && floatingWindow?.host === activeHost) {
               returnFromFloating(floatingWindow);
               return;
@@ -471,20 +373,11 @@ async function setup() {
             if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
             if (event.data === api.PlayerState.PLAYING) radio?.pause();
             if (event.data === api.PlayerState.PLAYING) report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
-            if (event.data === api.PlayerState.ENDED) {
-              if (source.liveOnly) advance();
-              else report(`${name}: reprodução encerrada. Escolha outro canal se quiser continuar.`);
-            }
+            if (event.data === api.PlayerState.ENDED) advance();
           },
         },
       });
     } catch { advance(); }
-  }
-
-  function resumePosition() {
-    if (!lastOrder[0]?.detail?.toLowerCase().includes("reprise")) return 0;
-    try { return Math.max(0, Math.floor(Number(player?.getCurrentTime?.()) || 0)); }
-    catch { return 0; }
   }
 
   function dismissFloating() {
@@ -495,10 +388,9 @@ async function setup() {
 
   function returnFromFloating(view) {
     if (floatingWindow !== view) return;
-    const resume = player ? resumePosition() : view.resume || 0;
     dismissFloating();
     // O vídeo volta para a janela flutuante da barra (o painel pode estar fechado).
-    if (lastOrder[0]) void play(lastOrder, false, resume);
+    if (lastOrder[0]) void play(lastOrder);
   }
 
   async function openFloating() {
@@ -508,7 +400,6 @@ async function setup() {
       return;
     }
     const previous = generation;
-    const resume = resumePosition();
     opening = true;
     floating.disabled = true;
     let host;
@@ -543,7 +434,7 @@ async function setup() {
       floatingWindow = view;
       host.addEventListener("pagehide", () => returnFromFloating(view), { once: true });
       back.addEventListener("click", () => returnFromFloating(view));
-      void play(lastOrder, false, resume);
+      void play(lastOrder);
     } catch {
       if (host && !host.closed) host.close();
       report("O navegador não abriu a janela externa. Use − para minimizar dentro do Radar.");
@@ -559,90 +450,12 @@ async function setup() {
     mini.textContent = compact ? "↗" : "−";
   }
 
-  let liveRequest = 0;
-  async function playLiveEvent(videoId) {
-    const eligible = sources.filter((button) => button.dataset.tvLiveEvent === "true");
-    const selected = eligible.find((button) => button.dataset.tvId === videoId);
-    if (!panel.open) {
-      panel.show();
-      launcher.setAttribute("aria-expanded", "true");
-      close.focus();
-    }
-    if (!selected) {
-      report("Não foi possível localizar este sinal no catálogo. Recarregue a página ou confira a agenda oficial.");
-      return;
-    }
-    const request = ++liveRequest;
-    const turn = generation;
-    const active = () => request === liveRequest && turn === generation && panel.open;
-    report("Conferindo se o sinal oficial está ao vivo…");
-    try {
-      const ids = eligible.map((button) => button.dataset.tvId);
-      const response = await fetch(`/api/youtube-live?ids=${ids.join(",")}`, {
-        headers: { accept: "application/json" }, signal: AbortSignal.timeout(7000),
-      });
-      if (!response.ok) throw new Error("Verificação indisponível");
-      const data = await response.json();
-      if (!Array.isArray(data?.videos)) throw new Error("Verificação inválida");
-      if (!active()) return;
-      const current = data.videos.find((entry) => entry.videoId === videoId);
-      if (!current) { report("Sinal oficial ainda não confirmado. Confira a agenda."); return; }
-      if (current.ended === true) { report("Esta transmissão terminou. Escolha outro evento na agenda."); return; }
-      if (current.upcoming === true) { report("Esta transmissão ainda não começou."); return; }
-      if (current.live !== true) { report("Sinal oficial fora do ar no momento."); return; }
-      const order = [selected, ...eligible.filter((button) => button !== selected)]
-        .filter((button) => data.videos.some((entry) => entry.videoId === button.dataset.tvId
-          && entry.live === true && entry.embeddable === true))
-        .map((button) => ({ type: "video", videoId: button.dataset.tvId, name: button.dataset.tvName,
-          detail: button.dataset.tvKind, embeddable: true, liveOnly: true }));
-      if (!order.length) { report("Nenhum sinal oficial ao vivo permite reprodução aqui."); return; }
-      void play(order);
-    } catch {
-      if (active()) report("Não foi possível confirmar o sinal oficial. Tente novamente em instantes.");
-    }
-  }
-
-  // Pedidos da hero e dos cartões da BravaTV: o vídeo toca na janela
-  // flutuante da barra, nunca no YouTube. Quando o vídeo existe no painel,
-  // usa o botão dele (com a cadeia de fallback); senão, toca direto.
+  // O listener fica disponível antes de qualquer consulta de catálogo.
   window.addEventListener("brava-tv:play", (event) => {
     const detail = event?.detail || {};
-    if (!isValidVideoId(detail.videoId)) return;
-    if (detail.liveEvent === true) { void playLiveEvent(detail.videoId); return; }
-    if (detail.liveOnly === true) {
-      const live = [{ ...detail, type: "video" }, ...(Array.isArray(detail.fallbacks) ? detail.fallbacks : [])];
-      void play(live.filter((item, index) => item.liveOnly === true && isValidVideoId(item.videoId)
-        && live.findIndex((other) => other.videoId === item.videoId) === index));
-      return;
-    }
-    const matched = sources.find((button) => button.dataset.tvId === detail.videoId);
-    if (matched) {
-      const group = matched.dataset.tvGroup;
-      void play([matched, ...sources.filter((source) => source !== matched && source.dataset.tvGroup === group)]);
-      return;
-    }
-    void play([{
-      type: "video",
-      videoId: detail.videoId,
-      name: detail.name || detail.title || "Transmissão",
-      detail: detail.detail || "",
-      embeddable: detail.embeddable,
-    }]);
-  });
-
-  // Pedidos de rádio da hero: tocam dentro da barra, com o painel aberto
-  // para mostrar o áudio e o status.
-  window.addEventListener("brava-tv:radio", (event) => {
-    const detail = event?.detail || {};
-    if (typeof detail.streamUrl !== "string") return;
-    const matched = sources.find((button) => button.dataset.tvAudio === detail.streamUrl);
-    if (!matched) return;
-    if (!panel.open) {
-      panel.show();
-      launcher.setAttribute("aria-expanded", "true");
-    }
-    const group = matched.dataset.tvGroup;
-    void play([matched, ...sources.filter((source) => source !== matched && source.dataset.tvGroup === group)]);
+    if (detail.liveOnly !== true || !isValidVideoId(detail.videoId)) return;
+    const alternatives = Array.isArray(detail.fallbacks) ? detail.fallbacks.filter((item) => item.liveOnly === true) : [];
+    void play([detail, ...alternatives]);
   });
 
   if (floating && floatingAPI && typeof floatingAPI.requestWindow === "function") {
@@ -660,20 +473,20 @@ async function setup() {
     panel.show();
     close.focus();
     launcher.setAttribute("aria-expanded", "true");
-    report(sources.length
-      ? "Escolha vídeo ou narração. O player só carrega depois do seu toque."
-      : "Não foi possível carregar o catálogo agora. Recarregue a página para tentar de novo.");
+    list.replaceChildren();
+    void refreshSources();
   });
+  // Com o painel aberto, aguarda a entrada de novas transmissões sem autoplay.
+  setInterval(() => { if (panel.open && !panel.hasAttribute("data-mini")) void refreshSources(); }, 60000);
   mini.addEventListener("click", () => setMini(!panel.hasAttribute("data-mini")));
   close.addEventListener("click", () => panel.close());
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !document.fullscreenElement) panel.close();
   });
   panel.addEventListener("close", () => {
-    liveRequest += 1;
+    catalogRequest += 1;
     // Fechar o painel NÃO para o vídeo da janela flutuante: o visitante
-    // continua navegando com o vídeo visível. Só o áudio do painel para.
-    stopAudio();
+    // continua navegando com o vídeo visível.
     if (floatingWindow) {
       dismissFloating();
       flutuanteOpen = false;
@@ -682,16 +495,10 @@ async function setup() {
     if (!flutuanteOpen) {
       lastOrder = [];
       if (floating) floating.disabled = true;
-      for (const button of sources) button.setAttribute("aria-pressed", "false");
     }
     launcher.setAttribute("aria-expanded", "false");
     setMini(false);
     launcher.focus({ preventScroll: true });
   });
-  for (const button of sources) button.addEventListener("click", () => {
-    if (button.dataset.tvLiveEvent === "true") { void playLiveEvent(button.dataset.tvId); return; }
-    liveRequest += 1;
-    const group = button.dataset.tvGroup;
-    void play([button, ...sources.filter((source) => source !== button && source.dataset.tvGroup === group)]);
-  });
+
 }

@@ -69,7 +69,21 @@ class NavigationTest(unittest.TestCase):
     def tearDown(self):
         self.assertEqual([], self.errors)
 
+    def mock_tv_status(self, *, active=("LFOjqjDr_2I", "5XOm801fd_c"), ended=(), upcoming=(), blocked=()):
+        ended = set(ended)
+        self.context.route("**/api/youtube-live", lambda route: route.fulfill(json={"channels": []}))
+        def status(route):
+            ids = parse_qs(urlparse(route.request.url).query).get("ids", [""])[0].split(",")
+            route.fulfill(json={"videos": [
+                {"videoId": id, "live": id in active and id not in ended and id not in upcoming,
+                 "embeddable": id not in blocked, "ended": id in ended, "upcoming": id in upcoming}
+                for id in ids
+            ]})
+        self.context.route("**/api/youtube-live?ids=*", status)
+        return ended
+
     def test_brava_tv_on_both_radares_with_local_fallback(self):
+        self.mock_tv_status()
         requested = []
         def fake_player(route):
             route.fulfill(content_type="application/javascript", body=r"""
@@ -78,7 +92,7 @@ class NavigationTest(unittest.TestCase):
                 Player: class {
                   constructor(frame, opts) {
                     setTimeout(() => {
-                      if (frame.src.includes("p_TH5mAn1BQ")) {
+                      if (frame.src.includes("5XOm801fd_c")) {
                         opts.events.onError({data: 101});
                       } else {
                         opts.events.onReady();
@@ -117,19 +131,19 @@ class NavigationTest(unittest.TestCase):
         expect(news_tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
         # O vídeo abre na janela flutuante da barra, nunca dentro do painel.
         flutuante = self.page.locator("#brava-tv-flutuante")
-        news_tv.get_by_role("button", name="Xsports", exact=False).click()
+        news_tv.get_by_role("button", name="Canal GOAT", exact=False).click()
         expect(news_tv).not_to_be_visible()
         expect(flutuante).to_be_visible()
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
-        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Magnus × Joinville")
-        expect(flutuante.locator("[data-flutuante-title]")).to_contain_text("Xsports")
-        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Al Diriyah")
+        expect(flutuante.locator("[data-flutuante-title]")).to_contain_text("Canal GOAT")
+        self.assertEqual(["/embed/LFOjqjDr_2I"], requested)
         # Minimizar vira barrinha compacta e o vídeo segue montado; restaurar volta.
         flutuante.get_by_role("button", name="Minimizar player").click()
         expect(flutuante).to_have_attribute("data-mini", "")
         expect(flutuante.locator("iframe")).to_have_count(1)
         expect(flutuante.locator("[data-flutuante-title]")).to_be_visible()
-        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
+        self.assertEqual(["/embed/LFOjqjDr_2I"], requested)
         flutuante.get_by_role("button", name="Restaurar player").click()
         expect(flutuante).not_to_have_attribute("data-mini", "")
         expect(flutuante.locator("iframe")).to_be_visible()
@@ -138,7 +152,7 @@ class NavigationTest(unittest.TestCase):
         expect(flutuante).not_to_be_visible()
         expect(flutuante.locator("iframe")).to_have_count(0)
         expect(self.page.locator("#radio-brava")).to_be_visible()
-        self.assertEqual(["/embed/tTVrv_ljmHU"], requested)
+        self.assertEqual(["/embed/LFOjqjDr_2I"], requested)
         requested.clear()
         self.page.set_viewport_size({"width": 320, "height": 640})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
@@ -159,34 +173,35 @@ class NavigationTest(unittest.TestCase):
         expect(tv.get_by_role("link")).to_have_count(0)
         expect(tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
         self.assertLessEqual(tv.bounding_box()["x"] + tv.bounding_box()["width"], 320)
-        tv.get_by_role("button", name="Xsports", exact=False).click()
-        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("reprise oficial")
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/tTVrv_ljmHU"))
+        tv.get_by_role("button", name="Canal GOAT", exact=False).click()
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Al Diriyah")
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
         # Fecha a janela para clicar na próxima transmissão no painel.
         flutuante.get_by_role("button", name="Fechar player").click()
         expect(flutuante).not_to_be_visible()
         launcher.click()
         expect(tv).to_be_visible()
-        tv.get_by_role("button", name=re.compile(r"ge tv Brasil × Alemanha")).click()
-        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Sinal alternativo: Rádio Bandeirantes")
-        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("narração sem imagens do jogo")
+        tv.get_by_role("button", name=re.compile(r"ge tv")).click()
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Sinal alternativo: Canal GOAT")
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Al Diriyah")
         expect(flutuante.locator("iframe")).to_have_count(1)
         expect(flutuante.locator("iframe")).to_have_attribute("allowfullscreen", "")
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
+        self.assertEqual(["/embed/LFOjqjDr_2I", "/embed/5XOm801fd_c", "/embed/LFOjqjDr_2I"], requested)
         # A janela acompanha a navegação na página.
         self.page.locator("#classificacao").scroll_into_view_if_needed()
         self.page.get_by_role("button", name="Todas as editorias").click()
         self.page.locator("#sports-news-list").get_by_text("Ler sem sair").click()
         expect(self.page.get_by_text("Resumo visivel sem sair da pagina.")).to_be_visible()
         expect(flutuante.locator("iframe")).to_be_in_viewport()
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
-        self.assertEqual(["/embed/tTVrv_ljmHU", "/embed/p_TH5mAn1BQ", "/embed/-n3OMD6Evk8"], requested)
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/LFOjqjDr_2I"))
+        self.assertEqual(["/embed/LFOjqjDr_2I", "/embed/5XOm801fd_c", "/embed/LFOjqjDr_2I"], requested)
         flutuante.get_by_role("button", name="Fechar player").click()
         expect(flutuante.locator("iframe")).to_have_count(0)
         expect(self.page.locator("#radio-brava")).to_be_visible()
         expect(launcher).to_have_attribute("aria-expanded", "false")
     def test_external_picture_in_picture_keeps_official_referrer(self):
+        self.mock_tv_status()
         requests = []
         self.context.route("https://www.youtube.com/iframe_api",
             lambda route: route.fulfill(content_type="application/javascript", body="""
@@ -210,16 +225,16 @@ class NavigationTest(unittest.TestCase):
             self.skipTest("Picture-in-picture externo não é suportado neste ambiente.")
         expect(pip).to_be_disabled()
         flutuante = self.page.locator("#brava-tv-flutuante")
-        tv.get_by_role("button", name="Xsports", exact=False).click()
+        tv.get_by_role("button", name="Canal GOAT", exact=False).click()
         expect(flutuante).to_be_visible()
-        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("reprise oficial")
+        expect(flutuante.locator("[data-flutuante-status]")).to_contain_text("Al Diriyah")
         external = flutuante.get_by_role("button", name="Janela fora do site")
         expect(external).to_be_enabled()
         external.click()
         self.page.wait_for_function("""() => !!window.documentPictureInPicture.window?.document.querySelector('iframe')""", timeout=6000)
         self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('[role="status"]')?.textContent.includes('Janela externa aberta')""", timeout=6000)
         expect(flutuante).not_to_be_visible()
-        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('start=42')""")
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('embed/LFOjqjDr_2I') && !window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('start=')""")
         self.assertGreaterEqual(len(requests), 2)
         self.assertEqual(requests[-1][1], self.url)
         self.assertEqual(urlparse(requests[-1][0]).netloc, "www.youtube-nocookie.com")
@@ -229,67 +244,42 @@ class NavigationTest(unittest.TestCase):
         expect(other.get_by_text("Outro site de teste")).to_be_visible()
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window.closed"))
         self.page.evaluate("window.documentPictureInPicture.window.document.querySelector('button').click()")
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("start=42"))
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("embed/LFOjqjDr_2I"))
         expect(flutuante.locator("[data-flutuante-status]")).not_to_contain_text("Janela externa aberta")
         self.assertTrue(self.page.evaluate("!window.documentPictureInPicture.window"))
         flutuante.get_by_role("button", name="Minimizar player").click()
         expect(flutuante).to_have_attribute("data-mini", "")
-    def test_sports_tv_plays_regional_radio_inside_panel(self):
-        self.context.add_init_script("""
-            HTMLMediaElement.prototype.play = async function() {
-                this.dispatchEvent(new Event('playing'));
-            };
-        """)
-        self.context.route("https://cast4.audiostream.com.br:20010/**",
-                           lambda route: route.fulfill(content_type="audio/mpeg", body=""))
-        api_requests = []
-        self.context.route("https://www.youtube.com/iframe_api",
-                           lambda route: (api_requests.append(route.request.url), route.abort()))
-        self.page.goto(self.url + "radar-esporte.html")
-        self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
-        dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
-        group = dial.get_by_role("group", name="Rádios pelo Brasil")
-        expect(group.get_by_role("button", name="Rádio Jornal", exact=False)).to_be_visible()
-        expect(group.get_by_role("button", name="Rádio Rio Mar", exact=False)).to_be_visible()
-        expect(group.get_by_role("button", name="Banda B", exact=False)).to_be_visible()
-        expect(dial.get_by_role("button", name="Canal GOAT", exact=False)).to_have_count(2)
-        expect(dial.get_by_role("button", name="ge tv", exact=False)).to_have_count(2)
-        goias = dial.get_by_role("group", name="Rádios de Goiás")
-        expect(goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False)).to_be_visible()
-        goias.get_by_role("button", name="Sagres 730", exact=False).click()
-        audio = dial.locator("audio")
-        expect(audio).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
-        expect(dial.get_by_role("status")).to_contain_text("Sagres 730")
-        self.assertEqual(api_requests, [])
-        dial.get_by_role("button", name="Minimizar Brava TV").click()
-        expect(audio).to_have_count(1)
-        dial.get_by_role("button", name="Fechar Brava TV").click()
-        expect(self.page.locator("#brava-tv audio")).to_have_count(0)
-
-    def test_goias_radio_uses_only_live_audio_and_local_fallback(self):
-        self.context.add_init_script("""
-            HTMLMediaElement.prototype.play = async function () {
-                if (this.src.includes("suaradionanet.net"))
-                    throw new DOMException("Simulated source failure", "NotSupportedError");
-                this.dispatchEvent(new Event("playing"));
-            };
-        """)
-        for domain in ("https://casthttps.suaradionanet.net/**", "https://cast4.audiostream.com.br:20010/**"):
-            self.context.route(domain, lambda route: route.fulfill(content_type="audio/mpeg", body=""))
-        for path in ("noticias.html", "radar-esporte.html"):
+    def test_tv_hides_radio_replays_and_unconfirmed_signals_on_four_pages(self):
+        self.mock_tv_status(active=("tTVrv_ljmHU", "-n3OMD6Evk8", "5XOm801fd_c"),
+                            ended=("LFOjqjDr_2I",), upcoming=("5XOm801fd_c",))
+        self.context.route("https://www.youtube-nocookie.com/embed/**", lambda route: route.abort())
+        for path in ("", "noticias.html", "radar-esporte.html", "bravatv.html"):
             with self.subTest(path=path):
-                self.page.goto(self.url + path, wait_until="domcontentloaded")
-                self.page.get_by_role("button", name="Abrir Brava TV Esportes").click()
+                self.page.goto(self.url + path)
+                self.page.locator("#brava-tv-open").click()
                 dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
-                goias = dial.get_by_role("group", name="Rádios de Goiás")
-                expect(goias.locator("[data-tv-id]")).to_have_count(0)
-                expect(goias.locator("[data-tv-audio]")).to_have_count(2)
-                expect(dial.locator("audio, iframe")).to_have_count(0)
-                goias.get_by_role("button", name="Bandeirantes Goiânia", exact=False).click()
-                expect(dial.get_by_role("status")).to_contain_text("Sinal alternativo: Sagres 730")
-                expect(dial.locator("audio")).to_have_attribute("src", "https://cast4.audiostream.com.br:20010/stream")
-                expect(dial.locator("iframe")).to_have_count(0)
-                expect(self.page).to_have_url(self.url + path)
+                expect(dial.get_by_role("status")).to_contain_text("Sem transmissão oficial ao vivo")
+                expect(dial.locator("[data-tv-id], audio, iframe")).to_have_count(0)
+                expect(dial.get_by_text("Reprise")).to_have_count(0)
+                expect(dial.get_by_text("Rádios de Goiás")).to_have_count(0)
+                dial.get_by_role("button", name="Fechar Brava TV").click()
+                expect(self.page.locator("#radio-brava audio")).to_have_count(1)
+
+    def test_tv_rechecks_after_list_and_never_loads_an_ended_video(self):
+        ended = self.mock_tv_status(active=("LFOjqjDr_2I",))
+        requested = []
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: (requested.append(route.request.url), route.abort()))
+        self.page.goto(self.url + "noticias.html")
+        self.page.locator("#brava-tv-open").click()
+        station = self.page.locator("#brava-tv").get_by_role("button", name="Canal GOAT", exact=False)
+        expect(station).to_be_visible()
+        ended.add("LFOjqjDr_2I")
+        station.click()
+        floater = self.page.locator("#brava-tv-flutuante")
+        expect(floater).to_contain_text("Sem outro sinal oficial ao vivo agora")
+        expect(floater.locator("iframe")).to_have_count(0)
+        self.assertEqual(requested, [])
 
     def test_radio_brava_links_open_the_integrated_player(self):
         for width in (320, 1440):
@@ -951,6 +941,7 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_brava_tv_hero_opens_floating_window_inside_bar(self):
+        self.mock_tv_status()
         self.context.add_init_script("""
             HTMLMediaElement.prototype.play = async function() {
                 this.dispatchEvent(new Event('playing'));
@@ -1040,21 +1031,12 @@ class NavigationTest(unittest.TestCase):
         flutuante.get_by_role("button", name="Fechar player").click()
         expect(flutuante).not_to_be_visible()
         expect(flutuante.locator("iframe")).to_have_count(0)
-        page.locator("#esportes-lista").get_by_role("button", name="Assistir").first.click()
+        page.locator("#esportes-lista").get_by_role("button", name="Assistir ao vivo").first.click()
         expect(flutuante).to_be_visible()
-        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/-n3OMD6Evk8"))
+        expect(flutuante.locator("iframe")).to_have_attribute("src", re.compile("youtube-nocookie.com/embed/5XOm801fd_c"))
         flutuante.get_by_role("button", name="Fechar player").click()
-        # A rádio de Goiás toca dentro da barra, com o painel aberto.
-        page.locator("#esportes-radios-go").get_by_role("button", name="Ouvir na barra").first.click()
-        dialog = page.get_by_role("dialog", name="Brava TV Esportes")
-        expect(dialog).to_be_visible()
-        expect(dialog.locator("audio")).to_have_attribute("src", "https://casthttps.suaradionanet.net/13633/stream")
-        expect(dialog.get_by_role("status")).to_contain_text("Bandeirantes Goiânia")
-        page.get_by_role("button", name="Volume da barra Brava").click()
-        page.get_by_role("slider", name="Volume").fill("40")
-        expect(dialog.locator("audio")).to_have_js_property("volume", .4)
-        page.get_by_role("slider", name="Volume").press("Escape")
-
+        expect(page.locator("#brava-tv audio")).to_have_count(0)
+        expect(page.locator("#radio-brava audio")).to_have_count(1)
 
     def test_brava_tv_live_keeps_mini_on_next_confirmed_signal(self):
         self.context.route("**/api/youtube-live", lambda route: route.fulfill(json={"channels": []}))
@@ -1755,6 +1737,7 @@ class NavigationTest(unittest.TestCase):
         self.assertEqual(page.url, self.url)
 
     def test_home_dock_replaces_ambient_with_shared_radio_volume(self):
+        self.mock_tv_status()
         requests = []
         self.context.add_init_script("""
             HTMLMediaElement.prototype.play = async function () {
@@ -1815,10 +1798,8 @@ class NavigationTest(unittest.TestCase):
             dock.get_by_role("button", name="Abrir Brava TV Esportes").click()
             dialog = self.page.get_by_role("dialog", name="Brava TV Esportes")
             expect(dialog.locator("iframe")).to_have_count(0)
-            for station in ("Sagres 730", "Rádio Rio Mar"):
-                dialog.get_by_role("button", name=station, exact=False).click()
-                expect(dialog.locator("audio")).to_have_js_property("volume", .35)
-            dialog.get_by_role("button", name="Rádio Jornal", exact=False).click()
+            expect(dialog.locator("audio")).to_have_count(0)
+            dialog.get_by_role("button", name="Canal GOAT", exact=False).click()
             expect(self.page.locator("body")).to_have_attribute("data-youtube-volume", "35")
             volume.click()
             slider.fill("0")

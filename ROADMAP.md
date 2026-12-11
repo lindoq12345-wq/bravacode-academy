@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Separar rádio e TV da barra, verificando sinais oficiais e descartando reprises.
+
 - [x] Preservar matérias e links antigos além das 100 entradas do feed, com arquivo paginado.
 
 - [x] Indicar FIFA+ e UEFA.tv na agenda e no catálogo, sem incorporar sinal não verificado.

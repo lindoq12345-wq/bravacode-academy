@@ -4,54 +4,6 @@
       "id": "transmissoes",
       "items": [
         {
-          "channelHandle": null,
-          "channelId": "UCF453hXTROcm9CfCERYUjtQ",
-          "date": "2026-12-09",
-          "detail": "Palmeiras × Toluca · narração sem imagens",
-          "id": "bandeirantes-palmeiras-toluca",
-          "kind": "narração sem imagens do jogo",
-          "name": "Rádio Bandeirantes",
-          "status": "narracao",
-          "type": "video",
-          "videoId": "-n3OMD6Evk8"
-        },
-        {
-          "channelHandle": null,
-          "channelId": "UC0QZA42o3-fhHhTlqoF4S-Q",
-          "date": "2026-12-09",
-          "detail": "Palmeiras × Toluca · narração sem imagens",
-          "id": "verdao-palmeiras-toluca",
-          "kind": "narração sem imagens do jogo",
-          "name": "Web Rádio Verdão",
-          "status": "narracao",
-          "type": "video",
-          "videoId": "rYjPe4Bj81Y"
-        },
-        {
-          "channelHandle": null,
-          "channelId": "UCH-BU-Os3JSo2L8lBQ",
-          "date": null,
-          "detail": "Magnus × Joinville · reprise oficial da final da LNF",
-          "id": "xsports-magnus-joinville",
-          "kind": "reprise oficial: Magnus × Joinville",
-          "name": "Xsports",
-          "status": "reprise",
-          "type": "video",
-          "videoId": "tTVrv_ljmHU"
-        },
-        {
-          "channelHandle": "goatbr",
-          "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
-          "date": null,
-          "detail": "Elversberg × Stuttgart · reprise oficial",
-          "id": "goat-elversberg-stuttgart",
-          "kind": "reprise oficial: Elversberg × Stuttgart",
-          "name": "Canal GOAT",
-          "status": "reprise",
-          "type": "video",
-          "videoId": "aN1HSGvMQgU"
-        },
-        {
           "channelHandle": "goatbr",
           "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
           "date": "2026-12-10",
@@ -62,18 +14,6 @@
           "status": "programado",
           "type": "video",
           "videoId": "LFOjqjDr_2I"
-        },
-        {
-          "channelHandle": "getv",
-          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
-          "date": "2026-12-09",
-          "detail": "Brasil × Alemanha · futsal de 9 dez.",
-          "id": "getv-brasil-alemanha",
-          "kind": "Brasil × Alemanha, futsal de 9 dez.",
-          "name": "ge tv",
-          "status": "aired",
-          "type": "video",
-          "videoId": "p_TH5mAn1BQ"
         },
         {
           "channelHandle": "getv",
@@ -150,36 +90,12 @@
           "status": "radio",
           "type": "video",
           "videoId": "CClwx2p-ero"
-        },
-        {
-          "channelHandle": null,
-          "channelId": "UC9T0ZAarQHL4cJGFzORVsFg",
-          "date": null,
-          "detail": "Minas Gerais · Rádio Esportes (reprise no YouTube)",
-          "id": "itatiaia",
-          "kind": "reprise do programa Rádio Esportes",
-          "name": "Itatiaia",
-          "status": "reprise",
-          "type": "video",
-          "videoId": "bjQFMu1B-TA"
-        },
-        {
-          "channelHandle": null,
-          "channelId": "UCRC3upGcj_decdPi7JXT7Bg",
-          "date": null,
-          "detail": "Rio Grande do Sul · Sala de Redação (reprise no YouTube)",
-          "id": "gaucha",
-          "kind": "reprise do programa Sala de Redação",
-          "name": "Rádio Gaúcha",
-          "status": "reprise",
-          "type": "video",
-          "videoId": "EtdXGPWlHjQ"
         }
       ],
       "title": "Rádios pelo Brasil"
     }
   ],
-  "note": "Fonte única das transmissões de esporte: a hero da BravaTV (bravatv.html) e o painel Brava TV da barra flutuante (brava-tv-esporte.js) leem este arquivo. Para atualizar a agenda, edite só aqui: datas em ISO (AAAA-MM-DD), status programado | reprise | narracao | aired | radio. Nunca marque um jogo passado como programado.",
+  "note": "Agenda de candidatos oficiais para a BravaTV. Na seção transmissoes, cadastre apenas eventos programados, com data ISO; só a API confirma se podem tocar ao vivo. Os registros de rádio não são lidos pelo painel de TV.",
   "updated": "2026-12-09",
   "version": 1
 }
