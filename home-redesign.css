@@ -961,7 +961,7 @@ body.portal-edition .study-card { animation-delay: .22s; }
 body.portal-edition .utility-heading { max-width: 760px; }
 body.portal-edition .utility-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
   gap: 1rem;
 }
 body.portal-edition .utility-card {
@@ -1111,4 +1111,14 @@ body.portal-edition .utility-card--entertainment .utility-icon {
   border-image: none;
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
+}
+
+body.portal-edition .utility-card--auto {
+  background:
+    radial-gradient(20rem 14rem at 110% -20%, rgb(45 212 191 / .2), transparent 68%),
+    linear-gradient(150deg, color-mix(in srgb, var(--surface) 92%, #0f766e), var(--surface));
+}
+body.portal-edition .utility-card--auto .utility-icon {
+  background: linear-gradient(135deg, #0f766e, #14b8a6 58%, #84cc16 150%);
+  box-shadow: 0 12px 26px rgb(20 184 166 / .3);
 }
