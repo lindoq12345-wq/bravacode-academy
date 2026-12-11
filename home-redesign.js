@@ -45,7 +45,6 @@ const revealSelector = [
   '.practice-workbench',
   '.catalog-module',
   '.catalog li',
-  '#cursos',
   '#progresso',
   '#apoio',
 ].join(',');
