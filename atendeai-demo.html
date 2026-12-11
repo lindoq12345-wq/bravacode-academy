@@ -127,10 +127,10 @@
       </div>
       <form id="demo-form" class="demo-form">
         <label for="demo-input">Sua mensagem</label>
-        <input id="demo-input" name="mensagem" type="text" minlength="3" maxlength="1000" placeholder="Ex.: Meu pedido está atrasado e ainda não chegou" autocomplete="off" required>
+        <input id="demo-input" name="mensagem" type="text" minlength="3" maxlength="1000" placeholder="Ex.: Meu pedido está atrasado e ainda não chegou" autocomplete="off" aria-describedby="demo-hint" required>
         <button type="submit" id="demo-send" aria-label="Enviar mensagem" title="Enviar"><svg class="demo-send-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button>
       </form>
-      <p class="demo-hint">A mensagem precisa ter de 3 a 1000 caracteres.</p>
+      <p class="demo-hint" id="demo-hint">A mensagem precisa ter de 3 a 1000 caracteres.</p>
       <noscript><p class="demo-hint">Ative o JavaScript para conversar com a demonstração.</p></noscript>
     </section>
 
