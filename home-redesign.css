@@ -956,3 +956,71 @@ body.portal-edition .study-card { animation-delay: .22s; }
   body.portal-edition .academy-header { position: static; box-shadow: none; }
   html.js-redesign body.portal-edition [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Utility hub: vagas, em alta e tecnologia sem lotar o cabeçalho */
+body.portal-edition .utility-heading { max-width: 760px; }
+body.portal-edition .utility-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+body.portal-edition .utility-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-height: 210px;
+  padding: clamp(1.25rem, 2.4vw, 1.8rem);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--pro-radius);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--surface) 94%, #6558e8), var(--surface));
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgb(0 0 0 / .1);
+  transition: transform .35s var(--pro-ease), border-color .35s ease, box-shadow .35s ease;
+}
+body.portal-edition .utility-card::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  right: -95px;
+  top: -105px;
+  border: 1px solid rgb(139 127 255 / .3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgb(16 185 129 / .05);
+  transition: transform .7s var(--pro-ease);
+}
+body.portal-edition .utility-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--pro-brand) 52%, var(--line));
+  box-shadow: var(--pro-shadow);
+}
+body.portal-edition .utility-card:hover::after { transform: scale(1.18) rotate(18deg); }
+body.portal-edition .utility-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, var(--pro-brand), var(--pro-accent) 150%);
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 850;
+  box-shadow: 0 12px 26px rgb(101 88 232 / .3);
+  transition: transform .4s var(--pro-ease);
+}
+body.portal-edition .utility-card:hover .utility-icon { transform: translateY(-3px) rotate(-6deg) scale(1.07); }
+body.portal-edition .utility-card strong { font-size: 1.35rem; letter-spacing: -.03em; }
+body.portal-edition .utility-card > span:not(.utility-icon) { color: var(--muted); line-height: 1.58; }
+body.portal-edition .utility-card em {
+  margin-top: auto;
+  padding-top: .8rem;
+  color: var(--accent);
+  font-style: normal;
+  font-weight: 820;
+}
+body.portal-edition .utility-card em::after { content: " →"; display: inline-block; transition: transform .25s var(--pro-ease); }
+body.portal-edition .utility-card:hover em::after { transform: translateX(5px); }
+@media (max-width: 1020px) { body.portal-edition .utility-grid { grid-template-columns: 1fr; } }

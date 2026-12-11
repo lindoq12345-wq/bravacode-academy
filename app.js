@@ -268,9 +268,19 @@ function academyHeroMarkup() {
   </article>
  </section>`;
 }
+function utilityHubMarkup() {
+ return `<section class="utility-hub" lang="pt-BR" dir="ltr" aria-labelledby="utilidade-title">
+  <div class="renew-heading"><p class="eyebrow">CANIVETE SUÍÇO BRAVACODE</p><h2 id="utilidade-title">Tudo que ajuda no seu dia</h2><p>Cursos, notícias, vagas, rádio, TV e tecnologia em um só lugar — conteúdo útil, sem tragédia.</p></div>
+  <div class="utility-grid">
+   <a class="utility-card" href="./vagas-tech.html"><span class="utility-icon" aria-hidden="true">↗</span><strong>Vagas</strong><span>Oportunidades de trabalho e utilidade pública para acompanhar todo dia.</span><em>Ver vagas</em></a>
+   <a class="utility-card" href="./noticias.html"><span class="utility-icon" aria-hidden="true">◎</span><strong>Em alta</strong><span>Assuntos do momento das redes e do Brasil, com fontes e sem notícias de tragédia.</span><em>Ver o Radar</em></a>
+   <a class="utility-card" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⌁</span><strong>Tecnologia</strong><span>IA, TVs novas, celulares modernos e o que muda na sua vida digital.</span><em>Explorar tecnologia</em></a>
+  </div>
+ </section>`;
+}
 function homeRestMarkup() {
  const lang = `lang="${locale}" dir="${directionForLocale(locale)}"`;
- return `${learningPathwayMarkup()}
+ return `${utilityHubMarkup()}${learningPathwayMarkup()}
  <section class="home-course localized-home" ${lang}><div><h2>${esc(tr('courseTitle'))}</h2>
   <p>${esc(tr('courseDescription'))}</p></div>
   <form class="learning-search" role="search"><label for="lesson-query">${esc(tr('search'))}</label>
