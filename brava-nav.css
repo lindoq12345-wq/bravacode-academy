@@ -176,3 +176,32 @@
     to {opacity:1;}
   }
 }
+
+/* "Mais seções": mesmo agrupamento em todos os cabeçalhos (canivete suíço). */
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra { position:relative; }
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary {
+  display:flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;list-style:none;
+  min-block-size:44px;padding:.3rem .67rem;font-weight:720;font-size:.8rem;line-height:1.18;white-space:nowrap;
+}
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary::-webkit-details-marker { display:none; }
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-chevron {
+  inline-size:.42rem;block-size:.42rem;margin-inline:.15rem;flex:none;
+  border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
+  transform:rotate(45deg) translateY(-.12rem);
+}
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra[open] > summary .radar-chevron { transform:rotate(225deg) translateY(-.12rem); }
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel {
+  position:absolute;z-index:30;inset-block-start:calc(100% + .5rem);inset-inline-end:0;
+  display:grid;gap:.35rem;min-inline-size:14rem;padding:.5rem;
+  border:1px solid var(--menu-line,var(--line,#dacbe5));border-radius:.85rem;
+  background:var(--menu-panel,var(--surface,#fff));box-shadow:0 1rem 2.5rem rgb(0 0 0 / .18);
+}
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel a[data-nav-tone] { justify-content:flex-start;text-align:start; }
+@media(max-width:72rem) {
+  :is(.academy-header,.revista-header) .radar-menu-extra { grid-column:1/-1; }
+  :is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary { justify-content:space-between; }
+  :is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel {
+    position:static;margin-top:.35rem;box-shadow:none;min-inline-size:0;
+    grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
+  }
+}
