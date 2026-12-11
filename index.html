@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="./radio-radar.css?v=mini2">
   <link rel="stylesheet" href="./brava-tv-esporte.css?v=tela1">
   <link rel="stylesheet" href="./home-brava-media.css?v=volume1">
+  <link rel="stylesheet" href="./home-redesign.css?v=pro1">
   <script type="module" src="./radio-radar.js?v=mini2"></script>
   <script type="module" src="./brava-tv-esporte.js?v=aovivo1"></script>
   <script type="module" src="./home-brava-media.js?v=volume1"></script>
@@ -53,8 +54,9 @@
     #nav-toggle,#theme,#language,#assistant-open,#install-app,#profile-menu,#portal-topics,#portal-retry{display:none!important}
     #primary-nav{display:flex!important;visibility:visible!important;position:static!important;flex-wrap:wrap}
   </style></noscript>
-  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=fifa2-icones-pix1").catch(()=>{}));</script>
-  <script type="module" src="app.js?v=pix-menu1"></script>
+  <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js?v=pro1").catch(()=>{}));</script>
+  <script type="module" src="app.js?v=pro1"></script>
+  <script type="module" src="./home-redesign.js?v=pro1"></script>
 </head>
 <body class="portal-edition academy-home-media">
   <div class="home-backdrop" aria-hidden="true"><span class="tema-radar is-on"></span><span></span></div>
@@ -103,8 +105,25 @@
     </form>
   </section>
   <main id="main" tabindex="-1" lang="pt-BR">
+    <section class="home-intro localized-home" id="inicio" lang="pt-BR" aria-labelledby="static-hero-title">
+      <div class="home-copy">
+        <p class="eyebrow">ACADEMY · ENSINO GRATUITO</p>
+        <h2 id="static-hero-title">Aprenda tecnologia<br><span>no seu ritmo.</span></h2>
+        <p class="home-tagline">Da notícia ao próximo projeto.</p>
+        <p>Lógica, Python no navegador e inteligência artificial em português, com aulas e projetos gratuitos para construir o seu futuro.</p>
+        <div class="action-row"><a class="button" href="#cursos">Explorar cursos</a><a class="text-button" href="#modulo-1">Começar com Python</a></div>
+        <div class="home-facts"><span><strong>480h</strong> planejadas</span><span><strong>12</strong> módulos</span><span><strong>R$ 0</strong> gratuito</span></div>
+      </div>
+      <article class="study-card" aria-label="Exemplo de código Python">
+        <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>
+        <div class="hero-code" aria-hidden="true"><div class="hero-code-bar"><i></i><i></i><i></i><span>primeiro-projeto.py</span></div><div class="hero-code-lines"><span class="hero-code-line" style="--line:0"><b>def</b> construir_futuro():</span><span class="hero-code-line" style="--line:1">&nbsp;&nbsp;ideia = <em>"aprender programação"</em></span><span class="hero-code-line" style="--line:2">&nbsp;&nbsp;<b>return</b> praticar(ideia) <span># todo dia</span></span></div></div>
+        <h2>Seu primeiro programa em Python</h2>
+        <p>Escreva, execute e revise código direto no navegador, sem instalar programas.</p>
+        <a class="study-link" href="#modulo-1">Abrir a trilha Python<span aria-hidden="true">→</span></a>
+      </article>
+    </section>
     <section class="portal-front" id="portal-front" data-static-cover lang="pt-BR" dir="ltr" aria-labelledby="portal-title">
-      <div class="portal-edition" id="inicio"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
+      <div class="portal-edition"><p><span aria-hidden="true"></span> RADAR BRAVACODE</p><time id="portal-edition-date"></time></div>
       <div class="portal-masthead">
         <div class="home-floats" aria-hidden="true"><span class="home-float">&lt;/&gt;</span><span class="home-float">print()</span><span class="home-float">{ }</span><span class="home-float">def</span><span class="home-float">=&gt;</span><span class="home-float">AI</span></div>
         <div>
