@@ -33,9 +33,7 @@ updateScrollState();
 // Scroll reveals, including sections/cards inserted later by app.js and the
 // Radar feed. Stagger is capped so long lists never feel sluggish.
 const revealSelector = [
-  '.portal-front',
   '.portal-story',
-  '.renew-section',
   '.renew-card',
   '.utility-hub',
   '.utility-card',
@@ -44,7 +42,6 @@ const revealSelector = [
   '.progress-panel',
   '.practice-workbench',
   '.catalog-module',
-  '.catalog li',
   '#progresso',
   '#apoio',
 ].join(',');
@@ -104,7 +101,7 @@ function animateCounter(element) {
   if (!Number.isFinite(target) || target === 0) return;
   const prefix = match[1] || '';
   const suffix = match[3] || '';
-  const duration = 1100;
+  const duration = 650;
   const start = performance.now();
   function frame(now) {
     const t = Math.min(1, (now - start) / duration);
