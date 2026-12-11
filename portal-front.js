@@ -6,6 +6,7 @@ const topics = Object.freeze({
   economia: 'Economia',
   esportes: 'Esportes',
   tech: 'Tecnologia',
+  filosofia: 'Filosofia',
 });
 const dateLong = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' });
 const dateShort = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: 'short', timeZone: 'America/Sao_Paulo' });
