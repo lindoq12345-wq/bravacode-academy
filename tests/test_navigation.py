@@ -865,13 +865,8 @@ class NavigationTest(unittest.TestCase):
                 toggle = header.locator("#nav-toggle")
                 if width <= 1152:
                     toggle.click()
-                summary = header.locator("#revista-menu-extra summary")
-                summary.focus()
-                self.page.keyboard.press("Enter")
                 expect(header.get_by_role("link", name="Conta")).to_be_visible()
-                self.page.keyboard.press("Escape")
-                expect(summary).to_be_focused()
-                expect(header.get_by_role("link", name="Conta")).to_have_count(0)
+                expect(header.get_by_role("link", name="AtendeAI", exact=True)).to_be_visible()
                 if width <= 1152:
                     self.page.keyboard.press("Escape")
                     expect(toggle).to_be_focused()
@@ -1002,7 +997,8 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_visible()
                     toggle.click()
                 expect(nav).to_be_visible()
-                nav.locator("#revista-menu-extra summary").click()
+                expect(nav.get_by_role("link", name="Radar Entretenimento", exact=True)).to_be_visible()
+                expect(nav.get_by_role("link", name="Filosofia", exact=True)).to_be_visible()
                 for target_path in ("./#cursos", "./#progresso", "./#apoio",
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
@@ -1021,12 +1017,9 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_focused()
                     expect(nav).to_be_hidden()
                     toggle.click()
-                if not nav.locator("#revista-menu-extra").evaluate("(el) => el.open"):
-                    nav.locator("#revista-menu-extra summary").click()
                 nav.get_by_role("link", name="Progresso", exact=True).click()
                 expect(self.page).to_have_url(self.url + "#progresso")
         self.page.goto(self.url + "noticias.html")
-        self.page.locator("#revista-menu-extra summary").click()
         self.page.get_by_role("link", name="Ajuda", exact=True).click()
         expect(self.page.locator("#assistant-panel")).to_be_visible()
 
@@ -1624,7 +1617,6 @@ class NavigationTest(unittest.TestCase):
         self.page.locator(".brand").click()
         expect(self.page.locator(".study-link")).to_be_visible()
         self.page.locator("#nav-toggle").click()
-        self.page.locator("#primary-nav .radar-menu-extra summary").click()
         self.page.locator("[data-route][href='#progresso']").click()
         expect(self.page.locator("h1")).to_have_text("Meu progresso")
 
@@ -1713,7 +1705,6 @@ class NavigationTest(unittest.TestCase):
         page.go_back()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar BravaCode")
         page.locator("#nav-toggle").click()
-        page.locator("#revista-menu-extra summary").click()
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
 
@@ -1998,7 +1989,7 @@ class NavigationTest(unittest.TestCase):
                     response = page.goto(self.url + route, wait_until="domcontentloaded")
                     self.assertTrue(response.ok)
                     header = page.locator(region)
-                    expect(page.locator('link[href="./brava-nav.css?v=capa3"]')).to_have_count(1)
+                    expect(page.locator('link[href="./brava-nav.css?v=temas1"]')).to_have_count(1)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     expect(header).to_have_css("border-image-source",
                                               "none" if route == "" else

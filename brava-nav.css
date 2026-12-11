@@ -94,7 +94,7 @@
   --menu-active: var(--menu-lilac);
 }
 :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
-  :is(nav a[href],.radar-menu-extra>summary,button,select,.radar-language,.profile-menu>summary):not(.radar-whatsapp,[hidden]),
+  :is(nav a[href],button,select,.radar-language,.profile-menu>summary):not(.radar-whatsapp,[hidden]),
 :root[data-theme] .study-header>a:not(.brand) {
   min-block-size:44px;
   border:1px solid color-mix(in srgb,var(--menu-active) 52%,var(--menu-line));
@@ -121,13 +121,13 @@
 :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) a:is([href$="#cursos"],[href$="#radio-brava"],[href$="estudar.html"]) { --menu-active:var(--menu-mint); }
 :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href$="#apoio"] { --menu-active:var(--menu-peach); }
 :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
-  :is(nav a[href],.radar-menu-extra>summary,button,.profile-menu>summary):not(.radar-whatsapp):hover,
+  :is(nav a[href],button,.profile-menu>summary):not(.radar-whatsapp):hover,
 :root[data-theme] .study-header>a:not(.brand):hover {
   border-color:var(--menu-active);
   background-color:color-mix(in srgb,var(--menu-panel) 84%,var(--menu-active));
 }
 :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header)
-  :is(nav a[aria-current="page"],nav a[aria-current="location"],button[aria-expanded="true"],.radar-menu-extra[open]>summary) {
+  :is(nav a[aria-current="page"],nav a[aria-current="location"],button[aria-expanded="true"]) {
   border-color:var(--menu-active);
   box-shadow:inset 0 -3px var(--menu-active);
 }
@@ -137,11 +137,9 @@
   outline-offset:2px;
 }
 :root[data-theme] :is(.academy-header,.revista-header) :is(.nav-panel,.radar-nav-panel) nav,
-:root[data-theme] .revista-header .radar-menu-extra-panel,
 :root[data-theme] .academy-header .profile-popover {
   --menu-glow:radial-gradient(ellipse at 98% 0%,color-mix(in srgb,var(--menu-lilac) 13%,transparent),transparent 72%);
 }
-:root[data-theme] .revista-header .radar-menu-extra-panel,
 :root[data-theme] .academy-header .profile-popover {
   background:var(--menu-glow),var(--menu-panel);
 }
@@ -163,7 +161,7 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   :root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
-    :is(nav a[href],button,.radar-menu-extra>summary):not(.radar-whatsapp) {
+    :is(nav a[href],button):not(.radar-whatsapp) {
     transition:background-color .18s ease,border-color .18s ease;
   }
   @media(max-width:72rem) {
@@ -177,33 +175,18 @@
   }
 }
 
-/* "Mais seções": mesmo agrupamento em todos os cabeçalhos (canivete suíço). */
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra { position:relative; }
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary {
-  display:flex;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;list-style:none;
-  min-block-size:44px;padding:.3rem .67rem;font-weight:720;font-size:.8rem;line-height:1.18;white-space:nowrap;
+/* Todos os temas visíveis no cabeçalho (sem agrupamento "Mais"):
+   desktop quebra em duas linhas; mobile abre em grade com tudo à vista. */
+:is(.academy-header,.revista-header,.sports-header,.carreira-header) nav {
+  display:flex;flex-wrap:wrap;align-items:center;gap:.32rem;
 }
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary::-webkit-details-marker { display:none; }
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-chevron {
-  inline-size:.42rem;block-size:.42rem;margin-inline:.15rem;flex:none;
-  border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;
-  transform:rotate(45deg) translateY(-.12rem);
-}
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra[open] > summary .radar-chevron { transform:rotate(225deg) translateY(-.12rem); }
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel {
-  position:absolute;z-index:30;inset-block-start:calc(100% + .5rem);inset-inline-end:0;
-  display:grid;gap:.35rem;min-inline-size:14rem;padding:.5rem;
-  border:1px solid var(--menu-line,var(--line,#dacbe5));border-radius:.85rem;
-  background:var(--menu-panel,var(--surface,#fff));box-shadow:0 1rem 2.5rem rgb(0 0 0 / .18);
-}
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel a[data-nav-tone] { justify-content:flex-start;text-align:start; }
+.academy-header .nav-panel { flex:1 1 30rem;min-width:0; }
+.revista-header .brava-nav { justify-content:flex-end; }
 @media(max-width:72rem) {
-  :is(.academy-header,.revista-header) .radar-menu-extra { grid-column:1/-1; }
-  :is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra > summary { justify-content:space-between; }
-  :is(.academy-header,.revista-header,.sports-header,.carreira-header) .radar-menu-extra-panel {
-    position:static;margin-top:.35rem;box-shadow:none;min-inline-size:0;
-    grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));
+  :is(.sports-header,.carreira-header) nav {
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));
+    width:100%;gap:.35rem;
   }
 }
 /* Âncora da Filosofia não fica escondida sob o cabeçalho fixo. */
-.philosophy-block { scroll-margin-block-start:5rem; }
+.philosophy-block { scroll-margin-block-start:9rem; }
