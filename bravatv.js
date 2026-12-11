@@ -125,7 +125,7 @@ function setStatus(message, tone = "") {
 // playback à barra (brava-tv-esporte.js) por evento. Nada abre o YouTube.
 function requestTvPlay(detail) {
   if (!document.querySelector("#radio-brava")) {
-    setStatus("A barra Brava TV não carregou nesta página. Recarregue e tente de novo.", "warn");
+    setStatus("A barra TV do Lindoq não carregou nesta página. Recarregue e tente de novo.", "warn");
     return;
   }
   const fallbacks = detail.liveOnly === true

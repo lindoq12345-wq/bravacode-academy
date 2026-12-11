@@ -332,7 +332,7 @@ function route(focus = false) {
   header.append(meta(item), sharing, sourceRow);
   article.replaceChildren(back, header, make('h2', t('happened')), articleText('p', item.summary, item),
     make('h2', t('matters')), articleText('p', item.importance, item), ...(item.museInvite ? [inviteCard(item.museInvite)].filter(Boolean) : []), make('h2', t('sources')), verifySources(item.sources), community(item, 2));
-  document.title = item.title + ' · Radar BravaCode';
+  document.title = item.title + ' · Lindoq no Radar';
   if (focus) title.focus();
 }
 async function load() {

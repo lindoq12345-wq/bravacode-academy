@@ -103,7 +103,7 @@ function markup() {
   if (!configured) {
     return '<strong>Progresso neste navegador</strong>' +
       '<p>O login Supabase por e-mail e senha aguarda a configuração do projeto. Depois de ativado, a conta poderá sincronizar o curso e os rascunhos entre dispositivos.</p>' +
-      '<p>Crie uma senha exclusiva da BravaCode; nunca use nem informe a senha da sua caixa de e-mail. Até conectar o serviço, limpar os dados deste navegador pode apagar seu progresso.</p>' +
+      '<p>Crie uma senha exclusiva do Lindoq no Radar; nunca use nem informe a senha da sua caixa de e-mail. Até conectar o serviço, limpar os dados deste navegador pode apagar seu progresso.</p>' +
       '<a href="README.md#ativar-conta-supabase">Ver como ativar a sincronização</a>';
   }
   if (initializationError) {
@@ -112,23 +112,23 @@ function markup() {
   }
   if (recovering && user) {
     return '<strong>Defina sua nova senha</strong><form id="account-reset-form" class="account-form">' +
-      '<label for="account-new-password">Nova senha da BravaCode</label>' +
+      '<label for="account-new-password">Nova senha do Lindoq no Radar</label>' +
       '<input id="account-new-password" name="password" type="password" minlength="12" autocomplete="new-password" required>' +
       '<button type="submit">Salvar nova senha</button></form>' +
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message) + '</p>';
   }
   if (pendingEmail || (user && !user.emailVerified)) {
     return '<strong>Confirme seu e-mail</strong><p>Enviamos uma confirmação para ' + escapeHtml(pendingEmail || user?.email || 'seu endereço') +
-      '. A sincronização começa após confirmar o endereço.</p><p>Use uma senha exclusiva da BravaCode; não reutilize a senha da sua caixa de e-mail.</p>' +
+      '. A sincronização começa após confirmar o endereço.</p><p>Use uma senha exclusiva do Lindoq no Radar; não reutilize a senha da sua caixa de e-mail.</p>' +
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message) + '</p>' +
       '<div class="account-actions"><button id="account-confirmed" type="button" class="secondary">Já confirmei, quero entrar</button>' +
       '<button id="account-resend-verification" type="button" class="secondary">Reenviar confirmação</button>' +
       '<button id="account-mode-signin" type="button" class="quiet-button">Voltar</button></div>';
   }
   if (user) {
-    return '<strong>' + escapeHtml(user.email || 'Conta BravaCode') + '</strong>' +
+    return '<strong>' + escapeHtml(user.email || 'Conta Lindoq no Radar') + '</strong>' +
       (newsReturn ? '<p><a href="' + newsReturn + '">Voltar para a notícia</a></p>' : '') +
-      '<p>Seu progresso e rascunhos sincronizam nesta conta quando há conexão. Use uma senha exclusiva da BravaCode.</p>' +
+      '<p>Seu progresso e rascunhos sincronizam nesta conta quando há conexão. Use uma senha exclusiva do Lindoq no Radar.</p>' +
       '<p id="account-feedback" role="status" aria-live="polite">' + escapeHtml(message || 'Conta conectada.') + '</p>' +
       '<div class="account-actions"><button id="account-sync-now" type="button" class="secondary">Sincronizar agora</button>' +
       '<button id="account-signout" type="button" class="quiet-button">Sair</button></div>' +
@@ -138,8 +138,8 @@ function markup() {
   }
   const signup = mode === 'signup';
   const providers = enabledOAuthProviders();
-  return '<strong>' + (signup ? 'Criar conta BravaCode' : 'Entrar na BravaCode') + '</strong>' +
-    '<p>Use seu e-mail e uma senha exclusiva da BravaCode. A senha da sua caixa de e-mail não é solicitada. Com o site hospedado e a sincronização ativa, você poderá continuar em outros dispositivos.</p>' +
+  return '<strong>' + (signup ? 'Criar conta Lindoq no Radar' : 'Entrar no Lindoq no Radar') + '</strong>' +
+    '<p>Use seu e-mail e uma senha exclusiva do Lindoq no Radar. A senha da sua caixa de e-mail não é solicitada. Com o site hospedado e a sincronização ativa, você poderá continuar em outros dispositivos.</p>' +
     '<div class="account-mode-switch" role="group" aria-label="Acesso à conta">' +
     '<button id="account-mode-signin" type="button" class="quiet-button" aria-pressed="' + (!signup) + '">Entrar</button>' +
     '<button id="account-mode-signup" type="button" class="quiet-button" aria-pressed="' + signup + '">Criar conta</button></div>' +
@@ -199,7 +199,7 @@ async function synchronize() {
       }
       throw Error('O progresso mudou em outro dispositivo. Tente sincronizar novamente.');
     } catch (error) {
-      console.warn('Falha ao sincronizar progresso BravaCode:', error);
+      console.warn('Falha ao sincronizar progresso Lindoq no Radar:', error);
       showMessage('Não foi possível sincronizar agora. Seu progresso continua salvo neste navegador; tente novamente quando houver conexão.', true);
     } finally {
       syncPromise = null;

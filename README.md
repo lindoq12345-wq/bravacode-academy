@@ -1,6 +1,6 @@
-# BravaCode Academy
+# Lindoq no Radar
 
-Plataforma autoral de educação tecnológica gratuita em português. Criei a BravaCode para que quem está começando consiga praticar programação e automação com IA direto no navegador, sem precisar configurar um ambiente para a primeira atividade.
+Plataforma autoral de educação tecnológica gratuita em português. Criei o Lindoq no Radar para que quem está começando consiga praticar programação e automação com IA direto no navegador, sem precisar configurar um ambiente para a primeira atividade.
 
 - **Experimente:** abra o [catálogo de cursos](https://bravacode-academy.vercel.app/#cursos) e procure **Automação com IA na prática**. Teste a triagem de um caso fictício e veja o fluxo para n8n.
 - **Explore o código:** o laboratório roda Python no navegador com Pyodide. O repositório inclui testes automatizados em JavaScript, Python e no navegador.
