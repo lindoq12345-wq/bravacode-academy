@@ -1624,6 +1624,7 @@ class NavigationTest(unittest.TestCase):
         self.page.locator(".brand").click()
         expect(self.page.locator(".study-link")).to_be_visible()
         self.page.locator("#nav-toggle").click()
+        self.page.locator("#primary-nav .radar-menu-extra summary").click()
         self.page.locator("[data-route][href='#progresso']").click()
         expect(self.page.locator("h1")).to_have_text("Meu progresso")
 
@@ -1997,7 +1998,7 @@ class NavigationTest(unittest.TestCase):
                     response = page.goto(self.url + route, wait_until="domcontentloaded")
                     self.assertTrue(response.ok)
                     header = page.locator(region)
-                    expect(page.locator('link[href="./brava-nav.css?v=capa2"]')).to_have_count(1)
+                    expect(page.locator('link[href="./brava-nav.css?v=capa3"]')).to_have_count(1)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     expect(header).to_have_css("border-image-source",
                                               "none" if route == "" else
