@@ -1,3 +1,4 @@
+/* The same color cues identify destinations on the Academy and on the Radar. */
 .brava-nav [data-nav-tone] { --nav-bg:#e8ebf4; --nav-fg:#2b3652; }
 .brava-nav [data-nav-tone="courses"] { --nav-bg:#e0f3ff; --nav-fg:#12466d; }
 .brava-nav [data-nav-tone="radio"] { --nav-bg:#d6f9e8; --nav-fg:#0c5038; }

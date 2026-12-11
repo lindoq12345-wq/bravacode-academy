@@ -1,3 +1,4 @@
+# Changelog
 
 Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 

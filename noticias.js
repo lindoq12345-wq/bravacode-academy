@@ -1,3 +1,4 @@
+import { articlePath } from './news-links.js';
 import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=arquivo1';
 import { displayRadarStory } from './radar-acervo.js';
 import { worldCountries, worldFilter } from './news-geography.js';

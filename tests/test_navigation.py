@@ -1,3 +1,4 @@
+"""Testes de navegação em Chromium com servidor e armazenamento isolados."""
 from datetime import datetime, timedelta, timezone
 import faulthandler
 import json
