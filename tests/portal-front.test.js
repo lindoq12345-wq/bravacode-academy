@@ -28,3 +28,20 @@ test('última hora válida segue prioritária, mas caduca em seis horas', () => 
   assert.deepEqual(ranked(choices, '2026-12-09T10:05:00Z'), ['urgente', 'edicao']);
   assert.deepEqual(ranked(choices, '2026-12-09T15:55:00Z'), ['edicao', 'urgente']);
 });
+
+test('cartões mostram as cinco pautas atuais e retiram a vaga encerrada', async () => {
+  const { pickUtilityHighlights } = await import('../portal-front.js');
+  const { fetchNews } = await import('../noticias-feed.js');
+  const now = Date.parse('2026-12-11T23:59:00Z');
+  const items = fetchNews({ now }).items;
+  const cards = pickUtilityHighlights(items, now);
+  assert.deepEqual([...cards.keys()].sort(), ['auto', 'em-alta', 'entretenimento', 'tecnologia', 'vagas']);
+  assert.match(cards.get('vagas').title, /Cade/);
+  assert.match(cards.get('tecnologia').title, /Google amplia detector/);
+  assert.match(cards.get('entretenimento').title, /Sorrentino/);
+  assert.match(cards.get('em-alta').title, /67/);
+  assert.match(cards.get('auto').title, /Argo X/);
+  assert.equal(new Set([...cards.values()].map(item => item.id)).size, 5);
+  assert.equal(pickUtilityHighlights(items, Date.parse('2026-12-14T03:00:00Z')).has('vagas'), false);
+  assert.equal(pickUtilityHighlights(items, Date.parse('2026-12-19T00:00:00Z')).size, 0);
+});

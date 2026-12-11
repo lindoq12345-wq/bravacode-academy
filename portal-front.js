@@ -223,6 +223,52 @@ function fetchFront(force = false) {
   })().finally(() => { request = null; });
   return request;
 }
+const utilityDesks = ['vagas', 'em-alta', 'tecnologia', 'entretenimento', 'auto'];
+const knownDesk = [
+  ['vagas', /^Vagas e concursos[: ·]/i],
+  ['em-alta', /^Em alta(?: nas redes)?[: ·]/i],
+  ['entretenimento', /^Radar Entretenimento[: ·]/i],
+  ['auto', /^Radar Auto[: ·]/i],
+  ['tecnologia', /^Tecnologia de consumo[: ·]/i],
+];
+export function pickUtilityHighlights(items, now = Date.now()) {
+  const highlights = new Map();
+  for (const item of items) {
+    if (typeof item?.title !== 'string' || !item.title.trim() || !/^[a-f0-9]{16}$/.test(item.id)) continue;
+    const time = Date.parse(item.publishedAt);
+    if (!Number.isFinite(time) || time > now || now - time >= 7 * 86400000) continue;
+    if (item.cardUntil != null && !(Date.parse(item.cardUntil) > now)) continue;
+    const desk = utilityDesks.includes(item.desk) ? item.desk :
+      knownDesk.find(([, pattern]) => pattern.test(item.title))?.[0] ??
+      (['tech', 'ia'].includes(item.category) ? 'tecnologia' : null);
+    if (!desk || (desk === 'vagas' && !item.cardUntil)) continue;
+    const priority = Number(item.desk === desk);
+    const previous = highlights.get(desk);
+    if (!previous || time > previous.time || (priority > previous.priority && desk === 'tecnologia' && now - time < 86400000)) {
+      if (previous?.priority > priority && desk === 'tecnologia' && now - previous.time < 86400000) continue;
+      highlights.set(desk, { item, time, priority });
+    }
+  }
+  return new Map([...highlights].map(([desk, entry]) => [desk, entry.item]));
+}
+export function renderUtilityHighlights(container, items = snapshot?.items ?? []) {
+  const highlights = pickUtilityHighlights(items);
+  for (const card of container?.querySelectorAll('[data-utility-desk]') ?? []) {
+    const headline = card.querySelector('[data-utility-feature]');
+    const fallback = card.querySelector('[data-utility-default]');
+    const item = highlights.get(card.dataset.utilityDesk);
+    if (item) {
+      headline.href = articlePath(item.id);
+      headline.textContent = item.title;
+    } else {
+      headline.removeAttribute('href');
+      headline.textContent = '';
+    }
+    headline.hidden = !item;
+    fallback.hidden = Boolean(item);
+  }
+}
+
 export function bindFront(root) {
   if (!root) return;
   const content = field(root, '#portal-content'), status = field(root, '#portal-status');
@@ -287,6 +333,7 @@ export function bindFront(root) {
       if (quiet && feed?.checked && (!refreshed.checked || refreshed.checked < feed.checked)) return;
       feed = refreshed;
       if (!root.isConnected) return;
+      renderUtilityHighlights(root.parentElement, feed.items);
       if (feed.checked) {
         edition.textContent = dateLong.format(feed.checked);
         edition.dateTime = feed.checked.toISOString();

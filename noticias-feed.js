@@ -5,6 +5,7 @@ import { worldLocation } from './news-geography.js';
 
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
 const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia', 'filosofia']);
+const CARD_DESKS = new Set(['vagas', 'em-alta', 'tecnologia', 'entretenimento', 'auto']);
 const REGIONS = new Set(['brasil', 'mundo']);
 const BRAZIL_REGIONS = new Set(['norte', 'nordeste', 'centro-oeste', 'sudeste', 'sul']);
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -54,6 +55,8 @@ function normalizeItem(item, now) {
   const translations = normalizeRadarTranslations(item.translations);
   return {
     ...(translations ? { translations } : {}),
+    ...(CARD_DESKS.has(item.desk) ? { desk: item.desk } : {}),
+    ...(typeof item.cardUntil === 'string' && ISO_INSTANT.test(item.cardUntil) ? { cardUntil: item.cardUntil } : {}),
     id: publicId(item.id), title, summary, importance,
     source: sources[0].name, url: sources[0].url, sources, category: item.category, region: item.region, lang: 'pt-BR',
     publishedAt: new Date(created).toISOString(), breaking, featured,
