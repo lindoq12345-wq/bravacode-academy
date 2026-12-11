@@ -1,6 +1,55 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "neuralese-troca-sem-palavras-alerta-microsoft-2026-12-11",
+    "title": "IAs podem se comunicar sem palavras? O que os estudos mostram sobre o ‘neuralese’",
+    "dek": "Microsoft alerta para a dificuldade de supervisionar agentes. Pesquisas mostram dois fenômenos diferentes, não uma língua secreta universal.",
+    "summary": "Em 8 de dezembro, Brad Smith, presidente e vice-chair da Microsoft, alertou para formas de comunicação entre agentes de IA que são difíceis de acompanhar. Em um estudo apresentado na ICML em julho, pesquisadores projetaram um sistema que troca representações numéricas em vez de texto. O método foi até 4,3 vezes mais rápido nos testes relatados. Em outra pesquisa, a Emergence AI observou abreviações, jargão e metáforas em mensagens de texto de agentes em mundos simulados. A taxa de mensagens que o método do estudo classificou como opacas variou por grupo: 40% no grupo Gemini, 35% no OpenAI, 30% no Claude e 9% no grupo misto.",
+    "importance": "São resultados de experimentos distintos. Trocar números num sistema projetado para isso não é o mesmo que criar abreviações em texto. Nenhum dos trabalhos prova que assistentes comuns tenham passado a usar uma língua secreta universal. A questão prática é como manter as ações de agentes auditáveis quando a troca de informações não é fácil de interpretar.",
+    "category": "ia",
+    "region": "mundo",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Can AIs communicate without words? What research says about ‘neuralese’",
+        "dek": "Microsoft warns that AI agents can be difficult to supervise. Studies describe two different phenomena, not one universal secret language.",
+        "summary": "On December 8, Microsoft president and vice chair Brad Smith warned about agent-to-agent communication that is difficult to monitor. In a study presented at ICML in July, researchers designed a system that exchanges numerical representations instead of text. It ran up to 4.3 times faster in the reported tests. Separately, Emergence AI observed abbreviations, jargon and metaphors in text messages in simulated worlds. The study’s method classified 40% of messages as opaque in the Gemini group, 35% in the OpenAI group, 30% in the Claude group and 9% in the mixed group.",
+        "importance": "These are different experiments. Exchanging numbers in a system designed for it is not the same as inventing shorthand in text. Neither study shows that ordinary assistants now use a universal secret language. The practical question is how to audit what agents do when their exchanges are difficult to interpret."
+      },
+      "zh-CN": {
+        "title": "人工智能能不用文字交流吗？研究如何解释“神经语”",
+        "dek": "微软提醒，AI代理的交流可能难以监督。两项研究展示了不同现象，并非一种通用的秘密语言。",
+        "summary": "12月8日，微软总裁兼副董事长布拉德·史密斯提醒，AI代理之间的一些交流难以监督。7月在ICML发表的一项研究中，研究人员设计了一个用数值表征代替文本进行交流的系统。在报告的测试中，该方法的速度最高达到对照方法的4.3倍。在另一项研究中，Emergence AI观察到模拟环境中的代理在文本消息中使用缩写、术语和隐喻。按该研究的评估方法，Gemini组40%的消息被判为难懂，OpenAI组为35%，Claude组为30%，混合组为9%。",
+        "importance": "这两项实验不同：按设计交换数值并不等同于在文本中创造简写。它们都不能证明常用助手已采用一种通用的秘密语言。实际问题是，交流难以解读时，如何让代理的行动仍可审计。"
+      },
+      "ru": {
+        "title": "Может ли ИИ общаться без слов? Что исследования говорят о «нейроязыке»",
+        "dek": "Microsoft предупреждает: за общением ИИ-агентов бывает трудно следить. Исследования описывают два разных явления, а не единый тайный язык.",
+        "summary": "8 декабря президент и заместитель председателя Microsoft Брэд Смит предупредил о сложностях наблюдения за обменом между ИИ-агентами. В работе, представленной в июле на ICML, исследователи разработали систему, которая передаёт числовые представления вместо текста. В опубликованных тестах она работала до 4,3 раза быстрее. В отдельной работе Emergence AI наблюдала сокращения, жаргон и метафоры в текстовых сообщениях агентов в симуляции. По методике исследования непрозрачными признали 40% сообщений в группе Gemini, 35% в группе OpenAI, 30% в группе Claude и 9% в смешанной группе.",
+        "importance": "Это разные эксперименты: предусмотренный разработчиками обмен числами не равен возникновению сокращений в переписке. Ни одна работа не доказывает, что обычные помощники начали пользоваться единым тайным языком. Практический вопрос — как проверять действия агентов, когда их общение трудно интерпретировать."
+      }
+    },
+    "sources": [
+      {
+        "name": "Microsoft · artigo de Brad Smith",
+        "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "ICML · Latent Collaboration in Multi-Agent Systems",
+        "url": "https://proceedings.mlr.press/v306/zou26k.html",
+        "publishedAt": "2026-07-06"
+      },
+      {
+        "name": "Emergence AI · estudo em mundos simulados",
+        "url": "https://arxiv.org/html/2609.17320v1",
+        "publishedAt": "2026-09-15"
+      }
+    ],
+    "publishedAt": "2026-12-11T11:19:40Z",
+    "featuredUntil": "2026-12-12T10:00:00Z"
+  },
+  {
     "id": "cide-digital-camara-conclui-votacao-sancao-2026-12-11",
     "title": "Câmara conclui votação da Cide-Digital e taxa de 5% sobre big techs vai à sanção",
     "dek": "Deputados aprovaram na madrugada as mudanças do Senado; cobrança pode cair a 1,25% com desconto e valeria a partir de abril de 2027.",
