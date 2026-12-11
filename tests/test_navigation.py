@@ -1477,7 +1477,7 @@ class NavigationTest(unittest.TestCase):
                 self.assertAlmostEqual(first.bounding_box()["y"], last.bounding_box()["y"], delta=1)
                 if width <= 390:
                     self.assertGreater(nav.evaluate("el => el.scrollWidth - el.clientWidth"), 0)
-                    controls = nav.locator("a[href], button:visible, select:visible")
+                    controls = nav.locator("a[href]:visible, button:visible, select:visible, summary:visible")
                     for _ in range(controls.count() - 1):
                         self.page.keyboard.press("Tab")
                     expect(last).to_be_focused()
