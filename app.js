@@ -275,6 +275,7 @@ function utilityHubMarkup() {
    <a class="utility-card" href="./vagas-tech.html"><span class="utility-icon" aria-hidden="true">↗</span><strong>Vagas</strong><span>Oportunidades de trabalho e utilidade pública para acompanhar todo dia.</span><em>Ver vagas</em></a>
    <a class="utility-card" href="./noticias.html"><span class="utility-icon" aria-hidden="true">◎</span><strong>Em alta</strong><span>Assuntos do momento das redes e do Brasil, com fontes e sem notícias de tragédia.</span><em>Ver o Radar</em></a>
    <a class="utility-card" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⌁</span><strong>Tecnologia</strong><span>IA, TVs novas, celulares modernos e o que muda na sua vida digital.</span><em>Explorar tecnologia</em></a>
+   <a class="utility-card utility-card--entertainment" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">★</span><strong>Radar Entretenimento</strong><span>Marvel, DC, filmes e séries: novidades, curiosidades e atores, sem tragédia.</span><em>Ver entretenimento</em></a>
   </div>
  </section>`;
 }

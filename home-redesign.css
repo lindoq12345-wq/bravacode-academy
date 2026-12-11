@@ -961,7 +961,7 @@ body.portal-edition .study-card { animation-delay: .22s; }
 body.portal-edition .utility-heading { max-width: 760px; }
 body.portal-edition .utility-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 body.portal-edition .utility-card {
@@ -1023,7 +1023,8 @@ body.portal-edition .utility-card em {
 }
 body.portal-edition .utility-card em::after { content: " →"; display: inline-block; transition: transform .25s var(--pro-ease); }
 body.portal-edition .utility-card:hover em::after { transform: translateX(5px); }
-@media (max-width: 1020px) { body.portal-edition .utility-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1020px) { body.portal-edition .utility-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { body.portal-edition .utility-grid { grid-template-columns: 1fr; } }
 
 /* Philosophy: elegant daily quote, serif and calm */
 body.portal-edition .philosophy-block {
@@ -1093,4 +1094,14 @@ body.portal-edition .philosophy-quote figcaption strong { font-size: 1.02rem; }
 body.portal-edition .philosophy-quote figcaption span { color: var(--muted); font-size: .88rem; }
 @media (max-width: 900px) {
   body.portal-edition .philosophy-block { grid-template-columns: 1fr; }
+}
+
+body.portal-edition .utility-card--entertainment {
+  background:
+    radial-gradient(20rem 14rem at 110% -20%, rgb(251 113 133 / .22), transparent 68%),
+    linear-gradient(150deg, color-mix(in srgb, var(--surface) 92%, #7c3aed), var(--surface));
+}
+body.portal-edition .utility-card--entertainment .utility-icon {
+  background: linear-gradient(135deg, #7c3aed, #db2777 58%, #f59e0b 150%);
+  box-shadow: 0 12px 26px rgb(219 39 119 / .3);
 }
