@@ -1,10 +1,9 @@
-# Changelog
 
 Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
-- Menu superior completo: agrupamento "Mais" com Radar Entretenimento, Radar Auto, Em alta, Filosofia e AtendeAI nos cabeçalhos do site.
+- Menu superior com todos os temas visíveis no cabeçalho (sem agrupamento "Mais"): Cursos, Rádio Brava, Radar Brava, Radar do Esporte, Brava TV, Vagas, Radar Entretenimento, Radar Auto, Em alta, Filosofia e AtendeAI; desktop em duas linhas e mobile em grade.
 
 
 - BravaTV: Play/Pausa e canais anterior/próximo nos dois players; menu Rádio Brava com estação, busca por nome e voz quando disponível. Ícone único nos controles de áudio e TV.

@@ -1,4 +1,3 @@
-import { articlePath } from './news-links.js';
 import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=arquivo1';
 import { displayRadarStory } from './radar-acervo.js';
 import { worldCountries, worldFilter } from './news-geography.js';
@@ -8,21 +7,6 @@ import { bindArticleShare, bindNewsCommunity } from './news-community.js?v=idiom
 import { bindTheme } from './theme.js?v=2';
 
 bindNavigation(document, window);
-
-const extraNav = document.getElementById('revista-menu-extra');
-const extraSummary = extraNav.querySelector('summary');
-document.addEventListener('click', event => {
-  if (!extraNav.contains(event.target) || event.target.closest('a[href]')) extraNav.open = false;
-});
-extraNav.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || !extraNav.open) return;
-  event.stopPropagation();
-  extraNav.open = false;
-  extraSummary.focus();
-});
-document.addEventListener('focusin', event => {
-  if (!extraNav.contains(event.target)) extraNav.open = false;
-});
 
 const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
