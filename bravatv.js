@@ -157,7 +157,7 @@ for (const button of filterButtons) {
 }
 
 // Hero de esportes: agenda oficial de bravatv-esportes.json, a mesma fonte
-// do painel Brava TV da barra flutuante.
+// do painel TV do Lindoq da barra flutuante.
 const esportesDestaque = document.getElementById("esportes-destaque");
 const esportesLista = document.getElementById("esportes-lista");
 const esportesAviso = document.getElementById("esportes-aviso");
