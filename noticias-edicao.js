@@ -1,6 +1,202 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "estagio-cade-dados-projeto-cerebro-dezembro-2026",
+    "desk": "vagas",
+    "cardUntil": "2026-12-14T03:00:00Z",
+    "title": "Cade recebe currículos para estágio em análise de dados até domingo (13)",
+    "dek": "A seleção do Projeto Cérebro tem uma vaga para estudantes de Economia, Estatística ou Ciência de Dados.",
+    "summary": "O Cade recebe currículos até 13 de dezembro para uma vaga de estágio no Projeto Cérebro, que analisa dados de licitações e compras públicas para identificar indícios de cartel. A seleção prevê jornada semanal de 20 ou 30 horas e pode ser presencial ou remota, conforme o edital. Para graduação, as bolsas informadas são de R$ 1.055,89 (quatro horas diárias) e R$ 1.508,42 (seis horas diárias).",
+    "importance": "Confira os requisitos, a modalidade e o endereço de inscrição no edital oficial. Conhecer SQL e métodos de aprendizado de máquina conta como diferencial, mas a formação exigida é a indicada no edital.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Cade · Seleção para o Projeto Cérebro",
+        "url": "https://www.gov.br/cade/pt-br/assuntos/noticias/cade-abre-vaga-de-estagio-para-estudantes-de-economia-estatistica-e-ciencia-de-dados",
+        "publishedAt": "2026-12-01"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:35:30Z",
+    "translations": {
+      "en": {
+        "title": "Cade accepts applications for a data internship through December 13",
+        "dek": "The Cérebro Project has one opening for students in economics, statistics or data science.",
+        "summary": "Brazil’s competition authority uses public procurement data to detect signs of collusion. Its selection offers a 20- or 30-hour week, with in-person or remote work depending on the call.",
+        "importance": "Check eligibility, working arrangements and the application email in the official notice."
+      },
+      "zh-CN": {
+        "title": "巴西反垄断机构Cade数据实习接受申请至12月13日",
+        "dek": "Cérebro项目招收一名经济学、统计学或数据科学专业学生。",
+        "summary": "该项目分析公共采购数据以识别串标迹象。实习每周20或30小时，可按公告规定现场或远程进行。",
+        "importance": "请在官方公告中核对资格、工作安排和申请邮箱。"
+      },
+      "ru": {
+        "title": "Cade принимает заявки на стажировку по анализу данных до 13 декабря",
+        "dek": "В проекте Cérebro открыто одно место для студентов экономики, статистики или науки о данных.",
+        "summary": "Бразильское антимонопольное ведомство анализирует госзакупки для выявления признаков сговора. Работа занимает 20 или 30 часов в неделю; формат указан в объявлении.",
+        "importance": "Проверьте требования, формат и адрес для подачи заявки в официальном объявлении."
+      }
+    }
+  },
+  {
+    "id": "buscas-do-ano-google-brasil-2026",
+    "desk": "em-alta",
+    "title": "Da Copa ao meme “67”: o que ganhou força nas buscas dos brasileiros em 2026",
+    "dek": "A retrospectiva do Google reúne assuntos em alta em esporte, cultura pop e receitas.",
+    "summary": "A Copa do Mundo liderou o recorte geral da retrospectiva de buscas do Google no Brasil em 2026. O levantamento divulgado em 9 de dezembro também chamou atenção para as buscas pelos shows de Shakira, pelo meme “67” e pela receita de morango cravejado. O interesse pela Copa apareceu ainda em pesquisas sobre viagens, ingressos e o álbum de figurinhas.",
+    "importance": "A lista mede quais buscas mais ganharam interesse no recorte do Google. Não é um ranking de volume absoluto, de tudo que circulou nas redes ou dos assuntos mais pesquisados nesta sexta.",
+    "category": "tech",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Google Brasil · Buscas do Ano 2026",
+        "url": "https://blog.google/intl/pt-br/produtos/as-buscas-do-ano-2026/",
+        "publishedAt": "2026-12-09"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:35:30Z",
+    "translations": {
+      "en": {
+        "title": "From the World Cup to the ‘67’ meme: Brazil’s search trends in 2026",
+        "dek": "Google’s annual review covers sport, pop culture and recipes.",
+        "summary": "The World Cup topped Google’s overall trending list in Brazil. The roundup, released December 9, also mentions Shakira’s concerts, the ‘67’ meme and a candied strawberry recipe.",
+        "importance": "The list measures growth in search interest, not absolute volume or all activity on social media."
+      },
+      "zh-CN": {
+        "title": "从世界杯到“67”梗：巴西2026年的搜索趋势",
+        "dek": "谷歌年度回顾涵盖体育、流行文化和食谱。",
+        "summary": "世界杯位居巴西总体热搜榜首。12月9日发布的回顾还提到夏奇拉演唱会、“67”梗和糖衣草莓食谱。",
+        "importance": "榜单反映搜索热度的增长，而非绝对搜索量或社交平台的全部活动。"
+      },
+      "ru": {
+        "title": "От чемпионата мира до мема «67»: поисковые тренды Бразилии в 2026 году",
+        "dek": "Годовой обзор Google охватывает спорт, поп-культуру и рецепты.",
+        "summary": "Чемпионат мира возглавил общий список трендов. В обзоре от 9 декабря также упоминаются концерты Шакиры, мем «67» и рецепт клубники в сахарной глазури.",
+        "importance": "Рейтинг отражает рост поискового интереса, а не абсолютное число запросов или всю активность в соцсетях."
+      }
+    }
+  },
+  {
+    "id": "google-synthid-c2pa-verify-ai-2026-12",
+    "desk": "tecnologia",
+    "title": "Google amplia detector de conteúdo de IA com credenciais de origem",
+    "dek": "O SynthID Detector consulta marcas d’água compatíveis e credenciais C2PA em imagens, vídeos e áudios.",
+    "summary": "Em 10 de dezembro, o Google anunciou que o SynthID Detector passou a procurar credenciais C2PA, que registram informações sobre a origem e o histórico de um arquivo quando disponíveis. A ferramenta continua procurando marcas d’água SynthID compatíveis em imagens, vídeos e áudios. Para quem desenvolve aplicações, o Google Cloud também anunciou a disponibilidade geral da API Verify AI para imagens.",
+    "importance": "Essas pistas ajudam a investigar um arquivo. Se não houver marca ou credencial detectável, isso não prova que o conteúdo é autêntico ou que não passou por IA. Uma checagem ainda pode exigir confirmar a fonte original e o contexto.",
+    "category": "ia",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Google · Atualização do SynthID Detector",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:35:30Z",
+    "translations": {
+      "en": {
+        "title": "Google adds provenance information to its AI content detector",
+        "dek": "SynthID Detector checks compatible watermarks and C2PA credentials in images, video and audio.",
+        "summary": "Google announced the update December 10. C2PA credentials can provide information about where a file came from and how it was edited. Google Cloud also made its Verify AI image API generally available.",
+        "importance": "A missing watermark or credential does not establish that a file is authentic or free of AI edits."
+      },
+      "zh-CN": {
+        "title": "谷歌为AI内容检测器加入来源信息",
+        "dek": "SynthID Detector可检查图片、视频和音频的兼容水印及C2PA凭证。",
+        "summary": "谷歌于12月10日宣布更新。C2PA凭证可记录文件来源和编辑历史。谷歌云还正式开放了面向图像的Verify AI API。",
+        "importance": "未发现水印或凭证，并不能证明文件真实或未经AI修改。"
+      },
+      "ru": {
+        "title": "Google добавила проверку происхождения в детектор ИИ-контента",
+        "dek": "SynthID Detector ищет совместимые водяные знаки и данные C2PA в изображениях, видео и аудио.",
+        "summary": "Google объявила об обновлении 10 декабря. Данные C2PA могут показывать происхождение и историю редактирования файла. Google Cloud также открыла доступ к API Verify AI для изображений.",
+        "importance": "Отсутствие водяного знака или данных C2PA не доказывает подлинность файла."
+      }
+    }
+  },
+  {
+    "id": "netflix-sorrentino-everybodys-right-serie-2026",
+    "desk": "entretenimento",
+    "title": "Netflix anuncia minissérie de Paolo Sorrentino baseada em seu próprio romance",
+    "dek": "A adaptação de Everybody’s Right terá quatro episódios e acompanha o cantor napolitano Tony Pagoda.",
+    "summary": "Em 11 de dezembro, a Netflix anunciou uma minissérie de quatro episódios escrita e dirigida por Paolo Sorrentino, baseada no romance Everybody’s Right, do próprio cineasta. A história acompanha Tony Pagoda, um cantor napolitano. A produção reúne The Apartment, Fremantle e Numero 10. O anúncio não informou data de estreia.",
+    "importance": "Sorrentino volta ao formato de série com um personagem que criou na literatura. Por enquanto, estão confirmados o projeto, o formato e o protagonista da história; calendário de lançamento é outra etapa.",
+    "category": "tech",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Netflix · Anúncio de Everybody’s Right",
+        "url": "https://about.netflix.com/en/news/netflix-announces-a-new-series-written-and-directed-by-the-academy-award-r-winning-director-paolo-sorrentino-based-on-his-novel-everybodys-right",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:35:30Z",
+    "translations": {
+      "en": {
+        "title": "Netflix announces a Paolo Sorrentino miniseries based on his own novel",
+        "dek": "The four-part adaptation of Everybody’s Right follows Neapolitan singer Tony Pagoda.",
+        "summary": "On December 11, Netflix announced that Sorrentino will write and direct the series based on his novel. The Apartment, Fremantle and Numero 10 are producing.",
+        "importance": "The project and format are confirmed; Netflix did not announce a premiere date."
+      },
+      "zh-CN": {
+        "title": "Netflix宣布保罗·索伦蒂诺将把自己的小说改编成迷你剧",
+        "dek": "这部四集剧改编自《Everybody’s Right》，讲述那不勒斯歌手托尼·帕戈达的故事。",
+        "summary": "Netflix于12月11日宣布，索伦蒂诺将编剧并执导这部改编剧，由The Apartment、Fremantle和Numero 10联合制作。",
+        "importance": "项目和集数已经确认，Netflix尚未公布首播日期。"
+      },
+      "ru": {
+        "title": "Netflix анонсировал мини-сериал Паоло Соррентино по его роману",
+        "dek": "Четыре эпизода адаптации Everybody’s Right расскажут о неаполитанском певце Тони Пагоде.",
+        "summary": "11 декабря Netflix объявил, что Соррентино напишет сценарий и поставит сериал по своему роману. В производстве участвуют The Apartment, Fremantle и Numero 10.",
+        "importance": "Проект и формат подтверждены; дата премьеры не объявлена."
+      }
+    }
+  },
+  {
+    "id": "fiat-argo-x-precos-versoes-lancamento-dezembro-2026",
+    "desk": "auto",
+    "title": "Fiat Argo X chega com versão de entrada por R$ 89.990 em lote inicial",
+    "dek": "A Fiat apresentou três versões; a automática tem sistema híbrido leve de 12 volts.",
+    "summary": "A Fiat divulgou em 8 de dezembro três versões do Argo X. O Drive manual 1.0 tem preço promocional de R$ 89.990 para 2 mil unidades; o Audace manual foi anunciado por R$ 94.990, também em lote de lançamento de 2 mil unidades. O Audace automático custa R$ 119.990 no anúncio e combina motor turbo, câmbio CVT e sistema híbrido leve de 12 volts. Segundo a fabricante, todas as versões trazem seis airbags e assistência à direção.",
+    "importance": "O valor de entrada é de lançamento e depende do lote. Vale comparar os equipamentos de cada versão: a opção híbrida leve não é um carro elétrico nem a motorização da versão de R$ 89.990.",
+    "category": "tech",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Fiat/Stellantis · Versões e preços do Novo Argo X",
+        "url": "https://www.media.stellantis.com/br-pt/fiat/press/iconico-e-disruptivo-novo-argo-x-inaugura-uma-nova-era-para-a-fiat-do-brasil",
+        "publishedAt": "2026-12-08"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:35:30Z",
+    "translations": {
+      "en": {
+        "title": "Fiat launches the Argo X in Brazil with an introductory price of R$89,990",
+        "dek": "The offer covers 2,000 base-model cars; the automatic uses a 12-volt mild-hybrid system.",
+        "summary": "Fiat presented three versions on December 8. The Drive manual starts at the introductory price. The Audace automatic was announced at R$119,990, with a turbo engine, CVT and a mild-hybrid system.",
+        "importance": "The base price is limited to an introductory batch. The base model is not the hybrid version."
+      },
+      "zh-CN": {
+        "title": "菲亚特在巴西推出Argo X，入门版首发价89,990雷亚尔",
+        "dek": "优惠限量2,000辆，自动挡车型配备12伏轻混系统。",
+        "summary": "菲亚特12月8日公布三种配置。Drive手动挡使用首发价；Audace自动挡报价119,990雷亚尔，配备涡轮增压发动机、CVT和轻混系统。",
+        "importance": "入门价格仅适用于首发批次；入门车型不是混动版。"
+      },
+      "ru": {
+        "title": "Fiat представила Argo X в Бразилии по стартовой цене 89 990 реалов",
+        "dek": "Предложение действует на 2 000 базовых машин; автоматическая версия получила 12-вольтовую мягкую гибридную систему.",
+        "summary": "Fiat представила три версии 8 декабря. Базовая Drive с механической коробкой продаётся по стартовой цене. Audace с автоматической трансмиссией стоит 119 990 реалов по объявлению.",
+        "importance": "Стартовая цена действует на ограниченную партию. Базовая модель не является гибридной."
+      }
+    }
+  },
+  {
     "id": "grandes-pensadores-socrates-platao-nietzsche-2026-12-11",
     "title": "Grandes Pensadores: o que Sócrates, Platão e Nietzsche ensinam sobre pensar por conta própria",
     "dek": "Do julgamento de Sócrates ao leão de Nietzsche, três cenas mostram como examinar certezas, mudar de perspectiva e repensar valores.",

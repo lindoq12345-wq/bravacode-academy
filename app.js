@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup } from './portal-front.js?v=capa7h1-filosofia1';
+import { bindFront, frontMarkup, renderUtilityHighlights } from './portal-front.js?v=capa7h1-destaques1';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { aprendaMaisCourses, escolaVirtualCourses, findAprendaMaisCourses, findEscolaVirtualCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=gov1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
@@ -272,11 +272,11 @@ function utilityHubMarkup() {
  return `<section class="utility-hub" lang="pt-BR" dir="ltr" aria-labelledby="utilidade-title">
   <div class="renew-heading"><p class="eyebrow">CANIVETE SUÍÇO BRAVACODE</p><h2 id="utilidade-title">Tudo que ajuda no seu dia</h2><p>Cursos, notícias, vagas, rádio, TV e tecnologia em um só lugar — conteúdo útil, sem tragédia.</p></div>
   <div class="utility-grid">
-   <a class="utility-card" href="./vagas-tech.html"><span class="utility-icon" aria-hidden="true">↗</span><strong>Vagas</strong><span>Oportunidades de trabalho e utilidade pública para acompanhar todo dia.</span><em>Ver vagas</em></a>
-   <a class="utility-card" href="./noticias.html"><span class="utility-icon" aria-hidden="true">◎</span><strong>Em alta</strong><span>Assuntos do momento das redes e do Brasil, com fontes e sem notícias de tragédia.</span><em>Ver o Radar</em></a>
-   <a class="utility-card" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⌁</span><strong>Tecnologia</strong><span>IA, TVs novas, celulares modernos e o que muda na sua vida digital.</span><em>Explorar tecnologia</em></a>
-   <a class="utility-card utility-card--entertainment" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">★</span><strong>Radar Entretenimento</strong><span>Marvel, DC, filmes e séries: novidades, curiosidades e atores, sem tragédia.</span><em>Ver entretenimento</em></a>
-   <a class="utility-card utility-card--auto" href="./noticias.html#revista-feed-title"><span class="utility-icon" aria-hidden="true">⚡</span><strong>Radar Auto</strong><span>Carros elétricos, lançamentos, tecnologias e preços do mercado novo e usado.</span><em>Ver Radar Auto</em></a>
+   <article class="utility-card" data-utility-desk="vagas"><span class="utility-icon" aria-hidden="true">↗</span><strong>Vagas</strong><span data-utility-default>Oportunidades de trabalho e utilidade pública para acompanhar todo dia.</span><a class="utility-feature" data-utility-feature hidden></a><a class="utility-topic-link" href="./vagas-tech.html">Ver vagas <span aria-hidden="true">→</span></a></article>
+   <article class="utility-card" data-utility-desk="em-alta"><span class="utility-icon" aria-hidden="true">◎</span><strong>Em alta</strong><span data-utility-default>Assuntos do momento das redes e do Brasil, com fontes e sem notícias de tragédia.</span><a class="utility-feature" data-utility-feature hidden></a><a class="utility-topic-link" href="./noticias.html">Ver o Radar <span aria-hidden="true">→</span></a></article>
+   <article class="utility-card" data-utility-desk="tecnologia"><span class="utility-icon" aria-hidden="true">⌁</span><strong>Tecnologia</strong><span data-utility-default>IA, TVs novas, celulares modernos e o que muda na sua vida digital.</span><a class="utility-feature" data-utility-feature hidden></a><a class="utility-topic-link" href="./noticias.html#revista-feed-title">Explorar tecnologia <span aria-hidden="true">→</span></a></article>
+   <article class="utility-card utility-card--entertainment" data-utility-desk="entretenimento"><span class="utility-icon" aria-hidden="true">★</span><strong>Radar Entretenimento</strong><span data-utility-default>Marvel, DC, filmes e séries: novidades, curiosidades e atores, sem tragédia.</span><a class="utility-feature" data-utility-feature hidden></a><a class="utility-topic-link" href="./noticias.html#revista-feed-title">Ver entretenimento <span aria-hidden="true">→</span></a></article>
+   <article class="utility-card utility-card--auto" data-utility-desk="auto"><span class="utility-icon" aria-hidden="true">⚡</span><strong>Radar Auto</strong><span data-utility-default>Carros elétricos, lançamentos, tecnologias e preços do mercado novo e usado.</span><a class="utility-feature" data-utility-feature hidden></a><a class="utility-topic-link" href="./noticias.html#revista-feed-title">Ver Radar Auto <span aria-hidden="true">→</span></a></article>
   </div>
  </section>`;
 }
@@ -640,6 +640,7 @@ function render(){
    main.innerHTML=academyHeroMarkup()+frontMarkup()+homeRestMarkup();
   }
   const edition = main.querySelector("#portal-front");
+  renderUtilityHighlights(main);
   if (!edition.dataset.enhanced) { edition.dataset.enhanced='true'; bindFront(edition); }
  }
  const search = main.querySelector('.learning-search');

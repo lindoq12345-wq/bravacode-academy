@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Exibir manchetes nas cinco editorias da capa sem duplicar itens nem perder seus atalhos.
+
 - [x] Classificar filosofia no Radar e publicar reportagem autoral de Grandes Pensadores como destaque editorial.
 
 - BravaTV: Play/Pausa e canais anterior/próximo nos dois players; menu Rádio Brava com estação, busca por nome e voz quando disponível. Ícone único nos controles de áudio e TV.

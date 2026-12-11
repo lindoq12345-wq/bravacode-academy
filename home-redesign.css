@@ -1122,3 +1122,20 @@ body.portal-edition .utility-card--auto .utility-icon {
   background: linear-gradient(135deg, #0f766e, #14b8a6 58%, #84cc16 150%);
   box-shadow: 0 12px 26px rgb(20 184 166 / .3);
 }
+
+/* A manchete e o atalho da editoria são controles independentes. */
+body.portal-edition .utility-card .utility-feature {
+  color: var(--text);
+  font-weight: 760;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+  overflow-wrap: anywhere;
+}
+body.portal-edition .utility-card .utility-topic-link {
+  margin-top: auto;
+  padding-top: .55rem;
+  color: var(--accent);
+  font-weight: 800;
+}
+body.portal-edition .utility-card [hidden] { display: none; }
