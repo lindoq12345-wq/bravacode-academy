@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Classificar filosofia no Radar e publicar reportagem autoral de Grandes Pensadores como destaque editorial.
+
 - BravaTV: Play/Pausa e canais anterior/próximo nos dois players; menu Rádio Brava com estação, busca por nome e voz quando disponível. Ícone único nos controles de áudio e TV.
 
 - BravaTV: a janela externa tenta iniciar o sinal oficial ao vivo quando o player está visível; se o som for bloqueado, tenta sem som e oferece um botão para ativá-lo. Janelas e controles da TV mais compactos, preservando espaço para o vídeo.

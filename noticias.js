@@ -1,5 +1,5 @@
 import { articlePath } from './news-links.js';
-import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=arquivo1';
+import { radarCount, radarLocale, radarText, saveRadarLocale } from './radar-idiomas.js?v=filosofia1';
 import { displayRadarStory } from './radar-acervo.js';
 import { worldCountries, worldFilter } from './news-geography.js';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
@@ -13,7 +13,7 @@ const $ = (id) => document.getElementById(id);
 const home = $('revista-home'), article = $('revista-artigo'), list = $('revista-lista');
 const status = $('revista-status'), filter = $('revista-filtro'), region = $('revista-regiao'), more = $('revista-mais');
 const retry = $('revista-tentar'), theme = $('revista-tema');
-const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial' };
+const label = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial', filosofia: 'Filosofia' };
 const geography = { brasil: 'Brasil', mundo: 'Mundo' };
 const brazilRegions = { norte: 'Norte', nordeste: 'Nordeste', 'centro-oeste': 'Centro-Oeste', sudeste: 'Sudeste', sul: 'Sul' };
 const incomingUrl = new URL(location.href);

@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Radar: reportagem Grandes Pensadores em Filosofia, com fontes e traduções; reflexão sobre gratidão preservada no acervo.
+
 - Marca do site renomeada para "Lindoq no Radar" (cabeçalho, títulos, rodapés, manifest e textos exibidos); menu com Radar, Rádio do Lindoq e TV do Lindoq. URLs, domínio e histórico de notícias mantidos.
 
 - Menu superior com todos os temas visíveis no cabeçalho (sem agrupamento "Mais"): Cursos, Rádio Brava, Radar Brava, Radar do Esporte, Brava TV, Vagas, Radar Entretenimento, Radar Auto, Em alta, Filosofia e AtendeAI; desktop em duas linhas e mobile em grade.

@@ -1,6 +1,55 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "grandes-pensadores-socrates-platao-nietzsche-2026-12-11",
+    "title": "Grandes Pensadores: o que Sócrates, Platão e Nietzsche ensinam sobre pensar por conta própria",
+    "dek": "Do julgamento de Sócrates ao leão de Nietzsche, três cenas mostram como examinar certezas, mudar de perspectiva e repensar valores.",
+    "summary": "Sócrates põe as certezas à prova. Na Apologia, Platão apresenta seu mestre diante do tribunal de Atenas. Em vez de prometer abandonar a filosofia, Sócrates defende uma vida em que examinamos nossas próprias razões e ouvimos as objeções dos outros. O ponto de partida é aceitar que uma resposta pode não resistir a uma boa pergunta.\n\nPlatão pergunta o que estamos deixando de ver. No livro VII de A República, prisioneiros acorrentados tomam sombras na parede por toda a realidade. Quando um deles sai da caverna, a luz primeiro incomoda. A alegoria ajuda a entender por que aprender pode exigir abandonar uma explicação familiar antes de se sentir à vontade com outra.\n\nNietzsche vira a pergunta para os valores. Em Assim falou Zaratustra, o camelo carrega pesos; o leão enfrenta o dragão dos mandamentos; e a criança representa a possibilidade de criar. Dizer não a uma regra herdada abre espaço, mas ainda resta decidir o que fazer com essa liberdade.",
+    "importance": "Imagine receber um vídeo que confirma tudo o que você já pensava. Sócrates sugere perguntar que evidência poderia mudar sua opinião. Platão convida a procurar o que ficou fora da imagem. Nietzsche leva a examinar por que aquela versão dos fatos lhe pareceu tão convincente. As três perguntas servem tanto para ler uma notícia quanto para rever uma escolha pessoal.",
+    "category": "filosofia",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Platão · Apologia de Sócrates · Internet Classics Archive",
+        "url": "https://classics.mit.edu/Plato/apology.html",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Platão · A República, livro VII · Internet Classics Archive",
+        "url": "https://classics.mit.edu/Plato/republic.8.vii.html",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Nietzsche · Assim falou Zaratustra, As três metamorfoses · Project Gutenberg",
+        "url": "https://www.gutenberg.org/files/1998/1998-h/1998-h.htm",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "publishedAt": "2026-12-11T23:24:00Z",
+    "featuredUntil": "2026-12-12T10:00:00Z",
+    "translations": {
+      "en": {
+        "title": "Great Thinkers: What Socrates, Plato and Nietzsche teach us about thinking for ourselves",
+        "dek": "Three scenes explore how to test beliefs, change perspective and rethink values.",
+        "summary": "In Plato’s Apology, Socrates defends a life of asking questions and examining his reasons before an Athenian court. In Book VII of the Republic, Plato describes prisoners who mistake shadows for the whole of reality; the light is painful at first for the one who escapes. In Thus Spoke Zarathustra, Nietzsche uses three images to explore values: a camel carries burdens, a lion challenges old commands, and a child embodies the possibility of creating something new.",
+        "importance": "When a video confirms what you already believe, ask what evidence would change your mind, what the camera left out, and why its version appealed to you."
+      },
+      "zh-CN": {
+        "title": "伟大的思想家：苏格拉底、柏拉图和尼采如何启发独立思考",
+        "dek": "三个场景，帮助我们检视确信的事、转换视角、重新思考价值。",
+        "summary": "柏拉图在《苏格拉底的申辩》中描写苏格拉底在雅典法庭上为一种不断提问、审视自身理由的生活辩护。《理想国》第七卷里，囚徒误把影子当成全部现实；走出洞穴的人起初会被光刺痛。在《查拉图斯特拉如是说》中，尼采用三个形象探讨价值：骆驼负重，狮子挑战旧有的命令，孩童象征创造新事物的可能。",
+        "importance": "当一段视频恰好印证你的看法，问问自己：什么证据能改变我的观点？镜头没拍到什么？为什么这个说法让我觉得可信？"
+      },
+      "ru": {
+        "title": "Великие мыслители: чему Сократ, Платон и Ницше учат нас о самостоятельном мышлении",
+        "dek": "Три сюжета о том, как проверять убеждения, менять точку зрения и переосмысливать ценности.",
+        "summary": "В «Апологии Сократа» Платон показывает, как Сократ защищает перед афинским судом право задавать вопросы и проверять собственные доводы. В седьмой книге «Государства» узники принимают тени за всю реальность; тому, кто покидает пещеру, свет сначала причиняет боль. В книге «Так говорил Заратустра» Ницше говорит о ценностях через три образа: верблюд несёт груз, лев бросает вызов старым заповедям, ребёнок воплощает возможность создавать новое.",
+        "importance": "Если видео подтверждает ваше мнение, спросите: какие доказательства изменили бы его? Что осталось за кадром? Почему именно эта версия показалась вам убедительной?"
+      }
+    }
+  },
+  {
     "id": "radar-entretenimento-ms-marvel-vingadores-doutor-destino-2026-12-11",
     "title": "Radar Entretenimento: Ms. Marvel é confirmada em Vingadores: Doutor Destino",
     "dek": "Iman Vellani volta como Kamala Khan no filme que estreia em 17 de dezembro nos cinemas brasileiros.",
@@ -185,7 +234,7 @@ export const editorialItems = [
     "dek": "Pensamento de gratidão de 1 Tessalonicenses 5:18, carta do século I atribuída a Paulo.",
     "summary": "A frase do dia é “Em tudo dai graças”, de 1 Tessalonicenses 5:18, carta do Novo Testamento escrita no século I e atribuída ao apóstolo Paulo. Na tradução Almeida Revista e Atualizada, o versículo completo diz: “Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco”. O trecho faz parte de uma sequência de orientações curtas à comunidade de Tessalônica, que inclui viver contente e orar sem cessar. Outras traduções vertem a mesma ideia como dar graças em todas as circunstâncias, ou seja, gratidão como postura diante da vida, e não apenas quando tudo vai bem.",
     "importance": "Numa rotina de notícias rápidas e reclamações constantes, a frase propõe o movimento contrário: reconhecer o que já se tem antes de pedir mais. É um pensamento de quase dois mil anos que continua atual para quem trabalha, estuda e cuida da família. A BravaCode publica a frase com fonte e contexto, para o leitor conferir o texto original e tirar a própria conclusão.",
-    "category": "politica",
+    "category": "filosofia",
     "region": "mundo",
     "breaking": false,
     "sources": [
@@ -195,8 +244,7 @@ export const editorialItems = [
         "publishedAt": "2026-12-11"
       }
     ],
-    "publishedAt": "2026-12-11T15:48:00Z",
-    "featuredUntil": "2026-12-12T13:00:00Z"
+    "publishedAt": "2026-12-11T15:48:00Z"
   },
   {
     "id": "neuralese-troca-sem-palavras-alerta-microsoft-2026-12-11",

@@ -4,7 +4,7 @@ import { normalizeRadarTranslations } from './radar-translation-schema.js';
 import { worldLocation } from './news-geography.js';
 
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
-const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia']);
+const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia', 'filosofia']);
 const REGIONS = new Set(['brasil', 'mundo']);
 const BRAZIL_REGIONS = new Set(['norte', 'nordeste', 'centro-oeste', 'sudeste', 'sul']);
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
