@@ -1,6 +1,203 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "radar-entretenimento-ms-marvel-vingadores-doutor-destino-2026-12-11",
+    "title": "Radar Entretenimento: Ms. Marvel é confirmada em Vingadores: Doutor Destino",
+    "dek": "Iman Vellani volta como Kamala Khan no filme que estreia em 17 de dezembro nos cinemas brasileiros.",
+    "summary": "A Marvel confirmou em 10 de dezembro o retorno de Iman Vellani como Kamala Khan, a Ms. Marvel, em Vingadores: Doutor Destino. A revelação foi feita no episódio final do podcast oficial Countdown to Avengers: Doomsday, quando o nome da atriz apareceu associado ao filme. Vellani apresentou a série Ms. Marvel no Disney+ e voltou em As Marvels ao lado de Carol Danvers e Monica Rambeau. O novo longa, dirigido pelos irmãos Anthony e Joe Russo, traz Robert Downey Jr. como Victor von Doom e reúne núcleos dos Vingadores, do Quarteto Fantástico e dos X-Men. A estreia no Brasil está marcada para 17 de dezembro. Hailee Steinfeld, como Kate Bishop, e Kathryn Newton, como Cassie Lang, também estão entre os nomes associados à produção.",
+    "importance": "A presença de Kamala, Kate e Cassie alimenta a expectativa de uma futura reunião dos Jovens Vingadores, mas a Marvel ainda não confirmou uma formação do grupo neste filme nem o tamanho da participação de cada personagem. Para o público brasileiro, a confirmação chega a uma semana da estreia e ajuda a montar o mapa de quem volta no maior lançamento de heróis do fim de ano.",
+    "category": "tech",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "AdoroCinema · Marvel confirma retorno de Iman Vellani como Ms. Marvel",
+        "url": "https://www.adorocinema.com/amp/noticias/filmes/noticia-1000236549/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "GeekZilla · Ms. Marvel está em Vingadores: Doutor Destino",
+        "url": "https://www.geekzilla.com.br/ms-marvel-iman-vellani-confirmada-vingadores-doutor-destino/",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:40:00Z"
+  },
+  {
+    "id": "radar-entretenimento-injustice-3-anunciado-game-awards-2026-12-11",
+    "title": "Radar Entretenimento: Injustice 3 é anunciado com heróis da DC e data para 2027",
+    "dek": "Warner Bros. Games e NetherRealm revelaram o jogo no The Game Awards, com Super Choque e Constantine entre as novidades.",
+    "summary": "A Warner Bros. Games e a NetherRealm Studios anunciaram Injustice 3 durante o The Game Awards 2026, em 10 de dezembro, com primeiro trailer e data de lançamento marcada para 27 de abril de 2027. O jogo de luta volta ao conflito entre Batman e Superman e confirma personagens inéditos na franquia, como Super Choque, Constantine, Mutano, Batwoman e Crocodilo. A NetherRealm também confirmou o retorno do sistema de equipamentos, uma nova campanha cinematográfica e edições diferentes em pré-venda. O elenco completo ainda não foi revelado, e novos anúncios são esperados antes do lançamento.",
+    "importance": "Para quem acompanha a DC, Injustice 3 é o anúncio de maior peso da semana: junta cinema, quadrinhos e games numa franquia conhecida do público brasileiro. A data distante pede cautela com promessas de pré-venda, mas o trailer já permite ver o tom da história e os primeiros lutadores confirmados, sem depender de boato.",
+    "category": "tech",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Jogo de Luta · Injustice 3 é anunciado com data e novos personagens da DC",
+        "url": "https://jogodeluta.com.br/blog/injustice-3-anunciado-lancamento-personagens-trailer",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "República DG · Injustice 3 é anunciado no TGA 2026, confira o trailer",
+        "url": "https://republicadg.com.br/injustice-3-e-anunciado-com-data-de-estreia-no-tga-2026-confira-o-trailer/",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:41:00Z"
+  },
+  {
+    "id": "radar-auto-gwm-ora-5-bev45-vendas-antecipadas-2026-12-11",
+    "title": "Radar Auto: GWM antecipa vendas do Ora 5 BEV45 por R$ 149.990",
+    "dek": "SUV elétrico chinês tem 177 cv, bateria de 45,3 kWh e autonomia de 293 km pelo Inmetro.",
+    "summary": "A GWM iniciou em 7 de dezembro as vendas do Ora 5 BEV45 no Brasil por R$ 149.990, antecipando a comercialização prevista inicialmente para janeiro de 2027. A nova versão de entrada do SUV elétrico usa motor de 177 cv, bateria de 45,3 kWh e autonomia homologada de 293 km pelo ciclo do Inmetro; no ciclo WLTP, a divulgação da marca fala em até 345 km. O modelo tem 4,47 metros de comprimento, rodas de 18 polegadas e nova opção de pintura Verde Tijuca. A versão BEV58, de bateria maior, segue anunciada por R$ 169.990, ou seja, R$ 20 mil acima da BEV45.",
+    "importance": "O preço abaixo de R$ 150 mil coloca um SUV elétrico chinês na faixa de SUVs a combustão bem equipados e aumenta a pressão sobre rivais como BYD e Omoda. Para quem compara, o número que vale no Brasil é a autonomia do Inmetro, 293 km, e não os 345 km do ciclo europeu. Vale confirmar disponibilidade e condições na concessionária antes de fechar negócio.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Portal N10 · GWM ORA 5 BEV45 chega por R$ 149.990",
+        "url": "https://portaln10.com.br/automoveis/gwm-ora-5-bev45-preco-autonomia-comparativo-bev58-359652/",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "Deu Bom Brasília · GWM inicia vendas do ORA 5 BEV45",
+        "url": "https://www.deubombrasilia.com.br/post/gwm-inicia-vendas-do-ora-5-bev45-que-tem-autonomia-de-ate-345-km-2/",
+        "publishedAt": "2026-12-07"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:42:00Z"
+  },
+  {
+    "id": "radar-auto-byd-dolphin-gt-hibrido-flex-camacari-2026-12-11",
+    "title": "Radar Auto: BYD confirma Dolphin GT híbrido flex feito em Camaçari",
+    "dek": "Hatch plug-in poderá usar etanol ou gasolina e recarregar na tomada; estreia é esperada em 2027.",
+    "summary": "A BYD confirmou a produção do Dolphin GT na fábrica de Camaçari, na Bahia, com tecnologia híbrida plug-in flex. O modelo poderá rodar com etanol ou gasolina e receber energia de fonte externa, ampliando a família Dolphin, conhecida no Brasil pelos carros totalmente elétricos. O automóvel foi apresentado em 2 de dezembro durante evento na unidade industrial baiana, e o anúncio de produção nacional foi divulgado no dia seguinte. A partir de 2027, a BYD prevê equipar todos os híbridos produzidos naquele complexo com tecnologia plug-in flex. Preço, potência homologada, autonomia elétrica oficial e calendário detalhado de vendas ainda não foram estabelecidos.",
+    "importance": "Híbrido flex feito no Brasil junta eletrificação com o etanol, combustível que o país já produz em escala. Para o consumidor, a promessa é rodar no modo elétrico no dia a dia e abastecer em qualquer posto na viagem. Como preço e autonomia ainda não foram divulgados, o Dolphin GT por enquanto é anúncio industrial, não oferta de loja: compare só quando a ficha oficial sair.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Garagem360 · BYD confirma Dolphin GT híbrido flex e produção em Camaçari",
+        "url": "https://garagem360.com.br/byd-confirma-dolphin-gt-hibrido-flex-com-recarga-na-tomada-e-producao-em-camacari/",
+        "publishedAt": "2026-12-09"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:43:00Z"
+  },
+  {
+    "id": "tecnologia-consumo-xiaomi-18-lancado-bateria-7250-2026-12-11",
+    "title": "Tecnologia de consumo: Xiaomi 18 estreia com bateria de 7.250 mAh",
+    "dek": "Topo de linha compacto tem duas câmeras de 200 MP e preço inicial de 5.499 yuans na China.",
+    "summary": "A Xiaomi apresentou em 10 de dezembro o Xiaomi 18, novo celular topo de linha compacto, inicialmente só na China. O aparelho tem tela AMOLED de 6,4 polegadas com resolução 1,5K e taxa de até 120 Hz, processador Snapdragon 8 Elite Gen 6, versões com 12 GB ou 16 GB de RAM e até 1 TB de armazenamento. A bateria de silício-carbono tem 7.250 mAh, com carregamento rápido de 100 W por cabo e 50 W sem fio. O conjunto de câmeras, com assinatura da Leica, traz dois sensores de 200 MP, na lente principal e na teleobjetiva com zoom óptico de 3,2x, além de ultrawide e frontal de 50 MP. O preço inicial é de 5.499 yuans, cerca de R$ 4.678 em conversão direta, sem impostos.",
+    "importance": "Bateria grande em celular compacto é o avanço que o usuário sente todo dia, mais que câmera de 200 MP. Mas o lançamento é chinês: data global e preço no Brasil não foram anunciados, e conversão direta não é preço de loja. Quem pensa em trocar de aparelho deve esperar a versão global e comparar autonomia real, não só a capacidade no papel.",
+    "category": "tech",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Oficina da Net · Xiaomi 18 é lançado com bateria de 7.250 mAh",
+        "url": "https://www.oficinadanet.com.br/xiaomi/74798-xiaomi-18-lancamento",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "TudoCelular · Xiaomi 18 é lançado; veja preços",
+        "url": "https://www.tudocelular.com/mercado/noticias/n269147/xiaomi18-lancado-7200mah-dupla200mp-precos.html",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:44:00Z"
+  },
+  {
+    "id": "utilidade-publica-bolsa-familia-dezembro-unificado-dia-10-2026-12-11",
+    "title": "Utilidade pública: Bolsa Família de dezembro foi unificado no dia 10",
+    "dek": "Pagamento vale para todas as famílias, sem depender do final do NIS; valor do benefício não muda.",
+    "summary": "O Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome, junto com a Caixa Econômica Federal, antecipou e unificou o pagamento do Bolsa Família de dezembro de 2026 em um único dia: 10 de dezembro. Todas as famílias beneficiárias já podem movimentar os valores, independentemente do final do Número de Identificação Social, preferencialmente pelos aplicativos Caixa Tem e Caixa, sem precisar ir a uma agência. Antes, o calendário previa pagamentos em 10, 11 e 14 de dezembro. Segundo o governo, a antecipação faz parte de estratégia preventiva diante dos efeitos do El Niño sobre famílias em maior vulnerabilidade e não altera os valores dos benefícios nem gera impacto orçamentário adicional.",
+    "importance": "Quem esperava receber só no dia 14 pelo final do NIS já tem o dinheiro disponível desde o dia 10. A mudança é só de data: não é benefício extra nem décimo terceiro. Para conferir saldo e movimentar, o caminho oficial é o aplicativo Caixa Tem; desconfie de mensagens pedindo dados ou pagamento para liberar o benefício.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "O Especialista Safra · Bolsa Família tem pagamento unificado em 10 de dezembro",
+        "url": "https://oespecialista.safra.com.br/bolsa-familia-pagamento-unificado-10-dezembro/",
+        "publishedAt": "2026-12-04"
+      },
+      {
+        "name": "Blog Agibank · Bolsa Família de dezembro antecipado: veja a nova data",
+        "url": "https://blog.agibank.com.br/bolsa-familia-dezembro-2026-antecipado/",
+        "publishedAt": "2026-12-03"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:45:00Z"
+  },
+  {
+    "id": "vagas-concurso-taiuva-inscricoes-ate-4-janeiro-2026-12-11",
+    "title": "Vagas e concursos: Taiúva abre concurso com inscrições até 4 de janeiro",
+    "dek": "Edital tem vagas para professores, TI, fiscal de obras e cadastro reserva; salários de até R$ 5.462.",
+    "summary": "A Prefeitura de Taiúva, no interior de São Paulo, abriu inscrições para o Concurso Público nº 03/2026, destinadas a vagas e formação de cadastro reserva do quadro permanente de servidores municipais. As inscrições vão até 4 de janeiro de 2027, pelo site do Instituto Avança São Paulo, responsável pela seleção. Há oportunidades para agente de serviços gerais e motorista, de nível fundamental; fiscal de serviços, de nível médio; e, de nível superior, analista de tecnologia da informação, engenheiro ambiental, fiscal de obras e posturas, professores de educação básica, psicólogo escolar e psicopedagogo escolar. Os vencimentos-base variam de R$ 1.621 a R$ 5.462, com auxílio-alimentação de R$ 650. As taxas são de R$ 50, R$ 70 e R$ 90, conforme o nível.",
+    "importance": "Concurso municipal com vaga de TI e de professor costuma atrair candidatos de toda a região, e o prazo cai no período de festas, quando muita gente perde a data. Antes de pagar a taxa, confira no edital completo os requisitos, a carga horária e o conteúdo da prova. O link oficial da prefeitura leva à banca organizadora, sem intermediários.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Taiúva · Inscrições abertas para o Concurso Público",
+        "url": "https://www.taiuva.sp.gov.br/noticia/print-noticia/1057/inscricoes-abertas-para-o-concurso-publico-da-prefeitura-de-taiuva/",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:46:00Z"
+  },
+  {
+    "id": "em-alta-redes-game-awards-trends-11-dezembro-2026-12-11",
+    "title": "Em alta nas redes: The Game Awards domina os assuntos do dia",
+    "dek": "Premiação de games, GTA 6 e Injustice 3 aparecem entre os temas mais comentados desta sexta.",
+    "summary": "Os assuntos mais comentados nas redes nesta sexta-feira, 11 de dezembro, giram em torno dos games. No X, a hashtag TheGameAwards ficou 16 horas em alta, acompanhada de temas como GTA 6, Zelda, Resident Evil e Injustice 3, anunciado durante a premiação. No Bluesky brasileiro, Lady Gaga, The Witcher e The Game Awards lideraram os trending topics no começo do dia. No Google Trends, a busca que mais cresceu foi por clima, seguida de Endrick. No TikTok, hashtags como gatosbrasil e tiktokshopbr1010 seguem entre as mais vistas da semana no país.",
+    "importance": "Trend é retrato do momento, não ranking de importância: muda em horas e mistura fã, marketing e curiosidade. O recado útil do dia é que o anúncio de Injustice 3 e a expectativa por GTA 6 movimentaram a conversa, enquanto a busca por clima mostra o brasileiro de olho na previsão do tempo para o fim de semana.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Nosso Clã · Trends de 11 de dezembro de 2026",
+        "url": "https://www.nossocla.com.br/trends/edicao/2026-12-11",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Trending Topics Brasil no BSKY · lista de 11 de dezembro",
+        "url": "https://bsky.app/profile/ttbrasil.bsky.social/post/3n4ecggezeh2u",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:47:00Z"
+  },
+  {
+    "id": "filosofia-frase-do-dia-em-tudo-dai-gracas-2026-12-11",
+    "title": "Filosofia · Frase do dia: “Em tudo dai graças”",
+    "dek": "Pensamento de gratidão registrado em 1 Tessalonicenses 5:18, texto do século I.",
+    "summary": "A frase do dia é “Em tudo dai graças”, de 1 Tessalonicenses 5:18, carta do Novo Testamento escrita no século I e atribuída ao apóstolo Paulo. Na tradução Almeida Revista e Atualizada, o versículo completo diz: “Em tudo, dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco”. O trecho faz parte de uma sequência de orientações curtas à comunidade de Tessalônica, que inclui viver contente e orar sem cessar. Outras traduções vertem a mesma ideia como dar graças em todas as circunstâncias, ou seja, gratidão como postura diante da vida, e não apenas quando tudo vai bem.",
+    "importance": "Numa rotina de notícias rápidas e reclamações constantes, a frase propõe o movimento contrário: reconhecer o que já se tem antes de pedir mais. É um pensamento de quase dois mil anos que continua atual para quem trabalha, estuda e cuida da família. A BravaCode publica a frase com fonte e contexto, para o leitor conferir o texto original e tirar a própria conclusão.",
+    "category": "politica",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Bíblia Online · 1 Tessalonicenses 5:18 (ARA), consultado em 11/12/2026",
+        "url": "https://www.bibliaonline.com.br/ara/1ts/5/18,19",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "publishedAt": "2026-12-11T15:48:00Z"
+  },
+  {
     "id": "neuralese-troca-sem-palavras-alerta-microsoft-2026-12-11",
     "title": "IAs podem se comunicar sem palavras? O que os estudos mostram sobre o ‘neuralese’",
     "dek": "Microsoft alerta para a dificuldade de supervisionar agentes. Pesquisas mostram dois fenômenos diferentes, não uma língua secreta universal.",
