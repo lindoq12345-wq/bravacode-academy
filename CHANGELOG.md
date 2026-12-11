@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- BravaTV: a janela externa tenta iniciar o sinal oficial ao vivo quando o player está visível; se o som for bloqueado, tenta sem som e oferece um botão para ativá-lo. Janelas e controles da TV mais compactos, preservando espaço para o vídeo.
+
 - O botão 📺 agora lista e reproduz somente vídeo oficial confirmado ao vivo, sem reprises ou fallback para rádio.
 
 - Radar: arquivo cronológico paginado e recuperação dos links antigos sem ampliar o feed da capa.
