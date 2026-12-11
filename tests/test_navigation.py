@@ -1003,8 +1003,8 @@ class NavigationTest(unittest.TestCase):
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
                 expect(nav.get_by_role("link", name="Radar", exact=True)).to_have_attribute("aria-current", "page")
-                expect(nav.get_by_role("link", name="TV do Lindoq")).to_have_count(1)
-                expect(nav.get_by_role("link", name="TV do Lindoq")).to_have_attribute("href", "./bravatv.html")
+                expect(nav.get_by_role("link", name="TV", exact=True)).to_have_count(1)
+                expect(nav.get_by_role("link", name="TV", exact=True)).to_have_attribute("href", "./bravatv.html")
                 expect(self.page.locator("#revista-tema")).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 radio = nav.get_by_role("link", name="Rádio do Lindoq", exact=True)
@@ -1040,7 +1040,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
         # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
         page.locator("#nav-toggle").click()
-        expect(page.locator("#primary-nav").get_by_role("link", name="TV do Lindoq")).to_have_attribute("aria-current", "page")
+        expect(page.locator("#primary-nav").get_by_role("link", name="TV", exact=True)).to_have_attribute("aria-current", "page")
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_brava_tv_hero_opens_floating_window_inside_bar(self):
