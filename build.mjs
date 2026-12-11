@@ -11,7 +11,7 @@ const output = path.join(root, "dist");
 const publicFiles = [
   // Pages and site discovery
   "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html",
-  "vagas-tech.html", "verificar.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
+  "vagas-tech.html", "verificar.html", "certificacao-ia.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Public course guides and practice fixtures
   "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
   // Visual assets
@@ -26,7 +26,7 @@ const publicFiles = [
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
   "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",
-  "service-worker.js", "sync-utils.js", "theme.js", "vagas-tech.js", "verificar.js",
+  "service-worker.js", "sync-utils.js", "theme.js", "vagas-tech.js", "verificar.js", "certificacao-ia.js",
 ];
 
 const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
