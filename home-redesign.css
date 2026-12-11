@@ -852,8 +852,8 @@ html.js-redesign body.portal-edition [data-reveal]:not(.is-revealed) {
 }
 html.js-redesign body.portal-edition [data-reveal] {
   transition:
-    opacity .85s var(--pro-ease) var(--reveal-delay, 0ms),
-    transform .85s var(--pro-ease) var(--reveal-delay, 0ms),
+    opacity .45s var(--pro-ease) var(--reveal-delay, 0ms),
+    transform .45s var(--pro-ease) var(--reveal-delay, 0ms),
     border-color .35s ease,
     box-shadow .35s ease;
 }
@@ -863,7 +863,7 @@ html.js-redesign body.portal-edition .renew-card[data-reveal].is-revealed:hover 
 }
 body.portal-edition .home-copy > *,
 body.portal-edition .study-card {
-  animation: pro-hero-in .9s var(--pro-ease) both;
+  animation: pro-hero-in .55s var(--pro-ease) both;
 }
 body.portal-edition .home-copy > :nth-child(2) { animation-delay: .08s; }
 body.portal-edition .home-copy > :nth-child(3) { animation-delay: .16s; }

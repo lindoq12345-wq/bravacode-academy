@@ -59,7 +59,7 @@ function prepareReveal(element, index = 0) {
   if (observed.has(element)) return;
   observed.add(element);
   element.dataset.reveal = '';
-  element.style.setProperty('--reveal-delay', `${Math.min(index, 5) * 70}ms`);
+  element.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 35}ms`);
   if (reducedMotion.matches || !revealObserver) revealNow(element);
   else revealObserver.observe(element);
 }
