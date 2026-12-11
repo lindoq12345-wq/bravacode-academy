@@ -168,6 +168,7 @@ function setup() {
   });
   let timer;
   let activeCheck;
+  let clearPopoutPlayback;
   const waitMessage = "Sem transmissão oficial ao vivo agora.";
   let generation = 0;
 
@@ -175,7 +176,7 @@ function setup() {
     status.textContent = floatingWindow ? `${message} Janela externa aberta: mantenha esta aba aberta.` : message;
     // A janela externa mostra o mesmo aviso no próprio cabeçalho: com o
     // painel fechado e a flutuante oculta, é o único status visível.
-    if (floatingWindow) floatingWindow.status.textContent = `${message} Janela externa aberta: mantenha esta aba aberta.`;
+    if (floatingWindow) floatingWindow.status.textContent = message;
     // Com o painel fechado, a janela flutuante é o único status visível.
     if (flutuanteOpen && !panel.open) flutuante.statusLine.textContent = message;
   }
@@ -268,6 +269,8 @@ function setup() {
     generation += 1;
     clearTimeout(timer);
     clearInterval(activeCheck);
+    clearPopoutPlayback?.();
+    clearPopoutPlayback = undefined;
     try { player?.destroy(); } catch { /* Remover o iframe também encerra a reprodução. */ }
     player = undefined;
     flutuante.body.replaceChildren();
@@ -320,11 +323,11 @@ function setup() {
     frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     frame.allowFullscreen = true;
     frame.referrerPolicy = "strict-origin-when-cross-origin";
-    frame.src = embedUrl(source.videoId);
     const popout = floatingWindow;
+    frame.src = embedUrl(source.videoId, { autoplay: !popout });
     if (popout) {
       activeOutlet.append(frame);
-      report(`${name} · ${kind}. Use o controle oficial se não iniciar sozinho.`);
+      report(`${name} · Carregando o sinal…`);
     }
     let api;
     try { api = await getAPI(activeHost); } catch {
@@ -344,6 +347,38 @@ function setup() {
       } catch { advance(); }
       finally { checking = false; }
     }, 60000);
+    let popoutStarted = false;
+    let retriedMuted = false;
+    function startVisiblePopout(target) {
+      if (!popout || !active() || popoutStarted || !target?.playVideo) return;
+      const doc = activeHost.document;
+      function maybeStart(entries) {
+        const entry = entries.at(-1);
+        const size = entry?.boundingClientRect;
+        if (!active() || popoutStarted || !size || size.width < 200 || size.height < 200
+          || entry.intersectionRatio <= 0.5 || doc.visibilityState === "hidden") return;
+        popoutStarted = true;
+        disconnect();
+        timer = setTimeout(advance, loadingLimit);
+        target.playVideo();
+      }
+      // O YouTube só permite autoplay quando mais da metade do player está à vista.
+      const observer = new activeHost.IntersectionObserver(maybeStart, { threshold: [0, 0.51, 1] });
+      const watch = () => { observer.unobserve(frame); observer.observe(frame); };
+      function disconnect() {
+        observer.disconnect();
+        doc.removeEventListener("visibilitychange", watch);
+        activeHost.removeEventListener("resize", watch);
+      }
+      clearPopoutPlayback = () => {
+        disconnect();
+        popout.sound.onclick = null;
+        popout.sound.hidden = true;
+      };
+      observer.observe(frame);
+      doc.addEventListener("visibilitychange", watch);
+      activeHost.addEventListener("resize", watch);
+    }
     try {
       player = new api.Player(frame, {
         events: {
@@ -351,8 +386,9 @@ function setup() {
             if (generation !== turn) return;
             applyVolume(event?.target);
             clearTimeout(timer);
-            timer = setTimeout(advance, loadingLimit);
-            report(switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
+            if (popout) startVisiblePopout(event?.target);
+            else timer = setTimeout(advance, loadingLimit);
+            report(popout ? `${name} · Iniciando…` : switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
           },
           onError(event) {
             if (!active()) return;
@@ -362,17 +398,37 @@ function setup() {
             }
             advance();
           },
-          onAutoplayBlocked() {
+          onAutoplayBlocked(event) {
             if (generation !== turn) return;
             clearTimeout(timer);
-            report(`${name} · ${kind}. Toque em Play para ouvir ou assistir.`);
+            const target = event?.target;
+            if (popout && popoutStarted && !retriedMuted && target?.mute && target?.playVideo) {
+              retriedMuted = true;
+              target.mute();
+              timer = setTimeout(advance, loadingLimit);
+              target.playVideo();
+              return;
+            }
+            report(popout ? `${name} · Toque em ▶ para assistir.` : `${name} · ${kind}. Toque em Play para ouvir ou assistir.`);
           },
           onStateChange(event) {
             if (generation !== turn) return;
             clearTimeout(timer);
             if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
-            if (event.data === api.PlayerState.PLAYING) radio?.pause();
-            if (event.data === api.PlayerState.PLAYING) report(`${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`);
+            if (event.data === api.PlayerState.PLAYING) {
+              radio?.pause();
+              const prefix = popout ? `${name} · Ao vivo` : `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
+              if (popout && retriedMuted && event.target?.isMuted?.()) {
+                popout.sound.hidden = false;
+                popout.sound.onclick = () => {
+                  if (!active()) return;
+                  event.target.unMute();
+                  popout.sound.hidden = true;
+                  report(prefix);
+                };
+                report(`${prefix} Tocando sem som.`);
+              } else report(prefix);
+            }
             if (event.data === api.PlayerState.ENDED) advance();
           },
         },
@@ -404,7 +460,7 @@ function setup() {
     floating.disabled = true;
     let host;
     try {
-      host = await floatingAPI.requestWindow({ width: 400, height: 300 });
+      host = await floatingAPI.requestWindow({ width: 380, height: 292 });
       // A janela externa pode abrir do painel ou da flutuante da barra;
       // só desiste se nenhuma superfície de vídeo estiver aberta.
       if (generation !== previous || (!panel.open && !flutuanteOpen)) {
@@ -418,19 +474,27 @@ function setup() {
       doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brava TV</title></head><body></body></html>');
       doc.close();
       const style = doc.createElement("style");
-      style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px}p{margin:0}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:34px;padding:4px 8px;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}';
+      style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 6px}p{margin:0;min-width:0;overflow-wrap:anywhere}header>div{display:grid;gap:2px;flex:none}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:30px;padding:2px 5px;font:600 12px system-ui;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}@media(pointer:coarse){button{min-height:44px}}';
       doc.head.append(style);
       const header = doc.createElement("header");
       const caption = doc.createElement("p");
       caption.setAttribute("role", "status");
       const back = doc.createElement("button");
       back.type = "button";
-      back.textContent = "Voltar ao Radar";
+      back.textContent = "↩";
+      back.title = back.ariaLabel = "Voltar ao Radar";
+      const controls = doc.createElement("div");
+      const sound = doc.createElement("button");
+      sound.type = "button";
+      sound.hidden = true;
+      sound.textContent = "🔊";
+      sound.title = sound.ariaLabel = "Ativar som";
+      controls.append(back, sound);
       const screen = doc.createElement("main");
       screen.setAttribute("aria-label", "Brava TV na janela flutuante");
-      header.append(caption, back);
+      header.append(caption, controls);
       doc.body.append(header, screen);
-      const view = { host, status: caption, outlet: screen };
+      const view = { host, status: caption, outlet: screen, sound };
       floatingWindow = view;
       host.addEventListener("pagehide", () => returnFromFloating(view), { once: true });
       back.addEventListener("click", () => returnFromFloating(view));

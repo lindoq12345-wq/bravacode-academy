@@ -203,13 +203,14 @@ class NavigationTest(unittest.TestCase):
     def test_external_picture_in_picture_keeps_official_referrer(self):
         self.mock_tv_status()
         requests = []
-        self.context.route("https://www.youtube.com/iframe_api",
-            lambda route: route.fulfill(content_type="application/javascript", body="""
+        self.page.add_init_script("""
             window.YT = {PlayerState: {BUFFERING:3, PLAYING:1, ENDED:0},
               Player: class {constructor(_frame, options) {
                 setTimeout(() => { options.events.onReady(); options.events.onStateChange({data:1}); }, 30);
               } getCurrentTime() { return 42.5; } destroy() {}; }};
-            window.onYouTubeIframeAPIReady();"""))
+            """)
+        self.context.route("https://www.youtube.com/iframe_api",
+            lambda route: route.fulfill(content_type="application/javascript", body=""))
         def mock_frame(route):
             requests.append((route.request.url, route.request.all_headers().get("referer")))
             route.fulfill(content_type="text/html", body="<p>Player de teste</p>")
@@ -232,9 +233,44 @@ class NavigationTest(unittest.TestCase):
         expect(external).to_be_enabled()
         external.click()
         self.page.wait_for_function("""() => !!window.documentPictureInPicture.window?.document.querySelector('iframe')""", timeout=6000)
-        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('[role="status"]')?.textContent.includes('Janela externa aberta')""", timeout=6000)
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('[role="status"]')?.textContent.includes('Canal GOAT')""", timeout=6000)
         expect(flutuante).not_to_be_visible()
+        self.assertTrue(self.page.evaluate("""() => {
+            const req = window.documentPictureInPicture.window.document.querySelector("iframe");
+            const button = window.documentPictureInPicture.window.document.querySelector("button");
+            return req.getBoundingClientRect().height >= 200 && button.getBoundingClientRect().height < 44
+                && button.getAttribute("aria-label") === "Voltar ao Radar";
+        }"""))
         self.page.wait_for_function("""() => window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('embed/LFOjqjDr_2I') && !window.documentPictureInPicture.window.document.querySelector('iframe').src.includes('start=')""")
+        # O Chromium headless nem sempre intercepta o script na janela PiP.
+        # Mantém a janela e o iframe nativos; controla só os eventos da API.
+        self.page.wait_for_function("""() => typeof window.documentPictureInPicture.window?.onYouTubeIframeAPIReady === 'function'""")
+        self.page.evaluate("""() => {
+            const host = window.documentPictureInPicture.window;
+            host.testPlayback = [];
+            host.YT = {PlayerState:{BUFFERING:3, PLAYING:1, ENDED:0}, Player:class {
+              constructor(_frame, { events }) {
+                this.events = events;
+                setTimeout(() => events.onReady({target:this}), 0);
+              }
+              playVideo() {
+                host.testPlayback.push(this.muted ? 'play-mudo' : 'play');
+                if (!this.muted) this.events.onAutoplayBlocked({target:this});
+                else this.events.onStateChange({data:1, target:this});
+              }
+              mute() { this.muted = true; }
+              isMuted() { return this.muted; }
+              unMute() { this.muted = false; host.testPlayback.push('som'); }
+              destroy() {}
+            }};
+            host.onYouTubeIframeAPIReady();
+        }""")
+        self.page.wait_for_function("""() => window.documentPictureInPicture.window?.testPlayback?.join() === 'play,play-mudo'""", timeout=6000)
+        self.assertFalse(self.page.evaluate("""() => window.documentPictureInPicture.window.document
+            .querySelectorAll('button')[1].hidden"""))
+        self.page.evaluate("window.documentPictureInPicture.window.document.querySelectorAll('button')[1].click()")
+        self.assertEqual(["play", "play-mudo", "som"], self.page.evaluate(
+            "window.documentPictureInPicture.window.testPlayback"))
         self.assertGreaterEqual(len(requests), 2)
         self.assertEqual(requests[-1][1], self.url)
         self.assertEqual(urlparse(requests[-1][0]).netloc, "www.youtube-nocookie.com")

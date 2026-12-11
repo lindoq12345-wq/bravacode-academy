@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- BravaTV: a janela externa tenta iniciar o sinal oficial ao vivo quando o player está visível; se o som for bloqueado, tenta sem som e oferece um botão para ativá-lo. Janelas e controles da TV mais compactos, preservando espaço para o vídeo.
+
 - [x] Separar rádio e TV da barra, verificando sinais oficiais e descartando reprises.
 
 - [x] Preservar matérias e links antigos além das 100 entradas do feed, com arquivo paginado.
