@@ -72,7 +72,7 @@ if (!reducedMotion.matches && 'IntersectionObserver' in window) {
       revealObserver.unobserve(entry.target);
       revealNow(entry.target);
     }
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
 }
 
 function observeReveals(root) {
