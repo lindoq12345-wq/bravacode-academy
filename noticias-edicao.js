@@ -1,6 +1,205 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "copa-feminina-2027-repescagem-sorteio-rio-2026-12-11",
+    "title": "Copa Feminina de 2027: repescagem tem confrontos, e Brasil conhece seu grupo nesta sexta",
+    "dek": "A FIFA definiu os duelos pelas três vagas restantes. O sorteio dos grupos começa às 13h30 de Brasília, no Rio.",
+    "summary": "Áustria enfrenta El Salvador, Venezuela pega a África do Sul e Haiti joga contra Gana. Os três duelos de jogo único estão previstos para a janela de 23 de fevereiro a 6 de março de 2027; a sede e os horários ainda não foram anunciados. Nesta sexta (11), o Museu de Arte Moderna do Rio recebe o sorteio dos grupos.",
+    "importance": "Os vencedores da repescagem ainda não estarão definidos no sorteio: seus lugares serão reservados no pote 4. O link da FIFA leva à transmissão oficial do sorteio, não a uma live da BravaTV.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-11T10:02:39Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "2027 Women’s World Cup playoff ties set ahead of Friday’s group draw in Rio",
+        "dek": "Three playoff matches will decide the final places. Friday’s group draw starts at 16:30 UTC.",
+        "summary": "Austria face El Salvador, Venezuela play South Africa, and Haiti meet Ghana in single-match ties in the 23 February to 6 March 2027 international window. The playoff venue and kickoff times are pending. The group draw takes place on December 11 at Rio’s Museum of Modern Art.",
+        "importance": "The three playoff winners are represented by placeholders in Pot 4. The FIFA link is the official group draw stream."
+      },
+      "zh-CN": {
+        "title": "2027年女足世界杯附加赛对阵确定，周五在里约举行小组抽签",
+        "dek": "三场附加赛将决出最后三个名额。小组抽签于周五协调世界时16时30分开始。",
+        "summary": "奥地利对阵萨尔瓦多，委内瑞拉对阵南非，海地对阵加纳。三场单场比赛将在2027年2月23日至3月6日的国际比赛窗口举行，地点和开球时间尚未公布。小组抽签将于12月11日在里约现代艺术博物馆举行。",
+        "importance": "第四档将为三支附加赛获胜球队预留位置。国际足联链接提供官方抽签直播。"
+      },
+      "ru": {
+        "title": "Стыки женского ЧМ-2027 определены перед пятничной жеребьёвкой в Рио",
+        "dek": "Три стыковых матча определят обладателей последних путёвок. Жеребьёвка групп начнётся в 16:30 UTC.",
+        "summary": "Австрия сыграет с Сальвадором, Венесуэла — с ЮАР, Гаити — с Ганой. По одному матчу пройдёт в период с 23 февраля по 6 марта 2027 года; место и время ещё не объявлены. Жеребьёвка групп состоится 11 декабря в Музее современного искусства Рио.",
+        "importance": "В четвёртой корзине оставят места для трёх победителей стыков. Ссылка ФИФА ведёт на официальную трансляцию жеребьёвки."
+      }
+    },
+    "sources": [
+      {
+        "name": "FIFA · confrontos da repescagem",
+        "url": "https://inside.fifa.com/tournament-organisation/news/fixtures-final-phase-womens-world-cup-2027-play-off-tournament-draw",
+        "publishedAt": "2026-12-10"
+      },
+      {
+        "name": "FIFA · transmissão do sorteio dos grupos",
+        "url": "https://www.fifa.com/pt/watch/5NBN3zplsXynpQsWG9t0fC",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "tcu-governanca-agentes-limites-consumo-2026-12-11",
+    "title": "TCU exige teto de uso e parada automática para seus agentes de IA",
+    "dek": "Norma interna também limita a quantidade de etapas ou chamadas encadeadas que um agente pode executar.",
+    "summary": "A Portaria 180/2026, publicada em 10 de dezembro, estabelece regras para soluções de tecnologia dentro do Tribunal de Contas da União. Pelo artigo 30, agentes que agem de forma autônoma ou semiautônoma só podem entrar em operação com teto de consumo, limite de iterações ou de chamadas encadeadas e mecanismo de interrupção automática.",
+    "importance": "As regras tratam da operação no próprio TCU, não impõem as mesmas obrigações a todas as empresas e não são uma lei geral sobre IA.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-11T10:02:39Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Brazil’s federal audit court sets usage caps and automatic stops for its AI agents",
+        "dek": "The internal rule also limits iterations or chains of calls.",
+        "summary": "Order 180/2026, published on December 10, sets technology governance rules within the Federal Court of Accounts. Article 30 requires autonomous or semi-autonomous agents to have a consumption cap, an iteration or call-chain limit, and an automatic stop mechanism before going live.",
+        "importance": "The rules govern the court’s own operations. They are not a general AI law or a requirement for all companies."
+      },
+      "zh-CN": {
+        "title": "巴西联邦审计法院为内部AI代理设置使用上限和自动停止机制",
+        "dek": "内部规定还限制代理的迭代次数或链式调用次数。",
+        "summary": "12月10日公布的第180/2026号命令规定了巴西联邦审计法院内部的技术治理规则。第30条要求，自主或半自主AI代理投入运行前，必须设定资源消耗上限、迭代或链式调用次数上限，并配备自动停止机制。",
+        "importance": "该规定仅适用于法院内部运行，不是普遍适用的人工智能法律。"
+      },
+      "ru": {
+        "title": "Счётная палата Бразилии вводит лимиты и автоматическую остановку для своих ИИ-агентов",
+        "dek": "Внутреннее правило также ограничивает число итераций или цепочек вызовов.",
+        "summary": "Распоряжение № 180/2026 опубликовано 10 декабря. Статья 30 требует до запуска автономных или полуавтономных агентов установить предел потребления ресурсов, лимит итераций или цепочек вызовов и механизм автоматической остановки.",
+        "importance": "Правила относятся к работе самой Счётной палаты. Это не общий закон об ИИ и не требование ко всем компаниям."
+      }
+    },
+    "sources": [
+      {
+        "name": "TCU · Portaria 180/2026, art. 30",
+        "url": "https://btcu.apps.tcu.gov.br/api/obterDocumentoPdf/81580013#page=20",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "china-conferencia-economia-2027-demanda-emprego-2026-12-11",
+    "title": "China põe consumo interno e emprego entre as prioridades para 2027",
+    "dek": "Comunicado da conferência econômica também cita monitorar os efeitos da IA sobre o trabalho.",
+    "summary": "A conferência econômica central da China, realizada em Pequim nos dias 9 e 10, apontou o fortalecimento da demanda interna e a estabilidade do emprego entre as prioridades de 2027. O comunicado divulgado no portal do governo também propõe acompanhar o impacto da inteligência artificial sobre o emprego e avançar com a iniciativa AI Plus.",
+    "importance": "A reunião sinaliza a direção da política econômica para o próximo ano. O comunicado não fixa, por si só, uma meta numérica de crescimento nem anuncia um corte imediato de juros.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-11T10:02:39Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "China prioritises domestic demand and jobs for 2027",
+        "dek": "The economic conference statement also calls for tracking how AI affects employment.",
+        "summary": "At its December 9–10 meeting in Beijing, China’s Central Economic Work Conference put domestic demand and stable employment among its 2027 priorities. The statement published by the government also calls for monitoring the impact of AI on jobs and advancing the AI Plus initiative.",
+        "importance": "The meeting signals a policy direction. The statement does not set a numerical growth target or announce an immediate interest-rate cut."
+      },
+      "zh-CN": {
+        "title": "中国将扩大内需和稳定就业列为2027年重点",
+        "dek": "中央经济工作会议还提出加强监测人工智能对就业的影响。",
+        "summary": "12月9日至10日，中央经济工作会议在北京举行。会议把扩大内需和稳定就业列为2027年重点，并提出监测人工智能对就业的影响、推进“人工智能+”行动。",
+        "importance": "会议明确了政策方向，但相关通报未公布具体增长目标，也未宣布立即降息。"
+      },
+      "ru": {
+        "title": "Китай назвал внутренний спрос и занятость приоритетами на 2027 год",
+        "dek": "На экономическом совещании также предложили отслеживать влияние ИИ на рынок труда.",
+        "summary": "На Центральном совещании по экономической работе, прошедшем в Пекине 9–10 декабря, расширение внутреннего спроса и стабильная занятость вошли в число приоритетов на 2027 год. В сообщении правительства также говорится о мониторинге влияния ИИ на занятость и развитии инициативы AI Plus.",
+        "importance": "Совещание обозначило направление политики. В сообщении нет численной цели роста или объявления о немедленном снижении ставки."
+      }
+    },
+    "sources": [
+      {
+        "name": "Conselho de Estado da China · conferência econômica",
+        "url": "https://english.www.gov.cn/news/202612/10/content_WS6b1a97dbc6d00ca5f9a0ed45.html",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "eua-cpi-novembro-queda-mensal-energia-2026-12-11",
+    "title": "Gasolina puxa queda mensal dos preços nos EUA; índice sobe 3,7% em um ano",
+    "dek": "CPI recuou 0,1% em novembro ante outubro, já descontados os efeitos sazonais.",
+    "summary": "O Bureau of Labor Statistics informou que o índice de preços ao consumidor dos Estados Unidos caiu 0,1% no mês após subir 0,4% em outubro. Em novembro, a gasolina caiu 8,6%, enquanto alimentos subiram 0,5%. Em 12 meses, o índice geral avançou 3,7% e o núcleo, que exclui alimentos e energia, subiu 2,9%.",
+    "importance": "A queda mensal reflete sobretudo a energia e não significa que os preços tenham caído no acumulado do ano.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-11T10:02:39Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Cheaper gasoline pulls US consumer prices down in November; annual CPI rises 3.7%",
+        "dek": "The CPI fell 0.1% from October on a seasonally adjusted basis.",
+        "summary": "The Bureau of Labor Statistics said the CPI fell 0.1% in November after rising 0.4% in October. Gasoline fell 8.6% and food rose 0.5% in November. Over 12 months, the headline index rose 3.7% and the index excluding food and energy rose 2.9%.",
+        "importance": "The monthly decline largely reflects energy prices and does not mean prices fell over the year."
+      },
+      "zh-CN": {
+        "title": "汽油降价拉低美国11月消费价格，CPI同比仍涨3.7%",
+        "dek": "经季节调整，11月CPI环比下降0.1%。",
+        "summary": "美国劳工统计局称，10月CPI环比上涨0.4%，11月下降0.1%。11月汽油价格下跌8.6%，食品价格上涨0.5%。过去12个月，整体CPI上涨3.7%，剔除食品和能源的核心CPI上涨2.9%。",
+        "importance": "单月下降主要反映能源价格变化，并不意味着过去一年物价下跌。"
+      },
+      "ru": {
+        "title": "Бензин снизил цены в США в ноябре, но годовой рост составил 3,7%",
+        "dek": "Индекс потребительских цен снизился на 0,1% к октябрю с сезонной поправкой.",
+        "summary": "Бюро статистики труда США сообщило: после роста на 0,4% в октябре индекс снизился на 0,1% в ноябре. Бензин подешевел на 8,6%, продукты подорожали на 0,5%. За 12 месяцев общий индекс вырос на 3,7%, а без продуктов и энергии — на 2,9%.",
+        "importance": "Месячное снижение во многом связано с ценами на энергию и не означает падения цен за год."
+      }
+    },
+    "sources": [
+      {
+        "name": "BLS · CPI de novembro",
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
+    "id": "sul-rs-edital-municipios-mais-agua-pocos-2026-12-11",
+    "title": "Rio Grande do Sul abre seleção de municípios para poços e redes de água",
+    "dek": "Prefeituras interessadas têm até 24 de dezembro para manifestar interesse no Mais Água RS.",
+    "summary": "O edital publicado em 10 de dezembro prevê parceria do estado com municípios para perfurar poços e instalar redes em áreas urbanas e pequenas comunidades sem abastecimento adequado, fora da cobertura das concessionárias privadas. Segundo o governo estadual, o repasse é de R$ 100 mil e a contrapartida municipal varia de 6% a 30%.",
+    "importance": "O pedido é feito pelas prefeituras, não por moradores. As selecionadas terão até 11 de janeiro de 2027 para cadastrar a proposta e apresentar documentos.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-11T10:02:39Z",
+    "breaking": false,
+    "translations": {
+      "en": {
+        "title": "Rio Grande do Sul opens applications for municipal wells and water networks",
+        "dek": "Municipal governments can express interest by December 24.",
+        "summary": "The notice published on December 10 offers state–municipal agreements to drill wells and install distribution networks in urban areas and small communities with inadequate supply outside private operators’ coverage. The state says it will provide R$100,000, with municipal contributions from 6% to 30%.",
+        "importance": "Municipalities apply, not residents. Those selected have until January 11, 2027, to register their proposal and submit the paperwork."
+      },
+      "zh-CN": {
+        "title": "巴西南里奥格兰德州征集打井和供水管网项目",
+        "dek": "有意参加的市政府须在12月24日前提交意向。",
+        "summary": "12月10日发布的公告提出，州政府与市政府合作，为私营供水运营商覆盖范围之外、供水不足的城区和小社区打井并铺设管网。州政府称将拨款10万雷亚尔，市政府配套比例为6%至30%。",
+        "importance": "申请主体是市政府而非居民。入选市政府须在2027年1月11日前登记方案并提交材料。"
+      },
+      "ru": {
+        "title": "В штате Риу-Гранди-ду-Сул объявлен отбор проектов скважин и водопроводов",
+        "dek": "Муниципалитеты могут заявить об интересе до 24 декабря.",
+        "summary": "Объявление от 10 декабря предусматривает соглашения штата с муниципалитетами о скважинах и водопроводах для городских районов и небольших поселений с недостаточным водоснабжением вне зоны частных операторов. Штат указывает выплату в 100 тыс. реалов и муниципальное софинансирование от 6% до 30%.",
+        "importance": "Заявки подают муниципалитеты, а не жители. Отобранным муниципалитетам нужно зарегистрировать проект и подать документы до 11 января 2027 года."
+      }
+    },
+    "sources": [
+      {
+        "name": "Governo do RS · edital Mais Água RS",
+        "url": "https://www3.estado.rs.gov.br/governo-do-estado-lanca-novo-edital-para-pocos-e-redes-pelo-programa-mais-agua-rs",
+        "publishedAt": "2026-12-10"
+      }
+    ]
+  },
+  {
     "id": "mundial-sub17-final-espanha-italia-2026-12-10",
     "title": "Espanha e Itália disputam a final do Mundial Sub-17 no domingo",
     "dek": "A decisão no Catar está marcada para 13h de Brasília. A Itália venceu a França, e a Espanha passou pelo Senegal nos pênaltis.",
