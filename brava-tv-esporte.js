@@ -17,6 +17,78 @@ function setup() {
   let flutuanteOpen = false;
   let floatingWindow;
 
+  function iconButton(doc, icon, label) {
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.ariaLabel = button.title = label;
+    const glyph = doc.createElement("span");
+    glyph.setAttribute("aria-hidden","true");
+    glyph.dataset.bravaOwnIcon = "";
+    glyph.textContent = icon;
+    button.append(glyph);
+    return button;
+  }
+
+  function buildControls(doc) {
+    const bar = doc.createElement("div");
+    bar.className = "brava-tv-transport";
+    const tv = doc.createElement("div");
+    tv.className = "brava-tv-buttons";
+    const prev = iconButton(doc, "‹", "Canal anterior");
+    const playButton = iconButton(doc, "▶", "Tocar TV");
+    const next = iconButton(doc, "›", "Próximo canal");
+    prev.disabled = playButton.disabled = next.disabled = true;
+    prev.addEventListener("click", () => void skipChannel(-1));
+    playButton.addEventListener("click", toggleTv);
+    next.addEventListener("click", () => void skipChannel(1));
+    tv.append(prev, playButton, next);
+
+    const menu = doc.createElement("details");
+    menu.className = "brava-tv-radio";
+    const label = doc.createElement("summary");
+    label.textContent = "📻 Rádio Brava";
+    const tools = doc.createElement("div");
+    tools.className = "brava-tv-radio-tools";
+    const radioButtons = doc.createElement("div");
+    radioButtons.className = "brava-tv-buttons";
+    const view = {
+      host: doc.defaultView,
+      mic: iconButton(doc, "🎙", "Pedir rádio por voz"),
+      play: iconButton(doc, "▶", "Tocar Rádio Brava"),
+      prev: iconButton(doc, "‹", "Rádio anterior"),
+      next: iconButton(doc, "›", "Próxima rádio"),
+      form: doc.createElement("form"),
+      input: doc.createElement("input"),
+      select: doc.createElement("select"),
+      status: doc.createElement("p"),
+    };
+    for (const button of [view.mic, view.prev, view.play, view.next]) {
+      button.dataset.bravaOwnIcon = "";
+      button.disabled = true;
+      radioButtons.append(button);
+    }
+    view.status.setAttribute("role","status");
+    view.input.type = "search";
+    view.input.placeholder = "Nome da rádio";
+    view.input.ariaLabel = "Nome da rádio";
+    view.select.ariaLabel = "Estações encontradas";
+    const submit = doc.createElement("button");
+    submit.type = "submit";
+    submit.textContent = "Buscar rádio";
+    view.form.append(view.input, submit);
+    tools.append(radioButtons, view.form, view.select, view.status);
+    menu.append(label, tools);
+    if (dock) bar.append(tv, menu);
+    else bar.append(tv);
+    return {bar,prev,playButton,next,menu,view};
+  }
+
+  function connectRadio({menu,view}) {
+    const detail = {menu, view};
+    dock?.dispatchEvent(new CustomEvent("brava-radio:mount", {detail}));
+    return detail.dispose;
+  }
+
   // Janela flutuante do vídeo, filha da barra (#radio-brava): título,
   // minimizar (vira barrinha), tela cheia, janela externa e fechar.
   function buildFlutuante() {
@@ -57,7 +129,8 @@ function setup() {
     closeButton.setAttribute("aria-label", "Fechar player");
     closeButton.textContent = "×";
     actions.append(external, miniButton, fullButton, closeButton);
-    head.append(title, actions);
+    const transport = buildControls(document);
+    head.append(title, actions, transport.bar);
     const body = document.createElement("div");
     body.className = "brava-tv-flutuante-body";
     body.dataset.flutuanteBody = "";
@@ -66,11 +139,12 @@ function setup() {
     statusLine.dataset.flutuanteStatus = "";
     statusLine.setAttribute("role", "status");
     element.append(head, body, statusLine);
-    return { element, title, external, miniButton, fullButton, closeButton, body, statusLine };
+    return { element, title, external, miniButton, fullButton, closeButton, body, statusLine, transport };
   }
 
   const flutuante = buildFlutuante();
   dock?.append(flutuante.element);
+  let connectInternalRadio = true;
 
   function setFlutuanteMini(compact) {
     flutuante.element.toggleAttribute("data-mini", compact);
@@ -100,6 +174,7 @@ function setup() {
   function openFlutuanteVideo(name, detail, keepMini = false) {
     flutuante.element.hidden = false;
     flutuanteOpen = true;
+    if (connectInternalRadio && connectRadio(flutuante.transport)) connectInternalRadio = false;
     setFlutuanteMini(keepMini);
     flutuante.title.textContent = detail ? `${name} · ${detail}` : name;
     flutuante.external.disabled = false;
@@ -124,6 +199,8 @@ function setup() {
     stopVideo();
     dismissFloating();
     lastOrder = [];
+    manualOrder = [];
+    flutuante.transport.menu.open = false;
     flutuante.element.hidden = true;
     flutuanteOpen = false;
     setFlutuanteMini(false);
@@ -147,6 +224,55 @@ function setup() {
   const loadingLimit = 14000;
   const pendingAPI = new WeakMap();
   let lastOrder = [];
+  let manualOrder = [];
+  let readyPlayer, videoPlaying = false, choosingChannel = false;
+  let pausedByControl = false;
+  let onNextUnavailable;
+
+  function syncTv() {
+    for (const view of [flutuante.transport, floatingWindow?.transport].filter(Boolean)) {
+      view.prev.disabled = view.next.disabled = choosingChannel || manualOrder.length < 2 || !lastOrder[0];
+      view.playButton.disabled = !readyPlayer;
+      view.playButton.ariaLabel = view.playButton.title = videoPlaying ? "Pausar TV" : "Tocar TV";
+      view.playButton.firstElementChild.textContent = videoPlaying ? "⏸" : "▶";
+    }
+  }
+
+  function toggleTv() {
+    if (!readyPlayer) return;
+    if (videoPlaying) {
+      pausedByControl = true;
+      clearTimeout(timer);
+      readyPlayer.pauseVideo?.();
+    } else {
+      pausedByControl = false;
+      onNextUnavailable?.();
+    }
+  }
+
+  async function skipChannel(direction) {
+    if (choosingChannel || !lastOrder[0] || manualOrder.length < 2) return;
+    const turn = generation;
+    const n = manualOrder.length;
+    const current = manualOrder.findIndex(item => item.videoId === lastOrder[0].videoId);
+    if (current < 0) return;
+    const candidates = Array.from({length:n-1}, (_, i) => manualOrder[(current + (i+1)*direction + n) % n]);
+    choosingChannel = true;
+    syncTv();
+    try {
+      const live = await liveStatuses(candidates.map(item => item.videoId));
+      if (generation !== turn) return;
+      const queue = candidates.filter(item => live.some(info => info.videoId === item.videoId && isConfirmedTvLive(info)));
+      if (queue.length) void play(queue);
+      else report("Sem outro canal oficial ao vivo agora.");
+    } catch { if (generation === turn) report("Não foi possível confirmar o próximo canal agora."); }
+    finally { choosingChannel = false; syncTv(); }
+  }
+
+  function chooseTv(order) {
+    manualOrder = [...new Map(order.map(videoSource).filter(Boolean).map(item => [item.videoId,item])).values()];
+    void play(manualOrder);
+  }
   let opening = false;
   let player;
   let dockVolume;
@@ -164,7 +290,7 @@ function setup() {
     applyVolume();
   });
   radio?.addEventListener("playing", () => {
-    player?.pauseVideo?.();
+    if (readyPlayer) { pausedByControl = true; clearTimeout(timer); readyPlayer.pauseVideo?.(); }
   });
   let timer;
   let activeCheck;
@@ -230,7 +356,7 @@ function setup() {
       const detail = document.createElement("small");
       detail.textContent = source.detail ? "AO VIVO · " + source.detail : "AO VIVO";
       button.append(detail);
-      button.addEventListener("click", () => void play([source, ...sources.filter((item) => item !== source)]));
+      button.addEventListener("click", () => chooseTv([source, ...sources.filter((item) => item !== source)]));
       return button;
     }));
     report(sources.length ? "Escolha um sinal oficial ao vivo." : statuses ? waitMessage
@@ -272,7 +398,9 @@ function setup() {
     clearPopoutPlayback?.();
     clearPopoutPlayback = undefined;
     try { player?.destroy(); } catch { /* Remover o iframe também encerra a reprodução. */ }
-    player = undefined;
+    player = readyPlayer = onNextUnavailable = undefined;
+    videoPlaying = pausedByControl = false;
+    syncTv();
     flutuante.body.replaceChildren();
     floatingWindow?.outlet.replaceChildren();
   }
@@ -339,7 +467,7 @@ function setup() {
     timer = setTimeout(advance, loadingLimit);
     let checking = false;
     activeCheck = setInterval(async () => {
-      if (!active() || checking) return;
+      if (!active() || checking || pausedByControl) return;
       checking = true;
       try {
         const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
@@ -384,7 +512,15 @@ function setup() {
         events: {
           onReady(event) {
             if (generation !== turn) return;
-            applyVolume(event?.target);
+            readyPlayer = event?.target || player;
+            syncTv();
+            onNextUnavailable = () => {
+              if (!active()) return;
+              if (popout) popoutStarted = true;
+              timer = setTimeout(advance, loadingLimit);
+              readyPlayer?.playVideo?.();
+            };
+            applyVolume(readyPlayer);
             clearTimeout(timer);
             if (popout) startVisiblePopout(event?.target);
             else timer = setTimeout(advance, loadingLimit);
@@ -414,8 +550,14 @@ function setup() {
           onStateChange(event) {
             if (generation !== turn) return;
             clearTimeout(timer);
-            if (event.data === api.PlayerState.BUFFERING) timer = setTimeout(advance, loadingLimit);
+            if (event.data === api.PlayerState.BUFFERING && !pausedByControl) timer = setTimeout(advance, loadingLimit);
+            if (event.data === api.PlayerState.PAUSED) {
+              videoPlaying = false;
+              pausedByControl = true;
+            }
             if (event.data === api.PlayerState.PLAYING) {
+              videoPlaying = true;
+              pausedByControl = false;
               radio?.pause();
               const prefix = popout ? `${name} · Ao vivo` : `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
               if (popout && retriedMuted && event.target?.isMuted?.()) {
@@ -429,7 +571,8 @@ function setup() {
                 report(`${prefix} Tocando sem som.`);
               } else report(prefix);
             }
-            if (event.data === api.PlayerState.ENDED) advance();
+            syncTv();
+            if (event.data === api.PlayerState.ENDED && !pausedByControl) advance();
           },
         },
       });
@@ -439,6 +582,7 @@ function setup() {
   function dismissFloating() {
     const view = floatingWindow;
     floatingWindow = undefined;
+    view?.disposeRadio?.();
     if (view && !view.host.closed) view.host.close();
   }
 
@@ -474,7 +618,7 @@ function setup() {
       doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brava TV</title></head><body></body></html>');
       doc.close();
       const style = doc.createElement("style");
-      style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(0,1fr)}header{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 6px}p{margin:0;min-width:0;overflow-wrap:anywhere}header>div{display:grid;gap:2px;flex:none}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:30px;padding:2px 5px;font:600 12px system-ui;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}@media(pointer:coarse){button{min-height:44px}}';
+      style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(200px,1fr);overflow:auto}.tv-pip-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 6px}p{margin:0;min-width:0;overflow-wrap:anywhere}.tv-pip-top>div{display:flex;gap:2px;flex:none}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:30px;padding:2px 5px;font:600 12px system-ui;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}.brava-tv-transport{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:2px 6px}.brava-tv-buttons{display:flex;gap:3px;align-items:center}.brava-tv-buttons button{min-width:27px}.brava-tv-radio summary{cursor:pointer;padding:5px 3px}.brava-tv-radio[open]{grid-column:1/-1}.brava-tv-radio-tools{display:grid;gap:4px;padding:4px 0}.brava-tv-radio-tools form{display:flex;gap:3px}.brava-tv-radio-tools input,.brava-tv-radio-tools select{min-width:0}.brava-tv-radio-tools input{flex:1}button:disabled{opacity:.5;cursor:default}@media(pointer:coarse){button{min-height:44px}}';
       doc.head.append(style);
       const header = doc.createElement("header");
       const caption = doc.createElement("p");
@@ -492,9 +636,13 @@ function setup() {
       controls.append(back, sound);
       const screen = doc.createElement("main");
       screen.setAttribute("aria-label", "Brava TV na janela flutuante");
-      header.append(caption, controls);
+      const top = doc.createElement("div");
+      top.className = "tv-pip-top";
+      top.append(caption, controls);
+      const transport = buildControls(doc);
+      header.append(top, transport.bar);
       doc.body.append(header, screen);
-      const view = { host, status: caption, outlet: screen, sound };
+      const view = { host, status: caption, outlet: screen, sound, transport, disposeRadio: connectRadio(transport) };
       floatingWindow = view;
       host.addEventListener("pagehide", () => returnFromFloating(view), { once: true });
       back.addEventListener("click", () => returnFromFloating(view));
@@ -519,7 +667,7 @@ function setup() {
     const detail = event?.detail || {};
     if (detail.liveOnly !== true || !isValidVideoId(detail.videoId)) return;
     const alternatives = Array.isArray(detail.fallbacks) ? detail.fallbacks.filter((item) => item.liveOnly === true) : [];
-    void play([detail, ...alternatives]);
+    chooseTv([detail, ...alternatives, ...sources]);
   });
 
   if (floating && floatingAPI && typeof floatingAPI.requestWindow === "function") {

@@ -243,3 +243,39 @@ body:has(#brava-volume-panel:not([hidden])) #radio-brava { z-index: 73; }
   }
   #brava-tv :is([data-tv-id], [data-tv-audio]) { min-height: 36px; }
 }
+
+/* Transporte à mão dentro da janela, sem cobrir o player oficial. */
+.brava-tv-flutuante-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.brava-tv-transport { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0,1fr); gap: .4rem; }
+.brava-tv-buttons { display: flex; align-items: center; gap: .18rem; }
+.brava-tv-transport button {
+  min-width: 36px; min-height: 36px; border: 1px solid #58698e; border-radius: .42rem;
+  color: #f7f8ff; background: #202c44; cursor: pointer;
+}
+.brava-tv-transport button:disabled { opacity: .5; cursor: default; }
+.brava-tv-transport button[aria-pressed="true"] { border-color: #fca5c5; background: #643248; }
+.brava-tv-transport :is(button,summary,input,select):focus-visible { outline: 2px solid #fca5c5; }
+.brava-tv-radio summary { padding: .4rem; cursor: pointer; font-size: .78rem; }
+.brava-tv-radio[open] { grid-column: 1 / -1; }
+.brava-tv-radio-tools { display: grid; gap: .3rem; padding: .3rem; max-height: 8.5rem; overflow: auto; }
+.brava-tv-radio-tools form { display: flex; gap: .25rem; }
+.brava-tv-radio-tools input { flex: 1; min-width: 0; }
+.brava-tv-radio-tools :is(input,select) { width: 100%; min-height: 34px; }
+.brava-tv-flutuante[data-mini] .brava-tv-radio[open] { max-height: 11rem; overflow: auto; }
+@media (pointer: coarse) {
+  .brava-tv-transport button { min-width: 44px; min-height: 44px; }
+}
+#radio-brava .radio-mini:has([data-prev]) {
+  grid-template-columns: none; grid-auto-columns: auto;
+  grid-auto-flow: column;
+}
+@media (max-width: 370px) {
+  #radio-brava .radio-mini:has([data-prev]) button {
+    width: min(44px, calc((100vw - 2.6rem) / 7)); min-width: 0;
+  }
+}
+
+.brava-tv-flutuante:not(:fullscreen) { max-height: calc(100dvh - 4.35rem); overflow-y: auto; }

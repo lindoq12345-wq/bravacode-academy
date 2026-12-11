@@ -40,13 +40,13 @@
   <link rel="stylesheet" href="./brava-nav.css?v=capa2">
   <link rel="stylesheet" href="./brava-press.css?v=icones1">
   <link rel="stylesheet" href="./radio-radar.css?v=mini2">
-  <link rel="stylesheet" href="./brava-tv-esporte.css?v=compacto2">
+  <link rel="stylesheet" href="./brava-tv-esporte.css?v=controles1">
   <link rel="stylesheet" href="./home-brava-media.css?v=volume1">
   <link rel="stylesheet" href="./home-redesign.css?v=pro1">
-  <script type="module" src="./radio-radar.js?v=mini2"></script>
-  <script type="module" src="./brava-tv-esporte.js?v=autoplay1"></script>
+  <script type="module" src="./radio-radar.js?v=controle1"></script>
+  <script type="module" src="./brava-tv-esporte.js?v=controles1"></script>
   <script type="module" src="./home-brava-media.js?v=volume1"></script>
-  <script type="module" src="./brava-press.js?v=icones1"></script>
+  <script type="module" src="./brava-press.js?v=icone-unico1"></script>
   <script type="module" src="./brava-motion.js?v=reel1"></script>
   <script type="module" src="./home-animado.js?v=home1"></script>
   <noscript><style>@media(max-width:72rem){.portal-edition .academy-header:not([data-nav-ready]) .primary-nav{display:grid}}</style></noscript>
@@ -184,8 +184,9 @@
   <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Brava Ao Vivo: Rádio e TV">
     <div class="radio-mini">
       <button type="button" data-voice class="radio-mic" aria-pressed="false" aria-label="Pedir por voz" title="Pedir por voz — diga o nome da estação" disabled><span aria-hidden="true">🎙</span></button>
-      <button type="button" data-mini-play aria-label="Tocar Rádio Brava" title="Tocar ou pausar" disabled><span aria-hidden="true">▸</span></button>
-      <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true">▸▸</span></button>
+      <button type="button" data-mini-play aria-label="Tocar Rádio Brava" title="Tocar ou pausar" disabled><span aria-hidden="true" data-brava-own-icon>▶</span></button>
+      <button type="button" data-prev aria-label="Rádio anterior" title="Rádio anterior" disabled><span aria-hidden="true" data-brava-own-icon>‹</span></button>
+      <button type="button" data-next aria-label="Próxima rádio" title="Próxima rádio" disabled><span aria-hidden="true" data-brava-own-icon>›</span></button>
       <span class="brava-radio-sr-only" data-now>Rádio Brava</span>
       <button type="button" data-expand aria-controls="radio-brava-options" aria-expanded="false" aria-label="Estações e voz" title="Estações e voz" disabled><span class="brava-radio-search-icon" aria-hidden="true">📻</span></button>
       <button id="brava-volume-toggle" type="button" aria-expanded="false" aria-controls="brava-volume-panel" aria-label="Volume da barra Brava" title="Volume da barra Brava" hidden><span aria-hidden="true">🔊</span></button>
