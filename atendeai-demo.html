@@ -51,6 +51,10 @@
     .demo-form button[type="submit"] { cursor: pointer; padding: .6rem 1.1rem; border-radius: .5rem; border: 0; background: #1d5c38; color: #fff; font-size: 1rem; font-weight: 700; }
     .demo-form button[disabled] { opacity: .55; cursor: wait; }
     .demo-hint { font-size: .85rem; opacity: .8; }
+    .demo-teste-real { max-width: 56rem; margin: 0 auto 1.5rem; border: 1px solid rgba(126, 226, 160, .45); border-radius: .75rem; padding: 1rem; background: rgba(29, 92, 56, .14); }
+    .demo-teste-real figure { margin: 1rem 0; }
+    .demo-teste-real img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
+    .demo-teste-real figcaption { font-size: .85rem; opacity: .85; margin-top: .4rem; }
     .demo-passos { max-width: 56rem; margin: 0 auto 1.5rem; }
     .demo-passos code { overflow-wrap: anywhere; }
     .demo-apoio { max-width: 56rem; margin: 0 auto; }
@@ -80,7 +84,7 @@
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
     <section class="demo-hero" aria-labelledby="demo-title">
-      <p class="demo-kicker">Demonstração · Teste local</p>
+      <p class="demo-kicker">Demonstração · Teste real aprovado em 11/12/2026</p>
       <h1 id="demo-title">AtendeAI — Demonstração</h1>
       <p>Converse com o atendente automático do AtendeAI: ele classifica a sua mensagem, responde com base nas perguntas frequentes e encaminha os casos sensíveis para um atendente humano.</p>
       <p class="demo-aviso"><strong>Demonstração:</strong> a empresa, os pedidos e as respostas da FAQ são <strong>dados fictícios</strong>, só para demonstrar o atendimento. Nenhuma compra, pagamento ou cancelamento real acontece aqui.</p>
@@ -105,11 +109,23 @@
       <noscript><p class="demo-hint">Ative o JavaScript para conversar com a demonstração.</p></noscript>
     </section>
 
+
+    <section class="demo-teste-real" aria-labelledby="demo-teste-real-title">
+      <h2 id="demo-teste-real-title">Teste real no WhatsApp — 11/12/2026 ✅</h2>
+      <p>Em <strong>11 de dezembro de 2026</strong>, o AtendeAI passou no teste de ponta a ponta: rodando em um computador comum (8&nbsp;GB de RAM), ele foi conectado ao WhatsApp e recebeu uma mensagem de cliente simulada — <em>“Meu pedido está atrasado e ainda não chegou”</em>. Em segundos, respondeu sozinho:</p>
+      <figure>
+        <img src="./atendeai-teste-real.svg" width="605" height="162" alt="Captura de tela do WhatsApp com a resposta automática do AtendeAI: “Obrigado por entrar em contato. Pode explicar um pouco mais o que aconteceu para que eu possa ajudar?”, enviada às 11:30." loading="lazy">
+        <figcaption>Captura real da resposta automática do AtendeAI, às 11:30 de 11/12/2026.</figcaption>
+      </figure>
+      <p><strong>Transparência:</strong> o teste foi feito no número do próprio fundador da BravaCode Academy, com mensagem simulada — não é depoimento de cliente. Depois do teste, a conexão foi desligada.</p>
+      <p>É a mesma base desta demonstração: entender a mensagem do cliente, responder a partir das perguntas frequentes do negócio e encaminhar os casos sensíveis (cancelamento, pagamento, reclamação) para um atendente humano.</p>
+    </section>
+
     <section class="demo-passos" aria-labelledby="demo-passos-title">
       <h2 id="demo-passos-title">Como testar no seu computador</h2>
       <ol>
         <li>No repositório do AtendeAI, suba a API: <code>docker compose up -d</code> e confira com <code>docker compose ps</code> se o serviço <code>atendeai-api</code> está em execução (porta 8000).</li>
-        <li>Neste repositório (branch da demonstração), rode <code>npm start</code> e abra <a href="http://127.0.0.1:3001/atendeai-demo.html">http://127.0.0.1:3001/atendeai-demo.html</a>.</li>
+        <li>Com a API no ar, abra esta página no mesmo computador — ou rode o site localmente com <code>npm start</code> e abra <a href="http://127.0.0.1:3001/atendeai-demo.html">http://127.0.0.1:3001/atendeai-demo.html</a>.</li>
         <li>Envie as três mensagens de teste: “Meu pedido está atrasado e ainda não chegou”, “Meu pedido atrasou e quero cancelar” e “Meu pedido veio errado”. Cada uma deve ser respondida em poucos segundos, com a categoria detectada — e o cancelamento deve aparecer como encaminhado para um atendente humano.</li>
       </ol>
       <p>Se a API estiver no ar e o navegador mesmo assim bloquear a conexão, falta liberar o CORS na API do AtendeAI: o navegador só aceita a resposta quando a API permite a origem da página.</p>

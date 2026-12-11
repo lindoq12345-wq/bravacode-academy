@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 const output = path.join(root, "dist");
 const publicFiles = [
   // Pages and site discovery
-  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html",
+  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html", "atendeai-teste-real.svg",
   "vagas-tech.html", "verificar.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Public course guides and practice fixtures
   "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
