@@ -178,7 +178,7 @@ body.portal-edition .primary-nav :is(a, button, select) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: .45rem .58rem;
   border: 0;
   border-radius: 9px;
@@ -838,9 +838,9 @@ body.portal-edition .radio-radar {
   backdrop-filter: blur(18px) saturate(1.35);
   transition: transform .35s var(--pro-ease), box-shadow .35s ease, border-color .35s ease;
 }
-body.portal-edition .radio-radar:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--pro-brand) 45%, var(--line)); }
+body.portal-edition .radio-radar:hover { border-color: color-mix(in srgb, var(--pro-brand) 45%, var(--line)); }
 body.portal-edition .radio-radar button { transition: transform .22s var(--pro-ease), background-color .22s ease, color .22s ease; }
-body.portal-edition .radio-radar button:hover:not(:disabled) { transform: translateY(-2px) scale(1.05); }
+body.portal-edition .radio-radar button:hover:not(:disabled) { transform: scale(1.05); }
 
 /* Reveal system: JS adds .js-redesign; no-JS content stays visible */
 html.js-redesign body.portal-edition [data-reveal]:not(.is-revealed) {
