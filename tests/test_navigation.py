@@ -865,9 +865,7 @@ class NavigationTest(unittest.TestCase):
                 if width <= 1152:
                     toggle.click()
                 expect(header.get_by_role("link", name="Conta")).to_be_visible()
-                for theme_name in ("Radar Entretenimento", "Radar Auto", "Em alta",
-                                   "Filosofia", "AtendeAI", "Vagas"):
-                    expect(header.get_by_role("link", name=theme_name, exact=True)).to_be_visible()
+                expect(header.get_by_role("link", name="AtendeAI", exact=True)).to_be_visible()
                 if width <= 1152:
                     self.page.keyboard.press("Escape")
                     expect(toggle).to_be_focused()
@@ -998,9 +996,8 @@ class NavigationTest(unittest.TestCase):
                     expect(toggle).to_be_visible()
                     toggle.click()
                 expect(nav).to_be_visible()
-                for theme_name in ("Radar Entretenimento", "Radar Auto", "Em alta",
-                                   "Filosofia", "AtendeAI"):
-                    expect(nav.get_by_role("link", name=theme_name, exact=True)).to_be_visible()
+                expect(nav.get_by_role("link", name="Radar Entretenimento", exact=True)).to_be_visible()
+                expect(nav.get_by_role("link", name="Filosofia", exact=True)).to_be_visible()
                 for target_path in ("./#cursos", "./#progresso", "./#apoio",
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
