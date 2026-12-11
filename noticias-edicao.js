@@ -195,7 +195,8 @@ export const editorialItems = [
         "publishedAt": "2026-12-11"
       }
     ],
-    "publishedAt": "2026-12-11T15:48:00Z"
+    "publishedAt": "2026-12-11T15:48:00Z",
+    "featuredUntil": "2026-12-12T13:00:00Z"
   },
   {
     "id": "neuralese-troca-sem-palavras-alerta-microsoft-2026-12-11",
