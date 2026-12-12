@@ -5,7 +5,7 @@ const topics = Object.freeze({
   politica: 'Política',
   economia: 'Economia',
   esportes: 'Esportes',
-  tech: 'Radar Code',
+  tech: 'RadarCode',
   filosofia: 'Filosofia',
 });
 const dateLong = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' });
@@ -104,7 +104,7 @@ function story(item, lead = false) {
   return container;
 }
 const scenes = [
-  ['tecnologia', 'Radar Code', item => ['ia', 'tech'].includes(item.category)],
+  ['tecnologia', 'RadarCode', item => ['ia', 'tech'].includes(item.category)],
   ['brasil', 'Brasil', item => item.region === 'brasil' && item.category !== 'esportes'],
   ['esportes', 'Esportes', item => item.category === 'esportes'],
 ];

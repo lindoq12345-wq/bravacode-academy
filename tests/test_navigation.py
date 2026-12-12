@@ -120,15 +120,15 @@ class NavigationTest(unittest.TestCase):
         expect(news_launcher).to_be_visible()
         self.assertEqual([], requested)
         news_launcher.click()
-        news_tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        news_tv = self.page.get_by_role("dialog", name="TV ao vivo", exact=True)
         expect(news_tv.locator("iframe")).to_have_count(0)
         expect(news_tv.get_by_role("link")).to_have_count(0)
         expect(news_tv.locator('[data-tv-name="CazéTV"]')).to_have_count(0)
         # O painel minimiza e restaura sem tocar em nada.
-        news_tv.get_by_role("button", name="Minimizar Brava TV").click()
+        news_tv.get_by_role("button", name="Minimizar TV ao vivo").click()
         expect(news_tv).to_have_attribute("data-mini", "")
-        news_tv.get_by_role("button", name="Restaurar Brava TV").click()
-        expect(news_tv.get_by_role("button", name="Minimizar Brava TV")).to_be_focused()
+        news_tv.get_by_role("button", name="Restaurar TV ao vivo").click()
+        expect(news_tv.get_by_role("button", name="Minimizar TV ao vivo")).to_be_focused()
         # O vídeo abre na janela flutuante da barra, nunca dentro do painel.
         flutuante = self.page.locator("#brava-tv-flutuante")
         news_tv.get_by_role("button", name="Canal GOAT", exact=False).click()
@@ -156,7 +156,7 @@ class NavigationTest(unittest.TestCase):
         requested.clear()
         self.page.set_viewport_size({"width": 320, "height": 640})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
-        launcher = self.page.get_by_role("button", name="Abrir Brava TV Esportes")
+        launcher = self.page.get_by_role("button", name="Abrir TV ao vivo")
         expect(launcher).to_be_visible()
         self.page.locator(".sports-footer").scroll_into_view_if_needed()
         launcher_box = launcher.bounding_box()
@@ -166,7 +166,7 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(launcher_box["x"] + launcher_box["width"], radio_box["x"] + radio_box["width"])
         self.assertGreaterEqual(launcher_box["height"], 44)
         launcher.press("Enter")
-        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        tv = self.page.get_by_role("dialog", name="TV ao vivo", exact=True)
         expect(tv).to_be_visible()
         expect(tv.locator("iframe")).to_have_count(0)
         self.assertEqual([], requested)
@@ -219,7 +219,7 @@ class NavigationTest(unittest.TestCase):
             content_type="text/html", body="<p>Outro site de teste</p>"))
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         self.page.locator("#brava-tv-open").click()
-        tv = self.page.get_by_role("dialog", name="Brava TV Esportes")
+        tv = self.page.get_by_role("dialog", name="TV ao vivo", exact=True)
         pip = tv.get_by_role("button", name="Janela fora do Radar")
         if not self.page.evaluate("Boolean(window.documentPictureInPicture?.requestWindow)"):
             expect(pip).not_to_be_visible()
@@ -363,12 +363,12 @@ class NavigationTest(unittest.TestCase):
             with self.subTest(path=path):
                 self.page.goto(self.url + path)
                 self.page.locator("#brava-tv-open").click()
-                dial = self.page.get_by_role("dialog", name="Brava TV Esportes")
+                dial = self.page.get_by_role("dialog", name="TV ao vivo", exact=True)
                 expect(dial.get_by_role("status")).to_contain_text("Sem transmissão oficial ao vivo")
                 expect(dial.locator("[data-tv-id], audio, iframe")).to_have_count(0)
                 expect(dial.get_by_text("Reprise")).to_have_count(0)
                 expect(dial.get_by_text("Rádios de Goiás")).to_have_count(0)
-                dial.get_by_role("button", name="Fechar Brava TV").click()
+                dial.get_by_role("button", name="Fechar TV ao vivo").click()
                 expect(self.page.locator("#radio-brava audio")).to_have_count(1)
 
     def test_tv_rechecks_after_list_and_never_loads_an_ended_video(self):
@@ -395,7 +395,7 @@ class NavigationTest(unittest.TestCase):
                     self.page.goto(self.url)
                     if role == "navigation" and width == 320:
                         self.page.locator("#nav-toggle").click()
-                    link = self.page.locator("#primary-nav").get_by_role("link", name="Rádio do Lindoq", exact=True) if role == "navigation" else self.page.get_by_role(role).get_by_role("link", name="Rádio do Lindoq", exact=True)
+                    link = self.page.locator("#primary-nav").get_by_role("link", name="Rádio ao vivo", exact=True) if role == "navigation" else self.page.get_by_role(role).get_by_role("link", name="Rádio ao vivo", exact=True)
                     expect(link).to_have_attribute("href", "./noticias.html#radio-brava")
                     link.press("Enter")
                     expect(self.page).to_have_url(self.url + "noticias.html#radio-brava")
@@ -423,7 +423,7 @@ class NavigationTest(unittest.TestCase):
                     panel = self.page.locator("#radio-brava")
                     bar = panel.locator(".radio-mini")
                     expand = bar.get_by_role("button", name="Estações e voz")
-                    expect(bar.get_by_role("button", name="Tocar Rádio Brava")).to_be_enabled()
+                    expect(bar.get_by_role("button", name="Tocar Rádio ao vivo")).to_be_enabled()
                     expect(expand).to_have_attribute("aria-expanded", "false")
                     expect(panel.locator(".radio-options")).to_be_hidden()
                     self.assertLessEqual(bar.bounding_box()["height"], 54)
@@ -445,7 +445,7 @@ class NavigationTest(unittest.TestCase):
                     expect(expand.locator(".brava-radio-search-icon")).to_have_text("📻")
                     expect(expand.locator(".brava-radio-search-icon")).to_be_visible()
                     self.assertGreaterEqual(expand.bounding_box()["width"], 38 if width == 320 else 44)
-                    self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio Brava").bounding_box()["width"], 38 if width == 320 else 44)
+                    self.assertGreaterEqual(bar.get_by_role("button", name="Tocar Rádio ao vivo").bounding_box()["width"], 38 if width == 320 else 44)
                     self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                     original_y = bar.bounding_box()["y"]
                     self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
@@ -467,10 +467,10 @@ class NavigationTest(unittest.TestCase):
                     self.page.keyboard.press("Escape")
                     expect(panel.locator(".radio-options")).to_be_hidden()
                     expect(expand).to_be_focused()
-                    bar.get_by_role("button", name="Tocar Rádio Brava").click()
+                    bar.get_by_role("button", name="Tocar Rádio ao vivo").click()
                     expect(panel.locator("[data-now]")).to_have_text("Estação Teste")
-                    bar.get_by_role("button", name="Pausar Rádio Brava").click()
-                    expect(bar.get_by_role("button", name="Tocar Rádio Brava")).to_be_enabled()
+                    bar.get_by_role("button", name="Pausar Rádio ao vivo").click()
+                    expect(bar.get_by_role("button", name="Tocar Rádio ao vivo")).to_be_enabled()
                     expect(panel.locator(".radio-options")).to_be_hidden()
 
     def test_radio_voice_and_search_work_in_both_radares(self):
@@ -564,7 +564,7 @@ class NavigationTest(unittest.TestCase):
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
-                for label, url in (("Abrir Rádio do Lindoq", "#radio-brava"),
+                for label, url in (("Abrir Rádio ao vivo", "#radio-brava"),
                                    ("Abrir canal do WhatsApp", "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41")):
                     expect(self.page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", url)
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
@@ -798,7 +798,7 @@ class NavigationTest(unittest.TestCase):
         world.get_by_role("link", name="Leste", exact=True).click()
         expect(self.page).to_have_url(self.url + "noticias.html?regiao=china-leste#mundo")
         expect(stories).to_have_text(["Xangai"])
-        expect(self.page.locator("#revista-lista .revista-category")).to_have_text("Radar Code · China / Leste")
+        expect(self.page.locator("#revista-lista .revista-category")).to_have_text("RadarCode · China / Leste")
         world.get_by_role("link", name="Rússia", exact=True).click()
         expect(world.locator("#revista-mundo-regioes a")).to_have_count(8)
         expect(stories).to_have_text(["Novosibirsk"])
@@ -1003,11 +1003,11 @@ class NavigationTest(unittest.TestCase):
                                     "./ingles-entrevistas.html", "./vagas-tech.html"):
                     expect(nav.locator(f'a[href="{target_path}"]')).to_be_visible()
                 expect(nav.get_by_role("link", name="Radar", exact=True)).to_have_attribute("aria-current", "page")
-                expect(nav.get_by_role("link", name="TV", exact=True)).to_have_count(1)
-                expect(nav.get_by_role("link", name="TV", exact=True)).to_have_attribute("href", "./bravatv.html")
+                expect(nav.get_by_role("link", name="TV ao vivo", exact=True)).to_have_count(1)
+                expect(nav.get_by_role("link", name="TV ao vivo", exact=True)).to_have_attribute("href", "./bravatv.html")
                 expect(self.page.locator("#revista-tema")).to_be_visible()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
-                radio = nav.get_by_role("link", name="Rádio do Lindoq", exact=True)
+                radio = nav.get_by_role("link", name="Rádio ao vivo", exact=True)
                 expect(radio).to_have_attribute("href", "#radio-brava")
                 radio.click()
                 expect(self.page.locator("#radio-brava").get_by_role("button", name="Buscar rádios")).to_be_visible()
@@ -1026,7 +1026,7 @@ class NavigationTest(unittest.TestCase):
     def test_brava_tv_page_lists_free_channels_without_api_key(self):
         page = self.page
         page.goto(self.url + "bravatv.html")
-        expect(page.get_by_role("heading", level=1, name="TV do Lindoq — Canais ao vivo grátis")).to_be_visible()
+        expect(page.get_by_role("heading", level=1, name="TV ao vivo")).to_be_visible()
         expect(page.locator(".bravatv-card")).to_have_count(13)
         # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
         # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
@@ -1040,7 +1040,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
         # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
         page.locator("#nav-toggle").click()
-        expect(page.locator("#primary-nav").get_by_role("link", name="TV", exact=True)).to_have_attribute("aria-current", "page")
+        expect(page.locator("#primary-nav").get_by_role("link", name="TV ao vivo", exact=True)).to_have_attribute("aria-current", "page")
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
     def test_brava_tv_hero_opens_floating_window_inside_bar(self):
@@ -1074,7 +1074,7 @@ class NavigationTest(unittest.TestCase):
         page = self.page
         page.clock.install(time=datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc))
         page.goto(self.url + "bravatv.html")
-        expect(page.get_by_role("heading", level=1, name="TV do Lindoq — Canais ao vivo grátis")).to_be_visible()
+        expect(page.get_by_role("heading", level=1, name="TV ao vivo")).to_be_visible()
         expect(page.locator("#bravatv-esportes")).to_be_visible()
         expect(page.locator("#esportes-destaque")).not_to_have_attribute("hidden", "")
         # Nada na BravaTV aponta para o YouTube.
@@ -1082,7 +1082,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator(".bravatv-card a")).to_have_count(0)
         # A barra flutuante está na página.
         expect(page.locator("#radio-brava")).to_be_visible()
-        expect(page.get_by_role("button", name="Abrir Brava TV Esportes")).to_be_visible()
+        expect(page.get_by_role("button", name="Abrir TV ao vivo")).to_be_visible()
         flutuante = page.locator("#brava-tv-flutuante")
         expect(flutuante).not_to_be_visible()
         # O destaque (Al Diriyah × Al Fayha, 10 dez.) abre na janela da barra.
@@ -1168,7 +1168,7 @@ class NavigationTest(unittest.TestCase):
         page.clock.install(time=datetime(2026, 12, 10, 9, 0, tzinfo=timezone.utc))
         page.goto(self.url + "bravatv.html")
         page.locator("#esportes-destaque").get_by_role("button", name="Assistir ao vivo").click()
-        floater = page.get_by_role("dialog", name="Player de vídeo Brava TV")
+        floater = page.get_by_role("dialog", name="Player de vídeo TV ao vivo")
         expect(floater.locator("iframe")).to_have_attribute("src", re.compile("embed/LFOjqjDr_2I"))
         floater.get_by_role("button", name="Minimizar player").click()
         page.evaluate("window.endFakeLive()")
@@ -1215,7 +1215,7 @@ class NavigationTest(unittest.TestCase):
         page.goto(self.url + "noticias.html")
         nav = page.get_by_role("navigation", name="Menu principal")
         expect(nav.get_by_role("link", name="Cursos")).to_be_visible()
-        expect(nav.get_by_role("link", name="Rádio do Lindoq")).to_be_visible()
+        expect(nav.get_by_role("link", name="Rádio ao vivo")).to_be_visible()
 
     def community_page(self, verified=False, rpc_available=True):
         """Isola o projeto real e mantém o SDK e as respostas sob controle do teste."""
@@ -1879,7 +1879,7 @@ class NavigationTest(unittest.TestCase):
             volume = dock.get_by_role("button", name="Volume da barra Brava")
             expect(search).to_have_text("📻")
             expect(volume).to_have_text("🔊")
-            expect(dock.get_by_role("button", name="Tocar Rádio Brava")).to_be_visible()
+            expect(dock.get_by_role("button", name="Tocar Rádio ao vivo")).to_be_visible()
             expect(dock.get_by_role("button", name="Tocar música ambiente")).to_have_count(0)
             expect(self.page.locator("#ambient-audio")).to_have_count(0)
             expect(dock.get_by_role("button", name="Rádio anterior")).to_have_text("‹")
@@ -1900,8 +1900,8 @@ class NavigationTest(unittest.TestCase):
             expect(slider).not_to_be_visible()
             self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
 
-            dock.get_by_role("button", name="Abrir Brava TV Esportes").click()
-            dialog = self.page.get_by_role("dialog", name="Brava TV Esportes")
+            dock.get_by_role("button", name="Abrir TV ao vivo").click()
+            dialog = self.page.get_by_role("dialog", name="TV ao vivo", exact=True)
             expect(dialog.locator("iframe")).to_have_count(0)
             expect(dialog.locator("audio")).to_have_count(0)
             dialog.get_by_role("button", name="Canal GOAT", exact=False).click()
@@ -1936,7 +1936,7 @@ class NavigationTest(unittest.TestCase):
         page = context.new_page()
         page.goto(self.url)
         reel = page.locator("[data-cover-reel]")
-        technology = reel.get_by_role("button", name="Radar Code")
+        technology = reel.get_by_role("button", name="RadarCode")
         brazil = reel.get_by_role("button", name="Brasil")
         sports = reel.get_by_role("button", name="Esportes")
         expect(technology).to_have_attribute("aria-pressed", "true")
