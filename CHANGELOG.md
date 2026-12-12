@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Redeploy: nova tentativa de publicação da matéria ao vivo Palmeiras x Mamelodi Sundowns (#135); o deploy anterior falhou só no check do navegador.
+
 - Barra de rádio e TV: arraste com o mouse ou pela alça de toque sem disparar controles; posição local preservada entre páginas.
 
 - Identidade do portal: Radar em Foco na capa, menus, artigos e PWA; rotas e nomes de rádio/TV preservados.
