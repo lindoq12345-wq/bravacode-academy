@@ -1,6 +1,55 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "openai-gpt-6-3-astra-analisa-audio-video-dezembro-2026",
+    "title": "OpenAI lança GPT-6.3 Astra com análise de áudio e vídeo",
+    "dek": "Modelo começou a chegar ao ChatGPT Work, ao Codex e à API. O acesso aos novos recursos depende do plano e da conta.",
+    "summary": "A OpenAI anunciou em 11 de dezembro o GPT-6.3 Astra, novo modelo voltado a programação e tarefas profissionais. A principal novidade é poder analisar som e movimento em gravações, relacionando, por exemplo, o que alguém diz com o que aparece na tela naquele momento. A distribuição começou no ChatGPT Work e no Codex para contas elegíveis, com disponibilidade que pode variar entre os dois produtos, mesmo para a mesma conta. A OpenAI também disponibilizou o modelo na API.",
+    "importance": "Uma aplicação prática é enviar a gravação de um erro no site e pedir que o Astra localize o momento em que ele aparece e compare a imagem com a narração. O recurso analisa arquivos enviados; o anúncio não garante acesso imediato nem significa que qualquer demonstração das redes sociais possa ser reproduzida. Em contas administradas, confira também as permissões do espaço de trabalho.",
+    "category": "ia",
+    "region": "mundo",
+    "breaking": false,
+    "featuredUntil": "2026-12-12T10:00:00Z",
+    "publishedAt": "2026-12-12T00:56:00Z",
+    "sources": [
+      {
+        "name": "OpenAI · Anúncio oficial do GPT-6.3 Astra",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "OpenAI · Notas de lançamento do ChatGPT",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "OpenAI · Referência do GPT-6.3 Astra na API",
+        "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "OpenAI launches GPT-6.3 Astra with audio and video analysis",
+        "dek": "The model is rolling out to ChatGPT Work, Codex and the API. Feature availability varies by plan and account.",
+        "summary": "OpenAI announced GPT-6.3 Astra on December 11 for coding and professional tasks. The model can analyze recorded sound and motion together, for instance by relating someone’s voice to what is happening on screen. The rollout began in ChatGPT Work and Codex for eligible accounts. Feature access can differ between those products, even on the same account. The model is also available in the API.",
+        "importance": "A practical use is to attach a recording of a website bug and ask Astra to find the moment it appears and compare it with the narration. The feature analyzes uploaded files; rollout is gradual, and demos shared online are not a guarantee of results. Managed workspaces may have additional permissions."
+      },
+      "zh-CN": {
+        "title": "OpenAI发布可分析音频和视频的GPT-6.3 Astra",
+        "dek": "模型开始在ChatGPT Work、Codex和API推出。功能使用权限取决于套餐和账户。",
+        "summary": "OpenAI于12月11日发布了适用于编程和专业工作的GPT-6.3 Astra。它可以结合分析录制文件中的声音和动作，比如把说话内容与同一时间的画面对应起来。ChatGPT Work和Codex已开始向符合条件的账户逐步推出，即使是同一账户，在两个产品中可用的功能也可能不同。该模型也已在API中提供。",
+        "importance": "例如，可以上传网站故障录屏，请Astra找到问题出现的时刻，并结合旁白分析。该功能处理上传的文件；逐步开放不代表所有账户立即可用，网络演示也不保证结果可复现。托管工作区还可能有权限限制。"
+      },
+      "ru": {
+        "title": "OpenAI выпустила GPT-6.3 Astra с анализом аудио и видео",
+        "dek": "Модель поэтапно появляется в ChatGPT Work, Codex и API. Доступ к функциям зависит от тарифа и аккаунта.",
+        "summary": "11 декабря OpenAI представила GPT-6.3 Astra для программирования и профессиональных задач. Модель анализирует звук и движение в записях одновременно: например, сопоставляет речь с происходящим на экране. Развёртывание началось в ChatGPT Work и Codex для подходящих аккаунтов. Доступ к функциям может различаться даже в рамках одного аккаунта. Модель также доступна в API.",
+        "importance": "Можно загрузить запись ошибки сайта и попросить Astra найти момент её появления, сопоставив его с голосовым комментарием. Функция анализирует загруженные файлы. Постепенное развёртывание не означает немедленного доступа, а примеры из соцсетей не гарантируют повторения результатов. В управляемых рабочих пространствах действуют дополнительные настройки."
+      }
+    }
+  },
+  {
     "id": "estagio-cade-dados-projeto-cerebro-dezembro-2026",
     "desk": "vagas",
     "cardUntil": "2026-12-14T03:00:00Z",
