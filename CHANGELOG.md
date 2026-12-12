@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Barra de rádio e TV: arraste com o mouse ou pela alça de toque sem disparar controles; posição local preservada entre páginas.
+
 - Identidade do portal: Radar em Foco na capa, menus, artigos e PWA; rotas e nomes de rádio/TV preservados.
 
 - Capa: uma manchete por cartão editorial, com atalho de seção preservado e vaga removida do destaque ao expirar.

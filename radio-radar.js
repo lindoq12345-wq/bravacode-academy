@@ -1,7 +1,115 @@
 import { interpretRadioVoice, safeStream } from "./radio-radar-core.js";
 
+function bindDockDrag(root) {
+  const mini = root.querySelector(".radio-mini");
+  if (!mini) return;
+  const grip = document.createElement("button");
+  grip.type = "button";
+  grip.className = "brava-dock-grip";
+  grip.setAttribute("aria-label", "Mover barra de rádio e TV");
+  grip.title = "Segure para mover a barra";
+  mini.before(grip);
+  grip.addEventListener("touchstart", event => event.preventDefault(), { passive: false });
+  const key = "bravacode-media-dock-position";
+  const gap = 8;
+  mini.title = "Segure e arraste com o mouse para mover. Alt + setas move; Alt + Home restaura.";
+  let start, placed, skipClick = false, clickTimer;
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  function place(left, top) {
+    const box = root.getBoundingClientRect();
+    const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+    const x = Math.round(clamp(left, gap, w - box.width - gap));
+    const touchGap = grip.offsetWidth ? grip.offsetHeight + gap + 2 : gap;
+    const y = Math.round(clamp(top, touchGap, h - box.height - gap));
+    const above = y - gap, below = h - y - box.height - gap;
+    placed = { x, y };
+    root.dataset.dockMoved = "true";
+    root.dataset.dockOpens = above >= below ? "above" : "below";
+    root.style.setProperty("--dock-left", x + "px");
+    root.style.setProperty("--dock-top", y + "px");
+    root.style.setProperty("--dock-height", box.height + "px");
+    root.style.setProperty("--dock-room", Math.max(0, Math.max(above, below) - 8) + "px");
+  }
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(placed)); } catch { /* offline/private storage is optional */ }
+  }
+  function reset() {
+    placed = null;
+    delete root.dataset.dockMoved;
+    delete root.dataset.dockOpens;
+    save();
+  }
+  try {
+    const p = JSON.parse(localStorage.getItem(key) || "null");
+    if (Number.isFinite(p?.x) && Number.isFinite(p?.y)) place(p.x, p.y);
+  } catch { /* use the default corner */ }
+  root.addEventListener("pointerdown", event => {
+    if (!mini.contains(event.target) && !grip.contains(event.target)) return;
+    if (event.button !== 0 || start) return;
+    clearTimeout(clickTimer); skipClick = false;
+    const touch = event.pointerType === "touch" && grip.contains(event.target);
+    if (event.pointerType !== "mouse" && !touch) return;
+    const box = root.getBoundingClientRect();
+    start = { id: event.pointerId, touch, x: event.clientX, y: event.clientY, left: box.left, top: box.top, moved: false };
+  });
+  window.addEventListener("pointermove", event => {
+    if (!start || event.pointerId !== start.id || (!start.touch && !(event.buttons & 1))) return;
+    const dx = event.clientX - start.x, dy = event.clientY - start.y;
+    if (!start.moved && Math.hypot(dx, dy) < 7) return;
+    if (!start.moved) {
+      start.moved = true;
+      root.dataset.dockDragging = "true";
+      if (!start.touch) mini.setPointerCapture(event.pointerId);
+    }
+    if (!start.touch) event.preventDefault();
+    place(start.left + dx, start.top + dy);
+  }, { passive: false });
+  function end(event) {
+    if (!start || event.pointerId !== start.id) return;
+    if (start.moved) {
+      delete root.dataset.dockDragging;
+      save();
+      skipClick = !start.touch && event.type === "pointerup";
+      if (skipClick) clickTimer = setTimeout(() => { skipClick = false; }, 350);
+    }
+    start = null;
+  }
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  mini.addEventListener("lostpointercapture", event => {
+    if (event.target === mini) end(event);
+  });
+  window.addEventListener("blur", () => {
+    if (start?.moved) save();
+    start = null;
+    delete root.dataset.dockDragging;
+  });
+  mini.addEventListener("click", event => {
+    if (!skipClick || event.detail === 0) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    skipClick = false;
+  }, { capture: true });
+  root.addEventListener("keydown", event => {
+    if (!mini.contains(event.target) && !grip.contains(event.target)) return;
+    if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "Home") { event.preventDefault(); reset(); return; }
+    const dx = event.key === "ArrowLeft" ? -24 : event.key === "ArrowRight" ? 24 : 0;
+    const dy = event.key === "ArrowUp" ? -24 : event.key === "ArrowDown" ? 24 : 0;
+    if (!dx && !dy) return;
+    event.preventDefault();
+    const box = root.getBoundingClientRect();
+    place(box.left + dx, box.top + dy);
+    save();
+  });
+  const refit = () => { if (placed) place(placed.x, placed.y); };
+  window.addEventListener("resize", refit);
+  new ResizeObserver(refit).observe(mini);
+}
+
 const root = document.querySelector("#radio-brava");
 if (root) {
+  bindDockDrag(root);
   const form = root.querySelector("form");
   const audio = root.querySelector("audio");
   const status = root.querySelector("[role=status]");

@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Permitir mover a barra de mídia com mouse ou toque, sem interferir nos cliques.
+
 - [x] Atualizar a identidade editorial do portal para Radar em Foco sem mudar endereços.
 
 - [x] Exibir manchetes nas cinco editorias da capa sem duplicar itens nem perder seus atalhos.
