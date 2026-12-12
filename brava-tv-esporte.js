@@ -46,7 +46,7 @@ function setup() {
     const menu = doc.createElement("details");
     menu.className = "brava-tv-radio";
     const label = doc.createElement("summary");
-    label.textContent = "📻 Rádio Brava";
+    label.textContent = "📻 Rádio ao vivo";
     const tools = doc.createElement("div");
     tools.className = "brava-tv-radio-tools";
     const radioButtons = doc.createElement("div");
@@ -54,7 +54,7 @@ function setup() {
     const view = {
       host: doc.defaultView,
       mic: iconButton(doc, "🎙", "Pedir rádio por voz"),
-      play: iconButton(doc, "▶", "Tocar Rádio Brava"),
+      play: iconButton(doc, "▶", "Tocar Rádio ao vivo"),
       prev: iconButton(doc, "‹", "Rádio anterior"),
       next: iconButton(doc, "›", "Próxima rádio"),
       form: doc.createElement("form"),
@@ -97,13 +97,13 @@ function setup() {
     element.className = "brava-tv-flutuante";
     element.hidden = true;
     element.setAttribute("role", "dialog");
-    element.setAttribute("aria-label", "Player de vídeo Brava TV");
+    element.setAttribute("aria-label", "Player de vídeo TV ao vivo");
     const head = document.createElement("div");
     head.className = "brava-tv-flutuante-head";
     const title = document.createElement("p");
     title.dataset.flutuanteTitle = "";
     title.setAttribute("role", "status");
-    title.textContent = "Brava TV";
+    title.textContent = "TV ao vivo";
     const actions = document.createElement("div");
     actions.className = "brava-tv-flutuante-actions";
     const external = document.createElement("button");
@@ -206,7 +206,7 @@ function setup() {
     setFlutuanteMini(false);
     setFlutuanteFull(false);
     flutuante.external.disabled = true;
-    flutuante.title.textContent = "Brava TV";
+    flutuante.title.textContent = "TV ao vivo";
     flutuante.statusLine.textContent = "";
   }
 
@@ -615,7 +615,7 @@ function setup() {
       // Cria o documento da janela a partir deste mesmo Radar. Assim o
       // navegador envia a origem real ao iframe oficial, sem forjar cabeçalhos.
       doc.open();
-      doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Brava TV</title></head><body></body></html>');
+      doc.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>TV ao vivo</title></head><body></body></html>');
       doc.close();
       const style = doc.createElement("style");
       style.textContent = 'html,body{height:100%;margin:0}body{background:#101829;color:#fff;font:13px/1.3 system-ui;display:grid;grid-template-rows:auto minmax(200px,1fr);overflow:auto}.tv-pip-top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:3px 6px}p{margin:0;min-width:0;overflow-wrap:anywhere}.tv-pip-top>div{display:flex;gap:2px;flex:none}button{flex:none;color:#fff;background:#273957;border:1px solid #7f90b6;border-radius:6px;min-height:30px;padding:2px 5px;font:600 12px system-ui;cursor:pointer}iframe{border:0;width:100%;height:100%;display:block}.brava-tv-transport{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;padding:2px 6px}.brava-tv-buttons{display:flex;gap:3px;align-items:center}.brava-tv-buttons button{min-width:27px}.brava-tv-radio summary{cursor:pointer;padding:5px 3px}.brava-tv-radio[open]{grid-column:1/-1}.brava-tv-radio-tools{display:grid;gap:4px;padding:4px 0}.brava-tv-radio-tools form{display:flex;gap:3px}.brava-tv-radio-tools input,.brava-tv-radio-tools select{min-width:0}.brava-tv-radio-tools input{flex:1}button:disabled{opacity:.5;cursor:default}@media(pointer:coarse){button{min-height:44px}}';
@@ -635,7 +635,7 @@ function setup() {
       sound.title = sound.ariaLabel = "Ativar som";
       controls.append(back, sound);
       const screen = doc.createElement("main");
-      screen.setAttribute("aria-label", "Brava TV na janela flutuante");
+      screen.setAttribute("aria-label", "TV ao vivo na janela flutuante");
       const top = doc.createElement("div");
       top.className = "tv-pip-top";
       top.append(caption, controls);
@@ -658,7 +658,7 @@ function setup() {
 
   function setMini(compact) {
     panel.toggleAttribute("data-mini", compact);
-    mini.setAttribute("aria-label", compact ? "Restaurar Brava TV" : "Minimizar Brava TV");
+    mini.setAttribute("aria-label", compact ? "Restaurar TV ao vivo" : "Minimizar TV ao vivo");
     mini.textContent = compact ? "↗" : "−";
   }
 

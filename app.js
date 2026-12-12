@@ -1,5 +1,5 @@
 import { bindTheme } from './theme.js?v=2';
-import { bindFront, frontMarkup, renderUtilityHighlights } from './portal-front.js?v=capa7h1-destaques1';
+import { bindFront, frontMarkup, renderUtilityHighlights } from './portal-front.js?v=capa7h1-radarcode1';
 import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { aprendaMaisCourses, escolaVirtualCourses, findAprendaMaisCourses, findEscolaVirtualCourses, findOpenCourses, openCourses } from './cursos-abertos.js?v=gov1';
 import { modules, lessons, lessonKinds } from './data.js?v=0.4.0-pratica4';
@@ -39,7 +39,7 @@ function setTheme() {
  pythonLab?.setTheme(theme);
 }
 const toggleTheme = bindTheme(value => { theme = value; setTheme(); }, { defaultTheme: 'dark' });
-function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='BravaCode Academy — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',tr('menu'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
+function applyStaticLocale(){document.documentElement.lang=locale;document.documentElement.dir=directionForLocale(locale);document.title='Radar em Foco — '+tr('heroTop')+' '+tr('heroBottom');document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.dataset.i18n)});document.querySelector('.primary-nav').setAttribute('aria-label',tr('menu'));const profile=document.querySelector('#profile-label');if(profile)profile.textContent=tr('profile');const select=document.querySelector('#language');select.setAttribute('aria-label',tr('language'));select.innerHTML=supportedLocales.map(({code,name})=>`<option value="${esc(code)}">${esc(name)}</option>`).join('');select.value=locale;document.querySelector('#install-app').textContent=tr('install');const installStatusElement=document.querySelector('#install-status');if(installStatusElement&&!installStatusElement.hidden)installStatusElement.textContent=tr('installHelp');const description=document.querySelector('meta[name=description]');if(description)description.content=tr('metaDescription');document.querySelector('#main').lang='pt-BR';document.querySelector('#main').dir='ltr';setTheme()}
 function addLocaleNotice(){if(locale==='pt-BR')return;const notice=document.createElement('aside');notice.className='language-notice';notice.lang=locale;notice.dir=directionForLocale(locale);notice.textContent=tr('notice');main.prepend(notice)}
 const languageSelect=document.querySelector('#language');applyStaticLocale();languageSelect.addEventListener('change',()=>{locale=normalizeLocale(languageSelect.value);try{localStorage.setItem('bravacode.locale',JSON.stringify(locale))}catch{}applyStaticLocale();render()});
 let installPrompt=null;const installButton=document.querySelector('#install-app'),installStatus=document.querySelector('#install-status');if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)installButton.hidden=true;window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event});installButton.addEventListener('click',async()=>{installStatus.hidden=false;if(!installPrompt){installStatus.textContent=tr('installHelp');return}const prompt=installPrompt;installPrompt=null;try{await prompt.prompt();const choice=await prompt.userChoice;installStatus.textContent=choice.outcome==='accepted'?tr('installed'):tr('installHelp')}catch{installStatus.textContent=tr('installHelp')}});window.addEventListener('appinstalled',()=>{installButton.hidden=true;installStatus.hidden=false;installStatus.textContent=tr('installed')});
@@ -84,7 +84,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!assistantP
 
 function progressMarkup(){
  const hours=done.reduce((sum,id)=>sum+(courseById.get(id)?.hours||0)+(lessons.some(x=>x.id===id)?1:0),0),pct=Math.round(hours/480*1000)/10;
- return `<section class="progress-panel"><div class="progress-copy"><div><p class="eyebrow">PROGRESSO DO CURSO</p><h2>Sua formação, no seu ritmo</h2></div><strong>${hours} / 480h</strong></div><progress value="${hours}" max="480" aria-label="Horas planejadas concluídas"></progress><p class="muted">${pct}% do percurso · ${lessons.filter(x=>done.includes(x.id)).length} de 40 aulas de Python · ${courseLessons.filter(x=>done.includes(x.id)).length} de ${courseLessons.length} unidades complementares</p><p class="small-note">A carga horária concluída é uma estimativa do currículo, não um cronômetro. Sem sincronização configurada, os dados ficam neste navegador; entre na conta BravaCode para continuar em outros dispositivos quando a sincronização estiver ativa.</p></section>`;
+ return `<section class="progress-panel"><div class="progress-copy"><div><p class="eyebrow">PROGRESSO DO CURSO</p><h2>Sua formação, no seu ritmo</h2></div><strong>${hours} / 480h</strong></div><progress value="${hours}" max="480" aria-label="Horas planejadas concluídas"></progress><p class="muted">${pct}% do percurso · ${lessons.filter(x=>done.includes(x.id)).length} de 40 aulas de Python · ${courseLessons.filter(x=>done.includes(x.id)).length} de ${courseLessons.length} unidades complementares</p><p class="small-note">A carga horária concluída é uma estimativa do currículo, não um cronômetro. Sem sincronização configurada, os dados ficam neste navegador; entre na conta RadarCode para continuar em outros dispositivos quando a sincronização estiver ativa.</p></section>`;
 }
 function lessonLink(lesson,index){
  const number=lesson.unitNumber||index+1,status=done.includes(lesson.id)?'Concluída':lesson.requiredProject?'Obrigatório':lesson.hours?lesson.hours+'h':lesson.kind==='project'?'Desafio':'1h';
@@ -147,7 +147,7 @@ function openCourseMarkup(course) {
   <p class="eyebrow">${esc(course.provider)}</p>
   <h2 id="course-${course.id}">${esc(course.title)}</h2>
   <p class="muted">${esc(course.format)}</p><p>${esc(course.description)}</p>
-  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${course.id === 'protecao-digital' ? 'cibersegurança' : 'HTML'} na BravaCode</a>
+  <a class="text-button" href="./estudar.html?curso=${course.id}">Estudar ${course.id === 'protecao-digital' ? 'cibersegurança' : 'HTML'} no RadarCode</a>
  </section>`;
 }
 
@@ -326,9 +326,9 @@ function learningPathwayMarkup() {
   </ol>
  </section>
  <section class="renew-section" lang="pt-BR" dir="ltr" aria-labelledby="trilhas-title">
-  <div class="renew-heading"><p class="eyebrow">GUIAS, AULAS E PROJETOS</p><h2 id="trilhas-title">Trilhas de cursos</h2><p>Da primeira linha de código a aplicações com modelos de linguagem e agentes.</p></div>
+  <div class="renew-heading"><p class="eyebrow">RADARCODE · GUIAS, AULAS E PROJETOS</p><h2 id="trilhas-title">Trilhas de cursos</h2><p>Da primeira linha de código a aplicações com modelos de linguagem e agentes.</p></div>
   <div class="renew-grid">
-   <article class="renew-card"><h3>Lógica e Python</h3><p>Variáveis, decisões, dados e projetos. Pratique com o terminal da própria BravaCode.</p><a href="#modulo-1">Explorar Python</a></article>
+   <article class="renew-card"><h3>Lógica e Python</h3><p>Variáveis, decisões, dados e projetos. Pratique com o terminal do RadarCode.</p><a href="#modulo-1">Explorar Python</a></article>
    <article class="renew-card"><h3>Engenharia e automação</h3><p>Aprenda a projetar fluxos, trabalhar com APIs e entregar aplicações mais confiáveis.</p><a href="#cursos">Ver o currículo</a></article>
    <article class="renew-card"><h3>IA, LLMs e agentes</h3><p>Conecte modelos e dados, compare respostas e decida quando pedir revisão humana.</p><a href="#${architectureRoute}">Abrir a trilha de IA</a></article>
   </div>
@@ -561,8 +561,8 @@ function renderCertificate(id){
  const course=certificateCourses.find(item=>item.id===id);
  if(!course||!isCertificateEligible(course.lessonIds,done)){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateLocked'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
  if(!certificateCandidateName){main.innerHTML=`<section class="certificate-error"><h1>${esc(tr('certificateTitle'))}</h1><p>${esc(tr('certificateNeedName'))}</p><a class="button" href="#progresso">${esc(tr('certificateBack'))}</a></section>`;return}
- const date=new Intl.DateTimeFormat(locale,{dateStyle:'long'}).format(new Date()),title=course.id==='full-program'?tr('certificateFullProgram'):course.title;document.title=tr('certificateTitle')+' | BravaCode Academy';
- main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; BravaCode Academy</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-congrats">${esc(tr('certificateCongrats'))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><div class="certificate-seal" aria-hidden="true"><span>★</span><small>BRAVACODE</small></div><p class="certificate-signature">BravaCode Academy · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a><a class="text-button" href="./verificar.html">Verificar certificado assinado</a></div></article>`;
+ const date=new Intl.DateTimeFormat(locale,{dateStyle:'long'}).format(new Date()),title=course.id==='full-program'?tr('certificateFullProgram'):course.title;document.title=tr('certificateTitle')+' | RadarCode';
+ main.innerHTML=`<article class="certificate-print localized-home" lang="${locale}" dir="${directionForLocale(locale)}"><p class="certificate-brand">&lt;/&gt; RadarCode</p><p class="eyebrow">${esc(tr('certificateTitle'))}</p><h1>${esc(tr('certificateIntro'))}</h1><p class="certificate-recipient" lang="${locale}">${esc(certificateCandidateName)}</p><p>${esc(tr('certificateCompleted'))}</p><h2 lang="pt-BR" dir="ltr">${esc(title)}</h2><p class="certificate-hours">${esc(tr('certificateHours').replace('{hours}',String(course.hours)))}</p><p class="certificate-congrats">${esc(tr('certificateCongrats'))}</p><p class="certificate-date">${esc(tr('certificateIssued').replace('{date}',date))}</p><div class="certificate-seal" aria-hidden="true"><span>★</span><small>BRAVACODE</small></div><p class="certificate-signature">RadarCode · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">${esc(tr('certificateDisclaimer'))}</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">${esc(tr('certificatePrint'))}</button><a class="text-button" href="#progresso">${esc(tr('certificateBack'))}</a><a class="text-button" href="./verificar.html">Verificar certificado assinado</a></div></article>`;
  document.querySelector('#print-certificate').addEventListener('click',()=>window.print());
 }
 async function renderSupport(){
@@ -583,19 +583,19 @@ async function renderSupport(){
 }
 let supportView=0;
 const pageDetails = {
-  inicio: ['BravaCode Academy: programação e IA gratuitas','Trilhas gratuitas, laboratório Python no navegador e notícias do Brasil e do mundo. Aprenda no seu ritmo na BravaCode Academy.'],
-  cursos: ['Trilhas de cursos','Explore as trilhas originais da BravaCode e cursos com certificado gratuito do Aprenda Mais e da Escola Virtual.Gov.'],
+  inicio: ['Radar em Foco: cursos gratuitos, tecnologia e IA','Trilhas gratuitas, laboratório Python no navegador e notícias do Brasil e do mundo. Aprenda no seu ritmo no RadarCode.'],
+  cursos: ['Trilhas de cursos','Explore as trilhas originais do RadarCode e cursos com certificado gratuito do Aprenda Mais e da Escola Virtual.Gov.'],
   progresso: ['Meu progresso e certificados','Acompanhe unidades concluídas e emita seu comprovante local de curso livre.'],
   apoio: ['Apoie via Pix','A contribuição é voluntária. O conteúdo continua gratuito, com ou sem apoio.'],
-  buscar: ['Busca no currículo','Encontre aulas e oficinas originais da BravaCode Academy.'],
+  buscar: ['Busca no currículo','Encontre aulas e oficinas originais do RadarCode.'],
 };
 function updatePageMeta(route,item,query){
  const clean = pageDetails[route] || pageDetails.inicio;
  const module=route.match(/^modulo-(\d+)$/);
  const title=item?.title || (module ? modules[Number(module[1])-1]?.[0] : null) ||
    (route.startsWith('certificado-') ? 'Comprovante de curso livre' : clean[0]);
- const description=item?.intro || item?.summary || (route==='buscar' && new URLSearchParams(query).has('q') ? 'Resultados da busca no currículo da BravaCode Academy.' : clean[1]);
- document.title=route==='inicio' ? clean[0] : title+' · BravaCode Academy';
+ const description=item?.intro || item?.summary || (route==='buscar' && new URLSearchParams(query).has('q') ? 'Resultados da busca no currículo do RadarCode.' : clean[1]);
+ document.title=route==='inicio' ? clean[0] : title+' · RadarCode';
  document.querySelector('meta[name="description"]')?.setAttribute('content', description);
  for (const selector of ['meta[property="og:title"]','meta[name="twitter:title"]']) document.querySelector(selector)?.setAttribute('content', document.title);
  for (const selector of ['meta[property="og:description"]','meta[name="twitter:description"]']) document.querySelector(selector)?.setAttribute('content', description);

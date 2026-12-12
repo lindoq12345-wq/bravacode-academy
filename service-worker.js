@@ -1,5 +1,6 @@
-const CACHE_NAME = "bravacode-shell-radar-em-foco-arrastar-certificacao1";
+const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1";
 const PRECACHE = [
+  "./app.js?v=pro1-destaques-radarcode1", "./portal-front.js?v=capa7h1-radarcode1", "./noticias.js?v=temas1-radarcode1", "./radar-idiomas.js?v=radarcode1", "./radio-radar.js?v=radioaovivo1", "./brava-tv-esporte.js?v=tvaovivo1", "./sala-de-estudo.js?v=6",
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=temas1", "./brava-press.css?v=icones1", "./brava-press.js?v=icone-unico1", "./style.css?v=pix-menu1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./manifest.webmanifest?v=radar-em-foco1", "./GUIA-PYTHON.md", "./GUIA-ENGENHARIA-WEB.md", "./GUIA-AUTOMACAO.md",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",

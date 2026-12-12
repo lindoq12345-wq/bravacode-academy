@@ -137,11 +137,11 @@ if (root) {
   };
   function updateTransport() {
     const playing = !audio.paused || loadingStream;
-    miniPlay.setAttribute("aria-label", playing ? "Pausar Rádio Brava" : "Tocar Rádio Brava");
+    miniPlay.setAttribute("aria-label", playing ? "Pausar Rádio ao vivo" : "Tocar Rádio ao vivo");
     miniPlay.querySelector("[data-brava-own-icon]").textContent = playing ? "⏸" : "▶";
     for (const view of views) {
       view.play.firstElementChild.textContent = playing ? "⏸" : "▶";
-      view.play.ariaLabel = view.play.title = playing ? "Pausar Rádio Brava" : "Tocar Rádio Brava";
+      view.play.ariaLabel = view.play.title = playing ? "Pausar Rádio ao vivo" : "Tocar Rádio ao vivo";
     }
   }
   function setAuto(enabled) {
