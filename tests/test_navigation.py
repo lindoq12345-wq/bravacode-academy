@@ -813,6 +813,84 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 360)
 
     def test_radar_language_selector_translates_articles_and_retains_filters(self):
+        # O feed ao vivo só entrega as 100 matérias mais recentes, então as
+        # matérias de 07/12 usadas aqui envelhecem para fora dele a cada edição.
+        # O teste usa a API mockada com as duas matérias (e as traduções
+        # publicadas no acervo), como os demais testes de navegação; a página
+        # da matéria continua vindo do servidor, com os dados reais.
+        sample = {
+            "checkedAt": "2026-12-12T12:00:00Z",
+            "sources": [{"name": "Redação Radar em Foco", "ok": True}],
+            "items": [
+                {
+                    "id": "ccda64b7f920fc77",
+                    "title": "Partido Comunista da China nomeia Zhang Guoqing para chefiar o comitê municipal de Xangai",
+                    "dek": "Comunicado de 7 de dezembro confirma a nomeação para a direção municipal do partido.",
+                    "summary": "O Comitê Central do Partido Comunista da China nomeou Zhang Guoqing secretário do comitê municipal do partido em Xangai. O anúncio, divulgado pela Xinhua e reproduzido pelo portal do governo chinês em 7 de dezembro, também confirma sua entrada no comitê municipal e no colegiado permanente desse órgão.",
+                    "importance": "A mudança é na direção municipal do partido, não no cargo de prefeito. O comunicado confirma a nomeação, mas não detalha alterações na política econômica ou administrativa de Xangai.",
+                    "category": "politica",
+                    "region": "mundo",
+                    "country": "china",
+                    "worldRegion": "leste",
+                    "publishedAt": "2026-12-07T17:29:03-03:00",
+                    "lang": "pt-BR",
+                    "breaking": False,
+                    "source": "Governo da China · anúncio da Xinhua",
+                    "sources": [
+                        {"name": "Governo da China · anúncio da Xinhua",
+                         "url": "https://english.www.gov.cn/news/202612/07/content_WS6b169a95c6d00ca5f9a0ec90.html",
+                         "publishedAt": "2026-12-07"},
+                    ],
+                    "translations": {
+                        "zh-CN": {
+                            "title": "中共中央任命张国清兼任上海市委书记",
+                            "dek": "12月7日发布的消息确认了上海市委领导职务的任命。",
+                            "summary": "中国共产党中央委员会任命张国清兼任中共上海市委书记。新华社发布、并由中国政府网于12月7日转载的消息还确认，他兼任上海市委委员、常委。",
+                            "importance": "此次变动涉及市委领导职务，并非上海市长换任。通报确认了任命，但未宣布上海经济或市政管理政策的变化。",
+                        },
+                        "ru": {
+                            "title": "Компартия Китая назначила Чжан Гоцина главой Шанхайского горкома",
+                            "dek": "О назначении на руководящую должность в городском комитете партии сообщили 7 декабря.",
+                            "summary": "Центральный комитет Коммунистической партии Китая назначил Чжан Гоцина секретарём Шанхайского городского комитета партии. В сообщении агентства «Синьхуа», которое 7 декабря опубликовал правительственный портал Китая, также подтверждается, что он вошёл в состав горкома и его постоянного комитета.",
+                            "importance": "Речь идёт о смене руководителя городского комитета партии, а не мэра Шанхая. В сообщении подтверждено назначение, но не заявлено об изменениях экономической или административной политики города.",
+                        },
+                    },
+                },
+                {
+                    "id": "edc5bb977e74e241",
+                    "title": "GPT-6.2 Astra recria cenário em 3D a partir de dois quadros de vídeo",
+                    "dek": "Na demonstração da OpenAI, o Codex montou um ambiente no Blender e transformou o cenário em um espaço explorável.",
+                    "summary": "A OpenAI mostrou o GPT-6.2 Astra usando o Codex para recriar um cômodo no Blender a partir de dois quadros de um vídeo. Na demonstração, o cenário ganhou mudanças de decoração e iluminação, virou um espaço interativo e serviu de base para um fundo virtual de webcam. A demonstração foi publicada em 17 de novembro, quando a empresa apresentou o Astra e o Sol, dois modelos da família GPT-6.2.",
+                    "importance": "O exemplo mostra como sair da referência visual e chegar a um protótipo 3D que dá para explorar e editar. Não é um produto separado chamado “GPT-6.2 for 3D”, nem uma garantia de que duas imagens revelem medidas precisas ou partes que não aparecem nelas. Para um primeiro projeto de portfólio, vale tentar recriar um cômodo simples a partir de fotos próprias, conferir escala e iluminação no Blender e publicar uma comparação entre a referência e o resultado. O anúncio situa essas versões de Astra e Sol no ChatGPT Work, no Codex e na API.",
+                    "category": "ia",
+                    "region": "mundo",
+                    "publishedAt": "2026-12-07T15:40:09-03:00",
+                    "lang": "pt-BR",
+                    "breaking": False,
+                    "source": "OpenAI · vídeo da demonstração no Blender",
+                    "sources": [
+                        {"name": "OpenAI · vídeo da demonstração no Blender",
+                         "url": "https://www.youtube.com/watch?v=tKoDPOrLMX0",
+                         "publishedAt": "2026-11-17"},
+                        {"name": "OpenAI · anúncio de GPT-6.2 Astra e Sol",
+                         "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+                         "publishedAt": "2026-11-17"},
+                        {"name": "OpenAI API · registro de lançamento",
+                         "url": "https://developers.openai.com/api/docs/changelog",
+                         "publishedAt": "2026-11-17"},
+                    ],
+                    "translations": {
+                        "en": {
+                            "title": "GPT-6.2 Astra recreates a 3D scene from two video frames",
+                            "dek": "In the OpenAI demo, Codex built a room in Blender and turned it into an explorable space.",
+                            "summary": "OpenAI showed GPT-6.2 Astra using Codex to recreate a room in Blender from two frames of a video. The demonstration changed the room’s décor and lighting, made it interactive and used it as a virtual webcam background. The demo appeared on November 17, when OpenAI introduced Astra and Sol, two models in the GPT-6.2 family.",
+                            "importance": "The example shows how to turn a visual reference into an editable 3D prototype. It is not a separate product called GPT-6.2 for 3D, nor a guarantee of exact measurements or missing details. For a portfolio project, try recreating a simple room from your own photos, checking scale and lighting in Blender and comparing the result with the original. The announcement lists Astra and Sol for ChatGPT Work, Codex and the API.",
+                        },
+                    },
+                },
+            ],
+        }
+        self.page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
         self.page.set_viewport_size({"width": 360, "height": 800})
         self.page.goto(self.url + "noticias.html?regiao=china-leste#mundo", wait_until="domcontentloaded")
         selector = self.page.locator("#revista-idioma")
