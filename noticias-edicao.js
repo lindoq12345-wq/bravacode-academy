@@ -1,5 +1,284 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+    "id": "atletico-go-joao-paulo-sanches-executivo-2027-2026-12-12",
+    "title": "Atlético-GO acerta o retorno de João Paulo Sanches como executivo de futebol para 2027",
+    "dek": "Terceira passagem do profissional pelo Dragão; ele chega para somar ao trabalho de Adson Batista, Júnior Murtosa e Rafael Cotta.",
+    "summary": "O Atlético Goianiense acertou o retorno de João Paulo Sanches, que assume como executivo de futebol para a temporada 2027, na terceira passagem pelo clube. Ele trabalhará com o presidente Adson Batista, o gerente executivo Júnior Murtosa e o gerente de futebol Rafael Cotta. Sanches chegou ao Dragão em 2013 como preparador físico, foi técnico interino em 2017 e em 2020 e saiu em 2022 para a gerência de futebol do Bahia. Segundo o presidente Adson Batista, Sanches não chega para substituir nenhum profissional, e sim para somar ao trabalho da diretoria. Em 2027, o Atlético disputa o Goianão, a Copa do Brasil e a Série B.",
+    "importance": "Depois de uma temporada de reformulação, o Atlético reorganiza o departamento de futebol com um nome da casa, que conhece o clube desde 2013. A definição do executivo fecha o organograma do futebol rubro-negro antes da pré-temporada, ao lado do técnico Ricardo Catalá, já confirmado para o Goianão 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Esporte Goiano · Atlético-GO acerta retorno de João Paulo Sanches para 2027",
+        "url": "https://esportegoiano.com.br/atletico-go-acerta-retorno-joao-paulo-sanches-para-temporada-2027/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "guto-miguel-campeao-mundial-juvenil-tenis-2026-12-12",
+    "title": "Goiano Guto Miguel é eleito o melhor tenista juvenil do mundo em 2026",
+    "dek": "Aos 17 anos, ele é o segundo brasileiro a receber a distinção da World Tennis, igualando João Fonseca, eleito em 2023.",
+    "summary": "Guto Miguel foi anunciado nesta sexta-feira (11) pela World Tennis como campeão mundial juvenil de 2026, por encerrar a temporada como número 1 do mundo da categoria. O goiano de 17 anos é apenas o segundo brasileiro a receber a distinção, igualando João Fonseca, eleito em 2023. Em 2026, Guto foi o primeiro brasileiro campeão de simples juvenil em Roland Garros, venceu as duplas em Wimbledon e foi vice-campeão de simples no US Open. Agora, ele volta as atenções para o circuito profissional.",
+    "importance": "É o maior feito individual do tênis goiano e brasileiro na base: um atleta de Goiás no topo do ranking mundial juvenil, com títulos nos maiores palcos do esporte. O prêmio coroa uma temporada histórica e abre a porta da transição para o tênis profissional.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Tenis News · Guto Miguel celebra título Mundial da temporada",
+        "url": "https://www.tenisnews.com.br/guto-miguel-celebra-titulo-mundial-ano-especial/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "mundial-sub17-final-espanha-italia-2026-12-12",
+    "title": "Espanha e Itália fazem neste domingo a final do Mundial Sub-17 no Catar",
+    "dek": "O campeão será inédito: a Espanha busca o primeiro título na quinta final, e a Itália disputa a primeira decisão da história.",
+    "summary": "Espanha e Itália se enfrentam neste domingo (13), no Estádio Ahmad Bin Ali, em Doha, na final da Copa do Mundo Sub-17 da FIFA 2026, e o campeão será inédito. A Espanha chegou à final vencendo Senegal nos pênaltis após 0 a 0, com o goleiro Guille Ponce herói nas duas disputas por pênaltis do mata-mata; é a quinta final espanhola — foi vice em 1991, 2003, 2007 e 2017. A Itália, atual campeã europeia, venceu a França por 3 a 0 na semifinal e disputa a primeira final da história, com seis vitórias e um empate, 19 gols marcados e apenas dois sofridos.",
+    "importance": "A final coroa a geração sub-17 e decide quem levanta pela primeira vez o troféu da categoria. Para o Brasil, que caiu nas quartas para a Itália nos pênaltis, fica a medida do nível do torneio: a campeã europeia eliminou a Seleção no caminho.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "FIFA · España o Italia: ¿quién conquistará su primer título en la Copa Mundial Sub-17?",
+        "url": "https://www.fifa.com/es/tournaments/mens/u17worldcup/qatar-2026/articles/espana-italia-final-copa-mundial-sub-17-campeon-inedito",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "ec-143-promulgada-ajuste-fiscal-gatilhos-2026-12-12",
+    "title": "Congresso promulga a Emenda Constitucional 143, do ajuste fiscal",
+    "dek": "Texto prevê impacto de até R$ 1 trilhão em dez anos e gatilhos automáticos quando a dívida pública crescer em relação ao PIB.",
+    "summary": "O Congresso Nacional promulgou na sexta-feira (11) a Emenda Constitucional nº 143/2026, originada da PEC 26/2026, com impacto fiscal estimado em até R$ 1 trilhão ao longo de dez anos. Quando a dívida pública crescer em relação ao PIB, entram gatilhos automáticos: o crescimento real das despesas primárias fica limitado a menos de 1,8% ao ano, com corte de 30% no custeio administrativo, 30% no Fundo Eleitoral, 20% nos benefícios tributários e 10% nas emendas parlamentares, com saúde e educação preservadas. A emenda também cria o Conselho Federal de Governança Fiscal, prevê a Cide sobre serviços digitais e retoma a permissão para o financiamento de campanhas eleitorais por empresas, vedado desde 2015 pelo STF, com critérios a serem definidos em lei específica.",
+    "importance": "É a nova regra do jogo para as contas públicas pelos próximos dez anos: os gatilhos passam a valer sozinhos quando a dívida subir, sem depender de nova votação. O texto afeta orçamento, concursos e benefícios — e mexe também nas regras eleitorais, ao reabrir o financiamento empresarial de campanhas.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Gov.br (SRI) · Congresso Nacional promulga Emenda Constitucional 143",
+        "url": "https://www.gov.br/sri/pt-br/noticias/congresso-nacional-promulga-emenda-constitucional-143-e-fortalece-a-governanca-fiscal-e-o-equilibrio-das-contas-publicas",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "kassab-aceita-cidades-domingos-neto-agricultura-2026-12-12",
+    "title": "Kassab aceita convite de Lula para o Ministério das Cidades",
+    "dek": "Presidente nacional do PSD vai comandar a pasta no quarto mandato, que começa em janeiro de 2027; Domingos Neto vai para a Agricultura.",
+    "summary": "O presidente nacional do PSD, Gilberto Kassab, aceitou na noite de sexta-feira (11) o convite do presidente Lula para comandar o Ministério das Cidades no quarto mandato, que começa em janeiro de 2027. O acerto foi feito em reunião no Palácio da Alvorada, em Brasília. Kassab já comandou a pasta entre janeiro de 2015 e abril de 2016, no governo Dilma. Na mesma noite, Lula também convidou o deputado Domingos Neto (PSD-CE) para o Ministério da Agricultura. O anúncio oficial de parte do novo ministério é esperado neste sábado (12).",
+    "importance": "O Ministério das Cidades é uma das pastas mais importantes para municípios e obras, como habitação e saneamento. A escolha de Kassab, um dos principais articuladores do Centrão, mostra o desenho do novo governo antes mesmo da posse — e o PSD ganha espaço no primeiro escalão.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Vitrine Patos · Kassab aceita convite de Lula para ser novo ministro das Cidades",
+        "url": "https://vitrinepatos.com.br/noticia/43007/kassab-aceita-convite-de-lula-para-ser-novo-ministro-das-cidades",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "grupo-prima-bahia-investimento-56-bilhoes-2026-12-12",
+    "title": "Grupo Prima detalha investimento de R$ 5,6 bilhões no litoral norte da Bahia",
+    "dek": "Plano prevê resorts Tauá em Baixio e Fairmont em Mamucabo, com 3.500 empregos diretos na etapa que começa em 2027.",
+    "summary": "O Grupo Prima, incorporadora baiana, detalhou nesta sexta-feira (11), em evento oficial em Baixio, o plano de investir R$ 5,6 bilhões ao longo de dez anos para desenvolver dois destinos turístico-imobiliários no litoral norte da Bahia, Baixio e Mamucabo. A etapa que entra em implementação no início de 2027 soma cerca de R$ 2,6 bilhões e tem estimativa de 3.500 empregos diretos, com 918 unidades hoteleiras e 274 residenciais. Em Baixio chega o Tauá Resort & Convention, com investimento de R$ 490 milhões; em Mamucabo, a novidade é o resort Fairmont, da rede Accor, com aporte de R$ 1,4 bilhão, e o início das obras do resort Anantara, com financiamento de R$ 188 milhões do Banco do Nordeste.",
+    "importance": "É o maior anúncio de investimento privado do turismo baiano nos últimos anos e projeta o litoral norte como destino de alto padrão, com empregos em obras e operação. O pacote inclui ainda infraestrutura viária e aérea, como a rodovia BR-774 e o Aeródromo Regional de Baixio.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "AL1 · Grupo Prima detalha plano de investimento no litoral norte da Bahia",
+        "url": "https://al1.com.br/noticias/noticias/214381-grupo-prima-detalha-plano-de-investimento-no-litoral-norte-da-bahia",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "concurso-santa-maria-vitoria-200-vagas-professor-2026-12-12",
+    "title": "Prefeitura de Santa Maria da Vitória (BA) abre concurso com 200 vagas para professor",
+    "dek": "São 100 vagas imediatas e 100 para cadastro de reserva, com salário de R$ 5.130,63; inscrições vão até 22 de dezembro.",
+    "summary": "A Prefeitura de Santa Maria da Vitória, no oeste da Bahia, abriu na terça-feira (8) as inscrições do concurso para professor da rede municipal, com 100 vagas imediatas e 100 para cadastro de reserva, nos cargos de Professor da Zona Urbana e Professor de Campo da Zona Rural. O salário inicial é de R$ 5.130,63, sob regime estatutário, com prova objetiva e prova de títulos. As inscrições vão até 22 de dezembro de 2026, com taxa de R$ 90, pelo site da banca, o Instituto Central de Desenvolvimento Social (ICDS).",
+    "importance": "São 200 oportunidades com salário acima de R$ 5 mil no interior do Nordeste, com inscrições abertas agora. Para quem é da região, é uma chance de cargo efetivo perto de casa, sem precisar migrar para a capital.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Divulga Empregos · Concurso em Santa Maria da Vitória (BA): 100 vagas para professor",
+        "url": "https://divulgaempregos.com.br/2026/12/concurso-da-prefeitura-de-santa-maria-da-vitoria-oferece-100-vagas/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "concurso-natuba-pb-inscricoes-ate-13-dezembro-2026-12-12",
+    "title": "Concurso de Natuba (PB) encerra inscrições neste domingo (13)",
+    "dek": "São vagas para níveis fundamental, médio, técnico e superior, com salários de R$ 1.621 a R$ 3.988,96; prova em 17 de janeiro.",
+    "summary": "A Prefeitura de Natuba, na Paraíba, encerra neste domingo (13) as inscrições do concurso público organizado pela FUNVAPI, com vagas para níveis fundamental incompleto, médio, técnico e superior. Os salários vão de R$ 1.621,00 a R$ 3.988,96, com destaque para 20 vagas de professor dos anos iniciais e 10 de educação infantil. As inscrições são só pelo site da FUNVAPI, com taxas de R$ 68,80 (fundamental), R$ 82,50 (médio) e R$ 112,60 (superior), pagamento até 15 de dezembro, e a prova objetiva está marcada para 17 de janeiro de 2027.",
+    "importance": "É o prazo mais urgente do fim de semana: quem deixar para depois perde a chance de disputar uma vaga efetiva perto de casa. O concurso tem vagas em saúde, educação e serviços gerais, com jornadas de 30 ou 40 horas semanais.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Guia Jampa · Prefeitura de Natuba vai encerrar inscrições para concurso público",
+        "url": "https://guiajampa.com.br/prefeitura-de-natuba-vai-encerrar-inscricoes-para-concurso-publico/",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "banestes-prorroga-inscricoes-645-vagas-2026-12-12",
+    "title": "Banestes prorroga inscrições até segunda (14): 645 vagas em cadastro de reserva",
+    "dek": "São 440 vagas de Analista de TI em Desenvolvimento de Sistemas, com salário de R$ 6.393,38; provas em 21 de fevereiro de 2027.",
+    "summary": "O Banco do Estado do Espírito Santo (Banestes) prorrogou até as 23h59 de segunda-feira (14) as inscrições do concurso organizado pela FCC, que somam 645 vagas em cadastro de reserva — 625 de nível superior no Banestes e 20 de nível médio na Banescor. Os salários vão de R$ 4.444,43 a R$ 6.393,38, com destaque para 440 vagas de Analista de TI em Desenvolvimento de Sistemas (R$ 6.393,38). As taxas são de R$ 87,00 (superior) e R$ 67,00 (médio), com pagamento até 15 de dezembro, e as provas objetivas serão em 21 de fevereiro de 2027, em Vitória, São Mateus e Cachoeiro de Itapemirim.",
+    "importance": "É uma das maiores chances de TI do mês: 440 vagas de desenvolvimento, área direta do público da BravaCode, com salário acima de R$ 6 mil e benefícios como auxílio-refeição de R$ 1.283,04. O prazo extra só vale até segunda-feira.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Direção Concursos · Concurso Banestes: inscrições prorrogadas até 14 de dezembro!",
+        "url": "https://www.direcaoconcursos.com.br/noticias/concurso-banestes-inscricoes-prorrogadas-2",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "pm-sp-2000-vagas-aluno-soldado-inscricoes-2026-12-12",
+    "title": "PM de São Paulo abre 2.000 vagas para Aluno-Soldado; inscrições até 7 de janeiro",
+    "dek": "Cargo exige só nível médio e CNH; remuneração inicial de R$ 5.482,51 e provas em 28 de fevereiro de 2027.",
+    "summary": "A Polícia Militar de São Paulo oferece 2.000 vagas para Aluno-Soldado, com exigência de nível médio completo e CNH, e remuneração inicial de R$ 5.482,51. As inscrições vão até as 23h59 de 7 de janeiro de 2027, pelo site da Fundação Vunesp, com taxa de R$ 110,00. Após retificação do edital, 100 das 2.000 vagas são reservadas para pessoas com deficiência. As provas objetiva e dissertativa estão marcadas para 28 de fevereiro de 2027, em 51 cidades.",
+    "importance": "É a porta de entrada mais acessível para uma carreira pública estável, sem exigir diploma universitário — e o maior edital em número de vagas entre os concursos de segurança com inscrições abertas. O prazo foi prorrogado: o edital original previa o fim das inscrições em 22 de dezembro.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Nova Concursos · Concurso PM SP Soldado: Confira como fazer a inscrição!",
+        "url": "https://www.novaconcursos.com.br/portal/noticias/concurso-pm-sp-inscricoes-abertas-vagas-para-soldado/",
+        "publishedAt": "2026-12-07"
+      }
+    ]
+  },
+  {
+    "id": "gta-6-jogo-do-ano-game-awards-2026-12-12",
+    "title": "GTA 6 é eleito Jogo do Ano no The Game Awards 2026",
+    "dek": "Jogo da Rockstar venceu em sete das oito categorias em que concorreu, incluindo melhor direção e melhor narrativa.",
+    "summary": "Grand Theft Auto VI foi eleito o Jogo do Ano no The Game Awards 2026, na cerimônia da madrugada de sexta-feira (11), em Los Angeles. O jogo venceu em sete das oito categorias em que concorreu, incluindo melhor direção, melhor narrativa, melhor trilha sonora, melhor design de áudio e melhor performance, para Manni L. Perez, que interpreta Lucia. A única categoria em que perdeu foi melhor direção de arte, vencida por The Legend of Zelda: Ocarina of Time.",
+    "importance": "É o maior prêmio da indústria de games e o assunto que dominou as redes nesta sexta-feira. GTA 6 também é o jogo mais aguardado e comentado pelo público jovem — e a vitória reforça a expectativa para o lançamento.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Omelete · The Game Awards 2026 | Lista de vencedores e Jogo do Ano",
+        "url": "https://www.omelete.com.br/games/the-game-awards-2026-lista-de-vencedores-e-jogo-do-ano",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "mercado-livre-12-12-descontos-ate-60-2026-12-12",
+    "title": "Mercado Livre faz o 12.12 com até 60% de desconto em celulares e Smart TVs",
+    "dek": "Última Data Dupla do ano acontece neste sábado (12), com cupons e ofertas-relâmpago liberados ao longo do dia.",
+    "summary": "O Mercado Livre abriu as ofertas da campanha 12.12, neste sábado (12), última Data Dupla do ano, com descontos de até 60% em relação ao valor original. O segmento de tecnologia é um dos principais: smartphones, Smart TVs, notebooks, fones de ouvido e eletrodomésticos entram na lista, com cupons e ofertas-relâmpago liberados em intervalos ao longo do dia.",
+    "importance": "É a última grande janela de descontos antes do Natal para quem quer trocar de celular ou TV. Os preços variam por horário e cupom, então vale conferir a lista no momento da compra.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TudoCelular · 12 do 12 Mercado Livre entrega até 60% de desconto em celulares, Smart TVs e mais",
+        "url": "https://www.tudocelular.com/acessorios/noticias/n269426/12-12-mercado-livre-ofertas-promocoes-descontos.html",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "absolute-batman-serie-animada-snyder-2026-12-12",
+    "title": "Série animada de “Absolute Batman” está “indo muito bem”, diz criador Scott Snyder",
+    "dek": "Animação 2D da Warner Bros. Animation e DC Studios está em desenvolvimento avançado; Snyder também prometeu novidade de “Wytches”.",
+    "summary": "O escritor Scott Snyder afirmou em sua newsletter, na sexta-feira (11), que a série animada de “Absolute Batman”, da Warner Bros. Animation e DC Studios, está “indo muito bem” e que ele e o desenhista Nick Dragotta estão se divertindo no projeto. A série, anunciada em junho de 2026, está em desenvolvimento avançado como animação 2D, fiel ao quadrinho, mas expandindo o elenco e os relacionamentos — Snyder a descreve como a “novelização” do gibi. Snyder também prometeu uma “grande atualização” em breve sobre “Wytches”, adaptação animada para o Prime Video.",
+    "importance": "É a primeira confirmação positiva sobre o projeto desde a troca de comando na DC Studios, tranquilizando fãs sobre a continuidade da animação. O Batman “absoluto” — sem mansão, sem dinheiro — é uma das reinvenções mais comentadas dos quadrinhos recentes.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Bleeding Cool · Absolute Batman “Going Great”; “Big” Wytches Update Soon: Scott Snyder",
+        "url": "https://bleedingcool.com/tv/absolute-batman-going-great-big-wytches-update-soon-scott-snyder/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "james-gunn-homem-do-amanha-cenas-adicionais-2026-12-12",
+    "title": "James Gunn volta ao set de “Homem do Amanhã” para cenas adicionais já previstas",
+    "dek": "Segundo o The Hollywood Reporter, a etapa já estava no calendário e não foi encomendada para reformular o filme.",
+    "summary": "James Gunn voltou ao set de “Homem do Amanhã”, sequência de “Superman”, para rodar cenas adicionais em Atlanta nos dias 10 e 11 de dezembro, com Frank Grillo (Rick Flag Sr.) de volta às gravações. Segundo o The Hollywood Reporter, essa etapa já estava no calendário e não foi encomendada pela Skydance para reformular o filme. Gunn deixou o comando da DC Studios, mas continua dirigindo o longa; David Corenswet e Nicholas Hoult voltam como Superman e Lex Luthor, que terão de se unir contra Brainiac. A estreia segue prevista para julho de 2027.",
+    "importance": "A notícia desmente o boato de refilmagem de emergência e confirma que a sequência do Superman segue no rumo, mesmo após a mudança de chefia na DC. Para os fãs, é o sinal de que o filme mantém o plano original.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Legião dos Heróis · Superman: por que James Gunn voltou ao set de Homem do Amanhã?",
+        "url": "https://www.legiaodosherois.com.br/2026/superman-james-gunn-volta-ao-set-de-homem-do-amanha.html",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-seneca-ousadia-dificuldades-2026-12-12",
+    "title": "Filosofia · Frase do dia: “Não é porque as coisas são difíceis que não ousamos; é porque não ousamos que elas são difíceis.”",
+    "dek": "Sêneca, filósofo estoico romano (c. 4 a.C. – 65 d.C.), nas Cartas a Lucílio, Carta 104.",
+    "summary": "A frase do dia é “Não é porque as coisas são difíceis que não ousamos; é porque não ousamos que elas são difíceis”, de Lúcio Aneu Sêneca (c. 4 a.C. – 65 d.C.), filósofo estoico romano, nas Cartas a Lucílio, Carta 104, seção 26. No latim original: “Non quia difficilia sunt non audemus, sed quia non audemus difficilia sunt”. Sêneca inverte a explicação habitual: a dificuldade muitas vezes nasce da falta de ousadia, e não o contrário — o convite é começar, mesmo sem se sentir pronto.",
+    "importance": "Numa semana de decisões — concurso, emprego, estudo — a frase serve como empurrão prático: esperar a coragem chegar antes de agir é o que mantém o difícil no lugar. Começar pequeno, mesmo com medo, é o que Sêneca propõe há quase dois mil anos.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikiquote · Sêneca — Cartas a Lucílio, Carta 104, consultado em 12/12/2026",
+        "url": "https://pt.wikiquote.org/wiki/Lucius_Annaeus_Seneca",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
   {
     "id": "copa-feminina-grupo-a-sorteio-brasil-2027",
     "title": "Brasil abre a Copa Feminina de 2027 contra a Nova Zelândia no Maracanã",
