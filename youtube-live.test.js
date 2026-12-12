@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import handler, { BRAVA_TV_CHANNELS, parseLiveStatus, parseVideoIdsParam, pickLiveVideo, uploadsPlaylistId } from "./api/youtube-live.js";
+import handler, { BRAVA_TV_CHANNELS, clearLiveCache, parseLiveStatus, parseVideoIdsParam, pickLiveVideo, pickLiveVideos, uploadsPlaylistId } from "./api/youtube-live.js";
 
 test("a lista de uploads é UU + o ID do canal sem o prefixo UC", () => {
   assert.equal(uploadsPlaylistId("UCZiYbVptd3PVPf4f6eR6UaQ"), "UUZiYbVptd3PVPf4f6eR6UaQ");
@@ -60,6 +60,18 @@ test("prefere a transmissão ao vivo e, sem ela, a próxima agendada", () => {
   assert.equal(pickLiveVideo(videos.slice(0, 1)).videoId, "AAAAAAAAAAA");
   assert.equal(pickLiveVideo(videos.slice(2)), null);
   assert.equal(pickLiveVideo(null), null);
+});
+
+test("devolve todas as lives simultâneas de um canal, não só a primeira", () => {
+  const videos = [
+    { id: "5XOm801fd_c", snippet: { title: "Jogo ao vivo" }, liveStreamingDetails: { actualStartTime: "2026-12-12T17:00:00Z", concurrentViewers: "1700000" } },
+    { id: "AAAAAAAAAAA", snippet: { title: "Vôlei ao vivo" }, liveStreamingDetails: { actualStartTime: "2026-12-12T18:00:00Z", concurrentViewers: "12000" } },
+    { id: "BBBBBBBBBBB", snippet: { title: "Agendado" }, liveStreamingDetails: { scheduledStartTime: "2026-12-13T20:00:00Z" } },
+    { id: "CCCCCCCCCCC", snippet: { title: "Comum" } },
+  ];
+  assert.deepEqual(pickLiveVideos(videos).map((video) => video.videoId), ["5XOm801fd_c", "AAAAAAAAAAA"]);
+  assert.deepEqual(pickLiveVideos(videos.slice(2)), []);
+  assert.deepEqual(pickLiveVideos(null), []);
 });
 
 test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 13);
@@ -125,5 +137,39 @@ test("?ids= devolve incorporação e diferencia ao vivo de encerrado", async () 
     if (previousKey === undefined) delete process.env.YOUTUBE_API_KEY;
     else process.env.YOUTUBE_API_KEY = previousKey;
     globalThis.fetch = previousFetch;
+  }
+});
+
+test("o canal com duas lives simultâneas devolve todas em lives", async () => {
+  const previousKey = process.env.YOUTUBE_API_KEY;
+  const previousFetch = globalThis.fetch;
+  process.env.YOUTUBE_API_KEY = "chave-de-teste";
+  clearLiveCache();
+  globalThis.fetch = async (url) => {
+    if (url.includes("/playlistItems?")) {
+      assert.match(url, /maxResults=5/);
+      return { ok: true, json: async () => ({ items: [
+        { snippet: { resourceId: { videoId: "5XOm801fd_c" } } },
+        { snippet: { resourceId: { videoId: "AAAAAAAAAAA" } } },
+      ] }) };
+    }
+    assert.match(url, /\/videos\?part=liveStreamingDetails,snippet,status&id=5XOm801fd_c,AAAAAAAAAAA&key=chave-de-teste/);
+    return { ok: true, json: async () => ({ items: [
+      { id: "5XOm801fd_c", status: { embeddable: true }, snippet: { title: "Palmeiras x Sundowns ao vivo", thumbnails: {} }, liveStreamingDetails: { actualStartTime: "2026-12-12T17:00:00Z", concurrentViewers: "1700000" } },
+      { id: "AAAAAAAAAAA", status: { embeddable: true }, snippet: { title: "Vôlei ao vivo", thumbnails: {} }, liveStreamingDetails: { actualStartTime: "2026-12-12T18:00:00Z", concurrentViewers: "12000" } },
+    ] }) };
+  };
+  try {
+    const body = await callHandler("GET", "/api/youtube-live");
+    assert.equal(body.status, 200);
+    const getv = body.json.channels.find((channel) => channel.handle === "getv");
+    assert.equal(getv.live, true);
+    assert.deepEqual(getv.lives.map((video) => video.videoId), ["5XOm801fd_c", "AAAAAAAAAAA"]);
+    assert.equal(getv.videoId, "5XOm801fd_c");
+  } finally {
+    if (previousKey === undefined) delete process.env.YOUTUBE_API_KEY;
+    else process.env.YOUTUBE_API_KEY = previousKey;
+    globalThis.fetch = previousFetch;
+    clearLiveCache();
   }
 });

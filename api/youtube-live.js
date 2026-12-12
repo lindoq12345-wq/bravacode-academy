@@ -3,9 +3,11 @@
 // Método econômico da YouTube Data API v3 (2 unidades de cota por canal
 // por ciclo, em vez de 100 do search.list):
 //   1. playlistItems da lista de uploads do canal (1 unidade)
-//   2. videos com liveStreamingDetails dos 3 vídeos mais recentes (1 unidade)
+//   2. videos com liveStreamingDetails dos 5 vídeos mais recentes (1 unidade)
 // Um vídeo está ao vivo quando liveStreamingDetails tem actualStartTime
-// e ainda não tem actualEndTime.
+// e ainda não tem actualEndTime. Um canal pode ter mais de uma live ao
+// mesmo tempo: todas são devolvidas em `lives`, e os campos simples
+// (videoId, title, live, viewers) descrevem a primeira delas.
 //
 // A chave da API fica SOMENTE na variável de ambiente YOUTUBE_API_KEY
 // (Vercel) e nunca chega ao navegador. Sem a chave, a função responde 503
@@ -96,6 +98,19 @@ export function pickLiveVideo(videos) {
   return upcoming;
 }
 
+// Todas as transmissões ao vivo simultâneas, na ordem dos vídeos mais
+// recentes. Um canal pode ter mais de uma live ao mesmo tempo (ex.: ge tv
+// com o jogo e o vôlei); a página mostra todas, não só a primeira.
+export function pickLiveVideos(videos) {
+  if (!Array.isArray(videos)) return [];
+  const lives = [];
+  for (const video of videos) {
+    const parsed = parseLiveStatus(video);
+    if (parsed?.live) lives.push(parsed);
+  }
+  return lives;
+}
+
 async function fetchJson(url) {
   const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
   if (!response.ok) {
@@ -108,20 +123,21 @@ async function fetchJson(url) {
 
 async function checkChannel(channel, apiKey) {
   const playlistId = uploadsPlaylistId(channel.id);
-  if (!playlistId) return { ...channel, live: false, upcoming: false, error: "invalid_channel_id" };
+  if (!playlistId) return { ...channel, live: false, upcoming: false, lives: [], error: "invalid_channel_id" };
   const recent = await fetchJson(
-    `${YOUTUBE_API}/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=3&key=${encodeURIComponent(apiKey)}`,
+    `${YOUTUBE_API}/playlistItems?part=snippet&playlistId=${playlistId}&maxResults=5&key=${encodeURIComponent(apiKey)}`,
   );
   const ids = (recent.items || [])
     .map((item) => item?.snippet?.resourceId?.videoId)
     .filter((id) => typeof id === "string" && VIDEO_ID.test(id));
-  if (ids.length === 0) return { ...channel, live: false, upcoming: false };
+  if (ids.length === 0) return { ...channel, live: false, upcoming: false, lives: [] };
   const videos = await fetchJson(
     `${YOUTUBE_API}/videos?part=liveStreamingDetails,snippet,status&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`,
   );
   const found = pickLiveVideo(videos.items || []);
-  if (!found) return { ...channel, live: false, upcoming: false };
-  return { ...channel, ...found, error: null };
+  const lives = pickLiveVideos(videos.items || []);
+  if (!found) return { ...channel, live: false, upcoming: false, lives: [] };
+  return { ...channel, ...found, lives, error: null };
 }
 
 let cache = { at: 0, data: null };
@@ -153,7 +169,7 @@ export default async function handler(request, response) {
       error: "youtube_api_key_missing",
       message: "Verificação ao vivo pendente: falta configurar a chave da API do YouTube (YOUTUBE_API_KEY).",
       videos: [],
-      channels: BRAVA_TV_CHANNELS.map((channel) => ({ ...channel, live: null, upcoming: false })),
+      channels: BRAVA_TV_CHANNELS.map((channel) => ({ ...channel, live: null, upcoming: false, lives: [] })),
     }, "no-store", head);
     return;
   }

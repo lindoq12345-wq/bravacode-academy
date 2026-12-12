@@ -91,9 +91,16 @@ function liveSources(category) {
     type: "video", liveOnly: true, videoId: info.videoId, name,
     detail: detail || info.title || name, embeddable: true,
   });
-  const channels = (lastData?.channels || [])
-    .filter((item) => item.category === category && isConfirmedTvLive(item))
-    .map((item) => source(item.name, item));
+  // Um canal pode ter mais de uma live ao mesmo tempo: cada uma vira uma
+  // fonte própria, para nenhuma ficar escondida atrás da mais recente.
+  const channels = [];
+  for (const item of (lastData?.channels || [])) {
+    if (item.category !== category) continue;
+    const lives = Array.isArray(item.lives) && item.lives.length > 0 ? item.lives : [item];
+    for (const live of lives) {
+      if (isConfirmedTvLive(live)) channels.push(source(item.name, live));
+    }
+  }
   if (category === "esportes") {
     for (const item of agendaVideos) {
       const status = agendaStates.get(item.videoId);
@@ -137,12 +144,14 @@ function requestTvPlay(detail) {
 function applyFilter() {
   let visibleLive = 0;
   let visibleTotal = 0;
-  for (const card of cards) {
-    const visible = currentFilter === "todos" || card.category === currentFilter;
-    card.element.hidden = !visible;
+  // Inclui os cartões extras de lives simultâneas, que vivem na grade
+  // junto com os cartões base dos canais.
+  for (const element of grid.querySelectorAll(".bravatv-card")) {
+    const visible = currentFilter === "todos" || element.dataset.category === currentFilter;
+    element.hidden = !visible;
     if (!visible) continue;
     visibleTotal += 1;
-    if (card.element.dataset.state === "live") visibleLive += 1;
+    if (element.dataset.state === "live") visibleLive += 1;
   }
   const checked = lastCheck > 0;
   emptyLine.hidden = !(checked && currentFilter !== "todos" && visibleTotal > 0 && visibleLive === 0);
@@ -241,7 +250,11 @@ function updateHeroLive() {
     badge.dataset.tone = badge.dataset.defaultTone;
     badge.textContent = badge.dataset.defaultBadge;
   }
-  const byVideo = new Map((lastData?.channels || []).filter((c) => c.videoId).map((c) => [c.videoId, c]));
+  const byVideo = new Map();
+  for (const channel of (lastData?.channels || [])) {
+    const lives = Array.isArray(channel.lives) && channel.lives.length > 0 ? channel.lives : [channel];
+    for (const live of lives) if (live?.videoId) byVideo.set(live.videoId, live);
+  }
   for (const [id, info] of agendaStates) if (typeof info.live === "boolean") byVideo.set(id, info);
   for (const badge of document.querySelectorAll(".esportes-badge[data-video-id]")) {
     const info = byVideo.get(badge.dataset.videoId);
@@ -321,6 +334,79 @@ function showCard(card, info) {
   }
 }
 
+// Um canal pode ter mais de uma live ao mesmo tempo. O cartão base mostra
+// a primeira; cada live extra ganha um cartão clonado logo depois dele, com
+// o próprio título, miniatura e botão — assim todas aparecem na grade e
+// nenhuma fica escondida atrás da mais recente.
+function liveEntries(info) {
+  if (Array.isArray(info?.lives) && info.lives.length > 0) {
+    return info.lives.filter((live) => live?.live === true);
+  }
+  return info?.live === true ? [info] : [];
+}
+
+function fillExtraCard(element, card, live) {
+  element.dataset.state = "live";
+  element.setAttribute("data-video-id", live.videoId);
+  const state = element.querySelector("[data-state]");
+  const title = element.querySelector("[data-title]");
+  const badge = element.querySelector("[data-badge]");
+  const thumb = element.querySelector(".bravatv-thumb");
+  const play = element.querySelector("[data-play]");
+  const viewers = typeof live.viewers === "number" && live.viewers > 0
+    ? ` · ${viewersFormat.format(live.viewers)} assistindo`
+    : "";
+  if (state) state.textContent = `AO VIVO${viewers}`;
+  if (title) title.textContent = live.title || card.fallbackTitle;
+  if (badge) badge.hidden = false;
+  if (thumb && live.thumbnail) {
+    thumb.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = live.thumbnail;
+    img.alt = "";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    thumb.append(img);
+  }
+  if (play) {
+    play.addEventListener("click", () => {
+      requestTvPlay({
+        videoId: live.videoId,
+        title: live.title || card.name,
+        name: card.name,
+        detail: live.title || card.name,
+        embeddable: live.embeddable,
+        liveOnly: true,
+        category: card.category,
+      });
+    });
+  }
+}
+
+function syncExtraLiveCards(card, lives) {
+  const extras = lives.slice(1);
+  const wanted = new Map(extras.map((live) => [live.videoId, live]));
+  let previous = card.element;
+  for (const element of Array.from(grid.querySelectorAll(`[data-extra-live="${card.id}"]`))) {
+    const videoId = element.getAttribute("data-video-id");
+    if (!wanted.has(videoId)) {
+      element.remove();
+      continue;
+    }
+    wanted.delete(videoId);
+    previous.after(element);
+    previous = element;
+  }
+  for (const live of extras) {
+    if (!wanted.has(live.videoId)) continue;
+    const element = card.element.cloneNode(true);
+    element.setAttribute("data-extra-live", card.id);
+    fillExtraCard(element, card, live);
+    previous.after(element);
+    previous = element;
+  }
+}
+
 // O destaque virou vitrine: mostra o canal ao vivo (miniatura, título,
 // audiência) e o botão abre a janela flutuante da barra. O vídeo nunca
 // toca embutido aqui nem abre o YouTube.
@@ -385,7 +471,10 @@ async function refresh(manual = false) {
     if (!response.ok) throw Object.assign(new Error(payload?.message || "Falha na verificação"), { payload });
   } catch (error) {
     const pending = error?.payload?.error === "youtube_api_key_missing";
-    for (const card of cards) showCard(card, { live: pending ? null : false });
+    for (const card of cards) {
+      showCard(card, { live: pending ? null : false });
+      syncExtraLiveCards(card, []);
+    }
     lastData = null;
     hideFeatured();
     updateHeroLive();
@@ -407,26 +496,39 @@ async function refresh(manual = false) {
     const info = byApiId.get(card.id);
     if (!info) {
       showCard(card, { live: false });
+      syncExtraLiveCards(card, []);
       continue;
     }
     showCard(card, info);
-    if (info.live) {
+    const lives = liveEntries(info);
+    syncExtraLiveCards(card, lives);
+    for (const live of lives) {
       liveCount += 1;
-      liveChannels.push({ card, info });
+      liveChannels.push({ card, info: live });
     }
   }
-  // Ordena os ao vivo primeiro dentro da grade.
+  // Ordena os ao vivo primeiro dentro da grade, com as lives extras de um
+  // canal logo depois do cartão base dele.
+  const ordered = [];
   const liveCards = cards.filter((card) => card.element.dataset.state === "live");
   const otherCards = cards.filter((card) => card.element.dataset.state !== "live");
-  for (const card of [...liveCards, ...otherCards]) grid.append(card.element);
-  const featuredPick = liveChannels.find(({ info }) => isConfirmedTvLive(info));
+  for (const card of [...liveCards, ...otherCards]) {
+    ordered.push(card.element);
+    for (const extra of grid.querySelectorAll(`[data-extra-live="${card.id}"]`)) ordered.push(extra);
+  }
+  for (const element of ordered) grid.append(element);
+  // Destaque vai para a live com mais audiência — com duas lives no mesmo
+  // canal, a mais assistida não fica escondida atrás da mais recente.
+  const featuredPick = liveChannels
+    .filter(({ info }) => isConfirmedTvLive(info))
+    .sort((a, b) => (b.info.viewers || 0) - (a.info.viewers || 0))[0];
   if (featuredPick) showFeatured(featuredPick.card, featuredPick.info);
   else hideFeatured();
   updateHeroLive();
   const updated = payload.updatedAt ? clockFormat.format(new Date(payload.updatedAt)) : null;
   setStatus(
     liveCount > 0
-      ? `${liveCount} ${liveCount === 1 ? "canal está" : "canais estão"} ao vivo agora${updated ? ` · atualizado às ${updated}` : ""}.`
+      ? `${liveCount} ${liveCount === 1 ? "transmissão está" : "transmissões estão"} ao vivo agora${updated ? ` · atualizado às ${updated}` : ""}.`
       : `Nenhum canal ao vivo no momento${updated ? ` · verificado às ${updated}` : ""}.`,
     liveCount > 0 ? "live" : "",
   );
