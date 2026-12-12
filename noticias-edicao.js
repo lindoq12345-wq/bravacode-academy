@@ -1,6 +1,213 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "copa-feminina-grupo-a-sorteio-brasil-2027",
+    "title": "Brasil abre a Copa Feminina de 2027 contra a Nova Zelândia no Maracanã",
+    "dek": "O sorteio de sexta (11) também colocou a Coreia do Norte e a vencedora de Áustria x El Salvador no Grupo A.",
+    "summary": "O Brasil estreia em 24 de junho, no Rio. Depois enfrenta a Coreia do Norte em 29 de junho, na Arena Itaquera, em São Paulo, e fecha a fase de grupos em 4 de julho, no Mané Garrincha, em Brasília.",
+    "importance": "O sorteio confirmou dois adversários e o caminho para o terceiro. A última vaga do grupo sai da repescagem; os dois primeiros de cada grupo avançam às oitavas.",
+    "category": "esportes",
+    "region": "brasil",
+    "breaking": false,
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "sources": [
+      {
+        "name": "Secretaria de Comunicação Social",
+        "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/copa-do-mundo-feminina-2027-brasil-estreia-contra-nova-zelandia-no-maracana",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Radar · a repescagem antes do sorteio",
+        "url": "https://bravacode-academy.vercel.app/noticia-d583fda658e580f2.html",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil to open the 2027 Women’s World Cup against New Zealand at the Maracanã",
+        "dek": "Friday’s draw also put North Korea and the Austria–El Salvador playoff winner in Group A.",
+        "summary": "Brazil opens on June 24 in Rio, faces North Korea on June 29 at Arena Itaquera in São Paulo and finishes the group stage on July 4 at Mané Garrincha in Brasília.",
+        "importance": "Two opponents are known; the final group spot will be decided in the playoffs. The top two teams advance to the round of 16."
+      },
+      "zh-CN": {
+        "title": "巴西将在马拉卡纳球场迎战新西兰，揭幕2027年女足世界杯",
+        "dek": "周五抽签还将朝鲜以及奥地利与萨尔瓦多的附加赛胜者分入A组。",
+        "summary": "巴西6月24日在里约首战，6月29日在圣保罗伊塔克拉竞技场迎战朝鲜，7月4日在巴西利亚马内加林查球场结束小组赛。",
+        "importance": "巴西的两名对手已经确定，最后一个席位将由附加赛决定。小组前两名晋级十六强。"
+      },
+      "ru": {
+        "title": "Бразилия откроет женский ЧМ-2027 матчем с Новой Зеландией на «Маракане»",
+        "dek": "В группу A также попали КНДР и победитель стыкового матча Австрия — Сальвадор.",
+        "summary": "Бразилия начнёт турнир 24 июня в Рио, сыграет с КНДР 29 июня на «Арене Итакера» в Сан-Паулу и завершит групповой этап 4 июля на стадионе «Мане Гарринча» в Бразилиа.",
+        "importance": "Два соперника уже известны. Последняя путёвка определится в стыковых матчах, а две лучшие команды группы выйдут в 1/8 финала."
+      }
+    }
+  },
+  {
+    "id": "ipca-goiania-novembro-dezembro-2026",
+    "title": "Goiânia tem a maior alta entre as áreas pesquisadas pelo IPCA em novembro",
+    "dek": "Preços subiram 0,97% na capital goiana, ante 0,36% na média brasileira.",
+    "summary": "No boletim divulgado na sexta (11), o IBGE destacou as altas locais do tomate, de 31,06%, e da energia elétrica residencial, de 6,68%. Em 12 meses, o IPCA de Goiânia acumulou 5,65%.",
+    "importance": "A média nacional não reflete o mesmo aumento em todas as cidades. O efeito no orçamento também varia conforme as compras de cada família.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "breaking": false,
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "sources": [
+      {
+        "name": "IBGE · boletim de novembro",
+        "url": "https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/IPCA/Fasciculo_Indicadores_IBGE/ipca-inpc_202611caderno.pdf#page=10",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia records the highest November price rise among IPCA survey areas",
+        "dek": "Prices rose 0.97% in Goiânia, compared with 0.36% nationwide.",
+        "summary": "In Friday’s report, statistics agency IBGE highlighted local increases of 31.06% for tomatoes and 6.68% for residential electricity. Goiânia’s 12-month IPCA was 5.65%.",
+        "importance": "The national average does not reflect the same rise in every city. Individual households may be affected differently depending on what they buy."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚11月物价涨幅居巴西IPCA调查地区之首",
+        "dek": "当地物价上涨0.97%，全国平均上涨0.36%。",
+        "summary": "巴西地理统计局周五公布，当地番茄价格上涨31.06%，居民用电价格上涨6.68%。戈亚尼亚过去12个月的IPCA累计上涨5.65%。",
+        "importance": "全国平均值不代表每座城市的涨幅。对家庭预算的实际影响也取决于各家的消费结构。"
+      },
+      "ru": {
+        "title": "Гояния показала самый высокий рост цен в ноябрьской выборке IPCA",
+        "dek": "Цены выросли на 0,97% против 0,36% в среднем по Бразилии.",
+        "summary": "В пятничном отчёте IBGE отмечены рост цен на помидоры на 31,06% и подорожание электричества для населения на 6,68%. За 12 месяцев местный IPCA вырос на 5,65%.",
+        "importance": "Общенациональный показатель не отражает динамику цен в каждом городе. Влияние на семейный бюджет зависит от структуры покупок."
+      }
+    }
+  },
+  {
+    "id": "pec-26-ajuste-fiscal-camara-segundo-turno-2026-12-11",
+    "title": "Câmara aprova PEC do ajuste fiscal em segundo turno",
+    "dek": "Foram 362 votos a favor, 121 contra e duas abstenções na sexta-feira (11).",
+    "summary": "Após a aprovação pelo Senado, a Câmara concluiu o segundo turno da PEC 26/2026. Entre os pontos do texto está um mecanismo para limitar o crescimento de despesas se houver aumento da dívida pública.",
+    "importance": "A votação encerra uma nova etapa na Câmara. Segundo a ficha oficial, a PEC aguarda promulgação; ainda não está em vigor.",
+    "category": "politica",
+    "region": "brasil",
+    "breaking": false,
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "sources": [
+      {
+        "name": "Congresso Nacional · tramitação da PEC 26/2026",
+        "url": "https://www.congressonacional.leg.br/materias/materias-bicamerais/-/ver/pec-26-2026",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Câmara · ficha oficial e situação",
+        "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2664325",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "Radar · aprovação no Senado",
+        "url": "https://bravacode-academy.vercel.app/noticia-8034d9eeb6735fc1.html",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil’s Chamber approves fiscal amendment in second round",
+        "dek": "On Friday, December 11, there were 362 votes in favor, 121 against and two abstentions.",
+        "summary": "Following Senate approval, the Chamber completed the second vote on PEC 26/2026. It includes a mechanism to curb spending growth if public debt rises.",
+        "importance": "This is a new step after Senate approval. The official record says the proposal awaits promulgation and is not yet in force."
+      },
+      "zh-CN": {
+        "title": "巴西众议院二轮通过财政调整修宪案",
+        "dek": "12月11日，提案获362票赞成、121票反对、2票弃权。",
+        "summary": "在参议院通过后，众议院完成了第26/2026号修宪提案的第二轮表决。文本包括在公共债务上升时限制支出增长的机制。",
+        "importance": "这是继参议院通过后的新进展。官方记录显示提案等待正式公布，尚未生效。"
+      },
+      "ru": {
+        "title": "Палата депутатов Бразилии одобрила бюджетную поправку во втором голосовании",
+        "dek": "11 декабря за проект подали 362 голоса, против — 121, двое воздержались.",
+        "summary": "После одобрения Сенатом проект PEC 26/2026 прошёл второе голосование в Палате депутатов. Он включает механизм ограничения роста расходов при увеличении государственного долга.",
+        "importance": "Это новый этап после решения Сената. По официальным данным, проект ожидает промульгации и ещё не вступил в силу."
+      }
+    }
+  },
+  {
+    "id": "inss-mutirao-pericias-12-13-dezembro-2026",
+    "title": "INSS faz mutirão de perícias neste fim de semana em 11 estados",
+    "dek": "Atendimentos de 12 e 13 de dezembro exigem agendamento pelo Meu INSS ou pelo 135.",
+    "summary": "A Perícia Médica Federal programou 7.522 atendimentos para pedidos por incapacidade e benefícios assistenciais no Norte, Nordeste, Sudeste e Sul. O total anunciado inclui horários já reservados.",
+    "importance": "Quem aguarda a perícia pode consultar a disponibilidade em sua cidade pelos canais oficiais. Só compareça à agência com data e horário confirmados.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "sources": [
+      {
+        "name": "Ministério da Previdência Social · vagas e agendamento",
+        "url": "https://www.gov.br/previdencia/pt-br/noticias/2026/dezembro/mutirao-de-atendimentos-da-pericia-medica-federal-oferece-mais-de-7-mil-vagas-neste-fim-de-semana-12-e-13",
+        "publishedAt": "2026-12-10"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "INSS runs weekend assessment drive in 11 Brazilian states",
+        "dek": "Appointments on December 12 and 13 must be booked through Meu INSS or by calling 135.",
+        "summary": "The federal medical assessment service scheduled 7,522 appointments for disability and social assistance benefit claims in Brazil’s North, Northeast, Southeast and South. The total includes appointments already booked.",
+        "importance": "Applicants can check local availability through official channels. Only go to the branch once your date and time are confirmed."
+      },
+      "zh-CN": {
+        "title": "巴西社保机构周末在11个州集中开展医学评估",
+        "dek": "12月12日和13日的服务需通过Meu INSS或拨打135预约。",
+        "summary": "巴西联邦医学评估部门在北部、东北部、东南部和南部安排了7522个时段，用于失能及社会救助福利申请。公布的总数包含已预约时段。",
+        "importance": "等待评估的申请人可通过官方渠道查询当地是否有空位。请在确认预约日期和时间后前往网点。"
+      },
+      "ru": {
+        "title": "INSS проводит кампанию по медосвидетельствованию в 11 штатах Бразилии",
+        "dek": "На приём 12 и 13 декабря нужно записаться через Meu INSS или по номеру 135.",
+        "summary": "Федеральная служба медицинской экспертизы запланировала 7 522 приёма по заявлениям на пособия по нетрудоспособности и социальную помощь на севере, северо-востоке, юго-востоке и юге Бразилии. В это число входят уже забронированные места.",
+        "importance": "Наличие мест можно проверить через официальные каналы. В отделение следует приходить только после подтверждения даты и времени."
+      }
+    }
+  },
+  {
+    "id": "google-alerta-golpes-clonagem-voz-qr-dezembro-2026",
+    "title": "Google alerta para golpes de fim de ano com voz clonada e QR falso",
+    "dek": "Boletim de dezembro aponta mensagens que imitam empresas, falsos canais de suporte e ligações urgentes.",
+    "summary": "O alerta publicado em 11 de dezembro descreve tentativas de se passar por marcas ou pessoas conhecidas. QR codes inesperados podem levar a páginas que pedem dados do cartão ou códigos de confirmação.",
+    "importance": "Em caso de pressão para pagar ou compartilhar um código, interrompa o contato e confirme por um canal oficial que você já conhece.",
+    "category": "tech",
+    "region": "mundo",
+    "desk": "tecnologia",
+    "breaking": false,
+    "publishedAt": "2026-12-12T10:00:00Z",
+    "sources": [
+      {
+        "name": "Google · boletim global sobre fraudes",
+        "url": "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Google warns of holiday scams using voice clones and fake QR codes",
+        "dek": "The December advisory covers fake business messages, phony support channels and urgent calls.",
+        "summary": "The December 11 advisory describes impersonation of businesses or familiar people. Unexpected QR codes can lead to pages asking for card details or verification codes.",
+        "importance": "If pressured to pay or share a code, stop the conversation and verify through an official channel you already know."
+      },
+      "zh-CN": {
+        "title": "谷歌提醒警惕使用克隆语音和虚假二维码的年底诈骗",
+        "dek": "12月报告涉及冒充企业的信息、假客服和要求紧急处理的来电。",
+        "summary": "谷歌12月11日发布提醒，介绍了冒充品牌或熟人的诈骗方式。不明二维码可能指向索取银行卡资料或验证码的网页。",
+        "importance": "如果对方催促付款或索要验证码，请停止沟通，并通过已知的官方渠道核实。"
+      },
+      "ru": {
+        "title": "Google предупредила о праздничных аферах с клонированным голосом и поддельными QR-кодами",
+        "dek": "Декабрьский обзор описывает сообщения от имени компаний, ложную поддержку и срочные звонки.",
+        "summary": "В обзоре от 11 декабря описаны попытки выдать себя за компании или знакомых людей. Неожиданный QR-код может вести на страницу, запрашивающую данные карты или код подтверждения.",
+        "importance": "Если собеседник требует срочной оплаты или передачи кода, прекратите разговор и свяжитесь с организацией через известный официальный канал."
+      }
+    }
+  },
+  {
     "id": "openai-gpt-6-3-astra-analisa-audio-video-dezembro-2026",
     "title": "OpenAI lança GPT-6.3 Astra com análise de áudio e vídeo",
     "dek": "Modelo começou a chegar ao ChatGPT Work, ao Codex e à API. O acesso aos novos recursos depende do plano e da conta.",
