@@ -556,7 +556,7 @@ assert classificar("30") == "prioritário"
 assert classificar("5") == "regular"
 assert classificar("x") == "inválido"
 print("Preparação aprovada: 3 casos.")`,"",["Preparação aprovada: 3 casos."],"Acrescente o caso-limite de 24 horas.",["Converta texto antes de comparar valores.","Retorne cedo para entradas inválidas."]],
-["python-40","exam","Exame final: sistema de triagem Lindoq no Radar","Exame integrador","Implemente e valide uma triagem que classifica chamados e apresenta indicadores.","O exame integra funções, strings, listas, dicionários, condicionais, laços, validação e testes.",`def classificar(mensagem):
+["python-40","exam","Exame final: sistema de triagem Radar em Foco","Exame integrador","Implemente e valide uma triagem que classifica chamados e apresenta indicadores.","O exame integra funções, strings, listas, dicionários, condicionais, laços, validação e testes.",`def classificar(mensagem):
     texto = mensagem.lower()
     if "pagamento" in texto:
         return "Financeiro"

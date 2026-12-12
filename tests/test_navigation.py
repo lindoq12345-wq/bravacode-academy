@@ -1676,7 +1676,7 @@ class NavigationTest(unittest.TestCase):
         second = {"name": "Instituto de pesquisa", "url": "https://example.net/verificacao", "publishedAt": "2026-12-03"}
         sample = {
             "checkedAt": "2026-12-03T12:00:00Z",
-            "sources": [{"name": "Redação Lindoq no Radar", "ok": True}],
+            "sources": [{"name": "Redação Radar em Foco", "ok": True}],
             "items": [{"id": "123456789012abcd", "title": "Novo recurso de IA", "summary": "Foi divulgado um projeto.",
                        "importance": "O recurso ajuda a discutir os próximos passos.", "region": "mundo",
                        "sources": [primary, second], "source": primary["name"], "category": "ia",
@@ -1686,7 +1686,7 @@ class NavigationTest(unittest.TestCase):
         page.route("**/api/noticias", lambda route: route.fulfill(json=sample))
         page.goto(self.url)
         page.get_by_role("link", name="Ver todas as notícias").click()
-        expect(page.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Radar em Foco")
         page.locator("#revista-filtro").select_option("economia")
         expect(page.locator("#revista-status")).to_contain_text("Nenhuma notícia")
         page.locator("#revista-filtro").select_option("ia")
@@ -1703,7 +1703,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name=primary["name"], exact=True)).to_have_attribute("href", primary["url"])
         expect(page.get_by_role("link", name=second["name"])).to_have_attribute("href", second["url"])
         page.go_back()
-        expect(page.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
+        expect(page.get_by_role("heading", level=1)).to_have_text("Radar em Foco")
         page.locator("#nav-toggle").click()
         expect(page.get_by_role("link", name="Vagas", exact=True)).to_be_visible()
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"))
@@ -1758,7 +1758,7 @@ class NavigationTest(unittest.TestCase):
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
                     hero = page.locator(".revista-hero")
                     radar = hero.locator(":scope > .revista-hero-radar")
-                    expect(hero.get_by_role("heading", level=1)).to_have_text("Lindoq no Radar")
+                    expect(hero.get_by_role("heading", level=1)).to_have_text("Radar em Foco")
                     expect(radar).to_be_visible()
                     expect(radar).to_have_attribute("aria-hidden", "true")
                     expect(hero.locator(".radar-dial")).to_have_count(1)
@@ -1774,7 +1774,7 @@ class NavigationTest(unittest.TestCase):
         self.addCleanup(context.close)
         page = context.new_page()
         fake = {"checkedAt": "2026-12-03T12:00:00Z",
-                "sources": [{"name": "Redação Lindoq no Radar", "ok": True}],
+                "sources": [{"name": "Redação Radar em Foco", "ok": True}],
                 "items": [
                     {"id": "123456789012abcd", "title": "Novo recurso de IA",
                      "source": "Fonte de teste", "category": "ia", "lang": "pt-BR",
@@ -2211,7 +2211,7 @@ class NavigationTest(unittest.TestCase):
             expect(page).to_have_url(self.url + "#apoio")
             expect(page.get_by_role("heading", name="Apoie via Pix")).to_be_visible()
         expect(page.get_by_text(fixture["recipient"], exact=False).first).to_be_visible()
-        expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário ao Lindoq no Radar")).to_be_visible()
+        expect(page.get_by_role("img", name="QR Code Pix para apoio voluntário ao Radar em Foco")).to_be_visible()
         page.get_by_role("button", name="Copiar código Pix").click()
         expect(page.locator("#pix-payload-status")).to_contain_text("Código copiado")
         self.assertEqual(page.evaluate("navigator.clipboard.readText()"), fixture["pixPayload"])

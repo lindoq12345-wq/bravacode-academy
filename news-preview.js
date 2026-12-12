@@ -26,12 +26,12 @@ export function renderArticlePage(template, article, { view = article, locale = 
   const image = coverUrl(article);
   const url = articleShareUrl(article.id);
   const readerPath = new URL(url).pathname;
-  const metadata = `<title>${heading} · Lindoq no Radar</title>
+  const metadata = `<title>${heading} · Radar em Foco</title>
     <meta name="description" content="${escape(shortSummary(view))}">
     <link rel="canonical" href="${url}">
     <meta property="og:type" content="article">
     <meta property="og:locale" content="pt_BR">
-    <meta property="og:site_name" content="Lindoq no Radar">
+    <meta property="og:site_name" content="Radar em Foco">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">
     <meta property="og:url" content="${url}">

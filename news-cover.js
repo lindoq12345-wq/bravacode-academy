@@ -13,7 +13,7 @@ export async function renderCover(article) {
     padding: '48px 68px', overflow: 'hidden', borderLeft: '12px solid #59dbc5',
   },
   ring(260), ring(410), ring(560),
-  box({ alignItems: 'center', fontSize: 29, color: '#78e6cf' }, 'LINDOQ NO RADAR'),
+  box({ alignItems: 'center', fontSize: 29, color: '#78e6cf' }, 'RADAR EM FOCO'),
   box({ flexGrow: 1, flexDirection: 'column', justifyContent: 'center', width: '100%' },
     box({ fontSize: article.title.length > 100 ? 49 : 57, lineHeight: 1.08, letterSpacing: '-1px', lineClamp: 3 }, article.title),
     box({ marginTop: 22, fontSize: 31, color: '#c5d8e9', lineHeight: 1.23, lineClamp: 3 }, shortSummary(article))),
