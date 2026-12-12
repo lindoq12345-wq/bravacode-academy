@@ -1,5 +1,23 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+  {
+    "id": "palmeiras-x-mamelodi-sundowns-semifinal-ao-vivo-2026-12-12",
+    "title": "Palmeiras x Mamelodi Sundowns: semifinal da Copa Intercontinental ao vivo",
+    "dek": "Jogo único em Doha vale a Copa Challenger e uma vaga na final contra o PSG.",
+    "summary": "Palmeiras enfrenta o Mamelodi Sundowns neste sábado (12/12), às 14h (horário de Brasília), no Estádio Jassim Bin Hamad, em Doha, no Catar, pela semifinal da Copa Intercontinental da FIFA 2026. A partida vale o troféu da Copa Challenger e uma vaga na final contra o PSG, marcada para quarta-feira (16/12), às 13h. Transmissão: TV Globo, SporTV, Globoplay, ge tv e CazéTV.",
+    "importance": "Quem vencer levanta a Copa Challenger e garante vaga na final contra o PSG, na quarta-feira (16/12). É o jogo que decide o representante não europeu na decisão da Copa Intercontinental.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-12T17:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "SóPaCultural · Palmeiras x Sundowns: onde assistir",
+        "url": "https://sopacultural.com/palmeiras-x-sundowns-onde-assistir/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
 {
     "id": "atletico-go-joao-paulo-sanches-executivo-2027-2026-12-12",
     "title": "Atlético-GO acerta o retorno de João Paulo Sanches como executivo de futebol para 2027",
