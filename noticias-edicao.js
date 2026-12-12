@@ -1,6 +1,51 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "thomas-friedman-momento-genesis-limites-da-ia-2026",
+    "title": "Thomas Friedman e o “momento Gênesis”: quem põe limites na IA?",
+    "dek": "Colunista imagina a convergência entre IA, computação quântica e fusão. É uma reflexão, não uma previsão científica.",
+    "summary": "Em um vídeo de opinião publicado em outubro pelo The New York Times, Thomas Friedman imagina como os avanços em inteligência artificial, computação quântica e energia de fusão poderiam transformar o que somos capazes de criar. Ele chama esse cenário de “momento Gênesis”. Para falar dos riscos, recorre à imagem bíblica de abrir o Mar Vermelho sem ter recebido os Dez Mandamentos: o poder de agir não vem acompanhado de regras para usá-lo.",
+    "importance": "A questão que Friedman levanta é quem vai definir e fiscalizar essas regras. Seu cenário não prova que a IA seja uma espécie biológica, nem que exista energia ilimitada à vista. O roteiro do Departamento de Energia dos EUA ainda identifica etapas de pesquisa, engenharia e demonstração no caminho para a fusão comercial.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "eua",
+    "breaking": false,
+    "featuredUntil": "2026-12-13T10:00:00Z",
+    "publishedAt": "2026-12-12T21:31:41Z",
+    "sources": [
+      {
+        "name": "New York Times Opinion · Vídeo de Thomas Friedman",
+        "url": "https://www.youtube.com/watch?v=MJDM8L8wTBk",
+        "publishedAt": "2026-10-25"
+      },
+      {
+        "name": "Departamento de Energia dos EUA · Roteiro de fusão",
+        "url": "https://www.energy.gov/articles/energy-department-releases-finalized-fusion-science-and-technology-roadmap-accelerate",
+        "publishedAt": "2026-06-09"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Thomas Friedman’s ‘Genesis moment’: Who sets the rules for AI?",
+        "dek": "The columnist imagines AI, quantum computing and fusion advancing together. His argument is not a scientific forecast.",
+        "summary": "In an October New York Times Opinion video, Thomas Friedman imagines how advances in artificial intelligence, quantum computing and fusion energy could change what we are able to create. He calls this a ‘Genesis moment’. To explain the risk, he uses a biblical metaphor: parting the Red Sea without receiving the Ten Commandments. The power to act does not come with rules for using it.",
+        "importance": "Friedman asks who will set and enforce those rules. His scenario does not make AI a biological species or put unlimited energy within reach. The U.S. Department of Energy’s roadmap still identifies research, engineering and demonstration milestones on the path toward commercial fusion."
+      },
+      "zh-CN": {
+        "title": "托马斯·弗里德曼谈“创世时刻”：谁来为人工智能制定规则？",
+        "dek": "这位专栏作家设想人工智能、量子计算与核聚变共同发展。这是观点，并非科学预测。",
+        "summary": "在《纽约时报》10月发布的一段评论视频中，托马斯·弗里德曼设想，人工智能、量子计算与核聚变能源的进展可能改变人类能够创造的事物。他称这一情景为“创世时刻”，并借用一个圣经典故来说明风险：人类有能力分开红海，却还没收到十诫。拥有能力不等于已有使用规则。",
+        "importance": "弗里德曼提出的问题是：谁来制定并监督这些规则？他的设想不意味着人工智能是生物物种，也不意味着无限能源近在眼前。美国能源部的路线图显示，核聚变走向商业化仍需经历研究、工程和示范阶段。"
+      },
+      "ru": {
+        "title": "«Момент сотворения» Томаса Фридмана: кто установит правила для ИИ?",
+        "dek": "Колумнист размышляет о совместном развитии ИИ, квантовых вычислений и термоядерного синтеза. Это мнение, а не научный прогноз.",
+        "summary": "В октябрьском видеокомментарии The New York Times Томас Фридман рассуждает о том, как прогресс в области искусственного интеллекта, квантовых вычислений и термоядерного синтеза может изменить возможности человека. Он называет это «моментом сотворения». Объясняя риск, Фридман использует библейский образ: люди уже могут разделить воды Красного моря, но ещё не получили десять заповедей. Возможность действовать сама по себе не даёт правил.",
+        "importance": "Фридман спрашивает, кто будет устанавливать эти правила и следить за их соблюдением. Его сценарий не делает ИИ биологическим видом и не доказывает, что неограниченная энергия уже близка. Дорожная карта Минэнерго США предусматривает исследования, инженерные разработки и демонстрационные этапы на пути к коммерческому термоядерному синтезу."
+      }
+    }
+  },
+  {
     "id": "palmeiras-x-mamelodi-sundowns-semifinal-ao-vivo-2026-12-12",
     "title": "Mamelodi vence Palmeiras nos pênaltis e enfrenta o PSG na final",
     "dek": "Após 0 a 0 em 120 minutos, o time sul-africano venceu por 5 a 4 nos pênaltis e conquistou a Copa Challenger.",
