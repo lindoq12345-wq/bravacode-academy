@@ -78,7 +78,7 @@ const rows = {
   politica: ['Política', 'Politics', '政治', 'Политика'],
   economia: ['Economia', 'Economy', '经济', 'Экономика'],
   esportes: ['Esportes', 'Sports', '体育', 'Спорт'],
-  tech: ['Tecnologia', 'Technology', '科技', 'Технологии'],
+  tech: ['Radar Code', 'Radar Code', 'Radar Code', 'Radar Code'],
   ia: ['Inteligência artificial', 'Artificial intelligence', '人工智能', 'Искусственный интеллект'],
   shareOptions: ['Opções para compartilhar', 'Sharing options', '分享选项', 'Варианты отправки'],
   shareApps: ['Mais apps', 'More apps', '更多应用', 'Другие приложения'],
