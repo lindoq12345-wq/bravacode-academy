@@ -1622,7 +1622,12 @@ class NavigationTest(unittest.TestCase):
 
 
     def test_career_course_persists_progress(self):
-        self.page.get_by_role("link", name="Inglês para entrevistas").click()
+        # A capa e os cartões acima do curso mudam de altura enquanto as notícias carregam.
+        expect(self.page.locator("#portal-content")).to_have_attribute("aria-busy", "false")
+        career_link = self.page.get_by_role("link", name="Inglês para entrevistas")
+        career_link.scroll_into_view_if_needed()
+        career_link.click()
+        expect(self.page).to_have_url(self.url + "ingles-entrevistas.html")
         expect(self.page.get_by_role("heading", level=1)).to_have_text(
             "Inglês para entrevistas de tecnologia nos EUA"
         )
