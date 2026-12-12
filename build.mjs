@@ -10,19 +10,19 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 const output = path.join(root, "dist");
 const publicFiles = [
   // Pages and site discovery
-  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html",
+  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html", "atendeai-teste-real.svg",
   "vagas-tech.html", "verificar.html", "certificacao-ia.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Public course guides and practice fixtures
   "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
   // Visual assets
   "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
   "portal-art.svg", "portal-art-light.svg", "bravacode-social.png", "capa-radar-bravacode.jpg",
-  "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "bravatv-esportes.js", "bravatv-esportes.json", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-brava-media.js", "noticias.css", "portal-front.css",
+  "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "bravatv-esportes.js", "bravatv-esportes.json", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-redesign.css", "home-brava-media.js", "noticias.css", "portal-front.css",
   "python-lab.css", "radio-radar.css", "radar-banner.css", "radar-esporte.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
   // Browser modules, workers and public config defaults
   "account-manager.js", "account.js", "ai-architecture.js", "ai-workshops.js", "apoio-pix.js", "app.js",
   "assistant-faq.js", "brava-motion.js", "certificado-assinado.js", "certificates.js", "config.js", "courses.js", "cursos-abertos.js", "data.js",
-  "home-animado.js", "radio-radar.js", "radio-radar-core.js", "radar-idiomas.js", "radar-traducoes.js", "radar-acervo.js", "radar-translation-schema.js", "radar-acervo-editorial.js", "radar-acervo-revisao.js", "radar-acervo-revisoes.js", "news-community.js", "news-geography.js", "news-links.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-esporte-tema.js", "radar-escudos.js", "radar-champions.js", "radar-champions-dados.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
+  "home-animado.js", "home-redesign.js", "radio-radar.js", "radio-radar-core.js", "radar-idiomas.js", "radar-traducoes.js", "radar-acervo.js", "radar-translation-schema.js", "radar-acervo-editorial.js", "radar-acervo-revisao.js", "radar-acervo-revisoes.js", "news-community.js", "news-geography.js", "news-links.js", "i18n.js", "ingles-entrevistas.js", "logic.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-esporte-tema.js", "radar-escudos.js", "radar-champions.js", "radar-champions-dados.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
   "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",
