@@ -2,19 +2,24 @@
 export const editorialItems = [
   {
     "id": "palmeiras-x-mamelodi-sundowns-semifinal-ao-vivo-2026-12-12",
-    "title": "Palmeiras x Mamelodi Sundowns: semifinal da Copa Intercontinental ao vivo",
-    "dek": "Jogo único em Doha vale a Copa Challenger e uma vaga na final contra o PSG.",
-    "summary": "Palmeiras enfrenta o Mamelodi Sundowns neste sábado (12/12), às 14h (horário de Brasília), no Estádio Jassim Bin Hamad, em Doha, no Catar, pela semifinal da Copa Intercontinental da FIFA 2026. A partida vale o troféu da Copa Challenger e uma vaga na final contra o PSG, marcada para quarta-feira (16/12), às 13h. Transmissão: TV Globo, SporTV, Globoplay, ge tv e CazéTV.",
-    "importance": "Quem vencer levanta a Copa Challenger e garante vaga na final contra o PSG, na quarta-feira (16/12). É o jogo que decide o representante não europeu na decisão da Copa Intercontinental.",
+    "title": "Mamelodi vence Palmeiras nos pênaltis e enfrenta o PSG na final",
+    "dek": "Após 0 a 0 em 120 minutos, o time sul-africano venceu por 5 a 4 nos pênaltis e conquistou a Copa Challenger.",
+    "summary": "O Mamelodi Sundowns eliminou o Palmeiras neste sábado (12/12) no Estádio Jassim Bin Hamad, em Doha. As equipes empataram por 0 a 0 no tempo regulamentar e na prorrogação. O time sul-africano venceu a disputa por pênaltis por 5 a 4 e ficou com a Copa Challenger da FIFA.",
+    "importance": "O Mamelodi enfrenta o Paris Saint-Germain na final da Copa Intercontinental da FIFA na quarta-feira (16/12), às 13h de Brasília, no Estádio Ahmad Bin Ali, no Catar.",
     "category": "esportes",
     "region": "mundo",
     "publishedAt": "2026-12-12T17:00:00Z",
     "breaking": false,
     "sources": [
       {
-        "name": "SóPaCultural · Palmeiras x Sundowns: onde assistir",
-        "url": "https://sopacultural.com/palmeiras-x-sundowns-onde-assistir/",
+        "name": "CBF · Resultado de Palmeiras × Mamelodi",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/noticias/a/palmeiras",
         "publishedAt": "2026-12-12"
+      },
+      {
+        "name": "FIFA · Tabela da Copa Intercontinental",
+        "url": "https://inside.fifa.com/tournament-organisation/news/match-schedule-announced-ntercontinental-cup-qatar-2026",
+        "publishedAt": "2026-11-21"
       }
     ]
   },
