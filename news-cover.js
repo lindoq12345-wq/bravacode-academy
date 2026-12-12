@@ -2,7 +2,7 @@ import { ImageResponse } from '@vercel/og';
 import { createElement as h } from 'react';
 import { shortSummary } from './news-links.js';
 
-const sections = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Tecnologia', ia: 'Inteligência artificial', filosofia: 'Filosofia' };
+const sections = { politica: 'Política', economia: 'Economia', esportes: 'Esportes', tech: 'Radar Code', ia: 'Inteligência artificial', filosofia: 'Filosofia' };
 const date = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' });
 
 export async function renderCover(article) {
