@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Identidade do portal: Radar em Foco na capa, menus, artigos e PWA; rotas e nomes de rádio/TV preservados.
+
 - Capa: uma manchete por cartão editorial, com atalho de seção preservado e vaga removida do destaque ao expirar.
 
 - Radar: reportagem Grandes Pensadores em Filosofia, com fontes e traduções; reflexão sobre gratidão preservada no acervo.

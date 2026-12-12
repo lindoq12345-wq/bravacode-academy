@@ -15,7 +15,7 @@ const readDone = (id) => { try { const v = JSON.parse(localStorage.getItem(doneK
 const saveDone = (id, list) => { try { localStorage.setItem(doneKey(id), JSON.stringify(list)); } catch {} };
 
 function certificateArticle(course, name) {
-  return `<article class="certificate-print" lang="pt-BR"><p class="certificate-brand">&lt;/&gt; Lindoq no Radar</p><p class="eyebrow">Certificado de conclusão</p><h1>O Lindoq no Radar declara que</h1><p class="certificate-recipient">${esc(name)}</p><p>concluiu com êxito o curso:</p><h2>${esc(course.title)}</h2><p class="certificate-hours">Carga horária: ${course.hours} horas</p><p class="certificate-congrats">Parabéns pela conquista!</p><p class="certificate-date">Emitido em ${todayLong()}</p><div class="certificate-seal" aria-hidden="true"><span>★</span><small>LINDOQ</small></div><p class="certificate-signature">Lindoq no Radar · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">Documento próprio do Lindoq no Radar, gerado neste dispositivo. Curso livre; não equivale a diploma reconhecido pelo MEC.</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">Imprimir ou salvar em PDF</button></div></article>`;
+  return `<article class="certificate-print" lang="pt-BR"><p class="certificate-brand">&lt;/&gt; Radar em Foco</p><p class="eyebrow">Certificado de conclusão</p><h1>O Radar em Foco declara que</h1><p class="certificate-recipient">${esc(name)}</p><p>concluiu com êxito o curso:</p><h2>${esc(course.title)}</h2><p class="certificate-hours">Carga horária: ${course.hours} horas</p><p class="certificate-congrats">Parabéns pela conquista!</p><p class="certificate-date">Emitido em ${todayLong()}</p><div class="certificate-seal" aria-hidden="true"><span>★</span><small>LINDOQ</small></div><p class="certificate-signature">Radar em Foco · Certificado de conclusão de curso livre</p><p class="certificate-disclaimer">Documento próprio do Radar em Foco, gerado neste dispositivo. Curso livre; não equivale a diploma reconhecido pelo MEC.</p><div class="certificate-actions no-print"><button id="print-certificate" class="button" type="button">Imprimir ou salvar em PDF</button></div></article>`;
 }
 function certificateSection(course) {
   return `<section class="study-panel certificate-panel" aria-labelledby="certificado-titulo"><h2 id="certificado-titulo">🎉 Parabéns pela conquista!</h2><p>Você concluiu todas as aulas do curso <strong>${esc(course.title)}</strong> (${course.hours} horas). Digite seu nome completo para gerar o certificado com selo de ouro, data de conclusão e carga horária.</p><label for="certificate-name">Nome no certificado</label><input id="certificate-name" type="text" maxlength="120" autocomplete="name" placeholder="Digite o nome completo"><p id="certificate-status" role="status" aria-live="polite"></p><button type="button" id="generate-certificate" class="button">Gerar meu certificado</button><div id="certificate-result"></div></section>`;
@@ -34,7 +34,7 @@ function bindCertificate(course) {
   });
 }
 function courseHeading(item) {
-  document.title = item.title + ' · Lindoq no Radar';
+  document.title = item.title + ' · Radar em Foco';
   document.querySelector('meta[name="description"]')?.setAttribute('content', item.description);
   return `<p class="eyebrow">${item.provider}</p><h1>${item.title}</h1><p>${item.format}</p>`;
 }

@@ -103,7 +103,7 @@ export function normalizePixPayload(payload, key) {
 export function renderPixQRCode(pix) {
   const src = pix?.qrImage === true ? (pix.qrImageSrc === './pix-qr.png' ? pix.qrImageSrc : normalizePixQrSrc(pix.qrImageSrc)) : null;
   if (!src) return '';
-  return `<figure class="pix-qr"><img src="${src}" width="220" height="220" decoding="async" alt="QR Code Pix para apoio voluntário ao Lindoq no Radar"><figcaption>Escaneie com o aplicativo do seu banco. Confira se o recebedor e o valor são os esperados antes de confirmar. ${pix.pixPayload ? 'Se estiver neste mesmo celular, use o Pix Copia e Cola.' : 'Se estiver neste mesmo celular, use a chave Pix.'}</figcaption></figure>`;
+  return `<figure class="pix-qr"><img src="${src}" width="220" height="220" decoding="async" alt="QR Code Pix para apoio voluntário ao Radar em Foco"><figcaption>Escaneie com o aplicativo do seu banco. Confira se o recebedor e o valor são os esperados antes de confirmar. ${pix.pixPayload ? 'Se estiver neste mesmo celular, use o Pix Copia e Cola.' : 'Se estiver neste mesmo celular, use a chave Pix.'}</figcaption></figure>`;
 }
 
 export function bindPixQRCode(root) {

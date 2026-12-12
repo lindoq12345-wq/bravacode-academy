@@ -2,6 +2,8 @@
 
 ## Prioridade editorial
 
+- [x] Atualizar a identidade editorial do portal para Radar em Foco sem mudar endereços.
+
 - [x] Exibir manchetes nas cinco editorias da capa sem duplicar itens nem perder seus atalhos.
 
 - [x] Classificar filosofia no Radar e publicar reportagem autoral de Grandes Pensadores como destaque editorial.
