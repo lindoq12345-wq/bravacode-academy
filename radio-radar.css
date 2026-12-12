@@ -87,3 +87,53 @@
 .radio-mini-status:not(:empty) { padding: .26rem .45rem; font-size: .75rem; background: rgb(8 14 27 / .8); color: #e0eaff; border-radius: .6rem; overflow-wrap: anywhere; }
 .radio-radar:has(.radio-mini-status:not(:empty)) .radio-options { bottom: calc(100% + 2.75rem); }
 body:has(.radio-radar) { padding-bottom: max(3.4rem, calc(3rem + env(safe-area-inset-bottom))); }
+
+/* Mantém a barra e os painéis dentro da área visível após mover. */
+@media (pointer: fine) {
+  #radio-brava .radio-mini { user-select: none; cursor: grab; }
+  #radio-brava[data-dock-dragging] .radio-mini,
+  #radio-brava[data-dock-dragging] .radio-mini button { cursor: grabbing; }
+}
+#radio-brava[data-dock-moved] {
+  left: var(--dock-left); top: var(--dock-top); right: auto; bottom: auto;
+}
+#radio-brava[data-dock-moved] :is(.radio-options, #brava-volume-panel, .brava-tv-flutuante:not(:fullscreen)) {
+  position: fixed;
+  width: var(--dock-panel-width);
+  left: clamp(8px, var(--dock-left), calc(100vw - var(--dock-panel-width) - 8px));
+  right: auto;
+  max-height: min(60dvh, var(--dock-room));
+  overflow: auto;
+}
+#radio-brava[data-dock-moved] .radio-options { --dock-panel-width: min(calc(100vw - 16px), 19rem); }
+#radio-brava[data-dock-moved] #brava-volume-panel { --dock-panel-width: min(calc(100vw - 16px), 13rem); }
+#radio-brava[data-dock-moved] .brava-tv-flutuante:not(:fullscreen) { --dock-panel-width: min(calc(100vw - 16px), 25rem); }
+#radio-brava[data-dock-moved] .brava-tv-flutuante[data-mini]:not(:fullscreen) { --dock-panel-width: min(calc(100vw - 16px), 16rem); }
+#radio-brava[data-dock-moved][data-dock-opens="above"] :is(.radio-options, #brava-volume-panel, .brava-tv-flutuante:not(:fullscreen)) {
+  top: auto; bottom: calc(100dvh - var(--dock-top) + .45rem);
+}
+#radio-brava[data-dock-moved][data-dock-opens="below"] :is(.radio-options, #brava-volume-panel, .brava-tv-flutuante:not(:fullscreen)) {
+  top: calc(var(--dock-top) + var(--dock-height) + .45rem); bottom: auto;
+}
+#radio-brava[data-dock-moved][data-dock-opens="below"] .radio-mini-status {
+  top: calc(100% + .3rem); bottom: auto;
+}
+
+#radio-brava .radio-mini .brava-dock-grip { display: none; }
+@media (pointer: coarse) {
+  #radio-brava .radio-mini .brava-dock-grip {
+    position: absolute; inset-block-end: calc(100% + 2px); inset-inline-start: .35rem;
+    display: grid; width: 48px; height: 44px; min-height: 44px;
+    background: transparent; color: #fff; border: 0; touch-action: none;
+    cursor: grab; z-index: 2;
+  }
+  #radio-brava .radio-mini .brava-dock-grip::after {
+    content: ""; width: 25px; height: 7px; border-radius: 6px;
+    background: #fff; box-shadow: 0 0 0 4px #151e30, 0 2px 9px 4px #09112655;
+    align-self: end; margin-bottom: 9px;
+  }
+  #radio-brava[data-dock-dragging] .radio-mini .brava-dock-grip { cursor: grabbing; }
+}
+@media (pointer: coarse) {
+  #radio-brava .radio-mini button:not(.brava-dock-grip) { touch-action: manipulation; }
+}
