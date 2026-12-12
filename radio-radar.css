@@ -119,20 +119,20 @@ body:has(.radio-radar) { padding-bottom: max(3.4rem, calc(3rem + env(safe-area-i
   top: calc(100% + .3rem); bottom: auto;
 }
 
-#radio-brava .radio-mini .brava-dock-grip { display: none; }
+#radio-brava > .brava-dock-grip { display: none; }
 @media (pointer: coarse) {
-  #radio-brava .radio-mini .brava-dock-grip {
+  #radio-brava > .brava-dock-grip {
     position: absolute; inset-block-end: calc(100% + 2px); inset-inline-start: .35rem;
     display: grid; width: 48px; height: 44px; min-height: 44px;
     background: transparent; color: #fff; border: 0; touch-action: none;
     cursor: grab; z-index: 2;
   }
-  #radio-brava .radio-mini .brava-dock-grip::after {
+  #radio-brava > .brava-dock-grip::after {
     content: ""; width: 25px; height: 7px; border-radius: 6px;
     background: #fff; box-shadow: 0 0 0 4px #151e30, 0 2px 9px 4px #09112655;
     align-self: end; margin-bottom: 9px;
   }
-  #radio-brava[data-dock-dragging] .radio-mini .brava-dock-grip { cursor: grabbing; }
+  #radio-brava[data-dock-dragging] > .brava-dock-grip { cursor: grabbing; }
 }
 @media (pointer: coarse) {
   #radio-brava .radio-mini button:not(.brava-dock-grip) { touch-action: manipulation; }

@@ -8,7 +8,7 @@ function bindDockDrag(root) {
   grip.className = "brava-dock-grip";
   grip.setAttribute("aria-label", "Mover barra de rádio e TV");
   grip.title = "Segure para mover a barra";
-  mini.prepend(grip);
+  mini.before(grip);
   grip.addEventListener("touchstart", event => event.preventDefault(), { passive: false });
   const key = "bravacode-media-dock-position";
   const gap = 8;
@@ -43,7 +43,8 @@ function bindDockDrag(root) {
     const p = JSON.parse(localStorage.getItem(key) || "null");
     if (Number.isFinite(p?.x) && Number.isFinite(p?.y)) place(p.x, p.y);
   } catch { /* use the default corner */ }
-  mini.addEventListener("pointerdown", event => {
+  root.addEventListener("pointerdown", event => {
+    if (!mini.contains(event.target) && !grip.contains(event.target)) return;
     if (event.button !== 0 || start) return;
     clearTimeout(clickTimer); skipClick = false;
     const touch = event.pointerType === "touch" && grip.contains(event.target);
@@ -89,7 +90,8 @@ function bindDockDrag(root) {
     event.stopImmediatePropagation();
     skipClick = false;
   }, { capture: true });
-  mini.addEventListener("keydown", event => {
+  root.addEventListener("keydown", event => {
+    if (!mini.contains(event.target) && !grip.contains(event.target)) return;
     if (!event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === "Home") { event.preventDefault(); reset(); return; }
     const dx = event.key === "ArrowLeft" ? -24 : event.key === "ArrowRight" ? 24 : 0;
