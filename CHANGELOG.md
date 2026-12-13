@@ -8,6 +8,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 - Correção do deploy React (Radar fiel ao vanilla): página do Radar reescrita em React com os mesmos filtros por URL/região/mundo, seletor de idioma, leitor de matéria na página, arquivo, comunidade e URLs legadas do `noticias.js`; página de Esporte restaurada com filtros de edição/região; navegação e tema religados na página do Radar (o botão de menu ficava escondido); tema sem duplo `bindTheme` (o clique não alternava); home sem hub/Pix duplicados do portal; Vagas com aviso de fonte indisponível, status e erro iguais ao vanilla; reveal da capa só com opacidade (o deslize movia o link sob o clique); localização usa a regra completa do vanilla, incluindo as traduções curadas do acervo. Suíte de navegação 63/64 verde local (1 pulo pré-existente) e 117/117 testes Node.
 
+- Correção do deploy Vercel (causa raiz do 404): o `esbuild` estava em `devDependencies` e a Vercel compila com `NODE_ENV=production`, então o `npm ci` não o instalava e o `npm run build` falhava com `ERR_MODULE_NOT_FOUND` — por isso os deploys da #140, da #141 e da #143 falharam e o site ficou na versão anterior. O `esbuild` agora é dependência de produção (`dependencies`); reproduzido e confirmado localmente com `NODE_ENV=production npm ci && npm run build`.
+
 - Site em React (fase 1, sem merge): painel escuro moderno com SSR + hidratação nas páginas Radar, Radar do Esporte, BravaTV, Vagas, AtendeAI e no painel da home; bundle `react-bundle.js` e tema `react.css` gerados no build; APIs, rotas, dados do Radar e barra da Rádio intactos.
 
 - Retry CI: nova tentativa após o check do navegador falhar por timeout (exit 124) na PR #140.
