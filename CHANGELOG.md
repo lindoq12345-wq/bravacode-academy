@@ -4,6 +4,10 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Correção de hidratação React: o SSR agora usa `renderToString` (com os separadores de texto que a hidratação exige) e injeta `window.__REACT_INITIAL__` com os mesmos dados do SSR, para o cliente hidratar com as props idênticas às renderizadas no servidor; `brava-press.js` não decora mais nada dentro de `#react-root`; `#bravatv-empty` e a seção `.bravatv-apoio` restauradas no `bravatv.html`. Sem isso a BravaTV falhava com erro React #418 e o filtro travava.
+
+- Correção do deploy React (Radar fiel ao vanilla): página do Radar reescrita em React com os mesmos filtros por URL/região/mundo, seletor de idioma, leitor de matéria na página, arquivo, comunidade e URLs legadas do `noticias.js`; página de Esporte restaurada com filtros de edição/região; navegação e tema religados na página do Radar (o botão de menu ficava escondido); tema sem duplo `bindTheme` (o clique não alternava); home sem hub/Pix duplicados do portal; Vagas com aviso de fonte indisponível, status e erro iguais ao vanilla; reveal da capa só com opacidade (o deslize movia o link sob o clique); localização usa a regra completa do vanilla, incluindo as traduções curadas do acervo. Suíte de navegação 63/64 verde local (1 pulo pré-existente) e 117/117 testes Node.
+
 - Site em React (fase 1, sem merge): painel escuro moderno com SSR + hidratação nas páginas Radar, Radar do Esporte, BravaTV, Vagas, AtendeAI e no painel da home; bundle `react-bundle.js` e tema `react.css` gerados no build; APIs, rotas, dados do Radar e barra da Rádio intactos.
 
 - Retry CI: nova tentativa após o check do navegador falhar por timeout (exit 124) na PR #140.

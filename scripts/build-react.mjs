@@ -33,14 +33,14 @@ export async function buildReact() {
     logLevel: "silent",
   });
 
-  const { renderAll } = createRequire(import.meta.url)(path.join(root, ".react-ssr-entry.cjs"));
-  const fragments = renderAll();
+  const { renderAllWithInitial } = createRequire(import.meta.url)(path.join(root, ".react-ssr-entry.cjs"));
+  const { fragments, initial } = renderAllWithInitial();
   await mkdir(outDir, { recursive: true });
   for (const [page, html] of Object.entries(fragments)) {
     await writeFile(path.join(outDir, `${page}.html`), html, "utf8");
   }
   console.log(`React SSR gerado para: ${Object.keys(fragments).join(", ")}.`);
-  return fragments;
+  return { fragments, initial };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

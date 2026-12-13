@@ -136,14 +136,15 @@ export function VagasCard({ job }) {
   const regions = (job.regions ?? []).filter((key) => Object.hasOwn(VAGA_REGION_LABELS, key));
   return (
     <li className="carreira-card">
-      <h3>{link ? <a href={link} target="_blank" rel="noopener noreferrer">{job.title}</a> : job.title}</h3>
+      <h3>{job.title}</h3>
       <p className="career-job-meta">{job.company} · {job.location}</p>
       <p className="career-job-meta">
         {regions.map((key) => (
           <span key={key} className="career-badge">{VAGA_REGION_LABELS[key]}</span>
         ))}
       </p>
-      {job.updatedAt ? <p className="career-job-meta">Atualizada em {formatDatePtBr(job.updatedAt)}</p> : null}
+      {job.updatedAt ? <p className="career-job-meta">Atualizada pela fonte em {formatDatePtBr(job.updatedAt)}</p> : null}
+      {link ? <a href={link} aria-label={`Ver anúncio oficial: ${job.title}, ${job.company}`}>Ver anúncio oficial ↗</a> : null}
     </li>
   );
 }
