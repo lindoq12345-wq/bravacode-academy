@@ -2,10 +2,10 @@
 export const editorialItems = [
   {
     "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
-    "title": "UFG lança Lumi, modelo brasileiro de IA em português, gratuito e de código aberto",
-    "dek": "CEIA-UFG criou um modelo de 4 bilhões de parâmetros para empresas brasileiras; está no Hugging Face e roda em infraestrutura local.",
-    "summary": "O Centro de Excelência em Inteligência Artificial (CEIA) da Universidade Federal de Goiás (UFG) lançou em 28 de outubro de 2026, durante o AI Brasil Experience em São Paulo, o Lumi: um modelo de linguagem de 4 bilhões de parâmetros, desenvolvido para o português brasileiro e adaptado à realidade das empresas do país, gratuito e de código aberto. O ponto de partida foi o Nemotron 3 Nano 4B, da NVIDIA, com treinamento contínuo e ajuste fino para seguir instruções em português; em 6 de novembro saiu a versão v0.2, com melhora nos testes em português e inglês. O modelo está no Hugging Face (ceia-br/lumi-4b), com materiais complementares no GitHub. Atenção: o Lumi não é um aplicativo pronto como o ChatGPT — é um modelo-base para empresas, pesquisadores e desenvolvedores baixarem e adaptarem, criando atendimento, análise de documentos e automação em português, rodando em infraestrutura local simples, sem mandar dados para fora nem pagar em dólar. Ressalva: a página do modelo não exibe uma licença clara, então quem for usar comercialmente deve confirmar a permissão com a equipe antes.",
-    "importance": "É a primeira IA aberta do CEIA-UFG e um marco para Goiás: uma base nacional, em português de verdade, que empresas brasileiras — inclusive pequenas — podem usar para construir as próprias soluções sem depender de fornecedores estrangeiros nem de mensalidade em dólar. Para quem constrói tecnologia no Brasil, é um ponto de partida gratuito e local.",
+    "title": "CEIA-UFG disponibiliza pesos do Lumi, modelo de IA em português brasileiro",
+    "dek": "O modelo de 4 bilhões de parâmetros está no Hugging Face. O cartão público ainda não declara a licença desta versão.",
+    "summary": "A equipe do Centro de Excelência em Inteligência Artificial da Universidade Federal de Goiás (CEIA-UFG) disponibilizou o Lumi-4B, modelo de geração de texto voltado ao português brasileiro. O projeto parte do Nemotron 3 Nano 4B, da NVIDIA. O cartão do modelo registra a publicação inicial em 29 de outubro e a versão 0.2 em 6 de novembro. Os pesos estão no Hugging Face, no repositório ceia-research/lumi-4b. A equipe ainda não declara a licença da versão nesse cartão público.",
+    "importance": "Os pesos disponíveis permitem avaliar o modelo em infraestrutura própria. O acesso aos arquivos não confirma uma licença de código aberto nem significa que a hospedagem seja gratuita. Antes de uso comercial ou redistribuição, confira os termos do Lumi e do modelo-base.",
     "category": "tech",
     "desk": "tecnologia",
     "region": "brasil",
@@ -14,14 +14,12 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
       {
-        "name": "Decision Report · CEIA lança Lumi, modelo brasileiro de IA para impulsionar negócios",
-        "url": "https://decisionreport.com.br/ceia-lanca-lumi-modelo-brasileiro-de-ia-para-impulsionar-negocios/",
-        "publishedAt": "2026-10-28"
+        "name": "CEIA-UFG · Cartão oficial do Lumi-4B",
+        "url": "https://huggingface.co/ceia-research/lumi-4b"
       },
       {
-        "name": "Alvoa · Lumi, da UFG: o modelo brasileiro de IA que fala português de verdade",
-        "url": "https://blog.alvoa.com.br/lumi-ufg-modelo-ia-portugues-brasil/",
-        "publishedAt": "2026-11-30"
+        "name": "BBSIA · CEIA Lumi: pesos e condições de uso",
+        "url": "https://bancobrasileiro.ia.br/modelos/ceia-lumi"
       }
     ]
   },
@@ -516,10 +514,10 @@ export const editorialItems = [
   },
   {
     "id": "mundial-sub17-final-espanha-italia-2026-12-12",
-    "title": "Espanha e Itália fazem neste domingo a final do Mundial Sub-17 no Catar",
-    "dek": "O campeão será inédito: a Espanha busca o primeiro título na quinta final, e a Itália disputa a primeira decisão da história.",
-    "summary": "Espanha e Itália se enfrentam neste domingo (13), no Estádio Ahmad Bin Ali, em Doha, na final da Copa do Mundo Sub-17 da FIFA 2026, e o campeão será inédito. A Espanha chegou à final vencendo Senegal nos pênaltis após 0 a 0, com o goleiro Guille Ponce herói nas duas disputas por pênaltis do mata-mata; é a quinta final espanhola — foi vice em 1991, 2003, 2007 e 2017. A Itália, atual campeã europeia, venceu a França por 3 a 0 na semifinal e disputa a primeira final da história, com seis vitórias e um empate, 19 gols marcados e apenas dois sofridos.",
-    "importance": "A final coroa a geração sub-17 e decide quem levanta pela primeira vez o troféu da categoria. Para o Brasil, que caiu nas quartas para a Itália nos pênaltis, fica a medida do nível do torneio: a campeã europeia eliminou a Seleção no caminho.",
+    "title": "Como Espanha e Itália chegaram à final do Mundial Sub-17 no Catar",
+    "dek": "A Espanha avançou nos pênaltis contra o Senegal, e a Itália eliminou a França por 3 a 0.",
+    "summary": "A Espanha chegou à decisão após eliminar o Senegal nos pênaltis, depois do empate por 0 a 0 na semifinal. A Itália, campeã europeia da categoria, passou pela França por 3 a 0. As seleções disputaram a final em 13 de dezembro, no Estádio Ahmad bin Ali, no Catar.",
+    "importance": "A Itália venceu a final por 3 a 1 e conquistou seu primeiro Mundial Sub-17. A FIFA publicou o relato da decisão.",
     "category": "esportes",
     "region": "mundo",
     "publishedAt": "2026-12-12T10:00:00Z",
@@ -529,6 +527,10 @@ export const editorialItems = [
         "name": "FIFA · España o Italia: ¿quién conquistará su primer título en la Copa Mundial Sub-17?",
         "url": "https://www.fifa.com/es/tournaments/mens/u17worldcup/qatar-2026/articles/espana-italia-final-copa-mundial-sub-17-campeon-inedito",
         "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "FIFA · Relato oficial da final do Mundial Sub-17",
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title"
       }
     ]
   },
@@ -1947,33 +1949,37 @@ export const editorialItems = [
   },
   {
     "id": "mundial-sub17-final-espanha-italia-2026-12-10",
-    "title": "Espanha e Itália disputam a final do Mundial Sub-17 no domingo",
-    "dek": "A decisão no Catar está marcada para 13h de Brasília. A Itália venceu a França, e a Espanha passou pelo Senegal nos pênaltis.",
-    "summary": "A Itália venceu a França por 3 a 0 na semifinal. Na outra partida, a Espanha eliminou o Senegal nos pênaltis. A final será no Estádio Ahmad bin Ali, no Catar, neste domingo (13), às 19h locais, 13h no horário de Brasília.",
-    "importance": "A agenda oficial da FIFA é a referência para o horário. A BravaTV aponta onde assistir quando há indicação oficial; não há promessa de transmissão no player do Radar.",
+    "title": "Itália vence a Espanha por 3 a 1 e conquista seu primeiro Mundial Sub-17",
+    "dek": "Landi, Perillo e Casagrande marcaram na decisão no Catar. Tunkara fez o gol espanhol.",
+    "summary": "A Itália venceu a Espanha por 3 a 1 neste domingo (13), no Estádio Ahmad bin Ali, no Catar. Jacopo Landi abriu o placar aos 2 minutos; Ebrima Tunkara empatou de pênalti aos 6. Diego Perillo fez o segundo gol italiano aos 40, e Tomasso Casagrande fechou o placar aos 88.",
+    "importance": "É o primeiro título mundial masculino sub-17 da Itália, que também venceu o Europeu da categoria em 2026. Na campanha do Mundial, os italianos eliminaram o Brasil nos pênaltis nas quartas e venceram a França por 3 a 0 na semifinal.",
     "category": "esportes",
     "region": "mundo",
     "translations": {
       "en": {
-        "title": "Spain and Italy meet in Sunday’s U-17 World Cup final",
-        "dek": "Kick-off in Qatar is at 19:00 local time (16:00 UTC).",
-        "summary": "Italy beat France 3–0, while Spain advanced past Senegal in a penalty shootout. The final takes place at Ahmad bin Ali Stadium on December 13.",
-        "importance": "Check the official FIFA schedule. Playback on BravaTV is not guaranteed."
+        "title": "Italy beat Spain 3–1 to win their first U-17 World Cup",
+        "dek": "Landi, Perillo and Casagrande scored in Qatar; Tunkara scored for Spain.",
+        "summary": "Italy beat Spain 3–1 on December 13 at Ahmad Bin Ali Stadium. Landi struck in the second minute, Tunkara equalised from the spot in the sixth, and goals from Perillo and Casagrande sealed the result.",
+        "importance": "Italy won the men's U-17 world title for the first time after also winning the 2026 European title."
       },
       "zh-CN": {
-        "title": "西班牙与意大利将争夺U17世界杯冠军",
-        "dek": "决赛将于周日在卡塔尔举行，当地时间19时开球。",
-        "summary": "意大利在半决赛中以3比0战胜法国，西班牙在点球大战中淘汰塞内加尔。决赛定于12月13日在艾哈迈德·本·阿里体育场举行。",
-        "importance": "开球时间以国际足联官方赛程为准，BravaTV不保证提供直播。"
+        "title": "意大利3比1击败西班牙，首夺U17世界杯冠军",
+        "dek": "兰迪、佩里洛和卡萨格兰德为意大利进球，通卡拉为西班牙破门。",
+        "summary": "12月13日，意大利在卡塔尔艾哈迈德·本·阿里体育场以3比1击败西班牙。兰迪第2分钟首开纪录，通卡拉第6分钟点球扳平，佩里洛和卡萨格兰德随后进球。",
+        "importance": "这是意大利首次夺得男子U17世界杯冠军；他们也赢得了2026年欧洲U17锦标赛。"
       },
       "ru": {
-        "title": "Испания и Италия сыграют в финале чемпионата мира U17",
-        "dek": "Матч пройдёт в воскресенье в Катаре, начало в 19:00 по местному времени.",
-        "summary": "Италия обыграла Францию со счётом 3:0, а Испания победила Сенегал по пенальти. Финал состоится 13 декабря на стадионе «Ахмад бин Али».",
-        "importance": "Время матча указано в расписании ФИФА. Трансляция в BravaTV не гарантирована."
+        "title": "Италия победила Испанию 3:1 и впервые выиграла чемпионат мира U17",
+        "dek": "Ланди, Перилло и Касагранде забили в финале в Катаре. За Испанию отличился Тункара.",
+        "summary": "13 декабря Италия обыграла Испанию со счётом 3:1 на стадионе «Ахмад бин Али». Ланди открыл счёт на второй минуте, Тункара сравнял с пенальти на шестой, а затем забили Перилло и Касагранде.",
+        "importance": "Италия впервые выиграла мужской чемпионат мира U17, а ранее в 2026 году стала чемпионом Европы в этой категории."
       }
     },
     "sources": [
+      {
+        "name": "FIFA · Relato oficial da final do Mundial Sub-17",
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title"
+      },
       {
         "name": "FIFA · Itália x França",
         "url": "https://www.fifa.com/it/tournaments/mens/u17worldcup/qatar-2026/articles/semifinali-mondiali-u17-qatar-2026-italia-francia-highlights",
