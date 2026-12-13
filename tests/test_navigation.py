@@ -1105,6 +1105,9 @@ class NavigationTest(unittest.TestCase):
         page = self.page
         page.goto(self.url + "bravatv.html")
         expect(page.get_by_role("heading", level=1, name="TV ao vivo")).to_be_visible()
+        expect(page.locator("#bravatv-destaque")).to_be_visible()
+        expect(page.locator("[data-live-highlight]")).to_be_hidden()
+        expect(page.get_by_role("heading", name="Agenda de hoje · Horário de Brasília")).to_be_visible()
         expect(page.locator(".bravatv-card")).to_have_count(13)
         # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
         # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
@@ -1155,6 +1158,13 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("heading", level=1, name="TV ao vivo")).to_be_visible()
         expect(page.locator("#bravatv-esportes")).to_be_visible()
         expect(page.locator("#esportes-destaque")).not_to_have_attribute("hidden", "")
+        expect(page.locator("#bravatv-destaque [data-live-highlight]")).to_be_visible()
+        expect(page.locator("#bravatv-destaque [data-player-title]")).to_contain_text("Al Diriyah")
+        self.assertTrue(page.evaluate("""
+            Boolean(document.querySelector('#bravatv-destaque')
+                .compareDocumentPosition(document.querySelector('#bravatv-esportes'))
+                & Node.DOCUMENT_POSITION_FOLLOWING)
+        """))
         # Nada na BravaTV aponta para o YouTube.
         expect(page.locator('a[href*="youtube.com"]')).to_have_count(0)
         expect(page.locator(".bravatv-card a")).to_have_count(0)
