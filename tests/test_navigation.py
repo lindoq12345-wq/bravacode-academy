@@ -1108,16 +1108,16 @@ class NavigationTest(unittest.TestCase):
         expect(page.locator("#bravatv-destaque")).to_be_visible()
         expect(page.locator("[data-live-highlight]")).to_be_hidden()
         expect(page.get_by_role("heading", name="Agenda de hoje · Horário de Brasília")).to_be_visible()
-        expect(page.locator(".bravatv-card")).to_have_count(13)
+        expect(page.locator(".bravatv-card")).to_have_count(14)
         # Sem YOUTUBE_API_KEY no ambiente, a API responde 503 e a página
         # mostra o catálogo com o aviso, sem afirmar que alguém está ao vivo.
         expect(page.locator("#bravatv-status")).to_contain_text("Verificação ao vivo pendente: falta configurar a chave da API do YouTube.")
         page.get_by_role("button", name="Esportes · 3").click()
         expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(3)
-        page.get_by_role("button", name="FAST TV · 4").click()
-        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(4)
-        page.get_by_role("button", name="Todos · 13").click()
-        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(13)
+        page.get_by_role("button", name="FAST TV · 5").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(5)
+        page.get_by_role("button", name="Todos · 14").click()
+        expect(page.locator(".bravatv-card:not([hidden])")).to_have_count(14)
         expect(page.locator(".bravatv-apoio")).to_contain_text("Apoie via Pix")
         # Em viewport estreito o menu fica atrás do botão; abre antes de conferir o link.
         page.locator("#nav-toggle").click()

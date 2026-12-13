@@ -32,6 +32,8 @@ export const BRAVA_TV_CHANNELS = Object.freeze([
   { id: "UCSv9d0kQegylHWpP83jWSQg", handle: "tvbrasil", name: "TV Brasil", category: "noticias" },
   // BandNews TV: o handle canônico é @BandNews.
   { id: "UCz_jIYbW-ULxvA7V6VpncMA", handle: "BandNews", name: "BandNews TV", category: "noticias" },
+  // Sinal linear usado pela página oficial https://sbt.com.br/ao-vivo.
+  { id: "UCR3TOnFWDeAlT-Ho6LueDmg", handle: "sbt", name: "SBT ao vivo", category: "fast", preferredVideoId: "R0ZJ4uevOd4" },
   { id: "UCd7VVhgnd2eCv9JEghvR_1w", handle: "redetv", name: "RedeTV", category: "fast" },
   { id: "UCjOJvvYe6tyEHY21OD33h8A", handle: "tvcultura", name: "TV Cultura", category: "fast" },
   { id: "UC2xQ98KO_xFimN0G3qwxBaw", handle: "PlutoTVBrasil", name: "Pluto TV Brasil", category: "fast" },
@@ -130,12 +132,18 @@ async function checkChannel(channel, apiKey) {
   const ids = (recent.items || [])
     .map((item) => item?.snippet?.resourceId?.videoId)
     .filter((id) => typeof id === "string" && VIDEO_ID.test(id));
+  if (VIDEO_ID.test(channel.preferredVideoId) && !ids.includes(channel.preferredVideoId)) ids.unshift(channel.preferredVideoId);
   if (ids.length === 0) return { ...channel, live: false, upcoming: false, lives: [] };
   const videos = await fetchJson(
     `${YOUTUBE_API}/videos?part=liveStreamingDetails,snippet,status&id=${ids.join(",")}&key=${encodeURIComponent(apiKey)}`,
   );
-  const found = pickLiveVideo(videos.items || []);
-  const lives = pickLiveVideos(videos.items || []);
+  const owned = (videos.items || []).filter((video) =>
+    video.id !== channel.preferredVideoId || video.snippet?.channelId === channel.id,
+  );
+  const lives = pickLiveVideos(owned);
+  const preferred = lives.find((live) => live.videoId === channel.preferredVideoId && live.embeddable);
+  if (preferred) lives.unshift(...lives.splice(lives.indexOf(preferred), 1));
+  const found = preferred || (channel.preferredVideoId && lives.find((live) => live.embeddable)) || pickLiveVideo(owned);
   if (!found) return { ...channel, live: false, upcoming: false, lives: [] };
   return { ...channel, ...found, lives, error: null };
 }

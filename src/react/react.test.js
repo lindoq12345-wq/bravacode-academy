@@ -73,16 +73,16 @@ test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
   assert.doesNotMatch(pages.home, /id="apoio"/);
 });
 
-test("TV: os 13 canais com os mesmos data-attributes do bravatv.js", () => {
+test("TV: os 14 canais com os mesmos data-attributes do bravatv.js", () => {
   const cards = [...pages.tv.matchAll(/data-channel-id="([^"]+)"/g)].map((m) => m[1]);
-  assert.equal(cards.length, 13);
+  assert.equal(cards.length, 14);
   assert.ok(cards.includes("UCgCKagVhzGnZcuP9bSMgMCg"), "ge tv presente");
   // renderToString separa nós de texto adjacentes com <!-- --> (necessário
   // para a hidratação); ignora os separadores ao conferir os rótulos.
   const tv = pages.tv.replaceAll("<!-- -->", "");
   assert.match(tv, /Esportes · 3/);
   assert.match(tv, /Notícias · 6/);
-  assert.match(tv, /FAST TV · 4/);
+  assert.match(tv, /FAST TV · 5/);
 });
 
 // O bravatv.js usa #bravatv-empty no filtro; a migração React a removeu e
