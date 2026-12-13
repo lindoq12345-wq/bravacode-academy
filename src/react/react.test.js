@@ -108,8 +108,13 @@ test("Vagas: aviso de remoto e filtro presentes (lista carrega via /api/vagas-te
   assert.match(pages.vagas, /Nunca CIEE/);
 });
 
-test("AtendeAI: chat de demonstração com aviso de dados fictícios", () => {
+test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstração", () => {
   assert.match(pages.atendeai, /AtendeAI — Demonstração/);
   assert.match(pages.atendeai, /dados fictícios/);
-  assert.match(pages.atendeai, /docker compose up -d/);
+  assert.match(pages.atendeai, /Robô simulado/);
+  assert.match(pages.atendeai, /nenhum dado real/);
+  assert.match(pages.atendeai, /Ana/);
+  assert.match(pages.atendeai, /Bruno/);
+  assert.match(pages.atendeai, /Carla/);
+  assert.doesNotMatch(pages.atendeai, /localhost:8000/);
 });

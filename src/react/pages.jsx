@@ -266,19 +266,25 @@ export function AtendeAiPage() {
   return (
     <div>
       <section className="demo-hero react-hero" aria-labelledby="demo-title">
-        <p className="demo-kicker">Demonstração · Teste real aprovado em 11/12/2026</p>
+        <p className="demo-kicker">Demonstração · Robô simulado, sem WhatsApp real</p>
         <h1 id="demo-title">AtendeAI — Demonstração</h1>
         <p>Converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.</p>
-        <p className="demo-aviso"><strong>Demonstração:</strong> a empresa, os pedidos e as respostas da FAQ são <strong>dados fictícios</strong>, só para demonstrar o atendimento. Nenhuma compra, pagamento ou cancelamento real acontece aqui.</p>
+        <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> O robô abaixo é simulado e responde só nesta página. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
       </section>
       <AtendeAiChat />
       <section aria-labelledby="demo-como-title">
         <h2 id="demo-como-title">Como testar</h2>
         <ol>
-          <li>No repositório do AtendeAI, ligue a API com <code>docker compose up -d</code> (ela roda na porta 8000).</li>
           <li>Escreva uma mensagem no chat acima e envie.</li>
           <li>Experimente os botões de sugestão para ver a triagem e a FAQ em ação.</li>
+          <li>Escreva algo fora da FAQ (ex.: “quero contestar um valor”) e veja o transbordo com protocolo.</li>
         </ol>
+      </section>
+      <section aria-labelledby="demo-apoio-title">
+        <h2 id="demo-apoio-title">Apoie o projeto</h2>
+        <p>💚 Apoie via Pix 👉 bravacode-academy.vercel.app/#apoio</p>
+        <p><a href="https://bravacode-academy.vercel.app/">bravacode-academy.vercel.app</a></p>
+        <p>Curta, comente e compartilhe!</p>
       </section>
     </div>
   );
