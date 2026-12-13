@@ -8,6 +8,7 @@ import {
   pickFeatured,
   statusFor,
   thumbnailUrl,
+  todayKey,
 } from "./bravatv-esportes.js?v=aovivo1";
 
 bindNavigation(document, window);
@@ -29,6 +30,9 @@ const clockFormat = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: 
 
 const statusLine = document.getElementById("bravatv-status");
 const featured = document.getElementById("bravatv-destaque");
+const liveHighlight = featured.querySelector("[data-live-highlight]");
+const todayAgenda = featured.querySelector("[data-today-agenda]");
+const todayEmpty = featured.querySelector("[data-today-empty]");
 const player = document.getElementById("bravatv-player");
 const playerTitle = featured.querySelector("[data-player-title]");
 const playerMeta = featured.querySelector("[data-player-meta]");
@@ -64,6 +68,7 @@ let lastCheck = 0;
 let featuredVideoId = null;
 let lastData = null;
 let agendaVideos = [];
+let agendaReady = false;
 let agendaStates = new Map();
 let agendaCheck = 0;
 
@@ -281,6 +286,35 @@ function updateHeroLive() {
   }
 }
 
+function renderTodayAgenda() {
+  if (!agendaReady) return;
+  const today = todayKey();
+  const rows = agendaVideos.filter((item) => item.date === today &&
+    item.videoId !== featuredVideoId && agendaStates.get(item.videoId)?.ended !== true);
+  todayAgenda.replaceChildren(...rows.map((item) => {
+    const row = document.createElement("li");
+    const signal = agendaStates.get(item.videoId);
+    const live = isConfirmedTvLive(signal);
+    const label = live ? "Ao vivo" : signal?.live ? "Sinal indisponível no player" : "Programado";
+    row.textContent = `${item.detail} · ${item.name} · ${label}`;
+    if (live) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "esportes-card-action";
+      button.textContent = "▶ Assistir ao vivo";
+      button.setAttribute("aria-label", `Assistir ao vivo: ${item.detail}`);
+      button.addEventListener("click", () => playAgendaVideo(item));
+      row.append(" ", button);
+    }
+    return row;
+  }));
+  todayAgenda.hidden = rows.length === 0;
+  todayEmpty.hidden = rows.length > 0;
+  todayEmpty.textContent = featuredVideoId && agendaVideos.some((item) => item.date === today && item.videoId === featuredVideoId)
+    ? "Nenhum outro evento programado para hoje."
+    : "Nenhum evento programado confirmado para hoje.";
+}
+
 async function renderHero() {
   let data;
   try {
@@ -288,11 +322,14 @@ async function renderHero() {
   } catch {
     esportesAviso.hidden = false;
     esportesAviso.textContent = "Não foi possível carregar as transmissões de esporte agora.";
+    todayEmpty.textContent = "A agenda de hoje não pôde ser carregada.";
     return;
   }
   const groups = new Map(data.groups.map((group) => [group.id, group.items]));
   const videos = (groups.get("transmissoes") || []).filter(isTvCandidate);
   agendaVideos = videos;
+  agendaReady = true;
+  renderTodayAgenda();
   const featuredItem = pickFeatured(videos);
   if (featuredItem) {
     esportesDestaque.hidden = false;
@@ -426,7 +463,7 @@ function showFeatured(card, info) {
     liveOnly: true,
     category: card.category,
   };
-  featured.hidden = false;
+  liveHighlight.hidden = false;
   player.replaceChildren();
   if (info.thumbnail) {
     const img = document.createElement("img");
@@ -449,7 +486,7 @@ function showFeatured(card, info) {
 function hideFeatured() {
   featuredVideoId = null;
   featuredInfo = null;
-  featured.hidden = true;
+  liveHighlight.hidden = true;
   player.replaceChildren();
   const empty = document.createElement("p");
   empty.className = "bravatv-player-empty";
@@ -465,6 +502,7 @@ function updateTopFeatured() {
       showFeatured({ name: item.name, category: "esportes" }, {
         ...status, title: item.detail, thumbnail: thumbnailUrl(item.videoId),
       });
+      renderTodayAgenda();
       return;
     }
   }
@@ -473,6 +511,7 @@ function updateTopFeatured() {
   ).sort((a, b) => (b.info.viewers || 0) - (a.info.viewers || 0))[0];
   if (channelPick) showFeatured(channelPick.channel, channelPick.info);
   else hideFeatured();
+  renderTodayAgenda();
 }
 
 playerPlay.addEventListener("click", () => {
