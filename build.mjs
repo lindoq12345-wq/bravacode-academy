@@ -2,13 +2,16 @@
  * Build the public static artifact. Source-only modules, API handlers, tests,
  * database migrations, environment files and local configuration stay out.
  */
-import { copyFile, lstat, mkdtemp, rename, rm } from "node:fs/promises";
+import { copyFile, lstat, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildReact } from "./scripts/build-react.mjs";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
 const output = path.join(root, "dist");
 const publicFiles = [
+  // Páginas React (bundle + tema) — gerados pelo buildReact() antes da cópia.
+  "react-bundle.js", "react.css",
   // Pages and site discovery
   "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html", "atendeai-teste-real.svg",
   "vagas-tech.html", "verificar.html", "certificacao-ia.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
@@ -31,11 +34,22 @@ const publicFiles = [
 
 const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
 try {
+  // 1) Bundle React + SSR das páginas migradas (src/react/*).
+  const fragments = await buildReact();
   for (const name of publicFiles) {
     const source = path.join(root, name);
     const entry = await lstat(source);
     if (!entry.isFile()) throw new Error(`O arquivo público deve ser um arquivo regular: ${name}`);
     await copyFile(source, path.join(stage, name));
+  }
+  // 2) Injeta o HTML inicial (SSR) nas páginas React, marcando hidratação.
+  const ssrPages = { "index.html": "home", "noticias.html": "radar", "radar-esporte.html": "esporte", "bravatv.html": "tv", "vagas-tech.html": "vagas", "atendeai-demo.html": "atendeai" };
+  for (const [file, page] of Object.entries(ssrPages)) {
+    const target = path.join(stage, file);
+    const html = await readFile(target, "utf8");
+    const placeholder = `<!--react-ssr:${page}-->`;
+    if (!html.includes(placeholder)) throw new Error(`Página sem placeholder React SSR: ${file}`);
+    await writeFile(target, html.replace(placeholder, fragments[page]).replace(`data-page="${page}"`, `data-page="${page}" data-ssr="1"`), "utf8");
   }
   await rm(output, { recursive: true, force: true });
   await rename(stage, output);

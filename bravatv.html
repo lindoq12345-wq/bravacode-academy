@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="./brava-tv-esporte.css?v=controles1">
   <link rel="stylesheet" href="./theme-switch.css?v=1">
   <link rel="stylesheet" href="./brava-nav.css?v=temas1">
+  <link rel="stylesheet" href="./react.css?v=react1">
+  <script type="module" src="./react-bundle.js?v=react1"></script>
   <script type="module" src="./bravatv.js?v=aovivo3"></script>
   <script type="module" src="./radio-radar.js?v=radioaovivo1"></script>
   <script type="module" src="./brava-tv-esporte.js?v=tvaovivo1"></script>
@@ -95,113 +97,7 @@
       <p><button type="button" class="bravatv-assistir" data-player-play>▶ Assistir ao vivo</button></p>
     </section>
 
-    <div class="bravatv-filters" role="group" aria-label="Filtrar por categoria">
-      <button type="button" data-filter="todos" aria-pressed="true">Todos · 13</button>
-      <button type="button" data-filter="esportes" aria-pressed="false">Esportes · 3</button>
-      <button type="button" data-filter="noticias" aria-pressed="false">Notícias · 6</button>
-      <button type="button" data-filter="fast" aria-pressed="false">FAST TV · 4</button>
-    </div>
-
-    <div id="bravatv-grade" class="bravatv-grade">
-      <article class="bravatv-card" data-channel-id="UCs-6sCz2LJm1PrWQN4ErsPw" data-handle="TNTSportsBR" data-name="TNT Sports Brasil" data-category="esportes">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">T</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">TNT Sports Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCgCKagVhzGnZcuP9bSMgMCg" data-handle="getv" data-name="ge tv" data-category="esportes">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">g</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">ge tv</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCF1GPnfUJwl7nm6NLB_iggg" data-handle="goatbr" data-name="GOAT" data-category="esportes">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">G</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">GOAT</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Futebol e esportes ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCvdwhh_fDyWccR42-rReZLw" data-handle="CNNBrasil" data-name="CNN Brasil" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">C</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">CNN Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCP391YRAjSOdM_bwievgaZA" data-handle="JovemPanNews" data-name="Jovem Pan News" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">J</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">Jovem Pan News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCuiLR4p6wQ3xLEm15pEn1Xw" data-handle="recordnews" data-name="Record News" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">R</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">Record News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UC376n347Ob5Lwzq2WGzF1AA" data-handle="SBTNews" data-name="SBT News" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">S</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">SBT News</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCSv9d0kQegylHWpP83jWSQg" data-handle="tvbrasil" data-name="TV Brasil" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">T</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">TV Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias e programação pública ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCz_jIYbW-ULxvA7V6VpncMA" data-handle="BandNews" data-name="BandNews TV" data-category="noticias">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">B</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">BandNews TV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Notícias ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCd7VVhgnd2eCv9JEghvR_1w" data-handle="redetv" data-name="RedeTV" data-category="fast">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">R</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">RedeTV</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Programação aberta ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCjOJvvYe6tyEHY21OD33h8A" data-handle="tvcultura" data-name="TV Cultura" data-category="fast">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">T</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">TV Cultura</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Programação pública ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UC2xQ98KO_xFimN0G3qwxBaw" data-handle="PlutoTVBrasil" data-name="Pluto TV Brasil" data-category="fast">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">P</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">Pluto TV Brasil</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Canais gratuitos de filmes e séries</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-      <article class="bravatv-card" data-channel-id="UCetITyXUBHTTv0P8UJET7tQ" data-handle="netmovies" data-name="Super Cinema" data-category="fast">
-        <button type="button" class="bravatv-card-main" data-play>
-          <span class="bravatv-thumb" aria-hidden="true">S</span>
-          <span class="bravatv-card-text"><strong class="bravatv-name">Super Cinema</strong><span class="bravatv-state" data-state>Verificação ao vivo pendente</span><span class="bravatv-title" data-title>Filmes gratuitos ao vivo</span></span>
-          <span class="bravatv-badge" data-badge hidden>AO VIVO</span>
-        </button>
-      </article>
-    </div>
-
-    <p class="bravatv-empty" id="bravatv-empty" hidden>Nenhum canal nesta categoria está ao vivo agora. Toque em outro filtro.</p>
-
-    <section class="bravatv-apoio" aria-label="Apoie o Radar em Foco">
-      <p>💚 Apoie via Pix 👉 <a href="https://bravacode-academy.vercel.app/#apoio">bravacode-academy.vercel.app/#apoio</a></p>
-      <p><a href="./#inicio">← Voltar para a página inicial</a> · <a href="./noticias.html">Radar</a> · <a href="./radar-esporte.html">Radar do Esporte</a></p>
-    </section>
+    <div id="react-root" data-page="tv"><!--react-ssr:tv--></div>
   </main>
   <footer class="carreira-footer"><p>Radar em Foco · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
   <section id="radio-brava" class="radio-radar" lang="pt-BR" aria-label="Brava Ao Vivo: Rádio e TV">

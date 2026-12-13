@@ -78,6 +78,8 @@
     .demo-passos code { overflow-wrap: anywhere; }
     .demo-apoio { max-width: 56rem; margin: 0 auto; }
   </style>
+  <link rel="stylesheet" href="./react.css?v=react1">
+  <script type="module" src="./react-bundle.js?v=react1"></script>
 </head>
 <body class="carreira-page revista-page">
   <a class="skip" href="#main">Ir ao conteúdo</a>
@@ -107,65 +109,8 @@
     </div>
   </header>
   <main class="carreira-shell" id="main" tabindex="-1">
-    <section class="demo-hero" aria-labelledby="demo-title">
-      <p class="demo-kicker">Demonstração · Teste real aprovado em 11/12/2026</p>
-      <h1 id="demo-title">AtendeAI — Demonstração</h1>
-      <p>Converse com o atendente automático do AtendeAI: ele classifica a sua mensagem, responde com base nas perguntas frequentes e encaminha os casos sensíveis para um atendente humano.</p>
-      <p class="demo-aviso"><strong>Demonstração:</strong> a empresa, os pedidos e as respostas da FAQ são <strong>dados fictícios</strong>, só para demonstrar o atendimento. Nenhuma compra, pagamento ou cancelamento real acontece aqui.</p>
-    </section>
+    <div id="react-root" data-page="atendeai"><!--react-ssr:atendeai--></div>
 
-    <section class="demo-chat-card" aria-labelledby="demo-chat-title">
-      <div class="demo-chat-header">
-        <span class="demo-chat-avatar" aria-hidden="true">A</span>
-        <div class="demo-chat-header-text">
-          <h2 id="demo-chat-title">AtendeAI — conversa de demonstração</h2>
-          <span class="demo-chat-badge">Demonstração · dados fictícios</span>
-          <p id="demo-api-status" class="demo-status" role="status">Verificando a API de demonstração…</p>
-        </div>
-      </div>
-      <div id="demo-messages" class="demo-messages" role="log" aria-live="polite" aria-label="Mensagens da demonstração"></div>
-      <p class="demo-sugestoes-titulo">Experimente:</p>
-      <div class="demo-sugestoes">
-        <button type="button" data-demo-sugestao="Meu pedido está atrasado e ainda não chegou">Meu pedido está atrasado e ainda não chegou</button>
-        <button type="button" data-demo-sugestao="Meu pedido atrasou e quero cancelar">Meu pedido atrasou e quero cancelar</button>
-        <button type="button" data-demo-sugestao="Meu pedido veio errado">Meu pedido veio errado</button>
-      </div>
-      <form id="demo-form" class="demo-form">
-        <label for="demo-input">Sua mensagem</label>
-        <input id="demo-input" name="mensagem" type="text" minlength="3" maxlength="1000" placeholder="Ex.: Meu pedido está atrasado e ainda não chegou" autocomplete="off" aria-describedby="demo-hint" required>
-        <button type="submit" id="demo-send" aria-label="Enviar mensagem" title="Enviar"><svg class="demo-send-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg></button>
-      </form>
-      <p class="demo-hint" id="demo-hint">A mensagem precisa ter de 3 a 1000 caracteres.</p>
-      <noscript><p class="demo-hint">Ative o JavaScript para conversar com a demonstração.</p></noscript>
-    </section>
-
-
-    <section class="demo-teste-real" aria-labelledby="demo-teste-real-title">
-      <h2 id="demo-teste-real-title">Teste real no WhatsApp — 11/12/2026 ✅</h2>
-      <p>Em <strong>11 de dezembro de 2026</strong>, o AtendeAI passou no teste de ponta a ponta: rodando em um computador comum (8&nbsp;GB de RAM), ele foi conectado ao WhatsApp e recebeu uma mensagem de cliente simulada — <em>“Meu pedido está atrasado e ainda não chegou”</em>. Em segundos, respondeu sozinho:</p>
-      <figure>
-        <img src="./atendeai-teste-real.svg" width="605" height="162" alt="Captura de tela do WhatsApp com a resposta automática do AtendeAI: “Obrigado por entrar em contato. Pode explicar um pouco mais o que aconteceu para que eu possa ajudar?”, enviada às 11:30." loading="lazy">
-        <figcaption>Captura real da resposta automática do AtendeAI, às 11:30 de 11/12/2026.</figcaption>
-      </figure>
-      <p><strong>Transparência:</strong> o teste foi feito no número do próprio fundador do Radar em Foco, com mensagem simulada — não é depoimento de cliente. Depois do teste, a conexão foi desligada.</p>
-      <p>É a mesma base desta demonstração: entender a mensagem do cliente, responder a partir das perguntas frequentes do negócio e encaminhar os casos sensíveis (cancelamento, pagamento, reclamação) para um atendente humano.</p>
-    </section>
-
-    <section class="demo-passos" aria-labelledby="demo-passos-title">
-      <h2 id="demo-passos-title">Como testar no seu computador</h2>
-      <p>É simples: o chat acima responde quando a API do AtendeAI está ligada no seu computador. Não precisa instalar o site nem abrir endereço local.</p>
-      <ol>
-        <li>No repositório do AtendeAI, ligue a API com <code>docker compose up -d</code> (ela roda na porta 8000).</li>
-        <li>Abra <strong><a href="./atendeai-demo.html">esta mesma página</a></strong> no navegador desse computador e use o chat acima.</li>
-        <li>Envie as três mensagens de teste, uma de cada vez:
-          <ul>
-            <li>“Meu pedido está atrasado e ainda não chegou” — resposta automática em poucos segundos;</li>
-            <li>“Meu pedido atrasou e quero cancelar” — cancelamento é caso sensível: deve aparecer como encaminhado para um atendente humano;</li>
-            <li>“Meu pedido veio errado” — resposta automática, com a categoria detectada.</li>
-          </ul>
-        </li>
-      </ol>
-    </section>
 
     <section class="demo-apoio" aria-label="Apoie o Radar em Foco">
       <p>💚 Apoie via Pix 👉 <a href="https://bravacode-academy.vercel.app/#apoio">bravacode-academy.vercel.app/#apoio</a></p>
@@ -173,152 +118,5 @@
     </section>
   </main>
   <footer class="carreira-footer"><p>Radar em Foco · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
-  <script type="module">
-    import { bindTheme } from './theme.js';
-    import { bindNavigation } from './navigation.js';
-
-    // =====================================================================
-    // ENDEREÇO DA API DO ATENDEAI — TROQUE AQUI PARA MUDAR O DESTINO
-    // ---------------------------------------------------------------------
-    // Teste local (padrão): a demonstração fala com a API que roda no seu
-    // computador, em http://localhost:8000 (docker compose up -d no
-    // repositório do AtendeAI).
-    // API pública hospedada (depois): troque o valor abaixo pela URL pública
-    // da API, com https:// — por exemplo, "https://atendeai.exemplo.com".
-    // Atenção: se a página estiver em https://, a API também precisa estar
-    // em https://, senão o navegador bloqueia a conexão.
-    // =====================================================================
-    const ATENDEAI_API_BASE_URL = "http://localhost:8000";
-
-    const CATEGORY_LABELS = {
-      atraso_entrega: "Atraso na entrega",
-      pedido_errado: "Pedido errado",
-      pagamento: "Pagamento",
-      cancelamento: "Cancelamento",
-      outros: "Outros",
-    };
-
-    const statusEl = document.querySelector("#demo-api-status");
-    const messagesEl = document.querySelector("#demo-messages");
-    const formEl = document.querySelector("#demo-form");
-    const inputEl = document.querySelector("#demo-input");
-    const sendButton = document.querySelector("#demo-send");
-    const temaButton = document.querySelector("#demo-tema");
-    const temaLabel = document.querySelector("#demo-tema-label");
-
-    const toggleTheme = bindTheme((theme) => {
-      temaLabel.textContent = theme === "dark" ? "Escuro" : "Claro";
-    });
-    temaButton.hidden = false;
-    temaButton.addEventListener("click", toggleTheme);
-    bindNavigation(document, window);
-
-    function addMessage(role, lines) {
-      const bubble = document.createElement("div");
-      bubble.className = `demo-msg demo-msg-${role}`;
-      for (const line of lines) {
-        const p = document.createElement("p");
-        if (line.className) p.className = line.className;
-        p.textContent = line.text;
-        bubble.appendChild(p);
-      }
-      const time = document.createElement("span");
-      time.className = "demo-msg-time";
-      time.textContent = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      if (role === "user") {
-        const ticks = document.createElement("span");
-        ticks.className = "demo-msg-ticks";
-        ticks.setAttribute("aria-hidden", "true");
-        ticks.textContent = "✓✓";
-        time.appendChild(ticks);
-      }
-      bubble.appendChild(time);
-      messagesEl.appendChild(bubble);
-      bubble.scrollIntoView({ block: "nearest" });
-      return bubble;
-    }
-
-    function showTyping() {
-      return addMessage("bot", [{ text: "AtendeAI está digitando…", className: "demo-msg-digitando" }]);
-    }
-
-    function setStatus(online, version) {
-      statusEl.classList.toggle("demo-status--online", online);
-      statusEl.classList.toggle("demo-status--offline", !online);
-      statusEl.textContent = online
-        ? `API de demonstração online — AtendeAI v${version || "?"}.`
-        : "API de demonstração offline — rode o AtendeAI no seu computador (docker compose up -d) e recarregue a página.";
-    }
-
-    async function checkApiStatus() {
-      try {
-        const response = await fetch(`${ATENDEAI_API_BASE_URL}/`, { signal: AbortSignal.timeout(3000) });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        setStatus(data && data.project === "AtendeAI", data && data.version);
-      } catch {
-        setStatus(false);
-      }
-    }
-
-    async function sendMessage(text) {
-      const message = text.trim();
-      if (message.length < 3 || message.length > 1000) {
-        addMessage("bot", [{ text: "Escreva uma mensagem de 3 a 1000 caracteres para enviar." }]);
-        return;
-      }
-      addMessage("user", [{ text: message }]);
-      inputEl.value = "";
-      inputEl.disabled = true;
-      sendButton.disabled = true;
-      const typing = showTyping();
-      try {
-        const response = await fetch(`${ATENDEAI_API_BASE_URL}/assist`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message }),
-          signal: AbortSignal.timeout(15000),
-        });
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        const data = await response.json();
-        typing.remove();
-        const answer = (data.faq_match && data.faq_match.answer) || data.suggested_reply || "Não consegui formular uma resposta para essa mensagem.";
-        const lines = [{ text: answer }];
-        if (data.category) {
-          const label = CATEGORY_LABELS[data.category] || data.category;
-          const priority = data.priority ? ` · Prioridade: ${data.priority}` : "";
-          lines.push({ text: `Categoria detectada: ${label}${priority}`, className: "demo-msg-meta" });
-        }
-        if (data.faq_match && data.faq_match.question) {
-          lines.push({ text: `Fonte: FAQ — “${data.faq_match.question}”`, className: "demo-msg-faq" });
-        }
-        if (data.human_review_required) {
-          lines.push({ text: "↪ Encaminhado para um atendente humano", className: "demo-msg-humano" });
-          if (data.review_reason) lines.push({ text: data.review_reason, className: "demo-msg-meta" });
-        }
-        addMessage("bot", lines);
-      } catch {
-        typing.remove();
-        addMessage("bot", [{ text: "Não consegui falar com a API de demonstração. Confira se o AtendeAI está rodando no seu computador (docker compose up -d) e recarregue a página." }]);
-        setStatus(false);
-      } finally {
-        inputEl.disabled = false;
-        sendButton.disabled = false;
-        inputEl.focus();
-      }
-    }
-
-    formEl.addEventListener("submit", (event) => {
-      event.preventDefault();
-      sendMessage(inputEl.value);
-    });
-
-    document.querySelectorAll("[data-demo-sugestao]").forEach((button) => {
-      button.addEventListener("click", () => sendMessage(button.dataset.demoSugestao));
-    });
-
-    addMessage("bot", [{ text: "Olá! Sou o atendente de demonstração do AtendeAI. Pergunte sobre um pedido — por exemplo, se ele atrasou, veio errado ou se você quer cancelar." }]);
-    checkApiStatus();
-  </script>
 </body>
 </html>

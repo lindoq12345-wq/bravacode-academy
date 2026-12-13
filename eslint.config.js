@@ -1,5 +1,5 @@
 export default [
-  { ignores: [".temp/**", ".vercel/**"] },
+  { ignores: [".temp/**", ".vercel/**", "dist/**", ".react-ssr/**", "react-bundle.js", ".react-ssr-entry.cjs"] },
   {
     files: ["**/*.js", "**/*.mjs"],
     languageOptions: { ecmaVersion: "latest", sourceType: "module" },

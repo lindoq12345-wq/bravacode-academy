@@ -4,6 +4,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Site em React (fase 1, sem merge): painel escuro moderno com SSR + hidratação nas páginas Radar, Radar do Esporte, BravaTV, Vagas, AtendeAI e no painel da home; bundle `react-bundle.js` e tema `react.css` gerados no build; APIs, rotas, dados do Radar e barra da Rádio intactos.
+
 - Redeploy: nova tentativa de publicação da matéria ao vivo Palmeiras x Mamelodi Sundowns (#135); o deploy anterior falhou só no check do navegador.
 
 - BravaTV: canal com mais de uma live simultânea mostra todas as transmissões na grade e no destaque (antes só a mais recente aparecia); o destaque vai para a live com mais audiência.
