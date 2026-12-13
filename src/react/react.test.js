@@ -109,7 +109,8 @@ test("Vagas: aviso de remoto e filtro presentes (lista carrega via /api/vagas-te
 });
 
 test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstração", () => {
-  assert.match(pages.atendeai, /AtendeAI — Demonstração/);
+  assert.match(pages.atendeai, /AtendeAI — seu assistente pessoal e empresarial/);
+  assert.match(pages.atendeai, /assistente pessoal e empresarial/);
   assert.match(pages.atendeai, /dados fictícios/);
   assert.match(pages.atendeai, /Robô simulado/);
   assert.match(pages.atendeai, /nenhum dado real/);

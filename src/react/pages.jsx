@@ -266,8 +266,9 @@ export function AtendeAiPage() {
   return (
     <div>
       <section className="demo-hero react-hero" aria-labelledby="demo-title">
-        <p className="demo-kicker">Demonstração · Robô simulado, sem WhatsApp real</p>
-        <h1 id="demo-title">AtendeAI — Demonstração</h1>
+        <p className="demo-kicker">Demonstração · Assistente pessoal e empresarial — robô simulado, sem WhatsApp real</p>
+        <h1 id="demo-title">AtendeAI — seu assistente pessoal e empresarial</h1>
+        <p>Ele atende seus clientes no WhatsApp, resolve o simples na hora e passa para você com protocolo quando precisa de humano. E organiza o seu dia: resumo, lembretes e a fila de quem espera resposta. É o jeito de atender de quem faz suporte há 15 anos, transformado em sistema.</p>
         <p>Converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.</p>
         <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> O robô abaixo é simulado e responde só nesta página. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
       </section>
