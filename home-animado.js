@@ -71,6 +71,9 @@ if (motion.matches && backdrop) {
 if (motion.matches && 'IntersectionObserver' in window) {
   const main = document.querySelector('main');
   if (main) {
+    // Ativa o estado inicial escondido do reveal (home-animado.css): só
+    // com JS + movimento permitido, para o conteúdo nunca sumir sem JS.
+    document.documentElement.dataset.bravaAnim = '';
     const alvos = '.catalog li, .renew-section, .progress-panel, .practice-workbench, #progresso, #apoio, #cursos';
     const observado = new WeakSet();
     const chegadas = new IntersectionObserver((entries) => {

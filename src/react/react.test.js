@@ -24,6 +24,19 @@ const { renderAllWithInitial } = createRequire(import.meta.url)(entry);
 const pages = renderAll();
 const { fragments, initial } = renderAllWithInitial();
 
+// parseStatValue vem do bundle de componentes (não do SSR).
+const componentsEntry = path.join(tmp, "components.cjs");
+buildSync({
+  entryPoints: ["src/react/components.jsx"],
+  bundle: true,
+  platform: "node",
+  format: "cjs",
+  target: "node22",
+  outfile: componentsEntry,
+  logLevel: "silent",
+});
+const { parseStatValue } = createRequire(import.meta.url)(componentsEntry);
+
 // As props iniciais do cliente têm que ser exatamente os dados do SSR:
 // sem elas o cliente hidrata com lista vazia e o React acusa erro #418.
 test("Hidratação: props iniciais idênticas aos dados do SSR", () => {
@@ -71,6 +84,50 @@ test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
   assert.match(pages.home, /Últimas do Radar/);
   assert.match(pages.home, /Filosofia · Pensamento do dia/);
   assert.doesNotMatch(pages.home, /id="apoio"/);
+});
+
+test("Home: estatísticas com os valores finais do SSR", () => {
+  // O contador animado só roda no cliente; o SSR tem que trazer o valor
+  // final, senão o conteúdo some sem JavaScript e a hidratação quebra.
+  assert.match(pages.home, /<strong>480h<\/strong>/);
+  assert.match(pages.home, /<strong>12<\/strong>/);
+  assert.match(pages.home, /<strong>R\$ 0<\/strong>/);
+  assert.match(pages.home, /<strong>\d+<\/strong><span>notícias no Radar<\/span>/);
+});
+
+test("Contador: parseStatValue separa prefixo, número e sufixo", () => {
+  assert.deepEqual(parseStatValue("480h"), { prefix: "", number: 480, suffix: "h" });
+  assert.deepEqual(parseStatValue("12"), { prefix: "", number: 12, suffix: "" });
+  assert.deepEqual(parseStatValue("R$ 0"), { prefix: "R$ ", number: 0, suffix: "" });
+  assert.deepEqual(parseStatValue("100"), { prefix: "", number: 100, suffix: "" });
+  assert.equal(parseStatValue("grátis"), null);
+});
+
+test("Reveal ao rolar: home-animado.css tem regra para [data-brava-arrival]", async () => {
+  // Regressão do bug: o JS marcava data-brava-arrival, mas nenhum CSS
+  // reagia ao atributo e o reveal não produzia efeito visual nenhum.
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile("home-animado.css", "utf8");
+  const js = await readFile("home-animado.js", "utf8");
+  assert.match(css, /opacity: 0;\s*\n\s*transform: translateY\(14px\);/);
+  assert.match(css, /\[data-brava-arrival\]/);
+  assert.match(css, /opacity: 1;\s*\n\s*transform: none;/);
+  // O estado escondido só existe quando o JS ativou a animação: sem JS
+  // o conteúdo continua visível.
+  assert.ok(css.includes("html[data-brava-anim]"), "reveal condicionado ao JS");
+  assert.ok(js.includes("document.documentElement.dataset.bravaAnim"), "JS ativa o reveal");
+  // Movimento reduzido desliga a transição do reveal.
+  const reduced = css.slice(css.indexOf("prefers-reduced-motion"));
+  assert.ok(reduced.includes("[data-brava-arrival]") || reduced.includes("html[data-brava-anim]"), "reveal respeita movimento reduzido");
+});
+
+test("Stagger: cards do feed entram com atraso incremental", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const css = await readFile("react.css", "utf8");
+  assert.match(css, /\.react-news-grid \.react-news-card\s*\{[^}]*animation: react-fade-in 0\.45s ease both;/);
+  // O segundo card do SSR já traz o atraso inline (70ms por índice).
+  assert.match(pages.home, /animation-delay:70ms/);
+  assert.match(pages.home, /animation-delay:0ms/);
 });
 
 test("TV: os 13 canais com os mesmos data-attributes do bravatv.js", () => {

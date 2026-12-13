@@ -194,6 +194,34 @@
   box-shadow: 0 14px 30px rgb(0 0 0 / .4);
 }
 
+/* 3b. Reveal ao rolar: home-animado.js marca os elementos que entram na
+   tela com [data-brava-arrival]. Sem a regra abaixo o atributo não tinha
+   efeito nenhum (bug: o reveal existia no JS, mas nada no CSS reagia).
+   O estado escondido só vale quando o JS ativou a animação
+   (html[data-brava-anim]): sem JavaScript o conteúdo fica visível. */
+html[data-brava-anim] .catalog li,
+html[data-brava-anim] .renew-section,
+html[data-brava-anim] .progress-panel,
+html[data-brava-anim] .practice-workbench,
+html[data-brava-anim] #progresso,
+html[data-brava-anim] #apoio,
+html[data-brava-anim] #cursos {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+html[data-brava-anim] .catalog li[data-brava-arrival],
+html[data-brava-anim] .renew-section[data-brava-arrival],
+html[data-brava-anim] .progress-panel[data-brava-arrival],
+html[data-brava-anim] .practice-workbench[data-brava-arrival],
+html[data-brava-anim] #progresso[data-brava-arrival],
+html[data-brava-anim] #apoio[data-brava-arrival],
+html[data-brava-anim] #cursos[data-brava-arrival] {
+  opacity: 1;
+  transform: none;
+}
+
 /* 4. Telas pequenas: menos flutuação, nada sobre o texto. */
 @media (max-width: 720px) {
   .portal-masthead .home-floats { display: none; }
@@ -211,6 +239,13 @@
   .renew-card,
   #cursos.catalog > ul > li,
   .home-intro .study-card,
+  html[data-brava-anim] .catalog li,
+  html[data-brava-anim] .renew-section,
+  html[data-brava-anim] .progress-panel,
+  html[data-brava-anim] .practice-workbench,
+  html[data-brava-anim] #progresso,
+  html[data-brava-anim] #apoio,
+  html[data-brava-anim] #cursos,
   .portal-ctas .portal-archive { transition: none; }
   .renew-card:hover,
   .renew-card:focus-within,
