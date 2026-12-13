@@ -4,6 +4,17 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelHandle": "CazeTV",
+          "date": "2026-12-13",
+          "detail": "Espanha × Itália · final do Mundial Sub-17 · 13h de Brasília",
+          "id": "cazetv-final-mundial-sub17-2026",
+          "kind": "Final do Mundial Sub-17",
+          "name": "CazéTV",
+          "status": "programado",
+          "type": "video",
+          "videoId": "mc57OOLoFRc"
+        },
+        {
           "channelHandle": "goatbr",
           "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
           "date": "2026-12-10",
@@ -96,6 +107,6 @@
     }
   ],
   "note": "Agenda de candidatos oficiais para a BravaTV. Na seção transmissoes, cadastre apenas eventos programados, com data ISO; só a API confirma se podem tocar ao vivo. Os registros de rádio não são lidos pelo painel de TV.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-13",
   "version": 1
 }

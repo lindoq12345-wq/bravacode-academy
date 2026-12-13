@@ -84,6 +84,7 @@ async function refreshAgenda() {
     agendaStates.clear();
   }
   updateHeroLive();
+  updateTopFeatured();
 }
 
 function liveSources(category) {
@@ -456,6 +457,24 @@ function hideFeatured() {
   player.append(empty);
 }
 
+function updateTopFeatured() {
+  // Eventos da agenda ganham prioridade, mas só com confirmação da API.
+  for (const item of agendaVideos) {
+    const status = agendaStates.get(item.videoId);
+    if (isConfirmedTvLive(status)) {
+      showFeatured({ name: item.name, category: "esportes" }, {
+        ...status, title: item.detail, thumbnail: thumbnailUrl(item.videoId),
+      });
+      return;
+    }
+  }
+  const channelPick = (lastData?.channels || []).flatMap((channel) =>
+    liveEntries(channel).map((info) => ({ channel, info })),
+  ).sort((a, b) => (b.info.viewers || 0) - (a.info.viewers || 0))[0];
+  if (channelPick) showFeatured(channelPick.channel, channelPick.info);
+  else hideFeatured();
+}
+
 playerPlay.addEventListener("click", () => {
   if (featuredInfo) requestTvPlay(featuredInfo);
 });
@@ -476,7 +495,7 @@ async function refresh(manual = false) {
       syncExtraLiveCards(card, []);
     }
     lastData = null;
-    hideFeatured();
+    updateTopFeatured();
     updateHeroLive();
     lastCheck = Date.now();
     applyFilter();
@@ -491,7 +510,6 @@ async function refresh(manual = false) {
   lastCheck = Date.now();
   const byApiId = new Map((payload.channels || []).map((channel) => [channel.id, channel]));
   let liveCount = 0;
-  const liveChannels = [];
   for (const card of cards) {
     const info = byApiId.get(card.id);
     if (!info) {
@@ -502,10 +520,7 @@ async function refresh(manual = false) {
     showCard(card, info);
     const lives = liveEntries(info);
     syncExtraLiveCards(card, lives);
-    for (const live of lives) {
-      liveCount += 1;
-      liveChannels.push({ card, info: live });
-    }
+    liveCount += lives.length;
   }
   // Ordena os ao vivo primeiro dentro da grade, com as lives extras de um
   // canal logo depois do cartão base dele.
@@ -517,13 +532,7 @@ async function refresh(manual = false) {
     for (const extra of grid.querySelectorAll(`[data-extra-live="${card.id}"]`)) ordered.push(extra);
   }
   for (const element of ordered) grid.append(element);
-  // Destaque vai para a live com mais audiência — com duas lives no mesmo
-  // canal, a mais assistida não fica escondida atrás da mais recente.
-  const featuredPick = liveChannels
-    .filter(({ info }) => isConfirmedTvLive(info))
-    .sort((a, b) => (b.info.viewers || 0) - (a.info.viewers || 0))[0];
-  if (featuredPick) showFeatured(featuredPick.card, featuredPick.info);
-  else hideFeatured();
+  updateTopFeatured();
   updateHeroLive();
   const updated = payload.updatedAt ? clockFormat.format(new Date(payload.updatedAt)) : null;
   setStatus(
