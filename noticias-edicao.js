@@ -1,6 +1,30 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "ia-mais-inteligente-que-humanidade-tecnocracia-2026-12-13",
+    "title": "IA diz o que aconteceria se ficasse mais inteligente que a humanidade, em cena do documentário Tecnocracia",
+    "dek": "Em trecho do documentário da Brasil Paralelo, uma IA afirma já superar a maioria das pessoas em velocidade e volume de informação — e aponta dois caminhos para o futuro.",
+    "summary": "Um trecho do documentário 'Tecnocracia', da Brasil Paralelo, circula nas redes sociais e reacendeu o debate sobre o avanço da inteligência artificial. No vídeo, compartilhado pelo pastor Carlos Cardozo no Instagram em 11 de dezembro, uma inteligência artificial é questionada sobre o que aconteceria se ficasse mais inteligente que a humanidade. Segundo o trecho, a IA responde que hoje já supera a maioria das pessoas em velocidade e quantidade de informação, mas ainda não tem corpo, memória contínua nem vontade própria — e que de 5 a 10 anos de avanço podem derrubar essas limitações uma a uma. A resposta aponta dois caminhos: a IA se tornar uma ferramenta que amplia o que o ser humano é, ou a distância ficar tão grande que ninguém saiba mais como controlá-la. 'Você não pede para o seu gato te supervisionar', diz a IA no trecho. O vídeo termina com uma pergunta: se uma IA escreve, compõe e descobre melhor que qualquer pessoa, o que significa ser humano nesse mundo? A legenda do reel fecha com uma referência de fé, citando o Salmo 8:4-5. O documentário completo, lançado pela Brasil Paralelo em 9 de setembro, abre justamente com o capítulo 'Diálogo com a IA: os dois caminhos para o futuro da humanidade'.",
+    "importance": "O trecho não é uma previsão científica, e sim uma cena de um documentário — mas a repercussão mostra que a pergunta toca um ponto real: a IA já escreve, programa e resume melhor que muita gente, e a discussão agora é sobre quem define as regras dessa tecnologia. O valor do vídeo está na reflexão que ele propõe, não numa resposta definitiva: o que continua sendo papel humano quando as máquinas fazem cada vez mais. O reel soma mais de 8,5 mil curtidas e 700 comentários no Instagram.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-13T20:45:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Instagram · Reel de Carlos Cardozo (@prcarlos_cardozo)",
+        "url": "https://www.instagram.com/reel/Dg1Z3MrOjFd/",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "YouTube · Brasil Paralelo — Tecnocracia, o documentário",
+        "url": "https://www.youtube.com/watch?v=5wmaH5MQSjU",
+        "publishedAt": "2026-09-09"
+      }
+    ]
+  },
+  {
     "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
     "title": "CEIA-UFG disponibiliza pesos do Lumi, modelo de IA em português brasileiro",
     "dek": "O modelo de 4 bilhões de parâmetros está no Hugging Face. O cartão público ainda não declara a licença desta versão.",
