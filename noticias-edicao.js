@@ -4389,4 +4389,198 @@ export const editorialItems = [
       }
     ]
   },
+  {
+    "id": "goiania-t63-requalificacao-dez2026",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "title": "Goiânia lança reforma da T-63 com previsão de 120 dias",
+    "dek": "O recapeamento abrange quase dois quilômetros na região sul da capital.",
+    "summary": "A Prefeitura anunciou no sábado (12) a recuperação de 1,98 km da Avenida T-63, entre a Rua C-162 e a Praça Wilson Sales, no Setor Bueno. A obra tem orçamento de R$ 5,2 milhões em recursos federais.",
+    "importance": "Quem usa o trecho deve acompanhar os avisos de trânsito durante a obra. O prazo divulgado é uma estimativa, não uma data de entrega.",
+    "publishedAt": "2026-12-13T07:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Goiânia",
+        "url": "https://www.goiania.go.gov.br/agora/avenida-t-63-tera-pavimento-recuperado-em-obra-de-r-52-milhoes",
+        "publishedAt": "2026-12-12"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia launches T-63 roadworks with a 120-day estimate",
+        "dek": "Resurfacing will cover nearly two kilometres in the south of the city.",
+        "summary": "On Saturday, December 12, the city announced work on 1.98 km of Avenida T-63, between Rua C-162 and Praça Wilson Sales in Setor Bueno. The project has R$5.2 million in federal funding.",
+        "importance": "Drivers should check traffic notices. The 120-day estimate is not a confirmed completion date."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚启动T-63大道整修，预计工期120天",
+        "dek": "工程将翻修市区南部近两公里的路面。",
+        "summary": "戈亚尼亚市政府于12月12日宣布整修T-63大道，从C-162街至布埃诺区威尔逊·萨莱斯广场，全长1.98公里。项目获联邦资金520万雷亚尔。",
+        "importance": "途经该路段的驾驶者应留意交通通知。120天是预计工期，并非确定的竣工日期。"
+      },
+      "ru": {
+        "title": "В Гоянии начали ремонт проспекта T-63: работы рассчитаны на 120 дней",
+        "dek": "Покрытие обновят почти на двух километрах дорог на юге города.",
+        "summary": "12 декабря мэрия объявила о ремонте 1,98 км проспекта T-63 между улицей C-162 и площадью Вилсона Салиса в районе Сетор-Буэну. На работы выделено 5,2 млн реалов из федерального бюджета.",
+        "importance": "Водителям стоит следить за сообщениями об изменениях движения. 120 дней — расчётный срок, а не подтверждённая дата завершения."
+      }
+    }
+  },
+  {
+    "id": "goiania-petbea-castracao-2027",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "title": "Goiânia reúne serviços para pets no PetBea e anuncia 400 castrações gratuitas",
+    "dek": "O atendimento está previsto para janeiro de 2027; o anúncio não confirma inscrição imediata.",
+    "summary": "Lançado pela Prefeitura no sábado (12), o portal reúne informações sobre adoção, animais perdidos e denúncias de maus-tratos. No mesmo evento, a cidade anunciou 400 vagas para castração de cães e gatos.",
+    "importance": "Quem precisa do serviço pode consultar o PetBea para acompanhar a agenda e as orientações, sem presumir que uma vaga já esteja reservada.",
+    "publishedAt": "2026-12-13T07:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Goiânia",
+        "url": "https://www.goiania.go.gov.br/agora/goiania-lanca-portal-de-servicos-para-protecao-animal-e-anuncia-400-novas-vagas-de-castracao",
+        "publishedAt": "2026-12-12"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia launches PetBea and announces 400 free pet sterilisation slots",
+        "dek": "Appointments are expected in January 2027; the announcement does not confirm that registration has opened.",
+        "summary": "The city launched the portal on Saturday, December 12. It brings together information on adoption, lost pets and reporting animal abuse. At the launch, the city announced 400 slots for cats and dogs.",
+        "importance": "Pet owners can check PetBea for scheduling and instructions. A slot is not reserved simply by visiting the portal."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚上线宠物服务平台PetBea，并公布400个免费绝育名额",
+        "dek": "服务预计于2027年1月提供，公告未确认报名已开放。",
+        "summary": "市政府于12月12日上线平台，集中提供领养、寻找走失宠物和举报虐待动物的信息。同日公布了400个猫狗绝育名额。",
+        "importance": "有需要的宠物主人可通过PetBea查询安排和申请须知，访问网站并不代表已预约。"
+      },
+      "ru": {
+        "title": "Гояния запустила портал PetBea и объявила о 400 бесплатных стерилизациях",
+        "dek": "Приём намечен на январь 2027 года; открытие записи не подтверждено.",
+        "summary": "Мэрия запустила портал 12 декабря. На нём собрана информация об усыновлении и поиске животных, а также о подаче жалоб на жестокое обращение. В день запуска объявили о 400 местах для кошек и собак.",
+        "importance": "Владельцы могут следить за расписанием и правилами на PetBea. Посещение портала не означает, что место забронировано."
+      }
+    }
+  },
+  {
+    "id": "lnf-magnus-tri-2026",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "title": "Magnus vence em Joinville e conquista o terceiro título da Liga Nacional de Futsal",
+    "dek": "A equipe de Sorocaba fez 6 a 4 na volta depois de vencer a ida por 3 a 1.",
+    "summary": "O Magnus confirmou o título no sábado (12), no Centreventos Cau Hansen, em Santa Catarina. O clube também venceu a competição em 2014 e 2020.",
+    "importance": "O campeão terminou o mata-mata sem derrota. A final foi vencida nas duas partidas, sem necessidade de prorrogação.",
+    "publishedAt": "2026-12-13T07:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Liga Nacional de Futsal",
+        "url": "https://lnfoficial.com.br/noticias/magnus-tricampeao-lnf-cresol/",
+        "publishedAt": "2026-12-13"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Magnus wins in Joinville to take its third Brazilian futsal league title",
+        "dek": "The Sorocaba team took the second leg 6–4 after winning the first 3–1.",
+        "summary": "Magnus clinched the title on Saturday, December 12, at Centreventos Cau Hansen in Santa Catarina. The club previously won in 2014 and 2020.",
+        "importance": "The champions went unbeaten in the playoffs and won both legs of the final without needing extra time."
+      },
+      "zh-CN": {
+        "title": "马格努斯客胜若因维利，第三次夺得巴西全国五人制足球联赛冠军",
+        "dek": "来自索罗卡巴的马格努斯首回合3比1取胜，次回合再以6比4获胜。",
+        "summary": "球队于12月12日在圣卡塔琳娜州若因维利的考汉森会展中心锁定冠军。它此前于2014年和2020年夺冠。",
+        "importance": "马格努斯在淘汰赛阶段保持不败，并在决赛两回合均取胜，无需加时。"
+      },
+      "ru": {
+        "title": "«Магнус» победил в Жоинвили и в третий раз выиграл бразильскую футзальную лигу",
+        "dek": "Команда из Сорокабы выиграла ответную встречу со счётом 6:4, первую — 3:1.",
+        "summary": "«Магнус» завоевал титул 12 декабря в центре имени Кау Хансена в штате Санта-Катарина. Ранее клуб побеждал в 2014 и 2020 годах.",
+        "importance": "Чемпион прошёл плей-офф без поражений и выиграл обе встречи финала без дополнительного времени."
+      }
+    }
+  },
+  {
+    "id": "naegohyang-asfar-copa-campeoes-2027",
+    "category": "esportes",
+    "region": "mundo",
+    "title": "Naegohyang vence ASFAR e completa a fase final da Copa dos Campeões Feminina",
+    "dek": "O clube norte-coreano fez 1 a 0 em Rabat e garantiu a última vaga para Miami.",
+    "summary": "O Naegohyang derrotou o ASFAR, do Marrocos, no sábado (12), na segunda rodada da competição de clubes da FIFA. A etapa decisiva será disputada de 26 a 31 de janeiro de 2027.",
+    "importance": "O resultado fecha a lista de semifinalistas. É uma competição entre clubes, diferente da Copa do Mundo Feminina de seleções.",
+    "publishedAt": "2026-12-13T07:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "FIFA",
+        "url": "https://inside.fifa.com/news/dpr-korea-naegohyang-womens-champions-cup-2027-miami",
+        "publishedAt": "2026-12-12"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Naegohyang beats ASFAR to complete the Women's Champions Cup final field",
+        "dek": "The North Korean club won 1–0 in Rabat to book the last place in Miami.",
+        "summary": "Naegohyang beat Morocco's ASFAR on Saturday, December 12, in round two of FIFA's club tournament. The final stage runs from January 26 to 31, 2027.",
+        "importance": "The result completes the semi-final field. This is a club tournament, separate from the Women's World Cup for national teams."
+      },
+      "zh-CN": {
+        "title": "朝鲜故乡女足击败拉巴特皇家武装力量队，晋级女足冠军杯四强",
+        "dek": "故乡女足在拉巴特1比0取胜，拿到前往迈阿密的最后一个席位。",
+        "summary": "12月12日，故乡女足在国际足联俱乐部赛事第二轮击败摩洛哥拉巴特皇家武装力量队。决赛阶段将于2027年1月26日至31日举行。",
+        "importance": "四强名单由此确定。这是俱乐部赛事，不同于由国家队参加的女足世界杯。"
+      },
+      "ru": {
+        "title": "«Нэкохян» обыграл АСФАР и вышел в финальную стадию женского Кубка чемпионов",
+        "dek": "Клуб из КНДР победил в Рабате со счётом 1:0 и получил последнюю путёвку в Майами.",
+        "summary": "12 декабря «Нэкохян» обыграл марокканский АСФАР во втором раунде клубного турнира ФИФА. Финальный этап пройдёт с 26 по 31 января 2027 года.",
+        "importance": "Определились все полуфиналисты. Это клубный турнир, а не чемпионат мира среди сборных."
+      }
+    }
+  },
+  {
+    "id": "china-hh70-descarga-19835",
+    "category": "tech",
+    "region": "mundo",
+    "country": "china",
+    "title": "Experimento chinês mantém plasma por cerca de 5h30, diz empresa",
+    "dek": "O resultado do HH70 mede a duração da descarga e não demonstra geração de eletricidade.",
+    "summary": "A Energy Singularity informou em 11 de dezembro que o tokamak experimental HH70 manteve uma descarga de plasma por 19.835 segundos. É mais tempo do que os 11.339 segundos que a empresa havia divulgado em um teste anterior.",
+    "importance": "Operar por mais tempo é um desafio da pesquisa em fusão. O anúncio não informa a temperatura do plasma neste teste nem comprova produção de energia elétrica.",
+    "publishedAt": "2026-12-13T07:00:00-03:00",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Energy Singularity",
+        "url": "https://energysingularity.cn/en/news/index.php/2026/12/11/hh70-sets-new-world-record-for-longest-tokamak-discharge/",
+        "publishedAt": "2026-12-11"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Chinese fusion experiment sustained plasma for about 5½ hours, company says",
+        "dek": "The HH70 result measures discharge duration, not power generation.",
+        "summary": "On December 11, Energy Singularity said its experimental HH70 tokamak sustained a plasma discharge for 19,835 seconds, longer than the 11,339 seconds it had reported for an earlier test.",
+        "importance": "Sustained operation is a challenge in fusion research. The announcement did not disclose the plasma temperature for this test or demonstrate electricity generation."
+      },
+      "zh-CN": {
+        "title": "中国公司称HH70实验装置维持等离子体约5个半小时",
+        "dek": "这一结果衡量的是等离子体放电时长，并非发电成果。",
+        "summary": "能量奇点12月11日表示，实验托卡马克装置HH70将等离子体放电维持了19,835秒，高于该公司此前公布的11,339秒。",
+        "importance": "长时间运行是聚变研究的一项挑战。公告没有披露本次实验的等离子体温度，也没有证明实现发电。"
+      },
+      "ru": {
+        "title": "Китайская компания сообщила о поддержании плазмы около пяти с половиной часов",
+        "dek": "Результат HH70 показывает длительность разряда, а не выработку электроэнергии.",
+        "summary": "11 декабря Energy Singularity сообщила, что экспериментальный токамак HH70 поддерживал плазменный разряд 19 835 секунд. В предыдущем испытании компания сообщала о 11 339 секундах.",
+        "importance": "Длительная работа — одна из задач исследований управляемого синтеза. Температуру плазмы в этом испытании не раскрыли, а выработку электроэнергии не продемонстрировали."
+      }
+    }
+  },
 ];
