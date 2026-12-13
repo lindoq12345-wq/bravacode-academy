@@ -1,4 +1,5 @@
 import React from "react";
+import { responderSimulado, TICKETS_DEMONSTRACAO } from "./atendeai-simulado.js";
 import {
   CATEGORY_LABELS,
   SITE_URL,
@@ -149,62 +150,38 @@ export function VagasCard({ job }) {
   );
 }
 
-// Chat da demonstração do AtendeAI — porta do script inline original
-// (atendeai-demo.html): mesma API local, mesmos textos e mesmas sugestões.
-export const ATENDEAI_API_BASE_URL = "http://localhost:8000";
+// Chat da demonstração do AtendeAI — robô SIMULADO, 100% no navegador
+// (atendeai-simulado.js): responde fatura, sinal, reboot, Wi-Fi e APN e faz
+// transbordo simulado com protocolo DEMO-... quando não sabe. Nenhuma
+// chamada de rede, nenhum WhatsApp conectado, nenhum dado real. O chat
+// antigo só funcionava com a API local em localhost:8000 e, no site ao
+// vivo, mostrava "API de demonstração indisponível".
 export const ATENDEAI_SUGGESTIONS = [
-  "Meu pedido está atrasado e ainda não chegou",
-  "Quero cancelar meu pedido",
-  "Qual o horário de funcionamento?",
+  "Minha fatura venceu, como pago a segunda via?",
+  "Minha internet caiu, não tem sinal",
+  "Como reinicio o roteador?",
+  "Esqueci a senha do wifi",
+  "Meu chip não conecta, é APN?",
 ];
 
-export function AtendeAiChat() {
+export function AtendeAiChat({ onTransbordo }) {
   const [messages, setMessages] = React.useState([
-    { from: "bot", text: "Olá! Sou o atendente de demonstração. Pode me dizer o que aconteceu com o seu pedido?" },
+    { from: "bot", text: "Olá! Sou o atendente de demonstração do AtendeAI. Posso ajudar com fatura, sinal, reboot do roteador, Wi-Fi e APN. O que aconteceu?" },
   ]);
   const [input, setInput] = React.useState("");
-  const [status, setStatus] = React.useState("Verificando a API de demonstração…");
-  const [apiOk, setApiOk] = React.useState(false);
+  const [tickets, setTickets] = React.useState(TICKETS_DEMONSTRACAO);
+  const status = "Robô simulado — sem WhatsApp conectado. Nada do que você digita sai desta página.";
 
-  React.useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        const response = await fetch(`${ATENDEAI_API_BASE_URL}/`, { signal: AbortSignal.timeout(3000) });
-        if (cancelled) return;
-        if (response.ok) {
-          setApiOk(true);
-          setStatus("API de demonstração conectada. Demonstração · dados fictícios.");
-        } else {
-          setStatus("API de demonstração indisponível no momento. Ligue com: docker compose up -d");
-        }
-      } catch {
-        if (!cancelled) setStatus("API de demonstração indisponível no momento. Ligue com: docker compose up -d");
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
-
-  async function send(text) {
+  function send(text) {
     const clean = String(text ?? "").trim();
     if (clean.length < 3 || clean.length > 1000) return;
     setMessages((prev) => [...prev, { from: "user", text: clean }]);
     setInput("");
-    if (!apiOk) {
-      setMessages((prev) => [...prev, { from: "bot", text: "A API de demonstração está indisponível. No repositório do AtendeAI, ligue a API com docker compose up -d (ela roda na porta 8000)." }]);
-      return;
-    }
-    try {
-      const response = await fetch(`${ATENDEAI_API_BASE_URL}/assist`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ message: clean }),
-        signal: AbortSignal.timeout(15000),
-      });
-      const data = await response.json();
-      setMessages((prev) => [...prev, { from: "bot", text: data.reply ?? "Não consegui responder agora. Tente novamente." }]);
-    } catch {
-      setMessages((prev) => [...prev, { from: "bot", text: "Não consegui falar com a API de demonstração. Verifique se ela está ligada." }]);
+    const resposta = responderSimulado(clean);
+    setMessages((prev) => [...prev, { from: "bot", text: resposta.resposta }]);
+    if (resposta.tipo === "transbordo") {
+      setTickets((prev) => [...prev, { protocolo: resposta.protocolo, cliente: "Você (demonstração)", categoria: "Aguardando triagem", espera: "agora", status: "Aguardando" }]);
+      if (onTransbordo) onTransbordo(resposta.protocolo);
     }
   }
 
@@ -243,7 +220,7 @@ export function AtendeAiChat() {
           type="text"
           minLength={3}
           maxLength={1000}
-          placeholder="Ex.: Meu pedido está atrasado e ainda não chegou"
+          placeholder="Ex.: Minha internet caiu, não tem sinal"
           autoComplete="off"
           value={input}
           onChange={(event) => setInput(event.target.value)}
@@ -252,6 +229,17 @@ export function AtendeAiChat() {
         <button type="submit" id="demo-send" aria-label="Enviar mensagem" title="Enviar">Enviar</button>
       </form>
       <p className="demo-hint" id="demo-hint">A mensagem precisa ter de 3 a 1000 caracteres.</p>
+      <section aria-labelledby="demo-fila-title">
+        <h3 id="demo-fila-title">Fila da equipe — demonstração</h3>
+        <p className="react-muted">É assim que a equipe enxerga os casos que precisam de um humano. Se o seu caso cair em transbordo no chat, ele entra nesta fila só na sua tela e some ao recarregar a página.</p>
+        <ul className="demo-fila">
+          {tickets.map((ticket) => (
+            <li key={ticket.protocolo}>
+              <strong>{ticket.protocolo}</strong> · {ticket.cliente} · {ticket.categoria} · esperando há {ticket.espera} · {ticket.status}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   );
 }
