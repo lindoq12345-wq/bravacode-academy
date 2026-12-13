@@ -8,6 +8,8 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 - Retry CI: nova tentativa após o check do navegador falhar por timeout (exit 124) na PR #140.
 
+- Retry CI (2): segunda tentativa após o check do navegador falhar novamente por timeout (exit 124) na PR #140.
+
 - Redeploy: nova tentativa de publicação da matéria ao vivo Palmeiras x Mamelodi Sundowns (#135); o deploy anterior falhou só no check do navegador.
 
 - BravaTV: canal com mais de uma live simultânea mostra todas as transmissões na grade e no destaque (antes só a mais recente aparecia); o destaque vai para a live com mais audiência.
