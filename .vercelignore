@@ -13,6 +13,7 @@ firestore.rules
 supabase/
 .temp/
 eslint.config.js
-scripts/
+# NAO ignorar scripts/: build.mjs importa ./scripts/build-react.mjs no
+# build da Vercel; sem ele o deploy falha com ERR_MODULE_NOT_FOUND.
 dist/
 .dist-tmp-*/
