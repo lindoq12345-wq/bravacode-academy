@@ -1,6 +1,321 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "vila-nova-negocia-deyverson-serie-a-2027-2026-12-13",
+    "title": "Vila Nova negocia a contratação de Deyverson, ex-Palmeiras, para a Série A 2027",
+    "dek": "Atacante de 35 anos tem vínculo com a LDU até dezembro; conversas estão em andamento e o Tigre está confiante no acerto.",
+    "summary": "O Vila Nova negocia a contratação do atacante Deyverson, de 35 anos, para a temporada 2027. O vínculo dele com a LDU, do Equador, termina em dezembro de 2026. Segundo o jornalista Venê Casagrande, as conversas estão em andamento e a diretoria colorada está confiante no acerto. Deyverson soma 9 gols em 47 jogos pela LDU em 2026 e chegou às quartas de final da Libertadores com o time equatoriano. Pelo Palmeiras, ele venceu o Brasileirão de 2018 e a Libertadores de 2021, marcando o gol do título contra o Flamengo. O clube também sondou Pedro Raul e Dudu, mas as duas negociações travaram por questão salarial.",
+    "importance": "É o nome de maior peso cogitado pelo Tigre no retorno à Série A após 41 anos: um centroavante experiente, campeão da Libertadores, para um elenco que já tem reforços confirmados e o técnico Guto Ferreira renovado para 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Bolavip Brasil · Vila Nova-GO busca contratação de Deyverson, ex-Palmeiras",
+        "url": "https://br.bolavip.com/mercado-da-bola/vila-nova-contratacao-deyverson-ex-palmeiras",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "super-match-nana-silva-venus-alcaraz-guto-miguel-2026-12-13",
+    "title": "Naná Silva vence Venus Williams e Alcaraz supera Guto Miguel no Super Match",
+    "dek": "Exibição em São Paulo reuniu as promessas brasileiras contra campeões de Grand Slam; goiano de 17 anos entrou no lugar de João Fonseca.",
+    "summary": "Na noite de sábado (12), no Nubank Parque, em São Paulo, a brasileira Nauhany \"Naná\" Silva, de 16 anos, venceu a multicampeã Venus Williams, de 46 anos, no São Paulo Super Match. Na sequência, o espanhol Carlos Alcaraz, número 3 do mundo, venceu o brasileiro Guto Miguel, de 17 anos, por 2 sets a 0, com duplo 6/4. Guto — goiano, eleito melhor tenista juvenil do mundo na véspera — entrou no lugar de João Fonseca, que desistiu por questões físicas. As duas partidas de exibição tiveram problemas de iluminação na arena.",
+    "importance": "Noite histórica para o tênis brasileiro: duas das maiores promessas do país enfrentaram campeões de Grand Slam em casa. Para o goiano Guto Miguel, foi a confirmação do bom momento após o título mundial juvenil, noticiado ontem pelo Radar.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Flashscore · Alcaraz vence Guto Miguel em exibição em São Paulo",
+        "url": "https://www.flashscore.com.br/noticias/alcaraz-vence-brasileiro-guto-miguel-em-duelo-de-exibicao-no-estadio-do-palmeiras/f3B80O5k/",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "f1-antonelli-trofeu-campeao-fia-mantem-punicao-norris-2026-12-13",
+    "title": "Antonelli recebe o troféu de campeão da F1 e FIA mantém punição de Norris",
+    "dek": "Cerimônia em Xangai encerrou a temporada 2026; McLaren teve o pedido de revisão rejeitado e segue em quarto no Mundial de Construtores.",
+    "summary": "Na cerimônia de premiação da FIA em Xangai, neste sábado (12), o italiano Andrea Kimi Antonelli, de 20 anos, recebeu oficialmente o troféu de campeão mundial de Fórmula 1 de 2026 — o mais jovem campeão da história da categoria, com 442 pontos, dez vitórias, 18 pódios e sete poles. O vice-campeonato ficou com Max Verstappen, 101 pontos atrás, e George Russell terminou em terceiro. A Mercedes conquistou o Mundial de Construtores. No mesmo dia, a FIA rejeitou o pedido de revisão da McLaren e manteve a punição de cinco segundos a Lando Norris no GP de Abu Dhabi, confirmando a McLaren em quarto no Mundial de Construtores. O japonês Yuki Tsunoda venceu o prêmio de melhor ultrapassagem do ano, pela manobra sobre Pierre Gasly em Zandvoort.",
+    "importance": "A cerimônia encerra oficialmente a temporada 2026 da F1 e define a classificação final: Antonelli entra para a história como o campeão mais jovem, e a decisão sobre Norris fecha o último capítulo esportivo do ano antes da pré-temporada de 2027, no Bahrein.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Grande Prêmio · FIA mantém punição de Norris; Antonelli recebe troféu",
+        "url": "https://grandepremio.com/br/f1/f1-hoje-fia-mantem-punicao-de-norris-antonelli-recebe-trofeu-e-tsunoda-e-premiado/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "lula-adia-anuncio-ministros-g20-supersalarios-2026-12-13",
+    "title": "Lula adia anúncio de ministros para depois do G20 e promete projeto contra supersalários",
+    "dek": "Só dois nomes estão oficializados: Trabuco na Fazenda e Alckmin na Segurança Pública; projeto contra supersalários vai ao Congresso na segunda (14).",
+    "summary": "Em live na noite de sábado (12), com o deputado André Janones, o presidente Lula disse que vai adiar o anúncio dos ministros do quarto mandato para depois da viagem ao G20, em Miami, nos dias 14 e 15 de dezembro. Ele afirmou que não queria anunciar os nomes e viajar em seguida, porque \"gente que não foi escolhida vai ficar chateada\". Até agora, só dois nomes estão oficializados: Luiz Carlos Trabuco, na Fazenda, e Geraldo Alckmin, no novo Ministério da Segurança Pública. Na mesma live, Lula anunciou que envia ao Congresso nesta segunda-feira (14) um projeto de lei contra os supersalários no funcionalismo público.",
+    "importance": "É o desdobramento do anúncio de Gilberto Kassab nas Cidades, publicado ontem: o ministério só será fechado na semana do retorno do G20, e o quarto mandato começa em janeiro de 2027. O projeto contra supersalários mexe diretamente com os salários acima do teto no funcionalismo — um tema que volta ao Congresso junto com o pacote fiscal.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Notícias · Lula adia anúncio de ministros",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/12/lula-adia-anuncio-de-ministros-e-promete-afastar-acusados-por-corrupcao.ghtm",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "salario-minimo-2027-1743-inpc-pib-2026-12-13",
+    "title": "Salário mínimo de 2027 deve ser de R$ 1.743, pela conta com INPC e PIB",
+    "dek": "Reajuste de 7,53% (R$ 122) sobre os R$ 1.621 atuais; valor só vira oficial com decreto presidencial, esperado para o fim de dezembro.",
+    "summary": "O salário mínimo deve subir de R$ 1.621 para R$ 1.743 a partir de 1º de janeiro de 2027, um reajuste de 7,53%, ou R$ 122 a mais por mês. A conta fechou na sexta-feira (11), depois que o IBGE divulgou o INPC de novembro: 4,89% em 12 meses. Pela Lei 14.663/2023, o piso soma a inflação (INPC) ao ganho real do PIB de dois anos antes — o PIB de 2025 foi revisado para 2,5%. Aplicados os dois índices, o valor chega a R$ 1.742,77, e a lei manda arredondar para o real inteiro seguinte: R$ 1.743. O valor só vira oficial com decreto presidencial, previsto para o fim de dezembro.",
+    "importance": "O piso é a referência para milhões de salários, aposentadorias, pensões e benefícios do INSS, além de contribuições e despesas do governo. O valor ficou R$ 2 acima dos R$ 1.741 previstos no projeto de Orçamento enviado ao Congresso em agosto.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Investidor10 · Salário mínimo sobe R$ 122 e chega a R$ 1.743 em janeiro de 2027",
+        "url": "https://investidor10.com.br/noticias/salario-minimo-sobe-r-122-e-chega-a-r-1-743-em-janeiro-de-2027-124427/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "concurso-aparecida-goiania-educacao-2956-vagas-2026-12-13",
+    "title": "Concurso da Educação de Aparecida de Goiânia prorroga inscrições até segunda (15)",
+    "dek": "São 2.956 vagas imediatas e 3.903 para cadastro de reserva, com salários de até R$ 4.508,28; provas em 31 de janeiro de 2027.",
+    "summary": "A Prefeitura de Aparecida de Goiânia prorrogou até 15 de dezembro as inscrições do concurso público da Educação, conforme o Edital Complementar nº 02/2026, publicado no Diário Oficial do município em 8 de dezembro. São 2.956 vagas imediatas e 3.903 para cadastro de reserva, para agente educativo, auxiliar de secretaria e professores de nível médio, técnico e superior. Os salários chegam a R$ 4.508,28. As inscrições são só pela internet, no portal do Instituto Verbena/UFG, com taxa de R$ 130 (nível médio/técnico) ou R$ 150 (superior). As provas objetiva e de redação serão em 31 de janeiro de 2027. É a retomada do concurso da Educação no município após 13 anos.",
+    "importance": "É o maior concurso do Centro-Oeste nesta semana e a prorrogação reabre a chance para quem perdeu o prazo original, que terminava em 9 de dezembro. São quase 3 mil vagas imediatas na rede municipal de ensino, com inscrições abertas só até segunda-feira.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Aparecida de Goiânia · Concurso da Educação prorrogado até 15/12",
+        "url": "https://aparecida.go.gov.br/concurso-da-educacao-de-aparecida-tem-inscricoes-prorrogadas-ate-15-de-dezembro",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "pss-ministerio-saude-759-vagas-ate-14-dezembro-2026-12-13",
+    "title": "Seleção do Ministério da Saúde encerra inscrições nesta segunda (14): 759 vagas",
+    "dek": "São 300 vagas imediatas e 459 de cadastro de reserva, para nível superior, com salários de R$ 4.740,51 a R$ 10.354,29; prova em 17 de janeiro.",
+    "summary": "O processo seletivo simplificado do Ministério da Saúde (Edital nº 1/2026) encerra as inscrições às 23h59 desta segunda-feira (14), no site do Instituto Avalia. São 759 oportunidades de nível superior — 300 imediatas e 459 para cadastro de reserva — em seis perfis: técnico administrativo, gestor e quatro especialidades de analista. Os salários vão de R$ 4.740,51 a R$ 10.354,29, mais auxílio-alimentação de R$ 1.192. É contratação temporária, por um ano, prorrogável. A taxa é de R$ 60, com pagamento até 15 de dezembro, e a prova objetiva será em 17 de janeiro de 2027, em sete capitais, incluindo Goiânia e Brasília.",
+    "importance": "É uma das maiores seleções federais abertas no momento, com salário inicial alto para nível superior e vagas em sete capitais. O prazo vence amanhã — quem deixar para depois perde a chance.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Gran Cursos Online · Concurso Ministério da Saúde: edital aberto com 759 vagas!",
+        "url": "https://blog.grancursosonline.com.br/concurso-ministerio-da-saude-temporarios/",
+        "publishedAt": "2026-12-09"
+      }
+    ]
+  },
+  {
+    "id": "concurso-policia-civil-pe-1315-vagas-ate-16-dezembro-2026-12-13",
+    "title": "Concurso da Polícia Civil de Pernambuco: inscrições para 1.315 vagas até terça (16)",
+    "dek": "São 1.200 vagas de agente, 70 de escrivão e 45 de delegado, com salários de R$ 5.667,92 a R$ 13.560; provas em março de 2027.",
+    "summary": "O concurso da Polícia Civil de Pernambuco (Edital nº 1/2026, banca Cebraspe) recebe inscrições até as 18h de terça-feira (16), no site do Cebraspe. São 1.315 vagas imediatas de nível superior: 1.200 de agente de polícia, 70 de escrivão e 45 de delegado. Os salários iniciais são de R$ 5.667,92 para agente e escrivão e de R$ 13.560 para delegado. As taxas são de R$ 250 (agente e escrivão) e R$ 350 (delegado), com pagamento até 18 de dezembro. As provas objetiva e discursiva serão em 7 e 14 de março de 2027.",
+    "importance": "É um dos maiores concursos policiais do país, com mais de mil vagas e salário inicial acima de R$ 5,6 mil para qualquer área de formação superior. O prazo fecha na terça — restam poucos dias.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Gran Cursos Online · Concurso PC PE: inscrições abertas; 1.315 vagas!",
+        "url": "https://blog.grancursosonline.com.br/concurso-policia-civil-pe/",
+        "publishedAt": "2026-12-04"
+      }
+    ]
+  },
+  {
+    "id": "natal-do-bem-goias-27-mil-brinquedos-2026-12-13",
+    "title": "Natal do Bem entrega mais de 27 mil brinquedos em Aparecida e Anápolis",
+    "dek": "Campanha do Governo de Goiás prevê 600 mil brinquedos nos 246 municípios, com investimento de R$ 24,84 milhões em 2026.",
+    "summary": "O governador Daniel Vilela entregou, neste sábado (12), mais de 27 mil brinquedos da campanha Natal do Bem 2026 em Aparecida de Goiânia e Anápolis. Em Aparecida, mais de 15 mil brinquedos foram entregues na Cidade Administrativa Maguito Vilela; em Anápolis, 12 mil crianças receberam presentes no Ginásio Internacional Newton de Faria, e o município ainda receberá outros 14 mil, totalizando 26 mil. A campanha, realizada pelo Governo de Goiás por meio da OVG, prevê distribuir mais de 600 mil brinquedos nos 246 municípios goianos, com investimento de R$ 24,84 milhões neste ano.",
+    "importance": "É a maior ação natalina do Estado: desde 2019, a campanha já distribuiu mais de 3,8 milhões de brinquedos, com R$ 98,9 milhões investidos. A programação segue até 3 de janeiro de 2027 no Centro Cultural Oscar Niemeyer, em Goiânia, com entrada gratuita.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás de Notícias · Natal do Bem distribui brinquedos em Aparecida e Anápolis",
+        "url": "https://agencia.go.gov.br/criancas-de-aparecida-de-goiania-e-anapolis-recebem-brinquedos-do-natal-do-bem/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "sbt-praca-e-nossa-fim-39-anos-carlos-alberto-2026-12-13",
+    "title": "SBT encerra “A Praça é Nossa” após 39 anos e Carlos Alberto de Nóbrega se aposenta",
+    "dek": "Humorístico está no ar desde 1987; último episódio inédito vai ao ar em 17 de dezembro e em 2027 o programa segue só com reprises.",
+    "summary": "O SBT confirmou nesta sexta-feira (11) o fim da produção de episódios inéditos de \"A Praça é Nossa\", no ar desde 7 de maio de 1987. O apresentador Carlos Alberto de Nóbrega, de 90 anos, decidiu se aposentar para priorizar a saúde e o descanso. O último episódio inédito vai ao ar em 17 de dezembro; em 2027, o programa segue na grade apenas com reprises. O assunto foi o termo mais buscado do Brasil no Google em 12 de dezembro.",
+    "importance": "É o fim de um dos humorísticos mais longevos da TV brasileira, após 39 anos ininterruptos, e um dos assuntos mais comentados das redes neste fim de semana. A Praça marcou gerações — do banco da praça saíram personagens que viraram parte da cultura popular.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Splash · SBT encerra A Praça é Nossa após 39 anos",
+        "url": "https://www.uol.com.br/splash/noticias/2026/12/11/sbt-encerra-a-praca-e-nossa-apos-39-anos-carlos-alberto-se-aposenta.ghtm",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "openai-chatgpt-agua-energia-pergunta-2026-12-13",
+    "title": "OpenAI revela água e energia por pergunta ao ChatGPT — e admite o limite dos números",
+    "dek": "Pergunta típica usa 0,33 Wh e 0,002 ml de água no data center; médias são bem maiores e o estudo exclui treino, chips e construção.",
+    "summary": "A OpenAI publicou na quarta-feira (9) os primeiros números medidos de água e energia por pergunta ao ChatGPT: a pergunta típica (mediana) usa 0,33 Wh de eletricidade — o equivalente a 15 segundos de TV ligada — e 0,002 ml de água no data center, uma gota do tamanho de um grão de gergelim. Mas as médias são bem maiores: 2,9 Wh e 0,97 ml por pergunta, puxadas por tarefas longas. A própria OpenAI admite o limite: o estudo \"mede perguntas, não comunidades\" — não mostra o impacto total nem o efeito de cada data center sobre a água e a rede elétrica local. Treinamento de modelos, fabricação de chips e construção de data centers ficaram fora da conta.",
+    "importance": "É a primeira vez que um grande laboratório de IA publica números medidos por pergunta, e o debate mostra que o custo ambiental da IA não cabe numa comparação simpática: quem usa IA pesada — código e agentes — puxa a média para cima, e o impacto real está nas comunidades vizinhas aos data centers.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "OpenAI · Inference Water and Energy Use",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "publishedAt": "2026-12-09"
+      },
+      {
+        "name": "Insurance Journal · OpenAI Says 30 Million Queries Equal Shower's Worth of Water",
+        "url": "https://www.insurancejournal.com/news/national/2026/12/11/895424.htm",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
+    "id": "anfavea-kits-chineses-isencao-tarifa-35-2026-12-13",
+    "title": "Anfavea e sindicato querem fim da isenção de kits chineses de BYD e GWM",
+    "dek": "Cota de US$ 463 milhões para importar kits sem imposto vence em 31/12; a partir de 1º de janeiro, o imposto sobre kits CKD sobe para 35%.",
+    "summary": "A Anfavea (associação das montadoras) e o Sindicato dos Metalúrgicos do ABC pediram ao governo que deixe expirar em 31 de dezembro a permissão de importar sem imposto kits CKD e SKD de carros elétricos, avaliada em US$ 463 milhões. A partir de 1º de janeiro de 2027, o imposto de importação sobre os kits CKD sobe para 35%. As entidades dizem que montar carros com kits importados da China traz menos benefício à economia local do que produzir com peças nacionais — dos 190 mil veículos a mais produzidos no Brasil de janeiro a novembro, 169 mil saíram de linhas que trabalham com kits importados. A BYD diz que pretende passar de 50% de peças nacionais a partir do início de 2027, e a GWM já faz soldagem e pintura localmente em Iracemápolis (SP).",
+    "importance": "A decisão pode encarecer os elétricos chineses no Brasil em 2027 — ou acelerar a nacionalização da produção, com mais empregos e peças brasileiras nos carros da BYD e da GWM. O tema afeta direto quem pensa em comprar um elétrico nos próximos meses.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Notícias Automotivas · Montagem de carros chineses une montadoras e metalúrgicos",
+        "url": "https://www.noticiasautomotivas.com.br/montagem-de-carros-chineses-no-brasil-une-montadoras-e-metalurgicos-em-cobranca-ao-governo-pelo-fim-da-isencao-para-kits-importados/",
+        "publishedAt": "2026-12-12"
+      },
+      {
+        "name": "Charjin · Brazil's duty-free quota for hybrid and EV kits ends on 31 December",
+        "url": "https://charjin.com/stories/brazil-hybrid-ev-kit-duty-free-quota-ends-35-percent-byd-gwm",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "marvel-vingadores-guerras-secretas-17-dezembro-2027-2026-12-13",
+    "title": "Marvel confirma Vingadores: Guerras Secretas para 17 de dezembro de 2027",
+    "dek": "Filme chega um ano depois de Vingadores: Doutor Destino, que estreia em 17 de dezembro de 2026; filmagens começam em 6 de janeiro de 2027.",
+    "summary": "Apesar dos rumores de adiamento, a Marvel confirmou novamente Vingadores: Guerras Secretas para 17 de dezembro de 2027, conforme o calendário de lançamentos divulgado pela Disney, que inclui também Frozen 3 para 24 de novembro. O filme chega exatamente um ano depois de Vingadores: Doutor Destino, que estreia em 17 de dezembro de 2026 com Robert Downey Jr. como o vilão. A corrida contra o tempo é grande: as filmagens de Guerras Secretas só começam em 6 de janeiro de 2027, deixando menos de um ano para finalizar o longa.",
+    "importance": "É a confirmação oficial do encerramento da saga do multiverso do MCU, um dos filmes mais aguardados pelos fãs, e a data mantida mostra que a Marvel vai manter o ritmo de um Vingadores por ano.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Omelete · Marvel confirma Vingadores: Guerras Secretas para 2027",
+        "url": "https://www.omelete.com.br/filmes/vingadores-guerras-secretas-marvel-confirma-2027",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "samsung-1212-galaxy-a57-1699-pix-2026-12-13",
+    "title": "12.12 da Samsung: Galaxy A57 5G sai por R$ 1.699 no Pix na loja oficial",
+    "dek": "Campanha vai de 7 a 27 de dezembro, com até 50% de desconto e parcelamento em até 18x sem juros; Vision AI TV 55\" sai por R$ 5.699,08.",
+    "summary": "A loja oficial da Samsung Brasil colocou no ar a campanha de 12.12 e ofertas de fim de ano, válida de 7 a 27 de dezembro, com até 50% de desconto e parcelamento em até 18x sem juros. O destaque é o Galaxy A57 5G (128 GB), que cai de R$ 3.799 para R$ 1.699 no Pix com o cupom LIVE1212 e frete grátis. A campanha inclui ainda a Vision AI TV 55\" Micro RGB por R$ 5.699,08 no Pix (de R$ 8.999) e o Galaxy Tab S12 Ultra por R$ 7.359,08 no Pix (de R$ 11.999).",
+    "importance": "É a última grande data de varejo do ano, com descontos reais na loja oficial — bom momento para quem quer trocar de celular ou TV antes do Natal, sem depender de revendedor.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Seletronic · 12.12 Samsung 2026: 57 ofertas oficiais com até 50% OFF",
+        "url": "https://seletronic.com.br/12-12-samsung-2026-ofertas-oficiais-smartphones-tvs-notebooks-eletrodomesticos/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "smart-tv-samsung-32-920-amazon-1212-2026-12-13",
+    "title": "Smart TV Samsung de 32 polegadas com HDR sai por menos de R$ 1 mil no 12.12",
+    "dek": "Modelo 2025 (LS32H5000FGXZD) sai por R$ 920,55 à vista no Pix na Amazon, com PurColor, Tizen e sete anos de atualizações.",
+    "summary": "No 12.12 da Amazon, a Smart TV Samsung LED de 32 polegadas (modelo 2025, LS32H5000FGXZD) sai por R$ 920,55 à vista no Pix, com mais de R$ 450 de desconto. O modelo tem tecnologia PurColor, HDR e o sistema Tizen para acessar os aplicativos sem aparelho extra, com sete anos de atualizações garantidas. Tem duas entradas HDMI, é bivolt (110 V e 220 V) e tem resolução HD (1366 x 768) e taxa de 60 Hz — opção para quarto ou segundo cômodo sem exigir muito do bolso.",
+    "importance": "TV de marca grande abaixo de R$ 1 mil é o tipo de oferta que o público procura no fim de ano, e o preço foi publicado pela fonte na data da promoção. Para uma segunda TV, o custo-benefício é o ponto forte.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "AdoroCinema · Smart TV Samsung de 32 polegadas com HDR no 12.12 da Amazon",
+        "url": "https://www.adorocinema.com/amp/noticias/filmes/noticia-1000236862/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-descartes-penso-logo-existo-2026-12-13",
+    "title": "Filosofia · Frase do dia: “Penso, logo existo”, de René Descartes",
+    "dek": "Descartes (1596–1650), filósofo e matemático francês, no Discurso sobre o Método (1637), a obra que funda a filosofia moderna.",
+    "summary": "A frase do dia é \"Penso, logo existo\", tradução consagrada de \"je pense, donc je suis\", de René Descartes (1596–1650), filósofo e matemático francês, no Discurso sobre o Método, publicado em 1637. No livro, Descartes conta como decidiu duvidar de tudo o que podia ser duvidado — até perceber que o próprio ato de duvidar provava que ele existia como ser pensante. Dessa certeza, ele fez o primeiro princípio de toda a sua filosofia.",
+    "importance": "É a frase mais famosa da filosofia moderna e ensina um método útil para a vida: antes de aceitar qualquer ideia, questione — e confie no seu próprio raciocínio. Para quem estuda, trabalha ou decide o próximo passo, é um lembrete de que pensar por conta própria é o começo de tudo.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-13T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Discurso sobre o Método, consultado em 13/12/2026",
+        "url": "https://pt.wikipedia.org/wiki/Discurso_sobre_o_M%C3%A9todo",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "amd-compra-taalas-chip-ia-gravada-silicio-2026",
     "title": "AMD compra Taalas por US$ 2,9 bi e aposta em chip com IA gravada no silício",
     "dek": "Startup de Toronto grava os pesos de um modelo de IA direto no chip, sem buscar na memória. A promessa é IA offline e veloz — com um preço: o modelo não pode ser atualizado.",
