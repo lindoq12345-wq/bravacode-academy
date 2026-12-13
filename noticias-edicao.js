@@ -15,11 +15,13 @@ export const editorialItems = [
     "sources": [
       {
         "name": "CEIA-UFG · Cartão oficial do Lumi-4B",
-        "url": "https://huggingface.co/ceia-research/lumi-4b"
+        "url": "https://huggingface.co/ceia-research/lumi-4b",
+        "publishedAt": "2026-11-06"
       },
       {
         "name": "BBSIA · CEIA Lumi: pesos e condições de uso",
-        "url": "https://bancobrasileiro.ia.br/modelos/ceia-lumi"
+        "url": "https://bancobrasileiro.ia.br/modelos/ceia-lumi",
+        "publishedAt": "2026-11-08"
       }
     ]
   },
@@ -530,7 +532,8 @@ export const editorialItems = [
       },
       {
         "name": "FIFA · Relato oficial da final do Mundial Sub-17",
-        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title"
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title",
+        "publishedAt": "2026-12-12"
       }
     ]
   },
@@ -1978,7 +1981,8 @@ export const editorialItems = [
     "sources": [
       {
         "name": "FIFA · Relato oficial da final do Mundial Sub-17",
-        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title"
+        "url": "https://www.fifa.com/en/tournaments/mens/u17worldcup/qatar-2026/articles/italy-beat-spain-to-clinch-u-17-world-cup-title",
+        "publishedAt": "2026-12-12"
       },
       {
         "name": "FIFA · Itália x França",
@@ -1996,7 +2000,7 @@ export const editorialItems = [
         "publishedAt": "2026-06-05"
       }
     ],
-    "publishedAt": "2026-12-10T22:32:39Z",
+    "publishedAt": "2026-12-13T20:29:00Z",
     "breaking": false,
     "featuredUntil": "2026-12-11T10:00:00Z"
   },
