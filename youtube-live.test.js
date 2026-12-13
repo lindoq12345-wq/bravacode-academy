@@ -74,7 +74,7 @@ test("devolve todas as lives simultâneas de um canal, não só a primeira", () 
   assert.deepEqual(pickLiveVideos(null), []);
 });
 
-test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 13);
+test("o catálogo inicial tem IDs válidos, únicos e categorias conhecidas", () => {  assert.equal(BRAVA_TV_CHANNELS.length, 14);
   const ids = new Set();
   for (const channel of BRAVA_TV_CHANNELS) {
     assert.match(channel.id, /^UC[A-Za-z0-9_-]{22}$/, channel.name);
@@ -153,6 +153,12 @@ test("o canal com duas lives simultâneas devolve todas em lives", async () => {
         { snippet: { resourceId: { videoId: "AAAAAAAAAAA" } } },
       ] }) };
     }
+    if (url.includes("id=R0ZJ4uevOd4,")) {
+      return { ok: true, json: async () => ({ items: [
+        { id: "5XOm801fd_c", status: { embeddable: false }, snippet: { title: "Sinal que não permite embed" }, liveStreamingDetails: { actualStartTime: "2026-12-12T17:00:00Z" } },
+        { id: "R0ZJ4uevOd4", status: { embeddable: true }, snippet: { title: "SBT ao vivo", channelId: "UCR3TOnFWDeAlT-Ho6LueDmg" }, liveStreamingDetails: { actualStartTime: "2026-12-12T18:00:00Z" } },
+      ] }) };
+    }
     assert.match(url, /\/videos\?part=liveStreamingDetails,snippet,status&id=5XOm801fd_c,AAAAAAAAAAA&key=chave-de-teste/);
     return { ok: true, json: async () => ({ items: [
       { id: "5XOm801fd_c", status: { embeddable: true }, snippet: { title: "Palmeiras x Sundowns ao vivo", thumbnails: {} }, liveStreamingDetails: { actualStartTime: "2026-12-12T17:00:00Z", concurrentViewers: "1700000" } },
@@ -166,6 +172,9 @@ test("o canal com duas lives simultâneas devolve todas em lives", async () => {
     assert.equal(getv.live, true);
     assert.deepEqual(getv.lives.map((video) => video.videoId), ["5XOm801fd_c", "AAAAAAAAAAA"]);
     assert.equal(getv.videoId, "5XOm801fd_c");
+    const sbt = body.json.channels.find((channel) => channel.handle === "sbt");
+    assert.equal(sbt.videoId, "R0ZJ4uevOd4");
+    assert.equal(sbt.lives[0].embeddable, true);
   } finally {
     if (previousKey === undefined) delete process.env.YOUTUBE_API_KEY;
     else process.env.YOUTUBE_API_KEY = previousKey;
