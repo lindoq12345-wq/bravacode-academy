@@ -20,7 +20,23 @@ buildSync({
   logLevel: "silent",
 });
 const { renderAll } = createRequire(import.meta.url)(entry);
+const { renderAllWithInitial } = createRequire(import.meta.url)(entry);
 const pages = renderAll();
+const { fragments, initial } = renderAllWithInitial();
+
+// As props iniciais do cliente têm que ser exatamente os dados do SSR:
+// sem elas o cliente hidrata com lista vazia e o React acusa erro #418.
+test("Hidratação: props iniciais idênticas aos dados do SSR", () => {
+  assert.equal(typeof fragments.radar, "string");
+  assert.ok(initial.radar.initialItems.length >= 9, "radar tem itens iniciais");
+  assert.ok(initial.home.initialItems.length >= 9, "home tem itens iniciais");
+  assert.equal(initial.radar.initialItems[0].id, initial.home.initialItems[0].id);
+  assert.ok(pages.radar.includes(initial.radar.initialItems[0].title), "primeira manchete no SSR");
+  assert.ok(initial.esporte.initialItems.every((item) => item.category === "esportes"));
+  assert.deepEqual(initial.vagas, { initialJobs: [] });
+  assert.deepEqual(initial.tv, {});
+  assert.deepEqual(initial.atendeai, {});
+});
 
 test("SSR gera todas as páginas migradas", () => {
   for (const page of ["home", "radar", "esporte", "tv", "vagas", "atendeai"]) {
@@ -38,27 +54,46 @@ test("Radar: cartões de notícia com título, fonte e link de artigo", () => {
 });
 
 test("Radar: nenhuma manchete de tragédia nos títulos renderizados", () => {
-  const titles = [...pages.radar.matchAll(/<h3><a[^>]*>([^<]+)<\/a><\/h3>/g)].map((m) => m[1]);
+  // O cartão fiel ao vanilla tem h3 com o título em texto (o link "Ler" é
+  // separado, com data-news-open); o título não fica dentro de <a>.
+  const titles = [...pages.radar.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
   assert.ok(titles.length >= 9, "há manchetes renderizadas");
   const forbidden = /morte|morreu|assassin|homicídio|crime violento|acidente fatal/i;
   for (const title of titles) assert.doesNotMatch(title, forbidden, title);
 });
 
-test("Home: painel com estatísticas, hub e Pix", () => {
+test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
+  // O painel React NÃO duplica o hub nem a seção Pix: a capa já tem o hub
+  // do portal (app.js) e a seção #apoio estática com o widget Pix — duas
+  // cópias geravam nomes acessíveis duplicados e ids #apoio duplicados.
   assert.match(pages.home, /Painel Radar em Foco/);
   assert.match(pages.home, /480h/);
-  assert.match(pages.home, /Radar do Esporte/);
-  assert.match(pages.home, /Apoie via Pix/);
-  assert.match(pages.home, /bravacodeacademy@gmail\.com/);
+  assert.match(pages.home, /Últimas do Radar/);
+  assert.match(pages.home, /Filosofia · Pensamento do dia/);
+  assert.doesNotMatch(pages.home, /id="apoio"/);
 });
 
 test("TV: os 13 canais com os mesmos data-attributes do bravatv.js", () => {
   const cards = [...pages.tv.matchAll(/data-channel-id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(cards.length, 13);
   assert.ok(cards.includes("UCgCKagVhzGnZcuP9bSMgMCg"), "ge tv presente");
-  assert.match(pages.tv, /Esportes · 3/);
-  assert.match(pages.tv, /Notícias · 6/);
-  assert.match(pages.tv, /FAST TV · 4/);
+  // renderToString separa nós de texto adjacentes com <!-- --> (necessário
+  // para a hidratação); ignora os separadores ao conferir os rótulos.
+  const tv = pages.tv.replaceAll("<!-- -->", "");
+  assert.match(tv, /Esportes · 3/);
+  assert.match(tv, /Notícias · 6/);
+  assert.match(tv, /FAST TV · 4/);
+});
+
+// O bravatv.js usa #bravatv-empty no filtro; a migração React a removeu e
+// o filtro quebrava com TypeError. O brava-press.js não pode decorar nada
+// dentro de #react-root, senão a hidratação falha (erro React #418).
+test("TV: linha de filtro vazia presente e press sem tocar na raiz React", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const tvHtml = await readFile("bravatv.html", "utf8");
+  assert.match(tvHtml, /<p class="bravatv-empty" id="bravatv-empty" hidden>/);
+  const press = await readFile("brava-press.js", "utf8");
+  assert.ok(press.includes("closest('#react-root')"), "press ignora #react-root");
 });
 
 test("Esporte: seção de notícias com os ids que os outros módulos esperam", () => {

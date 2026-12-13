@@ -35,21 +35,31 @@ const publicFiles = [
 const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
 try {
   // 1) Bundle React + SSR das páginas migradas (src/react/*).
-  const fragments = await buildReact();
+  const { fragments, initial } = await buildReact();
   for (const name of publicFiles) {
     const source = path.join(root, name);
     const entry = await lstat(source);
     if (!entry.isFile()) throw new Error(`O arquivo público deve ser um arquivo regular: ${name}`);
     await copyFile(source, path.join(stage, name));
   }
-  // 2) Injeta o HTML inicial (SSR) nas páginas React, marcando hidratação.
+  // 2) Injeta o HTML inicial (SSR) nas páginas React, marcando hidratação,
+  // e as props iniciais (window.__REACT_INITIAL__) com os MESMOS dados do
+  // SSR — sem elas o cliente hidrata com lista vazia e o React acusa erro
+  // de hidratação (#418). O script inline roda antes do bundle (module).
   const ssrPages = { "index.html": "home", "noticias.html": "radar", "radar-esporte.html": "esporte", "bravatv.html": "tv", "vagas-tech.html": "vagas", "atendeai-demo.html": "atendeai" };
   for (const [file, page] of Object.entries(ssrPages)) {
     const target = path.join(stage, file);
     const html = await readFile(target, "utf8");
     const placeholder = `<!--react-ssr:${page}-->`;
     if (!html.includes(placeholder)) throw new Error(`Página sem placeholder React SSR: ${file}`);
-    await writeFile(target, html.replace(placeholder, fragments[page]).replace(`data-page="${page}"`, `data-page="${page}" data-ssr="1"`), "utf8");
+    if (!html.includes(`<div id="react-root"`)) throw new Error(`Página sem raiz React: ${file}`);
+    const initialJson = JSON.stringify(initial[page] ?? {})
+      .replace(/[<>&]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+    const initialScript = `<script>window.__REACT_INITIAL__=${initialJson};</script>`;
+    await writeFile(target, html
+      .replace(placeholder, fragments[page])
+      .replace(`data-page="${page}"`, `data-page="${page}" data-ssr="1"`)
+      .replace(`<div id="react-root"`, `${initialScript}<div id="react-root"`), "utf8");
   }
   await rm(output, { recursive: true, force: true });
   await rename(stage, output);

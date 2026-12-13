@@ -5,8 +5,10 @@ import { bindTheme } from "../../theme.js";
 
 // Os botões de tema dessas páginas eram ligados pelos scripts vanilla
 // substituídos pelo React; o React assume essa ligação.
+// #revista-tema NÃO entra aqui: o RadarPage liga esse botão com o rótulo
+// no idioma do Radar (bindTheme duplicado alternava o tema duas vezes e
+// o clique não mudava nada).
 const THEME_BUTTONS = [
-  ["revista-tema", "revista-tema-label"],
   ["demo-tema", "demo-tema-label"],
   ["vagas-theme", null],
 ];

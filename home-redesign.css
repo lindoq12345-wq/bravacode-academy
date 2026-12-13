@@ -845,10 +845,12 @@ body.portal-edition .radio-radar:hover { border-color: color-mix(in srgb, var(--
 body.portal-edition .radio-radar button { transition: transform .22s var(--pro-ease), background-color .22s ease, color .22s ease; }
 body.portal-edition .radio-radar button:hover:not(:disabled) { transform: scale(1.05); }
 
-/* Reveal system: JS adds .js-redesign; no-JS content stays visible */
+/* Reveal system: JS adds .js-redesign; no-JS content stays visible.
+   Só opacidade: o reveal antigo deslizava a seção 34px para cima, e um
+   clique durante a transição caía fora do link (o alvo se movia sob o
+   ponteiro). Links nunca se movem durante o reveal. */
 html.js-redesign body.portal-edition [data-reveal]:not(.is-revealed) {
   opacity: 0;
-  transform: translateY(34px) scale(.985);
 }
 html.js-redesign body.portal-edition [data-reveal] {
   transition:
@@ -857,7 +859,7 @@ html.js-redesign body.portal-edition [data-reveal] {
     border-color .35s ease,
     box-shadow .35s ease;
 }
-html.js-redesign body.portal-edition [data-reveal].is-revealed { opacity: 1; transform: translateY(0) scale(1); }
+html.js-redesign body.portal-edition [data-reveal].is-revealed { opacity: 1; }
 html.js-redesign body.portal-edition .renew-card[data-reveal].is-revealed:hover {
   transform: perspective(1000px) translateY(-6px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
 }

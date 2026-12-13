@@ -72,5 +72,9 @@ export function renderArticlePage(template, article, { view = article, locale = 
     .replace('<html lang="pt-BR"', '<html lang="' + locale + '"')
     .replace(/<!-- inicio: previa social -->[\s\S]*?<!-- fim: previa social -->/, () => metadata)
     .replace('<div id="revista-home">', '<div id="revista-home" hidden>')
+    // O template agora é React: o feed vive dentro de #react-root (sem
+    // <div id="revista-home"> no HTML estático). Esconde a raiz no artigo
+    // servido para não exibir o feed abaixo da matéria antes da hidratação.
+    .replace('<div id="react-root"', '<div id="react-root" hidden')
     .replace('<article id="revista-artigo" class="revista-artigo" hidden></article>', () => noScript + body);
 }

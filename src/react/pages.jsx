@@ -3,14 +3,15 @@ import {
   NewsCard,
   DashboardStats,
   FilosofiaCard,
-  PixSupport,
-  Hub,
   TvChannelCard,
   TvFilters,
   VagasCard,
   AtendeAiChat,
 } from "./components.jsx";
-import { CATEGORIES, CATEGORY_LABELS, BRAZIL_REGIONS, REGION_LABELS, HUB_LINKS, TV_CHANNELS, WHATSAPP_CHANNEL } from "./data.js";
+import { CATEGORIES, CATEGORY_LABELS, BRAZIL_REGIONS, REGION_LABELS, TV_CHANNELS, WHATSAPP_CHANNEL, validateJobLink } from "./data.js";
+import { RadarPage } from "./radar-page.jsx";
+import { worldCountries, worldLocation } from "../../news-geography.js";
+import { articlePath } from "../../news-links.js";
 
 // Páginas React. O SSR (scripts/build-react.mjs) renderiza cada página com
 // os dados iniciais; no navegador o React hidrata e atualiza via /api/*.
@@ -50,91 +51,62 @@ function filterNews(items, category, region) {
   });
 }
 
-export function RadarPage({ initialItems = [] }) {
-  const { items, status, failed, load } = useNewsFeed(initialItems);
-  const [category, setCategory] = React.useState("all");
-  const [region, setRegion] = React.useState("all");
-  const [limit, setLimit] = React.useState(STEP);
-  const filtered = filterNews(items, category, region);
-  const shown = filtered.slice(0, limit);
-  return (
-    <div id="revista-home">
-      <section className="revista-hero react-hero" aria-labelledby="revista-title">
-        <div>
-          <p className="carreira-eyebrow">Política, economia, esportes, tecnologia e IA</p>
-          <h1 id="revista-title">Radar <span>em Foco</span></h1>
-          <p>O que aconteceu no Brasil e no mundo, por que importa e onde conferir. Abra a notícia para ler nossa apuração e acessar as fontes.</p>
-          <p className="revista-edicao"><span aria-hidden="true"></span> <span className="revista-edicao-text">Curadoria original · Fontes em cada notícia</span></p>
-          <div className="carreira-actions">
-            <a className="carreira-button radar-whatsapp" href={WHATSAPP_CHANNEL} target="_blank" rel="noopener noreferrer">Seguir no WhatsApp <span aria-hidden="true">↗</span></a>
-            <a className="carreira-button" href="./radar-esporte.html#mundial">Eventos da FIFA</a>
-          </div>
-        </div>
-        <div className="revista-hero-radar radar-display" aria-hidden="true"><div className="radar-dial" /></div>
-      </section>
-      <section className="revista-feed" aria-labelledby="revista-feed-title">
-        <nav className="revista-pracas" aria-label="Notícias por região" id="regioes">
-          <p>Brasil por região</p>
-          <div>
-            {BRAZIL_REGIONS.map((r) => (
-              <a key={r} href={`./noticias.html?regiao=${r}#regioes`} data-praca={r}>{REGION_LABELS[r]}</a>
-            ))}
-          </div>
-        </nav>
-        <nav className="revista-pracas revista-mundo" aria-labelledby="revista-mundo-title" id="mundo">
-          <p id="revista-mundo-title">Mundo por país</p>
-          <div>
-            <a href="./noticias.html?regiao=mundo#mundo" data-praca="mundo">Todo o mundo</a>
-            <a href="./noticias.html?regiao=china#mundo" data-praca="china">China</a>
-            <a href="./noticias.html?regiao=russia#mundo" data-praca="russia">Rússia</a>
-            <a href="./noticias.html?regiao=eua#mundo" data-praca="eua">EUA</a>
-          </div>
-        </nav>
-        <h2 id="revista-feed-title">Últimas notícias</h2>
-        <div className="revista-filtros" id="revista-filtros">
-          <label className="revista-filtro"><span>Tema</span>
-            <select id="revista-filtro" value={category} onChange={(e) => { setCategory(e.target.value); setLimit(STEP); }}>
-              <option value="all">Todos os temas</option>
-              {CATEGORIES.map((c) => (<option key={c} value={c}>{CATEGORY_LABELS[c]}</option>))}
-            </select>
-          </label>
-          <label className="revista-filtro"><span>País ou região</span>
-            <select id="revista-regiao" value={region} onChange={(e) => { setRegion(e.target.value); setLimit(STEP); }}>
-              <option value="all">Todas as regiões</option>
-              <option value="brasil">Brasil</option>
-              <option value="mundo">Mundo</option>
-              {BRAZIL_REGIONS.map((r) => (<option key={r} value={r}>{REGION_LABELS[r]}</option>))}
-            </select>
-          </label>
-        </div>
-        <p id="revista-status" role="status" aria-live="polite">{status}</p>
-        {failed ? <button type="button" id="revista-tentar" onClick={() => void load()}>Tentar novamente</button> : null}
-        <div id="revista-lista" className="revista-grid react-news-grid">
-          {shown.map((item) => (<NewsCard key={item.id} item={item} />))}
-        </div>
-        {filtered.length > limit ? (
-          <button type="button" id="revista-mais" onClick={() => setLimit((v) => v + STEP)}>Mostrar mais notícias</button>
-        ) : null}
-        <nav aria-label="Arquivo de notícias" className="carreira-actions">
-          <a className="carreira-button" id="revista-arquivo" href="./noticias.html?arquivo=1">Arquivo de notícias</a>
-        </nav>
-      </section>
-      <aside className="revista-canais" aria-labelledby="revista-canais-title">
-        <h2 id="revista-canais-title">Canais do Radar em Foco</h2>
-        <a href="#radio-brava">Ouvir Rádio ao vivo</a>
-        <div><a className="carreira-button radar-whatsapp" href={WHATSAPP_CHANNEL} target="_blank" rel="noopener noreferrer">Seguir no WhatsApp <span aria-hidden="true">↗</span></a></div>
-      </aside>
-      <aside className="revista-fontes" aria-labelledby="revista-fontes-title">
-        <h2 id="revista-fontes-title">Sobre as fontes</h2>
-        <p>O Radar em Foco escreve os próprios títulos, resumos e explicações. Cada notícia traz os links usados para verificar os fatos. O selo “Última hora” aparece só para novidades recentes confirmadas por pelo menos duas fontes independentes.</p>
-      </aside>
-    </div>
-  );
-}
-
 export function EsportePage({ initialItems = [] }) {
   const { items, status, failed, load } = useNewsFeed(initialItems);
-  const sports = items.filter((item) => item.category === "esportes");
+  // Idioma do Radar (mesma regra de radar-idiomas.js: ?idioma=, depois o
+  // salvo em localStorage, senão pt-BR). Começa em pt-BR nos dois lados
+  // (SSR e hidratação) e só muda depois de montar, para não quebrar a
+  // hidratação quando o leitor tem outro idioma salvo.
+  const [locale, setLocale] = React.useState("pt-BR");
+  const [edition, setEdition] = React.useState("esportes");
+  const [region, setRegion] = React.useState("all");
+  React.useEffect(() => {
+    try {
+      const requested = new URLSearchParams(window.location.search).get("idioma");
+      const codes = ["pt-BR", "en", "zh-CN", "ru"];
+      if (codes.includes(requested)) { setLocale(requested); return; }
+      const saved = JSON.parse(window.localStorage.getItem("bravacode.locale"));
+      if (codes.includes(saved)) setLocale(saved);
+    } catch { /* Sem idioma salvo: fica pt-BR. */ }
+  }, []);
+  // Mesma normalização do radar-esporte-noticias.js vanilla: só itens
+  // válidos (id de 16 hex, título e data), sem duplicar, mais recentes
+  // primeiro. Itens com id em slug (ex.: matérias novas de IA) não têm
+  // página de artigo nesse formato e ficam fora desta seção, como antes.
+  const normalized = React.useMemo(() => {
+    const unique = new Map();
+    for (const item of items ?? []) {
+      if (!/^[a-f0-9]{16}$/.test(item?.id ?? "") ||
+          typeof item.title !== "string" || !item.title.trim() ||
+          !Number.isFinite(Date.parse(item.publishedAt))) continue;
+      if (!unique.has(item.id)) unique.set(item.id, item);
+    }
+    return [...unique.values()].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+  }, [items]);
+  const matchesRegion = (item) => {
+    if (region === "all") return true;
+    if (region === "brasil" || region === "mundo") return item.region === region;
+    return item.region === "mundo" && worldLocation(item.country, item.worldRegion)?.country === region;
+  };
+  const featured = normalized
+    .filter((item) => (edition === "all" || item.category === "esportes") && matchesRegion(item))
+    .slice(0, 6);
+  // Textos de status idênticos aos do vanilla (radar-esporte-noticias.js).
+  const regionLabel = { all: "Todas", brasil: "Brasil", mundo: "Mundo", china: "China", russia: "Rússia", eua: "EUA" }[region];
+  const loading = status === "Carregando notícias…";
+  let feedStatus;
+  if (loading && !featured.length) feedStatus = "Carregando as notícias do esporte…";
+  else if (failed && !items.length) feedStatus = "Não foi possível carregar as notícias agora. Consulte o Radar Brava.";
+  else if (edition === "all") {
+    feedStatus = !featured.length ? "Nenhuma notícia para este filtro."
+      : failed ? "Mostrando a última edição disponível."
+      : "Leia o resumo aqui sem parar a Rádio ou a TV.";
+  } else {
+    feedStatus = !featured.length
+      ? region === "all" ? "Nenhuma notícia de esporte na edição atual." : `Nenhuma notícia de esporte para ${regionLabel} na edição atual.`
+      : failed ? "Exibindo notícias da última consulta. Não foi possível atualizar."
+      : region === "all" ? "As matérias mais recentes da editoria de esportes." : `Notícias de esporte: ${regionLabel}.`;
+  }
   return (
     <section id="noticias-esporte" className="sports-section sports-live-panel sports-catalog" aria-labelledby="sports-news-title">
       <div className="sports-section-heading">
@@ -142,13 +114,59 @@ export function EsportePage({ initialItems = [] }) {
         <a href="./noticias.html?tema=esportes">Mais notícias de esporte</a>
         <a href="./noticias.html?tema=esportes#idiomas">Idiomas das notícias no Radar em Foco</a>
       </div>
-      <p id="sports-news-status" className="sports-feed-intro" role="status" aria-live="polite">{status || "Acompanhe as notícias também no Radar em Foco."}</p>
-      {failed ? <button type="button" onClick={() => void load()}>Tentar novamente</button> : null}
-      <ul id="sports-news-list" className="sports-game-list sports-news-list react-news-grid" aria-labelledby="sports-news-title">
-        {sports.slice(0, 12).map((item) => (<li key={item.id}><NewsCard item={item} /></li>))}
+      <div id="sports-news-editions" className="sports-news-filters sports-news-filter-list" role="group" aria-label="Editorias sem sair do Esporte">
+        <button type="button" data-radar-edition="esportes" aria-pressed={edition === "esportes"} onClick={() => setEdition("esportes")}>Esportes</button>
+        <button type="button" data-radar-edition="all" aria-pressed={edition === "all"} onClick={() => setEdition("all")}>Todas as editorias</button>
+      </div>
+      <fieldset id="sports-news-filters" className="sports-news-filters">
+        <legend>Filtrar notícias por local</legend>
+        <div className="sports-news-filter-list">
+          {[["all", "Todas"], ["brasil", "Brasil"], ["mundo", "Mundo"], ["china", "China"], ["russia", "Rússia"], ["eua", "EUA"]].map(([value, label]) => (
+            <button key={value} type="button" data-sports-region={value} aria-pressed={region === value} onClick={() => setRegion(value)}>{label}</button>
+          ))}
+        </div>
+      </fieldset>
+      <p id="sports-news-status" className="sports-feed-intro" role="status" aria-live="polite">{feedStatus}</p>
+      {failed && items.length ? <button type="button" onClick={() => void load()}>Tentar novamente</button> : null}
+      <ul id="sports-news-list" className="sports-game-list sports-news-list" aria-labelledby="sports-news-title">
+        {featured.map((item) => (<SportsNewsCard key={item.id} item={item} locale={locale} edition={edition} />))}
       </ul>
     </section>
   );
+}
+
+// Cartão de notícia do esporte — mesma marcação do radar-esporte-noticias.js
+// vanilla (meta com local, h3/a com lang, dek com lang, "Ler sem sair" só
+// na edição "Todas as editorias"). Tradução: usa a tradução embutida do
+// item quando existe (regra de displayRadarStory); sem ela, pt-BR.
+// Nenhum item de esporte depende hoje das traduções curadas externas.
+function SportsNewsCard({ item, locale, edition }) {
+  const translated = item.translations?.[locale];
+  const story = translated && typeof translated.title === "string" && translated.title.trim()
+    ? { ...item, ...translated, lang: locale }
+    : { ...item, lang: "pt-BR" };
+  const area = sportsPlace(item);
+  const date = new Intl.DateTimeFormat("pt-BR", { dateStyle: "medium", timeZone: "America/Sao_Paulo" }).format(new Date(item.publishedAt));
+  const href = articlePath(item.id) + (story.lang !== "pt-BR" ? `?idioma=${encodeURIComponent(story.lang)}` : "");
+  return (
+    <li className="sports-live-card sports-news-card">
+      <p className="sports-match-meta">{area ? `${area} · ` : ""}<time dateTime={item.publishedAt}>{date}</time></p>
+      <h3 lang={story.lang}><a href={href}{...(edition === "all" ? { target: "_blank", rel: "noopener", title: "Abrir matéria completa em nova aba" } : {})}>{story.title}</a></h3>
+      {typeof story.dek === "string" && story.dek.trim() ? <p lang={story.lang}>{story.dek.trim()}</p> : null}
+      {edition === "all" && typeof story.summary === "string" && story.summary.trim() ? (
+        <details><summary>Ler sem sair</summary><p>{story.summary.trim()}</p></details>
+      ) : null}
+    </li>
+  );
+}
+
+function sportsPlace(item) {
+  if (item.region === "brasil") return "Brasil";
+  if (item.region !== "mundo") return "";
+  const location = worldLocation(item.country, item.worldRegion);
+  if (!location) return "Mundo";
+  const country = worldCountries[location.country];
+  return location.worldRegion ? `${country.name} / ${country.regions[location.worldRegion]}` : country.name;
 }
 
 export function TvPage() {
@@ -168,30 +186,51 @@ const VAGAS_STEP = 18;
 
 export function VagasPage({ initialJobs = [] }) {
   const [jobs, setJobs] = React.useState(initialJobs);
-  const [status, setStatus] = React.useState("");
+  const [checkedAt, setCheckedAt] = React.useState(null);
+  const [unavailable, setUnavailable] = React.useState([]);
+  const [loading, setLoading] = React.useState(false);
+  const [loadFailed, setLoadFailed] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [region, setRegion] = React.useState("all");
   const [limit, setLimit] = React.useState(VAGAS_STEP);
   const load = React.useCallback(async () => {
-    setStatus("Carregando vagas…");
+    setLoading(true);
+    setJobs([]);
+    setUnavailable([]);
+    setLoadFailed(false);
     try {
       const response = await fetch("/api/vagas-tech", { signal: AbortSignal.timeout(16000) });
+      if (!response.ok) throw new Error("feed unavailable");
       const data = await response.json();
-      if (!response.ok || !Array.isArray(data.jobs)) throw new Error("vagas");
-      setJobs(data.jobs);
-      setStatus(`${data.jobs.length} vagas encontradas.`);
+      if (!Array.isArray(data.jobs) || !Array.isArray(data.sources)) throw new Error("invalid feed");
+      const valid = data.jobs.flatMap((job) => {
+        if (!job || typeof job.title !== "string" || typeof job.company !== "string" || typeof job.location !== "string" || !Array.isArray(job.regions)) return [];
+        return validateJobLink(job.url) ? [job] : [];
+      });
+      setJobs(valid);
+      setCheckedAt(Number.isFinite(Date.parse(data.checkedAt)) ? new Date(data.checkedAt) : null);
+      setUnavailable(data.sources.filter((source) => source && !source.ok && typeof source.company === "string").map((source) => source.company));
+      setLimit(VAGAS_STEP);
     } catch {
-      setStatus("Não foi possível atualizar as vagas agora. A lista abaixo pode estar desatualizada.");
+      setLoadFailed(true);
+    } finally {
+      setLoading(false);
     }
   }, []);
   React.useEffect(() => { void load(); }, [load]);
   const normalize = (value) => String(value ?? "").toLocaleLowerCase("pt-BR").normalize("NFD").replace(/\p{Mark}/gu, "");
-  const filtered = jobs.filter((job) => {
-    if (region !== "all" && !(job.regions ?? []).includes(region)) return false;
-    if (!query.trim()) return true;
-    const hay = normalize(`${job.title} ${job.company} ${job.location}`);
-    return normalize(query).split(/\s+/).every((word) => hay.includes(word));
-  });
+  const filtered = jobs.filter((job) =>
+    (region === "all" || (job.regions ?? []).includes(region)) &&
+    (!normalize(query).trim() || normalize(`${job.title} ${job.company} ${job.location}`).includes(normalize(query).trim())));
+  const results = filtered.slice(0, limit);
+  const status = loading
+    ? "Consultando os portais oficiais…"
+    : loadFailed
+      ? "Não foi possível carregar as vagas agora. Tente atualizar ou consulte os links oficiais abaixo."
+      : (filtered.length
+        ? `${filtered.length} ${filtered.length === 1 ? "vaga encontrada" : "vagas encontradas"}; ${results.length} na lista.`
+        : "Nenhuma vaga encontrada com estes filtros.")
+        + (checkedAt ? ` Consulta em ${new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short", timeZone: "America/Sao_Paulo" }).format(checkedAt)} (horário de Brasília).` : "");
   return (
     <div>
       <h1 id="vagas-titulo">Vagas de tecnologia</h1>
@@ -208,11 +247,12 @@ export function VagasPage({ initialJobs = [] }) {
             <option value="unknown">Outra localização</option>
           </select>
         </label>
-        <button className="carreira-button" type="button" id="vagas-atualizar" onClick={() => void load()}>Atualizar vagas</button>
+        <button className="carreira-button" type="button" id="vagas-atualizar" disabled={loading} onClick={() => void load()}>Atualizar vagas</button>
       </div>
       <p className="career-status" id="vagas-estado" role="status" aria-live="polite" aria-atomic="true">{status}</p>
-      <ul className="carreira-grid" id="vagas-lista" aria-label="Oportunidades encontradas">
-        {filtered.slice(0, limit).map((job) => (<VagasCard key={job.url ?? job.title} job={job} />))}
+      <p id="vagas-parcial" hidden={unavailable.length === 0}>{unavailable.length ? `Algumas fontes estão indisponíveis: ${unavailable.join(", ")}. A lista mostra só as fontes que responderam.` : ""}</p>
+      <ul className="carreira-grid" id="vagas-lista" aria-label="Oportunidades encontradas" aria-busy={loading ? "true" : undefined}>
+        {results.map((job) => (<VagasCard key={job.url ?? job.title} job={job} />))}
       </ul>
       {filtered.length > limit ? (
         <div className="carreira-actions"><button className="carreira-button" type="button" id="vagas-mais" onClick={() => setLimit((v) => v + VAGAS_STEP)}>Mostrar mais vagas</button></div>
@@ -252,18 +292,16 @@ export function HomeDashboard({ initialItems = [] }) {
     <section className="react-dashboard" aria-labelledby="react-dashboard-title">
       <h2 id="react-dashboard-title">Painel Radar em Foco</h2>
       <DashboardStats newsCount={items.length} />
-      <Hub links={HUB_LINKS} />
       <div className="react-dashboard-grid">
         <div>
           <h3>Últimas do Radar</h3>
           <div className="revista-grid react-news-grid">
             {latest.map((item) => (<NewsCard key={item.id} item={item} />))}
           </div>
-          <p><a className="react-button" href="./noticias.html">Ver todas as notícias ›</a></p>
+          <p><a className="react-button" href="./noticias.html">Ver mais notícias ›</a></p>
         </div>
         <div>
           <FilosofiaCard item={filosofia} />
-          <PixSupport />
         </div>
       </div>
     </section>

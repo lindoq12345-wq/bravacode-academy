@@ -633,8 +633,14 @@ function render(){
  else {
   const cover = main.querySelector("#portal-front");
   if (cover) {
-   for (const child of [...main.children]) if (child !== cover) child.remove();
+   // A home em React vive em #react-root: o render() vanilla não pode
+   // removê-la, senão o painel React some no primeiro render() e a
+   // hidratação é descartada junto. Mantém a raiz e a recoloca logo
+   // depois do hero, na mesma posição do HTML estático.
+   const reactRoot = main.querySelector("#react-root");
+   for (const child of [...main.children]) if (child !== cover && child !== reactRoot) child.remove();
    cover.insertAdjacentHTML('beforebegin',academyHeroMarkup());
+   if (reactRoot) cover.insertAdjacentElement('beforebegin', reactRoot);
    main.insertAdjacentHTML('beforeend',homeRestMarkup());
   } else {
    main.innerHTML=academyHeroMarkup()+frontMarkup()+homeRestMarkup();

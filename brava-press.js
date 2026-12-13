@@ -102,6 +102,10 @@ function emojiTarget(node) {
 }
 
 function decorate(node) {
+  // O React é dono do que está dentro de #react-root: decorar ali (inserir
+  // <span data-brava-emoji>) muda o DOM durante a hidratação e o React
+  // acusa erro de hidratação (#418). Fora da raiz, nada muda.
+  if (node.closest('#react-root')) return;
   const target = emojiTarget(node);
   if (!target) return;
   const existing = target.querySelector(':scope > [data-brava-emoji]');
@@ -128,10 +132,10 @@ function decorate(node) {
 const queue = new Set();
 let frame = null;
 function collect(node) {
-  if (!(node instanceof Element) || node.matches('[data-brava-emoji]')) return;
+  if (!(node instanceof Element) || node.matches('[data-brava-emoji]') || node.closest('#react-root')) return;
   const closest = node.closest(emojiControl);
   if (closest) queue.add(closest);
-  node.querySelectorAll(emojiControl).forEach(item => queue.add(item));
+  node.querySelectorAll(emojiControl).forEach(item => { if (!item.closest('#react-root')) queue.add(item); });
 }
 function schedule() {
   if (frame !== null || !queue.size) return;
