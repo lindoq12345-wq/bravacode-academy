@@ -1,6 +1,30 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "bill-gates-ataques-ciberneticos-ia-toda-semana-2026-12-13",
+    "title": "Bill Gates prevê ataques cibernéticos toda semana em 2027 com o avanço da IA",
+    "dek": "Cofundador da Microsoft alertou à CNBC que hackers usarão modelos de IA mais sofisticados; ele defende regulamentação e levou o alerta a autoridades em Washington.",
+    "summary": "Bill Gates, cofundador da Microsoft, disse em entrevista ao programa \"Squawk Box\", da CNBC, exibida em 11 de dezembro, que os ataques cibernéticos ficarão em nível elevado no próximo ano, à medida que hackers passarem a usar modelos de inteligência artificial cada vez mais sofisticados. A frase dele: \"In the next year, the amount of cyberattacks will be at a heightened level. There'll be something happening every week.\" É uma previsão, não a confirmação de um ataque novo: segundo Gates, os incidentes podem fazer empresas perderem dados ou até pararem as operações. Ele afirmou que levou o alerta a autoridades em Washington, publicou uma carta ao Congresso americano com recomendações e defendeu que o governo avance na regulamentação da tecnologia.",
+    "importance": "O alerta vem de uma das vozes mais ouvidas do setor e aponta para um risco concreto: a IA pode baratear e acelerar ataques que antes exigiam equipes especializadas. Para empresas e usuários, o recado é reforçar a segurança digital — senhas fortes, autenticação em dois fatores e atualizações em dia — antes que a previsão se confirme.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-13T16:30:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CNBC Africa · Bill Gates says cyberattacks will be happening every week as AI proliferates",
+        "url": "https://www.cnbc.africa/2026/bill-gates-says-cyberattacks-will-be-happening-every-week-as-ai-proliferates",
+        "publishedAt": "2026-12-11"
+      },
+      {
+        "name": "USA Today · Bill Gates warns cyberattacks will happen every week as AI grows",
+        "url": "https://www.usatoday.com/story/tech/2026/12/11/bill-gates-cyberattacks-interview/93188287007/",
+        "publishedAt": "2026-12-11"
+      }
+    ]
+  },
+  {
     "id": "vila-nova-negocia-deyverson-serie-a-2027-2026-12-13",
     "title": "Vila Nova negocia a contratação de Deyverson, ex-Palmeiras, para a Série A 2027",
     "dek": "Atacante de 35 anos tem vínculo com a LDU até dezembro; conversas estão em andamento e o Tigre está confiante no acerto.",
