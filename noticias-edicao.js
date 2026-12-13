@@ -1,6 +1,50 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "amd-compra-taalas-chip-ia-gravada-silicio-2026",
+    "title": "AMD compra Taalas por US$ 2,9 bi e aposta em chip com IA gravada no silício",
+    "dek": "Startup de Toronto grava os pesos de um modelo de IA direto no chip, sem buscar na memória. A promessa é IA offline e veloz — com um preço: o modelo não pode ser atualizado.",
+    "summary": "A AMD concluiu em 17 de novembro de 2026 a compra da Taalas, startup de Toronto que projeta chips de inferência de IA. O acordo havia sido anunciado em 6 de agosto. O valor, de cerca de US$ 2,9 bilhões em dinheiro e ações, consta do formulário 10-Q da AMD — até cerca de US$ 1,4 bilhão é contingent, ou seja, depende de condições não divulgadas. A ideia da Taalas é diferente da dos chips atuais: em vez de guardar os pesos do modelo na memória e buscá-los a cada cálculo, ela grava os pesos de UM modelo direto no circuito do chip, em Mask-ROM/SRAM. O chip de demonstração HC1 roda o Llama 3.1 8B, da Meta, e, segundo a empresa, chega a cerca de 17 mil tokens por segundo por usuário — contra cerca de 230 tokens por segundo numa Nvidia H200, número medido pela própria Taalas. A AMD diz que vai integrar a tecnologia ao seu roteiro de aceleradores, ao lado das GPUs Instinct.",
+    "importance": "Se a aposta funcionar, a IA pode rodar offline, sem assinatura, em óculos, robôs e outros dispositivos — sem depender de nuvem. Mas há um custo: com o modelo gravado no silício, ele vira “firmware” e não pode ser atualizado sem fabricar um chip novo. A AMD ainda não anunciou nenhum produto nem data com a tecnologia Taalas.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "breaking": false,
+    "publishedAt": "2026-12-13T01:00:00Z",
+    "sources": [
+      {
+        "name": "AMD Newsroom · AMD Completes Acquisition of Taalas",
+        "url": "https://newsroom.amd.com/news/amd-completes-acquisition-taalas-advance-ai-inference-innovation",
+        "publishedAt": "2026-11-17"
+      },
+      {
+        "name": "Sulat · AMD completes its US$2.9 billion Taalas inference chip deal",
+        "url": "https://news.sulat.com/2026/11/23/amd-taalas-acquisition/",
+        "publishedAt": "2026-11-23"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "AMD buys Taalas for $2.9B and bets on a chip with AI etched into silicon",
+        "dek": "The Toronto startup etches one AI model's weights directly onto the chip, with no trips to external memory. The promise is fast, offline AI — with a catch: the model cannot be updated.",
+        "summary": "AMD completed its acquisition of Taalas, a Toronto startup that designs AI inference chips, on November 17, 2026. The deal had been announced on August 6. The price — about $2.9 billion in cash and stock — comes from AMD's Form 10-Q; up to about $1.4 billion is contingent on undisclosed conditions. Taalas takes a different approach from today's chips: instead of storing a model's weights in memory and fetching them for every calculation, it etches the weights of ONE model directly into the chip's circuitry, in Mask-ROM/SRAM. Its HC1 demonstration chip runs Meta's Llama 3.1 8B and, according to the company, reaches about 17,000 tokens per second per user — versus about 230 tokens per second on an Nvidia H200, a figure measured by Taalas itself. AMD says it will fold the technology into its accelerator roadmap, alongside Instinct GPUs.",
+        "importance": "If the bet pays off, AI could run offline, with no subscription, in glasses, robots and other devices — without relying on the cloud. But there is a cost: with the model etched into silicon, it becomes “firmware” and cannot be updated without fabricating a new chip. AMD has not announced any product or date using Taalas technology."
+      },
+      "zh-CN": {
+        "title": "AMD 以 29 亿美元收购 Taalas，押注将 AI 刻入芯片",
+        "dek": "这家多伦多初创公司把一个 AI 模型的权重直接刻在芯片上，无需访问外部内存。承诺是快速、离线的 AI——代价是模型无法更新。",
+        "summary": "AMD 于 2026 年 11 月 17 日完成了对 Taalas 的收购。这家多伦多初创公司设计 AI 推理芯片，交易于 8 月 6 日宣布。约 29 亿美元的现金加股票价格来自 AMD 的 10-Q 文件，其中约 14 亿美元为或有对价，取决于未披露的条件。Taalas 的思路与现有芯片不同：它不把模型权重存放在内存中、每次计算都去读取，而是把一个模型的权重直接刻入芯片电路（掩膜 ROM/SRAM）。其演示芯片 HC1 运行 Meta 的 Llama 3.1 8B，据公司称每用户每秒可达约 1.7 万个 token，而英伟达 H200 约为每秒 230 个 token——该数字由 Taalas 自行测得。AMD 表示将把这项技术纳入其加速器路线图，与 Instinct GPU 并行发展。",
+        "importance": "如果这一押注成功，AI 可以离线运行、无需订阅，用于眼镜、机器人等设备，不再依赖云端。但代价是：模型刻入硅片后就成了“固件”，不制造新芯片就无法更新。AMD 尚未公布任何采用 Taalas 技术的产品或时间表。"
+      },
+      "ru": {
+        "title": "AMD покупает Taalas за $2,9 млрд и ставит на чип с ИИ, записанным в кремний",
+        "dek": "Стартап из Торонто записывает веса одной модели ИИ прямо в чип, без обращений к внешней памяти. Обещание — быстрый офлайн-ИИ, но с оговоркой: модель нельзя обновить.",
+        "summary": "17 ноября 2026 года AMD завершила покупку Taalas — стартапа из Торонто, разрабатывающего чипы для ИИ-инференса. Сделка была объявлена 6 августа. Цена — около $2,9 млрд наличными и акциями — следует из формы 10-Q AMD; до примерно $1,4 млрд — условное вознаграждение, зависящее от нераскрытых условий. Taalas подходит к делу иначе, чем нынешние чипы: вместо хранения весов модели в памяти и их считывания при каждом вычислении она записывает веса ОДНОЙ модели прямо в схему чипа — в масочную ROM/SRAM. Демонстрационный чип HC1 запускает Llama 3.1 8B от Meta и, по данным компании, выдаёт около 17 000 токенов в секунду на пользователя — против примерно 230 токенов в секунду на Nvidia H200; это измерение самой Taalas. AMD заявляет, что включит технологию в свою дорожную карту ускорителей наряду с GPU Instinct.",
+        "importance": "Если ставка сработает, ИИ сможет работать офлайн, без подписки, в очках, роботах и других устройствах — без опоры на облако. Но есть и цена: записанная в кремний модель становится «прошивкой», и обновить её без изготовления нового чипа нельзя. AMD пока не анонсировала ни одного продукта и ни одной даты с технологией Taalas."
+      }
+    }
+  },
+  {
     "id": "thomas-friedman-momento-genesis-limites-da-ia-2026",
     "title": "Thomas Friedman e o “momento Gênesis”: quem põe limites na IA?",
     "dek": "Colunista imagina a convergência entre IA, computação quântica e fusão. É uma reflexão, não uma previsão científica.",
