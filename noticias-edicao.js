@@ -1,6 +1,31 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
+    "title": "UFG lança Lumi, modelo brasileiro de IA em português, gratuito e de código aberto",
+    "dek": "CEIA-UFG criou um modelo de 4 bilhões de parâmetros para empresas brasileiras; está no Hugging Face e roda em infraestrutura local.",
+    "summary": "O Centro de Excelência em Inteligência Artificial (CEIA) da Universidade Federal de Goiás (UFG) lançou em 28 de outubro de 2026, durante o AI Brasil Experience em São Paulo, o Lumi: um modelo de linguagem de 4 bilhões de parâmetros, desenvolvido para o português brasileiro e adaptado à realidade das empresas do país, gratuito e de código aberto. O ponto de partida foi o Nemotron 3 Nano 4B, da NVIDIA, com treinamento contínuo e ajuste fino para seguir instruções em português; em 6 de novembro saiu a versão v0.2, com melhora nos testes em português e inglês. O modelo está no Hugging Face (ceia-br/lumi-4b), com materiais complementares no GitHub. Atenção: o Lumi não é um aplicativo pronto como o ChatGPT — é um modelo-base para empresas, pesquisadores e desenvolvedores baixarem e adaptarem, criando atendimento, análise de documentos e automação em português, rodando em infraestrutura local simples, sem mandar dados para fora nem pagar em dólar. Ressalva: a página do modelo não exibe uma licença clara, então quem for usar comercialmente deve confirmar a permissão com a equipe antes.",
+    "importance": "É a primeira IA aberta do CEIA-UFG e um marco para Goiás: uma base nacional, em português de verdade, que empresas brasileiras — inclusive pequenas — podem usar para construir as próprias soluções sem depender de fornecedores estrangeiros nem de mensalidade em dólar. Para quem constrói tecnologia no Brasil, é um ponto de partida gratuito e local.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-13T17:05:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Decision Report · CEIA lança Lumi, modelo brasileiro de IA para impulsionar negócios",
+        "url": "https://decisionreport.com.br/ceia-lanca-lumi-modelo-brasileiro-de-ia-para-impulsionar-negocios/",
+        "publishedAt": "2026-10-28"
+      },
+      {
+        "name": "Alvoa · Lumi, da UFG: o modelo brasileiro de IA que fala português de verdade",
+        "url": "https://blog.alvoa.com.br/lumi-ufg-modelo-ia-portugues-brasil/",
+        "publishedAt": "2026-11-30"
+      }
+    ]
+  },
+  {
     "id": "bill-gates-ataques-ciberneticos-ia-toda-semana-2026-12-13",
     "title": "Bill Gates prevê ataques cibernéticos toda semana em 2027 com o avanço da IA",
     "dek": "Cofundador da Microsoft alertou à CNBC que hackers usarão modelos de IA mais sofisticados; ele defende regulamentação e levou o alerta a autoridades em Washington.",
