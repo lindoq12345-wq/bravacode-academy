@@ -4,6 +4,10 @@ Mudanças relevantes da BravaCode Academy são registradas neste arquivo.
 
 ## [Unreleased]
 
+- Redeploy: nova tentativa de publicação da matéria AMD compra Taalas (#141); o deploy anterior não foi ao ar.
+
+- Retry CI: nova tentativa após o check do navegador falhar na PR #142.
+
 - Site em React (fase 1, sem merge): painel escuro moderno com SSR + hidratação nas páginas Radar, Radar do Esporte, BravaTV, Vagas, AtendeAI e no painel da home; bundle `react-bundle.js` e tema `react.css` gerados no build; APIs, rotas, dados do Radar e barra da Rádio intactos.
 
 - Retry CI: nova tentativa após o check do navegador falhar por timeout (exit 124) na PR #140.
