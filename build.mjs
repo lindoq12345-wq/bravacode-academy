@@ -13,7 +13,7 @@ const publicFiles = [
   // Páginas React (bundle + tema) — gerados pelo buildReact() antes da cópia.
   "react-bundle.js", "react.css",
   // Pages and site discovery
-  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html", "atendeai-teste-real.svg",
+  "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-demo.html", "atendeai-documentacao.html", "atendeai-teste-real.svg",
   "vagas-tech.html", "verificar.html", "certificacao-ia.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Public course guides and practice fixtures
   "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
@@ -46,7 +46,7 @@ try {
   // e as props iniciais (window.__REACT_INITIAL__) com os MESMOS dados do
   // SSR — sem elas o cliente hidrata com lista vazia e o React acusa erro
   // de hidratação (#418). O script inline roda antes do bundle (module).
-  const ssrPages = { "index.html": "home", "noticias.html": "radar", "radar-esporte.html": "esporte", "bravatv.html": "tv", "vagas-tech.html": "vagas", "atendeai-demo.html": "atendeai" };
+  const ssrPages = { "index.html": "home", "noticias.html": "radar", "radar-esporte.html": "esporte", "bravatv.html": "tv", "vagas-tech.html": "vagas", "atendeai-demo.html": "atendeai", "atendeai-documentacao.html": "atendeaidocs" };
   for (const [file, page] of Object.entries(ssrPages)) {
     const target = path.join(stage, file);
     const html = await readFile(target, "utf8");
