@@ -1,6 +1,31 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "byd-camacari-protesto-telhado-salarios-atrasados-2026-12-14",
+    "title": "Radar Auto · Protesto na fábrica da BYD em Camaçari: operários no telhado por salários atrasados",
+    "dek": "Trabalhadores chineses de terceirizadas passaram mais de oito horas no telhado do complexo industrial, segundo o sindicato; a BYD diz que apura as denúncias.",
+    "summary": "Na sexta-feira, 11 de dezembro, trabalhadores chineses subiram no telhado de uma estrutura do Complexo Industrial da BYD em Camaçari, na Região Metropolitana de Salvador (BA), em protesto por salários atrasados e por melhores condições de trabalho. Segundo o Sindticcc, o sindicato da construção civil da região, acionado pelos próprios operários, o grupo denunciava também condições de trabalho análogas à escravidão. Depois de mais de oito horas de negociação, o coordenador-geral do sindicato convenceu os trabalhadores a descer. Na descida, alguns passaram mal por causa da exposição prolongada ao sol e da falta de água e de comida, e receberam atendimento no ambulatório. A BYD afirmou que os manifestantes são funcionários de empresas terceirizadas responsáveis pelas obras do complexo e que determinou a apuração das questões apresentadas. Não é a primeira denúncia no local: em 2024, uma força-tarefa encontrou 163 chineses em condições análogas à escravidão nas obras, e em dezembro de 2025 a montadora e as terceirizadas fecharam um acordo de R$ 40 milhões com o Ministério Público do Trabalho.",
+    "importance": "O caso mostra que o avanço dos elétricos chineses no Brasil passa também pelas condições de quem constrói as fábricas. O episódio reacende a cobrança por fiscalização das empresas terceirizadas e por transparência sobre salários e jornadas nas obras de Camaçari.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-14T14:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CNN Brasil · Protesto em fábrica da BYD na Bahia, consultado em 14/12/2026",
+        "url": "https://www.instagram.com/reel/Dg6VvJ1CUX3/",
+        "publishedAt": "2026-12-13"
+      },
+      {
+        "name": "UOL · Chineses sobem em telhado em fábrica da BYD na Bahia, consultado em 14/12/2026",
+        "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/13/chineses-sobem-em-telhado-para-cobrar-melhorias-em-fabrica-da-byd-na-bahia.ghtm",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
     "id": "filosofia-platao-republica-resumo-socrates-justica-2026-12-14",
     "title": "Filosofia · Resumo de A República, de Platão: Sócrates e a Justiça, livro por livro",
     "dek": "Platão (c. 375 a.C.), diálogo em dez livros: o que é a justiça, a cidade justa, a alma em três partes, o filósofo-rei, a alegoria da caverna e o mito de Er.",
