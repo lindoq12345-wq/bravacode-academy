@@ -33,6 +33,7 @@ export function renderAllWithInitial() {
     tv: {},
     vagas: { initialJobs: [] },
     atendeai: {},
+    atendeaidocs: {},
     home: { initialItems },
   };
   const fragments = {
@@ -41,6 +42,7 @@ export function renderAllWithInitial() {
     tv: renderToString(<PAGES.tv />),
     vagas: renderToString(<PAGES.vagas initialJobs={[]} />),
     atendeai: renderToString(<PAGES.atendeai />),
+    atendeaidocs: renderToString(<PAGES.atendeaidocs />),
     home: renderToString(<PAGES.home initialItems={initialItems} />),
   };
   return { fragments, initial };
