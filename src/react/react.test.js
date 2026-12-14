@@ -121,10 +121,32 @@ test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstra�
   assert.doesNotMatch(pages.atendeai, /localhost:8000/);
   // Painel do técnico: resumo calculado da fila fictícia, antes da lista.
   assert.match(pages.atendeai, /Painel do técnico — visão geral/);
+  assert.match(pages.atendeai, /total do dia/);
   assert.match(pages.atendeai, /aguardando/);
   assert.match(pages.atendeai, /resolvidos pelo guia/);
   assert.match(pages.atendeai, /sessões remotas ativas/);
   assert.match(pages.atendeai, /Urgente/);
+  // Fila de exemplo nas 4 categorias: 2ª via, negociação, LOS e Wi-Fi.
+  assert.match(pages.atendeai, /LOS vermelha/);
+  assert.match(pages.atendeai, /Negociação/);
+  assert.match(pages.atendeai, /Wi-Fi sem internet/);
+  assert.match(pages.atendeai, /2ª via da fatura/);
+  // Sessão remota de exemplo: id RS-DEMO-..., só-visualização, ENCERRAR.
+  assert.match(pages.atendeai, /Sessão remota de exemplo/);
+  assert.match(pages.atendeai, /RS-DEMO-20261213-0005/);
+  assert.match(pages.atendeai, /só-visualização/);
+  assert.match(pages.atendeai, /ENCERRAR/);
+  // Manual rápido: o que é, passo a passo e o que vem por aí.
+  assert.match(pages.atendeai, /Manual rápido/);
+  assert.match(pages.atendeai, /O que é o AtendeAI/);
+  assert.match(pages.atendeai, /O cliente manda a mensagem/);
+  assert.match(pages.atendeai, /O que ele vai ser/);
+  // Status corrigido: PR #8 mergeada (v0.10.0), PR #9 aberta em revisão.
+  assert.match(pages.atendeai, /PR #8 mergeada em 14\/12\/2026/);
+  assert.match(pages.atendeai, /v0\.10\.0/);
+  assert.match(pages.atendeai, /PR #9 aberta/);
+  assert.match(pages.atendeai, /v0\.11\.0/);
+  assert.doesNotMatch(pages.atendeai, /PR #8 aberta/);
   // Seções curtas: diferencial, como funciona, segurança, provado e falta.
   assert.match(pages.atendeai, /O que é — e o diferencial/);
   assert.match(pages.atendeai, /Como funciona/);
@@ -149,10 +171,16 @@ test("AtendeAI: página de documentação com fluxo, FAQ real, provado e falta",
   assert.match(pages.atendeaidocs, /O que já foi provado/);
   assert.match(pages.atendeaidocs, /128 testes verdes/);
   assert.match(pages.atendeaidocs, /162 testes verdes/);
+  assert.match(pages.atendeaidocs, /PR #8, mergeada em 14\/12\/2026/);
+  assert.match(pages.atendeaidocs, /v0\.10\.0/);
+  assert.match(pages.atendeaidocs, /PR #9, v0\.11\.0, sem merge/);
+  assert.match(pages.atendeaidocs, /manual rápido/i);
+  assert.doesNotMatch(pages.atendeaidocs, /PR #8, aberta/);
   assert.match(pages.atendeaidocs, /20261214-0002/);
   assert.match(pages.atendeaidocs, /O que ainda falta/);
   assert.match(pages.atendeaidocs, /atendeai-demo\.html/);
   assert.match(pages.atendeaidocs, /github\.com\/lindoq12345-wq\/AtendeAI\/pull\/7/);
   assert.match(pages.atendeaidocs, /github\.com\/lindoq12345-wq\/AtendeAI\/pull\/8/);
+  assert.match(pages.atendeaidocs, /github\.com\/lindoq12345-wq\/AtendeAI\/pull\/9/);
   assert.doesNotMatch(pages.atendeaidocs, /localhost:8000/);
 });

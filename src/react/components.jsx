@@ -5,6 +5,7 @@ import {
   TICKETS_DEMONSTRACAO,
   resumoFila,
   ordenarFila,
+  sessaoRemotaDeExemplo,
 } from "./atendeai-simulado.js";
 import {
   CATEGORY_LABELS,
@@ -174,16 +175,19 @@ export const ATENDEAI_SUGGESTIONS = [
 
 // Painel do técnico — visão geral da fila de demonstração. O resumo vem
 // primeiro e é calculado da fila fictícia desta página (resumoFila); a
-// lista vem depois, com os urgentes no topo. Tudo é simulação: nenhum
-// número aqui é atendimento real, cliente real ou receita.
+// lista vem depois, com os urgentes no topo; e o cartão da sessão remota
+// de exemplo mostra como é um atendimento com a tela compartilhada. Tudo
+// é simulação: nenhum número aqui é atendimento real, cliente real ou receita.
 export function AtendeAiDashboard({ tickets }) {
   const resumo = resumoFila(tickets);
   const ordenados = ordenarFila(tickets);
+  const sessao = sessaoRemotaDeExemplo(tickets);
   return (
     <section aria-labelledby="demo-painel-title">
       <h3 id="demo-painel-title">Painel do técnico — visão geral (demonstração)</h3>
       <p className="react-muted">Resumo calculado da fila fictícia desta página — simulação, não são atendimentos reais.</p>
       <div className="demo-painel-resumo" role="group" aria-label="Resumo da fila de demonstração">
+        <div className="demo-painel-stat"><strong>{resumo.totalDoDia}</strong><span>total do dia</span></div>
         <div className="demo-painel-stat"><strong>{resumo.aguardando}</strong><span>aguardando</span></div>
         <div className="demo-painel-stat"><strong>{resumo.resolvidosPeloGuia}</strong><span>resolvidos pelo guia</span></div>
         <div className="demo-painel-stat"><strong>{resumo.sessoesRemotasAtivas}</strong><span>sessões remotas ativas</span></div>
@@ -199,6 +203,17 @@ export function AtendeAiDashboard({ tickets }) {
           </li>
         ))}
       </ul>
+      {sessao ? (
+        <article className="demo-sessao" aria-labelledby="demo-sessao-title">
+          <h4 id="demo-sessao-title">Sessão remota de exemplo — demonstração, dados fictícios</h4>
+          <p><strong>Sessão {sessao.id}</strong> · cliente {sessao.cliente} (fictício) · {sessao.categoria} · ticket {sessao.protocolo}</p>
+          <ul>
+            <li><strong>Modo só-visualização:</strong> o técnico só está vendo a tela — não controla mouse nem teclado.</li>
+            <li><strong>Aprovação por sessão:</strong> controle, rede e reinício pedem uma aprovação separada cada um, só para esta sessão.</li>
+            <li><strong>Como encerrar:</strong> digite ENCERRAR no chat (ou um clique no RustDesk). Ao encerrar, nada fica instalado e nenhum acesso permanente fica aberto.</li>
+          </ul>
+        </article>
+      ) : null}
     </section>
   );
 }

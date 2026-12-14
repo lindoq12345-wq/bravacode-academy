@@ -427,25 +427,40 @@ export function responderSimulado(texto, estado = criarEstadoSimulacao()) {
 // Tickets fictícios da fila de demonstração — nomes e números inventados.
 // Igual aos do painel do Claude ("Painel AtendeAI — Fila de Atendimento").
 // `urgente` sobe para o topo do painel; `sessaoRemota` marca sessão ativa.
+// Categorias de exemplo: 2ª via da fatura, negociação, LOS vermelha e
+// Wi-Fi sem internet — os 4 assuntos que o bot mais atende no call center.
 export const TICKETS_DEMONSTRACAO = [
-  { protocolo: "DEMO-20261213-0001", cliente: "Ana", categoria: "Sinal", espera: "2 min", status: "Aguardando", urgente: true, sessaoRemota: false },
-  { protocolo: "DEMO-20261213-0002", cliente: "Bruno", categoria: "Fatura", espera: "7 min", status: "Aguardando", urgente: false, sessaoRemota: false },
-  { protocolo: "DEMO-20261213-0003", cliente: "Carla", categoria: "Wi-Fi", espera: "9 min", status: "Aguardando", urgente: false, sessaoRemota: false },
-  { protocolo: "DEMO-20261213-0004", cliente: "Daniel", categoria: "Sinal", espera: "4 min", status: "Resolvido pelo guia", urgente: false, sessaoRemota: false },
+  { protocolo: "DEMO-20261213-0001", cliente: "Ana", categoria: "LOS vermelha", espera: "2 min", status: "Aguardando", urgente: true, sessaoRemota: false },
+  { protocolo: "DEMO-20261213-0002", cliente: "Bruno", categoria: "Negociação", espera: "7 min", status: "Aguardando", urgente: false, sessaoRemota: false },
+  { protocolo: "DEMO-20261213-0003", cliente: "Carla", categoria: "Wi-Fi sem internet", espera: "9 min", status: "Aguardando", urgente: false, sessaoRemota: false },
+  { protocolo: "DEMO-20261213-0004", cliente: "Daniel", categoria: "2ª via da fatura", espera: "4 min", status: "Resolvido pelo guia", urgente: false, sessaoRemota: false },
   { protocolo: "DEMO-20261213-0005", cliente: "Elisa", categoria: "Impressora", espera: "6 min", status: "Em atendimento", urgente: false, sessaoRemota: true },
 ];
 
 // Resumo do painel do técnico, calculado da fila fictícia — nunca inventado.
+// `totalDoDia` é o total de tickets do dia: nesta demonstração a fila só
+// tem tickets de hoje (os de exemplo e os que você abrir nesta página).
 export function resumoFila(tickets) {
   const lista = Array.isArray(tickets) ? tickets : [];
   return {
     total: lista.length,
+    totalDoDia: lista.length,
     aguardando: lista.filter((t) => t.status === "Aguardando").length,
     emAtendimento: lista.filter((t) => t.status === "Em atendimento").length,
     resolvidosPeloGuia: lista.filter((t) => t.status === "Resolvido pelo guia").length,
     sessoesRemotasAtivas: lista.filter((t) => t.sessaoRemota).length,
     urgentes: lista.filter((t) => t.urgente).length,
   };
+}
+
+// Sessão remota de exemplo do painel: deriva do ticket fictício com
+// `sessaoRemota` — nunca inventada. O id segue o padrão do bot real
+// (RS- + protocolo). Sem ticket com sessão ativa, não há sessão de exemplo.
+export function sessaoRemotaDeExemplo(tickets) {
+  const lista = Array.isArray(tickets) ? tickets : [];
+  const ticket = lista.find((t) => t.sessaoRemota);
+  if (!ticket) return null;
+  return { id: `RS-${ticket.protocolo}`, protocolo: ticket.protocolo, cliente: ticket.cliente, categoria: ticket.categoria };
 }
 
 // Urgentes primeiro; os demais mantêm a ordem da fila.

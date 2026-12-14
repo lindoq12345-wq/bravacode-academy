@@ -10,6 +10,7 @@ import {
   criarEstadoSimulacao,
   resumoFila,
   ordenarFila,
+  sessaoRemotaDeExemplo,
   resetarContadorProtocolo,
   gerarProtocolo,
 } from "./atendeai-simulado.js";
@@ -214,11 +215,20 @@ test("fila de demonstração tem 5 tickets fictícios, sem número real", () => 
     TICKETS_DEMONSTRACAO.map((t) => t.cliente),
     ["Ana", "Bruno", "Carla", "Daniel", "Elisa"],
   );
+  // As 4 categorias de exemplo: 2ª via, negociação, LOS vermelha e Wi-Fi.
+  assert.deepEqual(
+    TICKETS_DEMONSTRACAO.map((t) => t.categoria),
+    ["LOS vermelha", "Negociação", "Wi-Fi sem internet", "2ª via da fatura", "Impressora"],
+  );
+  assert.equal(TICKETS_DEMONSTRACAO.filter((t) => t.urgente).length, 1, "1 urgente");
+  assert.equal(TICKETS_DEMONSTRACAO.filter((t) => t.status === "Resolvido pelo guia").length, 1, "1 resolvido pelo guia");
+  assert.equal(TICKETS_DEMONSTRACAO.filter((t) => t.sessaoRemota).length, 1, "1 sessão remota ativa");
 });
 
-test("resumo do painel é calculado da fila fictícia: aguardando, resolvidos, sessões e urgentes", () => {
+test("resumo do painel é calculado da fila fictícia: total do dia, aguardando, resolvidos, sessões e urgentes", () => {
   const resumo = resumoFila(TICKETS_DEMONSTRACAO);
   assert.equal(resumo.total, 5);
+  assert.equal(resumo.totalDoDia, 5, "total do dia é o total da fila de hoje");
   assert.equal(resumo.aguardando, 3);
   assert.equal(resumo.emAtendimento, 1);
   assert.equal(resumo.resolvidosPeloGuia, 1);
@@ -227,6 +237,17 @@ test("resumo do painel é calculado da fila fictícia: aguardando, resolvidos, s
   const ordenada = ordenarFila(TICKETS_DEMONSTRACAO);
   assert.equal(ordenada[0].cliente, "Ana", "urgente sobe para o topo");
   assert.equal(ordenada.length, 5);
+});
+
+test("sessão remota de exemplo deriva do ticket com sessão ativa, sem inventar id", () => {
+  const sessao = sessaoRemotaDeExemplo(TICKETS_DEMONSTRACAO);
+  assert.ok(sessao, "há sessão de exemplo na fila");
+  assert.equal(sessao.id, "RS-DEMO-20261213-0005");
+  assert.equal(sessao.protocolo, "DEMO-20261213-0005");
+  assert.equal(sessao.cliente, "Elisa");
+  assert.equal(sessao.categoria, "Impressora");
+  assert.equal(sessaoRemotaDeExemplo([]), null, "sem ticket com sessão, sem sessão de exemplo");
+  assert.equal(sessaoRemotaDeExemplo(TICKETS_DEMONSTRACAO.filter((t) => !t.sessaoRemota)), null);
 });
 
 test("o módulo não faz nenhuma chamada de rede (sem fetch, sem URL externa)", () => {

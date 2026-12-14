@@ -271,7 +271,7 @@ export function AtendeAiPage() {
         <p>Ele atende seus clientes no WhatsApp, resolve o simples na hora e passa para você com protocolo quando precisa de humano. E organiza o seu dia: resumo, lembretes e a fila de quem espera resposta. É o jeito de atender de quem faz suporte há 15 anos, transformado em sistema.</p>
         <p>Converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.</p>
         <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> O robô abaixo é simulado e responde só nesta página. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
-        <p><a href="./atendeai-documentacao.html">Documentação do AtendeAI ›</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
+        <p><a href="#demo-manual-title">Manual rápido: o que é, como funciona e o que vem por aí ›</a> · <a href="./atendeai-documentacao.html">Documentação do AtendeAI ›</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
       </section>
       <AtendeAiChat />
       <section className="demo-secao" aria-labelledby="demo-diferencial-title">
@@ -286,9 +286,26 @@ export function AtendeAiPage() {
           <li><strong>Ticket com protocolo:</strong> negociação, contestação e o que foge da FAQ abrem um protocolo e entram na fila da equipe.</li>
           <li><strong>Diagnóstico:</strong> problema de equipamento vira conversa guiada — no máximo 3 perguntas, verificações seguras, e o chamado já leva tudo que foi tentado.</li>
           <li><strong>Suporte remoto:</strong> quando o guia não resolve, o técnico pode ver a tela do cliente — só em visualização, com aprovação por sessão.</li>
-          <li><strong>Painel do técnico:</strong> resumo da fila antes da lista — aguardando, resolvidos pelo guia, sessões ativas, urgentes no topo.</li>
+          <li><strong>Painel do técnico:</strong> resumo da fila antes da lista — total do dia, aguardando, resolvidos pelo guia, sessões ativas, urgentes no topo.</li>
         </ol>
         <p><a href="./atendeai-documentacao.html">Ver o fluxo completo na documentação ›</a></p>
+      </section>
+      <section className="demo-secao" aria-labelledby="demo-manual-title">
+        <h2 id="demo-manual-title">Manual rápido — o que é, como funciona e o que vem por aí</h2>
+        <p>Este manual é um resumo em linguagem simples. Os detalhes estão nas seções desta página e na <a href="./atendeai-documentacao.html">documentação completa</a>.</p>
+        <h3>O que é o AtendeAI</h3>
+        <p>É um atendente automático que atende o cliente no WhatsApp: responde as perguntas mais comuns usando a FAQ real do negócio, abre um ticket com protocolo quando o caso precisa de um humano e oferece suporte remoto com aprovação quando o guia não resolve. Nada aqui é atendimento real — é uma demonstração com dados fictícios.</p>
+        <h3>Como funciona, passo a passo</h3>
+        <ol>
+          <li><strong>O cliente manda a mensagem</strong> no WhatsApp — por exemplo, “quero a 2ª via da fatura”.</li>
+          <li><strong>O bot classifica:</strong> entende se é fatura, sinal, Wi-Fi, equipamento ou um caso sensível, como negociação.</li>
+          <li><strong>Responde pela FAQ ou abre o ticket:</strong> o simples é respondido na hora; negociação, contestação e o que foge da FAQ viram um ticket com protocolo para um atendente humano — sem inventar valor nem prazo.</li>
+          <li><strong>O técnico vê no painel:</strong> a fila mostra quem espera, o que o guia já resolveu e o que é urgente — tudo com os números calculados da fila.</li>
+          <li><strong>Se precisar, oferece a sessão remota:</strong> quando o guia não resolve um problema de equipamento, o técnico pode ver a tela do cliente — só em visualização, com aprovação por sessão. Para encerrar, é só digitar ENCERRAR.</li>
+        </ol>
+        <h3>O que ele vai ser</h3>
+        <p><strong>O que já funciona:</strong> tudo que está em <a href="#demo-provado-title">O que já foi provado</a> — FAQ real com 128 testes verdes, suporte remoto com 162 testes verdes, testes ao vivo no PC do Lindoq e o painel do técnico em revisão (PR #9, v0.11.0, sem merge).</p>
+        <p><strong>O que ainda falta:</strong> hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM — veja <a href="#demo-falta-title">O que ainda falta</a>. Nada disso está prometido como pronto: só vai para a venda depois de funcionar e passar nos testes.</p>
       </section>
       <section className="demo-secao" aria-labelledby="demo-seguranca-title">
         <h2 id="demo-seguranca-title">Regras de segurança</h2>
@@ -302,13 +319,14 @@ export function AtendeAiPage() {
         <h2 id="demo-provado-title">O que já foi provado</h2>
         <ul>
           <li><strong>128 testes verdes</strong> no bot (FAQ real + identificação + persistência) — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 mergeada</a>, main em v0.9.0.</li>
-          <li><strong>162 testes verdes</strong> com o suporte remoto — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 aberta</a>, aguardando revisão.</li>
+          <li><strong>162 testes verdes</strong> com o suporte remoto — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 mergeada em 14/12/2026</a>, main em v0.10.0.</li>
+          <li><strong>Diagnóstico estruturado + painel do técnico</strong> — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9 aberta</a>, em revisão (v0.11.0, sem merge).</li>
           <li><strong>Testes ao vivo no PC do Lindoq, em 14/12/2026:</strong> a 2ª via foi respondida direto pela FAQ, sem abrir ticket; a negociação abriu o ticket 20261214-0002, sem valores; o nome completo “João Silva Teste” foi registrado no ticket. O RustDesk conectou do notebook para o PC em modo só-visualização.</li>
         </ul>
       </section>
       <section className="demo-secao" aria-labelledby="demo-falta-title">
         <h2 id="demo-falta-title">O que ainda falta</h2>
-        <p>Hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM. Nada disso está prometido como pronto — é o que vem depois, com testes verdes antes de qualquer venda.</p>
+        <p>Hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM. O diagnóstico estruturado e o painel do técnico já foram construídos e estão em revisão (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9, v0.11.0, sem merge</a>); o painel em revisão avisa o técnico com atualização automática e alerta quando o cliente aceita a sessão remota — o aviso por WhatsApp só vem com a API oficial da Meta. Nada disso está prometido como pronto — é o que vem depois, com testes verdes antes de qualquer venda.</p>
         <p><a href="./atendeai-documentacao.html">Documentação completa do AtendeAI ›</a></p>
       </section>
       <section aria-labelledby="demo-testar-title">
@@ -367,7 +385,7 @@ export function AtendeAiDocsPage() {
           <li><strong>Transbordo com protocolo:</strong> negociação, contestação e tudo fora da FAQ abrem um ticket persistido em SQLite (protocolo AAAAMMDD-NNNN) e entram na fila do técnico (<code>GET /handover</code>, com chave de admin). O número aparece mascarado na lista; o nome completo só aparece no detalhe autenticado.</li>
           <li><strong>Diagnóstico de equipamento:</strong> problema de equipamento (impressora, scanner, webcam, teclado, mouse, headset, monitor) vira conversa guiada — no máximo 3 perguntas, uma de cada vez, só as que mudam o próximo passo; depois verificações seguras, do mais simples ao mais invasivo. Cada tentativa fica registrada no chamado: o que já foi tentado, com o resultado. Se resolver, o chamado fecha como resolvido pelo guia, com o passo que resolveu registrado.</li>
           <li><strong>Suporte remoto:</strong> se o guia não resolve e o problema é no equipamento do cliente, o bot oferece: “Quer que um técnico veja sua tela com você?” A sessão nasce em visualização (RustDesk, adaptador substituível); controle só com “SIM, AUTORIZO CONTROLE” separado; rede e reinício pedem aprovação específica cada um; encerrar é um clique no RustDesk ou “ENCERRAR” no chat. A sessão nunca é oferecida para fatura, pagamento, cancelamento, contestação nem LOS/falha massiva — não há o que ver na tela do cliente nesses casos.</li>
-          <li><strong>Painel do técnico:</strong> a fila vira visão geral — resumo antes da lista: aguardando, resolvidos pelo guia, sessões remotas ativas e urgentes no topo. Na demonstração desta página, os números são calculados da fila fictícia; no bot real, da fila persistida.</li>
+          <li><strong>Painel do técnico:</strong> a fila vira visão geral — resumo antes da lista: total do dia, aguardando, resolvidos pelo guia, sessões remotas ativas e urgentes no topo. Na demonstração desta página, os números são calculados da fila fictícia; no bot real, da fila persistida.</li>
         </ol>
       </section>
 
@@ -422,13 +440,14 @@ export function AtendeAiDocsPage() {
           <li><strong>57 testes verdes</strong> — Fase 0 (recepção por segmento), main v0.6.0, verificados em 13/12/2026 em clone fresco e no PC do Lindoq.</li>
           <li><strong>73 testes verdes</strong> — persistência e fila de transbordo em SQLite (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">incluída na PR #7</a>).</li>
           <li><strong>128 testes verdes</strong> — FAQ real + identificação do cliente, main em v0.9.0 (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7, mergeada em 14/12/2026</a>).</li>
-          <li><strong>162 testes verdes</strong> — com o suporte remoto (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8, aberta</a>, aguardando revisão, sem merge).</li>
+          <li><strong>162 testes verdes</strong> — com o suporte remoto (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8, mergeada em 14/12/2026</a>, main em v0.10.0).</li>
+          <li><strong>Diagnóstico estruturado + painel do técnico</strong> — construídos e em revisão (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9, v0.11.0, sem merge</a>).</li>
           <li><strong>Teste ao vivo com persistência (PC do Lindoq, 14/12/2026, 15:42):</strong> ticket 20261214-0001 criado e persistido em SQLite — a FAQ de demonstração não tinha a resposta para “segunda via da fatura”, então o sistema mandou para revisão humana em vez de inventar.</li>
           <li><strong>Teste ao vivo com FAQ real + identificação (PC do Lindoq, 14/12/2026, ~16:25–16:33):</strong> 2ª via respondida direto pela FAQ, sem ticket novo; negociação abriu o ticket 20261214-0002, sem valores; nome completo “João Silva Teste” registrado no ticket, com confirmação.</li>
           <li><strong>Teste do RustDesk (14/12/2026, ~16:47):</strong> notebook conectou no PC em modo só-visualização, com aprovação no PC — “CONECTADO”.</li>
           <li><strong>Avaliação offline:</strong> 22 casos, 18/22 categoria certa, 22/22 revisão humana, 0 falhas de segurança.</li>
         </ul>
-        <p>Repositório: <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">github.com/lindoq12345-wq/AtendeAI</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 (mergeada)</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 (aberta)</a></p>
+        <p>Repositório: <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">github.com/lindoq12345-wq/AtendeAI</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 (mergeada)</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 (mergeada)</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9 (aberta)</a></p>
       </section>
 
       <section className="demo-secao" aria-labelledby="docs-falta-title">
@@ -438,15 +457,15 @@ export function AtendeAiDocsPage() {
           <li><strong>API oficial da Meta (WhatsApp Business):</strong> hoje o canal é a Evolution API (não-oficial, com risco de banimento do número). Migrar exige portfólio empresarial Meta, número próprio e verificação da empresa — e o Lindoq não tem CNPJ, ponto a esclarecer com a Meta.</li>
           <li><strong>Voz:</strong> hoje o bot trata texto; áudio só recebe confirmação de recebimento. A transcrição de voz e a resposta falada ficam para depois.</li>
           <li><strong>CRM:</strong> cadastro de clientes, histórico por cliente, status de faturas e cobrança com aprovação do dono — só visão escrita por enquanto, nada construído.</li>
-          <li><strong>Diagnóstico estruturado no ticket:</strong> o ticket de suporte remoto ainda não carrega equipamento, sintoma e verificações tentadas de forma estruturada.</li>
-          <li><strong>Notificação de sessão:</strong> como o técnico fica sabendo quando o cliente aceita a oferta de sessão remota.</li>
+          <li><strong>Diagnóstico estruturado no ticket:</strong> construído e em revisão — o ticket de suporte remoto passa a carregar equipamento, sintoma e verificações tentadas de forma estruturada (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9, v0.11.0, sem merge</a>).</li>
+          <li><strong>Notificação de sessão:</strong> o painel em revisão (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9</a>) avisa o técnico com atualização automática e alerta quando o cliente aceita a oferta de sessão remota; o aviso por WhatsApp só vem com a API oficial da Meta.</li>
         </ul>
         <p>Regra permanente: primeiro o projeto funciona, depois vai para a venda — nenhum merge ou venda sem testes verdes e sem aprovação do Lindoq.</p>
       </section>
 
       <section className="demo-secao" aria-labelledby="docs-demo-title">
         <h2 id="docs-demo-title">Ver na prática</h2>
-        <p><a href="./atendeai-demo.html">Abrir a demonstração do AtendeAI ›</a> — converse com o robô simulado, veja o transbordo com protocolo, o diagnóstico de impressora offline e o painel do técnico.</p>
+        <p><a href="./atendeai-demo.html">Abrir a demonstração do AtendeAI ›</a> — converse com o robô simulado, veja o transbordo com protocolo, o diagnóstico de impressora offline e o painel do técnico. O <a href="./atendeai-demo.html#demo-manual-title">manual rápido</a> na mesma página resume, em linguagem simples, o que é o AtendeAI, como funciona passo a passo e o que vem por aí.</p>
       </section>
     </div>
   );
