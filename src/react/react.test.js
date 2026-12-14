@@ -59,34 +59,9 @@ test("SSR gera todas as páginas migradas", () => {
   }
 });
 
-test("Radar: cartões de notícia com título, fonte e link de artigo", () => {
-  assert.match(pages.radar, /Radar <span>em Foco<\/span>/);
-  assert.match(pages.radar, /Últimas notícias/);
-  assert.match(pages.radar, /noticia-[a-f0-9]{16}\.html/);
-  assert.match(pages.radar, /Sobre as fontes/);
-  assert.match(pages.radar, /Seguir no WhatsApp/);
-});
-
-test("Radar: nenhuma manchete de tragédia nos títulos renderizados", () => {
-  // O cartão fiel ao vanilla tem h3 com o título em texto (o link "Ler" é
-  // separado, com data-news-open); o título não fica dentro de <a>.
-  const titles = [...pages.radar.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
-  assert.ok(titles.length >= 9, "há manchetes renderizadas");
-  const forbidden = /morte|morreu|assassin|homicídio|crime violento|acidente fatal/i;
-  for (const title of titles) assert.doesNotMatch(title, forbidden, title);
-});
-
-test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
-  // O painel React NÃO duplica o hub nem a seção Pix: a capa já tem o hub
-  // do portal (app.js) e a seção #apoio estática com o widget Pix — duas
-  // cópias geravam nomes acessíveis duplicados e ids #apoio duplicados.
-  assert.match(pages.home, /Painel Radar em Foco/);
-  assert.match(pages.home, /480h/);
-  assert.match(pages.home, /Últimas do Radar/);
-  assert.match(pages.home, /Filosofia · Pensamento do dia/);
-  assert.doesNotMatch(pages.home, /id="apoio"/);
-});
-
+// Testes da PR #147 — animações da home (reveal, contadores, stagger).
+// Ficam no fim do arquivo para não conflitar com mudanças da main nos
+// testes de TV que ficam acima.
 test("Home: estatísticas com os valores finais do SSR", () => {
   // O contador animado só roda no cliente; o SSR tem que trazer o valor
   // final, senão o conteúdo some sem JavaScript e a hidratação quebra.
@@ -129,6 +104,35 @@ test("Stagger: cards do feed entram com atraso incremental", async () => {
   // O segundo card do SSR já traz o atraso inline (70ms por índice).
   assert.match(pages.home, /animation-delay:70ms/);
   assert.match(pages.home, /animation-delay:0ms/);
+});
+
+
+test("Radar: cartões de notícia com título, fonte e link de artigo", () => {
+  assert.match(pages.radar, /Radar <span>em Foco<\/span>/);
+  assert.match(pages.radar, /Últimas notícias/);
+  assert.match(pages.radar, /noticia-[a-f0-9]{16}\.html/);
+  assert.match(pages.radar, /Sobre as fontes/);
+  assert.match(pages.radar, /Seguir no WhatsApp/);
+});
+
+test("Radar: nenhuma manchete de tragédia nos títulos renderizados", () => {
+  // O cartão fiel ao vanilla tem h3 com o título em texto (o link "Ler" é
+  // separado, com data-news-open); o título não fica dentro de <a>.
+  const titles = [...pages.radar.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map((m) => m[1]);
+  assert.ok(titles.length >= 9, "há manchetes renderizadas");
+  const forbidden = /morte|morreu|assassin|homicídio|crime violento|acidente fatal/i;
+  for (const title of titles) assert.doesNotMatch(title, forbidden, title);
+});
+
+test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
+  // O painel React NÃO duplica o hub nem a seção Pix: a capa já tem o hub
+  // do portal (app.js) e a seção #apoio estática com o widget Pix — duas
+  // cópias geravam nomes acessíveis duplicados e ids #apoio duplicados.
+  assert.match(pages.home, /Painel Radar em Foco/);
+  assert.match(pages.home, /480h/);
+  assert.match(pages.home, /Últimas do Radar/);
+  assert.match(pages.home, /Filosofia · Pensamento do dia/);
+  assert.doesNotMatch(pages.home, /id="apoio"/);
 });
 
 test("TV: os 14 canais com os mesmos data-attributes do bravatv.js", () => {
