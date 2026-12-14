@@ -110,8 +110,24 @@ test("Vagas: aviso de remoto e filtro presentes (lista carrega via /api/vagas-te
 });
 
 test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstração", () => {
-  assert.match(pages.atendeai, /AtendeAI — seu assistente pessoal e empresarial/);
-  assert.match(pages.atendeai, /assistente pessoal e empresarial/);
+  assert.match(pages.atendeai, /AtendeAI/);
+  assert.doesNotMatch(pages.atendeai, /AtendeAI — seu assistente pessoal e empresarial/);
+  // Uma mensagem só, nas palavras exatas do Lindoq, em destaque no topo.
+  assert.match(pages.atendeai, /O diferencial é o jeito de atender DE VERDADE, NÃO bot chat automático/);
+  assert.match(pages.atendeai, /AGENTE EXECUTANDO SUPORTE REMOTO REAL/);
+  assert.match(pages.atendeai, /VOCÊ E SEU CLIENTE SEM FILA DE ESPERA/);
+  assert.match(pages.atendeai, /demo-destaque/);
+  // O textão do diferencial saiu: nada do parágrafo longo na demonstração.
+  assert.doesNotMatch(pages.atendeai, /qualquer um monta um bot em casa hoje/);
+  assert.doesNotMatch(pages.atendeai, /O que é — e o diferencial/);
+  // As seções longas saíram da demonstração — o detalhe mora na documentação.
+  assert.doesNotMatch(pages.atendeai, /Manual rápido/);
+  assert.doesNotMatch(pages.atendeai, /O que ele vai ser/);
+  assert.doesNotMatch(pages.atendeai, /Regras de segurança/);
+  assert.doesNotMatch(pages.atendeai, /O que já foi provado/);
+  assert.doesNotMatch(pages.atendeai, /O que ainda falta/);
+  assert.doesNotMatch(pages.atendeai, /PR #9 aberta/);
+  assert.doesNotMatch(pages.atendeai, /v0\.11\.0/);
   assert.match(pages.atendeai, /dados fictícios/);
   assert.match(pages.atendeai, /Robô simulado/);
   assert.match(pages.atendeai, /nenhum dado real/);
@@ -136,25 +152,13 @@ test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstra�
   assert.match(pages.atendeai, /RS-DEMO-20261213-0005/);
   assert.match(pages.atendeai, /só-visualização/);
   assert.match(pages.atendeai, /ENCERRAR/);
-  // Manual rápido: o que é, passo a passo e o que vem por aí.
-  assert.match(pages.atendeai, /Manual rápido/);
-  assert.match(pages.atendeai, /O que é o AtendeAI/);
-  assert.match(pages.atendeai, /O cliente manda a mensagem/);
-  assert.match(pages.atendeai, /O que ele vai ser/);
-  // Status corrigido: PR #8 mergeada (v0.10.0), PR #9 aberta em revisão.
-  assert.match(pages.atendeai, /PR #8 mergeada em 14\/12\/2026/);
-  assert.match(pages.atendeai, /v0\.10\.0/);
-  assert.match(pages.atendeai, /PR #9 aberta/);
-  assert.match(pages.atendeai, /v0\.11\.0/);
-  assert.doesNotMatch(pages.atendeai, /PR #8 aberta/);
-  // Seções curtas: diferencial, como funciona, segurança, provado e falta.
-  assert.match(pages.atendeai, /O que é — e o diferencial/);
-  assert.match(pages.atendeai, /Como funciona/);
-  assert.match(pages.atendeai, /Regras de segurança/);
-  assert.match(pages.atendeai, /O que já foi provado/);
+  // Próximo passo único: ver a documentação. Prova em 1 linha, sem seção longa.
+  assert.match(pages.atendeai, /Como testar/);
+  assert.match(pages.atendeai, /Próximo passo/);
+  assert.match(pages.atendeai, /Já provado: 128 testes verdes no bot, 162 testes verdes com o suporte remoto/);
+  assert.match(pages.atendeai, /Ver a documentação do AtendeAI/);
   assert.match(pages.atendeai, /128 testes verdes/);
   assert.match(pages.atendeai, /162 testes verdes/);
-  assert.match(pages.atendeai, /O que ainda falta/);
   assert.match(pages.atendeai, /atendeai-documentacao\.html/);
   assert.match(pages.atendeai, /github\.com\/lindoq12345-wq\/AtendeAI/);
 });
