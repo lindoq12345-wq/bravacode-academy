@@ -28,7 +28,7 @@ export const REGION_LABELS = {
   mundo: "Mundo",
 };
 
-// Canais da BravaTV — mesma lista do bravatv.html (13 canais). O script
+// Canais da BravaTV — mesma lista da API de TV. O script
 // bravatv.js continua lendo esses cartões do DOM; o React só os renderiza
 // (SSR) com os mesmos data-attributes, sem mudar o comportamento.
 export const TV_CHANNELS = [
@@ -41,6 +41,7 @@ export const TV_CHANNELS = [
   { id: "UC376n347Ob5Lwzq2WGzF1AA", handle: "SBTNews", name: "SBT News", category: "noticias", title: "Notícias ao vivo" },
   { id: "UCSv9d0kQegylHWpP83jWSQg", handle: "tvbrasil", name: "TV Brasil", category: "noticias", title: "Notícias e programação pública ao vivo" },
   { id: "UCz_jIYbW-ULxvA7V6VpncMA", handle: "BandNews", name: "BandNews TV", category: "noticias", title: "Notícias ao vivo" },
+  { id: "UCR3TOnFWDeAlT-Ho6LueDmg", handle: "sbt", name: "SBT ao vivo", category: "fast", title: "Programação aberta ao vivo" },
   { id: "UCd7VVhgnd2eCv9JEghvR_1w", handle: "redetv", name: "RedeTV", category: "fast", title: "Programação aberta ao vivo" },
   { id: "UCjOJvvYe6tyEHY21OD33h8A", handle: "tvcultura", name: "TV Cultura", category: "fast", title: "Programação aberta ao vivo" },
   { id: "UC2xQ98KO_xFimN0G3qwxBaw", handle: "PlutoTVBrasil", name: "Pluto TV Brasil", category: "fast", title: "Programação aberta ao vivo" },
