@@ -1,6 +1,180 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "fim-america-latina-campea-motociclismo-goiania-2026-12-14",
+    "title": "América Latina vence os Jogos Intercontinentais de motociclismo em Goiânia",
+    "dek": "Equipe somou 401 pontos; o brasileiro Humberto Maier ganhou a última prova por 0,021 segundo.",
+    "summary": "A Federação Internacional de Motociclismo confirmou nesta segunda-feira (14) o título da América Latina na segunda edição dos Jogos Intercontinentais, disputada no Autódromo Ayrton Senna. A Europa ficou 18 pontos atrás; a América do Norte completou o pódio. Na corrida decisiva da Supersport, Humberto Maier superou Carter Thompson por 0,021 segundo.",
+    "importance": "O resultado encerra a competição de equipes continentais em Goiânia. Houve provas de pista e de motocross; o evento é distinto da etapa da MotoGP prevista para 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "FIM · Resultado dos Jogos Intercontinentais",
+        "url": "https://www.fim-moto.com/en/news/news-detail/article/fim-latin-america-race-to-home-victory-at-fim-intercontinental-games",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Radar em Foco · Como foi anunciada a competição em Goiânia",
+        "url": "https://bravacode-academy.vercel.app/noticia-9b7d9a437d3a9726.html",
+        "publishedAt": "2026-12-09"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Latin America wins the Intercontinental Games in Goiânia",
+        "dek": "The team scored 401 points as Brazil’s Humberto Maier won the final race by 0.021 seconds.",
+        "summary": "The International Motorcycling Federation confirmed on Monday, December 14, that Latin America won the second Intercontinental Games at the Ayrton Senna circuit. Europe finished 18 points behind, and North America took third. Humberto Maier beat Carter Thompson by 0.021 seconds in the decisive Supersport race.",
+        "importance": "The result closes a continental team competition in Goiânia that combined circuit racing and motocross. It was separate from the MotoGP round planned for 2027."
+      },
+      "zh-CN": {
+        "title": "拉美队在戈亚尼亚夺得洲际摩托车运动会冠军",
+        "dek": "拉美队积401分，巴西车手温贝托·迈尔以0.021秒的优势赢得最后一场比赛。",
+        "summary": "国际摩托车联合会12月14日确认，拉美队在艾尔顿·塞纳赛道举行的第二届洲际运动会上夺冠。欧洲队落后18分获得亚军，北美队第三。在决定胜负的Supersport比赛中，温贝托·迈尔以0.021秒的优势击败卡特·汤普森。",
+        "importance": "戈亚尼亚站是洲际队伍之间的赛事，包含赛道竞速和越野摩托车比赛，与计划于2027年举行的MotoGP分站赛不是同一项赛事。"
+      },
+      "ru": {
+        "title": "Латинская Америка выиграла Межконтинентальные игры по мотоспорту в Гоянии",
+        "dek": "Команда набрала 401 очко, а бразилец Умберто Майер выиграл заключительную гонку с преимуществом в 0,021 секунды.",
+        "summary": "Международная мотоциклетная федерация 14 декабря подтвердила победу Латинской Америки на вторых Межконтинентальных играх на автодроме имени Айртона Сенны. Европа отстала на 18 очков, Северная Америка заняла третье место. В решающей гонке Supersport Умберто Майер опередил Картера Томпсона на 0,021 секунды.",
+        "importance": "В Гоянии соревновались континентальные команды в шоссейных гонках и мотокроссе. Эти игры не связаны с этапом MotoGP, запланированным на 2027 год."
+      }
+    }
+  },
+  {
+    "id": "nfl-49ers-nfc-oeste-playoffs-rams-2026-12-13",
+    "title": "49ers vencem os Rams e são os primeiros classificados aos playoffs da NFL",
+    "dek": "San Francisco fez 27 a 12 no domingo e garantiu o título da NFC Oeste.",
+    "summary": "O San Francisco 49ers venceu o Los Angeles Rams por 27 a 12 no Levi’s Stadium, na Califórnia, no domingo (13). Com o resultado da semana 14, o time conquistou a divisão Oeste da Conferência Nacional e virou o primeiro a confirmar vaga na pós-temporada de 2026, segundo a NFL.",
+    "importance": "É o primeiro título de divisão dos 49ers desde 2023. A vitória garante a vaga, mas não decide a posição final do time na chave dos playoffs.",
+    "category": "esportes",
+    "region": "mundo",
+    "country": "eua",
+    "worldRegion": "oeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "San Francisco 49ers · Resultado e vaga nos playoffs",
+        "url": "https://www.49ers.com/news/49ers-clinch-nfc-west-title-and-secure-spot-in-2026-playoffs",
+        "publishedAt": "2026-12-13"
+      },
+      {
+        "name": "NFL · Balanço da semana 14",
+        "url": "https://media.nfl.com/content/dam/communications/football-communications/2026/seven-from-sunday/Week%2014%20-%20Seven%20From%20Sunday.pdf",
+        "publishedAt": "2026-12-13"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "49ers beat the Rams to become the first NFL team to clinch a playoff berth",
+        "dek": "San Francisco won 27–12 on Sunday and clinched the NFC West.",
+        "summary": "The San Francisco 49ers beat the Los Angeles Rams 27–12 at Levi’s Stadium in California on Sunday, December 13. According to the NFL, the Week 14 result clinched the NFC West and made San Francisco the first team to qualify for the 2026 postseason.",
+        "importance": "It is the 49ers’ first division title since 2023. The win secures the playoff berth but does not settle the team’s final postseason seed."
+      },
+      "zh-CN": {
+        "title": "49人队击败公羊队，率先锁定NFL季后赛席位",
+        "dek": "旧金山队周日以27比12获胜，提前夺得国联西区冠军。",
+        "summary": "12月13日，旧金山49人队在加利福尼亚州的李维斯体育场以27比12战胜洛杉矶公羊队。NFL表示，这场第14周的胜利让旧金山队夺得国联西区冠军，并成为首支锁定2026赛季季后赛席位的球队。",
+        "importance": "这是49人队自2023年以来首次夺得分区冠军。球队已获得季后赛资格，但最终种子排名尚未确定。"
+      },
+      "ru": {
+        "title": "«Форти Найнерс» обыграли «Рэмс» и первыми вышли в плей-офф НФЛ",
+        "dek": "Команда из Сан-Франциско победила в воскресенье со счётом 27:12 и выиграла Западный дивизион НФК.",
+        "summary": "13 декабря «Сан-Франциско Форти Найнерс» обыграли «Лос-Анджелес Рэмс» со счётом 27:12 на стадионе Levi’s в Калифорнии. По данным НФЛ, победа на 14-й неделе обеспечила команде первое место в Западном дивизионе НФК и первый в лиге выход в плей-офф сезона 2026.",
+        "importance": "Это первый титул команды в дивизионе с 2023 года. Победа гарантирует выход в плей-офф, но не определяет итоговый номер посева."
+      }
+    }
+  },
+  {
+    "id": "china-reciclagem-baterias-massa-negra-ue-2026-12-14",
+    "title": "Pesquisadores propõem devolver metais recuperados de baterias à Europa",
+    "dek": "Grupo com pesquisadores da Academia Chinesa de Ciências sugere acordos com recicladoras estrangeiras para reduzir gargalos.",
+    "summary": "Em análise divulgada nesta segunda-feira (14) pela Academia Chinesa de Ciências, pesquisadores discutem como lidar com as novas restrições europeias à exportação da massa negra. Esse resíduo do processamento de baterias de íons de lítio contém metais recuperáveis, como lítio, níquel e cobalto. O grupo sugere priorizar a reciclagem na União Europeia e enviar o excedente a instalações estrangeiras qualificadas, com obrigação de devolver os materiais recuperados.",
+    "importance": "É uma proposta dos autores, não uma mudança de regra. O debate importa para a cadeia de baterias porque a capacidade de recuperar metais não está distribuída igualmente entre os países.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Academia Chinesa de Ciências · Proposta de reciclagem",
+        "url": "https://english.cas.cn/newsroom/research-news/202612/t20261211_1239364.shtml",
+        "publishedAt": "2026-12-14"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Researchers propose returning recovered battery metals to Europe",
+        "dek": "A team including Chinese Academy of Sciences researchers suggests agreements with overseas plants to ease recycling bottlenecks.",
+        "summary": "In an analysis featured by the Chinese Academy of Sciences on Monday, December 14, researchers discuss how to respond to new European restrictions on black mass exports. This residue from processing lithium-ion batteries contains recoverable metals such as lithium, nickel and cobalt. The researchers propose prioritizing EU recycling and sending surplus material to qualified overseas facilities that must return the recovered materials.",
+        "importance": "This is an authors’ proposal, not a policy change. It matters for battery supply chains because the capacity to recover metals is unevenly distributed across countries."
+      },
+      "zh-CN": {
+        "title": "研究人员建议将回收的电池金属返还欧洲",
+        "dek": "包括中国科学院研究人员在内的团队建议与境外回收设施签订协议，以缓解回收产能瓶颈。",
+        "summary": "中国科学院12月14日介绍的一篇分析讨论了如何应对欧洲对电池黑粉出口的新限制。黑粉是锂离子电池处理产生的残余物，含有可回收的锂、镍和钴等金属。研究人员建议优先在欧盟境内回收，将超出处理能力的部分交给合格的境外设施，并要求返还回收所得材料。",
+        "importance": "这是作者的建议，并非已实施的政策变更。由于各国的金属回收能力分布不均，这场讨论关系到电池供应链。"
+      },
+      "ru": {
+        "title": "Исследователи предложили возвращать переработанные металлы из батарей в Европу",
+        "dek": "Группа с участием учёных Китайской академии наук предлагает заключать соглашения с зарубежными переработчиками.",
+        "summary": "Китайская академия наук 14 декабря представила анализ новых европейских ограничений на вывоз чёрной массы. Этот остаток переработки литий-ионных аккумуляторов содержит извлекаемые литий, никель и кобальт. Авторы предлагают отдавать приоритет переработке в ЕС и отправлять излишки квалифицированным зарубежным предприятиям с обязательством вернуть извлечённые материалы.",
+        "importance": "Это предложение авторов, а не изменение правил. Обсуждение важно для цепочки поставок аккумуляторов, поскольку мощности для извлечения металлов распределены между странами неравномерно."
+      }
+    }
+  },
+  {
+    "id": "concurso-ima-sc-18-vagas-prazo-14-dezembro-2026",
+    "title": "Concurso ambiental de Santa Catarina recebe inscrições até as 23h59",
+    "dek": "Seleção do IMA oferece 18 vagas imediatas e cadastro de reserva para níveis técnico e superior.",
+    "summary": "O prazo de inscrição no concurso do Instituto do Meio Ambiente de Santa Catarina termina às 23h59 desta segunda-feira, 14 de dezembro. São 18 vagas imediatas, além de cadastro de reserva. As inscrições são feitas pela página da FURB, organizadora do concurso.",
+    "importance": "Quem tem interesse precisa conferir no edital os requisitos do cargo e o cronograma. Cadastro de reserva não garante convocação.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "IMA-SC · Vagas e horário de encerramento",
+        "url": "https://www.ima.sc.gov.br/inscricoes-para-concurso-publico-do-ima-seguem-abertas-ate-14-de-dezembro/",
+        "publishedAt": "2026-12-08"
+      },
+      {
+        "name": "FURB · Edital e inscrições",
+        "url": "https://concursos.furb.br/informacoes/584/",
+        "publishedAt": "2026-11-04"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Santa Catarina environmental agency job applications close at 11:59 p.m.",
+        "dek": "The IMA recruitment offers 18 immediate openings and a reserve list for technical and university-level positions.",
+        "summary": "Applications for the Santa Catarina environmental agency’s competitive recruitment close at 11:59 p.m. on Monday, December 14. There are 18 immediate openings, plus a reserve list. Candidates apply through the website of FURB, the organizer.",
+        "importance": "Candidates should check the official notice for role requirements and the timetable. Placement on the reserve list does not guarantee an appointment."
+      },
+      "zh-CN": {
+        "title": "巴西圣卡塔琳娜州环境机构招聘报名于23时59分截止",
+        "dek": "该机构开放18个即时职位，并设候补名单，面向符合技术教育或高等教育要求的人员。",
+        "summary": "圣卡塔琳娜州环境研究所公开招聘的报名将于12月14日星期一23时59分结束。本次招聘有18个即时职位，另设候补名单。申请者须通过承办方FURB的网站报名。",
+        "importance": "有意者应查看官方公告，核对岗位要求和时间表。进入候补名单不保证获聘。"
+      },
+      "ru": {
+        "title": "Приём заявок на конкурс экологического ведомства Санта-Катарины завершится в 23:59",
+        "dek": "Институт окружающей среды IMA предлагает 18 вакансий и формирует кадровый резерв для должностей с техническим или высшим образованием.",
+        "summary": "Приём заявок на конкурс Института окружающей среды штата Санта-Катарина заканчивается в понедельник, 14 декабря, в 23:59. Есть 18 открытых вакансий, также формируется резерв. Заявки принимаются на сайте организатора FURB.",
+        "importance": "Кандидатам следует сверить требования к должности и график по официальному объявлению. Попадание в резерв не гарантирует назначения."
+      }
+    }
+  },
+  {
     "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
     "title": "CEIA-UFG disponibiliza pesos do Lumi, modelo de IA em português brasileiro",
     "dek": "O modelo de 4 bilhões de parâmetros está no Hugging Face. O cartão público ainda não declara a licença desta versão.",
