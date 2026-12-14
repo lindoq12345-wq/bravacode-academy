@@ -271,14 +271,53 @@ export function AtendeAiPage() {
         <p>Ele atende seus clientes no WhatsApp, resolve o simples na hora e passa para você com protocolo quando precisa de humano. E organiza o seu dia: resumo, lembretes e a fila de quem espera resposta. É o jeito de atender de quem faz suporte há 15 anos, transformado em sistema.</p>
         <p>Converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.</p>
         <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> O robô abaixo é simulado e responde só nesta página. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
+        <p><a href="./atendeai-documentacao.html">Documentação do AtendeAI ›</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
       </section>
       <AtendeAiChat />
-      <section aria-labelledby="demo-como-title">
-        <h2 id="demo-como-title">Como testar</h2>
+      <section className="demo-secao" aria-labelledby="demo-diferencial-title">
+        <h2 id="demo-diferencial-title">O que é — e o diferencial</h2>
+        <p>O AtendeAI não é “uma IA”: qualquer um monta um bot em casa hoje. O diferencial é o jeito de atender de quem faz suporte há 15 anos no call center — a FAQ real com as perguntas que chegam todo dia, o transbordo com protocolo que nunca inventa resposta nem pede CPF ou senha, e o suporte remoto com aprovação por sessão. O produto nasce da dor real do cliente final, não de funcionalidades inventadas.</p>
+      </section>
+      <section className="demo-secao" aria-labelledby="demo-como-title">
+        <h2 id="demo-como-title">Como funciona</h2>
+        <ol>
+          <li><strong>Triagem:</strong> a mensagem é classificada (fatura, sinal, Wi-Fi, equipamento…) e os casos sensíveis vão direto para o humano.</li>
+          <li><strong>FAQ:</strong> o simples é respondido na hora, só com o que foi confirmado — 2ª via, LOS, reboot, Wi-Fi, APN.</li>
+          <li><strong>Ticket com protocolo:</strong> negociação, contestação e o que foge da FAQ abrem um protocolo e entram na fila da equipe.</li>
+          <li><strong>Diagnóstico:</strong> problema de equipamento vira conversa guiada — no máximo 3 perguntas, verificações seguras, e o chamado já leva tudo que foi tentado.</li>
+          <li><strong>Suporte remoto:</strong> quando o guia não resolve, o técnico pode ver a tela do cliente — só em visualização, com aprovação por sessão.</li>
+          <li><strong>Painel do técnico:</strong> resumo da fila antes da lista — aguardando, resolvidos pelo guia, sessões ativas, urgentes no topo.</li>
+        </ol>
+        <p><a href="./atendeai-documentacao.html">Ver o fluxo completo na documentação ›</a></p>
+      </section>
+      <section className="demo-secao" aria-labelledby="demo-seguranca-title">
+        <h2 id="demo-seguranca-title">Regras de segurança</h2>
+        <ul>
+          <li>Nunca pede CPF, senha ou dado bancário — o nome completo é o máximo que o robô pede, e só nos fluxos sensíveis.</li>
+          <li>Nunca inventa: sem resposta confirmada, passa para o humano em vez de chutar.</li>
+          <li>Nunca promete valor, desconto ou prazo — negociação e contestação são decididas pela equipe.</li>
+        </ul>
+      </section>
+      <section className="demo-secao" aria-labelledby="demo-provado-title">
+        <h2 id="demo-provado-title">O que já foi provado</h2>
+        <ul>
+          <li><strong>128 testes verdes</strong> no bot (FAQ real + identificação + persistência) — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 mergeada</a>, main em v0.9.0.</li>
+          <li><strong>162 testes verdes</strong> com o suporte remoto — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 aberta</a>, aguardando revisão.</li>
+          <li><strong>Testes ao vivo no PC do Lindoq, em 14/12/2026:</strong> a 2ª via foi respondida direto pela FAQ, sem abrir ticket; a negociação abriu o ticket 20261214-0002, sem valores; o nome completo “João Silva Teste” foi registrado no ticket. O RustDesk conectou do notebook para o PC em modo só-visualização.</li>
+        </ul>
+      </section>
+      <section className="demo-secao" aria-labelledby="demo-falta-title">
+        <h2 id="demo-falta-title">O que ainda falta</h2>
+        <p>Hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM. Nada disso está prometido como pronto — é o que vem depois, com testes verdes antes de qualquer venda.</p>
+        <p><a href="./atendeai-documentacao.html">Documentação completa do AtendeAI ›</a></p>
+      </section>
+      <section aria-labelledby="demo-testar-title">
+        <h2 id="demo-testar-title">Como testar</h2>
         <ol>
           <li>Escreva uma mensagem no chat acima e envie.</li>
           <li>Experimente os botões de sugestão para ver a triagem e a FAQ em ação.</li>
-          <li>Escreva algo fora da FAQ (ex.: “quero contestar um valor”) e veja o transbordo com protocolo.</li>
+          <li>Escreva algo fora da FAQ (ex.: “quero contestar um valor”) e veja o transbordo com protocolo — depois diga seu nome completo e veja o registro.</li>
+          <li>Relate um problema de equipamento (ex.: “minha impressora está offline”) e siga o diagnóstico até a oferta de sessão remota.</li>
         </ol>
       </section>
       <section aria-labelledby="demo-apoio-title">
@@ -286,6 +325,128 @@ export function AtendeAiPage() {
         <p>💚 Apoie via Pix 👉 bravacode-academy.vercel.app/#apoio</p>
         <p><a href="https://bravacode-academy.vercel.app/">bravacode-academy.vercel.app</a></p>
         <p>Curta, comente e compartilhe!</p>
+      </section>
+    </div>
+  );
+}
+
+export function AtendeAiDocsPage() {
+  return (
+    <div>
+      <section className="demo-hero react-hero" aria-labelledby="docs-title">
+        <p className="demo-kicker">Documentação · Assistente pessoal e empresarial</p>
+        <h1 id="docs-title">Documentação do AtendeAI</h1>
+        <p>O AtendeAI é o assistente pessoal e empresarial do dono do negócio: atende o cliente no WhatsApp como um funcionário de confiança e organiza o dia do dono. Esta página documenta o que ele é, como funciona, o que já foi provado e o que ainda falta — só com fatos verificados.</p>
+        <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> Os exemplos desta página usam dados fictícios. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
+        <p><a href="./atendeai-demo.html">← Voltar para a demonstração</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-oque-title">
+        <h2 id="docs-oque-title">O que é</h2>
+        <p>O AtendeAI recebe o cliente no WhatsApp, entende o pedido, resolve o simples na hora com a FAQ do negócio e passa para um atendente humano — com protocolo — tudo o que precisa de decisão humana. Quando o guia não resolve um problema de equipamento, organiza o diagnóstico e oferece uma sessão remota. Para o dono, ele mantém a fila de quem espera resposta e o resumo do dia: quantos casos abriram, quantos o guia resolveu sozinho e quantos esperam técnico.</p>
+        <p>O projeto vive em repositório próprio (<a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">github.com/lindoq12345-wq/AtendeAI</a>), separado do site: a vitrine aqui só consome a demonstração simulada, nunca o núcleo do bot.</p>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-diferencial-title">
+        <h2 id="docs-diferencial-title">O diferencial</h2>
+        <p>A IA em si é commodity — qualquer um monta um bot em casa hoje. O diferencial do AtendeAI não é a IA; é o jeito de atender do Lindoq, com 15 anos de suporte real no call center (Btcc / Brasil Telecom, desde 2010), embutido no produto:</p>
+        <ul>
+          <li><strong>FAQ real, não de demonstração:</strong> as 7 perguntas que ele mais atende no suporte, com as respostas confirmadas por ele em 14/12/2026 — 2ª via, negociação, LOS, reboot, Wi-Fi, APN e contestação.</li>
+          <li><strong>Transbordo que nunca inventa:</strong> sem resposta confirmada, o caso vai para o humano com protocolo — e nunca pede CPF ou senha no chat.</li>
+          <li><strong>Suporte remoto com aprovação por sessão:</strong> começa em só-visualização; controle, rede e reinício pedem aprovação específica cada um; encerrar é um comando no chat.</li>
+          <li><strong>Construído a partir da dor real do cliente final:</strong> a FAQ, o diagnóstico e o painel nasceram das perguntas que chegam todo dia no call center — antes de construir um novo segmento, levanta-se a dor real daquele cliente.</li>
+        </ul>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-fluxo-title">
+        <h2 id="docs-fluxo-title">Como funciona — o fluxo completo</h2>
+        <ol>
+          <li><strong>Chegada e triagem:</strong> a mensagem é classificada por palavras-chave, com precedência das categorias sensíveis (negociação, contestação, pagamento, cancelamento). Cada cliente tem segmento próprio (provedor, comércio, clínica, laboratório, imobiliária) com categorias e textos próprios.</li>
+          <li><strong>FAQ:</strong> o bot responde sozinho só o que está confirmado na FAQ do cliente. A 2ª via, por exemplo, é respondida direto — no teste ao vivo de 14/12, sem abrir ticket.</li>
+          <li><strong>Identificação:</strong> nos fluxos sensíveis o bot pede o nome completo e registra no ticket. O bot já tem o número do WhatsApp — esse é o telefone cadastrado. O bot nunca pede CPF no chat: o CPF só o atendente humano pede, por ligação. Só o primeiro nome não identifica; se o número não bater com o cadastro, o caso vai para revisão humana.</li>
+          <li><strong>Transbordo com protocolo:</strong> negociação, contestação e tudo fora da FAQ abrem um ticket persistido em SQLite (protocolo AAAAMMDD-NNNN) e entram na fila do técnico (<code>GET /handover</code>, com chave de admin). O número aparece mascarado na lista; o nome completo só aparece no detalhe autenticado.</li>
+          <li><strong>Diagnóstico de equipamento:</strong> problema de equipamento (impressora, scanner, webcam, teclado, mouse, headset, monitor) vira conversa guiada — no máximo 3 perguntas, uma de cada vez, só as que mudam o próximo passo; depois verificações seguras, do mais simples ao mais invasivo. Cada tentativa fica registrada no chamado: o que já foi tentado, com o resultado. Se resolver, o chamado fecha como resolvido pelo guia, com o passo que resolveu registrado.</li>
+          <li><strong>Suporte remoto:</strong> se o guia não resolve e o problema é no equipamento do cliente, o bot oferece: “Quer que um técnico veja sua tela com você?” A sessão nasce em visualização (RustDesk, adaptador substituível); controle só com “SIM, AUTORIZO CONTROLE” separado; rede e reinício pedem aprovação específica cada um; encerrar é um clique no RustDesk ou “ENCERRAR” no chat. A sessão nunca é oferecida para fatura, pagamento, cancelamento, contestação nem LOS/falha massiva — não há o que ver na tela do cliente nesses casos.</li>
+          <li><strong>Painel do técnico:</strong> a fila vira visão geral — resumo antes da lista: aguardando, resolvidos pelo guia, sessões remotas ativas e urgentes no topo. Na demonstração desta página, os números são calculados da fila fictícia; no bot real, da fila persistida.</li>
+        </ol>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-faq-title">
+        <h2 id="docs-faq-title">A FAQ real — 7 itens validados em 14/12/2026</h2>
+        <dl>
+          <dt>2ª via da fatura</dt>
+          <dd>O cliente pega no app, no site ou por link. O bot orienta o caminho; se não conseguir, abre o pedido com protocolo para o humano enviar. O bot nunca envia boleto nem cobra nada.</dd>
+          <dt>Negociação da fatura</dt>
+          <dd>O bot pode falar das condições padrão, mas nada de valores. A negociação em si é humana — o bot registra o pedido e abre o ticket com protocolo para o atendente.</dd>
+          <dt>Sinal — LOS vermelha</dt>
+          <dd>Conferir o cabo de fibra (o fininho) no modem/ONT, sem dobrar e sem olhar para a ponta. Antes de agendar visita, a equipe confere na central: pode haver falha massiva na região. Se houver, avisa o cliente e não agenda visita.</dd>
+          <dt>Reboot do modem</dt>
+          <dd>Tirar da tomada, esperar 30 segundos e ligar de novo; aguardar 2 a 3 minutos. A ONT é separada do roteador; o botão reset nunca deve ser apertado — apaga a configuração.</dd>
+          <dt>Wi-Fi — troca de senha</dt>
+          <dd>O caminho é o app ou a página do roteador. O bot pode trocar a senha, mas só com aprovação do cliente e do humano. O bot nunca pede a senha atual nem a nova — senha só o cliente digita no lugar dele.</dd>
+          <dt>APN automático por SMS</dt>
+          <dd>O SMS com a configuração dispara automático; o atendente também envia quando o cliente pede. Depois de aplicar, reinicia o celular.</dd>
+          <dt>Contestação de cobrança</dt>
+          <dd>O bot pergunta qual fatura, qual valor e o que está errado; pede a foto da fatura só se o cliente tiver, sem bloquear o ticket se ele não tiver. Não promete estorno, ajuste nem prazo — só avisa que um humano vai analisar.</dd>
+        </dl>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-principios-title">
+        <h2 id="docs-principios-title">Princípios de operação</h2>
+        <p>Cinco princípios guiam o jeito de atender do AtendeAI:</p>
+        <ol>
+          <li><strong>Confiança:</strong> começar pelo pequeno — resolver primeiro o pedido concreto; só avançar quando o passo anterior estiver certo; se não souber, encaminhar para a equipe.</li>
+          <li><strong>Despejo:</strong> o cliente pode despejar tudo desorganizado; o agente organiza, identifica o pedido real e responde sobre ele.</li>
+          <li><strong>Rotina:</strong> virar um segundo cérebro — lembrar o contexto e acompanhar o pedido até o fim. Ainda não implementado no bot: hoje cada mensagem é classificada isoladamente, sem histórico da conversa.</li>
+          <li><strong>Confiabilidade:</strong> responder só com o que está na FAQ ou no contexto confirmado; em dúvida, encaminhar para a equipe. Nunca inventar.</li>
+          <li><strong>Ambição:</strong> tentar resolver de verdade o problema, não apenas responder.</li>
+        </ol>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-seguranca-title">
+        <h2 id="docs-seguranca-title">Regras de segurança</h2>
+        <ul>
+          <li>Nunca pedir CPF, senha, dado bancário ou código no chat — nem de Windows, Wi-Fi, e-mail ou banco.</li>
+          <li>Nunca inventar valor, vencimento, status ou resposta: sem dado confirmado, o caso vai para o humano.</li>
+          <li>Nunca prometer valor, desconto, estorno, ajuste ou prazo de resposta.</li>
+          <li>Nunca orientar abrir equipamento, mexer em fiação interna, baixar programa de site desconhecido nem digitar senha em lugar nenhum.</li>
+          <li>Sem acesso permanente: sem senha permanente, sem acesso desacompanhado; ao encerrar a sessão remota, o código expira e nada fica instalado como serviço.</li>
+          <li>Dados mínimos: número mascarado na fila; sem CPF, sem documento, sem dado de saúde.</li>
+          <li>Se o banco falhar, a resposta sai mesmo assim (sem protocolo inventado) e o erro é registrado.</li>
+        </ul>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-provado-title">
+        <h2 id="docs-provado-title">O que já foi provado</h2>
+        <ul>
+          <li><strong>57 testes verdes</strong> — Fase 0 (recepção por segmento), main v0.6.0, verificados em 13/12/2026 em clone fresco e no PC do Lindoq.</li>
+          <li><strong>73 testes verdes</strong> — persistência e fila de transbordo em SQLite (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">incluída na PR #7</a>).</li>
+          <li><strong>128 testes verdes</strong> — FAQ real + identificação do cliente, main em v0.9.0 (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7, mergeada em 14/12/2026</a>).</li>
+          <li><strong>162 testes verdes</strong> — com o suporte remoto (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8, aberta</a>, aguardando revisão, sem merge).</li>
+          <li><strong>Teste ao vivo com persistência (PC do Lindoq, 14/12/2026, 15:42):</strong> ticket 20261214-0001 criado e persistido em SQLite — a FAQ de demonstração não tinha a resposta para “segunda via da fatura”, então o sistema mandou para revisão humana em vez de inventar.</li>
+          <li><strong>Teste ao vivo com FAQ real + identificação (PC do Lindoq, 14/12/2026, ~16:25–16:33):</strong> 2ª via respondida direto pela FAQ, sem ticket novo; negociação abriu o ticket 20261214-0002, sem valores; nome completo “João Silva Teste” registrado no ticket, com confirmação.</li>
+          <li><strong>Teste do RustDesk (14/12/2026, ~16:47):</strong> notebook conectou no PC em modo só-visualização, com aprovação no PC — “CONECTADO”.</li>
+          <li><strong>Avaliação offline:</strong> 22 casos, 18/22 categoria certa, 22/22 revisão humana, 0 falhas de segurança.</li>
+        </ul>
+        <p>Repositório: <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">github.com/lindoq12345-wq/AtendeAI</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 (mergeada)</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 (aberta)</a></p>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-falta-title">
+        <h2 id="docs-falta-title">O que ainda falta</h2>
+        <ul>
+          <li><strong>Hospedagem 24h:</strong> hoje a pilha só roda enquanto o PC estiver ligado. Falta um lugar 24h com URL pública HTTPS.</li>
+          <li><strong>API oficial da Meta (WhatsApp Business):</strong> hoje o canal é a Evolution API (não-oficial, com risco de banimento do número). Migrar exige portfólio empresarial Meta, número próprio e verificação da empresa — e o Lindoq não tem CNPJ, ponto a esclarecer com a Meta.</li>
+          <li><strong>Voz:</strong> hoje o bot trata texto; áudio só recebe confirmação de recebimento. A transcrição de voz e a resposta falada ficam para depois.</li>
+          <li><strong>CRM:</strong> cadastro de clientes, histórico por cliente, status de faturas e cobrança com aprovação do dono — só visão escrita por enquanto, nada construído.</li>
+          <li><strong>Diagnóstico estruturado no ticket:</strong> o ticket de suporte remoto ainda não carrega equipamento, sintoma e verificações tentadas de forma estruturada.</li>
+          <li><strong>Notificação de sessão:</strong> como o técnico fica sabendo quando o cliente aceita a oferta de sessão remota.</li>
+        </ul>
+        <p>Regra permanente: primeiro o projeto funciona, depois vai para a venda — nenhum merge ou venda sem testes verdes e sem aprovação do Lindoq.</p>
+      </section>
+
+      <section className="demo-secao" aria-labelledby="docs-demo-title">
+        <h2 id="docs-demo-title">Ver na prática</h2>
+        <p><a href="./atendeai-demo.html">Abrir a demonstração do AtendeAI ›</a> — converse com o robô simulado, veja o transbordo com protocolo, o diagnóstico de impressora offline e o painel do técnico.</p>
       </section>
     </div>
   );
@@ -315,4 +476,4 @@ export function HomeDashboard({ initialItems = [] }) {
   );
 }
 
-export const PAGES = { radar: RadarPage, esporte: EsportePage, tv: TvPage, vagas: VagasPage, atendeai: AtendeAiPage, home: HomeDashboard };
+export const PAGES = { radar: RadarPage, esporte: EsportePage, tv: TvPage, vagas: VagasPage, atendeai: AtendeAiPage, atendeaidocs: AtendeAiDocsPage, home: HomeDashboard };

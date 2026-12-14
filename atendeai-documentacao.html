@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
+  <link rel="stylesheet" href="./carreira.css?v=1">
+  <link rel="stylesheet" href="./theme-switch.css?v=1">
+  <link rel="stylesheet" href="./brava-nav.css?v=temas1">
+  <title>AtendeAI — Documentação | Radar em Foco</title>
+  <meta name="description" content="Documentação do AtendeAI: o que é, o diferencial, como funciona o fluxo completo, as regras de segurança, o que já foi provado e o que ainda falta.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/atendeai-documentacao.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Radar em Foco">
+  <meta property="og:title" content="AtendeAI — Documentação">
+  <meta property="og:description" content="O que é o AtendeAI, como funciona, o que já foi provado e o que ainda falta. Só fatos verificados.">
+  <meta property="og:url" content="https://bravacode-academy.vercel.app/atendeai-documentacao.html">
+  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AtendeAI — Documentação">
+  <meta name="twitter:description" content="O que é o AtendeAI, como funciona, o que já foi provado e o que ainda falta. Só fatos verificados.">
+  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
+  <style>
+    .demo-hero { max-width: 56rem; margin: 0 auto 1.5rem; }
+    .demo-kicker { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #7ee2a0; margin: 0 0 .5rem; }
+    .demo-hero h1 { margin: 0 0 .5rem; }
+    .demo-hero p { margin: .4rem 0; }
+    .demo-aviso { border: 1px solid #d9a441; border-radius: .5rem; padding: .75rem 1rem; background: rgba(217, 164, 65, .12); }
+    /* Seções da documentação: texto corrido, legível no celular. */
+    .demo-secao { max-width: 56rem; margin: 0 auto 1.5rem; }
+    .demo-secao h2 { margin-bottom: .4rem; }
+    .demo-secao li { margin: .3rem 0; }
+    .demo-secao dt { font-weight: 700; margin-top: .7rem; }
+    .demo-secao dd { margin: .2rem 0 0 0; }
+    .demo-secao code { overflow-wrap: anywhere; }
+    .demo-apoio { max-width: 56rem; margin: 0 auto; }
+  </style>
+  <link rel="stylesheet" href="./react.css?v=react1">
+  <script type="module" src="./react-bundle.js?v=react1"></script>
+</head>
+<body class="carreira-page revista-page">
+  <a class="skip" href="#main">Ir ao conteúdo</a>
+  <header class="carreira-header revista-header">
+    <a class="brand" href="./#inicio" aria-label="Radar em Foco, início"><span class="brand-mark">&lt;/&gt;</span> Radar <small>EM FOCO</small></a>
+    <button id="nav-toggle" class="radar-nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" hidden>
+      <span class="menu-glyph" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <div class="radar-nav-panel">
+      <nav id="primary-nav" class="brava-nav" aria-label="Menu principal">
+        <a data-nav-tone="radar" href="./noticias.html">Radar</a>
+        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
+        <a data-nav-tone="radar" href="./bravatv.html">TV ao vivo</a>
+        <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio ao vivo</a>
+        <a data-nav-tone="courses" href="./#cursos">Cursos</a>
+        <a data-nav-tone="courses" href="./atendeai-demo.html">AtendeAI — Demonstração</a>
+        <a data-nav-tone="courses" href="./atendeai-documentacao.html" aria-current="page">AtendeAI — Documentação</a>
+        <a data-nav-tone="career" href="./vagas-tech.html">Vagas</a>
+            <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Radar Entretenimento</a>
+            <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Radar Auto</a>
+            <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Em alta</a>
+            <a data-nav-tone="progress" href="./#filosofia" lang="pt-BR">Filosofia</a>
+        <a data-nav-tone="support" href="./#apoio"><span aria-hidden="true">💚</span> Apoie via Pix</a>
+      </nav>
+    </div>
+    <div class="radar-header-tools">
+      <button id="demo-tema" class="theme-button theme-switch" type="button" hidden><span class="theme-icon" aria-hidden="true"></span><span id="demo-tema-label">Escuro</span></button>
+    </div>
+  </header>
+  <main class="carreira-shell" id="main" tabindex="-1">
+    <div id="react-root" data-page="atendeaidocs"><!--react-ssr:atendeaidocs--></div>
+
+
+    <section class="demo-apoio" aria-label="Apoie o Radar em Foco">
+      <p>💚 Apoie via Pix 👉 <a href="https://bravacode-academy.vercel.app/#apoio">bravacode-academy.vercel.app/#apoio</a></p>
+      <p><a href="./atendeai-demo.html">← Voltar para a demonstração do AtendeAI</a> · <a href="./#inicio">← Voltar para a página inicial</a> · <a href="./noticias.html">Radar</a> · <a href="./bravatv.html">TV ao vivo</a></p>
+    </section>
+  </main>
+  <footer class="carreira-footer"><p>Radar em Foco · Portal gratuito de educação e carreira em tecnologia.</p><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+</body>
+</html>

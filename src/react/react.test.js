@@ -36,10 +36,11 @@ test("Hidratação: props iniciais idênticas aos dados do SSR", () => {
   assert.deepEqual(initial.vagas, { initialJobs: [] });
   assert.deepEqual(initial.tv, {});
   assert.deepEqual(initial.atendeai, {});
+  assert.deepEqual(initial.atendeaidocs, {});
 });
 
 test("SSR gera todas as páginas migradas", () => {
-  for (const page of ["home", "radar", "esporte", "tv", "vagas", "atendeai"]) {
+  for (const page of ["home", "radar", "esporte", "tv", "vagas", "atendeai", "atendeaidocs"]) {
     assert.equal(typeof pages[page], "string", page);
     assert.ok(pages[page].length > 100, `${page} tem conteúdo`);
   }
@@ -118,4 +119,40 @@ test("AtendeAI: chat simulado com aviso de dados fictícios e fila de demonstra�
   assert.match(pages.atendeai, /Bruno/);
   assert.match(pages.atendeai, /Carla/);
   assert.doesNotMatch(pages.atendeai, /localhost:8000/);
+  // Painel do técnico: resumo calculado da fila fictícia, antes da lista.
+  assert.match(pages.atendeai, /Painel do técnico — visão geral/);
+  assert.match(pages.atendeai, /aguardando/);
+  assert.match(pages.atendeai, /resolvidos pelo guia/);
+  assert.match(pages.atendeai, /sessões remotas ativas/);
+  assert.match(pages.atendeai, /Urgente/);
+  // Seções curtas: diferencial, como funciona, segurança, provado e falta.
+  assert.match(pages.atendeai, /O que é — e o diferencial/);
+  assert.match(pages.atendeai, /Como funciona/);
+  assert.match(pages.atendeai, /Regras de segurança/);
+  assert.match(pages.atendeai, /O que já foi provado/);
+  assert.match(pages.atendeai, /128 testes verdes/);
+  assert.match(pages.atendeai, /162 testes verdes/);
+  assert.match(pages.atendeai, /O que ainda falta/);
+  assert.match(pages.atendeai, /atendeai-documentacao\.html/);
+  assert.match(pages.atendeai, /github\.com\/lindoq12345-wq\/AtendeAI/);
+});
+
+test("AtendeAI: página de documentação com fluxo, FAQ real, provado e falta", () => {
+  assert.match(pages.atendeaidocs, /Documentação do AtendeAI/);
+  assert.match(pages.atendeaidocs, /dados fictícios/);
+  assert.match(pages.atendeaidocs, /nenhum dado real/);
+  assert.match(pages.atendeaidocs, /O que é/);
+  assert.match(pages.atendeaidocs, /O diferencial/);
+  assert.match(pages.atendeaidocs, /Como funciona — o fluxo completo/);
+  assert.match(pages.atendeaidocs, /A FAQ real — 7 itens validados/);
+  assert.match(pages.atendeaidocs, /Regras de segurança/);
+  assert.match(pages.atendeaidocs, /O que já foi provado/);
+  assert.match(pages.atendeaidocs, /128 testes verdes/);
+  assert.match(pages.atendeaidocs, /162 testes verdes/);
+  assert.match(pages.atendeaidocs, /20261214-0002/);
+  assert.match(pages.atendeaidocs, /O que ainda falta/);
+  assert.match(pages.atendeaidocs, /atendeai-demo\.html/);
+  assert.match(pages.atendeaidocs, /github\.com\/lindoq12345-wq\/AtendeAI\/pull\/7/);
+  assert.match(pages.atendeaidocs, /github\.com\/lindoq12345-wq\/AtendeAI\/pull\/8/);
+  assert.doesNotMatch(pages.atendeaidocs, /localhost:8000/);
 });
