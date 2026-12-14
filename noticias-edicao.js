@@ -1,6 +1,40 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "vingadores-doutor-destino-estreia-17-dezembro-2026-12-14",
+    "title": "Vingadores: Doutor Destino estreia nos cinemas do Brasil em 17 de dezembro",
+    "dek": "Robert Downey Jr. volta à Marvel como o vilão Victor von Doom; as pré-estreias já estão esgotadas em várias redes de cinema.",
+    "summary": "Vingadores: Doutor Destino estreia nos cinemas brasileiros em 17 de dezembro de 2026, quinta-feira, segundo a grade dos cinemas brasileiros e o AdoroCinema. Atenção à divergência: o comunicado da Disney Brasil de 23 de novembro mencionava 16 de dezembro, mas a grade dos cinemas e o AdoroCinema indicam 17 de dezembro como a estreia no Brasil — confira a grade do cinema da sua cidade. A pré-estreia mundial é hoje, 14 de dezembro, no Intuit Dome, em Los Angeles. Dirigido pelos irmãos Anthony e Joe Russo, com roteiro de Stephen McFeely e Michael Waldron, o filme reúne pela primeira vez Vingadores, Quarteto Fantástico, X-Men, Thunderbolts e Wakanda contra Victor von Doom, o Doutor Destino, vivido por Robert Downey Jr., que volta à Marvel num papel novo, sem ligação confirmada com Tony Stark. A sinopse oficial é curta: heróis de três universos entram em rota de colisão contra uma ameaça existencial. A pré-venda começou em 28 de setembro nas salas Infinity Vision e, desde 2 de outubro, em todos os formatos — e muitas pré-estreias já estão esgotadas. A duração oficial não foi divulgada; as fichas dos cinemas indicam cerca de 2h45. Nos EUA é PG-13; no Brasil, a classificação ainda não saíra até 2 de dezembro.",
+    "importance": "É o filme mais aguardado do ano no MCU e o capítulo final da Saga do Multiverso: o primeiro encontro em tela de Vingadores, Quarteto Fantástico e X-Men, com o retorno de Robert Downey Jr. — agora como vilão — no centro da campanha. A reta final apertada na pós-produção e as sessões esgotadas mostram o tamanho da expectativa, e a continuação, Vingadores: Guerras Secretas, já está marcada para 17 de dezembro de 2027.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-14T11:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Disney Brasil · Sala de imprensa — trailer e pôster finais",
+        "url": "https://imprensa.disney.com.br/novidades/a-marvel-studios-apresenta-o-trailer-e-o-p%C3%B4ster-finais-de-vingadores-doutor-destino",
+        "publishedAt": "2026-11-23"
+      },
+      {
+        "name": "AdoroCinema · Irmãos Russo: Doutor Destino finalizado duas semanas antes da estreia",
+        "url": "https://www.adorocinema.com/noticias/filmes/noticia-1000236609/",
+        "publishedAt": "2026-12-13"
+      },
+      {
+        "name": "Próxima Estreia · Data de estreia no Brasil, trailer final, ingressos e elenco",
+        "url": "https://proximaestreia.com.br/blog/vingadores-doutor-destino-data-de-estreia-ingressos-elenco",
+        "publishedAt": "2026-12-02"
+      },
+      {
+        "name": "Wikipédia · Avengers: Doomsday",
+        "url": "https://en.wikipedia.org/wiki/Avengers:_Doomsday",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
     "id": "goias-renova-luiz-felipe-ate-2027-2026-12-14",
     "title": "Goiás renova com o zagueiro Luiz Felipe até o fim de 2027",
     "dek": "Defensor de 33 anos soma 57 jogos, 3 gols e 2 assistências desde 2025; clube ainda negocia com Djalma Silva e Gegê.",
