@@ -483,7 +483,7 @@ export function HomeDashboard({ initialItems = [] }) {
         <div>
           <h3>Últimas do Radar</h3>
           <div className="revista-grid react-news-grid">
-            {latest.map((item) => (<NewsCard key={item.id} item={item} />))}
+            {latest.map((item, index) => (<NewsCard key={item.id} item={item} index={index} />))}
           </div>
           <p><a className="react-button" href="./noticias.html">Ver mais notícias ›</a></p>
         </div>

@@ -21,10 +21,13 @@ import {
 // Componentes React compartilhados. Estilo em react.css (painel escuro
 // moderno). Nenhum componente toca na barra da Rádio (área do Dot).
 
-export function NewsCard({ item }) {
+export function NewsCard({ item, index = 0 }) {
   const category = CATEGORY_LABELS[item.category] ?? item.category;
   return (
-    <article className="react-card react-news-card">
+    <article
+      className="react-card react-news-card"
+      style={{ animationDelay: `${Math.min(index, 8) * 70}ms` }}
+    >
       <p className="react-card-kicker">
         <span className="react-badge">{category}</span>
         {item.breaking ? <span className="react-badge react-badge-live">Última hora</span> : null}
@@ -40,10 +43,55 @@ export function NewsCard({ item }) {
   );
 }
 
+// Separa prefixo, número e sufixo de um valor de estatística
+// ("480h" -> { prefix: "", number: 480, suffix: "h" },
+// "R$ 0" -> { prefix: "R$ ", number: 0, suffix: "" }).
+export function parseStatValue(value) {
+  const match = /^([^0-9]*)([0-9]+)(.*)$/.exec(String(value ?? ""));
+  if (!match) return null;
+  return { prefix: match[1], number: Number(match[2]), suffix: match[3] };
+}
+
 export function StatCard({ value, label }) {
+  const ref = React.useRef(null);
+  // O SSR e a primeira renderização do cliente mostram o valor final:
+  // a contagem só acontece depois, via efeito, sem quebrar a hidratação.
+  const [display, setDisplay] = React.useState(value);
+
+  React.useEffect(() => {
+    const parsed = parseStatValue(value);
+    if (!parsed || parsed.number === 0) return;
+    if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    const node = ref.current;
+    if (!node) return;
+    let raf = 0;
+    let cancelled = false;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 800;
+        const tick = (now) => {
+          if (cancelled) return;
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(parsed.number * eased);
+          setDisplay(`${parsed.prefix}${current}${parsed.suffix}`);
+          if (progress < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.4 });
+    observer.observe(node);
+    return () => { cancelled = true; cancelAnimationFrame(raf); observer.disconnect(); };
+  }, [value]);
+
   return (
-    <div className="react-stat">
-      <strong>{value}</strong>
+    <div className="react-stat" ref={ref}>
+      <strong>{display}</strong>
       <span>{label}</span>
     </div>
   );

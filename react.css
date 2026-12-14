@@ -83,6 +83,12 @@
   gap: 1rem;
 }
 
+/* Cards do feed entram um depois do outro; o atraso vem do índice do card
+   (style inline em NewsCard), limitado a 8 passos. */
+.react-news-grid .react-news-card {
+  animation: react-fade-in 0.45s ease both;
+}
+
 .react-card {
   background: linear-gradient(160deg, var(--react-surface), var(--react-surface-2));
   border: 1px solid var(--react-border);
