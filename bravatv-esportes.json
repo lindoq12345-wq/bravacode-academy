@@ -26,6 +26,18 @@
           "status": "programado",
           "type": "video",
           "videoId": "5XOm801fd_c"
+        },
+        {
+          "channelHandle": "SportyNetBrasil",
+          "channelId": "UCMcc9elPZGpg6eU4i3YaCpA",
+          "date": "2026-12-14",
+          "detail": "Atalanta × Genoa · Campeonato Italiano · 14:30 (Brasília)",
+          "id": "sportynet-atalanta-genoa-2026-12-14",
+          "kind": "Atalanta × Genoa · 15ª rodada do Campeonato Italiano",
+          "name": "SportyNet",
+          "status": "programado",
+          "type": "video",
+          "videoId": "9kNobXAVAS4"
         }
       ],
       "title": null
@@ -96,6 +108,6 @@
     }
   ],
   "note": "Agenda de candidatos oficiais para a BravaTV. Na seção transmissoes, cadastre apenas eventos programados, com data ISO; só a API confirma se podem tocar ao vivo. Os registros de rádio não são lidos pelo painel de TV.",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "version": 1
 }
