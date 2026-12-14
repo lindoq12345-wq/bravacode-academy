@@ -1,6 +1,34 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "filosofia-platao-republica-resumo-socrates-justica-2026-12-14",
+    "title": "Filosofia · Resumo de A República, de Platão: Sócrates e a Justiça, livro por livro",
+    "dek": "Platão (c. 375 a.C.), diálogo em dez livros: o que é a justiça, a cidade justa, a alma em três partes, o filósofo-rei, a alegoria da caverna e o mito de Er.",
+    "summary": "A República (Politeia, c. 375 a.C.), de Platão, é um diálogo em dez livros narrado por Sócrates, no Pireu. Livro I: Céfalo, Polemarco e Trasímaco tentam definir a justiça — pagar o devido, ajudar os amigos e prejudicar os inimigos, e, na tese de Trasímaco, “a vantagem do mais forte” (338c) — e Sócrates refuta as três. Livro II: Gláucon, com o anel de Giges, e Adimanto pedem a prova do valor da justiça por si mesma, sem prêmios nem fama; Sócrates propõe lê-la “em letras grandes”, na cidade. Livro III: a educação dos guardiões e a “nobre mentira” dos metais — ouro, prata, bronze e ferro. Livro IV: na cidade, sabedoria, coragem, moderação e justiça; na alma, razão, espírito e apetite — justa é a alma em que cada parte faz o que lhe cabe. Livro V: as três “ondas”: mulheres guardiãs, filhos em comum e o filósofo-rei. Livro VI: o Sol, a linha dividida e o Bem. Livro VII: a alegoria da caverna e a subida da alma à luz. Livros VIII–IX: a cidade decai — timocracia, oligarquia, democracia, tirania — e o tirano, escravo dos próprios desejos, é o mais infeliz dos homens. Livro X: a poesia imitativa é afastada, a alma se mostra imortal e o mito de Er fecha o diálogo: as almas escolhem a próxima vida — e é preciso escolher com sabedoria.",
+    "importance": "Vinte e quatro séculos depois, a pergunta continua atual: justiça é só obedecer à lei, ou vale por si mesma, mesmo sem ninguém ver? O anel de Giges virou o teste de cada decisão tomada longe dos olhos dos outros. A caverna lembra quem confunde sombras na tela com a realidade. E o filósofo-rei lembra que governar exige conhecer o bem — não só vencer eleições ou mandar mais forte. Ler A República é treinar o olhar: primeiro pensar por si mesmo, depois julgar a cidade.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-14T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Stanford Encyclopedia of Philosophy · Plato's Ethics and Politics, consultado em 14/12/2026",
+        "url": "https://plato.stanford.edu/entries/plato-ethics-politics/",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Stanford Encyclopedia of Philosophy · Callicles and Thrasymachus, consultado em 14/12/2026",
+        "url": "https://plato.stanford.edu/archives/spr2012/entries/callicles-thrasymachus/",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Wikipédia · Republic (Plato), consultado em 14/12/2026",
+        "url": "https://en.wikipedia.org/wiki/Republic_(Plato)",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
     "id": "vingadores-doutor-destino-estreia-17-dezembro-2026-12-14",
     "title": "Vingadores: Doutor Destino estreia nos cinemas do Brasil em 17 de dezembro",
     "dek": "Robert Downey Jr. volta à Marvel como o vilão Victor von Doom; as pré-estreias já estão esgotadas em várias redes de cinema.",
