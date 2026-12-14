@@ -1,6 +1,275 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "goias-renova-luiz-felipe-ate-2027-2026-12-14",
+    "title": "Goiás renova com o zagueiro Luiz Felipe até o fim de 2027",
+    "dek": "Defensor de 33 anos soma 57 jogos, 3 gols e 2 assistências desde 2025; clube ainda negocia com Djalma Silva e Gegê.",
+    "summary": "O Goiás anunciou a renovação de contrato do zagueiro Luiz Felipe, de 33 anos, até o final da temporada de 2027. Desde a chegada em 2025, ele disputou 57 partidas, marcou 3 gols e deu 2 assistências, e foi peça importante na conquista do Campeonato Goiano. O clube adquiriu os direitos econômicos do defensor no início de 2026, após um período de empréstimo junto ao Santos. As negociações com o lateral Djalma Silva e o volante Gegê seguem em andamento, enquanto a permanência do volante Felipe Machado é considerada improvável, pois ele é alvo de clubes da Série A.",
+    "importance": "Manter um pilar da defesa preserva a base do elenco para a temporada de 2027 e mostra que o clube prioriza a continuidade em vez de uma reformulação.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Diário Centro Goiano · Goiás renova com Luiz Felipe até 2027",
+        "url": "https://diariocentrogoiano.com.br/2026/12/14/goias-renova-contrato-de-zagueiro-e-busca-mais-tres-jogadores/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "corinthians-transfer-ban-mendonca-garante-pagamento-2026-12-14",
+    "title": "Corinthians garante pagamento do transfer ban e afasta perda de 6 pontos",
+    "dek": "Presidente em exercício diz que o pagamento sai nesta semana; prazo-limite com a Fifa é 31 de dezembro.",
+    "summary": "O presidente em exercício do Corinthians, Armando Mendonça, garantiu neste domingo (13) que o clube vai pagar a dívida com a comissão técnica de Vítor Pereira que gerou o transfer ban. Em entrevista à Rádio Bandeirantes, ele afirmou que o pagamento deve ser concretizado nesta semana e que há um plano alternativo pronto caso as negociações travem. O prazo-limite com a Fifa é 31 de dezembro: sem pagar, o clube perderia 6 pontos e cairia de 47 para 41, o que o levaria à Série B. O dinheiro viria do novo contrato de bilheteria com a Ticketmaster (R$ 30 milhões de início e mais R$ 20 milhões no mês seguinte) e de um adiantamento de R$ 65 milhões com a XP e a Liga Forte União, ainda em fase final de negociação.",
+    "importance": "A garantia tira, por ora, o risco de rebaixamento por punição esportiva de um dos maiores clubes do país e mostra de onde o clube pretende tirar o dinheiro para quitar a dívida.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "É o Time do Povo · Transfer ban: Mendonça garante pagamento",
+        "url": "https://eotimedopovo.com.br/2026/12/transfer-ban-corinthians-mendonca-garante-pagamento/",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "santos-mira-renato-gaucho-2027-2026-12-14",
+    "title": "Santos mira Renato Gaúcho para 2027, com apoio de Neymar",
+    "dek": "Cuca tem contrato até 31 de dezembro e não deve seguir; Renato negocia a renovação com o Grêmio e responde até terça.",
+    "summary": "Com a saída de Cuca considerada provável — o treinador tem contrato até 31 de dezembro e não deve seguir —, o Santos tem Renato Gaúcho como principal alvo para 2027. Renato, de 64 anos, tem contrato com o Grêmio só até 31 de dezembro e ainda negocia a renovação: deve responder à proposta gremista até terça-feira. Neymar, que tem ótima relação com o treinador, é o principal aliado da chegada. Fernando Diniz e Dorival Júnior também estão no radar do Peixe. Ainda não há negociação aberta entre Santos e Renato, e a definição dos dois clubes deve sair até o fim da próxima semana.",
+    "importance": "A escolha define o comando do Santos para a Libertadores de 2027 e pode tirar Renato do Grêmio, onde ele é peça central do planejamento.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "OneFootball · Neymar quer Renato Gaúcho no Santos",
+        "url": "https://onefootball.com.br/pt-br/noticias/neymar-quer-renato-gaucho-no-santos-entenda-o-cenario-43954926",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "cetesb-concurso-107-vagas-encerra-hoje-2026-12-14",
+    "title": "Cetesb: inscrições para 107 vagas encerram hoje (14), às 23h59",
+    "dek": "São 84 vagas de nível superior e 23 de nível médio, com salários de R$ 5.614,38 a R$ 12.023,52; provas em 21 de fevereiro de 2027.",
+    "summary": "Terminam nesta segunda-feira (14), às 23h59, as inscrições para o concurso da Cetesb, com 107 vagas para profissionais de níveis médio e superior em 12 regiões do estado de São Paulo. Os salários variam de R$ 5.614,38 a R$ 12.023,52. Do total, 84 vagas são de nível superior e 23 de nível médio; a Grande São Paulo concentra 72 oportunidades. As inscrições são feitas no site da Fundação Carlos Chagas (FCC), com taxas de R$ 60 (nível médio) e R$ 90 (nível superior). As provas estão previstas para 21 de fevereiro de 2027, em dez cidades paulistas.",
+    "importance": "É o último dia para concorrer a uma das seleções mais procuradas do estado, com salários acima de R$ 12 mil e vagas em várias regiões.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência SP · Concurso da Cetesb: inscrições encerram hoje",
+        "url": "https://www.agenciasp.sp.gov.br/meio-ambiente/concurso-da-cetesb-com-107-vagas-encerra-inscricoes-na-segunda-feira-14/",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "camara-santa-helena-go-concurso-25-vagas-2026-12-14",
+    "title": "Câmara de Santa Helena de Goiás abre concurso com 25 vagas imediatas",
+    "dek": "Salários de R$ 2.002,58 a R$ 3.386,33; inscrições até 13 de janeiro de 2027 no site do Itame, com isenção até 19 de dezembro.",
+    "summary": "Começaram às 10h deste domingo (13) as inscrições para o concurso da Câmara Municipal de Santa Helena de Goiás, com 25 vagas imediatas e 75 para cadastro de reserva. Os salários variam de R$ 2.002,58 a R$ 3.386,33, para cinco cargos: motorista, vigilante, agente administrativo, técnico legislativo e analista legislativo, com jornada de 40 horas semanais. As inscrições vão até 13 de janeiro de 2027, no site do Itame; a isenção da taxa pode ser pedida de 13 a 19 de dezembro. As provas objetivas estão previstas para 21 de fevereiro de 2027.",
+    "importance": "Oportunidade de emprego público no interior goiano, com vagas para todos os níveis de escolaridade e duas vagas imediatas reservadas a pessoas com deficiência.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "GYN Notícias · Concurso da Câmara de Santa Helena de Goiás",
+        "url": "https://www.gynnoticias.com.br/cidades/concurso-da-camara-de-santa-helena-de-goias-abre-inscricoes-neste-domingo-13/6422",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lula-g20-miami-xi-sheinbaum-carney-2026-12-14",
+    "title": "Lula participa da cúpula do G20 em Miami com encontros com Xi, México e Canadá",
+    "dek": "Cúpula acontece hoje e amanhã; Brasil defende o multilateralismo e contesta a exclusão da África do Sul.",
+    "summary": "O presidente Lula embarcou no domingo (13) para Miami, onde participa da cúpula de líderes do G20 nesta segunda (14) e terça-feira (15). Na agenda paralela, terá reunião bilateral com o presidente da China, Xi Jinping, e encontro trilateral com a presidente do México, Claudia Sheinbaum, e o primeiro-ministro do Canadá, Mark Carney, além de conversa com dirigentes sindicais americanos. O retorno ao Brasil está previsto para a madrugada de quarta-feira (16). Nas sessões, o Brasil deve defender o multilateralismo, o comércio baseado em regras, a ação climática e a transição energética, e contestar a exclusão da África do Sul da cúpula.",
+    "importance": "É a primeira ocasião em que Lula e o presidente americano, Donald Trump, participam do mesmo evento desde a eleição brasileira de outubro, num momento em que as tarifas americanas atingem também México e Canadá.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CG em Foco · Lula embarca para o G20 em Miami",
+        "url": "https://cgemfoco.com.br/poder/lula-embarca-g20-miami-domingo-2026",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lula-projeto-supersalarios-congresso-2026-12-14",
+    "title": "Lula envia hoje ao Congresso projeto contra os supersalários",
+    "dek": "Anunciado no sábado, o projeto regulamenta os 'penduricalhos' que permitem remunerações acima do teto constitucional.",
+    "summary": "O presidente Lula anunciou no sábado (12), em transmissão ao vivo nas redes sociais, que envia nesta segunda-feira (14) ao Congresso um projeto de lei para combater os supersalários no funcionalismo público. A proposta deve regulamentar os chamados 'penduricalhos', benefícios e pagamentos adicionais que permitem remunerações acima do teto constitucional. O tema integrou o pacote de ajuste fiscal enviado ao Legislativo em novembro, que prevê até 120 dias para a aprovação de uma regulamentação sobre quais pagamentos entram no cálculo do teto. Na mesma transmissão, Lula adiou o anúncio dos ministros do quarto mandato para depois do retorno do G20, em Miami.",
+    "importance": "A proposta mexe nas contas públicas e na moralização dos altos salários do Estado, e chega junto com a defesa de reformas política e do Judiciário.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ecos do Norte · Lula anuncia projeto contra supersalários",
+        "url": "https://ecosdonorte.com/lula-anuncia-projeto-contra-supersalarios-e-defende-reformas-politica-e-do-judiciario/",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "stf-julga-fim-escala-6x1-dino-2026-12-14",
+    "title": "STF julga a partir de hoje o fim da escala 6×1; Dino defende início na quarta",
+    "dek": "Relator manteve a transição para 16 de dezembro, com a jornada caindo de 44 para 42 horas semanais e dois dias de descanso.",
+    "summary": "O ministro Flávio Dino antecipou neste domingo (13) seu voto como relator e defendeu manter o início da transição para quarta-feira (16), com a jornada caindo de 44 para 42 horas semanais e dois dias de descanso remunerado. O plenário virtual do STF julga as quatro ações (ADIs 8.041, 8.042, 8.051 e 8.052) das 9h desta segunda (14) até as 23h59 de terça (15). Onde não houver acordo sindical até terça, as empresas poderão distribuir as 42 horas em cinco dias de até 8h24, sem hora extra pelos 24 minutos excedentes. A redução para 40 horas semanais está prevista para dezembro de 2027.",
+    "importance": "A decisão afeta milhões de trabalhadores e empresas em todo o país e define se a nova jornada começa já nesta semana.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Dino antecipa voto e defende fim da 6×1 na quarta",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/13/dino-antecipa-voto-e-defende-fim-da-6x1-na-quarta-feira-16.ghtm",
+        "publishedAt": "2026-12-13"
+      },
+      {
+        "name": "Blink News · STF julga regras de transição da jornada 5×2",
+        "url": "https://blinknews.org/pt/news/apos-voto-de-dino-plenario-do-stf-julga-regras-de-transicao-da-jornada-5-2",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "semana-economica-focus-copom-orcamento-2026-12-14",
+    "title": "Semana decisiva na economia: Focus hoje, ata do Copom amanhã e Orçamento 2027",
+    "dek": "Dólar fechou a sexta a R$ 5,7501 e o IPCA acumula 4,82% em 12 meses, acima do teto da meta de 4,5%.",
+    "summary": "A semana de 14 a 18 de dezembro concentra as principais definições econômicas do ano: hoje (14) sai o Relatório Focus do Banco Central; terça (15) sai a ata do Copom, que manteve a Selic em 13,75% ao ano; quarta (16) a Comissão Mista de Orçamento vota o relatório final do Orçamento de 2027 e quinta (17) o texto vai ao plenário, junto com o Relatório de Política Monetária. O dólar fechou a sexta-feira (11) a R$ 5,7501 e o IPCA de novembro acumula 4,82% em 12 meses, acima do teto da meta de 4,5%.",
+    "importance": "Juros, Orçamento e inflação definem o custo do crédito e dos financiamentos e os recursos para benefícios e serviços em 2027.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Info24hs · Semana decisiva na economia: Focus e Copom",
+        "url": "https://info24hs.com.br/agenda-economica-semana-14-18-dezembro-copom-orcamento-dolar/",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "tce-ma-suspende-concurso-unificado-2763-vagas-2026-12-14",
+    "title": "TCE suspende o Concurso Unificado do Maranhão, com 2.763 vagas",
+    "dek": "Inscrições que abririam hoje estão suspensas por decisão cautelar; orientação é não gerar nem pagar boleto até comunicado oficial.",
+    "summary": "O Tribunal de Contas do Maranhão (TCE-MA) determinou a suspensão cautelar dos dois editais do Concurso Unificado do estado, que somam 2.763 vagas imediatas. A decisão foi publicada em 11 de dezembro e atinge a abertura das inscrições e dos pedidos de isenção do primeiro edital (2.317 vagas, incluindo 2.170 da Educação), prevista para hoje, 14 de dezembro, e também as inscrições do segundo edital (446 vagas), previstas para 5 de janeiro de 2027. A medida é provisória, após representação da comissão de transição do governo estadual, e a orientação é não gerar nem pagar boleto até comunicado oficial da banca FCC.",
+    "importance": "Milhares de candidatos aguardavam a abertura das inscrições hoje; a suspensão não é cancelamento, mas exige atenção para não perder dinheiro com a taxa.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Zé dos Concursos · TCE suspende Concurso Unificado do MA",
+        "url": "https://zedosconcursos.com.br/noticias/concurso-unificado-maranhao-2026-suspenso-tce-inscricoes",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "vingadores-doutor-destino-finalizado-estreia-2026-12-14",
+    "title": "Vingadores: Doutor Destino é finalizado a poucos dias da estreia nos cinemas",
+    "dek": "Filme estreia quinta-feira (17); irmãos Russo pararam de mexer no longa há cerca de uma semana e meia.",
+    "summary": "Os irmãos Russo encerraram a pós-produção de Vingadores: Doutor Destino há poucos dias e entregaram a versão final aos distribuidores. Em coletiva em Londres, no dia 7, Anthony Russo disse que ele e o irmão pararam de mexer no filme há cerca de uma semana e meia. O filme, que estrearia em maio de 2026, foi adiado para dezembro por impasses logísticos e passou por mudanças de roteiro e refilmagens. A estreia nos cinemas brasileiros é nesta quinta-feira, 17 de dezembro, e muitas sessões de pré-estreia já estão esgotadas em várias redes de cinema.",
+    "importance": "É o filme mais aguardado do ano no MCU e a reta final apertada mostra o tamanho da produção que fecha a saga do multiverso.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "AdoroCinema · Vingadores: Doutor Destino finalizado",
+        "url": "https://www.adorocinema.com/noticias/filmes/noticia-1000236609/",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "injustice-3-anunciado-lancamento-abril-2027-2026-12-14",
+    "title": "Injustice 3 é anunciado oficialmente, com lançamento em abril de 2027",
+    "dek": "Jogo da DC chega a PS5, Xbox Series, Switch 2 e PC em 27 de abril, com Mutano, Constantine e Super Choque no elenco.",
+    "summary": "A Warner Bros. Games e a NetherRealm Studios anunciaram oficialmente Injustice 3 para PlayStation 5, Xbox Series X|S, Nintendo Switch 2 e PC (Steam e Epic Games Store), com lançamento em 27 de abril de 2027 e acesso antecipado a partir de 22 de abril para as edições Premium e de Colecionador. O jogo traz estreantes na franquia — Mutano, Constantine, Super Choque, Croc e Batwoman — além de Superman, Batman, Lanterna Verde e Supergirl. A pré-venda garante a Arlequina jogável e acesso ao beta em março de 2027.",
+    "importance": "É o desfecho da trilogia de luta da DC quase uma década depois de Injustice 2 (2017), um dos anúncios mais fortes do The Game Awards 2026.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Hypebeast · Warner Bros. Games anuncia Injustice 3",
+        "url": "https://hypebeast.com/pt/2026/12/warner-bros-games-netherrealm-studios-announce-injustice-3-trailer-first-look-release-info",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+  {
+    "id": "lg-real-face-display-robo-humanoide-2026-12-14",
+    "title": "LG cria tela que dá expressões faciais a robôs humanoides",
+    "dek": "Real-Face Display, premiado no CES 2027, muda expressões só por software e acompanha o olhar do usuário.",
+    "summary": "A LG Display anunciou que vai apresentar na CES 2027, em Las Vegas, em janeiro, o Real-Face Display, a primeira tela do mundo feita para o rosto de robôs humanoides. A solução gera expressões faciais dinâmicas em tempo real — movimentos dos olhos, piscadas e variação de pupilas — controladas apenas por software, sem peças mecânicas. A tecnologia de rastreamento ocular faz o olhar e as expressões do robô responderem ao ângulo de visão do usuário. O produto venceu o prêmio de Inovação em Robótica do CES 2027.",
+    "importance": "Mostra a indústria de robôs humanoides amadurecendo: o rosto deixa de ser uma tela genérica adaptada e vira um componente próprio, o que pode acelerar a aceitação dos humanoides em atendimento e serviços.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "PR Newswire · LG Display leva 'rosto de robô' à CES 2027",
+        "url": "https://www.prnewswire.com/news-releases/lg-display-brings-breakthrough-robot-face-to-ces-2027-unveiling-next-generation-mobility-display-solutions-302966009.html",
+        "publishedAt": "2026-12-12"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-kant-sapere-aude-2026-12-14",
+    "title": "Filosofia · Frase do dia: “Sapere aude!”, de Immanuel Kant",
+    "dek": "Kant (1724–1804), filósofo alemão do Iluminismo, no ensaio 'O que é o Esclarecimento?' (1784).",
+    "summary": "A frase do dia é \"Sapere aude! Tem coragem de fazer uso do teu próprio entendimento, tal é o lema do Esclarecimento\", de Immanuel Kant (1724–1804), filósofo alemão, no ensaio \"Resposta à pergunta: o que é o Esclarecimento?\", publicado em dezembro de 1784. Kant define o Esclarecimento como a saída do ser humano da 'menoridade' — a incapacidade de pensar por si mesmo sem a direção de outro — e diz que essa menoridade não vem da falta de inteligência, mas da falta de coragem e decisão. A expressão latina, tomada do poeta romano Horácio, significa 'ousa saber'.",
+    "importance": "Em tempos de desinformação nas redes, o convite é o mesmo de 1784: pensar com a própria cabeça antes de repassar qualquer coisa — um lembrete útil para quem estuda, trabalha e decide o próximo passo.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-14T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Sapere aude, consultado em 14/12/2026",
+        "url": "https://pt.wikipedia.org/wiki/Sapere_aude",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
     "id": "fim-america-latina-campea-motociclismo-goiania-2026-12-14",
     "title": "América Latina vence os Jogos Intercontinentais de motociclismo em Goiânia",
     "dek": "Equipe somou 401 pontos; o brasileiro Humberto Maier ganhou a última prova por 0,021 segundo.",
