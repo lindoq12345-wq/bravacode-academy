@@ -1,6 +1,406 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "skydive-openai-mac-chatgpt-2026-12-15",
+    "title": "OpenAI lança Skydive: o ChatGPT agora opera o Mac por voz e texto",
+    "dek": "A IA vê a tela ao vivo, clica e digita enquanto você acompanha — e pode ser interrompida a qualquer momento. Só no Mac, só para assinantes Pro e Business Premium.",
+    "summary": "A OpenAI lançou nesta segunda-feira (14) o Skydive, um modo do aplicativo ChatGPT para macOS que opera o computador por voz ou texto. A IA acompanha a tela por vídeo ao vivo, abre aplicativos, digita e clica enquanto o usuário acompanha tudo — dá para interromper mexendo o mouse, apertando ESC duas vezes ou clicando em parar, e o recurso pausa para revisão antes de ações como enviar uma mensagem ou apagar arquivos. Segundo a OpenAI, o Skydive é 17 vezes mais rápido no modo padrão e até 26 vezes mais rápido no modo mais rápido do que o uso de computador anterior, e roda sobre o modelo GPT-6.1 Terra. Por enquanto, só funciona no Mac e só para assinantes Pro (fora do Reino Unido, do Espaço Econômico Europeu e da Suíça) e Business Premium no mundo todo — não está no Free, no Go nem no Plus. O Windows está prometido, sem data. A OpenAI diz que não salva imagens, vídeo da tela nem áudio e não usa esses dados para treinar IA, e que o uso consome a cota que a conta já tem no ChatGPT e no Codex: cerca de 5 horas por semana no Pro 100, 10 horas no Pro 200 e 25 horas no Pro 500 no modo padrão. O recurso nasceu da compra do aplicativo Sky, criado por Ari Weinstein e Conrad Kramer.",
+    "importance": "É o primeiro controle de computador em tempo real da OpenAI e mostra para onde caminham os agentes de IA: em vez de só responder, eles passam a executar tarefas no PC. Para quem estuda e trabalha com IA, é o sinal mais claro de que operar o computador por voz virou produto — e o caminho do AtendeAI, que já opera a tela do cliente, é o mesmo.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MacRumors · OpenAI lança Skydive para controle do Mac em tempo real",
+        "url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "meta-pane-whatsapp-instagram-facebook-2026-12-15",
+    "title": "WhatsApp, Instagram e Facebook caem na madrugada e voltam ao normal",
+    "dek": "Pane global da Meta começou por volta de 1h, com mais de 4 mil relatos só no WhatsApp no Brasil; serviços voltaram por volta das 4h30.",
+    "summary": "WhatsApp, Instagram e Facebook ficaram instáveis na madrugada desta segunda-feira (14), numa pane global da Meta que atingiu também o Messenger, o Threads e ferramentas para empresas, como o Gerenciador de Anúncios e a API do WhatsApp Business. No Brasil, o pico de reclamações no Downdetector foi por volta de 1h40, com mais de 4 mil notificações de erro só no WhatsApp e cerca de 3,8 mil no Instagram; no Facebook foram cerca de 500 no mesmo horário. No Instagram, o feed não carregava; no WhatsApp, o problema era enviar foto, áudio e vídeo. Por volta das 4h20 as notificações de erro estavam praticamente zeradas e, por volta das 4h30, o painel da Meta marcava o incidente como resolvido. A Meta atribuiu a pane a um problema técnico em um sistema interno: o diretor de comunicação Andy Stone escreveu no X que não foi um ataque cibernético e pediu desculpas. A empresa não detalhou qual sistema falhou nem por que tantos aplicativos caíram ao mesmo tempo.",
+    "importance": "Foi a pane que tirou do ar, ao mesmo tempo, os três aplicativos mais usados do país — inclusive o WhatsApp Business, que move vendas e atendimento. Quando a Meta cai, o atendimento pelo WhatsApp cai junto: pane geral não é problema do celular nem do aparelho do cliente.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Instagram, WhatsApp e Facebook passam por instabilidade global",
+        "url": "https://noticias.uol.com.br/internacional/ultimas-noticias/2026/12/14/instagram-whatsapp-e-facebook-passam-por-instabilidade-global.ghtm",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "BPB · Pane global da Meta afeta WhatsApp, Instagram e Facebook",
+        "url": "https://bpb.com.br/tecnologia/pane-global-meta-whatsapp-instagram-facebook/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "recife-instituto-nacional-ia-120-milhoes-2026-12-15",
+    "title": "Recife ganha Instituto Nacional de IA com R$ 120 milhões",
+    "dek": "MCTI e Porto Digital lançaram o INIA nesta segunda (14); o Porto Digital gerencia o instituto nos primeiros cinco anos.",
+    "summary": "O Ministério da Ciência, Tecnologia e Inovação (MCTI) e o Porto Digital lançaram nesta segunda-feira (14), no Recife, o Instituto Nacional de Inteligência Artificial (INIA), com investimento inicial de R$ 120,65 milhões do Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT), via Finep. É o único instituto nacional de IA previsto pelo governo federal. O Porto Digital vai gerenciar o instituto nos primeiros cinco anos, numa sede de 2,5 mil metros quadrados no Bairro do Recife, em área cedida pela prefeitura. O lançamento foi feito pela ministra Luciana Santos, às 15h, no Núcleo de Empreendedorismo e Residência Digital (NERD), do Porto Digital. As atividades começam na primeira semana de janeiro de 2027, e a meta inicial é capacitar 500 profissionais e ajudar 100 especialistas de alto nível a permanecer no país. A UFPE recebe outros R$ 25 milhões para o supercomputador Apuana e laboratórios.",
+    "importance": "IA fora do eixo Sudeste: pesquisa e formação chegando ao Nordeste, com dinheiro federal e gestão de um dos maiores parques tecnológicos do país. Para quem estuda de graça na trilha do site, é o primeiro passo para as vagas que esse instituto vai abrir.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Consecti · Recife terá novo Instituto Nacional de IA de R$ 120 mi",
+        "url": "https://consecti.org.br/recife-tera-novo-instituto-nacional-de-ia-de-r-120-mi-e-gestao-do-porto-digital/",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Portal Mais 360 · Instituto Nacional de IA no Recife, investimento de R$ 120 mi",
+        "url": "https://portalmais360.com.br/pernambuco/2026/12/14/instituto-nacional-inteligencia-artificial-recife-investimento.html",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "qualcomm-chip-100-bilhoes-parametros-2026-12-15",
+    "title": "Qualcomm promete celular com IA de 100 bilhões de parâmetros sem nuvem",
+    "dek": "Chip em desenvolvimento triplicaria a capacidade atual de IA no celular; meta é ter o processador pronto até 2029.",
+    "summary": "A Qualcomm confirmou que desenvolve um processador da linha Snapdragon capaz de rodar modelos de inteligência artificial com 100 bilhões de parâmetros direto no celular, sem depender da nuvem. A informação foi dada por Luiz Tonisi, presidente da Qualcomm América Latina, em entrevista ao NeoFeed publicada em 11 de dezembro. A meta da empresa é ter o chip pronto até 2029. Hoje, o teto é de 30 bilhões de parâmetros no Snapdragon 8 Elite Extreme Gen 6, que equipa o Motorola Signature 27, lançado em outubro no Brasil. Tonisi chama os novos processadores de 'processadores agênticos': chips capazes de rodar cadeias de agentes de IA direto no aparelho, com parte do trabalho local e parte na nuvem. É promessa de desenvolvimento, não produto à venda: não há especificações, nome comercial, preço nem aparelhos confirmados.",
+    "importance": "Se a meta se cumprir, o celular vai rodar IAs gigantes sem internet e sem assinatura — o mesmo caminho dos modelos locais pequenos que o site já ensina. Mas, por enquanto, é plano: o que existe hoje no mercado é o chip de 30 bilhões de parâmetros.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "iMasters · Qualcomm quer celular com IA de 100 bilhões de parâmetros",
+        "url": "https://imasters.com/news/qualcomm-wants-a-phone-with-100-billion-parameter-ai-running-without-the-cloud",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "samsung-tv-oled-55-5358-2026-12-15",
+    "title": "TV Samsung OLED de 55 polegadas e 120 Hz sai por R$ 5.358 no Pix",
+    "dek": "Modelo Vision AI OLED S85H, lançado em 2026, está 32% abaixo do preço original de R$ 7.899 no Mercado Livre.",
+    "summary": "A smart TV Samsung Vision AI OLED S85H, de 55 polegadas, está em oferta no Mercado Livre por R$ 5.358 no Pix com cupom, 32% abaixo do preço original de R$ 7.899, segundo o Tecnoblog. É um modelo lançado em 2026, com tela OLED 4K de 120 Hz, HDR10+, chip NQ4 AI Gen2 com recursos de inteligência artificial, 4 portas HDMI, Wi-Fi 6E e Bluetooth 5.3. A tela é voltada a filmes e games, com suporte a VRR e a jogos em nuvem como Xbox Game Pass e GeForce Now. O preço está abaixo da média praticada no último mês, de R$ 5.500 — mas já houve oferta menor: R$ 4.959,76 no AliExpress em novembro.",
+    "importance": "É uma OLED 4K de 120 Hz — tela de cinema e de game — abaixo da média do último mês, um bom achado de fim de ano para quem procura TV nova sem pagar o preço cheio.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Tecnoblog · TV Samsung OLED 55 polegadas de 120 Hz sai com 32% OFF",
+        "url": "https://tecnoblog.net/achados/samsung-tv-oled-55-de-120-hz-sai-com-32-off-no-mercado-livre/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "goias-contrata-jean-lucas-avai-2026-12-15",
+    "title": "Goiás contrata o meia Jean Lucas, ex-Avaí, para 2027",
+    "dek": "Jogador de 31 anos foi o destaque do Avaí na temporada, com 56 jogos, 8 gols e 12 assistências; era disputado por Remo e Criciúma.",
+    "summary": "O Goiás oficializou a contratação do meia Jean Lucas, de 31 anos, que não renovou com o Avaí. Ele foi o destaque do Avaí na última temporada, com 56 jogos, 8 gols e 12 assistências, e era disputado também por Remo, Criciúma e CRB. Antes dele, o clube já havia garantido o zagueiro Fábio Alemão, ex-CRB, e está próximo de fechar com Bastos, ex-Botafogo. A reapresentação do elenco está marcada para quarta-feira (16), com 21 jogadores para exames médicos. A expectativa, segundo a Rádio Bandeirantes Goiânia, é que Roger Silva já esteja presente como novo treinador — o clube ainda não oficializou a contratação.",
+    "importance": "É o principal reforço do Goiás para 2027, vindo de uma disputa com outros três clubes da Série B — e chega junto com a reapresentação do elenco e a definição do novo técnico.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Diário Centro Goiano · Goiás contrata meia ex-Avaí para reforçar o elenco",
+        "url": "https://diariocentrogoiano.com.br/2026/12/15/goias-contrata-meia-ex-avai-para-reforcar-o-elenco/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Esmeraldino · Roger Silva é esperado na reapresentação do Goiás",
+        "url": "https://esmeraldino.com/roger-silva-e-esperado-na-reapresentacao/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-preparador-fisico-transfer-ban-2026-12-15",
+    "title": "Atlético-GO anuncia preparador físico e começa a pré-temporada hoje",
+    "dek": "Ednilson Sena, de 54 anos, chega do Goiás para substituir Robson Gomes; clube segue com transfer ban da Fifa.",
+    "summary": "O Atlético-GO apresentou nesta segunda-feira (14) o preparador físico Ednilson Sena, de 54 anos, vindo do Goiás, para substituir Robson Gomes, que foi para o Goiás. A pré-temporada começa nesta terça-feira (15), com o técnico Ricardo Catalá conhecendo o elenco. O clube está com transfer ban da Fifa por débitos ligados ao atacante Alejo Cruz, o que impede novas contratações até a regularização — o presidente Adson Batista estuda quitar a dívida até o fim do ano. Enquanto a pendência não é resolvida, o Dragão ainda não efetivou nenhuma contratação para 2027, quando disputa Goianão, Copa Centro-Oeste, Copa do Brasil e Série B. Alejo Cruz, pivô da punição, acertou com o CRB para 2027 e vai reencontrar o Atlético na Série B.",
+    "importance": "O transfer ban é o principal obstáculo do planejamento do Atlético para 2027: sem derrubá-lo, o clube não consegue registrar reforços para as quatro competições do ano.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Diário Centro Goiano · Atlético anuncia novo preparador físico vindo do Goiás",
+        "url": "https://diariocentrogoiano.com.br/2026/12/15/atletico-anuncia-novo-preparador-fisico-vindo-do-goias/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "santos-renova-cuca-ate-2027-2026-12-15",
+    "title": "Santos renova com o técnico Cuca até o fim de 2027",
+    "dek": "Anúncio saiu dois dias após a reeleição do presidente Marcelo Teixeira; Dorival Júnior e Renato Gaúcho estavam no radar.",
+    "summary": "O Santos anunciou nesta segunda-feira (14) a renovação do contrato do técnico Cuca até 31 de dezembro de 2027. O anúncio saiu dois dias depois da reeleição do presidente Marcelo Teixeira. Cuca era a preferência da diretoria: Dorival Júnior era uma opção, e Renato Gaúcho, que negocia a renovação com o Grêmio, também estava no radar do Peixe. Em sua quarta passagem pelo clube, Cuca já dirigiu o time em 134 partidas. O Santos disputa em 2027 o Paulistão, a Copa do Brasil, o Brasileirão e a fase preliminar da Libertadores.",
+    "importance": "A renovação encerra a especulação sobre o comando santista para a Libertadores de 2027 e tira o Santos da disputa por Renato Gaúcho, deixando o caminho livre para o Grêmio renovar com o treinador.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Mercado da bola: principais destaques de segunda-feira (14/12)",
+        "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/14/mercado-da-bola-principais-destaques-segunda-feira-1412.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "gremio-avanca-renovacao-renato-gaucho-2026-12-15",
+    "title": "Grêmio avança pela renovação de Renato Gaúcho até 2027",
+    "dek": "Treinador mandou contraproposta e há otimismo entre as partes; salário está acertado, e o entrave é o projeto esportivo para 2027.",
+    "summary": "O Grêmio avançou nas conversas para renovar o contrato de Renato Gaúcho até o fim de 2027. O treinador, de 64 anos, mandou uma contraproposta nesta segunda-feira (14) e há otimismo entre as partes; a parte salarial já está acertada e o que falta é o planejamento esportivo para 2027 — Renato quer garantia de um elenco mais forte para disputar a Libertadores. O anúncio oficial é esperado nesta terça-feira (15). Renato voltou ao clube em setembro de 2026, evitou o rebaixamento e levou o time à final da Copa do Brasil. Com a renovação de Cuca no Santos, o Grêmio ficou sem concorrente pelo treinador.",
+    "importance": "Manter o técnico que salvou o Grêmio da queda define o planejamento de 2027 — e o desfecho depende agora de uma promessa de investimento no elenco, não de salário.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Grêmio avança por renovação de contrato com Renato Gaúcho para 2027",
+        "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/14/gremio-avanca-por-renovacao-de-contrato-com-renato-gaucho-para-2027.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "f1-vasseur-deixa-ferrari-2026-12-15",
+    "title": "F1: Frédéric Vasseur deixa o comando da Ferrari após quatro temporadas",
+    "dek": "Francês sai por motivos pessoais; CEO Benedetto Vigna assume interinamente até a escolha do substituto.",
+    "summary": "A Ferrari anunciou nesta segunda-feira (14) a saída do francês Frédéric Vasseur dos cargos de chefe de equipe e gerente-geral, com efeito imediato. Vasseur, que comandou a equipe por quatro temporadas, disse que decidiu encerrar sua trajetória profissional no time por motivos pessoais. Em 2026, a Ferrari foi vice-campeã do Mundial de Construtores, atrás da Mercedes. O CEO Benedetto Vigna assume interinamente a supervisão das atividades esportivas até a escolha do substituto, antes do Grande Prêmio do Bahrein, em março de 2027.",
+    "importance": "Abre a principal dança das cadeiras da Fórmula 1 para 2027, logo após o fim da temporada — a Ferrari precisa definir o novo comando antes dos testes de pré-temporada.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "VAVEL · Frédéric Vasseur deixa o comando da Ferrari após quatro temporadas",
+        "url": "https://www.vavel.com/br/motor/2026/12/14/formula1/1283804-ferrari-anuncia-saida-de-frederic-vasseur-do-comando.html",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "lula-g20-miami-tarifaco-mulher-onu-2026-12-15",
+    "title": "No G20, Lula critica o tarifaço e defende mulher latina na chefia da ONU",
+    "dek": "Em Miami, presidente disse que aceitar discriminação tarifária 'equivale a usar o comércio como arma' e criticou o veto no Conselho de Segurança.",
+    "summary": "Em seu primeiro discurso na cúpula de líderes do G20, em Miami, nesta segunda-feira (14), o presidente Lula criticou o tarifaço imposto pelo governo americano e defendeu o multilateralismo e a OMC. 'Aceitar a discriminação tarifária entre os países equivale a usar o comércio como arma', disse Lula, que também alertou para o risco de uma bolha financeira ligada à inteligência artificial e criticou a exclusão da África do Sul da cúpula. O presidente defendeu a reforma do Conselho de Segurança da ONU, criticou o uso abusivo do veto e propôs a eleição de uma mulher latino-americana como secretária-geral da ONU a partir de janeiro de 2027, quando termina o mandato de António Guterres. A cúpula segue até terça-feira (15), com bilaterais de Lula com o presidente da China, Xi Jinping, e encontro trilateral com México e Canadá.",
+    "importance": "O discurso marca a posição do Brasil no G20: contra tarifas unilaterais e a favor de regras multilaterais de comércio, num momento em que as tarifas americanas atingem também México e Canadá.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Leia o discurso de Lula no G20 em Miami",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/ia-esta-enredada-em-promiscuidade-acionaria-leia-discurso-de-lula-no-g20.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "stf-6x1-placar-4-a-0-sem-maioria-2026-12-15",
+    "title": "STF tem 4 a 0 pelo início da transição da 5×2 na quarta, mas ainda sem maioria",
+    "dek": "Dino, Moraes, Cármen Lúcia e Gilmar Mendes votaram por manter o cronograma; são necessários 5 votos para formar maioria.",
+    "summary": "O Supremo Tribunal Federal chegou a 4 votos a 0 pela manutenção do início da transição do fim da escala 6×1 para a 5×2 nesta quarta-feira (16). O relator Flávio Dino foi acompanhado pelos ministros Alexandre de Moraes, Cármen Lúcia e Gilmar Mendes no julgamento virtual extraordinário das quatro ações que questionam as regras de transição. O placar ainda não é maioria: com dez ministros votando, são necessários cinco votos. A sessão vai até as 23h59 desta terça-feira (15). Na primeira etapa, a jornada máxima cai de 44 para 42 horas semanais, sem redução salarial, com dois dias de descanso remunerado. Onde não houver acordo sindical até terça, as empresas poderão distribuir as 42 horas em cinco dias de até 8h24, sem hora extra pelos 24 minutos excedentes. A redução para 40 horas semanais está prevista para dezembro de 2027.",
+    "importance": "A decisão afeta milhões de trabalhadores e empresas e define se a nova jornada começa já nesta quarta-feira — o placar parcial indica a direção, mas o julgamento só termina nesta terça à noite.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Moraes acompanha Dino e vota para transição à 5×2 começar na quarta",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/14/moraes-acompanha-dino-e-vota-para-transicao-a-5x2-comecar-na-quarta-feira.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "supersalarios-texto-nao-enviado-votacao-2027-2026-12-15",
+    "title": "Projeto dos supersalários não foi enviado e votação pode ficar para 2027",
+    "dek": "Texto prometido para segunda (14) não chegou ao Congresso; líder do governo admite adiar, e Alckmin vai conversar com Lula.",
+    "summary": "O projeto contra os supersalários, prometido pelo governo para esta segunda-feira (14), não foi enviado ao Congresso. O texto, que deve regulamentar os chamados 'penduricalhos' — benefícios que permitem remunerações acima do teto constitucional de R$ 46.366,19, o subsídio de ministro do STF — segue sem prazo para ser encaminhado. O líder do governo no Congresso, senador Randolfe Rodrigues, admitiu nesta segunda que a votação pode ficar para 2027. Na noite de segunda, o presidente em exercício Geraldo Alckmin se reuniu com os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, para discutir o tema. A decisão sobre o calendário cabe a Lula, que volta dos Estados Unidos na quarta-feira (16). O Congresso precisa votar até quinta (17) a LDO e o Orçamento de 2027, e o recesso começa dia 23.",
+    "importance": "Sem texto protocolado, o calendário aperta: a proposta era uma das prioridades do ajuste fiscal, e o adiamento empurra para 2027 a regra que limitaria os salários acima do teto.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Os Poderes · Líder do governo admite deixar votação dos supersalários para 2027",
+        "url": "https://ospoderes.com.br/governo/lula-projeto-supersalarios-congresso-segunda/",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Times Brasil | CNBC · Projeto contra supersalários segue sem prazo para ir ao Congresso",
+        "url": "https://timesbrasil.com.br/brasil/projeto-contra-supersalarios-segue-sem-prazo-para-ir-ao-congresso/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "focus-ipca-520-pib-2027-070-2026-12-15",
+    "title": "Focus: mercado eleva inflação de 2026 para 5,20% e corta PIB de 2027",
+    "dek": "IPCA de 2026 sobe pela quarta semana seguida, acima do teto da meta de 4,5%; PIB de 2027 cai para 0,70%, nona revisão para baixo.",
+    "summary": "O Boletim Focus do Banco Central, divulgado nesta segunda-feira (14), elevou pela quarta semana seguida a projeção do IPCA de 2026, de 5,18% para 5,20% — acima do teto da meta, de 4,5%. A projeção para 2027 ficou em 5,32%. A previsão de crescimento do PIB de 2027 caiu de 0,71% para 0,70%, na nona revisão consecutiva para baixo, enquanto o PIB de 2026 foi mantido em 1,70%. A Selic segue projetada em 13% ao fim de 2027 — hoje ela está em 13,75% ao ano. A ata do Copom sai nesta terça-feira (15), às 8h; o Orçamento de 2027 deve ser votado na Comissão Mista de Orçamento na quarta (16) e no plenário na quinta (17).",
+    "importance": "Inflação esperada acima do teto e crescimento cada vez menor reforçam o cenário de juros altos por mais tempo, o que pesa no crédito, nos financiamentos e no custo de vida.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Itaú · Focus: inflação sobe para 2026 e expectativas de crescimento recuam",
+        "url": "https://www.itau.com.br/investimentos/noticias/focus-pib-selic-ipca-cambio-14-12-26/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "cinco-editais-515-vagas-iff-sao-jose-pinhais-2026-12-15",
+    "title": "Cinco editais publicados nesta segunda somam 515 vagas de concurso",
+    "dek": "Destaques: IFF com 131 vagas e salários de até R$ 13.753,96; São José dos Pinhais (PR) com 83 vagas; Parintins (AM) com 301.",
+    "summary": "Foram publicados nesta segunda-feira (14) cinco editais de concurso público, com 515 vagas mais cadastro de reserva. O Instituto Federal Fluminense (IFF) concentra 131 vagas — 40 para professor e 91 para técnico-administrativo —, com salários de até R$ 13.753,96 e inscrições de 15 de dezembro a 18 de janeiro de 2027. A Prefeitura de São José dos Pinhais (PR) oferece 83 vagas mais cadastro de reserva, com inscrições de 14 de dezembro a 11 de fevereiro de 2027 e salários de até R$ 11.666,28. A Prefeitura de Parintins (AM) publicou edital com 301 vagas, com inscrições de 21 de dezembro a 21 de janeiro de 2027. A Prefeitura de Lucas do Rio Verde (MT) abriu cadastro de reserva, com remuneração de até R$ 22.671,56 e inscrições de 16 de dezembro a 20 de janeiro de 2027.",
+    "importance": "São vagas novas, com inscrições abrindo hoje e nos próximos dias — inclusive no Sul (Paraná) e no Centro-Oeste (Mato Grosso), as regiões prioritárias do dia, e no Norte (Amazonas).",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Gran Cursos · Concurso público: 5 editais publicados em 14 de dezembro",
+        "url": "https://blog.grancursosonline.com.br/concurso-publico-14-dezembro-2026/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "ministerio-saude-prorroga-inscricoes-759-vagas-2026-12-15",
+    "title": "Ministério da Saúde prorroga inscrições do concurso de 759 vagas até 21/12",
+    "dek": "Prazo, que terminava nesta segunda (14), vai até as 20h de domingo (21); taxa é de R$ 60 e a prova segue em 17 de janeiro.",
+    "summary": "Foi publicado no Diário Oficial da União desta segunda-feira (14) o edital que prorroga até as 20h de 21 de dezembro as inscrições do concurso do Ministério da Saúde para temporários. São 759 vagas — 300 imediatas e 459 de cadastro de reserva —, com taxa de R$ 60 e banca Instituto Avalia. Os salários vão de R$ 4.740,51 (técnico administrativo) a R$ 10.354,29 (gestor), e as vagas são para nível superior, com lotação em Brasília, Belém, Belo Horizonte, Curitiba, Goiânia, Recife e São Paulo. A prova segue marcada para 17 de janeiro de 2027. Quem perdeu o prazo original, que terminava nesta segunda (14), ganhou uma semana extra para se inscrever.",
+    "importance": "É uma das maiores seleções abertas do momento, com vagas em sete capitais — e a prorrogação dá uma segunda chance a quem não conseguiu se inscrever a tempo.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Folha QConcursos · Concurso Ministério da Saúde tem inscrições prorrogadas",
+        "url": "https://folha.qconcursos.com/n/concurso-ministerio-da-saude-inscricoes-prorrogadas-2026",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "vingadores-doutor-destino-premiere-mundial-2026-12-15",
+    "title": "Vingadores: Doutor Destino tem première mundial em Los Angeles",
+    "dek": "Evento no Intuit Dome foi transmitido ao vivo por Disney+, YouTube e TikTok; filme estreia nos cinemas dos EUA em 18 de dezembro.",
+    "summary": "A Marvel realizou nesta segunda-feira (14) a première mundial de Vingadores: Doutor Destino, no Intuit Dome, em Los Angeles. O evento, com tapete verde e a presença do elenco, foi transmitido ao vivo pelo Disney+, pelo YouTube e pelo TikTok a partir das 18h no horário do Pacífico. Na première, foi exibido um Doutor Destino de LEGO com 221.918 peças e quase 3 metros de altura. O filme estreia nos cinemas dos Estados Unidos em 18 de dezembro — no Brasil, a estreia é nesta quinta-feira, 17 de dezembro — e será seguido por Vingadores: Guerras Secretas, previsto para 17 de dezembro de 2027. O trailer final do filme se tornou o trailer mais visto da Disney em 24 horas.",
+    "importance": "É o maior lançamento Marvel do ano, com Robert Downey Jr. de volta ao MCU como Doutor Destino, e a première marca a largada da semana de estreia.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "WDWNT · Première mundial de Vingadores: Doutor Destino em Los Angeles",
+        "url": "https://wdwnt.com/2026/12/avengers-doomsday-world-premiere-streams-tonight-on-disney-more-with-nearly-10-foot-doctor-doom-lego-display/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "man-of-tomorrow-filmagens-adicionais-2026-12-15",
+    "title": "Man of Tomorrow, sequência de Superman, volta a filmar cenas adicionais",
+    "dek": "Ator Frank Grillo confirmou as filmagens em dezembro; ele diz que as cenas já estavam planejadas há muito tempo.",
+    "summary": "O ator Frank Grillo confirmou que Man of Tomorrow, sequência de Superman (2025) dirigida por James Gunn, voltou a filmar cenas adicionais em dezembro, quatro meses depois do fim das filmagens. Grillo volta como Rick Flag Sr. e disse que as cenas já estavam planejadas há muito tempo — não foram impostas pela nova direção da DC. O filme estreia em 9 de julho de 2027 e terá Superman e Lex Luthor unidos contra Brainiac, com participações de Supergirl, Lanterna Verde e Besouro Azul. A confirmação vem no meio da troca de comando da DC Studios, depois da saída de James Gunn da chefia do estúdio.",
+    "importance": "É a confirmação direta do ator de que a sequência mais aguardada da DC segue em produção — e de que as filmagens extras fazem parte do plano, não de uma interferência da nova direção.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CBR · Man of Tomorrow volta a filmar cenas adicionais em dezembro",
+        "url": "https://www.cbr.com/man-of-tomorrow-frank-grillo-additional-filming-december/",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-beauvoir-ninguem-nasce-mulher-2026-12-15",
+    "title": "Filosofia · Frase do dia: “Ninguém nasce mulher: torna-se mulher”, de Simone de Beauvoir",
+    "dek": "Beauvoir (1908–1986), filósofa francesa do século XX, em O Segundo Sexo (1949), obra central do feminismo.",
+    "summary": "A frase do dia é “Ninguém nasce mulher: torna-se mulher”, de Simone de Beauvoir (1908–1986), filósofa francesa, em O Segundo Sexo, publicado em 1949. A frase abre o capítulo sobre a infância no segundo volume da obra, A Experiência Vivida, e é uma das mais citadas da filosofia do século XX. Beauvoir explica que as características associadas ao feminino — como a passividade, o coquetismo e a maternidade — não são dotes naturais da mulher, mas imposições ensinadas à menina desde os primeiros anos de vida. Ser mulher, para ela, não é um destino dado pela biologia: é a sociedade, com sua educação e seus costumes, que molda o que se entende por 'feminino' — e essa mistificação sustenta a condição de inferioridade imposta às mulheres.",
+    "importance": "Em tempos de debate sobre papéis de gênero nas redes, o convite é o mesmo de 1949: perceber o que é natureza e o que é construção social antes de aceitar qualquer rótulo como destino.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Unicamp · Mulheres na Filosofia: Simone de Beauvoir, consultado em 15/12/2026",
+        "url": "https://www.blogs.unicamp.br/mulheresnafilosofia/simone-de-beauvoir/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "fatos-reais-cientistas-sumidos-fbi-investiga-2026-12-15",
+    "title": "Radar Fatos Reais · Quatro pessoas ligadas a programas dos EUA seguem desaparecidas",
+    "dek": "FBI e Congresso investigam os casos desde março de 2026; NASA diz que nada indica ameaça à segurança nacional.",
+    "summary": "Quatro pessoas ligadas a programas de defesa e espaço dos Estados Unidos seguem desaparecidas em circunstâncias estranhas: Anthony Chavez, ex-funcionário de Los Alamos, sumiu em maio de 2025; Monica Reza, especialista em materiais para foguetes da NASA, sumiu numa trilha na Califórnia em junho de 2025; Steven Garcia, contratado do complexo de segurança nuclear de Kansas City, sumiu em agosto de 2025; e William McCasland, general aposentado da Força Aérea, sumiu em fevereiro de 2026. Todos saíram de casa a pé, sem celular, sem carteira e sem documentos. O FBI e a Comissão de Supervisão da Câmara dos Estados Unidos investigam desde março de 2026 se há ligação entre os casos. A NASA afirmou, em abril, que nada relacionado à agência indica ameaça à segurança nacional. E a checagem: nem todos eram cientistas — Chavez era encarregado de construção e Garcia era contratado de segurança —, não há evidência de que os casos estejam ligados e a teoria da conspiração não se sustenta.",
+    "importance": "O mistério dos desaparecimentos é real e está sob investigação oficial — mas a história que viralizou nas redes mistura fato e boato. Separar os dois é o trabalho desta série: o que é confirmado, o que é boato.",
+    "category": "politica",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-15T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Poynter · Checagem: cientistas desaparecidos e teorias da conspiração",
+        "url": "https://www.poynter.org/fact-checking/2026/missing-dead-scientists-ufo-nuclear-conspiracy-fact-check/",
+        "publishedAt": "2026-04-30"
+      },
+      {
+        "name": "Zenodo · Análise OSINT: mortes e desaparecimentos de cientistas",
+        "url": "https://zenodo.org/records/19812552/files/Unexplained%20Deaths%20and%20Disappearances%20of%20Scientists%20.pdf",
+        "publishedAt": "2026-04-26"
+      }
+    ]
+  },
+  {
     "id": "byd-camacari-protesto-telhado-salarios-atrasados-2026-12-14",
     "title": "Radar Auto · Protesto na fábrica da BYD em Camaçari: operários no telhado por salários atrasados",
     "dek": "Trabalhadores chineses de terceirizadas passaram mais de oito horas no telhado do complexo industrial, segundo o sindicato; a BYD diz que apura as denúncias.",
