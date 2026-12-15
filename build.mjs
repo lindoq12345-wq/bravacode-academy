@@ -18,7 +18,7 @@ const publicFiles = [
   // Public course guides and practice fixtures
   "GUIA-AUTOMACAO.md", "GUIA-ENGENHARIA-WEB.md", "GUIA-PYTHON.md", "triagem-de-pautas.json",
   // Visual assets
-  "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png",
+  "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "radar-canivete-icone-192.png", "radar-canivete-icone-512.png",
   "portal-art.svg", "portal-art-light.svg", "bravacode-social.png", "capa-radar-bravacode.jpg",
   "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "bravatv-esportes.js", "bravatv-esportes.json", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-redesign.css", "home-brava-media.js", "noticias.css", "portal-front.css",
   "python-lab.css", "radio-radar.css", "radar-banner.css", "radar-esporte.css", "sala-de-estudo.css", "style.css", "theme-switch.css", "visual-refresh.css",
