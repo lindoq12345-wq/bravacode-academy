@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  classifyLiveCheck,
   embedUrl,
   formatDateShort,
   isConfirmedTvLive,
+  isDefinitivePlayerError,
   isTvCandidate,
   isHttpsUrl,
   isValidVideoId,
@@ -126,4 +128,21 @@ test("TV exige confirmação positiva de um vídeo ao vivo incorporável", () =>
     { embeddable: undefined }, { ended: true }, { upcoming: true }, { videoId: "inválido" }]) {
     assert.equal(isConfirmedTvLive({ videoId, live: true, embeddable: true, ...change }), false);
   }
+});
+
+test("verificação inconclusiva não descarta o sinal: só 'not-live' avança", () => {
+  const live = { videoId: "LFOjqjDr_2I", live: true, embeddable: true };
+  assert.equal(classifyLiveCheck(live), "live");
+  assert.equal(classifyLiveCheck({ ...live, live: false }), "not-live");
+  assert.equal(classifyLiveCheck({ ...live, ended: true }), "not-live");
+  assert.equal(classifyLiveCheck({ ...live, upcoming: true }), "not-live");
+  assert.equal(classifyLiveCheck({ ...live, embeddable: false }), "not-live");
+  assert.equal(classifyLiveCheck({ videoId: "LFOjqjDr_2I" }), "not-live");
+  assert.equal(classifyLiveCheck(undefined), "unknown");
+  assert.equal(classifyLiveCheck(null), "unknown");
+});
+
+test("só erros definitivos do player encerram o sinal", () => {
+  for (const code of [100, 101, 150]) assert.equal(isDefinitivePlayerError(code), true);
+  for (const code of [2, 5, 153, 0, null, undefined, "101"]) assert.equal(isDefinitivePlayerError(code), false);
 });

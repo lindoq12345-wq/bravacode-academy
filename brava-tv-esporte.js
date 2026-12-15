@@ -1,4 +1,4 @@
-import { embedUrl, isConfirmedTvLive, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
+import { classifyLiveCheck, embedUrl, isConfirmedTvLive, isDefinitivePlayerError, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
 
 const launcher = document.querySelector("#brava-tv-open");
 const panel = document.querySelector("#brava-tv");
@@ -222,6 +222,12 @@ function setup() {
   let sources = [];
   let catalogRequest = 0;
   const loadingLimit = 14000;
+  // Tentativas do MESMO vídeo antes de passar para o próximo sinal: uma
+  // falha inconclusiva (verificação sem resposta, API do player sem
+  // carregar, sinal que não iniciou) não descarta um vídeo confirmado
+  // ao vivo — tenta ele de novo, com uma pausa curta entre as tentativas.
+  const RETRY_SAME_VIDEO = 2;
+  const RETRY_DELAY_MS = 1200;
   const pendingAPI = new WeakMap();
   let lastOrder = [];
   let manualOrder = [];
@@ -405,7 +411,7 @@ function setup() {
     floatingWindow?.outlet.replaceChildren();
   }
 
-  async function play(order, switched = false) {
+  async function play(order, switched = false, retriesLeft = RETRY_SAME_VIDEO) {
     const queue = [...new Map(order.map(videoSource).filter(Boolean).map((item) => [item.videoId, item])).values()];
     lastOrder = queue;
     const keepMini = switched && flutuante.element.hasAttribute("data-mini");
@@ -437,11 +443,38 @@ function setup() {
     report(switched ? `Sinal anterior indisponível. Tentando ${name}…` : `Conferindo se ${name} está ao vivo…`);
     const active = () => generation === turn && (panel.open || flutuanteOpen || floatingWindow);
     const advance = () => { if (active()) void play(remaining, true); };
+    // Tenta o MESMO vídeo de novo (com a pausa curta) quando a falha foi
+    // inconclusiva. Só agenda uma retentativa por tentativa: se o usuário
+    // trocar de canal ou fechar o player antes dela, ela não dispara.
+    let retryScheduled = false;
+    const retrySame = () => {
+      if (retriesLeft <= 0 || retryScheduled) return false;
+      retryScheduled = true;
+      report(`Não foi possível confirmar ${name} agora. Tentando de novo…`);
+      setTimeout(() => {
+        if (lastOrder[0]?.videoId === source.videoId && (flutuanteOpen || panel.open || floatingWindow)) {
+          void play(queue, switched, retriesLeft - 1);
+        }
+      }, RETRY_DELAY_MS);
+      return true;
+    };
+    // O sinal não iniciou em 14 s: tenta o mesmo vídeo de novo antes de
+    // passar para o próximo.
+    const watchdog = () => { if (!active()) return; if (!retrySame()) advance(); };
+    let verdict;
     try {
       const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
-      if (!active()) return;
-      if (!isConfirmedTvLive(info)) { advance(); return; }
-    } catch { advance(); return; }
+      verdict = classifyLiveCheck(info);
+    } catch {
+      verdict = "unknown";
+    }
+    if (!active()) return;
+    if (verdict === "unknown") {
+      if (retrySame()) return;
+      advance();
+      return;
+    }
+    if (verdict === "not-live") { advance(); return; }
     if (floating) floating.disabled = opening;
     flutuante.external.disabled = false;
     const activeHost = floatingWindow?.host || window;
@@ -459,20 +492,22 @@ function setup() {
     }
     let api;
     try { api = await getAPI(activeHost); } catch {
+      if (!active()) return;
+      if (retrySame()) return;
       advance();
       return;
     }
     if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
     if (!popout) activeOutlet.append(frame);
-    timer = setTimeout(advance, loadingLimit);
+    timer = setTimeout(watchdog, loadingLimit);
     let checking = false;
     activeCheck = setInterval(async () => {
       if (!active() || checking || pausedByControl) return;
       checking = true;
       try {
         const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
-        if (!isConfirmedTvLive(info)) advance();
-      } catch { advance(); }
+        if (classifyLiveCheck(info) === "not-live") advance();
+      } catch { /* Verificação falhou: mantém o vídeo; a próxima checagem tenta de novo. */ }
       finally { checking = false; }
     }, 60000);
     let popoutStarted = false;
@@ -523,7 +558,7 @@ function setup() {
             applyVolume(readyPlayer);
             clearTimeout(timer);
             if (popout) startVisiblePopout(event?.target);
-            else timer = setTimeout(advance, loadingLimit);
+            else timer = setTimeout(watchdog, loadingLimit);
             report(popout ? `${name} · Iniciando…` : switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
           },
           onError(event) {
@@ -532,6 +567,8 @@ function setup() {
               returnFromFloating(floatingWindow);
               return;
             }
+            if (isDefinitivePlayerError(event.data)) { advance(); return; }
+            if (retrySame()) return;
             advance();
           },
           onAutoplayBlocked(event) {
@@ -550,7 +587,7 @@ function setup() {
           onStateChange(event) {
             if (generation !== turn) return;
             clearTimeout(timer);
-            if (event.data === api.PlayerState.BUFFERING && !pausedByControl) timer = setTimeout(advance, loadingLimit);
+            if (event.data === api.PlayerState.BUFFERING && !pausedByControl) timer = setTimeout(watchdog, loadingLimit);
             if (event.data === api.PlayerState.PAUSED) {
               videoPlaying = false;
               pausedByControl = true;

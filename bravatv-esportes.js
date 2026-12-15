@@ -38,6 +38,25 @@ export function isConfirmedTvLive(item) {
     && item.ended !== true && item.upcoming !== true;
 }
 
+// Resultado da verificação de um vídeo antes de tocar: "live" (a API
+// confirmou ao vivo e incorporável), "not-live" (a API respondeu e o vídeo
+// não está ao vivo) ou "unknown" (a verificação não trouxe o vídeo —
+// resposta sem ele — e não pode descartar o sinal). Uma falha de rede
+// também é "unknown": quem chama decide se tenta de novo.
+export function classifyLiveCheck(info) {
+  if (info === undefined || info === null) return "unknown";
+  if (isConfirmedTvLive(info)) return "live";
+  return "not-live";
+}
+
+// Erros do player do YouTube que encerram o sinal de vez: vídeo não
+// encontrado ou privado (100) e incorporação não permitida (101/150).
+// Os demais (ex.: 2 e 5) podem ser transitórios e valem uma nova
+// tentativa do mesmo vídeo.
+export function isDefinitivePlayerError(code) {
+  return code === 100 || code === 101 || code === 150;
+}
+
 export function isHttpsUrl(value) {
   try {
     const url = new URL(value);
