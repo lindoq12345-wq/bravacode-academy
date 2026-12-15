@@ -38,6 +38,28 @@
           "status": "programado",
           "type": "video",
           "videoId": "9kNobXAVAS4"
+        },
+        {
+          "channelId": "UCf32_L5DB4JHsLhmqpdw3jw",
+          "date": "2026-12-15",
+          "detail": "ABC/União-RN × Juventude-SE · Copa Maria Bonita · 15:00 (Brasília)",
+          "id": "tv-fpf-abc-uniao-juventude-se-2026-12-15",
+          "kind": "ABC/União-RN × Juventude-SE · 1ª rodada da Copa Maria Bonita",
+          "name": "TV FPF",
+          "status": "programado",
+          "type": "video",
+          "videoId": "02eV8pdY-FA"
+        },
+        {
+          "channelId": "UCf32_L5DB4JHsLhmqpdw3jw",
+          "date": "2026-12-15",
+          "detail": "Sampaio Corrêa-MA × Piripiri-PI · Copa Maria Bonita · 20:00 (Brasília)",
+          "id": "tv-fpf-sampaio-correa-piripiri-2026-12-15",
+          "kind": "Sampaio Corrêa-MA × Piripiri-PI · 1ª rodada da Copa Maria Bonita",
+          "name": "TV FPF",
+          "status": "programado",
+          "type": "video",
+          "videoId": "VnplcDSf10c"
         }
       ],
       "title": null
