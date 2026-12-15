@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { rankCover } from '../portal-front.js';
 
 const item = (id, publishedAt, extra = {}) => ({ id, publishedAt, lang: 'pt-BR', ...extra });
@@ -44,4 +45,18 @@ test('cartões mostram as cinco pautas atuais e retiram a vaga encerrada', async
   assert.equal(new Set([...cards.values()].map(item => item.id)).size, 5);
   assert.equal(pickUtilityHighlights(items, Date.parse('2026-12-14T03:00:00Z')).has('vagas'), false);
   assert.equal(pickUtilityHighlights(items, Date.parse('2026-12-19T00:00:00Z')).size, 0);
+});
+
+test('ícone do site é o canivete suíço do Radar em favicon, toque e manifesto', () => {
+  const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const index = read('../index.html');
+  assert.match(index, /rel="icon" href="\.\/radar-canivete-icone-512\.png\?v=canivete1" type="image\/png"/);
+  assert.match(index, /rel="apple-touch-icon" href="\.\/radar-canivete-icone-192\.png\?v=canivete1"/);
+  const manifest = JSON.parse(read('../manifest.webmanifest'));
+  const srcs = manifest.icons.map((icon) => icon.src);
+  assert.ok(srcs.some((src) => src.startsWith('./radar-canivete-icone-192.png')));
+  assert.ok(srcs.some((src) => src.startsWith('./radar-canivete-icone-512.png')));
+  const build = read('../build.mjs');
+  assert.match(build, /"radar-canivete-icone-192\.png"/);
+  assert.match(build, /"radar-canivete-icone-512\.png"/);
 });
