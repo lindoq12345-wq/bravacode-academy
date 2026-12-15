@@ -10,7 +10,7 @@ export const editorialItems = [
     "desk": "entretenimento",
     "region": "brasil",
     "brazilRegion": "centro-oeste",
-    "publishedAt": "2026-12-15T21:32:46.593Z",
+    "publishedAt": "2026-12-15T21:32:46Z",
     "breaking": false,
     "sources": [
       {
@@ -38,7 +38,8 @@ export const editorialItems = [
         "summary": "Организация волонтёров штата Гояс опубликовала программу Natal do Bem на 15–20 декабря. Во Дворце музыки ежедневно в 20:00 будут показывать мюзикл Uma Outra História de Natal. На открытой сцене в 21:00 выступят Quarteto Odara во вторник (15-го), OtriÔ в среду (16-го) и São Elas в воскресенье (20-го). Все эти мероприятия в культурном центре Оскара Нимейера в Гоянии бесплатны.",
         "importance": "Семьи могут спланировать бесплатный выход на мероприятие по времени и площадкам из официальной программы."
       }
-    }
+    },
+    "cardUntil": "2026-12-21T03:00:00Z"
   },
   {
     "id": "skydive-openai-mac-chatgpt-2026-12-15",
