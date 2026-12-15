@@ -1,6 +1,46 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "natal-do-bem-agenda-cultural-goiania-2026-12-15",
+    "title": "Natal do Bem tem teatro e shows gratuitos em Goiânia até domingo",
+    "dek": "De 15 a 20 de dezembro, o Centro Cultural Oscar Niemeyer recebe um musical às 20h e atrações no Coreto às 21h.",
+    "summary": "A Organização das Voluntárias de Goiás divulgou a programação cultural do Natal do Bem de 15 a 20 de dezembro. No Palácio da Música, o espetáculo Uma Outra História de Natal será apresentado todos os dias às 20h. No Coreto, as atrações das 21h incluem o Quarteto Odara na terça (15), o trio OtriÔ na quarta (16) e o grupo São Elas no domingo (20). As apresentações são gratuitas e acontecem no Centro Cultural Oscar Niemeyer, em Goiânia.",
+    "importance": "É uma opção gratuita para famílias em Goiânia, com horários e palcos já divulgados na programação oficial.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-15T21:32:46.593Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "OVG · Programação oficial do Natal do Bem",
+        "url": "https://goias.gov.br/natal-do-bem-2026-tera-semana-de-espetaculos-teatrais-e-apresentacoes-musicais-de-diferentes-generos/",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia’s Natal do Bem offers free theatre and concerts through Sunday",
+        "dek": "From December 15 to 20, the Oscar Niemeyer Cultural Centre hosts a musical at 8 p.m. and performances at the bandstand at 9 p.m.",
+        "summary": "The Goiás Volunteer Organisation announced the Natal do Bem programme for December 15–20. The musical Uma Outra História de Natal runs daily at 8 p.m. at the Palácio da Música. At the bandstand, the 9 p.m. line-up includes Quarteto Odara on Tuesday (15), OtriÔ on Wednesday (16) and São Elas on Sunday (20). All performances at the Oscar Niemeyer Cultural Centre in Goiânia are free.",
+        "importance": "Families can plan a free outing using the times and venues listed in the official programme."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚 Natal do Bem 圣诞活动：免费戏剧和音乐演出持续至周日",
+        "dek": "12月15日至20日，奥斯卡·尼迈耶文化中心每晚8点上演音乐剧，晚9点在露天音乐亭安排演出。",
+        "summary": "戈亚斯州志愿者组织公布了12月15日至20日的 Natal do Bem 活动日程。音乐剧《另一段圣诞故事》每天晚8点在音乐宫上演。音乐亭的晚9点演出包括15日周二的 Quarteto Odara、16日周三的 OtriÔ 和20日周日的 São Elas。戈亚尼亚奥斯卡·尼迈耶文化中心的这些演出均免费。",
+        "importance": "当地家庭可根据官方日程公布的时间和场地安排免费出游。"
+      },
+      "ru": {
+        "title": "В Гоянии до воскресенья пройдут бесплатные спектакли и концерты Natal do Bem",
+        "dek": "С 15 по 20 декабря в культурном центре Оскара Нимейера в 20:00 покажут мюзикл, а в 21:00 начнутся выступления на открытой сцене.",
+        "summary": "Организация волонтёров штата Гояс опубликовала программу Natal do Bem на 15–20 декабря. Во Дворце музыки ежедневно в 20:00 будут показывать мюзикл Uma Outra História de Natal. На открытой сцене в 21:00 выступят Quarteto Odara во вторник (15-го), OtriÔ в среду (16-го) и São Elas в воскресенье (20-го). Все эти мероприятия в культурном центре Оскара Нимейера в Гоянии бесплатны.",
+        "importance": "Семьи могут спланировать бесплатный выход на мероприятие по времени и площадкам из официальной программы."
+      }
+    }
+  },
+  {
     "id": "skydive-openai-mac-chatgpt-2026-12-15",
     "title": "OpenAI lança Skydive: o ChatGPT agora opera o Mac por voz e texto",
     "dek": "A IA vê a tela ao vivo, clica e digita enquanto você acompanha — e pode ser interrompida a qualquer momento. Só no Mac, só para assinantes Pro e Business Premium.",
