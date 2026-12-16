@@ -1,6 +1,379 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "brasil-nao-endossa-declaracao-doral-g20-2026-12-15",
+    "title": "Brasil não endossa texto divulgado pela presidência dos EUA no G20",
+    "dek": "A Casa Branca publicou a Declaração de Doral ao fim da cúpula; o Itamaraty contestou o texto.",
+    "summary": "A Casa Branca publicou a Declaração de Doral em 15 de dezembro, após a reunião do G20 na Flórida. O Brasil não assinou o documento. Segundo o Itamaraty, que não reconheceu o texto como declaração de líderes do grupo, temas como clima e transição energética ficaram de fora das deliberações.",
+    "importance": "O documento e a posição brasileira foram divulgados depois das falas da cúpula e mostram em que ponto faltou consenso.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-16T10:00:30Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Casa Branca · Declaração de Doral",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/doral-declaration/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Agência Brasil · Posição brasileira",
+        "url": "https://agenciabrasil.ebc.com.br/internacional/noticia/2026-12/brasil-nao-assina-documento-final-do-g20-divulgado-pela-casa-branca",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil does not endorse text released by the US G20 presidency",
+        "dek": "The White House published the Doral Declaration after the summit; Brazil’s Foreign Ministry disputed it.",
+        "summary": "The White House released the Doral Declaration on December 15 after the G20 meeting in Florida. Brazil did not sign the document. Its Foreign Ministry said it did not recognise the text as the group’s leaders’ declaration and that issues such as climate and the energy transition were left out of deliberations.",
+        "importance": "The statement and Brazil’s response were released after the summit speeches and show where consensus broke down."
+      },
+      "zh-CN": {
+        "title": "巴西未支持美国担任G20主席国期间公布的文件",
+        "dek": "白宫在峰会结束后发布《多拉尔宣言》，巴西外交部对此提出异议。",
+        "summary": "佛罗里达州G20会议结束后，白宫于12月15日发布《多拉尔宣言》。巴西未签署该文件。巴西外交部表示，不承认该文本是G20领导人宣言，并称气候和能源转型等议题未纳入讨论。",
+        "importance": "文件和巴西的回应均在峰会发言之后发布，显示了各方未能达成共识之处。"
+      },
+      "ru": {
+        "title": "Бразилия не поддержала документ, опубликованный председательством США в G20",
+        "dek": "После саммита Белый дом опубликовал Декларацию Дорала. МИД Бразилии оспорил документ.",
+        "summary": "Белый дом обнародовал Декларацию Дорала 15 декабря по завершении встречи G20 во Флориде. Бразилия не подписала документ. МИД страны заявил, что не признаёт его декларацией лидеров G20, и отметил, что такие темы, как климат и энергетический переход, остались за рамками обсуждений.",
+        "importance": "Документ и ответ Бразилии появились после выступлений на саммите и показывают, по каким вопросам не было согласия."
+      }
+    }
+  },
+  {
+    "id": "sine-goiania-1201-vagas-semana-2026-12-16",
+    "title": "Sine de Goiânia lista 1.201 vagas de trabalho nesta semana",
+    "dek": "A lista municipal inclui 280 postos de telemarketing, 184 de limpeza e 106 de logística.",
+    "summary": "O Sine Municipal divulgou o quadro semanal de empregos em 15 de dezembro. Também aparecem 99 vagas para operador de caixa e 53 para auxiliar de produção. Os requisitos variam; parte das vagas não exige experiência anterior. A publicação da prefeitura informa como buscar atendimento no Sine.",
+    "importance": "Quem busca recolocação pode conferir requisitos e disponibilidade diretamente com o serviço municipal.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-16T10:00:29Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Goiânia · Sine Municipal",
+        "url": "https://www.goiania.go.gov.br/agora/prefeitura-de-goiania-disponibiliza-1-201-vagas-de-emprego-nesta-semana",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia’s public employment service lists 1,201 jobs this week",
+        "dek": "The municipal list includes 280 telemarketing, 184 cleaning and 106 logistics positions.",
+        "summary": "The municipal employment service released its weekly list on December 15. It also includes 99 cashier and 53 production assistant positions. Requirements vary, and some jobs do not require prior experience. The city’s announcement explains how to access the service.",
+        "importance": "Job seekers can check requirements and availability directly with the municipal service."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚市公共就业服务本周公布1,201个岗位",
+        "dek": "市政府名单包括280个电话营销、184个清洁和106个物流岗位。",
+        "summary": "戈亚尼亚市就业服务于12月15日公布本周岗位名单，其中还有99个收银员岗位和53个生产助理岗位。各岗位要求不同，部分岗位不要求工作经验。市政府公告说明了如何获取就业服务。",
+        "importance": "求职者可直接通过市就业服务核实岗位要求和空缺情况。"
+      },
+      "ru": {
+        "title": "Служба занятости Гоянии сообщила о 1 201 вакансии на этой неделе",
+        "dek": "В городском списке 280 вакансий в телемаркетинге, 184 в уборке и 106 в логистике.",
+        "summary": "Муниципальная служба занятости опубликовала список 15 декабря. В нём также 99 вакансий кассиров и 53 вакансии помощников на производстве. Требования различаются, для некоторых должностей опыт не нужен. В сообщении мэрии указано, как обратиться в службу.",
+        "importance": "Соискатели могут уточнить требования и наличие вакансий непосредственно в городской службе."
+      }
+    },
+    "cardUntil": "2026-12-19T03:00:00Z"
+  },
+  {
+    "id": "corinthians-campeao-supercopa-sub17-2026-12-15",
+    "title": "Corinthians vence Athletico por 2 a 0 e leva a Supercopa Sub-17",
+    "dek": "A decisão foi disputada na Neo Química Arena, em São Paulo, na noite de terça-feira.",
+    "summary": "O Corinthians derrotou o Athletico-PR em 15 de dezembro e conquistou a Supercopa do Brasil Sub-17 de 2026. A decisão colocou frente a frente o campeão brasileiro da categoria, Corinthians, e o vencedor da Copa do Brasil Sub-17, Athletico. A CBF registrou o resultado de 2 a 0.",
+    "importance": "O jogo fechou o calendário nacional masculino de base organizado pela CBF em 2026.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-16T10:00:28Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CBF · Resultado da final",
+        "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/supercopa-sub17/a/corinthians-bate-athletico-pr-e-conquista-supercopa-sub-17-2026",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Corinthians beat Athletico 2–0 to win Brazil’s U17 Super Cup",
+        "dek": "The final was played at São Paulo’s Neo Química Arena on Tuesday night.",
+        "summary": "Corinthians defeated Athletico-PR on December 15 to win the 2026 Brazilian U17 Super Cup. It pitted league champions Corinthians against U17 cup winners Athletico. The Brazilian football federation recorded a 2–0 result.",
+        "importance": "The game closed the federation’s 2026 national boys’ youth calendar."
+      },
+      "zh-CN": {
+        "title": "科林蒂安2比0击败巴拉纳竞技，夺巴西U17超级杯",
+        "dek": "决赛于周二晚在圣保罗的新化学竞技场举行。",
+        "summary": "12月15日，科林蒂安战胜巴拉纳竞技，夺得2026年巴西U17超级杯。对阵双方分别是该年龄组的全国联赛冠军科林蒂安和U17巴西杯冠军巴拉纳竞技。巴西足协公布的比分为2比0。",
+        "importance": "这场比赛为巴西足协组织的2026年全国男子青少年赛事画上句号。"
+      },
+      "ru": {
+        "title": "«Коринтианс» выиграл Суперкубок Бразилии U17, победив «Атлетико Паранаэнсе» 2:0",
+        "dek": "Финал прошёл во вторник вечером на стадионе «Нео Кимика Арена» в Сан-Паулу.",
+        "summary": "15 декабря «Коринтианс» победил «Атлетико Паранаэнсе» и завоевал Суперкубок Бразилии U17 2026 года. В финале встретились чемпион страны в этой категории и обладатель Кубка Бразилии U17. Бразильская конфедерация футбола подтвердила итоговый счёт 2:0.",
+        "importance": "Матч завершил национальный календарь мужских юношеских соревнований конфедерации в 2026 году."
+      }
+    }
+  },
+  {
+    "id": "nvidia-nemotron-35-decision-8b-2026-12-15",
+    "title": "NVIDIA libera modelo de 8 bilhões de parâmetros para decisões curtas de agentes",
+    "dek": "O Nemotron 3.5 Decision foi projetado para classificar pedidos e escolher o próximo passo de um fluxo.",
+    "summary": "A NVIDIA publicou em 15 de dezembro os pesos e a ficha do Nemotron 3.5 Decision 8B. A proposta é delegar escolhas delimitadas, como encaminhar um pedido à ferramenta certa, sem recorrer a um modelo maior em cada etapa. Tarefas menos previsíveis ainda podem ser encaminhadas a outro modelo ou a uma pessoa.",
+    "importance": "É uma opção para testar triagem e encaminhamento sem confundir bons resultados de laboratório com desempenho garantido em produção.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-16T10:00:27Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NVIDIA · Anúncio do modelo",
+        "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "NVIDIA · Ficha do modelo",
+        "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "NVIDIA releases an 8-billion-parameter model for small agent decisions",
+        "dek": "Nemotron 3.5 Decision is designed to classify requests and choose the next step in a workflow.",
+        "summary": "On December 15, NVIDIA released the weights and model card for Nemotron 3.5 Decision 8B. The idea is to handle bounded choices such as routing requests to the right tool without calling a larger model at each step. Less predictable cases can still go to another model or a person.",
+        "importance": "Teams can test it for triage and routing without assuming benchmark results will carry over to production."
+      },
+      "zh-CN": {
+        "title": "英伟达发布80亿参数模型，处理智能体流程中的简单决策",
+        "dek": "Nemotron 3.5 Decision用于对请求分类，并选择工作流程中的下一步。",
+        "summary": "英伟达于12月15日发布Nemotron 3.5 Decision 8B的权重和模型卡。它面向选项明确的决策，例如把请求交给合适的工具，而无须每一步都调用更大的模型。难以预判的情况仍可交给其他模型或人工处理。",
+        "importance": "团队可用它测试分流和转交，但不能把实验成绩当成生产环境中的保证。"
+      },
+      "ru": {
+        "title": "NVIDIA выпустила модель на 8 млрд параметров для небольших решений ИИ-агентов",
+        "dek": "Nemotron 3.5 Decision предназначена для классификации запросов и выбора следующего шага.",
+        "summary": "15 декабря NVIDIA опубликовала веса и описание модели Nemotron 3.5 Decision 8B. Её задача — делать выбор из ограниченного набора вариантов, например направлять запрос в нужный инструмент без обращения к более крупной модели на каждом шаге. Сложные случаи можно передавать другой модели или человеку.",
+        "importance": "Модель можно испытать на сортировке запросов, не принимая лабораторные результаты за гарантию работы в реальных условиях."
+      }
+    }
+  },
+  {
+    "id": "pnd-2026-resultado-inep-em-alta-2026-12-16",
+    "title": "Resultado da Prova Nacional Docente está disponível no Inep",
+    "dek": "A consulta ao resultado entrou nas buscas em alta no Brasil; a nota individual fica no Sistema PND.",
+    "summary": "MEC e Inep divulgaram o resultado final da PND de 2026 em 15 de dezembro. O participante pode consultar a nota no Sistema PND. Segundo o MEC, 2.031 entes federativos aderiram à prova neste ano. Cada rede define em edital como a nota será usada em suas seleções.",
+    "importance": "A nota não equivale à aprovação em um concurso: vale conferir o edital da rede de interesse.",
+    "category": "tech",
+    "desk": "em-alta",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:26Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Inep · Resultado da PND",
+        "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/prova-nacional-docente/mec-divulga-resultado-final-da-pnd-2026",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Google Trends · Brasil, consulta em 16/12",
+        "url": "https://trends.google.com/trending?geo=BR&hl=pt-BR",
+        "publishedAt": "2026-12-16"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil’s national teacher exam results are available through Inep",
+        "dek": "Interest in the results rose in Brazilian searches; individual scores are in the PND system.",
+        "summary": "Brazil’s education ministry and Inep released the final 2026 PND results on December 15. Candidates can check their scores in the PND system. The ministry says 2,031 federal, state or municipal entities joined the exam this year. Each school system sets out in its recruitment notice how it uses scores.",
+        "importance": "A score does not itself mean passing a recruitment process. Candidates should check the relevant notice."
+      },
+      "zh-CN": {
+        "title": "巴西全国教师考试成绩可在Inep系统查询",
+        "dek": "查询成绩成为巴西热门搜索，个人分数可在PND系统查看。",
+        "summary": "巴西教育部和Inep于12月15日公布2026年PND最终结果。考生可登录PND系统查询分数。据教育部统计，今年有2,031个联邦、州或市级实体参加这一计划。各教育系统在招聘公告中规定如何使用成绩。",
+        "importance": "获得考试分数不等于通过招聘选拔，考生应查阅目标教育系统的正式公告。"
+      },
+      "ru": {
+        "title": "Inep открыл доступ к результатам национального экзамена для учителей",
+        "dek": "Запросы о результатах набрали популярность в Бразилии. Личные баллы доступны в системе PND.",
+        "summary": "Минобразования Бразилии и Inep опубликовали итоговые результаты PND за 2026 год 15 декабря. Участники могут посмотреть баллы в системе PND. По данным министерства, к экзамену присоединился 2 031 орган федерального, регионального или муниципального уровня. Порядок учёта баллов устанавливается отдельно в каждом объявлении о наборе.",
+        "importance": "Сам балл не означает прохождение конкурса. Стоит свериться с условиями нужного отбора."
+      }
+    }
+  },
+  {
+    "id": "netflix-os-crentes-estreia-brasil-2026-12-16",
+    "title": "Netflix programa para hoje o especial brasileiro de comédia Os Crentes",
+    "dek": "O elenco tem Felipe Simas e Marco Luque, com participações de Supla e Jottapê.",
+    "summary": "A data anunciada pela Netflix para Os Crentes é 16 de dezembro. O especial de humor gira em torno de uma reunião de um pequeno grupo de igreja. O roteiro foi liderado por Vivian de Oliveira, e o elenco inclui Pretha Sousa, Lara Santana e Malu Valle.",
+    "importance": "A estreia acrescenta uma produção brasileira de humor ao catálogo, com um tema pouco explorado no formato.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:25Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Netflix · Data e elenco",
+        "url": "https://about.netflix.com/pt_br/news/the-faithful-gathering-netflix-christian-comedy-special-cast-announcement",
+        "publishedAt": "2026-11-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Netflix schedules Brazilian comedy special Os Crentes for today",
+        "dek": "The cast includes Felipe Simas and Marco Luque, with appearances by Supla and Jottapê.",
+        "summary": "Netflix set December 16 as the release date for Os Crentes. The comedy special is built around a small church group meeting. Vivian de Oliveira led the writing team, and the cast includes Pretha Sousa, Lara Santana and Malu Valle.",
+        "importance": "The release adds a Brazilian comedy to the catalogue, using a setting rarely seen in the format."
+      },
+      "zh-CN": {
+        "title": "Netflix安排巴西喜剧特辑《Os Crentes》于今日上线",
+        "dek": "费利佩·西马斯和马尔科·卢克参演，苏普拉和若塔佩客串。",
+        "summary": "Netflix公布的上线日期是12月16日。这部喜剧特辑围绕教会小组聚会展开，编剧团队由维维安·德奥利维拉带领。演员还包括普雷塔·索萨、拉拉·桑塔纳和马卢·瓦莱。",
+        "importance": "这部作品为平台补充了一部巴西喜剧，采用了这类特辑中较少出现的场景。"
+      },
+      "ru": {
+        "title": "Netflix запланировал на сегодня выпуск бразильской комедии Os Crentes",
+        "dek": "В ролях Фелипе Симас и Марко Луке. Также появятся Супла и Жоттапе.",
+        "summary": "Netflix назначил премьеру Os Crentes на 16 декабря. Комедия строится вокруг встречи небольшой церковной группы. Над сценарием работала команда под руководством Вивиан де Оливейры. В ролях также Прета Соуза, Лара Сантана и Малу Валле.",
+        "importance": "В каталоге появится бразильская комедия на тему, которую редко выбирают для такого формата."
+      }
+    }
+  },
+  {
+    "id": "jeep-avenger-marvel-chegada-rede-2026-12-16",
+    "title": "Jeep prevê chegada do Avenger Série Marvel às lojas nesta quarta",
+    "dek": "A versão especial tem lote de 400 unidades e preço anunciado de R$ 157.990.",
+    "summary": "A Jeep marcou para 16 de dezembro a chegada da edição Marvel do Avenger à rede brasileira, depois de abrir pedidos no dia 1º. A série tem acabamento temático e motor turbo com sistema híbrido leve de 12 V. A data é a previsão da marca; a disponibilidade pode variar entre lojas.",
+    "importance": "A pré-venda e a chegada à rede são etapas diferentes. Quem está comparando versões pode confirmar estoque e preço com a concessionária.",
+    "category": "tech",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:24Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Jeep · Calendário de chegada às lojas",
+        "url": "https://www.media.stellantis.com/br-pt/jeep/press/jeep-avenger-ganha-serie-especial-marvel",
+        "publishedAt": "2026-11-26"
+      },
+      {
+        "name": "AutoData · Calendário e lote",
+        "url": "https://www.autodata.com.br/mobility/2026/11/26/jeep-lanca-serie-especial-marvel-para-o-avenger-limitada-a-400-unidades/141408/",
+        "publishedAt": "2026-11-26"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Jeep expects Marvel-edition Avenger to reach Brazilian dealerships on Wednesday",
+        "dek": "The special edition is limited to 400 vehicles and was announced at R$157,990.",
+        "summary": "Jeep scheduled the Marvel edition’s arrival at Brazilian dealers for December 16 after opening orders on December 1. The edition has themed trim and a turbo engine with a 12-volt mild hybrid system. This is Jeep’s stated date; availability can vary by dealer.",
+        "importance": "Preorders and dealer arrival are different stages. Buyers comparing versions can check stock and price with a dealer."
+      },
+      "zh-CN": {
+        "title": "Jeep预计Avenger漫威特别版周三抵达巴西经销商",
+        "dek": "特别版限量400辆，公布价格为157,990巴西雷亚尔。",
+        "summary": "Jeep于12月1日开放订购，并将漫威特别版的到店日期安排在12月16日。该车采用主题装饰和搭配12伏轻混系统的涡轮增压发动机。这是品牌公布的计划，各门店库存可能不同。",
+        "importance": "预订和到店是不同阶段。比较车型配置的消费者可向经销商核实库存和实际价格。"
+      },
+      "ru": {
+        "title": "Jeep ожидает поступления версии Avenger Marvel к дилерам в Бразилии в среду",
+        "dek": "Тираж спецверсии — 400 машин, объявленная цена — 157 990 реалов.",
+        "summary": "Jeep назначил поступление Avenger Marvel к бразильским дилерам на 16 декабря. Заказы стали принимать 1 декабря. Машина отличается тематической отделкой и турбомотором с 12-вольтовой системой мягкого гибрида. Это дата по плану марки; наличие зависит от дилера.",
+        "importance": "Предзаказ и поступление в салон — разные этапы. Наличие и цену стоит уточнять у дилера."
+      }
+    }
+  },
+  {
+    "id": "china-industria-varejo-novembro-2026-nbs",
+    "title": "Indústria chinesa cresce 4,6% em novembro, enquanto varejo sobe 0,5%",
+    "dek": "Os dois indicadores comparam novembro de 2026 com o mesmo mês do ano anterior.",
+    "summary": "O órgão oficial de estatísticas da China divulgou os números em 15 de dezembro. O valor adicionado das empresas industriais acima do porte definido na pesquisa cresceu 4,6% em um ano. Nas vendas varejistas de bens de consumo, a alta foi de 0,5% na mesma comparação.",
+    "importance": "Os números ajudam a separar o ritmo da produção industrial do ritmo das vendas no varejo. Não são uma medição do PIB.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-16T10:00:23Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NBS · Indicadores de novembro",
+        "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "China’s industrial output rises 4.6% in November, while retail sales gain 0.5%",
+        "dek": "Both figures compare November 2026 with the same month a year earlier.",
+        "summary": "China’s national statistics bureau released the figures on December 15. Value added at industrial firms above the survey’s designated size rose 4.6% year on year. Retail sales of consumer goods rose 0.5% over the same period.",
+        "importance": "The figures show how industrial activity and retail sales are moving at different speeds. Neither measures GDP."
+      },
+      "zh-CN": {
+        "title": "中国11月规模以上工业增加值同比增长4.6%，社零增长0.5%",
+        "dek": "两项数据均以2026年11月与上年同期相比。",
+        "summary": "中国国家统计局于12月15日公布数据。11月规模以上工业增加值同比增长4.6%，社会消费品零售总额同比增长0.5%。",
+        "importance": "两项数据可用于比较工业生产与零售销售的变化速度，但都不是国内生产总值。"
+      },
+      "ru": {
+        "title": "В Китае промышленность выросла в ноябре на 4,6%, а розничные продажи — на 0,5%",
+        "dek": "Оба показателя сравнивают ноябрь 2026 года с тем же месяцем годом ранее.",
+        "summary": "Государственное статистическое управление КНР опубликовало данные 15 декабря. Добавленная стоимость промышленных предприятий выше установленного порога выросла на 4,6% в годовом выражении. Розничные продажи потребительских товаров выросли на 0,5%.",
+        "importance": "Показатели позволяют отдельно оценить динамику производства и торговли. Ни один из них не измеряет ВВП."
+      }
+    }
+  },
+  {
+    "id": "natal-abre-propostas-onibus-2026-12-16",
+    "title": "Natal abre propostas financeiras da concessão de ônibus nesta quarta",
+    "dek": "Sessão pública é às 10h em Candelária; a prefeitura informa que a tarifa paga pelos passageiros segue em R$ 5,20.",
+    "summary": "Natal marcou para 16 de dezembro a abertura das propostas financeiras da licitação de ônibus. A concessão foi dividida em dois lotes, um para a Zona Norte e outro para as demais regiões. O valor discutido nesta etapa é a remuneração pela operação, não o preço da passagem. A sessão ocorre no auditório do Parque da Cidade Dom Nivaldo Monte.",
+    "importance": "A abertura das propostas é uma etapa da licitação. Não define a empresa vencedora nem altera por si só a tarifa da população.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-16T10:00:22Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Prefeitura de Natal · Concorrência 11.001/2026",
+        "url": "https://natal.rn.gov.br/news/post2/46343",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Natal opens bids for its bus concession on Wednesday",
+        "dek": "The public session begins at 10 a.m. in Candelária. The city says the fare remains R$5.20.",
+        "summary": "Natal scheduled the opening of financial bids for its bus contract for December 16. The concession is split in two: one lot for the north zone and another for the rest of the city. This stage concerns the amount paid to operate the service, not the passenger fare. The session takes place at the Dom Nivaldo Monte City Park auditorium.",
+        "importance": "Opening the bids is one step in the tender. It does not decide the winner or change the passenger fare by itself."
+      },
+      "zh-CN": {
+        "title": "纳塔尔周三开启公交特许经营财务投标",
+        "dek": "公开会议于上午10点在坎德拉里亚举行。市政府称乘客票价仍为5.20雷亚尔。",
+        "summary": "纳塔尔市安排在12月16日开启公交合同的财务投标。特许经营分成两个标段，分别覆盖北区和城市其他地区。本阶段讨论的是运营服务的报酬，并非乘客票价。会议地点为多姆·尼瓦尔多·蒙特城市公园礼堂。",
+        "importance": "开标是招标流程中的一步，既不会决定最终中标者，也不会自动改变乘客票价。"
+      },
+      "ru": {
+        "title": "В Натале в среду вскроют финансовые предложения по автобусной концессии",
+        "dek": "Открытое заседание начнётся в 10:00 в Канделарии. По данным мэрии, проезд по-прежнему стоит 5,20 реала.",
+        "summary": "Вскрытие финансовых предложений по автобусной концессии назначено на 16 декабря. Концессия разделена на два лота: северная зона и остальные районы города. На этом этапе обсуждается оплата работы перевозчика, а не цена билета. Заседание состоится в зале городского парка Дом Нивалду Монте.",
+        "importance": "Вскрытие заявок — один из этапов конкурса. Оно само по себе не определяет победителя и не меняет цену проезда."
+      }
+    }
+  },
+  {
     "id": "natal-do-bem-agenda-cultural-goiania-2026-12-15",
     "title": "Natal do Bem tem teatro e shows gratuitos em Goiânia até domingo",
     "dek": "De 15 a 20 de dezembro, o Centro Cultural Oscar Niemeyer recebe um musical às 20h e atrações no Coreto às 21h.",
