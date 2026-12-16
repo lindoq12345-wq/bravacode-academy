@@ -396,47 +396,6 @@ export const editorialItems = [
     }
   },
   {
-    "id": "sine-goiania-1201-vagas-semana-2026-12-16",
-    "title": "Sine de Goiânia lista 1.201 vagas de trabalho nesta semana",
-    "dek": "A lista municipal inclui 280 postos de telemarketing, 184 de limpeza e 106 de logística.",
-    "summary": "O Sine Municipal divulgou o quadro semanal de empregos em 15 de dezembro. Também aparecem 99 vagas para operador de caixa e 53 para auxiliar de produção. Os requisitos variam; parte das vagas não exige experiência anterior. A publicação da prefeitura informa como buscar atendimento no Sine.",
-    "importance": "Quem busca recolocação pode conferir requisitos e disponibilidade diretamente com o serviço municipal.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "centro-oeste",
-    "publishedAt": "2026-12-16T10:00:29Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Prefeitura de Goiânia · Sine Municipal",
-        "url": "https://www.goiania.go.gov.br/agora/prefeitura-de-goiania-disponibiliza-1-201-vagas-de-emprego-nesta-semana",
-        "publishedAt": "2026-12-15"
-      }
-    ],
-    "translations": {
-      "en": {
-        "title": "Goiânia’s public employment service lists 1,201 jobs this week",
-        "dek": "The municipal list includes 280 telemarketing, 184 cleaning and 106 logistics positions.",
-        "summary": "The municipal employment service released its weekly list on December 15. It also includes 99 cashier and 53 production assistant positions. Requirements vary, and some jobs do not require prior experience. The city’s announcement explains how to access the service.",
-        "importance": "Job seekers can check requirements and availability directly with the municipal service."
-      },
-      "zh-CN": {
-        "title": "戈亚尼亚市公共就业服务本周公布1,201个岗位",
-        "dek": "市政府名单包括280个电话营销、184个清洁和106个物流岗位。",
-        "summary": "戈亚尼亚市就业服务于12月15日公布本周岗位名单，其中还有99个收银员岗位和53个生产助理岗位。各岗位要求不同，部分岗位不要求工作经验。市政府公告说明了如何获取就业服务。",
-        "importance": "求职者可直接通过市就业服务核实岗位要求和空缺情况。"
-      },
-      "ru": {
-        "title": "Служба занятости Гоянии сообщила о 1 201 вакансии на этой неделе",
-        "dek": "В городском списке 280 вакансий в телемаркетинге, 184 в уборке и 106 в логистике.",
-        "summary": "Муниципальная служба занятости опубликовала список 15 декабря. В нём также 99 вакансий кассиров и 53 вакансии помощников на производстве. Требования различаются, для некоторых должностей опыт не нужен. В сообщении мэрии указано, как обратиться в службу.",
-        "importance": "Соискатели могут уточнить требования и наличие вакансий непосредственно в городской службе."
-      }
-    },
-    "cardUntil": "2026-12-19T03:00:00Z"
-  },
-  {
     "id": "corinthians-campeao-supercopa-sub17-2026-12-15",
     "title": "Corinthians vence Athletico por 2 a 0 e leva a Supercopa Sub-17",
     "dek": "A decisão foi disputada na Neo Química Arena, em São Paulo, na noite de terça-feira.",
