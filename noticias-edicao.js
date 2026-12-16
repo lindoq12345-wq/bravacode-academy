@@ -1,5 +1,357 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+    "id": "skydive-video-viral-voz-mac-2026-12-16",
+    "title": "Ele mandou por voz e o computador obedeceu: o Skydive da OpenAI na prática",
+    "dek": "Vídeo viral mostra o assistente operando o Mac por voz — desktop, e-mail, música, agenda e painel de agentes — um dia depois do lançamento.",
+    "summary": "Um vídeo publicado no Instagram em 15 de dezembro mostra o Skydive, o recurso do ChatGPT que opera o Mac por voz ou texto, funcionando de verdade: o criador @eduardocavalcanti manda por voz organizar a área de trabalho, abrir e-mails, tocar AC/DC no YouTube, controlar o volume, abrir a agenda e marcar uma reunião para 24 de dezembro, às 14h, com o time de TI, e abrir o painel de agentes Orca — tudo sem tocar no mouse ou no teclado. O vídeo já passava de 32 mil visualizações na consulta de 15 de dezembro. O criador reagiu dizendo que a OpenAI “zerou o mercado” — isso é a opinião dele, não um fato. O que é fato: o Skydive foi lançado em 14 de dezembro, roda no aplicativo do ChatGPT para macOS sobre o modelo GPT-6.1 Terra, vê a tela ao vivo, clica e digita enquanto o usuário acompanha, e só está liberado para assinantes Pro (fora de Reino Unido, Espaço Econômico Europeu e Suíça) e Business Premium — o Brasil está incluído no Pro. O Windows está prometido, sem data, e a OpenAI diz que não salva imagem, vídeo da tela nem áudio e não usa esses dados para treinar IA.",
+    "importance": "É a primeira demonstração viral brasileira do recurso funcionando de verdade, e não só no vídeo de anúncio da OpenAI. Para o público comum, é a prova mais clara do que um agente de computador faz no dia a dia — e alimenta o debate sobre até onde vai a automação do trabalho no computador. O caminho é o mesmo do AtendeAI, que já opera a tela do cliente.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Instagram · Reel de @eduardocavalcanti mostra o Skydive na prática",
+        "url": "https://www.instagram.com/reel/Dg936RFRKoc/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "UOL Tilt · OpenAI lança Skydive, recurso que controla o computador por comandos no Mac",
+        "url": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/14/openai-lanca-skydive-recurso-que-controla-computador-por-comandos-no-mac.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+{
+    "id": "escala-5x2-comeca-hoje-42-horas-2026-12-16",
+    "title": "Escala 5x2 começa hoje: jornada cai para 42 horas e folga passa a ser de dois dias",
+    "dek": "Primeira etapa do fim da escala 6x1 vale a partir desta quarta (16); em dezembro de 2027 o teto cai para 40 horas. O STF manteve o calendário na terça (15).",
+    "summary": "A primeira etapa do fim da escala 6x1 entra em vigor nesta quarta-feira (16) em todo o Brasil. A jornada máxima cai de 44 para 42 horas semanais, sem redução salarial, e o trabalhador passa a ter direito a dois dias de descanso remunerado por semana — um deles, de preferência, aos domingos. A mudança está na Emenda Constitucional nº 141, promulgada pelo Congresso em 16 de outubro de 2026. O Supremo Tribunal Federal formou maioria na terça-feira (15) para manter o calendário. Sem acordo ou convenção coletiva, as 42 horas podem ser distribuídas em cinco jornadas de até 8 horas e 24 minutos, sem hora extra pelos 24 minutos, por liminar do ministro Flávio Dino — regra que vale até 15 de dezembro de 2027, quando o teto cai para 40 horas. Segundo o Ministério do Trabalho, cerca de 14,8 milhões de trabalhadores estavam na escala 6x1. No exemplo do SBT, quem ganha R$ 3 mil passa de R$ 13,64 para R$ 14,29 por hora normal. A escala 12x36, usada em hospitais e vigilância, continua valendo.",
+    "importance": "Atinge milhões de trabalhadores com carteira assinada e muda o valor da hora trabalhada — e o tamanho do descanso semanal. É a maior mudança na jornada brasileira em 40 anos, e agora ela sai do papel: a partir de hoje, nenhum trabalhador pode ter jornada acima de 42 horas por semana.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · STF decide que escala 5x2 começa na quarta; Fux e Mendonça divergem",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/15/stf-tem-maioria-para-transicao-a-escala-5x2-comecar-na-quarta-feira.ghtm",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "stf-valida-lei-dosimetria-8-a-2-2026-12-16",
+    "title": "STF valida Lei da Dosimetria por 8 a 2 e abre caminho para reduzir penas do 8 de janeiro",
+    "dek": "Penas por golpe de Estado e abolição violenta não se somam no mesmo contexto; a redução não é automática — cada defesa precisa pedir a revisão.",
+    "summary": "O Supremo Tribunal Federal concluiu na terça-feira (15), no plenário virtual, o julgamento da Lei da Dosimetria (Lei 15.402/2026): 8 votos a 2 pela validade da norma. Prevaleceu o voto do relator, Alexandre de Moraes, acompanhado por Cármen Lúcia, Dias Toffoli, Gilmar Mendes, Cristiano Zanin, Nunes Marques, André Mendonça e Flávio Dino, este com ressalvas. O presidente da Corte, Edson Fachin, e Luiz Fux divergiram. Com a validação, as penas pelos crimes de golpe de Estado e abolição violenta do Estado Democrático de Direito não se somam quando cometidas no mesmo contexto — aplica-se a pena mais grave, com aumento de um sexto até a metade. A lei ainda prevê redução de um terço a dois terços para participantes sob influência de multidão, sem valer para líderes e financiadores. A norma pode beneficiar 454 condenados pelos atos de 8 de janeiro de 2023, incluindo o ex-presidente Jair Bolsonaro, condenado a 27 anos e 3 meses. A redução não é automática: cada defesa precisa pedir a revisão, caso a caso, ao relator Alexandre de Moraes.",
+    "importance": "Muda o cálculo das penas de centenas de condenados pelos atos de 8 de janeiro — e o tempo de progressão de regime. É fato novo da noite de 15/12, diferente do item da edição anterior, que tratava da escala 6x1 no STF.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "LawLetter · STF valida Lei da Dosimetria com impacto em penas de 8/1",
+        "url": "https://lawletter.com.br/noticia/stf-valida-lei-dosimetria-2",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "UOL · Fachin e Fux divergem, e STF valida por 8 a 2 a Lei da Dosimetria",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/15/carmen-lucia-vota-para-validar-dosimetria-e-placar-no-stf-vai-a-7-a-0.ghtm",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "ata-copom-selic-1375-juros-altos-2026-12-16",
+    "title": "Ata do Copom: Selic segue em 13,75% e juros altos vão durar mais tempo",
+    "dek": "Ata da 283ª reunião, divulgada em 15/12, diz que a inflação longe da meta exige restrição maior e por mais tempo; a próxima reunião é em 26 e 27 de janeiro.",
+    "summary": "O Banco Central divulgou em 15 de dezembro a ata da 283ª reunião do Copom, realizada em 8 e 9 de dezembro. A Selic foi mantida em 13,75% ao ano, por unanimidade — a segunda manutenção seguida. O documento diz que, com as expectativas de inflação desancoradas, é preciso uma restrição monetária maior e por mais tempo do que seria apropriado em outras condições. O Copom reconheceu uma desaceleração mais forte da economia, mas avaliou que ela ainda não basta para cortar juros. Nas projeções do cenário de referência, o IPCA fica em 5,5% em 2026 e 5,1% em 2027 — acima do teto da meta, de 4,5%. A premissa de câmbio subiu de R$ 5,20 para R$ 5,70 por dólar. A ata não indica quando os cortes voltam; a próxima reunião do Copom é em 26 e 27 de janeiro de 2027.",
+    "importance": "Juros altos por mais tempo pesam no crédito, no parcelamento e no financiamento — e a projeção do Copom para 2027 (5,1%) é fato novo da ata, diferente dos números do Focus já publicados na edição de 15/12.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Economia · Ata do Copom cita desaceleração econômica insuficiente para corte de juros",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/15/ata-283-reuniao-do-copom.ghtm",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Times Brasil (CNBC) · Copom mantém cautela e reforça restrição da Selic, diz ata",
+        "url": "https://timesbrasil.com.br/brasil/economia-brasileira/copom-seguira-acompanhando-cenario-para-manter-restricao-adequada-da-selic-diz-ata/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "inss-espera-cai-21-dias-fila-123-milhao-2026-12-16",
+    "title": "INSS reduz espera para 21 dias, mas fila volta a crescer e passa de 1,23 milhão de pedidos",
+    "dek": "Balanço do CNPS apresentado em 15/12: o prazo caiu de 59 dias em fevereiro para 21 em dezembro; o estoque subiu pelo segundo mês seguido.",
+    "summary": "O tempo médio de espera por uma decisão do INSS caiu para 21 dias em dezembro, segundo balanço apresentado em 15 de dezembro ao Conselho Nacional da Previdência Social (CNPS). Em fevereiro, o prazo era de 59 dias; em agosto, de 34. Apesar da redução no tempo de análise, o estoque de pedidos pendentes voltou a crescer pelo segundo mês consecutivo: chegou a 1,231 milhão em novembro, ante 1,215 milhão em outubro e 1,208 milhão em setembro. Do total, 122 mil pedidos (9,9%) esperavam há mais de 45 dias. De janeiro a novembro de 2026, a média mensal de novos requerimentos chegou a 1,3 milhão — 40% acima de 2023 — e a média mensal de concessões chegou a 741 mil benefícios, alta de 48% ante 2023.",
+    "importance": "Serviço direto ao cidadão: quem espera benefício do INSS tem agora uma referência oficial de prazo — 21 dias em média — e a fila, porém, voltou a crescer mesmo com a espera menor.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Acessa (Agência Brasil) · Tempo médio de espera do INSS cai para 21 dias em dezembro",
+        "url": "https://www.acessa.com/economia/2026/12/346298-tempo-medio-de-espera-do-inss-cai-para-21-dias-em-dezembro.html",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "videos-privatizacoes-sp-tarcisio-intervencao-2026-12-16",
+    "title": "Vídeos de trens parados e água barrenta em SP viralizam e pressionam privatizações",
+    "dek": "Tarcísio decretou intervenção de 180 dias na ViaMobilidade, das linhas 8 e 9, após novo caos entre 14 e 15/12; a oposição usa os vídeos contra as privatizações.",
+    "summary": "Vídeos de passageiros chutando portas de trens para sair de vagões às escuras, caminhando pelos trilhos, e de moradores recebendo água barrenta nas torneiras viralizaram nas redes e viraram munição da oposição contra as privatizações do governo Tarcísio de Freitas em São Paulo. As linhas 8-Diamante e 9-Esmeralda, privatizadas desde janeiro de 2022 e operadas pela ViaMobilidade, enfrentaram novo caos entre a noite de segunda (14) e a manhã de terça (15). Em 2026, já são 108 infrações e processos administrativos contra a concessionária, o maior número da série histórica, segundo a Artesp. O governador anunciou intervenção de 180 dias na concessão, afastou a direção da empresa e nomeou o presidente da CPTM, Michael Sotelo Cerqueira, como interventor — e já não descarta romper o contrato nem devolver as linhas à CPTM. Na Sabesp, privatizada em julho de 2024, as queixas sobre a qualidade da água também crescem.",
+    "importance": "É o assunto de redes com fonte confiável do dia: mostra como vídeos de usuários viram pressão política real — e afeta o dia a dia de quem usa trem e água em São Paulo.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Análise: Problemas nas privatizações colocam Tarcísio 2 na defensiva",
+        "url": "https://noticias.uol.com.br/colunas/artur-rodrigues/2026/12/16/analise-problemas-nas-privatizacoes-colocam-tarcisio-2-na-defensiva.htm",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+{
+    "id": "google-gemini-decision-2-ia-2026-12-16",
+    "title": "Google lança Gemini Decision 2, modelo de IA que avalia e pontua sem escrever texto",
+    "dek": "Sucessor do Decision 1 chega com 79 pontos no Decision Index, empatado em 1º lugar, latência de 120 a 170 ms e saída gratuita.",
+    "summary": "O Google DeepMind lançou em 15 de dezembro o Gemini Decision 2, um modelo que não conversa nem escreve: ele lê textos, imagens, áudios, vídeos e PDFs e devolve apenas uma pontuação de decisão — sim ou não, múltipla escolha ou nota. O preço é US$ 0,10 por milhão de tokens de entrada, e a saída é gratuita. Segundo o Google, ele empatou em primeiro lugar no índice Decision Index, com 79 pontos, e a latência de ponta a ponta da API caiu para 120 a 170 milissegundos. O modelo está disponível na API Gemini Decisions, no Google AI Studio, e em prévia pública para empresas no Google Cloud. É o segundo modelo de “decisão” lançado em 24 horas, junto com o da Nvidia — sinal de que a corrida da IA agora é também por modelos baratos e rápidos que trabalham por trás dos agentes.",
+    "importance": "Em vez de gerar texto, esses modelos avaliam, filtram e classificam — o trabalho invisível que faz os agentes de IA funcionarem. Para quem estuda IA, é a nova fronteira: julgar, não só escrever.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Google · Gemini Decision 2: A frontier decision model",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "byd-dolphin-mini-top3-dezembro-2026-12-16",
+    "title": "BYD Dolphin Mini é o 3º carro mais vendido de dezembro no Brasil",
+    "dek": "Compacto elétrico soma 3.404 emplacamentos na parcial de dezembro (leitura de 14/12) e lidera entre os elétricos, com 35% do segmento.",
+    "summary": "O BYD Dolphin Mini ocupa a 3ª posição entre os automóveis mais emplacados em dezembro, com 3.404 unidades na parcial da Fenabrave com leitura de 14 de dezembro, que cobre os primeiros nove dos 22 dias úteis do mês. Entre os elétricos, a liderança é ainda mais folgada: até 12 de dezembro, o compacto chinês somava 3.381 unidades, 35% dos emplacamentos do segmento — mais de um em cada três elétricos vendidos no país é um Dolphin Mini. Atrás dele no ranking de elétricos estão o BYD Dolphin, com 1.750, e o Geely EX2, com 1.144. Em 2026, o Dolphin Mini já soma 76.989 emplacamentos até novembro. A BYD monta carros em Camaçari (BA).",
+    "importance": "Um carro 100% elétrico chinês entre os três mais vendidos do país mostra que a eletrificação deixou de ser nicho no Brasil — e que a BYD virou protagonista do mercado nacional.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Notícias Automotivas · Yaris Cross sobe e chega ao top 5 na parcial de dezembro",
+        "url": "https://www.noticiasautomotivas.com.br/com-mais-de-3-000-emplacamentos-em-nove-dias-toyota-yaris-cross-sobe-quatro-posicoes-na-parcial-de-dezembro-e-chega-ao-top-5/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Webmotors · 20 carros elétricos mais vendidos em dezembro de 2026 – até o dia 12",
+        "url": "https://www.webmotors.com.br/wm1/mercado-automotivo/carros-eletricos-mais-vendidos-dez-26",
+        "publishedAt": "2026-12-13"
+      }
+    ]
+  },
+{
+    "id": "vingadores-doutor-destino-estreia-brasil-2026-12-16",
+    "title": "Vingadores: Doutor Destino estreia hoje no Brasil, dois dias antes dos EUA",
+    "dek": "Sessões começaram à 0h01; em Salvador, exibições da madrugada tiveram ingressos esgotados. Duna: Parte Três chega nesta quinta (17).",
+    "summary": "Vingadores: Doutor Destino, da Marvel, chega aos cinemas brasileiros nesta quarta-feira (16), com sessões a partir de 0h01. No Brasil, o público vê o filme antes do americano: nos Estados Unidos, a estreia é na sexta-feira (18). Em Salvador, exibições da madrugada já estavam com ingressos esgotados, incluindo a sala IMAX do Shopping da Bahia. O filme reúne Vingadores, X-Men, Quarteto Fantástico e Thunderbolts contra o Doutor Destino, vivido por Robert Downey Jr., com direção dos irmãos Russo, e prepara o terreno para Vingadores: Guerras Secretas, previsto para dezembro de 2027. Duna: Parte Três estreia no Brasil nesta quinta (17) — a briga de bilheteria entre os dois na mesma semana já é assunto nas redes. Correção: a edição de ontem trouxe a estreia brasileira como 17/12; a data certa, segundo a Disney Brasil, é hoje, 16/12.",
+    "importance": "É o maior lançamento de cinema do ano no Brasil e o filme que decide o rumo do universo Marvel nos próximos anos — e o Brasil está vendo antes dos Estados Unidos.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Fast Company Brasil · Vingadores e Duna estreiam nesta semana nos cinemas; veja datas",
+        "url": "https://fastcompanybrasil.com/tech/vingadores-duna-estreiam-nesta-semana-cinemas-datas/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Alô Alô Bahia · Salvador se prepara para estreia de novo filme dos Vingadores",
+        "url": "https://aloalobahia.com/noticias/2026/12/15/salvador-se-prepara-para-estreia-de-novo-filme-dos-vingadores-com-sessoes-na-madrugada-e-ingressos-esgotados/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "filosofia-aristoteles-animal-politico-2026-12-16",
+    "title": "Filosofia · Frase do dia: “O homem é, por natureza, um animal político”, de Aristóteles",
+    "dek": "Aristóteles (384–322 a.C.), filósofo grego do século IV a.C., em Política, Livro I, 1253a.",
+    "summary": "A frase do dia é “O homem é, por natureza, um animal político”, de Aristóteles (384–322 a.C.), filósofo grego, em Política, Livro I, 1253a. Para ele, só o ser humano tem a palavra — o logos — para discutir o que é vantajoso e prejudicial, justo e injusto. Por isso, viver em comunidade não é uma escolha: é a nossa natureza. Quem vive fora da cidade, diz Aristóteles, ou é inferior a um humano ou superior, como um deus — porque só na vida em comum exercemos o que nos faz humanos: debater o bem, o justo e o útil. Num dia de G20, STF e fim da escala 6x1, a frase lembra que política não é só briga de poder: é o espaço onde decidimos juntos o que é justo.",
+    "importance": "A frase, escrita há mais de 2.300 anos, continua atual: tudo o que o Radar cobre hoje — cúpula, Supremo, jornada de trabalho — é a vida política acontecendo.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Perseus Digital Library (Tufts) · Aristotle, Politics, Book 1, section 1253a",
+        "url": "https://www.perseus.tufts.edu/hopper/text?doc=Aristot.+Pol.+1.1253a&lang=original",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+{
+    "id": "fatos-reais-skydive-matou-claude-2026-12-16",
+    "title": "Fatos Reais · Skydive: o ChatGPT que usa o Mac “matou” o Claude?",
+    "dek": "Nas redes, dizem que o lançamento da OpenAI acabou com o rival da Anthropic. Fato: o recurso existe e funciona. Boato: o fim do Claude.",
+    "summary": "Nas redes, o lançamento do Skydive, da OpenAI, virou briga: tem gente dizendo que ele “matou” o Claude, da Anthropic. O que é fato: o Skydive é um recurso do aplicativo do ChatGPT para Mac que usa o computador por voz ou texto — vê a tela, clica, digita e navega nos aplicativos em tempo real. Foi lançado em 14 de dezembro, por enquanto só no Mac, para assinantes Pro (fora de União Europeia, Reino Unido e Suíça) e Business Premium; o Brasil está incluído no Pro, e o Windows ainda não tem data. A OpenAI afirma que não guarda imagem, vídeo da tela nem áudio do microfone, e o debate viralizou em 15 de dezembro. O que é boato: que o Skydive “matou” a Anthropic ou o Claude. O Claude continua existindo e a Anthropic não anunciou encerramento. A comparação vem de testes da própria OpenAI, que dizem que o Skydive reage mais rápido que a versão anterior do uso de computador do ChatGPT — um dado da empresa, não uma prova de que o concorrente acabou.",
+    "importance": "É a primeira vez que um assistente de IA tão popular passa a operar o computador inteiro por voz — e o caso mostra como um lançamento real vira exagero nas redes em poucas horas. Separar fato e boato é o trabalho desta série.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Tecnoblog · ChatGPT agora pode controlar o Mac por voz ou texto",
+        "url": "https://tecnoblog.net/noticias/chatgpt-agora-pode-controlar-o-mac-por-voz-ou-texto/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "UOL Tilt · OpenAI lança Skydive, recurso que controla o computador por comandos no Mac",
+        "url": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/14/openai-lanca-skydive-recurso-que-controla-computador-por-comandos-no-mac.ghtm",
+        "publishedAt": "2026-12-14"
+      }
+    ]
+  },
+{
+    "id": "goias-anuncia-roger-silva-tecnico-2027-2026-12-16",
+    "title": "Goiás anuncia Roger Silva, ex-Atlético-GO, como técnico para 2027",
+    "dek": "Treinador de 41 anos assume a vaga de Mozart, que acertou com o Mirassol; a reapresentação do elenco é nesta quarta (16).",
+    "summary": "O Goiás oficializou na terça-feira (15) a contratação de Roger Silva, de 41 anos, para comandar o time em 2027. Ele chega após comandar o rival Atlético-GO na Série B de 2026 — 22 jogos, com 10 vitórias, 7 empates e 5 derrotas, 6º lugar na primeira fase, com 61 pontos, e eliminação nos playoffs para o Vila Nova — e assume a vaga de Mozart, que acertou com o Mirassol. Antes do Dragão, Roger passou por Sport e América-MG em 2026. A missão é o acesso à Série A: o Goiás terminou a Série B de 2026 em 8º, com 58 pontos, fora dos playoffs, e vai para a quarta temporada seguida na segunda divisão. Em 2027, o clube disputa Goianão, Copa Centro-Oeste, Copa do Brasil e Série B. A reapresentação do elenco está marcada para esta quarta-feira, 16 de dezembro.",
+    "importance": "É a principal mudança do Goiás para tentar o acesso em 2027 — e uma troca de lado na maior rivalidade goiana: menos de um mês depois de deixar o Atlético-GO, Roger assume o Verdão.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Futebol Interior · Roger troca Atlético-GO pelo Goiás e assume o Verdão",
+        "url": "https://www.futebolinterior.com.br/roger-troca-atletico-go-pelo-goias/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Flashscore · Goiás anuncia Roger Silva como novo técnico para 2027",
+        "url": "https://www.flashscore.com.br/noticias/goias-aposta-em-ex-tecnico-do-rival-atletico-go-para-buscar-acesso-a-serie-a/tdcFaU2c/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "atletico-go-promove-quatro-jovens-base-2026-12-16",
+    "title": "Atlético-GO promove quatro jovens da base para o time profissional em 2027",
+    "dek": "Pedrinho (18), Klebert (18), João Lucas (20) e Kauã Henrique (19) treinaram com os profissionais na reapresentação de 15/12.",
+    "summary": "O Atlético-GO integrou quatro jogadores da base ao elenco profissional na reapresentação de terça-feira (15): o atacante Pedrinho, de 18 anos, os volantes Klebert, de 18, e João Lucas, de 20, e o lateral-direito Kauã Henrique, de 19. Eles treinaram com os profissionais sob o comando do técnico Ricardo Catalá. Apenas Klebert já tinha atuado no profissional, na última rodada da Série B, contra o Cuiabá. A aposta na base é resposta às dificuldades financeiras do clube, que segue sem anunciar contratações e está impedido pela FIFA de registrar novos jogadores por causa do transfer ban. A estreia no Goianão está prevista para o início de janeiro, contra o Crac.",
+    "importance": "Com o mercado travado pelo transfer ban e o orçamento apertado, a base vira a saída para montar o elenco de 2027 — e os quatro jovens já começam a pré-temporada com os profissionais.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Diário Centro Goiano · Atlético promove quatro jovens da base para o time profissional",
+        "url": "https://diariocentrogoiano.com.br/2026/12/16/atletico-promove-quatro-jovens-da-base-para-o-time-profissional/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+{
+    "id": "vila-nova-byd-top10-oba-reforma-2026-12-16",
+    "title": "Vila Nova projeta 2027 com BYD no top 10 e reforma do OBA para a Série A",
+    "dek": "Diretor de marketing Murilo Reis detalha a renovação do patrocínio máster e a ampliação do estádio após o acesso, 41 anos depois.",
+    "summary": "Em entrevista ao MKTEsportivo, o diretor de marketing Murilo Reis detalhou o planejamento do Vila Nova para o retorno à Série A após 41 anos. A BYD foi anunciada como patrocinadora máster em outubro de 2026, com bônus em caso de acesso — condição cumprida — e as partes alinham a renovação, com tendência a ficar entre os dez maiores patrocínios da Série A. O estádio OBA precisa de capacidade mínima de 12 mil lugares, exigência da CBF: a primeira etapa da obra prevê uma nova bancada para chegar a cerca de 13 mil lugares, e o projeto total prevê cerca de 23 mil até o fim de 2027. O clube também estuda levar jogos grandes — como o duelo com o Flamengo — para o Mané Garrincha, em Brasília, para maior arrecadação, ainda sem tabela oficial da CBF. O Brasileirão 2027 começa no fim de janeiro.",
+    "importance": "O Vila precisa adaptar estádio, receitas e estrutura à elite em pouco mais de um mês — e a parceria com a BYD, montadora chinesa que cresce no Brasil, virou o maior patrocínio da história do clube.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "MKTEsportivo · Vila Nova projeta 2027 com BYD no top 10 e Série A do Brasileirão",
+        "url": "https://www.mktesportivo.com/2026/12/vila-nova-projeta-2027-com-byd-no-top-10-patrocinios-da-serie-a-e-reforma-do-estadio/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "cbf-brasileirao-2027-fim-limite-12-jogos-2026-12-16",
+    "title": "CBF acaba com limite de 12 jogos para transferências no Brasileirão 2027",
+    "dek": "Novo regulamento, publicado em 14/12, cria as listas A (30 vagas, acima de 23 anos) e B (20 vagas, abaixo de 23) e esclarece os critérios de desempate.",
+    "summary": "A CBF publicou em 14 de dezembro o Regulamento Específico do Brasileirão 2027, com mudanças nas transferências, nas inscrições e nos critérios de desempate. Acaba o limite de 12 partidas para um jogador trocar de clube da Série A na mesma edição — ele só poderá defender, no máximo, dois clubes no campeonato, e as janelas de registro continuam valendo. O novo regulamento cria duas listas de inscrição: a Lista A, com até 30 jogadores acima de 23 anos, e a Lista B, com até 20 abaixo de 23 anos, num total de até 50 atletas. Nos critérios de desempate, o confronto direto passa a ser descartado quando três ou mais clubes empatam nos três primeiros critérios — vitórias, saldo de gols e gols marcados — e só contam cartões de atletas e membros de comissão técnica relacionados na súmula. O Brasileirão 2027 começa na semana de 27 de janeiro.",
+    "importance": "A regra muda o mercado da bola em 2027 e afeta diretamente o planejamento de Vila Nova, Goiás e Atlético-GO: um titular de um rival poderá ser contratado e escalado mesmo depois de muitas rodadas, desde que dentro da janela.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Flashscore · CBF coloca fim em limite de jogos para transferências no Brasileirão",
+        "url": "https://www.flashscore.com.br/noticias/futebol-brasileirao-serie-a-cbf-coloca-fim-em-limite-de-jogos-para-transferencias-no-brasileirao/AV9AMCM7/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "remo-pre-temporada-castanhal-2027-2026-12-16",
+    "title": "Remo confirma Castanhal como sede da pré-temporada de 2027",
+    "dek": "Delegação fica no município em dois períodos (27 a 31/12 e 2 a 8/1); a reapresentação é nesta quinta (17), no Baenão.",
+    "summary": "O Remo confirmou na terça-feira (15) que fará a pré-temporada de 2027 em Castanhal (PA), no nordeste paraense. A escolha serve para preservar o gramado do Baenão, que passa por recuperação, e para expandir a marca do clube no interior do estado. O cronograma: reapresentação do elenco nesta quinta (17), no Baenão; exames médicos e avaliações físicas até domingo (20); trabalhos de campo a partir de segunda (21); liberação para o Natal em 24/12; reapresentação em 26/12 e viagem para Castanhal em 27/12; retorno a Belém em 31/12 para o Ano Novo; volta a Castanhal em 1º de janeiro, com treinos de 2 a 8 de janeiro. A estreia no Campeonato Paraense é em 9 de janeiro, contra o São Raimundo. Sob o comando de Eduardo Baptista, o Remo já anunciou três contratações: Alan Empereur, Patrick Brey e Ítalo. A preparação física será de Renan Capra, que retorna ao clube, e Eric Cavalcante.",
+    "importance": "É o planejamento concreto do Leão para 2027 — e a matéria da região Norte, prioridade do rodízio de hoje.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Clube do Remo · Clube do Remo confirma pré-temporada em Castanhal",
+        "url": "https://clubedoremo.com.br/noticias/clube-do-remo-confirma-pre-temporada-em-castanhal",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+{
+    "id": "amazonas-kayan-retorno-2027-2026-12-16",
+    "title": "Amazonas FC confirma retorno do lateral-direito Kayan para 2027",
+    "dek": "Jogador de 21 anos estava emprestado ao RB do Norte, onde foi vice-campeão da Série B do Amazonense, com 8 jogos e 2 gols.",
+    "summary": "O Amazonas FC confirmou na terça-feira (15) o retorno do lateral-direito Kayan, de 21 anos, para a temporada 2027. Ele estava emprestado ao RB do Norte, onde foi vice-campeão da Série B do Amazonense, com 8 jogos e 2 gols. Kayan está no clube desde 2025 e volta após o fim do empréstimo. O retorno não é afetado pelos dez transfer bans da FIFA que o Amazonas possui, segundo o Portal Esporte Manaus, porque ele já pertencia ao clube — as punições impedem o registro de novos atletas. O elenco segue em pré-temporada sob o comando de Aderbal Lana. A estreia no Campeonato Amazonense é em 9 de janeiro, às 20h, contra o Itacoatiara, no estádio Carlos Zamith. Em 2027, o clube disputará ainda Copa Norte, Copa do Brasil e Série C.",
+    "importance": "Com o elenco travado por punições da FIFA, quem já é da casa vira peça-chave — e o Norte volta a aparecer no Radar do Esporte.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-16T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Portal Esporte Manaus · Amazonas FC confirma retorno do lateral-direito Kayan para a temporada 2027",
+        "url": "https://portalesportemanaus.com.br/amazonas-fc-confirma-retorno-do-lateral-direito-kayan-para-a-temporada-2027/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
   {
     "id": "brasil-nao-endossa-declaracao-doral-g20-2026-12-15",
     "title": "Brasil não endossa texto divulgado pela presidência dos EUA no G20",
