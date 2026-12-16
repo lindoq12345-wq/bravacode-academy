@@ -60,6 +60,39 @@
           "status": "programado",
           "type": "video",
           "videoId": "VnplcDSf10c"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-16",
+          "detail": "Al Shabab × NEOM · Liga Saudita · 11:45 (Brasília)",
+          "id": "goat-al-shabab-neom-2026-12-16",
+          "kind": "Al Shabab × NEOM · Liga Saudita · sinal previsto às 11:35",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "_4xSGvkMU7o"
+        },
+        {
+          "channelId": "UCf32_L5DB4JHsLhmqpdw3jw",
+          "date": "2026-12-16",
+          "detail": "CRB-AL × Mixto-PB · Copa Maria Bonita · 15:00 (Brasília)",
+          "id": "tv-fpf-crb-mixto-2026-12-16",
+          "kind": "CRB-AL × Mixto-PB · Copa Maria Bonita · 2ª rodada",
+          "name": "TV FPF",
+          "status": "programado",
+          "type": "video",
+          "videoId": "A_VbiI7A7Mk"
+        },
+        {
+          "channelId": "UCuiLR4p6wQ3xLEm15pEn1Xw",
+          "date": "2026-12-16",
+          "detail": "Palmeiras × Ferroviária · Final do Paulistão Feminino (ida) · 20:30 (Brasília)",
+          "id": "record-news-palmeiras-ferroviaria-2026-12-16",
+          "kind": "Palmeiras × Ferroviária · Final do Paulistão Feminino (ida) · sinal previsto às 20:15",
+          "name": "Record News",
+          "status": "programado",
+          "type": "video",
+          "videoId": "7kQMUHoowFM"
         }
       ],
       "title": null
