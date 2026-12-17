@@ -93,6 +93,46 @@
           "status": "programado",
           "type": "video",
           "videoId": "7kQMUHoowFM"
+        },
+        {
+          "date": "2026-12-17",
+          "detail": "Al Riyadh × Al Ittihad · Liga Saudita · 11:45 (Brasília)",
+          "id": "goat-al-riyadh-al-ittihad-2026-12-17",
+          "kind": "Al Riyadh × Al Ittihad · Liga Saudita · sinal previsto às 11:35",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "X2uxn92PXMA"
+        },
+        {
+          "date": "2026-12-17",
+          "detail": "Al Hilal × Abha · Liga Saudita · 13:00 (Brasília)",
+          "id": "goat-al-hilal-abha-2026-12-17",
+          "kind": "Al Hilal × Abha · Liga Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "FBX7UtP43-Q"
+        },
+        {
+          "date": "2026-12-17",
+          "detail": "Piripiri-PI × Vitória-BA · Copa Maria Bonita · 15:00 (Brasília)",
+          "id": "goat-piripiri-vitoria-2026-12-17",
+          "kind": "Piripiri-PI × Vitória-BA · Copa Maria Bonita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "hs5DuwjMhUo"
+        },
+        {
+          "date": "2026-12-17",
+          "detail": "Ceará-CE × ABC/União-RN · Copa Maria Bonita · 20:00 (Brasília)",
+          "id": "goat-ceara-abc-uniao-2026-12-17",
+          "kind": "Ceará-CE × ABC/União-RN · Copa Maria Bonita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "nLvUMioupBY"
         }
       ],
       "title": null
