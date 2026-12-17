@@ -1,6 +1,50 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "canada-nova-zelandia-falhas-digitais-2026-12-17",
+    "title": "E se a internet ou o cartão pararem? Canadá e Nova Zelândia orientam população a se preparar",
+    "dek": "Guias oficiais explicam como se organizar se pagamentos, internet ou telefonia ficarem indisponíveis.",
+    "summary": "A agência de emergências da Nova Zelândia publicou em 14 de dezembro orientações para lidar com incidentes cibernéticos e falhas tecnológicas. No dia 15, o Centro Canadense de Segurança Cibernética divulgou seu próprio guia. Entre as sugestões canadenses estão anotar contatos importantes, ter cópias offline de documentos essenciais, deixar uma bateria portátil carregada e guardar algum dinheiro em espécie como alternativa caso os pagamentos digitais parem. Os guias são de prevenção: a publicação deles não anuncia um ataque iminente.",
+    "importance": "O conselho mais fácil de testar é desligar o Wi-Fi e os dados móveis por alguns minutos e conferir se você ainda consegue consultar os documentos e contatos que precisaria numa emergência.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-17T20:01:10Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Nacional de Gestão de Emergências da Nova Zelândia",
+        "url": "https://www.civildefence.govt.nz/about/news-and-events/news-and-events/be-prepared-for-a-cyber-incident-or-technology-outage",
+        "publishedAt": "2026-12-14"
+      },
+      {
+        "name": "Centro Canadense de Segurança Cibernética",
+        "url": "https://www.cyber.gc.ca/en/guidance/preparing-digital-disruption-itsap10009",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "What if the internet or card payments stop working? Canada and New Zealand share preparedness advice",
+        "dek": "Official guides help households plan for disruptions to payments, internet access and phone service.",
+        "summary": "New Zealand’s emergency management agency issued advice on cyber incidents and technology outages on December 14. The Canadian Centre for Cyber Security released its own guide the following day. Canada recommends keeping important phone numbers and records offline, charging a power bank and having some emergency cash if digital payments fail. The guides are precautionary and do not announce an imminent attack.",
+        "importance": "A simple check: switch off Wi-Fi and mobile data and see which essential contacts and documents you can still access."
+      },
+      "zh-CN": {
+        "title": "网络或刷卡支付中断怎么办？加拿大和新西兰发布应对指南",
+        "dek": "官方指南建议家庭提前为支付、网络或电话服务中断做好准备。",
+        "summary": "新西兰国家应急管理局于12月14日发布网络安全事件和技术故障应对建议。加拿大网络安全中心于次日发布本国指南，建议离线保存重要联系方式和文件、给移动电源充好电，并准备一些现金，以便电子支付中断时使用。这些指南属于预防措施，并未预警即将发生的攻击。",
+        "importance": "可以先做一个简单的测试：暂时关闭无线网络和移动数据，看看紧急情况下需要的联系人和文件是否仍可访问。"
+      },
+      "ru": {
+        "title": "Что делать, если пропадёт интернет или перестанут работать карты? Советы Канады и Новой Зеландии",
+        "dek": "Официальные рекомендации объясняют, как подготовиться к сбоям платежей, интернета или телефонной связи.",
+        "summary": "14 декабря агентство по чрезвычайным ситуациям Новой Зеландии опубликовало рекомендации на случай киберинцидентов и технологических сбоев. На следующий день Канадский центр кибербезопасности выпустил собственное руководство. В нём советуют сохранить важные контакты и документы офлайн, зарядить внешний аккумулятор и иметь немного наличных на случай сбоя цифровых платежей. Это меры предосторожности, а не предупреждение о скорой атаке.",
+        "importance": "Простой способ проверить готовность: отключить Wi-Fi и мобильные данные и проверить, доступны ли нужные контакты и документы."
+      }
+    }
+  },
+  {
     "id": "muse-voz-portugues-whatsapp-2026-12-17",
     "title": "Muse ganha voz em português e chega ao WhatsApp sem baixar outro app",
     "dek": "A Meta liberou nesta quarta (16) voz em português, com 19 vozes, e a criação do agente direto pelo WhatsApp, Messenger e Facebook.",
