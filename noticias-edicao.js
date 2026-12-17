@@ -6631,7 +6631,7 @@ export const editorialItems = [
     "region": "brasil",
     "brazilRegion": "centro-oeste",
     "lang": "pt-BR",
-    "publishedAt": "2026-12-17T10:00:30.000Z",
+    "publishedAt": "2026-12-17T10:00:30Z",
     "breaking": false,
     "featured": false,
     "translations": {
@@ -6674,7 +6674,7 @@ export const editorialItems = [
     "region": "brasil",
     "desk": "tecnologia",
     "lang": "pt-BR",
-    "publishedAt": "2026-12-17T10:00:29.000Z",
+    "publishedAt": "2026-12-17T10:00:29Z",
     "breaking": false,
     "featured": false,
     "translations": {
@@ -6717,7 +6717,7 @@ export const editorialItems = [
     "region": "brasil",
     "desk": "entretenimento",
     "lang": "pt-BR",
-    "publishedAt": "2026-12-17T10:00:28.000Z",
+    "publishedAt": "2026-12-17T10:00:28Z",
     "breaking": false,
     "featured": false,
     "translations": {
@@ -6759,7 +6759,7 @@ export const editorialItems = [
     "category": "tech",
     "region": "brasil",
     "lang": "pt-BR",
-    "publishedAt": "2026-12-17T10:00:27.000Z",
+    "publishedAt": "2026-12-17T10:00:27Z",
     "breaking": false,
     "featured": false,
     "translations": {
@@ -6806,7 +6806,7 @@ export const editorialItems = [
     "category": "economia",
     "region": "mundo",
     "lang": "pt-BR",
-    "publishedAt": "2026-12-17T10:00:26.000Z",
+    "publishedAt": "2026-12-17T10:00:26Z",
     "breaking": false,
     "featured": false,
     "translations": {
