@@ -1,5 +1,423 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+  {
+    "id": "muse-voz-portugues-whatsapp-2026-12-17",
+    "title": "Muse ganha voz em português e chega ao WhatsApp sem baixar outro app",
+    "dek": "A Meta liberou nesta quarta (16) voz em português, com 19 vozes, e a criação do agente direto pelo WhatsApp, Messenger e Facebook.",
+    "summary": "A Meta atualizou em 16 de dezembro o Muse no Brasil: o agente pessoal de IA agora conversa por voz em português, com 19 vozes para escolher e avatares expressivos que reagem durante a conversa. Também dá para criar o Muse direto pelo WhatsApp, Messenger e Facebook, tocando no ícone flutuante, sem baixar outro aplicativo — e conversar com ele por esses canais e pelas DMs do Instagram, com o mesmo histórico do app. O Muse chegou ao Brasil em 3 de dezembro, em português, para maiores de 18 anos, e pede aprovação antes de enviar mensagens ou fazer compras.",
+    "importance": "É a primeira grande atualização do agente da Meta no Brasil desde o lançamento: voz em português e acesso pelo WhatsApp baixam a barreira para quem nunca usou IA. Para o público BravaCode, é o exemplo mais próximo de um agente pessoal funcionando em português no WhatsApp — o mesmo caminho do AtendeAI.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Meta · Muse, o agente pessoal de IA da Meta, chega ao Brasil",
+        "url": "https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Canaltech · Muse da Meta vai conversar por voz em português",
+        "url": "https://canaltech.com.br/inteligencia-artificial/muse-da-meta-vai-conversar-por-voz-em-portugues-e-reagir-em-tempo-real/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "camara-urgencia-marco-legal-ia-2026-12-17",
+    "title": "Câmara aprova urgência do marco legal da IA; mérito pode ser votado hoje",
+    "dek": "O plenário aprovou por 298 votos a 154 o regime de urgência do PL 2.338/2023, que pode ir direto a voto sem passar pela comissão especial.",
+    "summary": "A Câmara aprovou nesta quarta-feira (16) o regime de urgência do PL 2.338/2023, o marco legal da inteligência artificial, por 298 votos a 154, com duas abstenções. Com isso, o projeto pode ser votado direto no plenário, sem concluir a análise da comissão especial criada em 2025. O relator, deputado Aguinaldo Ribeiro (PP-PB), ainda não protocolou o parecer final, e a expectativa é de votação do mérito nesta quinta-feira (17), último dia do esforço concentrado antes do recesso. A urgência não aprova o conteúdo da lei: o texto em discussão é o aprovado pelo Senado em 2024 e ainda pode mudar.",
+    "importance": "É o passo que destrava a primeira lei brasileira de IA — ela vai definir regras por nível de risco, multas e remuneração pelo uso de dados, e afeta todo mundo que usa ou desenvolve IA no país.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Câmara aprova urgência para projeto de IA",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/16/camara-aprova-urgencia-para-projeto-de-ia-por-298-a-145-votos.ghtm",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "IT Forum · Câmara aprova urgência para marco legal da IA",
+        "url": "https://itforum.com.br/noticias/camara-aprova-urgencia-para-marco-legal-da-ia/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "alckmin-sanciona-cide-digital-15588-2026-12-17",
+    "title": "Alckmin sanciona taxa de 5% sobre big techs e imposto maior para bancos",
+    "dek": "A Lei 15.588, publicada no Diário Oficial desta quarta (16), cria a Cide-Digital e eleva a CSLL dos bancos de 20% para 25%.",
+    "summary": "O presidente em exercício Geraldo Alckmin sancionou sem vetos a Lei 15.588, assinada na terça-feira (15) e publicada no Diário Oficial desta quarta-feira (16). A lei cria a Cide-Digital, com alíquota de até 5% sobre as receitas no Brasil de grandes plataformas digitais — grupos com faturamento global de ao menos 750 milhões de euros e receita nacional a partir de R$ 100 milhões. Também eleva a CSLL dos bancos de 20% para 25% e cobra 5% de Imposto de Renda sobre rendimentos de novas emissões de LCI, LCA, CRI, CRA e LIG, antes isentos. A cobrança da Cide-Digital e da nova CSLL começa em abril de 2027.",
+    "importance": "É a maior mudança tributária sobre o setor digital no Brasil — o custo pode chegar ao consumidor em serviços e comissões em 2027, e muda o cálculo de quem investe em títulos hoje isentos.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Planalto · Governo sanciona PL que avança no equilíbrio fiscal",
+        "url": "https://www.gov.br/planalto/pt-br/acompanhe-o-planalto/noticias/2026/12/governo-sanciona-pl-que-avanca-no-equilibrio-fiscal-e-corrige-distorcoes-tributarias",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "UOL Economia · Governo sanciona, sem vetos, lei que eleva taxação",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/16/pl-ajuste-fiscal.ghtm",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "nordeste-conectado-fibra-16-milhoes-2026-12-17",
+    "title": "Nordeste Conectado conclui fibra óptica e mira internet para 16 milhões",
+    "dek": "O programa do Ministério das Comunicações alcança 20 cidades-polo em seis estados, com 6,5 mil km de fibra e R$ 35 milhões investidos.",
+    "summary": "O Ministério das Comunicações concluiu a instalação dos equipamentos do Programa Nordeste Conectado, que usa cerca de 6,5 mil km de fibra óptica associada à infraestrutura da Chesf em 20 cidades-polo de seis estados. O investimento foi de R$ 35 milhões e cria condições para levar conectividade a até 16 milhões de pessoas. O projeto prevê atender até 473 escolas, com mais de 490 mil alunos, pelo Educação Conectada, e 62 instituições de ensino e pesquisa.",
+    "importance": "É a maior entrega de infraestrutura digital do Nordeste em 2026 — reduz a desigualdade de acesso à internet no interior e abre caminho para educação e inovação na região.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "IPNews · Nordeste Conectado conclui instalação de infraestrutura",
+        "url": "https://ipnews.com.br/nordeste-conectado-conclui-instalacao-de-infraestrutura-para-levar-internet-a-16-milhoes-de-pessoas/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Abinee · Nordeste Conectado cria condições para levar internet a 16 mi",
+        "url": "https://www.clipping.abinee.org.br/nordeste-conectado-cria-condicoes-para-levar-internet-a-16-milhoes-de-pessoas/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "senado-aprova-pl-big-techs-cade-2026-12-17",
+    "title": "Senado aprova PL das big techs e amplia poderes do Cade sobre plataformas",
+    "dek": "O texto-base passou por 39 votos a 34 e segue para sanção; empresas com faturamento acima de R$ 5 bilhões no Brasil entram na mira.",
+    "summary": "O Senado aprovou nesta quarta-feira (16) o texto-base do PL 4.675/2025, o PL dos mercados digitais, por 39 votos a 34, sem abstenções. O projeto amplia os poderes do Cade para fiscalizar as grandes plataformas de tecnologia de forma preventiva e cria uma superintendência para os mercados digitais. Empresas com faturamento bruto anual acima de R$ 50 bilhões no mundo ou de R$ 5 bilhões no Brasil poderão ser designadas agentes de relevância sistêmica, sujeitas a obrigações especiais. O texto segue para sanção do presidente Lula e, se sancionado, entra em vigor 60 dias após a publicação.",
+    "importance": "É a primeira regulação econômica das big techs no Brasil — mira a concentração de poder das gigantes e pode mudar como elas competem e tratam concorrentes menores.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Tilt · PL das big techs: Senado aprova regulação econômica",
+        "url": "https://www.uol.com.br/tilt/noticias/redacao/2026/12/16/pl-das-big-techs-dezembro-2026.ghtm",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "TeleSíntese · Senado aprova regulação das big techs e amplia poderes do Cade",
+        "url": "https://telesintese.com.br/senado-aprova-regulacao-das-big-techs-e-amplia-poderes-do-cade/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "lg-monitor-gamer-1000hz-brasil-2026-12-17",
+    "title": "LG lança no Brasil o primeiro monitor gamer Full HD de 1.000 Hz do mundo",
+    "dek": "O UltraGear 25G590B-B tem tela de 24,5 polegadas, resposta de 1 ms e chega à loja oficial por R$ 5.099 no lançamento.",
+    "summary": "A LG lançou no Brasil nesta quarta-feira (16) o UltraGear 25G590B-B, o primeiro monitor a entregar 1.000 Hz nativos em Full HD, segundo a fabricante. A tela IPS LCD de 24,5 polegadas tem resolução de 1920 x 1080, tempo de resposta de 1 ms e suporte a AMD FreeSync Premium e NVIDIA G-SYNC. O modelo chega à loja oficial da marca por R$ 5.099 no preço de lançamento — o valor cheio listado é R$ 7.514. A estreia global foi em agosto.",
+    "importance": "É um recorde de velocidade para monitores gamer e mira o público de e-sports, que busca a menor latência possível em jogos competitivos — e mostra o Brasil recebendo o lançamento no mesmo ano da estreia mundial.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TudoCelular · LG lança primeiro monitor gamer Full HD de 1.000 Hz no Brasil",
+        "url": "https://www.tudocelular.com/acessorios/noticias/n269741/lg-ultragear-25g590b-b-1000-hz-lancamento-brasil.html",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "TecnoGaming · LG lança monitor gamer de 1.000 Hz no Brasil",
+        "url": "https://www.tecnogaming.com.br/games/lg-lanca-monitor-gamer-full-hd-1000-hz/36589",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "gwm-ora-5-substitui-ora-03-2026-12-17",
+    "title": "GWM aposenta o Ora 03 e aposta no SUV elétrico Ora 5 de R$ 149.990",
+    "dek": "O Ora 5 BEV45 vira o elétrico de entrada da marca chinesa no Brasil, com bateria de 45,3 kWh e 293 km de autonomia pelo Inmetro.",
+    "summary": "A GWM confirmou o fim do Ora 03 no Brasil e passa a apostar no Ora 5 BEV45 como seu carro elétrico de entrada, por R$ 149.990. O SUV tem bateria de 45,3 kWh, motor elétrico de 177 cv e autonomia de 293 km pelo Inmetro. As vendas da versão de entrada começaram em 7 de dezembro, um mês antes do previsto, e o Ora 5 já acumula 5.680 emplacamentos entre junho e novembro de 2026 — enquanto o Ora 03 somou 2.665 unidades de janeiro a novembro.",
+    "importance": "A marca chinesa troca o hatch pelo SUV na faixa de entrada dos elétricos, acirrando a briga com o BYD Dolphin na casa dos R$ 150 mil — e mostra o SUV tomando o lugar do hatch até nos elétricos.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "AutoMais TV · Adeus, Ora 03! GWM aposta em SUV elétrico mais barato",
+        "url": "https://www.automaistv.com.br/destaque/gwm-ora-03-substituido-ora-05-bev45/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "WebMotors · Vendendo bem, Ora 5 força aposentadoria do Ora 03",
+        "url": "https://www.webmotors.com.br/wm1/carros/ora-5-forca-aposentadoria-ora-03",
+        "publishedAt": "2026-12-08"
+      }
+    ]
+  },
+  {
+    "id": "duna-parte-tres-estreia-cinema-2026-12-17",
+    "title": "Duna: Parte Três estreia hoje nos cinemas e já lidera a bilheteria",
+    "dek": "Nas sessões antecipadas de terça (15), o filme levou quase 100 mil pessoas aos cinemas e arrecadou mais de R$ 2,5 milhões.",
+    "summary": "Duna: Parte Três, de Denis Villeneuve, estreia oficialmente nesta quinta-feira, 17 de dezembro, só nos cinemas, encerrando a trilogia baseada em Messias de Duna, de Frank Herbert. Nas sessões antecipadas de terça-feira (15), o filme já levou quase 100 mil pessoas aos cinemas e arrecadou mais de R$ 2,5 milhões, assumindo a liderança da bilheteria brasileira, segundo a Warner Bros. Pictures. O longa tem 2h31, foi filmado para IMAX e traz Timothée Chalamet, Zendaya, Florence Pugh, Anya Taylor-Joy e Robert Pattinson no elenco.",
+    "importance": "É o maior lançamento de cinema da semana e fecha uma das trilogias mais aguardadas do cinema atual, disputando as salas IMAX com Vingadores: Doutor Destino, que estreou ontem no Brasil.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agite Manaus · Duna: Parte Três assume a liderança das bilheterias",
+        "url": "https://www.agitemanaus.com.br/2026/12/16/duna-parte-tres-assume-a-lideranca-das-bilheterias-brasileiras-em-seu-primeiro-dia-de-exibicao-nos-cinemas/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Almanaque da Cultura · Duna: Parte Três lidera bilheteria brasileira",
+        "url": "https://almanaquedacultura.com.br/cinema/duna-parte-tres-lidera-bilheteria-brasileira/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-epicuro-morte-nada-para-nos-2026-12-17",
+    "title": "Filosofia · Epicuro: a morte nada é para nós",
+    "dek": "Na Carta a Meneceu, o filósofo grego ensina que o medo da morte é vão — porque bem e mal só existem onde há sensação.",
+    "summary": "Epicuro (341–270 a.C.), filósofo grego do período helenístico e fundador da escola do Jardim, em Atenas, escreve na Carta a Meneceu: “Acostuma-te a crer que a morte nada é para nós. Efetivamente, todos os bens e males estão na sensação, e a morte é a privação das sensações.” A carta foi preservada em Diógenes Laércio, Vidas e Doutrinas dos Filósofos Ilustres, Livro X, §§ 124–125. A ideia é simples: enquanto existimos, a morte não está presente; quando ela chega, já não existimos — por isso o medo dela é uma opinião vazia, e entender isso é o caminho para viver sem medo e aproveitar a vida.",
+    "importance": "Há mais de dois mil anos, Epicuro já tratava o medo da morte como uma opinião vazia — um remédio de filosofia prática que continua atual para quem vive ansioso com o futuro.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UFRN · A morte nada é para o sábio, consultado em 17/12/2026",
+        "url": "https://periodicos.ufrn.br/saberes/article/download/10211/7281/28854",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "fatos-reais-foto-alagamento-maranhao-havan-2026-12-17",
+    "title": "Fatos Reais · A foto do alagamento não é do Maranhão",
+    "dek": "Vídeo viral atribui ao Maranhão uma casa alagada para criticar ação contra a estátua da Havan — mas a imagem é de Tefé, no Amazonas.",
+    "summary": "Circula no Facebook, no Instagram e no TikTok um vídeo de uma casa precária em meio a um alagamento, atribuído ao Maranhão, em publicações que criticam uma ação civil do Ministério Público do Maranhão contra a rede Havan e a Prefeitura de São Luís, que questiona a instalação de uma réplica da Estátua da Liberdade numa loja da rede na capital. A checagem da Agência Lupa, publicada em 16 de dezembro, mostrou que a imagem não foi registrada no Maranhão: uma busca reversa indica que a cena começou a circular em 6 de dezembro no canal Relatos do Amazonas, no YouTube, e mostra o relato de uma moradora de Tefé, a 575 km de Manaus. FATO: a imagem é de Tefé (AM), de um vídeo de 6/12; existe de fato a ação do MPMA contra a Havan e a Prefeitura de São Luís, que pede R$ 500 mil por danos morais coletivos. BOATO: que a casa alagada fica no Maranhão e que a foto provaria a pobreza do estado.",
+    "importance": "Mostra como uma imagem fora de contexto vira munição política nas redes — e que conferir a origem antes de compartilhar evita espalhar desinformação.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Lupa · Posts usam imagens descontextualizadas para associar Maranhão à pobreza",
+        "url": "https://www.agencialupa.org/jornalismo/2026/12/16/posts-usam-imagens-descontextualizadas-para-associar-maranhao-a-pobreza-e-criticar-acao-contra-havan/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "inss-bpc-pe-de-meia-pagamentos-dezembro-2026-12-17",
+    "title": "INSS, BPC e Pé-de-Meia: últimos pagamentos de 2026 começam na próxima semana",
+    "dek": "O Pé-de-Meia paga a partir de segunda (21); INSS e BPC começam na terça (22) para quem recebe até um salário mínimo.",
+    "summary": "Os últimos pagamentos de 2026 do Pé-de-Meia, do INSS e do BPC começam na próxima semana. Os estudantes do Pé-de-Meia recebem primeiro, a partir de segunda-feira (21), com depósitos de 21 a 28 de dezembro conforme o mês de nascimento — R$ 200 no ensino médio regular e R$ 225 na EJA. Na terça-feira (22), começam os pagamentos do INSS e do BPC para quem recebe até um salário mínimo (R$ 1.621), seguindo até 8 de janeiro de 2027 pelo final do benefício; quem recebe acima do piso começa em 4 de janeiro. A consulta pode ser feita no Meu INSS, no app Jornada do Estudante e no Caixa Tem.",
+    "importance": "São milhões de famílias que dependem dessas datas para organizar as contas do fim de ano — e o calendário de dezembro já está fechado.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Band News MT · Calendário de dezembro 2026: veja datas de pagamento",
+        "url": "https://bandnewsmt.com.br/2026/12/01/calendario-de-dezembro-2026-veja-datas-de-pagamento-do-inss-bolsa-familia-pe-de-meia-e-mais/",
+        "publishedAt": "2026-12-01"
+      },
+      {
+        "name": "Fala Gomes · INSS, Bolsa Família, Pé-de-Meia e mais: veja quando serão pagos",
+        "url": "https://www.falagomes.com.br/noticia/001793-inss-bolsa-familia-pe-de-meia-e-mais-veja-quando-os-beneficios-serao-pagos-em-dezembro",
+        "publishedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "nubank-btg-conta-ia-mcp-2026-12-17",
+    "title": "Nubank e BTG abrem a conta para ChatGPT, Claude e Grok",
+    "dek": "Desde segunda (14), os bancos deixam assistentes de IA consultar a conta pelo padrão MCP — o Nubank ainda prepara Pix com aprovação no app.",
+    "summary": "Desde segunda-feira (14), Nubank e BTG Pactual permitem conectar a conta a assistentes de IA como ChatGPT, Claude e Grok pelo padrão aberto MCP. No Nubank para IAs, a IA consulta saldo, extrato e faturas e prepara Pix de compras em lojas on-line — cada pagamento só sai com aprovação do cliente no app, e não há Pix para pessoas nem pagamento com cartão. No BTG, a conexão é só de leitura: a IA analisa fluxo de caixa e carteira, mas não faz pagamentos, transferências ou aplicações. A liberação é gradual, começando por parte dos clientes Croma e Ultravioleta do Nubank.",
+    "importance": "É a primeira vez que bancos brasileiros deixam agentes de IA mexerem na conta do cliente — muda a relação com o banco e exige atenção redobrada com permissões e aprovações.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Tecnoblog · Depois do Nubank, BTG Pactual também libera acesso de agentes",
+        "url": "https://tecnoblog.net/noticias/depois-do-nubank-btg-pactual-tambem-libera-acesso-de-agentes-de-ia/",
+        "publishedAt": "2026-12-15"
+      },
+      {
+        "name": "Machine.net · Two big Brazilian banks let customers connect accounts to AI",
+        "url": "https://machine.net/news/nubank-btg-pactual-open-bank-accounts-to-chatgpt-claude-grok-nubank-ai-can-prepare-pix-payments-btg-read-only/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova-oficializa-cesar-martins-serie-a-2026-12-17",
+    "title": "Vila Nova oficializa César Martins para a volta à Série A",
+    "dek": "O zagueiro de 33 anos, ex-Criciúma, assinou até 5 de dezembro de 2027 e é um dos reforços do Tigrão para 2027.",
+    "summary": "O Vila Nova oficializou nesta quarta-feira (16) a contratação do zagueiro César Martins, de 33 anos, ex-Criciúma, com contrato até 5 de dezembro de 2027. É um dos reforços anunciados pelo clube para 2027, ano do retorno à Série A após 41 anos. Em 2026, pelo Criciúma, ele disputou 38 partidas e marcou cinco gols. O clube já tem ainda acertos com o zagueiro Lucas Rodrigues, o lateral-direito Eduardo e o atacante Kaká, e a reapresentação do elenco está marcada para 21 de dezembro.",
+    "importance": "É o pontapé do planejamento do Tigrão para a elite — o maior ano do clube em quatro décadas começa a tomar forma no mercado.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Futebol Interior · Vila Nova contrata zagueiro César Martins para Série A 2027",
+        "url": "https://www.futebolinterior.com.br/vila-nova-contrata-cesar-martins/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Diário Centro Goiano · Vila Nova anuncia César Martins como primeiro reforço",
+        "url": "https://diariocentrogoiano.com.br/2026/12/17/ex-flamengo-cesar-martins-e-o-primeiro-reforco-do-vila-nova-para-a-serie-a/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "goias-pre-temporada-16-atletas-base-2026-12-17",
+    "title": "Goiás começa a pré-temporada com só 16 atletas — 11 são da base",
+    "dek": "O Verdão se reapresentou nesta quarta (16) sob o comando de Roger Silva, com elenco enxuto e saídas por salários atrasados.",
+    "summary": "O Goiás se reapresentou nesta quarta-feira (16), no CT Edmo Pinheiro, com apenas 16 jogadores sob o comando do técnico Roger Silva — 11 deles vindos da base. Os reforços Fábio Alemão e Jean Lucas ainda não chegaram, com previsão para a próxima semana. Lourenço e Nicolas não fazem mais parte do elenco: rescindiram na CNRD por salários atrasados. Entre os presentes estavam Tadeu, Rodrigo Soares, Baldória, Lucas Rodrigues, Kadu Sousa e Jean Carlos.",
+    "importance": "Mostra o tamanho da reformulação do Verdão para 2027 — elenco enxuto, aposta na base e saídas por dívidas, às vésperas da estreia no Goianão.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Diário Centro Goiano · Goiás apresenta elenco reduzido com 11 jovens da base",
+        "url": "https://diariocentrogoiano.com.br/2026/12/17/goias-apresenta-elenco-reduzido-com-11-jovens-da-base/",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Prensa Mercosur · Goiás oficializa Roger Silva para 2027",
+        "url": "https://prensamercosur.org/2026/12/16/brasil-goias-oficializa-roger-silva-para-2027-com-contrato-de-uma-temporada-e-meta-de-acesso-a-serie-a/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-pre-temporada-transfer-ban-saidas-2026-12-17",
+    "title": "Atlético-GO começa a pré-temporada travado pelo transfer ban da Fifa",
+    "dek": "O Dragão voltou aos trabalhos na terça (15) sem nenhum reforço contratado e com quatro saídas previstas no elenco.",
+    "summary": "O Atlético-GO iniciou na terça-feira (15) a pré-temporada de 2027 sob o comando de Ricardo Catalá, sem nenhum reforço contratado — o clube está sob transfer ban da Fifa, que impede o registro de novos jogadores. Segundo o Diário de Goiás, o goleiro Vladimir e os laterais Yuri Silva, Guilherme Lopes e Ewerthon não terão os contratos renovados. O volante Netinho acionou a CNRD pedindo rescisão indireta, alegando atrasos de salários e direitos de imagem. Quatro jovens da base já foram integrados ao profissional e não disputarão a Copinha.",
+    "importance": "O Dragão é o primeiro dos três grandes de Goiânia a voltar aos trabalhos, mas começa 2027 travado: sem poder registrar reforços e enxugando a folha para caber no orçamento.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Dragão Goiano · Atlético-GO inicia pré-temporada com quatro saídas previstas",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-go-inicia-pre-temporada/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Dragão Goiano · Atlético-GO tem entrave para reforçar o elenco de Catalá",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-go-tem-entrave-catala/",
+        "publishedAt": "2026-12-15"
+      }
+    ]
+  },
+  {
+    "id": "sao-paulo-assina-rafael-guanaes-tecnico-2026-12-17",
+    "title": "São Paulo assina com Rafael Guanaes, ex-Mirassol, por dois anos",
+    "dek": "O técnico de 45 anos foi a primeira opção do presidente eleito Marcelo Portugal Gouvêa e será apresentado em 4 de janeiro.",
+    "summary": "O São Paulo assinou nesta quarta-feira (16) contrato de dois anos com o técnico Rafael Guanaes, de 45 anos, ex-Mirassol, para comandar o time em 2027. Ele foi a primeira opção do presidente eleito Marcelo Portugal Gouvêa e chega para ocupar a vaga de Dorival Júnior. A apresentação está prevista para 4 de janeiro, junto com o novo executivo de futebol, Cícero Souza — a formalização final aguarda a posse da nova gestão, em 1º de janeiro.",
+    "importance": "Fecha a maior incógnita do Tricolor para 2027 e confirma a aposta num técnico de orçamento enxuto e trabalho com a base, no ano em que o clube promete gastar menos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · São Paulo assina com técnico Rafael Guanaes, ex-Mirassol",
+        "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/16/sao-paulo-anuncio-rafael-guanaes-tecnico.ghtm",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "BPA Channel · Resumo da Central: Guanaes no São Paulo",
+        "url": "https://bpachannel.com/2026/12/resumo-da-central-guanaes-no-sao-paulo-atletico-mira-campeao-mundial-e-cebolinha-disputado/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "corinthians-quita-divida-transfer-ban-rebaixamento-2026-12-17",
+    "title": "Corinthians paga R$ 5,8 milhões e afasta risco de rebaixamento",
+    "dek": "O clube quitou a dívida com a comissão de Vítor Pereira e derrubou os transfer bans que ameaçavam seis pontos no Brasileirão.",
+    "summary": "O Corinthians anunciou nesta quarta-feira (16) o pagamento de R$ 5,8 milhões à comissão técnica de Vítor Pereira, derrubando cinco transfer bans na Fifa. Com isso, o clube afasta o risco de perder seis pontos no Brasileirão 2026 — punição que poderia rebaixá-lo, já que terminou em 12º, com 47 pontos. A Fifa ainda precisa retirar formalmente a sanção. O clube também garantiu vaga na Copa Sul-Americana de 2027 — mas segue impedido de registrar novos jogadores por outros dois transfer bans, ligados às compras de José Martínez e Charles.",
+    "importance": "Encerra o fantasma do rebaixamento fora de campo: o Brasileirão já tinha terminado, mas o Corinthians ainda podia cair por punição — agora, pago o débito, o risco está descartado.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Futebol Interior · Corinthians quita dívida de R$ 5,8 milhões",
+        "url": "https://www.futebolinterior.com.br/corinthians-transfer-bans-rebaixamento/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "BPA Channel · Resumo da Central: Corinthians paga dívida e evita rebaixamento",
+        "url": "https://bpachannel.com/2026/12/resumo-da-central-guanaes-no-sao-paulo-atletico-mira-campeao-mundial-e-cebolinha-disputado/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "palmeiras-oferta-danilo-botafogo-2026-12-17",
+    "title": "Palmeiras oferece € 15 milhões mais Rômulo por Danilo, do Botafogo",
+    "dek": "O volante é o plano A do Verdão para o meio-campo em 2027, mas o Botafogo só negocia por valores acima de € 20 milhões.",
+    "summary": "O Palmeiras apresentou ao Botafogo uma proposta de 15 milhões de euros (R$ 92,5 milhões) mais o meia Rômulo para contratar o volante Danilo, plano A do clube para o meio-campo em 2027. O Botafogo, porém, sinaliza que só negocia por valores acima de 20 milhões de euros (R$ 120 milhões). A informação é do mercado da bola desta quarta-feira (16), que também registrou o acerto do Vasco com o atacante colombiano Henry Mosquera, do Red Bull Bragantino, por cerca de € 4,5 milhões e contrato de três anos.",
+    "importance": "É a primeira grande movimentação do mercado entre dois gigantes para 2027 — e mostra o preço alto que o Botafogo coloca no seu volante, travando a negociação por enquanto.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-17T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL · Mercado: oferta do Palmeiras por Danilo, Guanaes no SP",
+        "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/16/mercado-oferta-do-palmeiras-por-danilo-guanaes-no-sp-e-ofensiva-do-inter.ghtm",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "BPA Channel · Resumo da Central: futuro de Danilo indefinido",
+        "url": "https://bpachannel.com/2026/12/resumo-da-central-guanaes-no-sao-paulo-atletico-mira-campeao-mundial-e-cebolinha-disputado/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
 {
     "id": "skydive-video-viral-voz-mac-2026-12-16",
     "title": "Ele mandou por voz e o computador obedeceu: o Skydive da OpenAI na prática",
