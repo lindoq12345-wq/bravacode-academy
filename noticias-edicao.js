@@ -6612,4 +6612,222 @@ export const editorialItems = [
       }
     }
   },
+  {
+    "id": "copinha-2027-cerrado-corinthians",
+    "title": "Cerrado-GO estreia na Copinha contra o Corinthians em 3 de janeiro",
+    "dek": "A tabela da Federação Paulista marca a partida para as 11h, em Sorocaba.",
+    "summary": "A Federação Paulista de Futebol divulgou em 15 de dezembro a tabela da Copinha 2027. O Cerrado-GO abre sua participação diante do Corinthians no domingo, 3 de janeiro, às 11h de Brasília, em Sorocaba.",
+    "importance": "A tabela dá à torcida goiana a data e o local para acompanhar a estreia.",
+    "source": "FPF · Tabela da Copinha",
+    "url": "https://futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33717",
+    "sources": [
+      {
+        "name": "FPF · Tabela da Copinha",
+        "url": "https://futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33717",
+        "publishedAt": "2026-12-15"
+      }
+    ],
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "lang": "pt-BR",
+    "publishedAt": "2026-12-17T10:00:30Z",
+    "breaking": false,
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Cerrado-GO open their Copinha campaign against Corinthians on January 3",
+        "dek": "The São Paulo federation lists an 11 a.m. kickoff in Sorocaba.",
+        "summary": "The São Paulo Football Federation published the 2027 Copinha schedule on December 15. Cerrado-GO open against Corinthians on Sunday, January 3, at 11 a.m. Brasília time in Sorocaba.",
+        "importance": "Fans in Goiás can plan around the confirmed time and venue."
+      },
+      "zh-CN": {
+        "title": "戈亚斯州塞拉多队将于1月3日迎战科林蒂安",
+        "dek": "圣保罗州足协公布的赛程显示，比赛将在索罗卡巴11时开球。",
+        "summary": "圣保罗州足协于12月15日公布2027年圣保罗青年杯赛程。塞拉多队首战对手是科林蒂安，比赛定于1月3日星期日在索罗卡巴举行，巴西利亚时间11时开球。",
+        "importance": "戈亚斯州球迷可按已公布的时间和地点安排观赛。"
+      },
+      "ru": {
+        "title": "«Серрадо» из Гояса начнёт молодёжный Кубок Сан-Паулу матчем с «Коринтиансом» 3 января",
+        "dek": "По календарю федерации матч в Сорокабе начнётся в 11:00.",
+        "summary": "Федерация футбола штата Сан-Паулу опубликовала календарь турнира 2027 года 15 декабря. Матч «Серрадо» с «Коринтиансом» пройдёт в воскресенье, 3 января, в Сорокабе, в 11:00 по времени Бразилиа.",
+        "importance": "Болельщики из Гояса теперь знают время и место первого матча."
+      }
+    }
+  },
+  {
+    "id": "anpd-transparencia-plataformas-despacho-226",
+    "title": "ANPD explica quem deve publicar os primeiros relatórios de transparência",
+    "dek": "A orientação preliminar alcança plataformas que intermedeiam conteúdo de terceiros, inclusive serviços de IA, acima do limite definido.",
+    "summary": "Em 16 de dezembro, a ANPD reuniu orientações sobre os relatórios anuais do Marco Civil da Internet. O despacho alcança provedores de aplicações que intermedeiam conteúdo de terceiros e superam cinco milhões de usuários ativos mensais no Brasil. O primeiro relatório cobre de 20 de julho a 31 de dezembro de 2026.",
+    "importance": "A obrigação do Marco Civil tem critérios diferentes dos relatórios semestrais do ECA Digital.",
+    "source": "ANPD · Orientações para os relatórios",
+    "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-orientacoes-sobre-relatorios-de-transparencia-do-mci-e-atualiza-cronograma-dos-relatorios-do-eca-digital",
+    "sources": [
+      {
+        "name": "ANPD · Orientações para os relatórios",
+        "url": "https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-publica-orientacoes-sobre-relatorios-de-transparencia-do-mci-e-atualiza-cronograma-dos-relatorios-do-eca-digital",
+        "publishedAt": "2026-12-16"
+      }
+    ],
+    "category": "tech",
+    "region": "brasil",
+    "desk": "tecnologia",
+    "lang": "pt-BR",
+    "publishedAt": "2026-12-17T10:00:29Z",
+    "breaking": false,
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Brazil’s ANPD explains who must publish initial transparency reports",
+        "dek": "The interim guidance applies to platforms hosting third-party content, including AI-based services, above the threshold.",
+        "summary": "On December 16, Brazil’s data protection authority explained the annual reports required under the Internet Civil Framework. The decision covers providers that intermediate third-party content and exceed five million monthly active users in Brazil. The first report covers July 20 through December 31, 2026.",
+        "importance": "These requirements differ from the twice-yearly reports under Brazil’s Digital Child and Adolescent Statute."
+      },
+      "zh-CN": {
+        "title": "巴西数据保护机构明确首批透明度报告的适用对象",
+        "dek": "临时指引适用于超过规模门槛、提供第三方内容中介服务的平台，包括基于人工智能的服务。",
+        "summary": "12月16日，巴西国家数据保护局公布了《互联网民权框架》年度报告指引。该决定适用于在巴西月活跃用户超过500万、提供第三方内容中介服务的应用提供商。首份报告涵盖2026年7月20日至12月31日。",
+        "importance": "该报告与巴西《数字儿童与青少年法》要求的半年报告采用不同标准。"
+      },
+      "ru": {
+        "title": "В Бразилии уточнили, кто должен опубликовать первые отчёты о прозрачности",
+        "dek": "Предварительные разъяснения касаются платформ, работающих с контентом третьих лиц, в том числе с помощью ИИ, если они превышают установленный порог.",
+        "summary": "16 декабря управление по защите данных Бразилии разъяснило требования к ежегодным отчётам по закону об интернете. Они касаются сервисов, которые выступают посредниками для контента третьих лиц и имеют более пяти миллионов активных пользователей в месяц в Бразилии. Первый отчёт охватывает период с 20 июля по 31 декабря 2026 года.",
+        "importance": "Критерии отличаются от требований к полугодовым отчётам по закону о защите детей в цифровой среде."
+      }
+    }
+  },
+  {
+    "id": "plano-nacional-cultura-sancao-2026",
+    "title": "Brasil sanciona Plano Nacional de Cultura para a próxima década",
+    "dek": "A lei orienta políticas de acesso à cultura e valorização da diversidade.",
+    "summary": "O governo federal anunciou em 16 de dezembro a sanção do novo Plano Nacional de Cultura. O texto, aprovado pelo Congresso, orienta as políticas culturais para os próximos dez anos e fortalece a cooperação no Sistema Nacional de Cultura.",
+    "importance": "O plano dá diretrizes de longo prazo para União, estados e municípios. A sanção não abre inscrições ou editais por si só.",
+    "source": "Ministério da Cultura · Sanção do plano",
+    "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/governo-federal-sanciona-novo-plano-nacional-de-cultura-e-fortalece-sistema-nacional-de-cultura/",
+    "sources": [
+      {
+        "name": "Ministério da Cultura · Sanção do plano",
+        "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/governo-federal-sanciona-novo-plano-nacional-de-cultura-e-fortalece-sistema-nacional-de-cultura/",
+        "publishedAt": "2026-12-16"
+      }
+    ],
+    "category": "tech",
+    "region": "brasil",
+    "desk": "entretenimento",
+    "lang": "pt-BR",
+    "publishedAt": "2026-12-17T10:00:28Z",
+    "breaking": false,
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Brazil signs its National Culture Plan for the next decade into law",
+        "dek": "The law guides policies on access to culture and cultural diversity.",
+        "summary": "Brazil’s government announced on December 16 that it had signed the new National Culture Plan into law. Congress passed the text, which sets policy directions for the next ten years and strengthens cooperation within the National Culture System.",
+        "importance": "It gives federal, state and municipal authorities long-term guidance. The law itself does not open applications or funding calls."
+      },
+      "zh-CN": {
+        "title": "巴西签署未来十年国家文化规划",
+        "dek": "法律为扩大文化参与和促进文化多样性提供政策指引。",
+        "summary": "巴西联邦政府12月16日宣布签署新的国家文化规划。该文本已获国会通过，将为未来十年的文化政策提供指引，并加强国家文化体系内的协调。",
+        "importance": "规划为联邦、州和市政府提供长期指引，法律获签本身不意味着启动申请或资助征集。"
+      },
+      "ru": {
+        "title": "Бразилия утвердила национальный план развития культуры на десять лет",
+        "dek": "Закон задаёт ориентиры для расширения доступа к культуре и поддержки её разнообразия.",
+        "summary": "16 декабря правительство Бразилии сообщило об утверждении нового национального плана развития культуры. Одобренный Конгрессом документ определяет направления культурной политики на десять лет и укрепляет сотрудничество в рамках национальной системы культуры.",
+        "importance": "План даёт долгосрочные ориентиры федеральным, региональным и местным органам. Само утверждение закона не открывает приём заявок."
+      }
+    }
+  },
+  {
+    "id": "enamed-proficiencia-2026-inep",
+    "title": "Enamed: 73% dos concluintes atingiram o nível de proficiência",
+    "dek": "O Inep informou que a proporção era de 66,9% na edição anterior.",
+    "summary": "O Inep divulgou em 16 de dezembro o balanço do Exame Nacional de Avaliação da Formação Médica. Entre os concluintes, 73% atingiram o nível de proficiência na edição de 2026, contra 66,9% na edição anterior.",
+    "importance": "O indicador compara o desempenho dos concluintes nas duas edições, não o resultado individual de cada curso.",
+    "source": "Inep · Balanço do Enamed",
+    "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil/",
+    "sources": [
+      {
+        "name": "Inep · Balanço do Enamed",
+        "url": "https://www.gov.br/inep/pt-br/centrais-de-conteudo/noticias/enamed/enamed-2026-aponta-melhoria-na-qualidade-da-formacao-medica-no-brasil/",
+        "publishedAt": "2026-12-16"
+      }
+    ],
+    "category": "tech",
+    "region": "brasil",
+    "lang": "pt-BR",
+    "publishedAt": "2026-12-17T10:00:27Z",
+    "breaking": false,
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "Enamed: 73% of graduating medical students met the proficiency benchmark",
+        "dek": "Brazil’s Inep said the share was 66.9% in the previous edition.",
+        "summary": "Inep released its national medical education assessment overview on December 16. Among graduating students, 73% met the proficiency benchmark in 2026, compared with 66.9% in the previous edition.",
+        "importance": "The figure compares graduating students across the two editions; it is not a result for any individual course."
+      },
+      "zh-CN": {
+        "title": "巴西医学教育评估：73%的毕业年级学生达到标准",
+        "dek": "巴西教育研究机构Inep表示，上一届的比例为66.9%。",
+        "summary": "Inep于12月16日公布全国医学教育评估概要。2026年参加评估的毕业年级学生中，73%达到能力标准，上一届为66.9%。",
+        "importance": "该指标用于比较两届毕业年级学生的整体表现，并不代表某个医学专业的单独结果。"
+      },
+      "ru": {
+        "title": "На экзамене Enamed порог подготовки преодолели 73% выпускников",
+        "dek": "По данным бразильского института Inep, годом ранее доля составляла 66,9%.",
+        "summary": "16 декабря Inep опубликовал сводку национальной оценки медицинского образования. В 2026 году порог подготовки преодолели 73% выпускников, в предыдущем цикле — 66,9%.",
+        "importance": "Показатель позволяет сравнить результаты выпускников двух циклов, но не отражает итоги отдельной образовательной программы."
+      }
+    }
+  },
+  {
+    "id": "eua-colombia-marco-comercial-dez-2026",
+    "title": "Estados Unidos e Colômbia anunciam avanço nas negociações comerciais",
+    "dek": "Comunicado conjunto descreve compromissos, sem dizer que novas tarifas já entraram em vigor.",
+    "summary": "Em 16 de dezembro, os dois governos anunciaram que concluíram a maior parte das negociações de um novo acordo comercial. O texto prevê mudanças em barreiras agrícolas na Colômbia e tratamento tarifário específico para algumas exportações colombianas aos EUA.",
+    "importance": "É um passo na negociação bilateral. O comunicado não substitui o texto final nem prova vigência das mudanças.",
+    "source": "Casa Branca · Comunicado conjunto",
+    "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-framework-for-united-states-colombia-agreement-on-reciprocal-trade/",
+    "sources": [
+      {
+        "name": "Casa Branca · Comunicado conjunto",
+        "url": "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-framework-for-united-states-colombia-agreement-on-reciprocal-trade/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Presidência da Colômbia · Anúncio",
+        "url": "https://www.presidencia.gov.co/prensa/Paginas/Gobierno-nacional-sella-acuerdo-con-Estados-Unidos-que-exime-de-arancel-261216.aspx",
+        "publishedAt": "2026-12-16"
+      }
+    ],
+    "category": "economia",
+    "region": "mundo",
+    "lang": "pt-BR",
+    "publishedAt": "2026-12-17T10:00:26Z",
+    "breaking": false,
+    "featured": false,
+    "translations": {
+      "en": {
+        "title": "United States and Colombia announce progress in trade talks",
+        "dek": "A joint statement sets out commitments without saying new tariffs are in force.",
+        "summary": "On December 16, the two governments said they had completed most negotiations on a new trade agreement. The framework envisages changes to Colombia’s agricultural barriers and specific tariff treatment for some Colombian exports to the United States.",
+        "importance": "The statement marks a step in negotiations. It is not the final text or evidence that the changes have taken effect."
+      },
+      "zh-CN": {
+        "title": "美国与哥伦比亚宣布贸易谈判取得进展",
+        "dek": "联合声明列出承诺，但未宣布新关税措施已经生效。",
+        "summary": "12月16日，两国政府称已基本结束新贸易协定的谈判。框架涉及调整哥伦比亚的农业贸易壁垒，并对部分输美哥伦比亚商品实行特定关税待遇。",
+        "importance": "声明标志着谈判取得进展，但并非最终协定文本，也不能证明有关措施已生效。"
+      },
+      "ru": {
+        "title": "США и Колумбия сообщили о прогрессе в торговых переговорах",
+        "dek": "Совместное заявление описывает обязательства, но не говорит о вступлении новых тарифов в силу.",
+        "summary": "16 декабря власти двух стран сообщили, что завершили основную часть переговоров о новом торговом соглашении. Рамочный документ предусматривает изменения аграрных барьеров в Колумбии и особый тарифный режим для отдельных колумбийских поставок в США.",
+        "importance": "Это этап переговоров, а не окончательный текст соглашения или подтверждение вступления мер в силу."
+      }
+    }
+  },
 ];
