@@ -93,6 +93,17 @@
           "status": "programado",
           "type": "video",
           "videoId": "7kQMUHoowFM"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-18",
+          "detail": "Mixto-PB × Sport-PE · Copa Maria Bonita · 15:00 (Brasília)",
+          "id": "goat-mixto-sport-2026-12-18",
+          "kind": "Mixto-PB × Sport-PE · Copa Maria Bonita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "0NECPaJGvTk"
         }
       ],
       "title": null
