@@ -1,5 +1,51 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+  "id": "snowden-heroi-ou-traidor-filme-2016-2026-12-18",
+  "title": "Snowden — Herói ou Traidor: o filme que conta como a NSA vigiava o mundo",
+  "dek": "Filme de Oliver Stone (2016) com Joseph Gordon-Levitt no papel de Edward Snowden.",
+  "summary": "O filme Snowden — Herói ou Traidor (2016), dirigido por Oliver Stone e estrelado por Joseph Gordon-Levitt, conta a história de Edward Snowden, ex-funcionário terceirizado da CIA e da NSA que, em 2013, revelou a jornalistas documentos que comprovavam o programa de vigilância global do governo dos Estados Unidos. Baseado nos livros The Snowden Files, de Luke Harding, e Time of the Octopus, de Anatoly Kucherena, o longa acompanha Snowden do alistamento em 2004 até a entrevista em Hong Kong em 2013, quando os documentos chegaram ao Guardian e ao Washington Post. Estreou nos Estados Unidos em 16 de setembro de 2016.",
+  "importance": "É o filme que levou para o cinema o maior vazamento de vigilância da história — e o ponto de partida para entender por que a privacidade na internet virou debate no mundo todo, inclusive no Brasil.",
+  "category": "tech",
+  "desk": "entretenimento",
+  "region": "mundo",
+  "country": "eua",
+  "publishedAt": "2026-12-18T11:40:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Wikipédia · Snowden (film)",
+      "url": "https://en.wikipedia.org/wiki/Snowden_(film)",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "name": "AdoroCinema · Snowden - Herói ou Traidor",
+      "url": "https://www.adorocinema.com/filmes/filme-229359/",
+      "publishedAt": "2026-12-18"
+    }
+  ]
+},
+{
+  "id": "the-big-bang-theory-serie-12-temporadas-2026-12-18",
+  "title": "The Big Bang Theory: a série dos cientistas geeks que durou 12 temporadas",
+  "dek": "Criada por Chuck Lorre e Bill Prady, a comédia da CBS foi ao ar de 2007 a 2019, com 279 episódios.",
+  "summary": "The Big Bang Theory, criada por Chuck Lorre e Bill Prady e exibida pela CBS de 24 de setembro de 2007 a 16 de maio de 2019, é uma comédia sobre quatro cientistas geeks do Instituto de Tecnologia da Califórnia (Caltech), em Pasadena: o físico teórico Sheldon Cooper, o físico experimental Leonard Hofstadter, o engenheiro aeroespacial Howard Wolowitz e o astrofísico Raj Koothrappali — e a vizinha Penny, garçonete e aspirante a atriz. Ao longo de 12 temporadas e 279 episódios, a série virou a comédia de tecnologia mais vista da TV americana, com piadas de física de verdade e participações de cientistas reais.",
+  "importance": "É a série que colocou a cultura geek e a ciência no horário nobre: Sheldon e companhia fizeram física, quadrinhos e videogame virarem assunto de sala de estar no mundo todo — e seguem como porta de entrada para muita gente que hoje trabalha com tecnologia.",
+  "category": "tech",
+  "desk": "entretenimento",
+  "region": "mundo",
+  "country": "eua",
+  "worldRegion": "oeste",
+  "publishedAt": "2026-12-18T11:40:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Wikipédia · The Big Bang Theory",
+      "url": "https://pt.wikipedia.org/wiki/The_Big_Bang_Theory",
+      "publishedAt": "2026-12-18"
+    }
+  ]
+},
   {
     "id": "marco-legal-ia-votacao-adiada-21-dezembro-2026-12-18",
     "title": "Marco Legal da IA: votação adiada para segunda-feira (21)",
