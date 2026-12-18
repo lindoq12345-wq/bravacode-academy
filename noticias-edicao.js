@@ -1,6 +1,165 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "b3-leilao-corredor-ferroviario-minas-rio-2026-12-18",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "title": "Corredor ferroviário Minas–Rio tem vencedor em leilão da B3",
+    "dek": "Consórcio Minas Angra venceu a disputa pelo lote com 625,8 km de malha.",
+    "summary": "Em 17 de dezembro, o Consórcio Logístico Integrado Minas Angra venceu, na B3, a disputa pelo lote 1 do corredor ferroviário Minas–Rio. A autorização prevista é de 99 anos e abrange trechos entre Minas Gerais e Rio de Janeiro, incluindo o ramal entre Varginha e Lavras.",
+    "importance": "O projeto prevê recuperar e reativar trechos para o transporte de cargas. O resultado do leilão não significa que as obras estejam concluídas ou que o serviço já tenha começado.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "B3",
+        "url": "https://www.b3.com.br/pt_br/noticias/consorcio-logistico-integrado-minas-angra-vence-leilao-na-b3-para-exploracao-do-corredor-ferroviario-minas-rio.htm",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "B3 auction names winner for Minas–Rio rail corridor",
+        "dek": "The Minas Angra consortium won the lot covering 625.8 km of track.",
+        "summary": "On December 17, the Minas Angra Integrated Logistics Consortium won B3’s auction for lot 1 of the Minas–Rio rail corridor. The planned 99-year authorization covers sections between Minas Gerais and Rio de Janeiro, including the Varginha–Lavras branch.",
+        "importance": "The project plans to restore and reopen sections for freight. The auction result does not mean work is complete or that service has begun."
+      },
+      "zh-CN": {
+        "title": "巴西B3拍卖确定米纳斯—里约铁路走廊中标方",
+        "dek": "米纳斯安格拉联合体中标，标段涵盖625.8公里铁路。",
+        "summary": "12月17日，米纳斯安格拉综合物流联合体在巴西B3交易所举行的拍卖中赢得米纳斯—里约铁路走廊第1标段。拟授予的经营许可为99年，涵盖米纳斯吉拉斯州与里约热内卢州之间的部分铁路，包括瓦尔任阿至拉夫拉斯支线。",
+        "importance": "项目计划修复并重新启用部分路段，用于货运。拍卖结果不意味着工程已经完成，也不意味着服务已开通。"
+      },
+      "ru": {
+        "title": "На аукционе B3 определён победитель по железнодорожному коридору Минас — Рио",
+        "dek": "Консорциум «Минас-Ангра» выиграл лот, охватывающий 625,8 км путей.",
+        "summary": "17 декабря объединённый логистический консорциум «Минас-Ангра» выиграл на бирже B3 аукцион по первому лоту железнодорожного коридора Минас — Рио. Планируемое разрешение на 99 лет охватывает участки между штатами Минас-Жерайс и Рио-де-Жанейро, включая ветку Варжинья — Лаврас.",
+        "importance": "Проект предусматривает восстановление и повторный запуск участков для грузовых перевозок. Результат аукциона не означает, что работы завершены или движение уже началось."
+      }
+    }
+  },
+  {
+    "id": "sorteio-pre-libertadores-santos-athletico-2027-2026-12-18",
+    "category": "esportes",
+    "region": "brasil",
+    "title": "Santos pega o Everton do Chile na pré-Libertadores; Athletico aguarda rival",
+    "dek": "Sorteio da Conmebol definiu o caminho inicial dos brasileiros para chegar à fase de grupos de 2027.",
+    "summary": "O sorteio de 17 de dezembro colocou o Santos diante do Everton do Chile na segunda fase preliminar. O Athletico-PR enfrentará o vencedor de Real Potosí, da Bolívia, contra Melgar, do Peru.",
+    "importance": "Os dois brasileiros ainda precisam superar as fases preliminares para entrar nos grupos. O sorteio definiu os caminhos, não os resultados.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CONMEBOL · sorteio oficial",
+        "url": "https://www.youtube.com/watch?v=vONE0cBYxpQ",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Agência Brasil",
+        "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/santos-e-athletico-pr-conhecem-adversarios-na-pre-libertadores",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Santos draw Chile’s Everton in Libertadores qualifying; Athletico await opponent",
+        "dek": "CONMEBOL’s draw set the Brazilian clubs’ initial paths to the 2027 group stage.",
+        "summary": "The December 17 draw paired Santos with Chile’s Everton in the second qualifying round. Athletico-PR will face the winner of the tie between Bolivia’s Real Potosí and Peru’s Melgar.",
+        "importance": "Both Brazilian clubs must still progress through qualifying to reach the groups. The draw set the paths, not the results."
+      },
+      "zh-CN": {
+        "title": "桑托斯在解放者杯资格赛抽中智利埃弗顿，巴拉纳竞技仍待对手",
+        "dek": "南美足联抽签确定了两支巴西球队晋级2027年小组赛的初步路径。",
+        "summary": "12月17日的抽签结果显示，桑托斯将在第二轮资格赛对阵智利埃弗顿。巴拉纳竞技将迎战玻利维亚皇家波托西与秘鲁梅尔加之间的胜者。",
+        "importance": "两支巴西球队都还要通过资格赛才能晋级小组赛。抽签确定的是对阵路径，而不是比赛结果。"
+      },
+      "ru": {
+        "title": "«Сантос» сыграет с чилийским «Эвертоном» в квалификации Кубка Либертадорес",
+        "dek": "Жеребьёвка КОНМЕБОЛ определила путь бразильских клубов к групповому этапу турнира 2027 года.",
+        "summary": "По итогам жеребьёвки 17 декабря «Сантос» встретится с чилийским «Эвертоном» во втором отборочном раунде. «Атлетико Паранаэнсе» сыграет с победителем пары «Реал Потоси» (Боливия) — «Мельгар» (Перу).",
+        "importance": "Обеим бразильским командам ещё предстоит пройти квалификацию. Жеребьёвка определила соперников, а не результаты матчей."
+      }
+    }
+  },
+  {
+    "id": "congresso-comissao-mista-dados-ia-2026-12-18",
+    "category": "politica",
+    "region": "brasil",
+    "title": "Congresso aprova comissão permanente para acompanhar dados, IA e cibersegurança",
+    "dek": "Colegiado reunirá deputados e senadores; medida é separada do projeto que regulamenta IA.",
+    "summary": "Em 17 de dezembro, o Congresso aprovou a criação de uma comissão mista permanente para tratar de proteção de dados, inteligência artificial e segurança cibernética. A proposta de resolução foi apresentada pelo senador Eduardo Gomes e outros parlamentares.",
+    "importance": "A comissão cria um espaço permanente para as duas Casas tratarem desses temas. Sua criação não equivale à aprovação do marco legal da IA.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Senado Notícias",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-tera-comissao-sobre-seguranca-cibernetica-e-inteligencia-artificial",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil’s Congress approves permanent committee on data, AI and cybersecurity",
+        "dek": "The body will bring together deputies and senators and is separate from the AI regulation bill.",
+        "summary": "On December 17, Brazil’s Congress approved a permanent joint committee on data protection, artificial intelligence and cybersecurity. Senator Eduardo Gomes and other lawmakers introduced the resolution.",
+        "importance": "The committee gives both chambers a permanent forum on these issues. Its creation does not amount to passing the AI regulation bill."
+      },
+      "zh-CN": {
+        "title": "巴西国会批准设立数据、人工智能与网络安全常设委员会",
+        "dek": "该委员会由众议员和参议员组成，与人工智能监管法案是两件事。",
+        "summary": "12月17日，巴西国会批准设立一个负责数据保护、人工智能和网络安全的两院常设委员会。该决议由参议员爱德华多·戈麦斯和其他议员提出。",
+        "importance": "该委员会为国会两院讨论相关问题提供了一个常设平台。设立委员会不等于通过人工智能监管法案。"
+      },
+      "ru": {
+        "title": "Конгресс Бразилии одобрил постоянную комиссию по данным, ИИ и кибербезопасности",
+        "dek": "В неё войдут депутаты и сенаторы; решение не связано с принятием законопроекта об ИИ.",
+        "summary": "17 декабря Конгресс Бразилии одобрил создание постоянной совместной комиссии по защите данных, искусственному интеллекту и кибербезопасности. Проект резолюции внесли сенатор Эдуарду Гомис и другие парламентарии.",
+        "importance": "Комиссия станет постоянной площадкой для обеих палат по этим вопросам. Её создание не означает принятия законопроекта о регулировании ИИ."
+      }
+    }
+  },
+  {
+    "id": "ue-adota-22-pacote-sancoes-russia-2026-12-18",
+    "category": "politica",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "title": "União Europeia adota novo pacote de sanções contra a Rússia",
+    "dek": "Conselho prorrogou medidas econômicas até o fim de 2029.",
+    "summary": "Em 17 de dezembro, o Conselho da União Europeia adotou o 22º pacote de sanções contra a Rússia. O anúncio prevê restrições adicionais ao setor financeiro, inclusive a bancos e operadores de criptoativos, e prorroga por 36 meses as sanções econômicas existentes.",
+    "importance": "A adoção formal é o fato novo: ela sucede as discussões e o acordo político da semana sobre as medidas.",
+    "sources": [
+      {
+        "name": "Conselho da União Europeia",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "European Union adopts new sanctions package against Russia",
+        "dek": "The Council extended economic measures through the end of 2029.",
+        "summary": "On December 17, the Council of the European Union adopted its 22nd sanctions package against Russia. It includes additional financial restrictions, including on banks and crypto operators, and extends existing economic sanctions by 36 months.",
+        "importance": "Formal adoption is the new development, following the week’s discussions and political agreement."
+      },
+      "zh-CN": {
+        "title": "欧盟通过对俄罗斯的新一轮制裁方案",
+        "dek": "欧盟理事会将经济制裁延长至2029年底。",
+        "summary": "12月17日，欧盟理事会通过第22轮对俄制裁。方案对金融领域采取更多限制，涉及银行和加密资产运营机构，并将现行经济制裁延长36个月。",
+        "importance": "正式通过是此次的新进展。在此之前，相关措施经历了讨论并达成政治协议。"
+      },
+      "ru": {
+        "title": "Евросоюз принял новый пакет санкций против России",
+        "dek": "Совет ЕС продлил экономические меры до конца 2029 года.",
+        "summary": "17 декабря Совет Евросоюза принял 22-й пакет санкций против России. Он вводит дополнительные ограничения в финансовом секторе, в том числе для банков и операторов криптоактивов, и продлевает действующие экономические санкции на 36 месяцев.",
+        "importance": "Новое событие — официальное принятие пакета после обсуждений и политического согласования на этой неделе."
+      }
+    }
+  },
+  {
     "id": "canada-nova-zelandia-falhas-digitais-2026-12-17",
     "title": "E se a internet ou o cartão pararem? Canadá e Nova Zelândia orientam população a se preparar",
     "dek": "Guias oficiais explicam como se organizar se pagamentos, internet ou telefonia ficarem indisponíveis.",
