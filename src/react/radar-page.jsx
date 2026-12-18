@@ -233,7 +233,7 @@ function InviteCard({ code }) {
 // ---------------------------------------------------------------------------
 // Feed do Radar.
 // ---------------------------------------------------------------------------
-const CATEGORY_ORDER = ["politica", "economia", "filosofia", "esportes", "tech", "ia"];
+const CATEGORY_ORDER = ["politica", "economia", "filosofia", "esportes", "entretenimento", "tech", "ia"];
 
 export function RadarPage({ initialItems = [] }) {
   const locale = useRadarLocale();
