@@ -1,6 +1,614 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
   {
+    "id": "marco-legal-ia-votacao-adiada-21-dezembro-2026-12-18",
+    "title": "Marco Legal da IA: votação adiada para segunda-feira (21)",
+    "dek": "Congresso deixou a votação do PL 2.338/2023 para 21/12, última chance antes do recesso; parlamentares pedem mais tempo para analisar o texto.",
+    "summary": "A votação do Marco Legal da Inteligência Artificial (PL 2.338/2023) foi adiada para segunda-feira (21), na Câmara e no Senado, depois que a sessão conjunta do Congresso se estendeu na análise de vetos e do Orçamento. O presidente do Congresso, Davi Alcolumbre, sugeriu primeiro a sexta-feira (18), mas a maioria dos parlamentares tem diplomação nos estados nesse dia — e o acordo foi deixar a IA para segunda, última chance antes do recesso, que começa em 23/12. A urgência do projeto foi aprovada na quarta-feira (16) por 298 votos a 154, com duas abstenções. Empresas de tecnologia e startups criticam a pressa, e entidades pedem ao menos 15 dias para analisar o parecer de 192 páginas.",
+    "importance": "É a lei que vai regular a IA no Brasil — regras de risco, direitos autorais e multas afetam empresas, criadores e qualquer pessoa que use IA. Se não houver acordo até segunda, a votação fica para 2027.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "TecStudio · Câmara adia votação do Marco Legal da IA para segunda-feira",
+        "url": "https://www.tecstudio.com.br/brasil/camara-aprova-urgencia-para-projeto-do-marco-legal-da-ia/",
+        "publishedAt": "2026-12-18"
+      },
+      {
+        "name": "UOL Economia · Setor de tecnologia critica projeto de IA e pressa da Câmara em votar",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/18/setor-de-tecnologia-critica-projeto-de-ia-e-pressa-da-camara-em-votar.htm",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "google-anuncios-resumos-ia-modo-ia-brasil-2026-12-18",
+    "title": "Google passa a exibir anúncios nos Resumos de IA e no Modo IA no Brasil",
+    "dek": "Publicidade chega às respostas geradas por IA na Busca, com etiqueta 'Patrocinado'; anúncio foi feito em 16/12 e o Brasil entrou junto com o México.",
+    "summary": "O Google começou a exibir anúncios dentro dos Resumos de IA (AI Overviews) e do Modo IA da Busca no Brasil. A novidade foi anunciada em 16 de dezembro por Dan Taylor, vice-presidente global de publicidade da empresa, e o Brasil foi citado junto com o México. Os anúncios aparecem identificados como 'Patrocinado', em formato de texto ou como produtos do Google Shopping, com imagem, preço e link para a loja — e podem aparecer até no meio da resposta gerada pela IA. O Google diz não ter planos de levar publicidade ao aplicativo do Gemini, mas amplia a monetização das respostas de IA dentro da Busca. A mudança chega quatro meses depois de a OpenAI começar a exibir publicidade no ChatGPT para usuários brasileiros.",
+    "importance": "Muda o que você vê ao pesquisar com IA: a resposta gerada agora pode vir acompanhada de anúncio. Para quem vende online, as campanhas atuais entram no leilão sem precisar criar campanha nova.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Tecnoblog · Google começa a exibir anúncios nos resumos de IA no Brasil",
+        "url": "https://tecnoblog.net/noticias/google-comeca-a-exibir-anuncios-nos-resumos-de-ia-no-brasil/",
+        "publishedAt": "2026-12-16"
+      },
+      {
+        "name": "Mundo Conectado · Google começa a inserir anúncios dentro dos próprios resumos de IA no Brasil",
+        "url": "https://www.mundoconectado.com.br/google/google-comeca-a-inserir-anuncios-dentro-dos-proprios-resumos-de-ia-no-brasil/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "congresso-aprova-orcamento-2027-75-trilhoes-2026-12-18",
+    "title": "Congresso aprova Orçamento de 2027 com R$ 7,5 trilhões e recorde de emendas",
+    "dek": "Texto prevê R$ 68,7 bilhões em emendas parlamentares, o maior valor já registrado; segue para sanção presidencial.",
+    "summary": "O Congresso aprovou em sessão conjunta na quinta-feira (17) a Lei Orçamentária de 2027, com despesas de R$ 7,5 trilhões — dos quais R$ 2,2 trilhões são refinanciamento da dívida pública. O texto reserva R$ 68,7 bilhões para emendas parlamentares, o maior valor já registrado: são R$ 57,4 bilhões em emendas individuais, de bancada e de comissão — 28% acima dos R$ 44,8 bilhões propostos pelo governo — mais R$ 11,3 bilhões em verbas adicionais indicadas por parlamentares. O texto não aplica o corte de 10% nas emendas previsto no pacote fiscal: o bloqueio fica para a execução, em março. O salário mínimo considerado nas contas é de R$ 1.743. O projeto segue para sanção presidencial.",
+    "importance": "É o dinheiro público do ano que vem: o recorde de emendas reduz o espaço do governo para investir, e o Orçamento define quanto vai para saúde, educação e programas sociais em 2027.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Economia · Congresso ignora ajuste e aprova Orçamento com valor recorde para emendas",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/17/congresso-aprova-orcamento-2027.ghtm",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "bc-corta-previsao-pib-2027-07-2026-12-18",
+    "title": "Banco Central corta pela metade a previsão de crescimento de 2027, para 0,7%",
+    "dek": "Relatório de Política Monetária vê inflação de 6,05% em fevereiro de 2027 e Selic em 13,75%; o BC diz que a inflação só volta ao centro da meta em 2029.",
+    "summary": "O Banco Central reduziu de 1,4% para 0,7% a projeção de crescimento do PIB em 2027 — metade da estimativa anterior —, segundo o Relatório de Política Monetária divulgado em 17 de dezembro. A previsão para 2026 também caiu, de 1,8% para 1,7%. O BC estima que a inflação em 12 meses chegue a 6,05% em fevereiro de 2027 e feche o ano em 5,1%, acima do teto da meta de 4,5%. A Selic segue em 13,75% ao ano, e o relatório não indica quando os cortes de juros voltam: a inflação só deve retornar ao centro da meta, de 3%, em meados de 2029. O BC atribui a revisão à política monetária restritiva, à menor ociosidade da produção e ao cenário externo adverso.",
+    "importance": "Crescimento menor e inflação alta afetam emprego, crédito e o preço de tudo no ano que vem — e o juro alto por mais tempo pesa no parcelamento e no financiamento.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Economia · Relatório de Política Monetária do 4º trimestre de 2025",
+        "url": "https://economia.uol.com.br/noticias/redacao/2026/12/17/relatorio-de-politica-monetaria-4t25.ghtm",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "banco-japao-eleva-juros-15-31-anos-2026-12-18",
+    "title": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
+    "dek": "Alta de 0,25 ponto foi decidida por 7 votos a 2 nesta sexta (18) e vale a partir de 21/12; é o terceiro aumento do ano.",
+    "summary": "O Banco do Japão elevou a taxa básica de juros de 1,25% para 1,5% ao ano, o maior nível em 31 anos — desde 1995. A decisão, anunciada nesta sexta-feira (18), foi tomada por 7 votos a 2 no conselho de política monetária e vale a partir de 21 de dezembro. É o terceiro aumento de juros do banco em 2026, depois das altas de junho e setembro. O objetivo é conter o risco de a inflação ultrapassar a meta de 2%: a inflação ao consumidor do Japão chegou a 2,6% em novembro. Economistas esperam novas altas em 2027, com a taxa podendo chegar a 2% até o fim do ano.",
+    "importance": "Juros no Japão influenciam o fluxo de dinheiro no mundo todo — inclusive o dólar e a Bolsa no Brasil — e a alta mostra que até o país dos juros baixos está apertando a política monetária.",
+    "category": "economia",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "The Hindu BusinessLine · Bank of Japan raises interest rates to 31-year high of 1.5%",
+        "url": "https://www.thehindubusinessline.com/money-and-banking/bank-of-japan-raises-interest-rates-to-31-year-high-of-15/article71829707.ece",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "fux-restabelece-diplomacao-deltan-dallagnol-2026-12-18",
+    "title": "Fux restabelece diplomação de Deltan Dallagnol após 'guerra' de liminares",
+    "dek": "Ministro do STF suspendeu decisão do TSE que anulava a diplomação do senador eleito pelo Paraná; o julgamento sobre o registro segue no TSE.",
+    "summary": "O ministro Luiz Fux, do STF, restabeleceu a diplomação do senador eleito Deltan Dallagnol (Novo-PR) depois de uma disputa de liminares entre o Supremo e o TSE. Na quarta-feira (16), o ministro Flávio Dino havia suspendido a diplomação; Fux derrubou a decisão e liberou a cerimônia. Na quinta (17), o ministro do TSE Floriano de Azevedo Marques suspendeu novamente os efeitos da diplomação — e Fux voltou a restabelecê-la, afirmando que uma decisão individual no meio de um julgamento suspenso por pedido de vista não pode anular uma cautelar vigente. Deltan foi diplomado em 17/12 pelo TRE-PR, em Curitiba, com 2.904.594 votos (25,14% dos válidos). A elegibilidade dele segue em julgamento no TSE, que ainda não concluiu a análise do registro da candidatura.",
+    "importance": "Mostra o embate entre STF e TSE sobre quem decide a diplomação de um senador eleito — e deixa o mandato de Deltan pendurado no julgamento que ainda não terminou.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Política · Fux restabelece diplomação de Deltan após decisão do TSE",
+        "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/17/fux-restabelece-diplomacao-de-deltan.ghtm",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "goias-fase-alerta-dengue-246-municipios-2026-12-18",
+    "title": "Goiás entra em fase de alerta para a dengue e mobiliza os 246 municípios",
+    "dek": "Estado registra quatro semanas seguidas de casos acima do esperado; SES orienta manter as unidades de saúde abertas no recesso.",
+    "summary": "A Secretaria de Estado da Saúde de Goiás (SES) reforçou a mobilização dos 246 municípios goianos depois que o estado entrou em fase de alerta para a dengue, com quatro semanas seguidas de casos acima do esperado para o período. Em 2026, Goiás soma 200.935 notificações e 124.810 casos confirmados — 27% a mais que no mesmo período de 2025. O sorotipo 3 já representa mais de 59% das amostras positivas analisadas. Ainda não há situação de emergência, mas a SES orienta os municípios a manter as unidades de saúde abertas no recesso de fim de ano e a priorizar a hidratação desde os primeiros sintomas. A vacina contra a dengue é gratuita no SUS para crianças e adolescentes de 10 a 14 anos.",
+    "importance": "Alerta direto para quem mora em Goiás: eliminar água parada e procurar o posto em caso de sintomas evita o agravamento — e o período de chuvas e festas aumenta o risco.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás · Saúde reforça combate à dengue após estado entrar em fase de alerta",
+        "url": "https://agencia.go.gov.br/saude-reforca-combate-a-dengue-apos-estado-entrar-em-fase-de-alerta/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "nota-fiscal-goiana-sorteia-17-milhao-2026-12-18",
+    "title": "Nota Fiscal Goiana sorteia R$ 1,7 milhão, com prêmio principal de R$ 400 mil",
+    "dek": "Sorteio especial de fim de ano distribuiu R$ 700 mil a 158 consumidores e R$ 1 milhão a clubes de futebol goianos.",
+    "summary": "A Secretaria da Economia realizou na quinta-feira (17), em Goiânia, o sorteio especial de fim de ano da Nota Fiscal Goiana, com R$ 1,7 milhão em prêmios. Foram R$ 700 mil para 158 consumidores cadastrados — incluindo um prêmio principal de R$ 400 mil — e R$ 1 milhão para clubes de futebol goianos, pelo programa Time Goiano do Coração. Foram dois sorteios simultâneos, de nº 122 e 123: no segundo, 157 participantes receberam prêmios em valores dobrados em relação aos sorteios mensais — três de R$ 20 mil, quatro de R$ 10 mil, 50 de R$ 2 mil e 100 de R$ 1 mil. Os bilhetes podem ser consultados no portal da Nota Fiscal Goiana, e os contemplados devem preencher o formulário no site do programa com os dados bancários.",
+    "importance": "Quem colocou o CPF na nota pode ter ganhado — vale conferir no portal do programa e preencher o formulário para receber.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás · Nota Fiscal Goiana sorteia R$ 1,7 milhão em prêmios nesta quinta-feira",
+        "url": "https://agencia.go.gov.br/nota-fiscal-goiana-sorteia-r-17-milhao-em-premios-nesta-quinta-feira/",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "daniel-vilela-diplomado-governador-goias-2026-12-18",
+    "title": "Daniel Vilela é diplomado governador de Goiás nesta sexta (18)",
+    "dek": "Solenidade do TRE-GO, às 10h na Alego, diploma também o vice Luiz do Carmo, dois senadores e 58 deputados; posse é em 6 de janeiro.",
+    "summary": "O governador Daniel Vilela (MDB) é diplomado nesta sexta-feira (18), às 10h, no Auditório Carlos Vieira, na Assembleia Legislativa, em Goiânia, para o mandato de 2027 a 2030, após a reeleição em primeiro turno em outubro. A solenidade, promovida pelo TRE-GO, diploma também o vice-governador eleito Luiz do Carmo (PSD), os senadores eleitos Gustavo Gayer (PL) e Gracinha Caiado (União Brasil), 17 deputados federais e 41 deputados estaduais — 66 eleitos e suplentes ao todo. A cerimônia tem acesso restrito e transmissão ao vivo pelo canal da TV Alego no YouTube. A posse do novo mandato será em 6 de janeiro de 2027.",
+    "importance": "É o ato oficial que confirma o governador reeleito e os parlamentares para os próximos quatro anos — e quem quiser acompanhar pode ver ao vivo pela TV Alego.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás · Daniel Vilela será diplomado governador de Goiás",
+        "url": "https://agencia.go.gov.br/daniel-vilela-sera-diplomado-governador-de-goias/",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "TRE-GO · Diplomação dos eleitos de 2026 acontecerá amanhã (18)",
+        "url": "https://www.tre-go.jus.br/comunicacao/noticias/2026/Dezembro/diplomacao-dos-eleitos-de-2026-acontecera-amanha-18",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "pizzaria-teresina-pizzas-pequi-pe-galinha-piaba-2026-12-18",
+    "title": "Pizzaria de Teresina viraliza com pizzas de pequi, pé de galinha e piaba",
+    "dek": "Casal vende no calçadão da Avenida das Hortas desde março; vídeo dos sabores passou de 3,6 mil comentários e dividiu opiniões.",
+    "summary": "Uma pizzaria de Teresina viralizou nas redes sociais com um cardápio inusitado: pizzas de pequi, pé de galinha e piaba. O casal Inácia Mendes, de 29 anos, e Gleibson Plácido, de 32, vende no calçadão da Avenida das Hortas, na Zona Sudeste da cidade, desde março. O vídeo com os sabores acumulou mais de 3,6 mil comentários em poucos dias, dividindo opiniões entre curiosidade e estranhamento. A pizza de pé de galinha nasceu de uma receita de família de Gleibson, pernambucano; a de piaba, peixe pequeno empanado, veio de sugestão de um cliente. Diante da repercussão, o pequi deve ficar no cardápio.",
+    "importance": "É o viral leve do dia, com sabor regional do Nordeste — e mostra como um pequeno negócio pode ganhar o país com uma ideia fora do comum.",
+    "category": "economia",
+    "desk": "em-alta",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "The Mais Net · Pizzas de pequi, pé de galinha e piaba dividem opiniões em Teresina",
+        "url": "https://themaisnet.suamidia.net/news/viewAuto/deu-agua-nos-olhos-pizzas-de-pequi-pe-de-galinha-e-piaba-dividem-opinioes-apos-viralizar-em-teresina",
+        "publishedAt": "2026-12-16"
+      }
+    ]
+  },
+  {
+    "id": "samsung-ofertas-fim-ano-ate-27-dezembro-2026-12-18",
+    "title": "Samsung mantém ofertas de fim de ano com até 50% OFF até 27/12",
+    "dek": "Campanha da loja oficial vai até 27 de dezembro, com até 10% extra no Pix e parcelamento em até 18x sem juros.",
+    "summary": "A loja oficial da Samsung Brasil mantém a campanha de fim de ano até 27 de dezembro (ou enquanto durarem os estoques), com até 50% OFF, até 10% de desconto extra no Pix e parcelamento em até 18x sem juros. Entre os destaques, o Galaxy A57 5G (128 GB) aparece por R$ 1.682 no Pix no Mercado Livre, ante R$ 3.799 de preço de referência — queda de 55%. A vitrine oficial reúne ainda TVs, notebooks, tablets, relógios e eletrodomésticos, com frete grátis em produtos selecionados e descontos do programa Ecotroca de 10% a 15% em TVs e linha branca.",
+    "importance": "É a janela de ofertas de fim de ano da maior marca de celulares e TVs do país — e o A57 está por menos da metade do preço de referência.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Seletronic · 12.12 Samsung 2026: ofertas oficiais em smartphones, TVs e notebooks",
+        "url": "https://seletronic.com.br/12-12-samsung-2026-ofertas-oficiais-smartphones-tvs-notebooks-eletrodomesticos/",
+        "publishedAt": "2026-12-12"
+      },
+      {
+        "name": "TudoCelular · Samsung Galaxy A57 com 55% OFF no Mercado Livre",
+        "url": "https://www.tudocelular.com/samsung/noticias/n269740/desconto-samsung-galaxy-a57-preco-oferta.html",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "ze-ramalho-shows-gratuitos-natal-do-bem-2026-12-18",
+    "title": "Zé Ramalho faz dois shows gratuitos no Natal do Bem, em Goiânia",
+    "dek": "Apresentações são em 21 e 22/12, às 20h, no Palácio da Música; reservas no Sympla abrem nesta sexta (18), às 10h.",
+    "summary": "O cantor Zé Ramalho faz dois shows gratuitos no Natal do Bem 2026, na segunda e terça-feira (21 e 22/12), às 20h, no Palácio da Música, no Centro Cultural Oscar Niemeyer, em Goiânia. É a principal atração nacional da programação deste ano. O público tem duas opções para garantir o acesso: reserva antecipada pela plataforma Sympla, a partir das 10h desta sexta-feira (18), com limite de dois ingressos por CPF; ou retirada presencial de senhas nos dias dos shows, a partir das 17h, na Vila Gastronômica. Nos dois casos, é preciso retirar uma pulseira no dia da apresentação. O Natal do Bem reúne mais de 300 apresentações gratuitas e segue até 3 de janeiro.",
+    "importance": "Show gratuito de um dos maiores nomes da música brasileira — mas é preciso garantir o ingresso hoje, porque a reserva abre às 10h e o espaço tem capacidade limitada.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás · Zé Ramalho faz dois shows gratuitos no Natal do Bem",
+        "url": "https://agencia.go.gov.br/ze-ramalho-faz-dois-shows-gratuitos-no-natal-do-bem/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "filosofia-nietzsche-o-que-nao-me-mata-2026-12-18",
+    "title": "Filosofia · Frase do dia: “O que não me mata me torna mais forte”, de Nietzsche",
+    "dek": "Friedrich Nietzsche (1844–1900), filósofo alemão do século XIX, em Crepúsculo dos Ídolos, 'Sentenças e flechas', aforismo 8.",
+    "summary": "A frase do dia é “Da escola de guerra da vida — o que não me mata me torna mais forte”, de Friedrich Nietzsche (1844–1900), filósofo alemão do século XIX, em Crepúsculo dos Ídolos, seção 'Sentenças e flechas', aforismo 8, escrito em 1888 e publicado em 1889. Nietzsche não promete que todo sofrimento fortalece todo mundo: ele escreve 'me', no singular, e descreve um tipo de pessoa que assimila a provação superada e sai dela com mais capacidade de agir. A força, aqui, não é um presente — é o que sobra de quem sobreviveu à lição. Num dia de Orçamento apertado, juro alto e votação adiada, a frase lembra que a força se mede pelo que a gente consegue assimilar, não pelo que a gente evita.",
+    "importance": "É uma das frases mais citadas da filosofia — e desta vez com a fonte exata: livro, seção, aforismo e ano, sem a versão de internet que corta a primeira parte.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Twilight of the Idols",
+        "url": "https://en.wikipedia.org/wiki/Twilight_of_the_Idols",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "fatos-reais-roberto-carlos-video-ia-falso-2026-12-18",
+    "title": "Fatos Reais · Vídeo em que Roberto Carlos 'prometeria' ajudar fãs é falso",
+    "dek": "Checagem da Lupa: não há registro da promessa; a voz da narração foi gerada por IA. O vídeo já tinha 1,2 mil compartilhamentos.",
+    "summary": "Circula no Facebook e no TikTok um vídeo em que um narrador afirma que Roberto Carlos teria dito que a vida no Brasil está muito difícil e que, por isso, gostaria de ajudar fãs com dificuldades financeiras a realizar um sonho. O mistério: de onde veio essa promessa? A checagem da agência Lupa, publicada em 17 de dezembro, não encontrou nenhum registro público de Roberto Carlos prometendo ajudar fãs — nem nas redes oficiais do cantor nem em declarações recentes. A ferramenta de detecção Undetectable AI indicou 99% de chance de a voz da narração ser gerada por inteligência artificial. Em julho, a assessoria do cantor já tinha alertado no Instagram sobre vídeos virais com a imagem dele criados por IA. FATO: não há qualquer promessa de Roberto Carlos de ajudar fãs financeiramente; a voz do vídeo é de IA. BOATO: o vídeo sugere que o cantor vai selecionar fãs em dificuldade e 'abençoá-los' com ajuda — isso nunca foi dito por ele.",
+    "importance": "É o golpe clássico de fim de ano — vídeo falso com celebridade para fisgar quem precisa de dinheiro. Compartilhar a checagem protege quem poderia cair.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Lupa · Roberto Carlos não prometeu ajudar fãs com dificuldades financeiras",
+        "url": "https://www.agencialupa.org/verificacao/2026/12/17/roberto-carlos-nao-prometeu-ajudar-fas-com-dificuldades-financeiras/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "vila-nova-anuncia-andre-luis-atacante-2026-12-18",
+    "title": "Vila Nova anuncia o atacante André Luís, ex-Mirassol, para 2027",
+    "dek": "Centroavante de 32 anos é o segundo reforço oficial do Tigre para a Série A; pré-temporada começa em 21/12.",
+    "summary": "O Vila Nova oficializou na quinta-feira (17) a contratação do centroavante André Luís, de 32 anos, ex-Mirassol, como reforço para o retorno à Série A após 41 anos. É o segundo jogador oficialmente anunciado para 2027 — antes dele, o zagueiro César Martins. Em 2026, André Luís disputou 30 partidas pelo Mirassol e marcou quatro gols. Antes, no Shanghai Shenhua, da China, marcou 36 gols em 68 jogos nas temporadas 2024 e 2025 e conquistou duas vezes a Supertaça da China. A pré-temporada do Tigre começa em 21 de dezembro, mirando a estreia no Goianão no início de janeiro.",
+    "importance": "O Vila precisa de ataque para a elite — e André Luís chega com experiência de Série A e de futebol chinês para a missão mais difícil do clube em quatro décadas.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Futebol Interior · Vila Nova oficializa atacante do Mirassol",
+        "url": "https://www.futebolinterior.com.br/vila-nova-oficializa-atacante-mirassol/",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Esporte Goiano · Vila Nova anuncia contratação de atacante ex-Mirassol",
+        "url": "https://esportegoiano.com.br/vila-nova-anuncia-contratacao-atacante-ex-mirassol/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-apresenta-catala-tecnico-2027-2026-12-18",
+    "title": "Atlético-GO apresenta Catalá, que mira títulos em 2027",
+    "dek": "Técnico diz querer 'fazer história' no Dragão e ser campeão de tudo que disputar; Sanches, novo executivo, aponta goleiro e centroavante como prioridades.",
+    "summary": "O Atlético-GO apresentou oficialmente na quinta-feira (17) o técnico Ricardo Catalá, que já comandava a pré-temporada desde terça-feira (15). Na primeira fala como treinador do Dragão, Catalá disse que quer fazer história no clube e ser campeão de todas as competições que disputar em 2027 — Goianão, Copa do Brasil e Série B —, mas ressalvou que isso vai depender do elenco montado. Ele contou que o acerto foi rápido e que interrompeu uma negociação com outro clube para fechar com o Atlético. O vínculo é de uma temporada. Junto com Catalá foi apresentado o executivo João Paulo Sanches, que apontou goleiro e centroavante como as posições prioritárias no mercado.",
+    "importance": "Define o comando do Dragão para 2027 — e a dupla chega com a missão de montar um elenco competitivo mesmo com o transfer ban travando as contratações.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Esporte Goiano · Catalá destaca desejo de fazer história no Atlético e mira títulos em 2027",
+        "url": "https://esportegoiano.com.br/catala-destaca-desejo-fazer-historia-atletico-mira-titulos-2027/",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Dragão Goiano · Sanches aponta prioridades na busca por reforços",
+        "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/sanches-aponta-prioridades-na-busca/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "atletico-go-emprestimo-elias-vila-nova-2026-12-18",
+    "title": "Atlético-GO acerta empréstimo do lateral Elias, do Vila Nova",
+    "dek": "Lateral de 27 anos chega por empréstimo até o fim de 2027, com o Dragão pagando os salários; Adson Batista confirmou na apresentação de Catalá.",
+    "summary": "O Atlético-GO acertou a contratação por empréstimo do lateral-direito Elias, de 27 anos, que pertence ao Vila Nova e chega com vínculo até o fim de 2027, com o Dragão arcando com os salários. O presidente Adson Batista confirmou a negociação na quinta-feira (17), durante a apresentação do técnico Ricardo Catalá. Elias, que tem contrato com o Vila até o fim de 2028, não seria aproveitado pelo Tigre no retorno à Série A — em 2026, ele atuou emprestado ao Mirassol. O Atlético ainda precisa derrubar o transfer ban da Fifa, por uma pendência com o atacante Alejo Cruz, para registrar os reforços de 2027.",
+    "importance": "Reforço goiano que muda de lado no clássico — e a lateral direita era uma das carências do Dragão para o Goianão e a Série B.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Goiânia Urgente · Atlético-GO acerta empréstimo de Elias, lateral do Vila Nova",
+        "url": "https://goianiaurgente.com.br/atletico-go-acerta-emprestimo-de-elias-lateral-do-vila-nova-para-2027/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "vasco-goias-lucas-rodrigues-documentos-2026-12-18",
+    "title": "Vasco e Goiás trocam documentos por Lucas Rodrigues; Lyncon fica fora",
+    "dek": "Volante de 19 anos deve assinar por cinco anos com o Vasco, por R$ 25 a 28 milhões por 70% dos direitos; só Samuel Jesus vai para o Goiás.",
+    "summary": "Vasco e Goiás já trocaram os documentos para finalizar a transferência do volante Lucas Rodrigues, de 19 anos, segundo o jornalista Venê Casagrande. O jogador deve assinar contrato de cinco anos com o Vasco, por cerca de R$ 25 a 28 milhões por 70% dos direitos econômicos — o Goiás fica com os outros 30%. A única mudança no pacote: só o volante Samuel Jesus vai para o Goiás, por empréstimo até o fim de 2027; o zagueiro Lyncon não irá mais para o clube goiano. Faltam os exames médicos e a assinatura do contrato — só depois o Vasco deve fazer o anúncio oficial. Lucas Rodrigues se reapresentou ao Goiás na quarta-feira (16) enquanto os últimos detalhes são fechados.",
+    "importance": "É a maior venda do Goiás na janela — e mexe no elenco esmeraldino para 2027, que perde seu principal destaque e recebe um volante por empréstimo.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Papo na Colina · Contratação de Lucas Rodrigues: troca de documentos e Lyncon fora",
+        "url": "https://paponacolina.com.br/contratacao-de-lucas-rodrigues-troca-de-documentos-lyncon/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "flamengo-papa-desembarca-jardine-orlando-city-2026-12-18",
+    "title": "Papa desembarca no Rio para assinar com o Flamengo; Jardine fecha com o Orlando City",
+    "dek": "Técnico uruguaio, anunciado em 11/12, chega para assinar até 2028; Jardine, plano A do Fla, foi anunciado pela MLS nesta quinta (17).",
+    "summary": "O técnico uruguaio Joaquín Papa desembarcou no Rio de Janeiro no fim da tarde de quinta-feira (17) para assinar com o Flamengo até 2028. Papa, ex-Independiente del Valle, havia sido anunciado pelo clube em 11 de dezembro, com Eduardo Barroca como coordenador técnico. Já André Jardine, que era o plano A do Flamengo e chegou a ser especulado no Rubro-Negro, foi anunciado oficialmente nesta quinta (17) pelo Orlando City, dos Estados Unidos, com contrato de três temporadas e meia na MLS. O Flamengo ofereceu a Jardine um ano de contrato, com possibilidade de renovação por mais um — o treinador preferiu o projeto de longo prazo nos Estados Unidos. A reapresentação do elenco do Flamengo está marcada para 4 de janeiro.",
+    "importance": "O Flamengo define o comando para 2027 — e o desfecho mostra a disputa por técnicos brasileiros no mercado: Jardine trocou o Fla por um contrato longo na MLS.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "O Futebolero · Jardine fecha com o Orlando City após achar baixa a oferta do Flamengo",
+        "url": "https://www.ofutebolero.com.br/seriea/e-oficial-jardine-fecha-com-o-orlando-city-apos-achar-baixa-a-oferta-do-flamengo-20261217.html",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "UOL Esporte · Mercado da bola: principais novidades de quinta-feira (17/12)",
+        "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/17/mercado-da-bola-principais-novidades-hoje-quinta-feira-1712.ghtm",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "corinthians-vende-andre-napoli-10-milhoes-euros-2026-12-18",
+    "title": "Corinthians acerta venda do volante André ao Napoli por 10 milhões de euros",
+    "dek": "Acordo encerra a briga judicial do jogador, que pediu rescisão indireta em 8/12; Timão fica com 60% dos direitos e recebe em três parcelas até 2029.",
+    "summary": "O Corinthians acertou nesta quinta-feira (17) a venda do volante André, de 20 anos, ao Napoli, da Itália, por 10 milhões de euros (cerca de R$ 61 milhões), com pagamento parcelado até 2029. O acordo encerra semanas de indefinição: em 8 de dezembro, André pediu na Justiça a rescisão indireta do contrato, alegando atrasos de FGTS e salários; dois dias depois, o clube reverteu provisoriamente a liminar no TRT-2. A proposta inicial do Napoli era de 15 milhões de euros fixos, mais 5 milhões em bônus — o valor caiu por causa do imbróglio judicial. O Corinthians detém 60% dos direitos econômicos e receberá 6 milhões de euros, em três parcelas: 3,5 milhões em 2027, 3,5 milhões em 2028 e 3 milhões em 2029. André viaja à Itália após o Natal para exames médicos e assinatura do contrato.",
+    "importance": "Pode ser uma das maiores vendas do futebol brasileiro nesta janela — e evita que o Corinthians perca o jogador de graça na Justiça.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Flashscore · Corinthians acerta venda de André ao Napoli após disputa judicial",
+        "url": "https://www.flashscore.com.br/noticias/corinthians-acerta-venda-de-andre-ao-napoli-apos-disputa-judicial/hjwRtoA4/",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "sada-cruzeiro-eliminado-mundial-volei-2026-12-18",
+    "title": "Sada Cruzeiro é eliminado do Mundial de Clubes e o Brasil fica sem semifinalista",
+    "dek": "Pentacampeão perde para o Al Ahly por 3 a 1 em Katowice; Vôlei Renata também cai no tie-break. É a primeira vez desde 2018 sem brasileiro na semi.",
+    "summary": "O Sada Cruzeiro perdeu para o Al Ahly, do Egito, por 3 sets a 1 (28/26, 25/19, 15/25 e 25/21) nesta quinta-feira (17), em Katowice, na Polônia, e foi eliminado na fase de grupos do Mundial de Clubes de vôlei. O Vôlei Renata (Campinas) também caiu, no tie-break, para o Zawiercie, da Polônia, por 3 a 2. É a primeira vez desde 2018 que o Brasil não tem nenhum clube na semifinal do torneio.",
+    "importance": "Fim da participação brasileira no Mundial — com o pentacampeão Cruzeiro fora ainda na fase de grupos, num ano em que o vôlei brasileiro dominava o torneio.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "UOL Esporte · Campinas e Cruzeiro caem na fase de grupos e Brasil fica sem clubes no Mundial",
+        "url": "https://www.uol.com.br/esporte/ultimas-noticias/2026/12/17/campinas-e-cruzeiro-caem-na-fase-de-grupos-e-brasil-fica-sem-clubes-no-mundial.ghtm",
+        "publishedAt": "2026-12-17"
+      }
+    ]
+  },
+  {
+    "id": "goias-volei-perde-guarulhos-tie-break-2026-12-18",
+    "title": "Goiás Vôlei perde para o Guarulhos no tie-break e segue lanterna da Superliga",
+    "dek": "Esmeraldinos reagem após perder os dois primeiros sets, mas caem por 3 a 2 no Rio Vermelho; jogo terminou na madrugada desta sexta (18).",
+    "summary": "O Saneago Goiás Vôlei perdeu para o Sil Guarulhos por 3 sets a 2 (22/25, 25/27, 25/22, 25/17 e 12/15) na noite de quinta-feira (17), no Ginásio Rio Vermelho, em Goiânia, pela 10ª rodada da Superliga Masculina. O Goiás reagiu após perder os dois primeiros sets e levou a decisão ao tie-break, num jogo marcado por confusão, cartões vermelhos e uma expulsão no fim do quarto set. O goiano Thiago Vaccari, do Guarulhos, foi o maior pontuador e levou o Troféu VivaVôlei. Com o resultado, o Goiás soma 4 pontos, com 1 vitória e 9 derrotas, e segue na lanterna; o Guarulhos chegou a 9 pontos e saiu da zona de rebaixamento.",
+    "importance": "O Goiás segue na lanterna da Superliga — e a reação no Rio Vermelho mostra que o time briga, mas ainda não consegue virar os jogos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Web Vôlei · Guarulhos vence Goiás, sai do rebaixamento e entra no G8 da Superliga",
+        "url": "https://webvolei.com.br/guarulhos-vence-goias-sai-rebaixamento-g8-superliga/",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "b3-leilao-corredor-ferroviario-minas-rio-2026-12-18",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "title": "Corredor ferroviário Minas–Rio tem vencedor em leilão da B3",
+    "dek": "Consórcio Minas Angra venceu a disputa pelo lote com 625,8 km de malha.",
+    "summary": "Em 17 de dezembro, o Consórcio Logístico Integrado Minas Angra venceu, na B3, a disputa pelo lote 1 do corredor ferroviário Minas–Rio. A autorização prevista é de 99 anos e abrange trechos entre Minas Gerais e Rio de Janeiro, incluindo o ramal entre Varginha e Lavras.",
+    "importance": "O projeto prevê recuperar e reativar trechos para o transporte de cargas. O resultado do leilão não significa que as obras estejam concluídas ou que o serviço já tenha começado.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "B3",
+        "url": "https://www.b3.com.br/pt_br/noticias/consorcio-logistico-integrado-minas-angra-vence-leilao-na-b3-para-exploracao-do-corredor-ferroviario-minas-rio.htm",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "B3 auction names winner for Minas–Rio rail corridor",
+        "dek": "The Minas Angra consortium won the lot covering 625.8 km of track.",
+        "summary": "On December 17, the Minas Angra Integrated Logistics Consortium won B3’s auction for lot 1 of the Minas–Rio rail corridor. The planned 99-year authorization covers sections between Minas Gerais and Rio de Janeiro, including the Varginha–Lavras branch.",
+        "importance": "The project plans to restore and reopen sections for freight. The auction result does not mean work is complete or that service has begun."
+      },
+      "zh-CN": {
+        "title": "巴西B3拍卖确定米纳斯—里约铁路走廊中标方",
+        "dek": "米纳斯安格拉联合体中标，标段涵盖625.8公里铁路。",
+        "summary": "12月17日，米纳斯安格拉综合物流联合体在巴西B3交易所举行的拍卖中赢得米纳斯—里约铁路走廊第1标段。拟授予的经营许可为99年，涵盖米纳斯吉拉斯州与里约热内卢州之间的部分铁路，包括瓦尔任阿至拉夫拉斯支线。",
+        "importance": "项目计划修复并重新启用部分路段，用于货运。拍卖结果不意味着工程已经完成，也不意味着服务已开通。"
+      },
+      "ru": {
+        "title": "На аукционе B3 определён победитель по железнодорожному коридору Минас — Рио",
+        "dek": "Консорциум «Минас-Ангра» выиграл лот, охватывающий 625,8 км путей.",
+        "summary": "17 декабря объединённый логистический консорциум «Минас-Ангра» выиграл на бирже B3 аукцион по первому лоту железнодорожного коридора Минас — Рио. Планируемое разрешение на 99 лет охватывает участки между штатами Минас-Жерайс и Рио-де-Жанейро, включая ветку Варжинья — Лаврас.",
+        "importance": "Проект предусматривает восстановление и повторный запуск участков для грузовых перевозок. Результат аукциона не означает, что работы завершены или движение уже началось."
+      }
+    }
+  },
+  {
+    "id": "sorteio-pre-libertadores-santos-athletico-2027-2026-12-18",
+    "category": "esportes",
+    "region": "brasil",
+    "title": "Santos pega o Everton do Chile na pré-Libertadores; Athletico aguarda rival",
+    "dek": "Sorteio da Conmebol definiu o caminho inicial dos brasileiros para chegar à fase de grupos de 2027.",
+    "summary": "O sorteio de 17 de dezembro colocou o Santos diante do Everton do Chile na segunda fase preliminar. O Athletico-PR enfrentará o vencedor de Real Potosí, da Bolívia, contra Melgar, do Peru.",
+    "importance": "Os dois brasileiros ainda precisam superar as fases preliminares para entrar nos grupos. O sorteio definiu os caminhos, não os resultados.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "CONMEBOL · sorteio oficial",
+        "url": "https://www.youtube.com/watch?v=vONE0cBYxpQ",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Agência Brasil",
+        "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/santos-e-athletico-pr-conhecem-adversarios-na-pre-libertadores",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Santos draw Chile’s Everton in Libertadores qualifying; Athletico await opponent",
+        "dek": "CONMEBOL’s draw set the Brazilian clubs’ initial paths to the 2027 group stage.",
+        "summary": "The December 17 draw paired Santos with Chile’s Everton in the second qualifying round. Athletico-PR will face the winner of the tie between Bolivia’s Real Potosí and Peru’s Melgar.",
+        "importance": "Both Brazilian clubs must still progress through qualifying to reach the groups. The draw set the paths, not the results."
+      },
+      "zh-CN": {
+        "title": "桑托斯在解放者杯资格赛抽中智利埃弗顿，巴拉纳竞技仍待对手",
+        "dek": "南美足联抽签确定了两支巴西球队晋级2027年小组赛的初步路径。",
+        "summary": "12月17日的抽签结果显示，桑托斯将在第二轮资格赛对阵智利埃弗顿。巴拉纳竞技将迎战玻利维亚皇家波托西与秘鲁梅尔加之间的胜者。",
+        "importance": "两支巴西球队都还要通过资格赛才能晋级小组赛。抽签确定的是对阵路径，而不是比赛结果。"
+      },
+      "ru": {
+        "title": "«Сантос» сыграет с чилийским «Эвертоном» в квалификации Кубка Либертадорес",
+        "dek": "Жеребьёвка КОНМЕБОЛ определила путь бразильских клубов к групповому этапу турнира 2027 года.",
+        "summary": "По итогам жеребьёвки 17 декабря «Сантос» встретится с чилийским «Эвертоном» во втором отборочном раунде. «Атлетико Паранаэнсе» сыграет с победителем пары «Реал Потоси» (Боливия) — «Мельгар» (Перу).",
+        "importance": "Обеим бразильским командам ещё предстоит пройти квалификацию. Жеребьёвка определила соперников, а не результаты матчей."
+      }
+    }
+  },
+  {
+    "id": "congresso-comissao-mista-dados-ia-2026-12-18",
+    "category": "politica",
+    "region": "brasil",
+    "title": "Congresso aprova comissão permanente para acompanhar dados, IA e cibersegurança",
+    "dek": "Colegiado reunirá deputados e senadores; medida é separada do projeto que regulamenta IA.",
+    "summary": "Em 17 de dezembro, o Congresso aprovou a criação de uma comissão mista permanente para tratar de proteção de dados, inteligência artificial e segurança cibernética. A proposta de resolução foi apresentada pelo senador Eduardo Gomes e outros parlamentares.",
+    "importance": "A comissão cria um espaço permanente para as duas Casas tratarem desses temas. Sua criação não equivale à aprovação do marco legal da IA.",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Senado Notícias",
+        "url": "https://www12.senado.leg.br/noticias/materias/2026/12/17/congresso-tera-comissao-sobre-seguranca-cibernetica-e-inteligencia-artificial",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil’s Congress approves permanent committee on data, AI and cybersecurity",
+        "dek": "The body will bring together deputies and senators and is separate from the AI regulation bill.",
+        "summary": "On December 17, Brazil’s Congress approved a permanent joint committee on data protection, artificial intelligence and cybersecurity. Senator Eduardo Gomes and other lawmakers introduced the resolution.",
+        "importance": "The committee gives both chambers a permanent forum on these issues. Its creation does not amount to passing the AI regulation bill."
+      },
+      "zh-CN": {
+        "title": "巴西国会批准设立数据、人工智能与网络安全常设委员会",
+        "dek": "该委员会由众议员和参议员组成，与人工智能监管法案是两件事。",
+        "summary": "12月17日，巴西国会批准设立一个负责数据保护、人工智能和网络安全的两院常设委员会。该决议由参议员爱德华多·戈麦斯和其他议员提出。",
+        "importance": "该委员会为国会两院讨论相关问题提供了一个常设平台。设立委员会不等于通过人工智能监管法案。"
+      },
+      "ru": {
+        "title": "Конгресс Бразилии одобрил постоянную комиссию по данным, ИИ и кибербезопасности",
+        "dek": "В неё войдут депутаты и сенаторы; решение не связано с принятием законопроекта об ИИ.",
+        "summary": "17 декабря Конгресс Бразилии одобрил создание постоянной совместной комиссии по защите данных, искусственному интеллекту и кибербезопасности. Проект резолюции внесли сенатор Эдуарду Гомис и другие парламентарии.",
+        "importance": "Комиссия станет постоянной площадкой для обеих палат по этим вопросам. Её создание не означает принятия законопроекта о регулировании ИИ."
+      }
+    }
+  },
+  {
+    "id": "ue-adota-22-pacote-sancoes-russia-2026-12-18",
+    "category": "politica",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-18T10:00:00Z",
+    "breaking": false,
+    "title": "União Europeia adota novo pacote de sanções contra a Rússia",
+    "dek": "Conselho prorrogou medidas econômicas até o fim de 2029.",
+    "summary": "Em 17 de dezembro, o Conselho da União Europeia adotou o 22º pacote de sanções contra a Rússia. O anúncio prevê restrições adicionais ao setor financeiro, inclusive a bancos e operadores de criptoativos, e prorroga por 36 meses as sanções econômicas existentes.",
+    "importance": "A adoção formal é o fato novo: ela sucede as discussões e o acordo político da semana sobre as medidas.",
+    "sources": [
+      {
+        "name": "Conselho da União Europeia",
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/17/22nd-package-of-sanctions-eu-extends-sanctions-for-three-more-years-and-cuts-off-russia-s-financial-networks-revenue-streams-and-access-to-the-eu/",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "European Union adopts new sanctions package against Russia",
+        "dek": "The Council extended economic measures through the end of 2029.",
+        "summary": "On December 17, the Council of the European Union adopted its 22nd sanctions package against Russia. It includes additional financial restrictions, including on banks and crypto operators, and extends existing economic sanctions by 36 months.",
+        "importance": "Formal adoption is the new development, following the week’s discussions and political agreement."
+      },
+      "zh-CN": {
+        "title": "欧盟通过对俄罗斯的新一轮制裁方案",
+        "dek": "欧盟理事会将经济制裁延长至2029年底。",
+        "summary": "12月17日，欧盟理事会通过第22轮对俄制裁。方案对金融领域采取更多限制，涉及银行和加密资产运营机构，并将现行经济制裁延长36个月。",
+        "importance": "正式通过是此次的新进展。在此之前，相关措施经历了讨论并达成政治协议。"
+      },
+      "ru": {
+        "title": "Евросоюз принял новый пакет санкций против России",
+        "dek": "Совет ЕС продлил экономические меры до конца 2029 года.",
+        "summary": "17 декабря Совет Евросоюза принял 22-й пакет санкций против России. Он вводит дополнительные ограничения в финансовом секторе, в том числе для банков и операторов криптоактивов, и продлевает действующие экономические санкции на 36 месяцев.",
+        "importance": "Новое событие — официальное принятие пакета после обсуждений и политического согласования на этой неделе."
+      }
+    }
+  },
+  {
     "id": "canada-nova-zelandia-falhas-digitais-2026-12-17",
     "title": "E se a internet ou o cartão pararem? Canadá e Nova Zelândia orientam população a se preparar",
     "dek": "Guias oficiais explicam como se organizar se pagamentos, internet ou telefonia ficarem indisponíveis.",
