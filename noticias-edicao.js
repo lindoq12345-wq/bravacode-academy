@@ -1,6 +1,462 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "citizenfour-documentario-snowden-2014-2026-12-18",
+    "title": "Citizenfour: o documentário que filmou Snowden na semana do vazamento",
+    "dek": "Laura Poitras acompanhou Edward Snowden em Hong Kong em 2013, em tempo real; venceu o Oscar de Melhor Documentário.",
+    "summary": "Citizenfour (2014), dirigido por Laura Poitras, é o documentário que registrou em tempo real os oito dias em que Edward Snowden, em um quarto de hotel em Hong Kong, entregou a jornalistas os documentos que revelavam a vigilância em massa da NSA. Poitras filmou o próprio Snowden ao lado dos jornalistas Glenn Greenwald e Ewen MacAskill, em junho de 2013, na semana em que o mundo soube do programa. O filme venceu o Oscar de Melhor Documentário em 2015. É o complemento real do filme Snowden (2016): aqui não há atores — é o vazamento acontecendo diante da câmera.",
+    "importance": "É o registro original do maior vazamento de vigilância da história — o fato por trás do filme Snowden — e a prova de como um documentário pode mudar o debate mundial sobre privacidade.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Citizenfour",
+        "url": "https://en.wikipedia.org/wiki/Citizenfour",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "the-great-hack-privacidade-hackeada-2019-2026-12-18",
+    "title": "Privacidade Hackeada: o documentário que expôs a Cambridge Analytica",
+    "dek": "Filme da Netflix (2019) mostra como dados de milhões de usuários do Facebook foram usados para influenciar eleições.",
+    "summary": "The Great Hack — Privacidade Hackeada (2019), documentário da Netflix dirigido por Karim Amer e Jehane Noujaim, investiga o escândalo da Cambridge Analytica: a empresa colheu dados de milhões de usuários do Facebook sem consentimento e usou esses perfis para direcionar propaganda política na eleição dos EUA em 2016 e no referendo do Brexit. O filme acompanha a ex-funcionária Brittany Kaiser e o professor David Carroll, que foi à Justiça para recuperar os próprios dados. O caso rendeu multa bilionária ao Facebook e virou marco do debate sobre quem é dono dos nossos dados.",
+    "importance": "É o documentário que explicou para o grande público como os dados das redes viram ferramenta de persuasão — e por que a privacidade na internet virou tema de lei no mundo todo, inclusive no Brasil.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Great Hack",
+        "url": "https://en.wikipedia.org/wiki/The_Great_Hack",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "the-fifth-estate-quinto-poder-wikileaks-2013-2026-12-18",
+    "title": "O Quinto Poder: o filme sobre Julian Assange e o WikiLeaks",
+    "dek": "Benedict Cumberbatch vive Julian Assange no longa de 2013 sobre a fundação do WikiLeaks.",
+    "summary": "The Fifth Estate — O Quinto Poder (2013), dirigido por Bill Condon, conta os primeiros anos do WikiLeaks e de seu fundador, Julian Assange, vivido por Benedict Cumberbatch. O filme mostra como Assange e o colega Daniel Domscheit-Berg (Daniel Brühl) criaram a plataforma que publicou documentos secretos de governos e empresas, e como a relação entre os dois se rompeu quando o WikiLeaks ganhou o mundo. É uma dramatização: os diálogos e algumas cenas são ficção, mas o núcleo — a fundação do WikiLeaks e os vazamentos que o tornaram famoso — é fato.",
+    "importance": "É o filme que levou para o cinema o outro lado da era dos vazamentos: depois de Snowden, o WikiLeaks mostrou que qualquer segredo guardado em um servidor pode virar manchete.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Fifth Estate (film)",
+        "url": "https://en.wikipedia.org/wiki/The_Fifth_Estate_(film)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "ex-machina-instinto-artificial-2014-2026-12-18",
+    "title": "Ex Machina: o filme que testa se uma robô com IA tem consciência",
+    "dek": "Longa de Alex Garland (2014) venceu o Oscar de efeitos visuais com a robô Ava, vivida por Alicia Vikander.",
+    "summary": "Ex Machina: Instinto Artificial (2014), escrito e dirigido por Alex Garland, coloca um jovem programador, Caleb (Domhnall Gleeson), para testar Ava (Alicia Vikander), uma robô com inteligência artificial, em um laboratório isolado nas montanhas. O teste é o famoso teste de Turing: descobrir se a máquina pensa de verdade. O filme venceu o Oscar de melhores efeitos visuais e virou referência no debate sobre IA: até onde uma máquina pode imitar — ou ter — consciência? A robô Ava é ficção, mas a pergunta que o filme faz é a mesma que pesquisadores de IA discutem hoje.",
+    "importance": "É o filme de IA mais citado por quem trabalha com tecnologia — e o ponto de partida perfeito para entender o teste de Turing, que decide se uma máquina pode ser considerada inteligente.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Ex Machina (film)",
+        "url": "https://en.wikipedia.org/wiki/Ex_Machina_(film)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "her-ela-sistema-operacional-ia-2013-2026-12-18",
+    "title": "Her — Ela: o filme em que um homem se apaixona por um sistema operacional",
+    "dek": "Longa de Spike Jonze (2013) venceu o Oscar de melhor roteiro original; Joaquin Phoenix vive Theodore.",
+    "summary": "Her — Ela (2013), escrito e dirigido por Spike Jonze, imagina um futuro próximo em que Theodore (Joaquin Phoenix), um escritor solitário, compra um sistema operacional com voz de mulher, Samantha (voz de Scarlett Johansson), e se apaixona por ela. O filme venceu o Oscar de melhor roteiro original. A ideia parecia ficção em 2013 — hoje, assistentes de voz com IA conversam com milhões de pessoas todos os dias. A diferença: Samantha sente, aprende e cresce sozinha; os assistentes reais imitam a conversa, mas não têm sentimentos.",
+    "importance": "É o filme que antecipou a era dos assistentes de voz com IA — e a pergunta que ele deixa continua atual: quando uma máquina conversa como gente, o que é relação de verdade?",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Her (film)",
+        "url": "https://en.wikipedia.org/wiki/Her_(film)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "westworld-serie-robos-ia-2016-2026-12-18",
+    "title": "Westworld: a série da HBO sobre robôs que despertam para a consciência",
+    "dek": "Parque de diversões com androides quase humanos, criado por Jonathan Nolan e Lisa Joy; foi ao ar de 2016 a 2022.",
+    "summary": "Westworld (2016–2022), série da HBO criada por Jonathan Nolan e Lisa Joy, imagina um parque de diversões para adultos habitado por androides quase humanos, os 'anfitriões', programados para viver as mesmas histórias todos os dias sem saber que são robôs. Aos poucos, alguns começam a lembrar e a questionar a própria existência. A série é inspirada no filme Westworld (1973), de Michael Crichton, e mistura faroeste, ficção científica e filosofia: o que é consciência, e o que acontece quando a máquina criada para servir decide não obedecer mais?",
+    "importance": "É a série que levou o debate sobre consciência das máquinas para o horário nobre — a mesma pergunta que hoje ronda os laboratórios de IA mais avançados do mundo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Westworld (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Westworld_(TV_series)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "devs-minisserie-computador-quantico-2020-2026-12-18",
+    "title": "Devs: a minissérie sobre um computador quântico que prevê o futuro",
+    "dek": "Criada por Alex Garland (2020), em 8 episódios, acompanha uma engenheira que investiga um laboratório secreto.",
+    "summary": "Devs (2020), minissérie de 8 episódios criada, escrita e dirigida por Alex Garland para o FX on Hulu, acompanha Lily Chan (Sonoya Mizuno), engenheira de software da empresa de computação quântica Amaya, que investiga a morte do namorado no primeiro dia de trabalho na divisão secreta Devs. Lá dentro, um computador quântico é capaz de reconstruir imagens do passado e projetar o futuro — a versão de ficção do 'demônio de Laplace', a ideia de que, conhecendo o estado de cada partícula, dá para prever tudo. Na vida real, computadores quânticos existem e avançam rápido, mas nenhum vê o passado ou o futuro.",
+    "importance": "É a ficção mais ambiciosa sobre computação quântica — e a melhor porta de entrada para entender por que essa tecnologia é tratada como a próxima revolução da computação.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Devs (miniseries)",
+        "url": "https://en.wikipedia.org/wiki/Devs_(miniseries)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "black-mirror-serie-antologia-tecnologia-2011-2026-12-18",
+    "title": "Black Mirror: a série que imagina o que a tecnologia faz com a gente",
+    "dek": "Antologia criada por Charlie Brooker em 2011; cada episódio é um futuro próximo diferente, quase sempre sombrio.",
+    "summary": "Black Mirror (2011–), série antológica criada por Charlie Brooker, imagina em cada episódio um futuro próximo em que uma tecnologia vira a vida das pessoas do avesso: nota social que decide quem você é, memórias gravadas que podem ser revistas, cópias digitais da consciência. Começou no Channel 4, no Reino Unido, e virou fenômeno mundial na Netflix, com 7 temporadas até agora. Episódios de entrada: 'Nosedive', sobre uma sociedade movida a avaliações por estrelas, e 'San Junipero', uma das histórias mais premiadas da série. Vários episódios envelheceram como profecia: o que parecia exagero virou manchete anos depois.",
+    "importance": "É a série que virou sinônimo de 'a tecnologia foi longe demais' — e a referência que todo mundo usa quando um lançamento novo parece saído de um episódio dela.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Black Mirror",
+        "url": "https://en.wikipedia.org/wiki/Black_Mirror",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "mr-robot-serie-hacker-2015-2026-12-18",
+    "title": "Mr. Robot: a série do hacker que tentou apagar as dívidas do mundo",
+    "dek": "Criada por Sam Esmail (2015–2019), em 4 temporadas; Rami Malek vive o engenheiro de segurança Elliot Alderson.",
+    "summary": "Mr. Robot (2015–2019), série criada por Sam Esmail, acompanha Elliot Alderson (Rami Malek), engenheiro de segurança digital durante o dia e hacker à noite, que é recrutado pelo misterioso Mr. Robot (Christian Slater) para um plano ousado: apagar os registros de dívidas da maior corporação do mundo. Em 4 temporadas e 45 episódios, a série ficou famosa pelo realismo técnico — as invasões usam ferramentas e falhas reais, com consultoria de especialistas em segurança — e por tratar de ansiedade, solidão e do poder das grandes empresas de tecnologia sobre a vida de todo mundo.",
+    "importance": "É a série de hacker mais respeitada pelos próprios profissionais de segurança — e a prova de que dá para fazer suspense com tecnologia de verdade, sem mágica de cinema.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Mr. Robot",
+        "url": "https://en.wikipedia.org/wiki/Mr._Robot",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "wargames-jogos-de-guerra-1983-2026-12-18",
+    "title": "Jogos de Guerra: o filme de 1983 que quase começou a Terceira Guerra Mundial por engano",
+    "dek": "Um adolescente invade o computador militar dos EUA achando que é um jogo; Matthew Broderick vive David Lightman.",
+    "summary": "WarGames — Jogos de Guerra (1983), dirigido por John Badham, conta a história de David Lightman (Matthew Broderick), um adolescente que, procurando jogos de computador por telefone, invade sem querer o WOPR, o supercomputador militar dos Estados Unidos — e o sistema confunde uma simulação de guerra nuclear com um ataque de verdade. O filme virou o marco zero do cinema hacker: foi o primeiro a mostrar um jovem comum entrando em um sistema poderoso a partir de casa, e ajudou a popularizar a palavra 'hacker' no mundo todo. O WOPR é ficção, mas a lição é real: sistemas sem senha forte e sem controle convidam invasores.",
+    "importance": "É o filme que apresentou o hacker ao grande público — e até hoje é citado em debates sobre segurança e sobre o risco de deixar máquinas decidirem por conta própria.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · WarGames",
+        "url": "https://en.wikipedia.org/wiki/WarGames",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "hackers-piratas-de-computador-1995-2026-12-18",
+    "title": "Hackers — Piratas de Computador: o clássico cult dos anos 90 sobre a cultura hacker",
+    "dek": "Filme de 1995, com Angelina Jolie, virou símbolo visual da cena hacker da época.",
+    "summary": "Hackers — Piratas de Computador (1995), dirigido por Iain Softley, acompanha um grupo de jovens hackers com apelidos, rivais e trilha sonora eletrônica, que descobre um plano para roubar milhões de uma petroleira e é acusado de um crime que não cometeu. Com Angelina Jolie em um dos primeiros papéis de destaque, o filme é tecnicamente fantasioso — ninguém hackeia daquele jeito, com gráficos coloridos voando na tela — mas capturou como nenhum outro o visual, a gíria e o espírito 'nós contra eles' da cena hacker dos anos 90, e virou filme cult para uma geração de programadores.",
+    "importance": "É o filme que transformou o hacker em ícone pop — e ainda hoje é a referência visual que todo mundo imagina quando ouve a palavra 'hacker'.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Hackers (film)",
+        "url": "https://en.wikipedia.org/wiki/Hackers_(film)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "matrix-filme-simulacao-1999-2026-12-18",
+    "title": "Matrix: o filme que perguntou se a realidade é uma simulação",
+    "dek": "Longa dos irmãos Wachowski (1999) com Keanu Reeves; venceu 4 Oscars e mudou a ficção científica.",
+    "summary": "Matrix (1999), dos irmãos Wachowski, imagina um mundo em que a realidade é uma simulação criada por máquinas para manter os humanos presos, enquanto os corpos servem de fonte de energia. Neo (Keanu Reeves), um programador que é hacker à noite, descobre a verdade com a ajuda de Morpheus e Trinity — e precisa escolher entre a pílula azul, que mantém a ilusão, e a pílula vermelha, que mostra a realidade. O filme venceu 4 Oscars, revolucionou as cenas de ação com o efeito 'bullet time' e popularizou a ideia da simulação, hoje debatida por filósofos e por quem trabalha com IA.",
+    "importance": "É o filme de tecnologia mais influente da história do cinema — e a pergunta que ele faz ('e se tudo for uma simulação?') nunca saiu do debate sobre IA e realidade virtual.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Matrix",
+        "url": "https://en.wikipedia.org/wiki/The_Matrix",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "a-rede-social-facebook-2010-2026-12-18",
+    "title": "A Rede Social: o filme que conta a fundação do Facebook",
+    "dek": "Longa de David Fincher (2010) com Jesse Eisenberg como Mark Zuckerberg; venceu 3 Oscars.",
+    "summary": "A Rede Social (2010), dirigido por David Fincher e escrito por Aaron Sorkin, conta a fundação do Facebook: em 2003, o estudante de Harvard Mark Zuckerberg (Jesse Eisenberg) cria o site em um dormitório e, em poucos anos, vê a rede virar um fenômeno mundial — no meio de processos por roubo de ideia movidos pelos irmãos Winklevoss e pelo amigo Eduardo Saverin (Andrew Garfield). Baseado no livro 'The Accidental Billionaires', o filme venceu 3 Oscars, incluindo o de melhor roteiro adaptado. É uma dramatização — os diálogos foram recriados — mas a história central, a briga pela origem do Facebook, é fato e foi decidida na Justiça.",
+    "importance": "É o filme que contou para o mundo como nasceu a rede social que mudou a internet — e a história de ambição, amizade e traição por trás da maior empresa de redes sociais do planeta.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Social Network",
+        "url": "https://en.wikipedia.org/wiki/The_Social_Network",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "silicon-valley-serie-startups-2014-2026-12-18",
+    "title": "Silicon Valley: a comédia da HBO que satiriza as startups do Vale",
+    "dek": "Série criada por Mike Judge (2014–2019), em 6 temporadas, sobre programadores tentando lançar um app.",
+    "summary": "Silicon Valley (2014–2019), comédia da HBO criada por Mike Judge, acompanha Richard Hendricks (Thomas Middleditch) e seus amigos programadores tentando transformar um algoritmo de compressão em uma startup de sucesso no Vale do Silício — entre investidores excêntricos, rivais sem escrúpulos e reuniões que não levam a lugar nenhum. Em 6 temporadas, a série ficou famosa pela precisão: consultores reais do Vale ajudaram a escrever piadas que só quem vive de tecnologia entende, e episódios inteiros satirizam coisas que aconteceram de verdade, como a obsessão por avaliações bilionárias e o medo de ficar para trás.",
+    "importance": "É a comédia mais certeira já feita sobre o mundo das startups — e o melhor jeito de rir (e entender) como funciona o Vale do Silício por dentro.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Silicon Valley (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Silicon_Valley_(TV_series)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "piratas-do-vale-do-silicio-1999-2026-12-18",
+    "title": "Piratas do Vale do Silício: o filme sobre a rivalidade entre Jobs e Gates",
+    "dek": "Telefilme de 1999, dirigido por Martyn Burke, cobre de 1970 a 1997, da garagem ao PC.",
+    "summary": "Piratas do Vale do Silício (1999), telefilme dirigido por Martyn Burke e baseado no livro 'Fire in the Valley', dramatiza o nascimento do computador pessoal e a rivalidade entre Steve Jobs e Steve Wozniak, da Apple, e Bill Gates, Steve Ballmer e Paul Allen, da Microsoft, entre 1970 e 1997. O filme mostra os dois lados: a Apple criando o Macintosh na garagem e a Microsoft vendendo o sistema que rodaria em quase todos os PCs do mundo. É uma dramatização com licenças de roteiro, mas a linha do tempo — o primeiro PC, a interface gráfica, a briga pelo mercado — segue os fatos.",
+    "importance": "É o filme que conta, em duas horas, como começou a era do computador pessoal — e por que Apple e Microsoft viraram as duas maiores empresas de tecnologia do mundo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Pirates of Silicon Valley",
+        "url": "https://en.wikipedia.org/wiki/Pirates_of_Silicon_Valley",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "steve-jobs-filme-2015-2026-12-18",
+    "title": "Steve Jobs: o filme que conta o cofundador da Apple em três lançamentos",
+    "dek": "Longa de Danny Boyle (2015) com Michael Fassbender; roteiro de Aaron Sorkin, quase só diálogo.",
+    "summary": "Steve Jobs (2015), dirigido por Danny Boyle e escrito por Aaron Sorkin, acompanha o cofundador da Apple, vivido por Michael Fassbender, nos bastidores de três lançamentos históricos: o Macintosh (1984), o NeXT (1988) e o iMac (1998). Quase todo o filme é diálogo — conversas com a filha Lisa, com o cofundador Steve Wozniak e com o executivo John Sculley — e mostra o lado mais difícil de Jobs: genial, exigente e muitas vezes cruel com quem trabalhava com ele. O filme é uma dramatização, não um documentário, mas os três lançamentos e a volta de Jobs à Apple em 1997 são fatos.",
+    "importance": "É o retrato mais afiado de Steve Jobs no cinema — e a prova de que a história da Apple não se conta só com produtos, mas com as pessoas por trás deles.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Steve Jobs (film)",
+        "url": "https://en.wikipedia.org/wiki/Steve_Jobs_(film)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "the-playlist-spotify-minisserie-2022-2026-12-18",
+    "title": "The Playlist: a minissérie que conta a criação do Spotify",
+    "dek": "Produção sueca da Netflix (2022), em 6 episódios, a partir do livro 'Spotify Untold'.",
+    "summary": "The Playlist — Som na Faixa (2022), minissérie sueca da Netflix, conta a criação do Spotify a partir de seis pontos de vista diferentes: o fundador Daniel Ek (Edvin Endre), a parceira de negócios, o advogado da indústria da música, o artista e outros. Baseada no livro 'Spotify Untold', a série acompanha a luta de Ek para convencer gravadoras e artistas de que o streaming pago era a resposta para a pirataria — e como o serviço sueco virou a maior plataforma de música do mundo. A série avisa que é uma versão romanceada: personagens e cenas foram criados para a TV, mas a jornada do Spotify é fato.",
+    "importance": "É a série que explica como o streaming venceu a pirataria — e como uma startup sueca mudou para sempre o jeito de ouvir música no mundo todo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Playlist (TV series)",
+        "url": "https://en.wikipedia.org/wiki/The_Playlist_(TV_series)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "super-pumped-uber-serie-2022-2026-12-18",
+    "title": "Super Pumped: a série que conta a ascensão e a queda de Travis Kalanick no Uber",
+    "dek": "Primeira temporada (2022) dramatiza a fundação do Uber, a partir do livro de Mike Isaac.",
+    "summary": "Super Pumped — A Batalha pelo Uber (2022), série baseada no livro de Mike Isaac, dramatiza a ascensão e a queda de Travis Kalanick (Joseph Gordon-Levitt), cofundador e primeiro presidente do Uber. A série mostra como Kalanick transformou um aplicativo de carros em uma empresa global — com táticas agressivas de crescimento, brigas com taxistas e reguladores e uma cultura interna que terminou em escândalos e na sua saída da empresa em 2017. É uma dramatização a partir de fatos reais documentados por jornalistas; os diálogos e algumas cenas são recriados.",
+    "importance": "É a série que mostra o outro lado do 'crescer a qualquer custo' — e por que o Uber virou o maior exemplo de como uma startup pode ganhar o mundo e quase perder tudo no caminho.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Super Pumped",
+        "url": "https://en.wikipedia.org/wiki/Super_Pumped",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "the-dropout-theranos-minisserie-2022-2026-12-18",
+    "title": "The Dropout: a minissérie que conta a fraude bilionária da Theranos",
+    "dek": "Amanda Seyfried vive Elizabeth Holmes na produção do Hulu (2022), vencedora do Globo de Ouro.",
+    "summary": "The Dropout (2022), minissérie do Hulu criada por Elizabeth Meriwether, conta a ascensão e a queda de Elizabeth Holmes (Amanda Seyfried), que largou Stanford para fundar a Theranos, uma empresa que prometia revolucionar os exames de sangue com apenas uma gota do dedo. A empresa chegou a valer US$ 10 bilhões — até que se descobriu que a tecnologia não funcionava. Holmes foi condenada por fraude contra investidores a 11 anos e três meses de prisão. Amanda Seyfried venceu o Globo de Ouro de melhor atriz pela interpretação. A série é baseada no podcast investigativo do ABC News e segue os fatos do caso.",
+    "importance": "É a série que conta a maior fraude de startup da história — e o aviso mais claro de que nem toda promessa de 'revolucionar o mundo' resiste a uma pergunta simples: isso funciona de verdade?",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Dropout (miniseries)",
+        "url": "https://en.wikipedia.org/wiki/The_Dropout_(miniseries)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "wecrashed-wework-minisserie-2022-2026-12-18",
+    "title": "WeCrashed: a minissérie que conta o boom e a queda da WeWork",
+    "dek": "Jared Leto e Anne Hathaway vivem Adam e Rebekah Neumann na produção da Apple TV+ (2022).",
+    "summary": "WeCrashed (2022), minissérie da Apple TV+ criada por Drew Crevello e Lee Eisenberg, conta a ascensão e a queda da WeWork, a empresa de escritórios compartilhados que chegou a valer US$ 47 bilhões em 2019 e desabou quando os números não fecharam. Jared Leto vive o fundador Adam Neumann e Anne Hathaway vive a esposa e cofundadora Rebekah Neumann, no centro de uma história de ambição, carisma e uma empresa que vendia 'comunidade' enquanto alugava escritórios. Baseada no podcast 'WeCrashed: The Rise and Fall of WeWork', a série mistura fatos e personagens romanceados — mas o colapso da WeWork é fato.",
+    "importance": "É a série que mostra como uma startup pode valer dezenas de bilhões sem dar lucro — e o que acontece quando o mercado resolve olhar os números de verdade.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · WeCrashed",
+        "url": "https://en.wikipedia.org/wiki/WeCrashed",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "o-jogo-da-imitacao-alan-turing-2014-2026-12-18",
+    "title": "O Jogo da Imitação: o filme que conta como Alan Turing quebrou o Enigma",
+    "dek": "Benedict Cumberbatch vive Turing no longa de 2014, vencedor do Oscar de melhor roteiro adaptado.",
+    "summary": "O Jogo da Imitação (2014), dirigido por Morten Tyldum, conta a história de Alan Turing (Benedict Cumberbatch), o matemático britânico que, na Segunda Guerra Mundial, liderou a equipe que quebrou o código Enigma, usado pela Alemanha nazista para cifrar mensagens. A máquina que Turing construiu em Bletchley Park é considerada um dos ancestrais do computador moderno — e muitos historiadores dizem que o trabalho dele encurtou a guerra em anos. O filme venceu o Oscar de melhor roteiro adaptado. Turing foi perseguido depois da guerra por ser homossexual e só foi perdoado oficialmente pelo Reino Unido em 2013. O filme dramatiza alguns fatos, mas o núcleo — Enigma, Bletchley Park e a perseguição — é história real.",
+    "importance": "É o filme que apresentou ao grande público o pai da computação — e a história de um gênio que salvou milhões de vidas e foi punido por quem ele era.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · The Imitation Game",
+        "url": "https://en.wikipedia.org/wiki/The_Imitation_Game",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "halt-and-catch-fire-serie-pc-2014-2026-12-18",
+    "title": "Halt and Catch Fire: a série sobre a corrida para construir o PC nos anos 80",
+    "dek": "Série da AMC (2014–2017), em 4 temporadas, do clone do IBM PC ao nascimento da internet.",
+    "summary": "Halt and Catch Fire (2014–2017), série da AMC, acompanha um trio improvável — o executivo ambicioso Joe MacMillan (Lee Pace), o engenheiro Gordon Clark (Scoot McNairy) e a programadora prodígio Cameron Howe (Mackenzie Davis) — na corrida para construir um clone do PC da IBM por engenharia reversa nos anos 80, e depois na criação dos primeiros serviços online nos anos 90. Em 4 temporadas, a série mistura personagens fictícios com a história real da computação pessoal: a série é ficção, mas o pano de fundo — o PC, os BBS, a chegada da internet — é a história que transformou o mundo.",
+    "importance": "É a série que conta, como nenhuma outra, como o computador saiu das empresas e entrou nas casas — e como a internet nasceu de gente tentando construir algo que ninguém tinha pedido.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Halt and Catch Fire (TV series)",
+        "url": "https://en.wikipedia.org/wiki/Halt_and_Catch_Fire_(TV_series)",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+  {
+    "id": "tron-filme-1982-2026-12-18",
+    "title": "Tron: o filme de 1982 que imaginou o mundo dentro do computador",
+    "dek": "Um programador é sugado para dentro de um sistema; pioneiro em computação gráfica no cinema.",
+    "summary": "Tron (1982), filme da Disney dirigido por Steven Lisberger, conta a história de Kevin Flynn (Jeff Bridges), um programador que é sugado para dentro de um computador e precisa sobreviver em um mundo digital governado por um programa tirano — participando de batalhas de discos e corridas de motos de luz. Tron foi um dos primeiros filmes a usar computação gráfica em larga escala: os efeitos foram tão novos para a época que o filme virou marco técnico, e a ideia de um mundo dentro da máquina virou referência para tudo que veio depois, de Matrix à realidade virtual.",
+    "importance": "É o filme que desenhou pela primeira vez como seria o mundo dentro do computador — e o pioneiro dos efeitos que hoje sustentam o cinema e os games.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-18T12:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Wikipédia · Tron",
+        "url": "https://en.wikipedia.org/wiki/Tron",
+        "publishedAt": "2026-12-18"
+      }
+    ]
+  },
+{
   "id": "snowden-heroi-ou-traidor-filme-2016-2026-12-18",
   "title": "Snowden — Herói ou Traidor: o filme que conta como a NSA vigiava o mundo",
   "dek": "Filme de Oliver Stone (2016) com Joseph Gordon-Levitt no papel de Edward Snowden.",
@@ -7946,4 +8402,5 @@ export const editorialItems = [
       }
     }
   },
+
 ];
