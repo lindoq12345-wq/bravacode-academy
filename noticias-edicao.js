@@ -1,5 +1,316 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+  {
+    "id": "sport-mixto-semifinal-2026-12-18",
+    "title": "Sport faz 4 a 0 no Mixto-PB e avança na Copa Maria Bonita",
+    "dek": "Time pernambucano fechou o Grupo A sem perder pontos.",
+    "summary": "O Sport derrotou o Mixto-PB na Ilha do Retiro, no Recife, em 18 de dezembro. Lívia, Ana Bia, Janaína Cristina e Andreza marcaram na partida que classificou as Leoas à semifinal.",
+    "importance": "O resultado define a vaga do Sport no mata-mata do torneio feminino do Nordeste.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Sport Club do Recife",
+        "url": "https://sportrecife.com.br/futebol-feminino/sport-vence-o-mixto-pb-por-4-a-0-e-garante-vaga-na-semifinal-da-copa-maria-bonita/",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Sport beats Mixto-PB 4–0 to reach Copa Maria Bonita semifinals",
+        "dek": "The Pernambuco club finished Group A with a perfect record.",
+        "summary": "Sport beat Mixto-PB at Ilha do Retiro in Recife on December 18. Lívia, Ana Bia, Janaína Cristina and Andreza scored as Sport reached the semifinals.",
+        "importance": "The result secures Sport a place in the knockout stage of the Northeastern women's tournament."
+      },
+      "zh-CN": {
+        "title": "累西腓体育4比0击败米斯托，晋级玛丽亚·博尼塔杯半决赛",
+        "dek": "这支伯南布哥州球队以全胜战绩结束A组比赛。",
+        "summary": "12月18日，累西腓体育在累西腓的伊利亚-杜雷蒂罗球场战胜来自帕拉伊巴州的米斯托。利维娅、安娜·比娅、雅奈娜·克里斯蒂娜和安德雷扎各进一球。",
+        "importance": "这场胜利为累西腓体育锁定了巴西东北部女子赛事的淘汰赛席位。"
+      },
+      "ru": {
+        "title": "«Спорт» победил «Мишто» 4:0 и вышел в полуфинал Кубка Марии Бониты",
+        "dek": "Клуб из Пернамбуку завершил выступление в группе A без потери очков.",
+        "summary": "18 декабря «Спорт» обыграл «Мишто» из Параибы на стадионе «Илья-ду-Ретиру» в Ресифи. Голы забили Ливия, Ана Биа, Жанаина Кристина и Андреза.",
+        "importance": "Победа обеспечила «Спорту» место в плей-офф женского турнира северо-востока Бразилии."
+      }
+    }
+  },
+  {
+    "id": "tesouro-plano-financiamento-2027-2026-12-18",
+    "title": "Plano do Tesouro prevê R$ 2,171 trilhões em financiamento para 2027",
+    "dek": "Vencimentos da dívida interna respondem pela maior parte da estimativa.",
+    "summary": "O Plano Anual de Financiamento, apresentado em 18 de dezembro, estima a necessidade líquida do governo federal em R$ 2,171 trilhões. O Tesouro calcula que R$ 2,047 trilhões correspondem a vencimentos da dívida interna em poder do mercado.",
+    "importance": "O plano ajuda a acompanhar como o Tesouro pretende refinanciar obrigações. O valor não equivale a um novo pacote de gastos.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério da Fazenda · Tesouro Nacional",
+        "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/tesouro-nacional-estima-necessidade-de-r-2-17-trilhoes-para-financiar-o-governo-federal-em-2027/",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazil's Treasury projects R$2.171 trillion in financing needs for 2027",
+        "dek": "Maturing domestic debt accounts for most of the estimate.",
+        "summary": "The annual funding plan released on December 18 estimates federal net financing needs at R$2.171 trillion. According to the Treasury, R$2.047 trillion is domestic debt held by the market that falls due.",
+        "importance": "The plan shows how the Treasury intends to refinance obligations. The figure is not a new spending package."
+      },
+      "zh-CN": {
+        "title": "巴西国库预计2027年融资需求为2.171万亿雷亚尔",
+        "dek": "到期国内债务占预计需求的大部分。",
+        "summary": "12月18日发布的年度融资计划预计，巴西联邦政府的净融资需求为2.171万亿雷亚尔。国库估计，其中2.047万亿雷亚尔为市场持有的到期国内债务。",
+        "importance": "该计划有助于了解国库如何为到期债务再融资。这一数字并不代表新增支出计划。"
+      },
+      "ru": {
+        "title": "Казначейство Бразилии оценило потребность в финансировании на 2027 год в 2,171 трлн реалов",
+        "dek": "Основную часть оценки составляет погашаемый внутренний долг.",
+        "summary": "Годовой план, представленный 18 декабря, оценивает чистую потребность федерального правительства в финансировании в 2,171 трлн реалов. Из них 2,047 трлн приходится на погашаемый внутренний долг у участников рынка.",
+        "importance": "План показывает, как казначейство собирается рефинансировать обязательства. Эта сумма не означает новый пакет расходов."
+      }
+    }
+  },
+  {
+    "id": "circulagov-reuso-bens-2026-12-18",
+    "title": "CirculaGov reúne bens federais disponíveis para reaproveitamento",
+    "dek": "Órgãos e organizações habilitadas podem manifestar interesse pela plataforma.",
+    "summary": "O Ministério da Gestão lançou em 18 de dezembro o CirculaGov, que substitui o Doações.gov.br. Qualquer pessoa pode consultar anúncios de itens como computadores e móveis sem login; pedidos de recebimento seguem as regras de habilitação.",
+    "importance": "Equipamentos que deixaram de servir a um órgão podem ser aproveitados em outros serviços públicos e projetos sociais.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério da Gestão",
+        "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/governo-lanca-plataforma-para-reaproveitamento-de-bens-publicos",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "CirculaGov lists Brazilian federal assets available for reuse",
+        "dek": "Public bodies and eligible organizations can express interest on the platform.",
+        "summary": "Brazil's Ministry of Management launched CirculaGov on December 18 to replace Doações.gov.br. Anyone can browse listings for items such as computers and furniture without logging in; requests are subject to eligibility rules.",
+        "importance": "Equipment no longer needed by one agency can be reused in other public services and social projects."
+      },
+      "zh-CN": {
+        "title": "巴西CirculaGov平台汇集可再利用的联邦资产",
+        "dek": "公共机构和符合条件的组织可在平台上表达接收意向。",
+        "summary": "巴西管理部于12月18日推出CirculaGov，取代Doações.gov.br。公众无需登录即可浏览电脑、家具等物品信息，申请接收则须符合资格规定。",
+        "importance": "一个机构不再使用的设备，可以由其他公共服务机构或社会项目继续使用。"
+      },
+      "ru": {
+        "title": "CirculaGov показывает федеральное имущество Бразилии, доступное для повторного использования",
+        "dek": "Госорганы и организации, отвечающие требованиям, могут подать заявку через платформу.",
+        "summary": "18 декабря Министерство управления запустило CirculaGov на смену Doações.gov.br. Объявления о компьютерах, мебели и других вещах доступны без входа; правила допуска действуют для заявителей.",
+        "importance": "Больше не нужное одному ведомству оборудование может использоваться в других госслужбах и социальных проектах."
+      }
+    }
+  },
+  {
+    "id": "webb-hebe-estrelas-primordiais-2026-12-18",
+    "title": "James Webb encontra novos indícios de estrelas primordiais em Hebe",
+    "dek": "Os espectros mostram hidrogênio e hélio sem linhas detectadas de elementos mais pesados.",
+    "summary": "Em 18 de dezembro, a NASA divulgou observações da galáxia Hebe, vista como era cerca de 440 milhões de anos após o Big Bang. Pelo menos dois aglomerados mostraram sinais compatíveis com estrelas da primeira geração.",
+    "importance": "A assinatura ajuda a investigar como nasceram as primeiras estrelas. É evidência compatível, não comprovação definitiva.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "NASA Science",
+        "url": "https://science.nasa.gov/missions/webb/evidence-stacks-up-nasas-webb-details-some-of-first-stars-to-form/",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "James Webb finds new clues to primordial stars in Hebe",
+        "dek": "Spectra show hydrogen and helium without detected lines from heavier elements.",
+        "summary": "On December 18, NASA released observations of the Hebe galaxy as it appeared around 440 million years after the Big Bang. At least two clusters displayed signals consistent with first-generation stars.",
+        "importance": "The signature helps scientists investigate the first stars. It is supporting evidence, not definitive proof."
+      },
+      "zh-CN": {
+        "title": "韦布望远镜在赫柏星系发现原初恒星的新线索",
+        "dek": "光谱显示有氢和氦，未检测到较重元素的谱线。",
+        "summary": "12月18日，美国宇航局发布了赫柏星系的观测结果，呈现的是大爆炸后约4.4亿年时的景象。至少两个星团的信号与第一代恒星的特征相符。",
+        "importance": "这些特征有助于研究最早恒星的形成。它们提供支持性证据，而非最终证明。"
+      },
+      "ru": {
+        "title": "Телескоп Уэбба нашёл новые признаки первых звёзд в галактике Геба",
+        "dek": "В спектрах есть водород и гелий, но не обнаружены линии более тяжёлых элементов.",
+        "summary": "18 декабря НАСА опубликовало наблюдения галактики Геба, какой она была примерно через 440 млн лет после Большого взрыва. Сигналы как минимум двух скоплений согласуются с признаками звёзд первого поколения.",
+        "importance": "Эти данные помогают исследовать происхождение первых звёзд, но не служат окончательным доказательством."
+      }
+    }
+  },
+  {
+    "id": "hyundai-project-n-gt-2026-12-18",
+    "title": "Hyundai N prepara carro GT voltado a equipes clientes",
+    "dek": "O Project N GT é um projeto de pista, não um lançamento de rua.",
+    "summary": "Anunciado em 18 de dezembro, o Project N GT será desenvolvido com motor dianteiro e tração traseira para corridas de entrada da categoria GT. A Hyundai prevê dar mais detalhes técnicos e de competição em 2027.",
+    "importance": "É a estreia da Hyundai N nesse segmento de carros de corrida para equipes clientes; ainda não há preço ou venda anunciados para o público.",
+    "category": "tech",
+    "desk": "auto",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Hyundai Motor · Newsroom",
+        "url": "https://www.hyundai.com/worldwide/en/newsroom/detail/0000001322",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Hyundai N is developing a GT car for customer racing teams",
+        "dek": "Project N GT is a track project, not a road-car launch.",
+        "summary": "Announced on December 18, Project N GT will be developed with a front engine and rear-wheel drive for entry-level GT racing. Hyundai expects to share more technical and competition details in 2027.",
+        "importance": "It marks Hyundai N's entry into customer GT racing. No retail price or consumer sales have been announced."
+      },
+      "zh-CN": {
+        "title": "现代N品牌为客户车队开发GT赛车",
+        "dek": "Project N GT面向赛道，并非公路车型发布。",
+        "summary": "12月18日公布的Project N GT计划采用前置发动机和后轮驱动，面向入门级GT赛事。现代预计在2027年公布更多技术和参赛细节。",
+        "importance": "这是现代N品牌首次进入客户GT赛车领域，目前尚未公布面向消费者的定价或销售计划。"
+      },
+      "ru": {
+        "title": "Hyundai N разрабатывает гоночный GT для клиентских команд",
+        "dek": "Project N GT предназначен для трассы, а не для дороги.",
+        "summary": "Проект представили 18 декабря. Машину с передним расположением двигателя и задним приводом разрабатывают для начального уровня гонок GT. Подробности об автомобиле и соревнованиях Hyundai планирует дать в 2027 году.",
+        "importance": "Это выход Hyundai N в сегмент клиентских гонок GT. Розничная цена и продажи не объявлены."
+      }
+    }
+  },
+  {
+    "id": "china-plano-ruido-2030-2026-12-18",
+    "title": "China detalha metas de combate ao ruído até 2030",
+    "dek": "Plano nacional abrange obras, indústrias, transportes e atividades do dia a dia.",
+    "summary": "Em comunicado divulgado no portal do governo em 18 de dezembro, autoridades explicaram o plano nacional 2026–2030. Entre as metas está atingir, até 2030, 90% de conformidade noturna nas zonas acústicas monitoradas.",
+    "importance": "A estratégia procura reduzir o ruído em áreas residenciais e incentiva ferramentas como mapas acústicos para orientar ações.",
+    "category": "politica",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Governo da China · Xinhua",
+        "url": "https://english.www.gov.cn/news/202612/18/content_WS6b251687c6d00ca5f9a0f0aa.html",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "China outlines noise-control targets through 2030",
+        "dek": "The national plan covers construction, industry, transport and everyday activity.",
+        "summary": "In an explanation published on the government's portal on December 18, officials outlined the 2026–2030 national plan. One target is 90% nighttime compliance in monitored acoustic zones by 2030.",
+        "importance": "The strategy seeks to reduce residential noise and encourages tools such as noise maps to guide action."
+      },
+      "zh-CN": {
+        "title": "中国公布到2030年的噪声治理目标细节",
+        "dek": "国家方案涵盖施工、工业、交通和日常社会活动。",
+        "summary": "12月18日，中国政府门户网站发布对2026至2030年国家行动方案的解读。目标之一是到2030年底，全国声环境功能区夜间达标率达到90%。",
+        "importance": "该方案力求减少居住区噪声，并鼓励使用噪声地图等工具来指导治理。"
+      },
+      "ru": {
+        "title": "Китай уточнил цели борьбы с шумом до 2030 года",
+        "dek": "Национальный план охватывает стройки, промышленность, транспорт и бытовые источники.",
+        "summary": "В разъяснении, опубликованном на правительственном портале 18 декабря, описан план на 2026–2030 годы. Одна из целей — соблюдение ночных норм в 90% контролируемых акустических зон к 2030 году.",
+        "importance": "Стратегия направлена на снижение шума в жилых районах и предлагает использовать карты шума для планирования мер."
+      }
+    }
+  },
+  {
+    "id": "russia-juros-14-dez-2026-12-18",
+    "title": "Banco da Rússia mantém juros em 14% ao ano",
+    "dek": "Autoridade vê pressão nos preços e diz que vai avaliar se será necessário elevar a taxa.",
+    "summary": "Em 18 de dezembro, o Banco da Rússia manteve a taxa básica em 14%. A instituição avaliou que o ritmo subjacente de alta dos preços segue entre 5% e 7% em termos anualizados e deixou uma eventual alta para decisões futuras.",
+    "importance": "A decisão mantém o custo de referência do crédito. A menção a uma possível alta é um sinal, não um reajuste anunciado.",
+    "category": "economia",
+    "region": "mundo",
+    "country": "russia",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Banco da Rússia",
+        "url": "https://www.cbr.ru/press/pr/?file=18122026_133000key.htm",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Bank of Russia holds key rate at 14%",
+        "dek": "The central bank sees price pressures and will assess whether a rate increase is needed.",
+        "summary": "On December 18, the Bank of Russia kept its key rate at 14%. It estimated underlying price growth at an annualized 5% to 7% and left any rate increase for later decisions.",
+        "importance": "The decision leaves the benchmark for borrowing costs unchanged. A possible increase is a signal, not an announced hike."
+      },
+      "zh-CN": {
+        "title": "俄罗斯央行将关键利率维持在14%",
+        "dek": "央行认为价格压力加大，将评估是否需要加息。",
+        "summary": "12月18日，俄罗斯央行将关键利率维持在14%，估计潜在价格涨幅按年率计算为5%至7%。是否加息将留待后续会议决定。",
+        "importance": "基准融资成本暂未改变。提到加息可能性并不等于已宣布加息。"
+      },
+      "ru": {
+        "title": "Банк России сохранил ключевую ставку на уровне 14%",
+        "dek": "Регулятор отмечает усиление ценового давления и оценит необходимость повышения ставки.",
+        "summary": "18 декабря Банк России сохранил ключевую ставку на уровне 14%. Устойчивый рост цен регулятор оценил в 5–7% в годовом выражении, оставив вопрос о повышении на будущие заседания.",
+        "importance": "Ориентир стоимости заимствований не изменился. Допущение о повышении ставки — сигнал, а не решение."
+      }
+    }
+  },
+  {
+    "id": "ray-gunn-estreia-2026-12-18",
+    "title": "Ray Gunn leva ficção científica policial à Netflix",
+    "dek": "Animação acompanha um detetive particular numa metrópole retrofuturista.",
+    "summary": "Ray Gunn estreou em 18 de dezembro no catálogo brasileiro. Em Metropia, uma investigação envolve o detetive Raymond Gunn, alienígenas e a estrela Venus Nova.",
+    "importance": "A estreia combina animação, visual retrofuturista e investigação policial em uma alternativa às séries de fim de ano.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Netflix Tudum · lançamentos de 18/12",
+        "url": "https://www.netflix.com/tudum/articles/what-to-watch-on-netflix-december-18-2026",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Ray Gunn brings animated sci-fi noir to Netflix",
+        "dek": "A private detective investigates a case in a retrofuturistic city.",
+        "summary": "Ray Gunn premiered in Brazil's Netflix catalog on December 18. In Metropia, an investigation draws together private detective Raymond Gunn, aliens and celebrity Venus Nova.",
+        "importance": "The release combines animation, retrofuturistic design and detective fiction as an alternative to holiday series."
+      },
+      "zh-CN": {
+        "title": "动画《Ray Gunn》登陆Netflix，融合科幻与侦探故事",
+        "dek": "一名私家侦探在复古未来风格的都市调查案件。",
+        "summary": "《Ray Gunn》于12月18日上线Netflix巴西片库。影片设定在都市Metropia，一起案件牵涉私家侦探雷蒙德·冈恩、外星人和明星维纳斯·诺瓦。",
+        "importance": "影片将动画、复古未来视觉和侦探故事结合，为年末观众提供另一种选择。"
+      },
+      "ru": {
+        "title": "Анимационный детектив Ray Gunn вышел на Netflix",
+        "dek": "Частный сыщик расследует дело в ретрофутуристическом городе.",
+        "summary": "Ray Gunn появился в бразильском каталоге Netflix 18 декабря. В Метропии расследование сводит частного детектива Рэймонда Ганна, инопланетян и звезду Венус Нову.",
+        "importance": "Фильм сочетает анимацию, ретрофутуризм и детективный сюжет, предлагая альтернативу праздничным сериалам."
+      }
+    }
+  },
 {
     "id": "citizenfour-documentario-snowden-2014-2026-12-18",
     "title": "Citizenfour: o documentário que filmou Snowden na semana do vazamento",
