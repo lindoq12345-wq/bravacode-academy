@@ -104,6 +104,39 @@
           "status": "programado",
           "type": "video",
           "videoId": "0NECPaJGvTk"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-19",
+          "detail": "Al Qadsiah × Al Ahli · Semifinal da Supercopa Saudita · 13:00 (Brasília)",
+          "id": "goat-al-qadsiah-al-ahli-2026-12-19",
+          "kind": "Al Qadsiah × Al Ahli · Semifinal da Supercopa Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "3YYYHIns4TU"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-19",
+          "detail": "Vitória-BA × Sampaio Corrêa-MA · Copa Maria Bonita · 15:00 (Brasília)",
+          "id": "goat-vitoria-sampaio-correa-2026-12-19",
+          "kind": "Vitória-BA × Sampaio Corrêa-MA · Copa Maria Bonita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "OzF-SUgH64s"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-19",
+          "detail": "Juventude-SE × Ceará-CE · Copa Maria Bonita · 20:00 (Brasília)",
+          "id": "goat-juventude-se-ceara-2026-12-19",
+          "kind": "Juventude-SE × Ceará-CE · Copa Maria Bonita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "vdiAV50Mf6k"
         }
       ],
       "title": null
