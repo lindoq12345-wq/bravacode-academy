@@ -1,5 +1,391 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+    "id": "vingadores-doutor-destino-maior-estreia-cinemas-brasil-2026-12-19",
+    "title": "Vingadores: Doutor Destino faz a maior estreia da história dos cinemas brasileiros",
+    "dek": "R$ 40,92 milhões e 1,58 milhão de pessoas em um dia, segundo a Rentrak Brasil; ao mesmo tempo, o filme tem 42% no Rotten Tomatoes, a pior nota de um filme do MCU.",
+    "summary": "Vingadores: Doutor Destino, da Marvel, estreou na quarta-feira (16/12) com a maior bilheteria de um dia de estreia já registrada no Brasil: R$ 40,92 milhões e 1,58 milhão de espectadores, segundo a Rentrak Brasil. O valor é 45,6% acima dos R$ 28,1 milhões de Vingadores: Ultimato em 2019, até então a referência de abertura no país. Ao mesmo tempo, o filme divide opiniões: no Rotten Tomatoes, a crítica marca 42% nesta sexta-feira (18/12), a pior nota de um filme do Universo Cinematográfico Marvel, enquanto o público nas salas lotou a estreia.",
+    "importance": "É o filme-evento do ano no Brasil e o assunto do momento entre os fãs — recorde de bilheteria e recorde de divisão entre crítica e público ao mesmo tempo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL Splash · Novo Vingadores arrecada R$ 40,92 milhões e tem estreia recorde no Brasil", "url": "https://www.uol.com.br/splash/noticias/2026/12/17/novo-vingadores-arrecada-r-4092-milhoes-e-tem-estreia-recorde-no-brasil.ghtm", "publishedAt": "2026-12-17"},
+        {"name": "Omelete · Vingadores: Doutor Destino quebra recorde e tem a maior estreia da história", "url": "https://www.omelete.com.br/filmes/vingadores-doutor-destino-estreia-historica-brasil", "publishedAt": "2026-12-17"}
+    ]
+},
+{
+    "id": "gemini-helium-google-mais-rapido-barato-2026-12-19",
+    "title": "Google lança o Gemini Helium, modelo mais rápido e econômico que o Hydrogen",
+    "dek": "Lançado em 18/12, ele iguala a inteligência máxima do Hydrogen usando mais de 40% menos tokens de saída e já está na API, no AI Studio e no app Gemini.",
+    "summary": "O Google apresentou em 18/12 o Gemini Helium, novo modelo de IA feito para alto volume de tarefas, subagentes em paralelo e código — e que substitui o Hydrogen, lançado pouco mais de um mês antes. Segundo o Google, ele iguala a inteligência máxima do Hydrogen usando mais de 40% menos tokens de saída. Custa US$ 1,50 por milhão de tokens de entrada e US$ 7,50 por milhão de saída, com janela de 1 milhão de tokens, e já está na API do Gemini, no AI Studio, no Antigravity, no app Gemini e no Modo IA da Busca para assinantes Pro e Ultra. No índice de inteligência da Artificial Analysis, marca 55 pontos no nível máximo, contra 50 do Hydrogen.",
+    "importance": "É o segundo modelo principal do Google em pouco mais de um mês e barateia o uso de IA em escala para desenvolvedores e empresas — os números são do próprio Google, não de medição independente.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Google Blog · Gemini Helium: fast AI for high-volume workloads", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/", "publishedAt": "2026-12-18"},
+        {"name": "9to5Google · Google announces Gemini Helium to replace Hydrogen", "url": "https://9to5google.com/2026/12/18/gemini-helium/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "openai-gpt-live-12-voz-video-tempo-real-2026-12-19",
+    "title": "OpenAI lança GPT-Live-1.2: o ChatGPT agora ouve, fala e vê ao mesmo tempo",
+    "dek": "Modelo de voz em tempo real ganha vídeo full-duplex: câmera e tela compartilhada entram na conversa; vira o padrão de voz dos planos pagos.",
+    "summary": "A OpenAI lançou em 18/12 o GPT-Live-1.2, modelo de voz em tempo real que agora processa vídeo full-duplex: ele escuta, fala e enxerga a câmera ou a tela compartilhada ao mesmo tempo. Virou o modelo de voz padrão do ChatGPT para assinantes Plus, Pro, Business e Enterprise, com vídeo ao vivo e compartilhamento de tela no iOS e no Android; os planos Free e Go recebem uma versão mais leve, a Quip. Na API, a sessão custa US$ 0,05 por minuto com áudio e US$ 0,07 por minuto com vídeo. São 15 vozes novas no ChatGPT, 41 no total em 11 idiomas. A própria OpenAI avisa que o vídeo pode errar movimentos rápidos e ler textos pequenos errado.",
+    "importance": "É a primeira vez que o modo de voz do ChatGPT enxerga o que o usuário mostra, o que muda o atendimento por voz, o suporte técnico e a ajuda passo a passo.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Sulat · OpenAI GPT-Live-1.2 with live video, tested against 1.1", "url": "https://news.sulat.com/2026/12/19/gpt-live-video/", "publishedAt": "2026-12-19"},
+        {"name": "Dealroom · OpenAI's GPT-Live-1.2 adds live video at $0.05 per minute in the API", "url": "https://dealroom.co/news/183452-openai-s-gpt-live-1-2-adds-live-video-at-0-05-per-minute-in-the-api/", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "meta-muse-glimmer-15-modelo-aberto-local-2026-12-19",
+    "title": "Meta libera o Muse Glimmer 1.5, modelo aberto de 30 bilhões de parâmetros para rodar no PC",
+    "dek": "Pesos abertos sob licença Apache 2.0, feito para agentes de código num Mac ou PC com uma única GPU; 1 milhão de tokens de contexto cabem em 32 GB.",
+    "summary": "A Meta publicou em 18/12 o Muse Glimmer 1.5, modelo multimodal de 30 bilhões de parâmetros com pesos abertos sob licença Apache 2.0, feito para agentes de código rodando em um Mac ou PC com uma única GPU de consumo. Com quantização em 4 bits, a Meta diz que 32 GB de memória comportam 1 milhão de tokens de contexto. No índice de inteligência da Artificial Analysis, marca 31 pontos — o maior entre os modelos abertos abaixo de 40 bilhões de parâmetros. A empresa também liberou o motor local de código aberto muse-inference. A Meta não oferece o modelo na própria API no lançamento: o caminho é rodar em casa.",
+    "importance": "É o modelo aberto mais forte abaixo de 40 bilhões de parâmetros e permite rodar um agente de código em casa, sem depender de nuvem paga — no espírito do time de agentes do BravaCode.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "LLMs Ranked · Meta's Muse Glimmer 1.5: a 30B open model for local agents", "url": "https://llmsranked.com/news/muse-glimmer-1-5-launch/", "publishedAt": "2026-12-19"},
+        {"name": "AI Frontier Post · Meta's Muse Glimmer 1.5 is a 30B open model built to run agents on one GPU", "url": "https://aifrontierpost.com/articles/meta-muse-glimmer-1-5-local-agentic-model-dec18/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "byd-terceira-marca-mais-vendida-brasil-dolphin-mini-2026-12-19",
+    "title": "BYD vira a 3ª marca mais vendida do Brasil e Dolphin Mini lidera os elétricos em dezembro",
+    "dek": "13,3 mil emplacamentos e 10% do mercado na primeira quinzena de dezembro, atrás só de Volkswagen e Fiat; Dolphin Mini soma 5.064 elétricos até o dia 17.",
+    "summary": "A BYD foi a terceira marca mais vendida do Brasil na primeira quinzena de dezembro, com 13,3 mil emplacamentos e 10% do mercado, atrás só de Volkswagen e Fiat, segundo levantamento da Bright Consulting. O Dolphin Mini lidera os elétricos no mês, com 5.064 unidades até o dia 17, segundo parcial da Fenabrave — e é o carro elétrico mais vendido do ano no país. Os eletrificados já são 26,7% das vendas, quase o dobro dos 13,9% de um ano atrás. Feito em Camaçari (BA), o Dolphin Mini 2027 custa R$ 118.990 na versão GL e R$ 119.990 na GS.",
+    "importance": "Uma marca chinesa no pódio geral de vendas mostra que o elétrico deixou de ser nicho no Brasil — e o Dolphin Mini, feito na Bahia, é o símbolo dessa virada.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "CoteAgora · BYD chega ao pódio de vendas no Brasil com 10% de participação", "url": "https://coteagora.com/2026/12/18/byd-chega-ao-podio-de-vendas-no-brasil-com-10-de-participacao/", "publishedAt": "2026-12-18"},
+        {"name": "Webmotors · 20 carros elétricos mais vendidos em dezembro de 2026 – até o dia 17", "url": "https://www.webmotors.com.br/wm1/mercado-automotivo/20-carros-eletricos-mais-vendidos-dez-26-17", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "congresso-derruba-18-vetos-lula-reajustes-servidores-2026-12-19",
+    "title": "Congresso derruba 18 vetos de Lula e restabelece reajustes de servidores",
+    "dek": "Judiciário e MPU voltam a ter 8% em julho de 2027 e mais 8% em julho de 2028; caíram também os vetos ao Contrato de Primeiro Emprego e à dispensa fiscal de cidades pequenas.",
+    "summary": "Na sessão conjunta de quinta-feira (17/12), o Congresso Nacional derrubou 18 vetos presidenciais (seis integrais) e manteve 23. Entre os trechos restabelecidos estão os reajustes de 8% em julho de 2027 e mais 8% em julho de 2028 para servidores do Judiciário e do Ministério Público da União; no Senado e no TCU, valem os reajustes escalonados de 2027 a 2029, sem os efeitos retroativos. Também caíram os vetos ao Programa Contrato de Primeiro Emprego (jovens de 18 a 29 anos sem carteira assinada), à dispensa de comprovação fiscal para municípios de até 65 mil habitantes e à idade máxima nacional em concursos da PM e dos Bombeiros (35 anos, ou 40 para médicos e áreas especializadas). Estimativas apontam impacto de cerca de R$ 2,2 bilhões em 2027 só com os reajustes dos quatro órgãos.",
+    "importance": "A derrubada muda o Orçamento e a folha de pagamento do funcionalismo a partir de 2027 e reativa regras que afetam jovens em busca do primeiro emprego e milhares de prefeituras.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "13 News · Congresso derruba 18 vetos e restabelece reajustes de servidores", "url": "https://13news.com.br/congresso-derruba-18-vetos-e-restabelece-reajustes-de-servidores/", "publishedAt": "2026-12-17"},
+        {"name": "Acessa · Congresso derruba 18 vetos e restabelece reajustes de servidores", "url": "https://www.acessa.com/politica/2026/12/346523-congresso-derruba-18-vetos-e-restabelece-reajustes-de-servidores.html", "publishedAt": "2026-12-17"}
+    ]
+},
+{
+    "id": "lula-confirma-padilha-saude-marcio-elias-defesa-2026-12-19",
+    "title": "Lula confirma Padilha na Saúde e Márcio Elias Rosa na Defesa; equipe está '99% pronta'",
+    "dek": "Com os dois nomes de 17/12, chegam a quatro os ministros anunciados para o mandato que começa em janeiro de 2027: Trabuco na Fazenda e Alckmin na Segurança Pública.",
+    "summary": "O presidente Lula confirmou em 17/12 que Alexandre Padilha continua no Ministério da Saúde e que Márcio Elias Rosa, atual ministro do Desenvolvimento, Indústria, Comércio e Serviços, assume o Ministério da Defesa no mandato que começa em janeiro de 2027, no lugar de José Múcio Monteiro. Com os dois nomes, chegam a quatro os ministros anunciados: Luiz Carlos Trabuco na Fazenda e Geraldo Alckmin no novo Ministério da Segurança Pública. Lula afirmou que o ministério 'já está 99% pronto' e que os demais nomes saem 'no tempo certo'. A posse do novo mandato será em 5 de janeiro de 2027.",
+    "importance": "Define a continuidade da Saúde e o comando das Forças Armadas no próximo governo, a 18 dias da posse.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Brasil Confidencial · Lula mantém Padilha na Saúde para novo mandato", "url": "https://brasilconfidencial.com.br/post/lula-mantem-padilha-na-saude-para-novo-mandato", "publishedAt": "2026-12-17"},
+        {"name": "Revista Poder · Governo Lula começa a ganhar forma com ministros e aliados definidos", "url": "https://revistapoder.com.br/2026/12/17/governo-lula-comeca-a-ganhar-forma-com-ministros-e-aliados-definidos/amp/", "publishedAt": "2026-12-17"}
+    ]
+},
+{
+    "id": "tarcisio-diplomado-governador-sao-paulo-segundo-mandato-2026-12-19",
+    "title": "Tarcísio de Freitas é diplomado governador de São Paulo para o segundo mandato",
+    "dek": "Cerimônia do TRE-SP na Sala São Paulo entregou 172 diplomas, entre governador, vice, senadores e deputados; posse será em 6 de janeiro de 2027.",
+    "summary": "O governador Tarcísio de Freitas (Republicanos) e o vice Felício Ramuth (MDB) foram diplomados na manhã de sexta-feira (18/12) pelo Tribunal Regional Eleitoral de São Paulo, em cerimônia na Sala São Paulo, no centro da capital. Ao todo, 172 eleitos receberam diplomas, entre eles 94 deputados estaduais, 70 deputados federais e os senadores Guilherme Derrite e André do Prado. Tarcísio foi reeleito no primeiro turno, em 4 de outubro, com 62,65% dos votos válidos (14,49 milhões de votos); a posse do segundo mandato será em 6 de janeiro de 2027.",
+    "importance": "Encerra formalmente a eleição no maior estado do país e abre o segundo mandato de um governador que será peça central na política nacional até 2030.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Casa Civil SP · Governador e vice são diplomados para novo mandato à frente do Estado de SP", "url": "https://www.casacivil.sp.gov.br/sec_casa_civil/noticias/diplomacaogovernador", "publishedAt": "2026-12-18"},
+        {"name": "UOL · Tarcísio é diplomado governador de São Paulo por mais quatro anos", "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/18/tarcisio-governador-senadores-e-deputados-diplomacao-sao-paulo.ghtm", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "dolar-cai-565-ibovespa-estavel-ultima-sexta-ano-2026-12-19",
+    "title": "Dólar cai a R$ 5,65 e Ibovespa fecha estável na última sexta-feira útil do ano",
+    "dek": "Moeda americana recuou 0,31% no dia e 1,58% na semana; Bolsa subiu 0,02%, aos 165.061 pontos, sustentada pela Petrobras.",
+    "summary": "O dólar comercial fechou em queda de 0,31% nesta sexta-feira (18/12), cotado a R$ 5,659, acumulando baixa de 1,58% na semana, mesmo com a valorização da moeda americana no exterior. O Ibovespa ficou praticamente estável, com alta de 0,02%, aos 165.061 pontos, sustentado principalmente pelas ações da Petrobras, após a aprovação do Orçamento de 2027 pelo Congresso.",
+    "importance": "Fecha a semana do mercado com o real mais forte e a Bolsa perto da estabilidade, num dia marcado pela digestão do Orçamento aprovado.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL Economia · Fechamento: Bolsa e dólar em 18 de dezembro de 2026", "url": "https://economia.uol.com.br/cotacoes/noticias/redacao/2026/12/18/fechamento-bolsa-dolar-ibovespa-18-dezembro-2026.ghtm", "publishedAt": "2026-12-18"},
+        {"name": "Bora Investir (B3) · Ibovespa fecha praticamente estável no dia e na semana; dólar cai a R$ 5,65", "url": "https://borainvestir.b3.com.br/noticias/mercado/ibovespa-b3-fecha-praticamente-estavel-no-dia-e-na-semana-dolar-cai-a-r-565/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "segunda-parcela-13-salario-vence-18-dezembro-inss-2026-12-19",
+    "title": "Segunda parcela do 13º vence nesta sexta (18); INSS começa a pagar dezembro em 22/12",
+    "dek": "Prazo legal é 20/12, mas cai no domingo e o pagamento é antecipado; aposentados até um salário mínimo recebem de 22/12 a 8/1. Não há 14º salário: a proposta ainda tramita.",
+    "summary": "A segunda parcela do 13º salário dos trabalhadores com carteira assinada deve ser paga até esta sexta-feira, 18/12, porque o prazo legal (20/12) cai num domingo e o pagamento é antecipado para o último dia útil anterior. Já os benefícios do INSS de dezembro começam a ser pagos em 22/12 para quem recebe até um salário mínimo (R$ 1.621), seguindo pelo final do benefício até 8 de janeiro de 2027; quem recebe acima do piso começa em 4 de janeiro. Não há pagamento do 14º salário: a proposta ainda tramita na Câmara e não virou lei.",
+    "importance": "É o último dia útil para milhões de trabalhadores receberem a segunda parcela do 13º, e o calendário do INSS orienta aposentados e pensionistas sobre quando o dinheiro cai no fim do ano.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Carreiras/Empregos.com.br · 13º: 2ª parcela até 18/12 e calendário do INSS", "url": "https://carreiras.empregos.com.br/fechamento-de-contas-de-fim-de-ano-13o-2a-parcela-ate-18-12-e-calendario-do-inss/", "publishedAt": "2026-12-09"},
+        {"name": "Financia Certo · Calendário do INSS de dezembro terá pausa de quatro dias durante o Natal", "url": "https://www.financiacerto.com.br/noticias/calendario-do-inss-de-dezembro-tera-pausa-de-quatro-dias-durante-o-natal/", "publishedAt": "2026-12-13"}
+    ]
+},
+{
+    "id": "guia-17-celulares-abaixo-3-mil-brasil-2026-12-19",
+    "title": "Guia reúne 17 celulares abaixo de R$ 3 mil à venda no Brasil",
+    "dek": "Preços de 14 a 18/12: do TCL 60 NXTPAPER 4G, a R$ 1.329,90, ao Galaxy S25 FE, a R$ 2.998,80; Moto G Max 5G e Galaxy A57 5G entre os destaques.",
+    "summary": "Um levantamento com cotações de 14 a 18 de dezembro reuniu 17 celulares novos à venda no Brasil por até R$ 3 mil. O mais barato é o TCL 60 NXTPAPER 4G, a R$ 1.329,90; entre os destaques estão o Motorola Moto G Max 5G a R$ 1.763,10, o Galaxy A57 5G a R$ 1.979, o Motorola Edge 70 Fusion a R$ 1.998,90 no Pix e o Galaxy S25 FE a R$ 2.998,80 na loja oficial da Samsung no Mercado Livre. O levantamento compara bateria, câmeras, tela e atualizações de cada faixa de preço.",
+    "importance": "É o guia de fim de ano para quem quer trocar de celular sem passar de R$ 3 mil, com preços reais de lojas brasileiras nesta semana.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "ConexãoTC · Guia reúne 17 celulares abaixo de R$ 3 mil e mostra o que muda em cada faixa", "url": "https://conexaotc.com.br/post/9308/guia-reune-17-celulares-abaixo-de-r-3-mil-e-mostra-o-que-muda-em-cada-faixa-de", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "ucrania-abre-todos-capitulos-negociacao-ue-2026-12-19",
+    "title": "Ucrânia abre todos os capítulos de negociação para entrar na União Europeia",
+    "dek": "UE abriu em 18/12 os dois últimos grupos temáticos com Ucrânia e Moldávia; os seis clusters e os 33 capítulos estão abertos, mas nenhum prazo de entrada foi fixado.",
+    "summary": "A União Europeia abriu em 18/12, em conferência intergovernamental em Bruxelas, os últimos grupos de negociação de adesão com a Ucrânia e com a Moldávia — a agenda verde e conectividade (4) e recursos, agricultura e coesão (5). Com isso, os seis grupos temáticos e os 33 capítulos de negociação estão abertos para os dois países. O avanço agora depende do ritmo das reformas de cada país e do cumprimento de metas intermediárias de Estado de direito; o fechamento de capítulos pode começar em 2027. Nenhuma data de entrada foi fixada.",
+    "importance": "É o passo mais concreto da Ucrânia rumo à UE desde o início da guerra, com impacto direto na política europeia e no apoio ao país.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Borsa Italiana (Radiocor) · Ucraina: aperti negoziati sui due capitoli restanti per adesione alla Ue", "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/economia/dettaglio/ucraina-aperti-negoziati-sui-due-capitoli-restanti-per-adesione-alla-ue-nRC_18122026_1243_310111263.html", "publishedAt": "2026-12-18"},
+        {"name": "Resumente · Ucrania y Moldavia entran en la fase final para su adhesión a la Unión Europea", "url": "https://resumente.com/Ucrania-y-Moldavia-entran-en-la-fase-final-para-su-adhesion-a-la-Union-Europea", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "ponytail-skill-ia-menos-codigo-216-mil-estrelas-2026-12-19",
+    "title": "Ponytail: a skill que ensina a IA a escrever menos código passa de 216 mil estrelas",
+    "dek": "Projeto gratuito e aberto (MIT) de Dietrich Gebert: reaproveitar o que já existe antes de criar código novo, sem cortar validação, segurança ou testes.",
+    "summary": "O Ponytail, skill gratuita e de código aberto (licença MIT) criada por Dietrich Gebert, ensina agentes de IA a escrever só o código necessário — reaproveitando o que já existe no projeto antes de criar algo novo, sem cortar validação, segurança ou testes. Segundo o benchmark do próprio projeto, medido no Claude Code em 39 tarefas reais: -53% de código, -41% de tempo, -26% de custo e -45% de tokens — e ainda assim 98% da lógica de risco sai com teste (contra 68% sem a skill). O repositório, criado em junho de 2026, já soma mais de 216 mil estrelas no GitHub. Os números são do próprio projeto, não de medição independente.",
+    "importance": "O projeto virou referência mundial sobre como usar IA para programar sem inchar o código — e o BravaCode já usa a ideia nos seus próprios projetos.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "GitHub · DietrichGebert/ponytail", "url": "https://github.com/DietrichGebert/ponytail", "publishedAt": "2026-12-19"},
+        {"name": "AICoreUpdates · Ponytail review: free skill cuts AI code, not safety checks", "url": "https://aicoreupdates.com/article/ponytail-review-free-skill-cuts-ai-code-not-safety-checks", "publishedAt": "2026-12-13"}
+    ]
+},
+{
+    "id": "filosofia-platao-politica-governado-inferiores-2026-12-19",
+    "title": "Frase do dia — Platão: quem não participa da política acaba governado pelos inferiores",
+    "dek": "Em A República (Livro I, 347c), o filósofo grego (427–347 a.C.) escreveu que o maior castigo é ser governado por alguém pior do que nós.",
+    "summary": "A frase que circula em português — 'A penalização por você não participar na política é acabar sendo governado pelos seus inferiores' — é uma tradução adaptada do trecho 347c de A República, de Platão (427–347 a.C.): 'O maior dos castigos é ser governado por alguém pior do que nós, se não quisermos governar nós mesmos.' O sentido é o mesmo: quem se afasta da vida pública entrega o poder a quem se interessa por ele.",
+    "importance": "Um alerta de 2.400 anos atrás que continua atual: a omissão na política também é uma escolha — e tem consequência.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Wikiquote · Republic (Plato), 347c", "url": "https://en.wikiquote.org/wiki/Republic_(Plato)", "publishedAt": "2026-12-19"},
+        {"name": "Pensador · Pensamentos de Platão sobre política", "url": "https://www.pensador.com/pensamentos_platao_politica/", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "fatos-historias-reais-nec-237-funcionarios-ia-2026-12-19",
+    "title": "Fatos e Histórias Reais · A IA que cria novas IAs: o mistério dos 237 'funcionários' da NEC",
+    "dek": "A gigante japonesa anunciou um centro onde humanos governam 237 agentes de IA — e cerca de 50 deles foram desenhados pelas próprias IAs.",
+    "summary": "FATO: a NEC, gigante japonesa de tecnologia, criou em 1º de agosto de 2026 a divisão 'Corporate AI & Workforce', com 17 agentes de IA, e anunciou em 14/12 o AIOC, um centro onde humanos governam os agentes. O número de 237 agentes foi dado no briefing de 14/12 pelo vice-presidente Hiroshi Kodama (o comunicado oficial arredonda para 'cerca de 200'). Cada agente tem identidade própria e permissões por tarefa; há um auditor de IA independente e humanos podem desligar um agente em emergência. Cerca de 50 agentes já foram projetados por IA, após teste e aprovação humana, e o tempo de pedido a protótipo caiu de 52 para 9,3 dias úteis. BOATO: 'departamento sem nenhum humano' — falso: humanos governam, aprovam cada agente novo e estão no local em horário comercial. 'Meta de 1.000 agentes' — é uma perspectiva para março de 2027, não algo já atingido.",
+    "importance": "É o primeiro caso documentado de uma grande empresa com uma 'fábrica' de IAs que cria IAs — e com humanos no comando, não o contrário.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "AI Watch (Impress) · NEC anuncia o AIOC, centro de governança dos agentes de IA", "url": "https://ai.watch.impress.co.jp/docs/news/2164602.html", "publishedAt": "2026-12-14"},
+        {"name": "Mynavi · NEC e os 237 funcionários de IA", "url": "https://news.mynavi.jp/techplus/article/20261216-5554529/", "publishedAt": "2026-12-16"}
+    ]
+},
+{
+    "id": "motoboy-hortolandia-casas-natal-viraliza-2026-12-19",
+    "title": "Motoboy de Hortolândia viraliza mostrando as casas mais iluminadas do Natal",
+    "dek": "Marcos Oliveira, 24 anos, grava as decorações da região de Campinas e criou uma disputa amigável entre vizinhos; moradores mandam os endereços para ele visitar.",
+    "summary": "Marcos Oliveira, 24 anos, motoboy de Hortolândia (SP), viralizou nas redes ao gravar as casas decoradas para o Natal na região de Campinas. O que começou com um vídeo despretensioso virou uma competição amigável entre vizinhos para ver quem tem a casa mais iluminada — e agora os próprios moradores mandam os endereços para ele visitar e gravar. Ele faz as entregas de moto para uma farmácia à noite e grava nas folgas, incentivando até as decorações mais simples: o importante é mostrar o espírito natalino.",
+    "importance": "Um viral leve e positivo às vésperas do Natal, que mostra a força das redes para espalhar alegria — e nasceu do trabalho de um entregador, não de um influenciador.",
+    "category": "economia",
+    "desk": "em-alta",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "The Insider · Motoboy viraliza ao mostrar casas decoradas para o Natal", "url": "https://www.theinsider.com.br/brasil/motoboy-viraliza-ao-mostrar-casas-decoradas-para-o-natal-e-cria-disputa-entre-mo", "publishedAt": "2026-12-19"},
+        {"name": "Ground News · Motoboy viralizes with videos of homes decorated for Christmas in SP", "url": "https://ground.news/article/motoboy-viralizes-with-videos-of-homes-decorated-for-christmas-in-sp", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "vila-nova-anuncia-retorno-lourenco-2026-12-19",
+    "title": "Lourenço está de volta ao Vila Nova para a Série A de 2027",
+    "dek": "Volante de 29 anos chega livre após rescisão indireta com o Goiás por salários atrasados; foi eleito o melhor jogador do Goianão 2026.",
+    "summary": "O Vila Nova oficializou nesta sexta-feira (18/12), em publicação no X, o retorno do volante Lourenço, de 29 anos, para a Série A de 2027. Ele chega livre no mercado após conseguir a rescisão indireta com o rival Goiás, por salários atrasados, e foi eleito o melhor jogador do Goianão 2026. Em 2023, com a camisa colorada, disputou 51 jogos, marcou 5 gols e deu 3 assistências. É a terceira contratação anunciada pelo Tigre em dias seguidos: César Martins na quarta, André Luís na quinta e Lourenço na sexta.",
+    "importance": "O Vila traz de volta um dos destaques do futebol goiano em 2026, tirado do maior rival, para reforçar o meio-campo no retorno à Série A depois de 41 anos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Esporte News Mundo · Vila Nova anuncia retorno de volante com passagem no arquirrival", "url": "https://esportenewsmundo.com.br/vila-nova-anuncia-retorno-de-volante-com-passagem-no-arquirrival/", "publishedAt": "2026-12-18"},
+        {"name": "Sou Tigrão · Vila Nova anuncia retorno do melhor jogador do Goianão 2026", "url": "https://soutigrao.com/noticias-do-vila-nova/vila-nova-anuncia-retorno/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "roger-silva-apresentado-goias-reconstrucao-folha-reduzida-2026-12-19",
+    "title": "Roger Silva é apresentado no Goiás e promete reconstrução com folha reduzida",
+    "dek": "Técnico ex-Atlético-GO assina até o fim de novembro de 2027 e diz que vai montar o elenco 'de forma cirúrgica'; Verdão se reapresentou com 16 atletas, 11 da base.",
+    "summary": "O Goiás apresentou oficialmente nesta sexta-feira (18/12) o técnico Roger Silva, ex-Atlético-GO, com contrato até o fim de novembro de 2027. Ele chamou 2027 de 'um dos grandes desafios da carreira' e disse que vai montar o elenco 'de forma cirúrgica', porque a folha será reduzida em relação a 2026. Até agora o Verdão tem dois reforços confirmados — o zagueiro Fábio Alemão e o meia Jean Lucas, ex-Avaí — e o treinador afirmou que mais três nomes podem chegar nos próximos dias. O clube se reapresentou com apenas 16 atletas, 11 deles da base, depois das rescisões de Nicolas e Lourenço.",
+    "importance": "O Goiás começa 2027 em reconstrução, com elenco enxuto e crise financeira, e o novo técnico assume com a missão de brigar pelo acesso à Série B.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Dragão Goiano · Ex-Atlético-GO, Roger Silva revela entrave para montar o Goiás", "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/roger-silva-revela-entrave-para-montar/", "publishedAt": "2026-12-18"},
+        {"name": "OrbSignal · Roger Silva é apresentado e espera resgatar grandeza do Goiás", "url": "https://orbsignal.com/article/roger-silva-apresentado-e-espera-resgatar-grandeza-do-gois-2798058", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "atletico-go-parceiro-compra-geovany-soares-2026-12-19",
+    "title": "Atlético-GO encontra parceiro para comprar Geovany Soares por cerca de R$ 3 milhões",
+    "dek": "Presidente Adson Batista diz estar confiante na permanência do atacante, que pertence ao Atlético Tubarão-SC; operação ainda não foi concluída.",
+    "summary": "O Atlético-GO encontrou um conselheiro parceiro para ajudar a comprar em definitivo o atacante Geovany Soares, segundo o presidente Adson Batista. A operação é estimada em cerca de R$ 3 milhões e ainda não foi concluída, mas o dirigente se disse confiante na permanência do jogador, que pertence ao Atlético Tubarão-SC e disputou 42 jogos pelo Dragão em 2026. O nome do conselheiro não foi revelado.",
+    "importance": "Geovany foi um dos nomes mais usados do Atlético em 2026, e a compra definitiva é peça central da reformulação do elenco para a Série B de 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Dragão Goiano · Atlético-GO encontra parceiro para comprar Geovany Soares", "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/atletico-go-encontra-parceiro-geovany-soares/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "palmeiras-encaminha-lucas-barbosa-primeiro-reforco-2026-12-19",
+    "title": "Palmeiras encaminha Lucas Barbosa, do Bragantino, como primeiro reforço de 2027",
+    "dek": "Negociação prevê dinheiro e a ida do jovem Erick Belé, de 19 anos, em definitivo para o Bragantino, com cláusula de recompra de cerca de 6 milhões de euros.",
+    "summary": "O Palmeiras encaminhou a contratação do atacante Lucas Barbosa, do Red Bull Bragantino, como primeiro reforço para 2027, segundo o UOL desta sexta-feira (18/12). A negociação prevê pagamento em dinheiro e a ida do jovem Erick Belé, de 19 anos, em definitivo para o Bragantino, com cláusula de recompra de cerca de 6 milhões de euros (R$ 36 milhões) a favor do Palmeiras. O negócio ainda não foi anunciado oficialmente pelo clube. Em 2026, Lucas Barbosa fez 9 gols e 10 assistências em 50 jogos pelo Bragantino.",
+    "importance": "É o primeiro movimento concreto do Palmeiras no mercado de 2027, depois de uma temporada de títulos e da eliminação na Copa Intercontinental.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Mercado: reforço perto do Palmeiras, Rafinha no Bayern e proposta do SP", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/mercado-reforco-perto-do-palmeiras-rafinha-no-bayern-e-proposta-do-sp.ghtm", "publishedAt": "2026-12-18"},
+        {"name": "UOL · Palmeiras encaminha 1º reforço para 2027 e costura cláusula 'à moda Real'", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/palmeiras-encaminha-1-reforco-para-2027-e-costura-clausula-a-la-real.ghtm", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "sao-paulo-proposta-patrick-rafinha-bayern-2026-12-19",
+    "title": "São Paulo propõe compra do zagueiro Patrick e perde Rafinha para o Bayern",
+    "dek": "Tricolor fez proposta ao Novorizontino pelo zagueiro de 27 anos e enfrenta concorrência; Rafinha, 40, volta ao Bayern em 2027 para um cargo na estrutura do futebol.",
+    "summary": "O São Paulo apresentou proposta ao Novorizontino para contratar em definitivo o zagueiro Patrick, de 27 anos, destaque do clube na Série B — a diretoria do interior avalia a oferta e o Tricolor enfrenta concorrência no negócio, segundo o UOL de 18/12. No mesmo dia, o clube confirmou a saída de Rafinha: aos 40 anos, o ex-lateral aceitou convite do Bayern de Munique para voltar ao clube alemão em 2027 e assumir um cargo na estrutura do futebol, após uma temporada como gerente esportivo e depois executivo no Morumbis.",
+    "importance": "O São Paulo tenta reforçar a defesa para 2027 ao mesmo tempo em que perde um dirigente que conhecia o clube por dentro para um gigante europeu.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Mercado: reforço perto do Palmeiras, Rafinha no Bayern e proposta do SP", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/18/mercado-reforco-perto-do-palmeiras-rafinha-no-bayern-e-proposta-do-sp.ghtm", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "rafael-camara-ultrapassagem-do-ano-f1-2026-2026-12-19",
+    "title": "Rafael Câmara vence o prêmio de ultrapassagem do ano da Fórmula 1",
+    "dek": "Manobra do brasileiro da Haas sobre Alonso e Albon, na última volta do GP de Abu Dhabi, foi eleita a melhor da temporada 2026 em votação popular.",
+    "summary": "A Fórmula 1 anunciou nesta sexta-feira (18/12) que a manobra do brasileiro Rafael Câmara foi eleita a ultrapassagem da temporada 2026, em votação popular. Pilotando pela Haas, Câmara ultrapassou Fernando Alonso (Aston Martin) e Alexander Albon (Williams) de uma só vez na curva 9, na última volta do GP de Abu Dhabi, saltando de 17º para 15º — seu melhor resultado nas quatro provas que disputou pela equipe em 2026, após estrear no GP de São Paulo. O pernambucano já está confirmado para sua primeira temporada completa na F1 em 2027.",
+    "importance": "É o primeiro grande prêmio individual de Câmara na categoria e coroa a estreia do brasileiro, que chega a 2027 como titular da Haas.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "F1Mania · F1: Rafael Câmara vence prêmio de ultrapassagem do ano", "url": "https://www.f1mania.net/f1/f1-rafael-camara-vence-premio-de-ultrapassagem-do-ano/", "publishedAt": "2026-12-18"},
+        {"name": "Plateia 360 · Rafael Câmara leva prêmio de ultrapassagem do ano na F1", "url": "https://plateia360.com.br/rafael-camara-ultrapassagem-do-ano-f1-2026/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "curry-15-maior-pontuador-nba-gui-santos-12-pontos-2026-12-19",
+    "title": "Curry vira o 15º maior pontuador da história da NBA — e Gui Santos faz 12 pontos",
+    "dek": "Stephen Curry chegou a 26.959 pontos e passou Hakeem Olajuwon e DeMar DeRozan; mesmo assim, o Toronto Raptors venceu o Golden State por 115 a 112.",
+    "summary": "Stephen Curry chegou a 26.959 pontos na carreira e passou Hakeem Olajuwon e DeMar DeRozan, tornando-se o 15º maior pontuador da história da NBA em temporada regular. A noite histórica, porém, terminou em derrota: o Toronto Raptors venceu o Golden State Warriors por 115 a 112, na sexta-feira (18/12), com 30 pontos de Immanuel Quickley. O brasileiro Gui Santos foi titular pela segunda partida seguida, jogou 27 minutos e anotou 12 pontos, com 4 rebotes e 2 assistências.",
+    "importance": "Curry entra para o top 15 de pontuadores da maior liga do mundo, e Gui Santos emenda a segunda boa atuação seguida como titular dos Warriors — a maior vitrine da carreira dele até aqui.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "theScore · Curry passes Olajuwon on NBA's all-time scoring list", "url": "https://www.thescore.com/nba/news/3687639", "publishedAt": "2026-12-19"},
+        {"name": "CG em Foco · Curry passa Hakeem, Gui faz 12 e Warriors perdem", "url": "https://cgemfoco.com.br/esporte/curry-26959-passa-hakeem-derozan-gui-santos-12-warriors-115-112-raptors-35-lances-2026", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "brasil-dois-tenistas-semifinal-challenger-la-paz-2026-12-19",
+    "title": "Brasil coloca dois tenistas na semifinal do Challenger de La Paz",
+    "dek": "Bruno Fernandez e Mateus Alves venceram nesta sexta (18) em lados opostos da chave e mantêm vivo o sonho de uma final 100% brasileira no sábado.",
+    "summary": "O Brasil garantiu dois representantes nas semifinais do Challenger de La Paz, na Bolívia, nesta sexta-feira (18/12), em lados opostos da chave — o que mantém vivo o sonho de uma final 100% brasileira. Bruno Fernandez venceu o argentino Luciano Ambrogi, cabeça de chave 2, por 6/3, 1/6 e 7/6, e Mateus Alves confirmou o favoritismo ao bater o colombiano Sergio Luis Hernández Ramírez por 6/1 e 6/4. No mesmo dia, em Blumenau (SC), os brasileiros caíram nas quartas: Pedro Boscardin Dias, Eduardo Ribeiro e Francisco D'Amorim foram eliminados.",
+    "importance": "Dois brasileiros vivos num mesmo Challenger internacional é o melhor resultado do tênis nacional na semana e pode render uma final verde-amarela no sábado.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "GF Esporte · Brasileiros na semifinal do Challenger de La Paz", "url": "https://www.gfesporte.com.br/noticias/esportes-de-quadra/queda-de-invicto-no-nbb-brasileiros-na-semi-do-t-anis-e-ressaca-de-t-tulo-no-futsal-agitam-a-sexta-nas-quadras/30367/", "publishedAt": "2026-12-19"},
+        {"name": "Tênis Atlas · Brasileiros no circuito em 18/12/2026", "url": "https://tenisatlas.com.br/noticias/brasileiros-no-circuito-2026-12-18/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "weverton-melhor-goleiro-2026-pesquisao-uol-2026-12-19",
+    "title": "Weverton, do Grêmio, é eleito o melhor goleiro de 2026 no Pesquisão UOL",
+    "dek": "Goleiro recebeu 44% dos votos do júri, 4 pontos à frente de Carlos Miguel, do Palmeiras; foi campeão gaúcho e vice da Copa do Brasil na temporada.",
+    "summary": "Weverton, do Grêmio, foi escolhido o melhor goleiro de 2026 no Pesquisão UOL, resultado divulgado neste sábado (19/12). Ele recebeu 44% dos votos do júri de colunistas e comentaristas, apenas 4 pontos percentuais à frente de Carlos Miguel, do Palmeiras, com 40%. Na temporada, Weverton foi campeão gaúcho pelo Grêmio e vice da Copa do Brasil; no Brasileirão, empatou com Carlos Miguel em defesas totais (85), mas teve seis defesas difíceis a mais (36 a 30).",
+    "importance": "O prêmio fecha a temporada de Weverton no Grêmio com o reconhecimento de melhor goleiro do país, num duelo apertado com o goleiro do campeão da Libertadores.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-19T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Pesquisão UOL: Weverton é eleito melhor goleiro do ano em votação apertada", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/19/pesquisao-uol-weverton-e-eleito-melhor-goleiro-do-ano-em-votacao-apertada.ghtm", "publishedAt": "2026-12-19"}
+    ]
+},
   {
     "id": "sport-mixto-semifinal-2026-12-18",
     "title": "Sport faz 4 a 0 no Mixto-PB e avança na Copa Maria Bonita",
