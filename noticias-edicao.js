@@ -1,5 +1,328 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+  {
+    "id": "goiania-arena-brinquedos-onibus-2026-12-20",
+    "title": "Natal do Bem prevê 24 mil brinquedos e ônibus gratuitos em Goiânia",
+    "dek": "A entrega está marcada para as 9h deste domingo no Goiânia Arena; os portões abrem às 7h30.",
+    "summary": "O Governo de Goiás anunciou no sábado (19) a distribuição de 24 mil brinquedos neste domingo (20), no ginásio Goiânia Arena, na Vila Maria Luiza. A RMTC terá linhas gratuitas com destino ao ginásio, segundo o estado.",
+    "importance": "O horário de abertura e o transporte gratuito ajudam as famílias a planejar a ida.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Agência Goiás",
+        "url": "https://agencia.go.gov.br/natal-do-bem-entrega-24-mil-brinquedos-no-ginasio-goiania-arena-neste-domingo/",
+        "publishedAt": "2026-12-19"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Goiânia plans a 24,000-toy giveaway with free buses",
+        "dek": "The giveaway is scheduled for 9 a.m. on Sunday at Goiânia Arena; gates open at 7:30 a.m.",
+        "summary": "The Goiás government announced on Saturday, December 19, that it would give away 24,000 toys on Sunday, December 20, at Goiânia Arena in Vila Maria Luiza. The state says the regional transit network will run free buses to the arena.",
+        "importance": "Gate times and free transport help families plan their visit."
+      },
+      "zh-CN": {
+        "title": "戈亚尼亚将发放2.4万件玩具，并提供免费巴士",
+        "dek": "活动定于周日9时在戈亚尼亚体育馆举行，7时30分开放入场。",
+        "summary": "戈亚斯州政府于12月19日宣布，12月20日将在维拉玛丽亚路易莎区的戈亚尼亚体育馆发放2.4万件玩具。州政府表示，大都会公交系统将提供前往场馆的免费线路。",
+        "importance": "开放时间和免费交通信息有助于家庭提前安排行程。"
+      },
+      "ru": {
+        "title": "В Гоянии раздадут 24 тысячи игрушек и запустят бесплатные автобусы",
+        "dek": "Раздача запланирована на воскресенье, на 9:00; вход на арену откроется в 7:30.",
+        "summary": "Власти штата Гояс 19 декабря объявили о раздаче 24 тысяч игрушек 20 декабря на арене Гоянии в районе Вила-Мария-Луиза. Как сообщает штат, местная транспортная сеть организует бесплатные автобусы к арене.",
+        "importance": "Время открытия и бесплатный проезд помогут семьям спланировать поездку."
+      }
+    }
+  },
+  {
+    "id": "copa-maria-bonita-semifinais-sampaio-2026-12-20",
+    "title": "Sampaio avança e enfrenta o Sport na semifinal da Copa Maria Bonita",
+    "dek": "O time maranhense venceu o Vitória por 7 a 0 na rodada que fechou a fase de grupos.",
+    "summary": "A Federação Pernambucana confirmou o quarteto das semifinais: Sport, Sampaio Corrêa, ABC/União e Piripiri. Na segunda-feira (21), Sport e Sampaio jogam às 15h30 e ABC/União e Piripiri às 20h30, na Ilha do Retiro, no Recife, pelo horário de Brasília.",
+    "importance": "A rodada final definiu o último classificado e os dois confrontos que valem vaga na final.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Federação Pernambucana de Futebol",
+        "url": "https://fpf-pe.com.br/pt/noticias/view.php?q=12920",
+        "publishedAt": "2026-12-19"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Sampaio advances to play Sport in the Copa Maria Bonita semifinals",
+        "dek": "The Maranhão side beat Vitória 7–0 in the final group-stage round.",
+        "summary": "The Pernambuco football federation confirmed that Sport, Sampaio Corrêa, ABC/União and Piripiri are through. On Monday, December 21, Sport play Sampaio at 3:30 p.m. and ABC/União play Piripiri at 8:30 p.m., both at Ilha do Retiro in Recife and in Brasília time.",
+        "importance": "The final round decided the last semifinalist and set both matches for a place in the final."
+      },
+      "zh-CN": {
+        "title": "桑帕约晋级玛丽亚博尼塔杯半决赛，将对阵累西腓体育",
+        "dek": "这支马拉尼昂州球队在小组赛最后一轮以7比0击败维多利亚。",
+        "summary": "伯南布哥州足协确认，累西腓体育、桑帕约科雷亚、ABC/乌尼昂和皮里皮里晋级。12月21日周一，累西腓体育与桑帕约15时30分开赛，ABC/乌尼昂与皮里皮里20时30分开赛，两场均在累西腓的伊利亚杜雷蒂鲁球场举行，时间为巴西利亚时间。",
+        "importance": "最后一轮确定了最后一支晋级球队及两场半决赛的对阵。"
+      },
+      "ru": {
+        "title": "«Сампайо» вышел в полуфинал Кубка Марии Бониты и сыграет со «Спортом»",
+        "dek": "Команда из штата Мараньян победила «Виторию» со счётом 7:0 в последнем туре группового этапа.",
+        "summary": "Федерация футбола Пернамбуку подтвердила состав полуфиналов: «Спорт», «Сампайо Корреа», АБС/«Униан» и «Пирипири». В понедельник, 21 декабря, первая пара сыграет в 15:30, а вторая — в 20:30 по времени Бразилиа. Оба матча пройдут на стадионе «Илья-ду-Ретиру» в Ресифи.",
+        "importance": "Последний тур определил последнего полуфиналиста и обе пары, которые поборются за выход в финал."
+      }
+    }
+  },
+  {
+    "id": "gm-acordo-pace-horizonte-ceara-2026-12-20",
+    "title": "GM fecha acordo para comprar fábrica no Ceará e prevê investir R$ 1,4 bilhão",
+    "dek": "A compra da planta de Horizonte ainda depende de aprovação; o investimento anunciado não é o preço da aquisição.",
+    "summary": "A GM anunciou na sexta-feira (18) um acordo para adquirir a PACE, em Horizonte (CE), onde já são produzidos Spark EUV, Captiva EV e Captiva PHEV. A previsão da empresa é concluir a transação no primeiro semestre de 2027, se cumprir as condições e obter os avales necessários, incluindo o do Cade.",
+    "importance": "O investimento adicional previsto após a compra seria voltado à modernização e à capacidade de produzir veículos eletrificados no Ceará.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "General Motors Brasil",
+        "url": "https://news.gm.com.br/newsroom.detail.html/Pages/news/br/pt/2026/dec/1218-gmnext.html",
+        "publishedAt": "2026-12-18"
+      },
+      {
+        "name": "Governo do Ceará",
+        "url": "https://www.ce.gov.br/2026/12/18/general-motors-anuncia-aquisicao-da-planta-automotiva-do-ceara-pace-e-investimento-de-r-14-bilhao/",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "GM agrees to buy Ceará factory and plans R$1.4 billion in investment",
+        "dek": "The Horizonte acquisition still needs approval; the planned investment is not the purchase price.",
+        "summary": "On Friday, December 18, GM announced an agreement to acquire PACE in Horizonte, Ceará, which already makes the Spark EUV, Captiva EV and Captiva PHEV. GM expects to close in the first half of 2027 if the conditions are met and approvals, including that of Brazil’s competition authority, are secured.",
+        "importance": "The additional investment planned after closing would modernize the site and expand its capacity to produce electrified vehicles."
+      },
+      "zh-CN": {
+        "title": "通用汽车签约收购塞阿拉州工厂，计划投资14亿雷亚尔",
+        "dek": "奥里藏特工厂的收购仍需获批；公布的投资额并非收购价格。",
+        "summary": "通用汽车12月18日宣布签约收购位于塞阿拉州奥里藏特的PACE工厂。该厂已生产Spark EUV、Captiva EV和Captiva PHEV。若满足交割条件并获得巴西竞争监管机构等方面的批准，公司预计在2027年上半年完成交易。",
+        "importance": "交割后的追加投资计划将用于工厂升级和扩大电动化车型产能。"
+      },
+      "ru": {
+        "title": "GM договорилась купить завод в Сеаре и планирует вложить 1,4 млрд реалов",
+        "dek": "Для покупки завода в Оризонти ещё нужны разрешения; инвестиции не являются ценой сделки.",
+        "summary": "18 декабря GM объявила о соглашении по покупке PACE в Оризонти, штат Сеара, где уже производятся Spark EUV, Captiva EV и Captiva PHEV. Компания рассчитывает закрыть сделку в первой половине 2027 года при выполнении условий и получении разрешений, в том числе от антимонопольного ведомства Бразилии.",
+        "importance": "После закрытия сделки дополнительные средства планируется направить на модернизацию и расширение выпуска электрифицированных автомобилей."
+      }
+    }
+  },
+  {
+    "id": "reforma-tributaria-proposta-marco-stf-2026-12-20",
+    "title": "Governo vai propor ao STF ampliar os testes da reforma tributária até março",
+    "dek": "A proposta não muda o calendário por si só: o acordo depende de homologação no Supremo.",
+    "summary": "Fazenda, AGU e Comitê Gestor do IBS anunciaram no sábado (19) que vão propor um acordo ao STF após pedidos de setores econômicos. Se homologado, o cronograma estenderia a fase de testes e colocaria a cobrança de CBS, IBS e Imposto Seletivo em 1º de março de 2027.",
+    "importance": "Empresas precisam olhar o calendário em vigor até uma decisão, pois a nota conjunta não altera a data sozinha.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério da Fazenda — nota conjunta",
+        "url": "https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria",
+        "publishedAt": "2026-12-19"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Brazilian government to ask Supreme Court to extend tax reform testing until March",
+        "dek": "The proposal does not change the calendar by itself; the Supreme Court must approve the agreement.",
+        "summary": "On Saturday, December 19, the Finance Ministry, Attorney General’s Office and IBS Steering Committee said they would propose a court agreement following requests from business sectors. If approved, testing would be extended and collection of CBS, IBS and the Selective Tax would begin on March 1, 2027.",
+        "importance": "Businesses should use the existing schedule pending a decision, because the joint statement does not change it on its own."
+      },
+      "zh-CN": {
+        "title": "巴西政府拟请最高法院将税改测试期延至3月",
+        "dek": "提议本身不会改变时间表，协议须经联邦最高法院批准。",
+        "summary": "12月19日，财政部、联邦总检察机关和IBS管理委员会表示，将应部分行业要求向最高法院提出协议。若获批准，测试期将延长，CBS、IBS和选择性税将于2027年3月1日起征收。",
+        "importance": "在法院作出决定前，企业仍需遵循现行时间表；联合声明本身不改变日期。"
+      },
+      "ru": {
+        "title": "Правительство Бразилии предложит Верховному суду продлить тестирование налоговой реформы до марта",
+        "dek": "Само предложение не меняет график: соглашение должен утвердить Верховный суд.",
+        "summary": "19 декабря Минфин, генеральная адвокатура и комитет по IBS сообщили, что предложат суду соглашение после обращений представителей бизнеса. В случае утверждения тестирование продлят, а взимание CBS, IBS и выборочного налога начнётся 1 марта 2027 года.",
+        "importance": "До решения суда компаниям следует ориентироваться на действующий график: совместное заявление само по себе сроки не меняет."
+      }
+    }
+  },
+  {
+    "id": "amazon-leo-falcon-quatro-florida-2026-12-20",
+    "title": "Amazon Leo passa de 450 satélites lançados após nova missão na Flórida",
+    "dek": "A missão levou 24 satélites; eles ainda precisam passar por testes e chegar à órbita de operação.",
+    "summary": "Segundo a Amazon, um Falcon 9 decolou de Cabo Canaveral no sábado (19), às 8h18 de Brasília, e liberou 24 satélites Leo. O lote levou a rede a mais de 450 unidades lançadas. A empresa diz que vai elevar a órbita dos novos satélites e concluir a preparação antes de usá-los para prestar serviço.",
+    "importance": "É um avanço na infraestrutura de internet por satélite; a missão não anuncia início de atendimento no Brasil.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "country": "eua",
+    "worldRegion": "sul",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Amazon — atualizações da missão Leo",
+        "url": "https://www.aboutamazon.com/news/innovation-at-amazon/project-kuiper-satellite-rocket-launch-progress-updates",
+        "publishedAt": "2026-12-19"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Amazon Leo surpasses 450 deployed satellites after Florida launch",
+        "dek": "The mission carried 24 satellites, which still need testing and must reach their operating orbits.",
+        "summary": "Amazon says a Falcon 9 lifted off from Cape Canaveral on Saturday, December 19, at 6:18 a.m. local time and deployed 24 Leo satellites. The flight brought the network to more than 450 deployed satellites. Amazon says the new satellites must raise their orbits and complete commissioning before providing service.",
+        "importance": "The launch adds satellite internet capacity in the making; it does not announce a service launch in Brazil."
+      },
+      "zh-CN": {
+        "title": "佛罗里达发射任务后，亚马逊Leo已部署逾450颗卫星",
+        "dek": "本次任务投放24颗卫星，它们仍需完成测试并进入工作轨道。",
+        "summary": "亚马逊称，12月19日当地时间6时18分，一枚猎鹰9号火箭从卡纳维拉尔角升空，随后投放24颗Leo卫星。该网络累计部署超过450颗卫星。新卫星需提升轨道并完成调试后才能提供服务。",
+        "importance": "这是卫星互联网基础设施的新进展，但此次任务并未公布巴西服务开通日期。"
+      },
+      "ru": {
+        "title": "После запуска во Флориде число выведенных спутников Amazon Leo превысило 450",
+        "dek": "В ходе миссии вывели 24 спутника, которым ещё предстоят проверки и выход на рабочую орбиту.",
+        "summary": "По данным Amazon, Falcon 9 стартовала с мыса Канаверал 19 декабря в 6:18 по местному времени и вывела 24 спутника Leo. Всего запущено более 450 аппаратов. Новым спутникам ещё предстоит поднять орбиту и пройти наладку, прежде чем они начнут предоставлять услуги.",
+        "importance": "Это шаг в развитии спутникового интернета, но запуск не означает, что объявлена дата начала обслуживания в Бразилии."
+      }
+    }
+  },
+  {
+    "id": "nintendo-direct-filme-zelda-2026-12-20",
+    "title": "Nintendo marca primeira prévia do filme de Zelda para terça",
+    "dek": "O Direct de 22 de dezembro começa às 11h de Brasília e não terá anúncios de jogos.",
+    "summary": "A Nintendo marcou para terça-feira (22) uma transmissão sobre a adaptação de The Legend of Zelda com atores. A apresentação promete mostrar pela primeira vez como o universo da série foi levado ao cinema; o anúncio não promete novidades de jogos.",
+    "importance": "Fãs da adaptação já têm horário e página oficial para acompanhar, sem confundir a prévia do filme com uma apresentação de games.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Nintendo — programação oficial",
+        "url": "https://www.nintendo.com/us/nintendo-direct/12-22-2026/",
+        "publishedAt": "2026-12-19"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Nintendo sets Tuesday for first look at the Zelda movie",
+        "dek": "The December 22 Direct begins at 6 a.m. Pacific time and will not feature game announcements.",
+        "summary": "Nintendo scheduled a broadcast for Tuesday, December 22, about its live-action adaptation of The Legend of Zelda. The presentation offers a first look at the series’ world on film, and the company says it will not include game news.",
+        "importance": "Fans now have an official time and place to watch the movie preview without expecting a games showcase."
+      },
+      "zh-CN": {
+        "title": "任天堂将于周二首次展示《塞尔达传说》真人电影",
+        "dek": "12月22日的直面会将于太平洋时间6时开始，不含游戏公告。",
+        "summary": "任天堂定于12月22日周二举办《塞尔达传说》真人电影专题直播。节目将首次展示这个系列的世界如何搬上银幕，任天堂明确表示不会公布游戏消息。",
+        "importance": "影迷可以按官方时间观看电影预览，不必把它与游戏发布会混淆。"
+      },
+      "ru": {
+        "title": "Nintendo впервые покажет фильм о Зельде во вторник",
+        "dek": "Презентация 22 декабря начнётся в 6:00 по тихоокеанскому времени; игровых анонсов не будет.",
+        "summary": "Nintendo назначила на 22 декабря трансляцию о фильме с живыми актёрами по The Legend of Zelda. Компания впервые покажет, как перенесла мир серии на экран, и предупреждает, что новостей об играх не будет.",
+        "importance": "У поклонников фильма есть официальный источник и время показа, а ждать анонсов игр не нужно."
+      }
+    }
+  },
+  {
+    "id": "hainan-vistos-20-paises-2026-12-20",
+    "title": "China amplia a lista de países que podem entrar sem visto em Hainan",
+    "dek": "A medida entrou em vigor em 18 de dezembro e acrescentou 20 países à regra local de estadias de até 30 dias.",
+    "summary": "As autoridades migratórias chinesas anunciaram que a lista específica de Hainan passou a ter 81 países, com a inclusão de nacionalidades como a do Laos e a da Moldávia. As visitas ao amparo dessa regra ficam limitadas à província insular.",
+    "importance": "A mudança vale para Hainan e não equivale a liberar viagens sem visto para o restante da China.",
+    "category": "politica",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Conselho de Estado da China",
+        "url": "https://english.www.gov.cn/news/202612/17/content_WS6b23dbe4c6d00ca5f9a0f08b.html",
+        "publishedAt": "2026-12-17"
+      },
+      {
+        "name": "Administração Nacional de Imigração da China",
+        "url": "https://en.nia.gov.cn/n147418/n147468/c243794/content.html",
+        "publishedAt": "2026-12-17"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "China expands Hainan’s visa-free list by 20 countries",
+        "dek": "The change took effect on December 18 under the island scheme for stays of up to 30 days.",
+        "summary": "China’s immigration authorities said Hainan’s own visa-free list had expanded to 81 countries. The additions include Laos and Moldova. Visits under this arrangement are limited to the island province.",
+        "importance": "A change to Hainan’s scheme does not amount to visa-free access to the rest of China."
+      },
+      "zh-CN": {
+        "title": "中国为海南免签名单新增20个国家",
+        "dek": "政策自12月18日起执行，适用于在岛内停留最多30天的相关访客。",
+        "summary": "中国移民管理部门宣布，老挝和摩尔多瓦等20国加入海南专项免签名单，使该名单增至81国。按这项政策入境的访客活动范围限于海南省。",
+        "importance": "海南政策的调整并不意味着相关旅客可以免签前往中国其他地区。"
+      },
+      "ru": {
+        "title": "Китай добавил 20 стран в безвизовый список Хайнаня",
+        "dek": "Изменение вступило в силу 18 декабря и касается поездок на остров сроком до 30 дней.",
+        "summary": "Иммиграционные власти Китая сообщили, что специальный список Хайнаня вырос до 81 страны. Среди новых участников — Лаос и Молдавия. Действие этой программы ограничено островной провинцией.",
+        "importance": "Послабление на Хайнане не означает безвизового въезда в остальные регионы Китая."
+      }
+    }
+  },
+  {
+    "id": "canada-tarifa-metal-russo-terceiros-2026-12-20",
+    "title": "Canadá estende tarifa a produtos que contêm aço ou alumínio russo",
+    "dek": "A sobretaxa de 25% atinge determinados itens mesmo quando o metal passou por processamento em outro país.",
+    "summary": "O Ministério das Finanças do Canadá anunciou na sexta-feira (18) a ampliação da tarifa para certos produtos importados de fora dos EUA que contêm aço ou alumínio de origem russa. A medida vigora desde 17 de dezembro e se soma à proibição canadense da importação direta desses metais da Rússia.",
+    "importance": "A regra passa a considerar a origem do metal, não apenas o país onde o produto foi processado.",
+    "category": "economia",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+      {
+        "name": "Ministério das Finanças do Canadá",
+        "url": "https://www.canada.ca/en/department-finance/news/2026/12/government-of-canada-announces-surtax-expansion-to-protect-canadas-steel-and-aluminum-industries.html",
+        "publishedAt": "2026-12-18"
+      }
+    ],
+    "translations": {
+      "en": {
+        "title": "Canada extends surtax to goods containing Russian steel or aluminum",
+        "dek": "The 25% charge applies to certain products even if the metal was processed in another country.",
+        "summary": "Canada’s Finance Department said on Friday, December 18, that it had extended the surtax to certain non-US imports containing Russian steel or aluminum. The change took effect on December 17 and adds to Canada’s existing ban on direct imports of those metals from Russia.",
+        "importance": "The rule considers where the metal comes from, not just where the product was processed."
+      },
+      "zh-CN": {
+        "title": "加拿大扩大对含俄罗斯钢铝产品的附加关税范围",
+        "dek": "即使金属在第三国加工，特定产品仍适用25%的附加关税。",
+        "summary": "加拿大财政部12月18日宣布，将附加关税扩大至部分含俄罗斯钢或铝、且从美国以外进口的产品。措施自12月17日起生效，作为现有俄罗斯钢铝直接进口禁令的补充。",
+        "importance": "新规则着眼于金属来源，而不仅是产品加工所在国。"
+      },
+      "ru": {
+        "title": "Канада расширила пошлину на товары с российской сталью или алюминием",
+        "dek": "Сбор в 25% распространяется на отдельные товары, даже если металл переработан в другой стране.",
+        "summary": "18 декабря Минфин Канады сообщил о распространении надбавки на отдельные товары с российской сталью или алюминием, импортируемые не из США. Мера действует с 17 декабря и дополняет запрет прямого импорта этих металлов из России.",
+        "importance": "Учитывается происхождение металла, а не только страна его последующей переработки."
+      }
+    }
+  },
 {
     "id": "vingadores-doutor-destino-maior-estreia-cinemas-brasil-2026-12-19",
     "title": "Vingadores: Doutor Destino faz a maior estreia da história dos cinemas brasileiros",
