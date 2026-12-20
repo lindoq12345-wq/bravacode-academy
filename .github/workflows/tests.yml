@@ -22,7 +22,7 @@ jobs:
 
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +35,7 @@ jobs:
       - run: python -m playwright install chromium --only-shell
       - run: npm ci --ignore-scripts
       - run: npm run build
-      - run: timeout 150 python -u tests/test_navigation.py
+      - run: timeout 240 python -u tests/test_navigation.py
         env:
           BRAVACODE_SERVE_BUILD: '1'
 

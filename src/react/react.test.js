@@ -39,12 +39,27 @@ const { parseStatValue } = createRequire(import.meta.url)(componentsEntry);
 
 // As props iniciais do cliente têm que ser exatamente os dados do SSR:
 // sem elas o cliente hidrata com lista vazia e o React acusa erro #418.
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#x27;",
+  })[char]);
+}
+
+test("SSR: escape de caracteres especiais em manchetes", () => {
+  assert.equal(escapeHtml("A & B < C > D \"teste\" 'notícia'"),
+    "A &amp; B &lt; C &gt; D &quot;teste&quot; &#x27;notícia&#x27;");
+});
+
 test("Hidratação: props iniciais idênticas aos dados do SSR", () => {
   assert.equal(typeof fragments.radar, "string");
   assert.ok(initial.radar.initialItems.length >= 9, "radar tem itens iniciais");
   assert.ok(initial.home.initialItems.length >= 9, "home tem itens iniciais");
   assert.equal(initial.radar.initialItems[0].id, initial.home.initialItems[0].id);
-  assert.ok(pages.radar.includes(initial.radar.initialItems[0].title), "primeira manchete no SSR");
+  assert.ok(fragments.radar.includes(escapeHtml(initial.radar.initialItems[0].title)), "primeira manchete no SSR");
   assert.ok(initial.esporte.initialItems.every((item) => item.category === "esportes"));
   assert.deepEqual(initial.vagas, { initialJobs: [] });
   assert.deepEqual(initial.tv, {});
