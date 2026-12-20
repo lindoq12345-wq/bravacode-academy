@@ -1780,6 +1780,8 @@ class NavigationTest(unittest.TestCase):
         page.goto(self.url)
         page.get_by_role("link", name="Ver todas as notícias").click()
         expect(page.get_by_role("heading", level=1)).to_have_text("Radar em Foco")
+        # Aguarda a edição simulada e a hidratação antes de alterar o filtro.
+        expect(page.locator("#revista-status")).to_contain_text("1 notícia.")
         page.locator("#revista-filtro").select_option("economia")
         expect(page.locator("#revista-status")).to_contain_text("Nenhuma notícia")
         page.locator("#revista-filtro").select_option("ia")
