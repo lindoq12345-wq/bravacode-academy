@@ -6,10 +6,10 @@
 // Os demais efeitos decorativos compartilham a preferência do visitante.
 
 export const DURACAO_MAXIMA_BURST_MS = 6000;
-export const MAX_CURSORES = 5;
+export const AGENTES = ["😎", "🤩", "🤖", "🚀", "☀️"];
+export const MAX_CURSORES = AGENTES.length;
 export const CHAVE_ARMAZENAMENTO = "swarm-cursores";
 export const PALETA = ["#e5484d", "#f43f5e", "#fb7185", "#f97316", "#facc15"];
-export const AGENTES = ["Muse", "Glória", "Dot", "Astra", "Hélio"];
 
 const ID_OVERLAY = "swarm-cursores";
 const ID_BOTAO = "swarm-toggle";
@@ -142,6 +142,9 @@ function injetarEstilos() {
   const style = document.createElement("style");
   style.id = "swarm-cursores-css";
   style.textContent = `
+/* Preserve o contraste dos botões com brilho nos dois temas, inclusive
+   em links visitados e quando o visitante prefere movimento reduzido. */
+a.carreira-button:not(.radar-whatsapp) { color: var(--button-text); }
 #${ID_OVERLAY}, #swarm-ambiente {
   position: fixed; inset: 0; z-index: 48; pointer-events: none; overflow: hidden;
 }
@@ -157,15 +160,16 @@ function injetarEstilos() {
   transform-origin: 2px 2px; transition: transform .16s ease;
 }
 .swarm-cursor.swarm-clicando svg { transform: scale(.72) rotate(-12deg); }
-.swarm-nome {
-  display: block; margin: -6px 0 0 19px; padding: 4px 10px;
-  border: 1.5px solid #fff; border-radius: 3px 12px 12px 12px;
-  background: var(--swarm-cor); color: #190918;
-  box-shadow: 0 3px 8px #09031b52, 0 0 18px color-mix(in srgb,var(--swarm-cor) 45%,transparent);
-  font: 800 13px/1.2 system-ui,sans-serif; white-space: nowrap;
+.swarm-emoji {
+  display: grid; place-items: center; box-sizing: border-box;
+  margin: -9px 0 0 18px; width: 34px; height: 34px;
+  border: 2px solid var(--swarm-cor); border-radius: 50%;
+  background: #171325; color: #fff;
+  box-shadow: 0 0 0 1px #fff, 0 3px 9px #09031b66, 0 0 14px var(--swarm-cor);
+  font: 20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  transition: transform .2s ease;
 }
-.swarm-cursor:first-child .swarm-nome { color: #fff; background: #c32034; }
-.swarm-cursor:nth-child(2) .swarm-nome { color: #fff; background: #b91a59; }
+.swarm-clicando .swarm-emoji { transform: scale(1.14) rotate(10deg); }
 .swarm-rastro {
   width: 9px; height: 9px; border-radius: 50%; background: currentColor;
   box-shadow: 0 0 9px currentColor; transform-origin: 0 0;
@@ -203,7 +207,7 @@ body:has(#radio-brava) #${ID_BOTAO} { bottom: calc(max(1rem,env(safe-area-inset-
   from { box-shadow: 0 0 0 0 #ff4769ee; } to { box-shadow: 0 0 0 8px #ff476900; }
 }
 @media (min-width: 720px) {
-  .swarm-nome { font-size: 15px; padding: 5px 12px; }
+  .swarm-emoji { width: 40px; height: 40px; margin-left: 22px; font-size: 24px; }
   .swarm-cursor svg { width: 32px; height: 36px; }
   body:has(#radio-brava) #${ID_BOTAO} { bottom: max(1.25rem,env(safe-area-inset-bottom)); right: 23rem; }
 }
@@ -322,7 +326,7 @@ function criarCursor(indice) {
   const el = document.createElement("div");
   el.className = "swarm-cursor";
   el.style.setProperty("--swarm-cor", escolherCor(indice));
-  el.innerHTML = `<svg viewBox="0 0 28 32" width="26" height="30" aria-hidden="true"><path d="M2 2 25 16.5 15 18.5 21 27 16 30 10 21 4 28Z" fill="${escolherCor(indice)}" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><span class="swarm-nome">${AGENTES[indice]}</span>`;
+  el.innerHTML = `<svg viewBox="0 0 28 32" width="26" height="30" aria-hidden="true"><path d="M2 2 25 16.5 15 18.5 21 27 16 30 10 21 4 28Z" fill="${escolherCor(indice)}" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><span class="swarm-emoji">${AGENTES[indice]}</span>`;
   return el;
 }
 
@@ -508,9 +512,9 @@ function atualizarMovimento() {
 export function initSwarmCursores() {
   if (typeof document === "undefined" || typeof window === "undefined") return false;
   if (window.__swarmCursores) return false;
+  injetarEstilos();
   if (movimentoReduzido()) return false;
   window.__swarmCursores = true;
-  injetarEstilos();
   criarBotao(!desligadoPeloVisitante());
   atualizarMovimento();
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", atualizarMovimento);

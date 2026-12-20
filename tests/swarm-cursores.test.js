@@ -42,7 +42,7 @@ test("Interpolação: ponto médio e extremos", () => {
 test("Cores: paleta vermelha do Radar, um agente por cor", () => {
   assert.equal(MAX_CURSORES, 5);
   assert.equal(AGENTES.length, 5);
-  assert.deepEqual(AGENTES, ["Muse", "Glória", "Dot", "Astra", "Hélio"]);
+  assert.equal(new Set(AGENTES).size, MAX_CURSORES, "cada cursor tem um emoji diferente");
   assert.ok(PALETA.every((cor) => /^#[0-9a-f]{6}$/i.test(cor)), "cores hex válidas");
   assert.ok(PALETA.slice(0, 3).every((cor) => cor.startsWith("#f") || cor.startsWith("#e")),
     "as três primeiras cores são da família do vermelho");
@@ -84,7 +84,14 @@ test("Duração: nenhum burst passa de 6 segundos", () => {
   assert.ok(DURACAO_MAXIMA_BURST_MS <= 6000, "trava de segurança curta");
 });
 
-test("Os agentes ocupam faixas diferentes e mantêm espaço para nomes e player", () => {
+test("Os cinco cursores exibem somente emojis, sem nomes", () => {
+  assert.deepEqual(AGENTES, ["😎", "🤩", "🤖", "🚀", "☀️"]);
+  assert.ok(AGENTES.every(emoji => /^\p{Extended_Pictographic}\uFE0F?$/u.test(emoji)));
+  assert.match(fonte, /class="swarm-emoji"/);
+  assert.doesNotMatch(fonte, /swarm-nome|\b(?:Muse|Glória|Dot|Astra|Hélio)\b/);
+});
+
+test("Os agentes ocupam faixas diferentes e mantêm espaço para emojis e player", () => {
   for (const [largura, altura] of [[320, 568], [390, 844], [768, 1024], [1920, 1080]]) {
     const pontos = [{ x: -5, y: 10 }, { x: largura, y: 100 }, { x: 27, y: 95 }];
     const alvos = distribuirAlvos(largura, altura, pontos);
