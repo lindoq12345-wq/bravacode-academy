@@ -8,12 +8,14 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
   DURACAO_MAXIMA_BURST_MS,
+  ESCALONAMENTO_MS,
   MAX_CURSORES,
   AGENTES,
   PALETA,
   easeInOutCubic,
   interpolar,
   escolherCor,
+  distribuirAlvos,
   gerarRota,
   montarLinhaDoTempo,
   posicaoNaLinhaDoTempo,
@@ -80,6 +82,48 @@ test("Linha do tempo: movimento com pausa de clique em cada alvo", () => {
 
 test("Duração: nenhum burst passa de 6 segundos", () => {
   assert.ok(DURACAO_MAXIMA_BURST_MS <= 6000, "trava de segurança curta");
+});
+
+test("Os agentes ocupam faixas diferentes e mantêm espaço para nomes e player", () => {
+  for (const [largura, altura] of [[320, 568], [390, 844], [768, 1024], [1920, 1080]]) {
+    const pontos = [{ x: -5, y: 10 }, { x: largura, y: 100 }, { x: 27, y: 95 }];
+    const alvos = distribuirAlvos(largura, altura, pontos);
+    assert.equal(alvos.length, MAX_CURSORES);
+    for (const [i, par] of alvos.entries()) {
+      assert.equal(par.length, 2);
+      assert.ok(Math.abs(par[0].x - par[1].x) > largura / 4);
+      for (const ponto of par) {
+        assert.ok(ponto.x >= 12 && ponto.x + 100 <= largura);
+        assert.ok(ponto.y >= 38 && ponto.y <= altura - 122);
+        if (i) assert.ok(alvos[i - 1].every(anterior => anterior.y < ponto.y));
+      }
+    }
+  }
+});
+
+test("Rotas curvas alternam os lados e terminam com a saída do último agente", () => {
+  for (const [largura, altura] of [[360, 800], [3840, 2160]]) {
+    distribuirAlvos(largura, altura, []).forEach((alvos, i) => {
+      const rota = gerarRota(largura, altura, alvos, () => .5, i);
+      assert.ok(i % 2 ? rota[0].x > largura : rota[0].x < 0);
+      assert.ok(i % 2 ? rota.at(-1).x < 0 : rota.at(-1).x > largura);
+      const linha = montarLinhaDoTempo(rota);
+      assert.ok(linha.duracao + i * ESCALONAMENTO_MS <= DURACAO_MAXIMA_BURST_MS);
+      const trecho = linha.segmentos[2];
+      const meio = posicaoNaLinhaDoTempo(linha, (trecho.inicio + trecho.fim) / 2);
+      assert.notEqual(meio.y, interpolar(trecho.de, trecho.ate, .5).y);
+      assert.deepEqual(posicaoNaLinhaDoTempo(linha, trecho.fim), alvos[1]);
+    });
+  }
+});
+
+test("O movimento acompanha as seções sem ouvir a rolagem nem disparar ações do visitante", () => {
+  assert.match(fonte, /new IntersectionObserver/);
+  assert.match(fonte, /new MutationObserver/);
+  assert.doesNotMatch(fonte, /addEventListener\(["']scroll["']|\.click\(|preventDefault\(/);
+  assert.match(fonte, /entradas\.disconnect\(\)/);
+  assert.match(fonte, /animacao\.cancel\(\)/);
+  assert.match(fonte, /ambiente\?\.remove\(\)/);
 });
 
 test("Trava 1: o overlay nunca bloqueia clique, leitura ou rolagem", () => {

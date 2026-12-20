@@ -2,10 +2,8 @@
 // Vários cursores-fantasma deslizam pela tela e "clicam" em elementos,
 // como se os agentes do time estivessem trabalhando no site.
 // Código autoral, sem dependências, escrito do zero para este projeto.
-// Não toca no conteúdo nem nos cliques do visitante: o overlay tem
-// pointer-events: none, a animação dura poucos segundos por navegação e
-// respeita prefers-reduced-motion. O visitante pode desligar a animação
-// no botão fixo no canto da tela (a escolha fica salva no navegador).
+// Os voos curtos acompanham a navegação e a chegada de novas seções.
+// Os demais efeitos decorativos compartilham a preferência do visitante.
 
 export const DURACAO_MAXIMA_BURST_MS = 6000;
 export const MAX_CURSORES = 5;
@@ -15,7 +13,9 @@ export const AGENTES = ["Muse", "Glória", "Dot", "Astra", "Hélio"];
 
 const ID_OVERLAY = "swarm-cursores";
 const ID_BOTAO = "swarm-toggle";
-const PAUSA_CLIQUE_MS = 350;
+const PAUSA_CLIQUE_MS = 410;
+export const ESCALONAMENTO_MS = 145;
+const RASTRO = 6;
 
 // Curva suave de aceleração e frenagem entre dois pontos.
 export function easeInOutCubic(t) {
@@ -31,12 +31,40 @@ export function escolherCor(indice) {
   return PALETA[indice % PALETA.length];
 }
 
-// Rota de um cursor: entra por um lado da tela, passa por até 2 alvos
-// visíveis e sai pelo lado oposto. `aleatorio` é injetável para testes.
-export function gerarRota(largura, altura, alvos, aleatorio = Math.random) {
-  const margem = 40;
-  const entrada = { x: -margem, y: altura * (0.2 + aleatorio() * 0.6) };
-  const saida = { x: largura + margem, y: altura * (0.2 + aleatorio() * 0.6) };
+// Um corredor por agente. Procuramos as bordas dos elementos, deixando
+// livre o centro dos títulos e botões, inclusive em telas estreitas.
+export function distribuirAlvos(largura, altura, candidatos, topo = 38) {
+  const faixa = Math.max(0, altura - topo - 122) / MAX_CURSORES;
+  const espaco = Math.max(0, largura - 126);
+  return AGENTES.map((_, i) => {
+    const y = topo + faixa * (i + .5);
+    return [0, 1].map((passo) => {
+      const direita = (i + passo) % 2;
+      const recuo = [.08, .18, .04, .23, .11][(i + passo) % MAX_CURSORES];
+      const x = 18 + espaco * (direita ? 1 - recuo : recuo);
+      const centro = { x, y: y + (direita ? 1 : -1) * faixa * .09 };
+      let melhor = centro;
+      let distancia = 1;
+      for (const ponto of candidatos) {
+        if (ponto.x < 12 || ponto.x > largura - 100) continue;
+        const d = Math.hypot((ponto.x - x) / (espaco * .18 + 1), (ponto.y - centro.y) / (faixa * .24 + 1));
+        if (d < distancia) {
+          melhor = ponto;
+          distancia = d;
+        }
+      }
+      return melhor;
+    });
+  });
+}
+
+// Os agentes entram alternadamente pelos dois lados da tela.
+export function gerarRota(largura, altura, alvos, aleatorio = Math.random, indice = 0) {
+  const esquerda = -120;
+  const direita = largura + 120;
+  const nivel = (alvos[0]?.y ?? altura / 2) + (aleatorio() - .5) * altura * .12;
+  const entrada = { x: indice % 2 ? direita : esquerda, y: nivel };
+  const saida = { x: indice % 2 ? esquerda : direita, y: altura - nivel };
   const meio = alvos.slice(0, 2).map((alvo) => ({ x: alvo.x, y: alvo.y }));
   return [entrada, ...meio, saida];
 }
@@ -50,8 +78,9 @@ export function montarLinhaDoTempo(rota) {
     const de = rota[i];
     const ate = rota[i + 1];
     const distancia = Math.hypot(ate.x - de.x, ate.y - de.y);
-    const duracao = Math.min(1100, Math.max(500, distancia / 0.9));
-    segmentos.push({ inicio: t, fim: t + duracao, de, ate, clique: false });
+    const duracao = Math.min(1100, Math.max(810, distancia / 1.1));
+    const arco = Math.sign(ate.x - de.x) * Math.min(84, distancia * .17) * (i === 1 ? -1 : 1);
+    segmentos.push({ inicio: t, fim: t + duracao, de, ate, arco, clique: false });
     t += duracao;
     // Chegou num alvo (não na saída): pausa e "clica" nele.
     if (i + 1 < rota.length - 1) {
@@ -69,7 +98,9 @@ export function posicaoNaLinhaDoTempo(linha, tempoMs) {
     if (tempoMs < segmento.fim) {
       if (segmento.clique) return segmento.de;
       const progresso = easeInOutCubic((tempoMs - segmento.inicio) / (segmento.fim - segmento.inicio));
-      return interpolar(segmento.de, segmento.ate, progresso);
+      const ponto = interpolar(segmento.de, segmento.ate, progresso);
+      ponto.y += segmento.arco * 4 * progresso * (1 - progresso);
+      return ponto;
     }
   }
   const ultimo = linha.segmentos[linha.segmentos.length - 1];
@@ -98,22 +129,157 @@ function salvarPreferencia(ligado) {
   }
 }
 
+const DESTAQUES = ".home-intro,.revista-hero,.sports-hero,.bravatv-hero,.demo-hero,.carreira-hero,.portal-hero";
+const CARTOES = [
+  ".study-card", ".home-facts > span", ".home-course", ".renew-card", ".react-card", ".react-stat",
+  ".revista-card", ".portal-story", ".sports-live-card", ".sports-section-heading", ".bravatv-card",
+  ".carreira-card", ".study-panel", ".demo-chat-card", ".demo-painel-stat", ".demo-secao",
+].join(",");
+const ENTRADAS = `main :is(${CARTOES},h1,.home-copy > h2,.home-copy > p,.carreira-eyebrow,.action-row,.carreira-actions)`;
+
 function injetarEstilos() {
   if (document.getElementById("swarm-cursores-css")) return;
   const style = document.createElement("style");
   style.id = "swarm-cursores-css";
   style.textContent = `
-#${ID_OVERLAY} { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
-.swarm-cursor { position: absolute; left: 0; top: 0; will-change: transform; opacity: 0; transition: opacity .35s ease; pointer-events: none; }
-.swarm-cursor.swarm-visivel { opacity: .92; }
-.swarm-cursor svg { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); transition: transform .12s ease; }
-.swarm-cursor.swarm-clicando svg { transform: scale(.82); }
-.swarm-nome { display: inline-block; margin: 2px 0 0 10px; padding: 1px 6px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font: 600 10px/1.5 system-ui, sans-serif; white-space: nowrap; }
-.swarm-anel { position: absolute; width: 30px; height: 30px; border: 2px solid currentColor; border-radius: 50%; pointer-events: none; animation: swarm-anel .45s ease-out forwards; }
-@keyframes swarm-anel { from { transform: translate(-50%,-50%) scale(.4); opacity: .9; } to { transform: translate(-50%,-50%) scale(1.7); opacity: 0; } }
-#${ID_BOTAO} { position: fixed; right: 12px; bottom: 12px; z-index: 10000; padding: .35rem .65rem; border: 1px solid var(--line, #303a5e); border-radius: 999px; background: var(--surface, #12172a); color: var(--text, #f5f7ff); font: 600 12px/1.4 system-ui, sans-serif; cursor: pointer; opacity: .85; }
-#${ID_BOTAO}:hover, #${ID_BOTAO}:focus-visible { opacity: 1; outline: 2px solid var(--accent, #a78bfa); outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { #${ID_OVERLAY}, #${ID_BOTAO} { display: none; } }
+#${ID_OVERLAY}, #swarm-ambiente {
+  position: fixed; inset: 0; z-index: 48; pointer-events: none; overflow: hidden;
+}
+#${ID_OVERLAY} *, #swarm-ambiente * { pointer-events: none; }
+.swarm-cursor, .swarm-rastro {
+  position: absolute; left: 0; top: 0; will-change: transform; opacity: 0;
+}
+.swarm-cursor { width: max-content; z-index: 1; }
+.swarm-cursor.swarm-visivel { opacity: .93; }
+.swarm-cursor.swarm-clicando { opacity: 1; }
+.swarm-cursor svg {
+  display: block; filter: drop-shadow(0 2px 3px #10081d88);
+  transform-origin: 2px 2px; transition: transform .16s ease;
+}
+.swarm-cursor.swarm-clicando svg { transform: scale(.72) rotate(-12deg); }
+.swarm-nome {
+  display: block; margin: -6px 0 0 19px; padding: 4px 10px;
+  border: 1.5px solid #fff; border-radius: 3px 12px 12px 12px;
+  background: var(--swarm-cor); color: #190918;
+  box-shadow: 0 3px 8px #09031b52, 0 0 18px color-mix(in srgb,var(--swarm-cor) 45%,transparent);
+  font: 800 13px/1.2 system-ui,sans-serif; white-space: nowrap;
+}
+.swarm-cursor:first-child .swarm-nome { color: #fff; background: #c32034; }
+.swarm-cursor:nth-child(2) .swarm-nome { color: #fff; background: #b91a59; }
+.swarm-rastro {
+  width: 9px; height: 9px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 0 9px currentColor; transform-origin: 0 0;
+}
+.swarm-anel {
+  position: absolute; width: 52px; height: 52px; border: 2px solid currentColor;
+  border-radius: 50%; box-shadow: inset 0 0 14px currentColor, 0 0 12px currentColor;
+  animation: swarm-anel .66s ease-out forwards;
+}
+.swarm-anel::after {
+  content: ""; position: absolute; inset: -19px; border: 3px dotted;
+  border-radius: 50%; animation: swarm-giro 1.6s linear infinite;
+}
+@keyframes swarm-anel {
+  from { transform: translate(-50%,-50%) scale(.12); opacity: 1; }
+  to { transform: translate(-50%,-50%) scale(1.58); opacity: 0; }
+}
+#${ID_BOTAO} {
+  position: fixed; z-index: 52; right: max(.8rem,env(safe-area-inset-right));
+  bottom: max(.8rem,env(safe-area-inset-bottom)); min-height: 40px;
+  padding: 0 13px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  border: 1px solid #645677; border-radius: 999px; background: #161425; color: #fff;
+  box-shadow: 0 4px 15px #06081c36; font: 650 12px/1.3 system-ui,sans-serif; cursor: pointer;
+}
+body:has(#radio-brava) #${ID_BOTAO} { bottom: calc(max(1rem,env(safe-area-inset-bottom)) + 4.25rem); }
+#${ID_BOTAO}::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; background: #aca6be;
+}
+#${ID_BOTAO}[aria-pressed=true] { border-color: #ff728b; }
+#${ID_BOTAO}[aria-pressed=true]::before {
+  background: #ff536b; animation: swarm-pulso 1.9s ease-out infinite;
+}
+#${ID_BOTAO}:is(:hover,:focus-visible) { outline: 2px solid #ff647e; outline-offset: 2px; }
+@keyframes swarm-pulso {
+  from { box-shadow: 0 0 0 0 #ff4769ee; } to { box-shadow: 0 0 0 8px #ff476900; }
+}
+@media (min-width: 720px) {
+  .swarm-nome { font-size: 15px; padding: 5px 12px; }
+  .swarm-cursor svg { width: 32px; height: 36px; }
+  body:has(#radio-brava) #${ID_BOTAO} { bottom: max(1.25rem,env(safe-area-inset-bottom)); right: 23rem; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  #${ID_OVERLAY}, #${ID_BOTAO}, #swarm-ambiente { display: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* O feixe acompanha a navegação. O radar permanece atrás do texto. */
+  #swarm-ambiente::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 54%; height: 3px;
+    background: linear-gradient(90deg,transparent,#ff3864,#ffab65,#fff,#68f5ff,transparent);
+    filter: drop-shadow(0 2px 5px #ff507a); animation: swarm-feixe 3.5s ease-in-out infinite;
+  }
+  @keyframes swarm-feixe { from { transform: translateX(-100%); } to { transform: translateX(192%); } }
+  #swarm-ambiente::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 3px; height: 28%;
+    background: linear-gradient(transparent,#916cff,#ff7590 84%,#ffeacb 89%,transparent);
+    filter: drop-shadow(2px 0 4px #ff526d); animation: swarm-orbita 5.5s ease-in-out infinite;
+  }
+  @keyframes swarm-orbita {
+    from { transform: translateY(-100%); }
+    47%, 52% { opacity: 1; }
+    49%, 50% { opacity: 0; }
+    49% { transform: translateY(365%); }
+    50% { transform: translate(calc(100vw - 3px),365%) rotate(.5turn); }
+    to { transform: translate(calc(100vw - 3px),-100%) rotate(.5turn); }
+  }
+  :root[data-enxame] :is(${DESTAQUES}) { position: relative; isolation: isolate; }
+  /* A folga acomoda a diagonal do quadrado enquanto gira, sem alargar a página. */
+  :root[data-enxame] :is(${DESTAQUES})::after {
+    content: ""; position: absolute; z-index: -1; top: 7px; right: min(8.5%,4rem);
+    width: min(39%, 18rem); aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+    background:
+      radial-gradient(circle at 50% 7%, #ff758b 0 2%, transparent 2.6%),
+      radial-gradient(circle at 76% 68%, #52e7ff 0 1.6%, transparent 2.2%),
+      radial-gradient(circle at 35% 55%, #ffaf60 0 1.5%, transparent 2.3%),
+      repeating-radial-gradient(circle, transparent 0 10%, #b789ff55 10.2% 10.7%, transparent 11% 12%),
+      conic-gradient(from 15deg,transparent 64%,#874dff26 87%,#fb547866 99%,transparent);
+    opacity: .58; animation: swarm-giro 7.6s linear infinite;
+  }
+  @keyframes swarm-giro { to { transform: rotate(1turn); } }
+  :root[data-enxame] .brand-mark { animation: swarm-marca 4.6s ease-in-out infinite; }
+  @keyframes swarm-marca {
+    0%, 70%, 100% { rotate: 0deg; scale: 1; }
+    80% { rotate: -13deg; scale: 1.14; }
+    90% { rotate: 8deg; scale: 1.06; }
+  }
+  @supports (background-clip: text) {
+    :root[data-enxame] :is(.home-copy h2,#revista-title,#sports-title) > span {
+      background-image: linear-gradient(105deg,#9271ff 12%,#ff607f 34%,#ffba73 44%,#ff607f 56%,#9271ff 84%);
+      background-size: 230% 100%; background-clip: text; color: transparent;
+      animation: swarm-titulo 5s ease-in-out infinite alternate;
+    }
+    :root[data-enxame][data-theme=light] :is(.home-copy h2,#revista-title,#sports-title) > span {
+      background-image: linear-gradient(105deg,#5431b1 12%,#af2145 44%,#5431b1 84%);
+    }
+    @keyframes swarm-titulo { to { background-position: 100% 50%; } }
+  }
+  :root[data-enxame] :is(.action-row .button,.carreira-button,.sports-button-primary,.portal-archive--accent,.study-link) {
+    position: relative; overflow: hidden;
+  }
+  :root[data-enxame] :is(.action-row .button,.carreira-button,.sports-button-primary,.portal-archive--accent,.study-link)::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, #ffffff55 49%, transparent 70%);
+    animation: swarm-brilho 4.8s ease-out infinite;
+  }
+  @keyframes swarm-brilho {
+    0%, 20% { transform: translateX(-100%); } 52%,100% { transform: translateX(100%); }
+  }
+  @media (hover: hover) {
+    :root[data-enxame] :is(${CARTOES},header nav a) { transition: translate .24s ease, box-shadow .24s ease; }
+    :root[data-enxame] :is(${CARTOES},header nav a):hover {
+      translate: 0 -4px; box-shadow: 0 9px 28px #a72b6b26, 0 0 0 1px #ff6b8866;
+    }
+  }
+}
 `;
   document.head.appendChild(style);
 }
@@ -123,6 +289,7 @@ function criarBotao(ligado) {
   const botao = document.createElement("button");
   botao.id = ID_BOTAO;
   botao.type = "button";
+  botao.setAttribute("data-no-auto-emoji", "");
   botao.setAttribute("aria-pressed", ligado ? "true" : "false");
   botao.textContent = ligado ? "Enxame ligado" : "Enxame desligado";
   botao.addEventListener("click", () => {
@@ -130,38 +297,80 @@ function criarBotao(ligado) {
     botao.setAttribute("aria-pressed", agoraLigado ? "true" : "false");
     botao.textContent = agoraLigado ? "Enxame ligado" : "Enxame desligado";
     salvarPreferencia(agoraLigado);
-    if (agoraLigado) {
-      ultimoBurst = 0;
-      dispararBurst();
-    } else {
-      cancelarBurst?.();
-    }
+    atualizarMovimento();
   });
   document.body.appendChild(botao);
   return botao;
 }
 
-// Alvos visíveis na tela para os cursores "clicarem": links, botões e títulos.
 function alvosVisiveis() {
-  const candidatos = document.querySelectorAll("a[href], button, h1, h2, h3, .react-news-card");
-  const alvos = [];
-  for (const el of candidatos) {
-    if (alvos.length >= 8) break;
-    const rect = el.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) continue;
-    if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
-    if (rect.right < 0 || rect.left > window.innerWidth) continue;
-    alvos.push({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  const pontos = [];
+  for (const el of document.querySelectorAll("main :is(a[href],button,h1,h2,h3,article)")) {
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || r.bottom < 0 || r.top > window.innerHeight) continue;
+    for (const x of [r.left, r.right - 8]) {
+      pontos.push({ x, y: r.top }, { x, y: r.bottom - 4 });
+    }
+    if (pontos.length >= 120) break;
   }
-  return alvos;
+  const cabecalho = document.querySelector("body > header")?.getBoundingClientRect();
+  const topo = Math.max(38, Math.min(window.innerHeight * .24, cabecalho?.bottom || 0));
+  return distribuirAlvos(window.innerWidth, window.innerHeight, pontos, topo);
 }
 
 function criarCursor(indice) {
   const el = document.createElement("div");
   el.className = "swarm-cursor";
   el.style.setProperty("--swarm-cor", escolherCor(indice));
-  el.innerHTML = `<svg viewBox="0 0 16 20" width="18" height="22" aria-hidden="true"><path d="M1.5 1 L1.5 15.5 L5.2 11.8 L7.6 18.2 L10.1 17.1 L7.7 10.7 L12.8 10.7 Z" fill="${escolherCor(indice)}" stroke="#fff" stroke-width="1.1" stroke-linejoin="round"/></svg><span class="swarm-nome">${AGENTES[indice % AGENTES.length]}</span>`;
+  el.innerHTML = `<svg viewBox="0 0 28 32" width="26" height="30" aria-hidden="true"><path d="M2 2 25 16.5 15 18.5 21 27 16 30 10 21 4 28Z" fill="${escolherCor(indice)}" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><span class="swarm-nome">${AGENTES[indice]}</span>`;
   return el;
+}
+
+function criarCamada(id) {
+  const camada = document.createElement("div");
+  camada.id = id;
+  camada.setAttribute("aria-hidden", "true");
+  document.body.appendChild(camada);
+  return camada;
+}
+
+function pulsar(camada, ponto, cor) {
+  const anel = document.createElement("div");
+  anel.className = "swarm-anel";
+  anel.style.left = `${ponto.x}px`;
+  anel.style.top = `${ponto.y}px`;
+  anel.style.color = cor;
+  camada.appendChild(anel);
+  anel.addEventListener("animationend", () => anel.remove(), { once: true });
+}
+
+function criarRastro(camada, cor) {
+  return Array.from({ length: RASTRO }, (_, i) => {
+    const ponto = document.createElement("div");
+    ponto.className = "swarm-rastro";
+    ponto.style.color = cor;
+    ponto.style.transform = "scale(0)";
+    ponto.style.opacity = .86 - i * .13;
+    camada.appendChild(ponto);
+    return ponto;
+  });
+}
+
+function moverCursor(cursor, t) {
+  const { el, linha, rastro } = cursor;
+  const pos = posicaoNaLinhaDoTempo(linha, t);
+  el.style.transform = `translate3d(${pos.x}px,${pos.y}px,0)`;
+  if (!el.classList.contains("swarm-visivel")) el.classList.add("swarm-visivel");
+  // O rastro acompanha a mesma curva a intervalos de tempo, sem depender do FPS.
+  rastro.forEach((ponto, i) => {
+    const anterior = posicaoNaLinhaDoTempo(linha, t - (i + 1) * 32);
+    const escala = Math.min(1, Math.hypot(pos.x - anterior.x, pos.y - anterior.y) / 12);
+    ponto.style.transform = `translate3d(${anterior.x}px,${anterior.y}px,0) scale(${escala * (1 - i / RASTRO)})`;
+  });
+  const pausa = linha.segmentos.some(s => s.clique && t >= s.inicio && t < s.fim);
+  if (pausa && !cursor.pausado) pulsar(el.parentNode, pos, cursor.cor);
+  el.classList.toggle("swarm-clicando", pausa);
+  cursor.pausado = pausa;
 }
 
 let emExecucao = false;
@@ -176,25 +385,19 @@ function enxameLigado() {
 function dispararBurst() {
   const agora = Date.now();
   if (!enxameLigado() || emExecucao || agora - ultimoBurst < 900 || document.hidden) return;
+  if (document.querySelector("dialog[open],#brava-tv-flutuante:not([hidden]),:is(input,textarea,[contenteditable=true]):focus")) return;
   emExecucao = true;
   ultimoBurst = agora;
-  const overlay = document.getElementById(ID_OVERLAY) ?? (() => {
-    const div = document.createElement("div");
-    div.id = ID_OVERLAY;
-    div.setAttribute("aria-hidden", "true");
-    document.body.appendChild(div);
-    return div;
-  })();
   const alvos = alvosVisiveis();
-  const inicio = performance.now();
-  const cursores = [];
-  for (let i = 0; i < MAX_CURSORES; i++) {
+  const overlay = criarCamada(ID_OVERLAY);
+  const cursores = alvos.map((pontos, i) => {
     const el = criarCursor(i);
     overlay.appendChild(el);
-    const rota = gerarRota(window.innerWidth, window.innerHeight, alvos.slice(i % 2));
-    const linha = montarLinhaDoTempo(rota);
-    cursores.push({ el, linha, atraso: i * 350, aneis: new Set() });
-  }
+    const rota = gerarRota(window.innerWidth, window.innerHeight, pontos, Math.random, i);
+    return { el, linha: montarLinhaDoTempo(rota), atraso: i * ESCALONAMENTO_MS, cor: escolherCor(i) };
+  });
+  for (const cursor of cursores) cursor.rastro = criarRastro(overlay, cursor.cor);
+  const inicio = performance.now();
   let frame;
   let limite;
   function finalizar() {
@@ -207,73 +410,118 @@ function dispararBurst() {
   }
   cancelarBurst = finalizar;
   function quadro(tempo) {
-    if (!enxameLigado() || document.hidden) {
-      finalizar();
-      return;
-    }
     const decorrido = tempo - inicio;
+    if (document.hidden || decorrido >= DURACAO_MAXIMA_BURST_MS) return finalizar();
     let ativos = 0;
     for (const cursor of cursores) {
       const t = decorrido - cursor.atraso;
-      if (t < 0) {
-        ativos++;
-        continue;
-      }
-      if (t > cursor.linha.duracao) {
-        cursor.el.classList.remove("swarm-visivel");
-        continue;
-      }
+      if (t > cursor.linha.duracao) continue;
       ativos++;
-      const pos = posicaoNaLinhaDoTempo(cursor.linha, t);
-      cursor.el.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
-      cursor.el.classList.add("swarm-visivel");
-      // Entrou numa pausa de clique: mostra o anel e "aperta" o cursor.
-      const indice = cursor.linha.segmentos.findIndex((s) => t >= s.inicio && t < s.fim);
-      const segmento = cursor.linha.segmentos[indice];
-      if (segmento?.clique && !cursor.aneis.has(indice)) {
-        cursor.aneis.add(indice);
-        cursor.el.classList.add("swarm-clicando");
-        const anel = document.createElement("div");
-        anel.className = "swarm-anel";
-        anel.style.left = `${pos.x}px`;
-        anel.style.top = `${pos.y}px`;
-        anel.style.color = escolherCor(cursores.indexOf(cursor));
-        overlay.appendChild(anel);
-        anel.addEventListener("animationend", () => anel.remove());
-        setTimeout(() => cursor.el.classList.remove("swarm-clicando"), PAUSA_CLIQUE_MS);
-      }
+      if (t >= 0) moverCursor(cursor, t);
     }
-    if (ativos > 0 && decorrido < DURACAO_MAXIMA_BURST_MS) {
-      frame = requestAnimationFrame(quadro);
-    } else {
-      // Fim do burst: remove o overlay e libera o próximo.
-      finalizar();
-    }
+    if (ativos) frame = requestAnimationFrame(quadro);
+    else finalizar();
   }
   frame = requestAnimationFrame(quadro);
-  // Trava de segurança: nenhum burst passa do tempo máximo.
   limite = setTimeout(finalizar, DURACAO_MAXIMA_BURST_MS);
 }
 
-// Monta a animação uma única vez por página. Pode ser chamado dos dois
-// pontos globais do site (bundle React e brava-motion.js): a segunda
-// chamada não faz nada, porque a flag vive no window, não no módulo.
+// A chegada de cartões também funciona nos feeds inseridos após a hidratação.
+// Nada fica oculto à espera do JavaScript e não há listener de rolagem.
+function observarEntradas() {
+  const principal = document.querySelector("body main");
+  if (!principal || !window.IntersectionObserver || !principal.animate) return () => {};
+  const vistos = new WeakSet();
+  const animacoes = new Set();
+  const entradas = new IntersectionObserver(itens => {
+    let ordem = 0;
+    for (const { target, isIntersecting } of itens) {
+      if (!isIntersecting) continue;
+      entradas.unobserve(target);
+      if (target.matches(":focus-within") || !target.isConnected || !enxameLigado() || document.hidden) continue;
+      const efeito = target.animate([
+        { translate: "0 32px", scale: ".96", opacity: .45 },
+        { translate: "0 0", scale: "1", opacity: 1 },
+      ], {
+        duration: 660, delay: Math.min(5, ordem++) * 85,
+        easing: "cubic-bezier(.18,.85,.23,1)", fill: "backwards",
+      });
+      animacoes.add(efeito);
+      efeito.oncancel = efeito.onfinish = () => animacoes.delete(efeito);
+    }
+    // Em uma seção nova, repete o voo só depois de um intervalo de leitura.
+    if (ordem && ultimoBurst && Date.now() - ultimoBurst >= 8500) dispararBurst();
+  }, { rootMargin: "0px 0px -4% 0px" });
+  function acompanhar(el) {
+    if (vistos.has(el)) return;
+    vistos.add(el);
+    entradas.observe(el);
+  }
+  function observar(no) {
+    if (no.nodeType !== 1) return;
+    if (no.matches(ENTRADAS)) acompanhar(no);
+    no.querySelectorAll(ENTRADAS).forEach(acompanhar);
+  }
+  observar(principal);
+  const mudancas = new MutationObserver(registros => {
+    for (const registro of registros) registro.addedNodes.forEach(observar);
+  });
+  mudancas.observe(principal, { childList: true, subtree: true });
+  return () => {
+    mudancas.disconnect();
+    entradas.disconnect();
+    for (const animacao of animacoes) animacao.cancel();
+    animacoes.clear();
+  };
+}
+
+let ambiente;
+let pararEntradas;
+let agendamento;
+function agendar(atraso) {
+  clearTimeout(agendamento);
+  if (enxameLigado() && !document.hidden) agendamento = setTimeout(dispararBurst, atraso);
+}
+
+function atualizarMovimento() {
+  if (!enxameLigado() || document.hidden) {
+    clearTimeout(agendamento);
+    cancelarBurst?.();
+    pararEntradas?.();
+    ambiente?.remove();
+    ambiente = null;
+    document.documentElement.removeAttribute("data-enxame");
+    return;
+  }
+  if (ambiente) return;
+  ambiente = criarCamada("swarm-ambiente");
+  document.documentElement.setAttribute("data-enxame", "");
+  pararEntradas = observarEntradas();
+  ultimoBurst = 0;
+  agendar(160);
+}
+
+// Monta a animação uma única vez por página. A trava no window é compartilhada
+// pelos dois pontos de entrada (bundle React e brava-motion.js).
 export function initSwarmCursores() {
   if (typeof document === "undefined" || typeof window === "undefined") return false;
   if (window.__swarmCursores) return false;
   if (movimentoReduzido()) return false;
   window.__swarmCursores = true;
   injetarEstilos();
-  const ligado = !desligadoPeloVisitante();
-  criarBotao(ligado);
-  const agendar = (atraso) => setTimeout(() => { if (!document.hidden) dispararBurst(); }, atraso);
-  if (ligado) agendar(700);
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) cancelarBurst?.();
-  });
+  criarBotao(!desligadoPeloVisitante());
+  atualizarMovimento();
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", atualizarMovimento);
+  document.addEventListener("visibilitychange", atualizarMovimento);
   window.addEventListener("hashchange", () => agendar(300));
   window.addEventListener("popstate", () => agendar(300));
   window.addEventListener("pageshow", (evento) => { if (evento.persisted) agendar(300); });
+  document.addEventListener("pointerdown", (evento) => {
+    if (!ambiente || !evento.isPrimary || evento.button !== 0) return;
+    const alvo = evento.target.closest?.("a[href],button,summary,[role=tab]");
+    if (!alvo || alvo.id === ID_BOTAO || alvo.closest("#radio-brava,dialog,:disabled")) return;
+    pulsar(ambiente, { x: evento.clientX, y: evento.clientY }, PALETA[1]);
+  }, { passive: true, capture: true });
   document.addEventListener("click", (evento) => {
     const link = evento.target?.closest?.("a[href]");
     if (link && link.getAttribute("href")?.startsWith("#")) agendar(400);
