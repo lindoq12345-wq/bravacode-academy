@@ -1,3 +1,5 @@
+import { initSwarmCursores } from "./swarm-cursores.js";
+initSwarmCursores();
 // Decorative entrances only. Content remains visible with JS disabled or motion reduced.
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const targets = '.portal-masthead,.portal-hero,.portal-story,.home-intro,.home-course,.renew-card,.carreira-hero,.carreira-card,.revista-card,.study-panel,.study-page > h1';

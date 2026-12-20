@@ -2,6 +2,10 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { PAGES } from "./pages.jsx";
 import { bindTheme } from "../../theme.js";
+import { initSwarmCursores } from "../../swarm-cursores.js";
+// O enxame de cursores é montado aqui e no brava-motion.js; a segunda
+// chamada não faz nada (a trava vive no window). Cobre todas as páginas.
+initSwarmCursores();
 
 // Os botões de tema dessas páginas eram ligados pelos scripts vanilla
 // substituídos pelo React; o React assume essa ligação.

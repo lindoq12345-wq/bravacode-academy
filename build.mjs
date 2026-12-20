@@ -29,7 +29,7 @@ const publicFiles = [
   "practice-answer-key.js", "practice-labs.js", "practice-logic.js", "python-criteria.js",
   "python-editor.js", "python-grader.js", "python-lab.js", "python-projects.js",
   "python-quizzes.js", "python-stdin.js", "python-worker.js", "sala-de-estudo.js",
-  "service-worker.js", "sync-utils.js", "theme.js", "vagas-tech.js", "verificar.js", "certificacao-ia.js",
+  "service-worker.js", "swarm-cursores.js", "sync-utils.js", "theme.js", "vagas-tech.js", "verificar.js", "certificacao-ia.js",
 ];
 
 const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
