@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-swarm3";
+const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-swarm4";
 const PRECACHE = [
   "./app.js?v=pro1-destaques-radarcode1", "./portal-front.js?v=capa7h1-radarcode1", "./noticias.js?v=temas1-radarcode1", "./radar-idiomas.js?v=radarcode1", "./radio-radar.js?v=radioaovivo1", "./brava-tv-esporte.js?v=tvaovivo1", "./sala-de-estudo.js?v=6",
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=temas1", "./brava-press.css?v=icones1", "./brava-press.js?v=icone-unico1", "./style.css?v=pix-menu1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=reel1", "./swarm-cursores.js",

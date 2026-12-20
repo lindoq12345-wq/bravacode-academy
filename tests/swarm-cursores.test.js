@@ -42,7 +42,7 @@ test("Interpolação: ponto médio e extremos", () => {
 test("Cores: paleta vermelha do Radar, um agente por cor", () => {
   assert.equal(MAX_CURSORES, 5);
   assert.equal(AGENTES.length, 5);
-  assert.equal(new Set(AGENTES).size, MAX_CURSORES, "cada cursor tem um emoji diferente");
+  assert.equal(new Set(AGENTES.map(a => a.id)).size, MAX_CURSORES);
   assert.ok(PALETA.every((cor) => /^#[0-9a-f]{6}$/i.test(cor)), "cores hex válidas");
   assert.ok(PALETA.slice(0, 3).every((cor) => cor.startsWith("#f") || cor.startsWith("#e")),
     "as três primeiras cores são da família do vermelho");
@@ -84,14 +84,33 @@ test("Duração: nenhum burst passa de 6 segundos", () => {
   assert.ok(DURACAO_MAXIMA_BURST_MS <= 6000, "trava de segurança curta");
 });
 
-test("Os cinco cursores exibem somente emojis, sem nomes", () => {
-  assert.deepEqual(AGENTES, ["😎", "🤩", "🤖", "🚀", "☀️"]);
-  assert.ok(AGENTES.every(emoji => /^\p{Extended_Pictographic}\uFE0F?$/u.test(emoji)));
-  assert.match(fonte, /class="swarm-emoji"/);
-  assert.doesNotMatch(fonte, /swarm-nome|\b(?:Muse|Glória|Dot|Astra|Hélio)\b/);
+test("Cada mascote tem desenho e slogan próprios com a marca local da plataforma", () => {
+  assert.deepEqual(AGENTES.map(a => a.id), ["muse", "gloria", "dot", "astra", "helio"]);
+  assert.equal(new Set(AGENTES.map(a => a.desenho)).size, MAX_CURSORES);
+  assert.equal(new Set(AGENTES.map(a => a.slogan)).size, MAX_CURSORES);
+  for (const { desenho, slogan, marca, plataforma } of AGENTES) {
+    assert.match(desenho, /<path/);
+    assert.match(marca, /^<svg .*viewBox="0 0 24 24"/);
+    assert.doesNotMatch(marca + desenho, /<script|<image|href=|on\w+=/i);
+    assert.ok(plataforma && slogan.length > 0 && slogan.length <= 18);
+  }
+  assert.doesNotMatch(fonte, /swarm-nome|swarm-emoji/);
 });
 
-test("Os agentes ocupam faixas diferentes e mantêm espaço para emojis e player", () => {
+test("As falas aparecem em dois grupos durante as paradas e cabem no tempo da animação", () => {
+  for (const parada of [1, 2]) {
+    const grupo = AGENTES.filter(a => a.parada === parada);
+    assert.ok(grupo.length >= 2 && grupo.length <= 3);
+  }
+  distribuirAlvos(390, 844, []).forEach((par, i) => {
+    const linha = montarLinhaDoTempo(gerarRota(390, 844, par, () => .5, i));
+    const fala = linha.segmentos.filter(s => s.clique)[AGENTES[i].parada - 1];
+    assert.ok(fala.fim - fala.inicio >= 800);
+    assert.ok(fala.fim + i * ESCALONAMENTO_MS < DURACAO_MAXIMA_BURST_MS);
+  });
+});
+
+test("Os agentes ocupam faixas diferentes e mantêm espaço para mascotes e player", () => {
   for (const [largura, altura] of [[320, 568], [390, 844], [768, 1024], [1920, 1080]]) {
     const pontos = [{ x: -5, y: 10 }, { x: largura, y: 100 }, { x: 27, y: 95 }];
     const alvos = distribuirAlvos(largura, altura, pontos);
@@ -101,7 +120,7 @@ test("Os agentes ocupam faixas diferentes e mantêm espaço para emojis e player
       assert.ok(Math.abs(par[0].x - par[1].x) > largura / 4);
       for (const ponto of par) {
         assert.ok(ponto.x >= 12 && ponto.x + 100 <= largura);
-        assert.ok(ponto.y >= 38 && ponto.y <= altura - 122);
+        assert.ok(ponto.y >= 38 && ponto.y <= altura - (largura < 720 ? 176 : 144));
         if (i) assert.ok(alvos[i - 1].every(anterior => anterior.y < ponto.y));
       }
     }
