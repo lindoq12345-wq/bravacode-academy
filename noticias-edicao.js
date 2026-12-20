@@ -2,7 +2,7 @@
 export const editorialItems = [
 {
     "id": "lula-emendas-687-bilhoes-quase-assalto-2026-12-20",
-    "title": "Lula chama de 'quase um assalto' os R$ 68,7 bilhões em emendas do Orçamento de 2027",
+    "title": "Lula chama de quase um assalto os R$ 68,7 bilhões em emendas do Orçamento de 2027",
     "dek": "Em São Bernardo do Campo, o presidente disse que só soube do valor recorde na sexta (18) e avisou que a briga pelo Orçamento pode ser a primeira do novo mandato.",
     "summary": "O Congresso aprovou em 17/12 o Orçamento de 2027 com R$ 68,7 bilhões reservados para emendas parlamentares — o maior valor já registrado. São R$ 57,4 bilhões em emendas formais (individuais, de bancadas e de comissões) e mais R$ 11,3 bilhões em verbas sob gestão do Executivo, mas indicadas por parlamentares. O governo havia proposto R$ 44,8 bilhões; em 2026, as emendas somaram R$ 61 bilhões. Na noite de sexta (18), em ato do PT em São Bernardo do Campo, Lula disse: 'Fiquei sabendo agora que o Congresso aprovou R$ 68 bilhões em emendas. Como é que é possível governar esse país? É o Congresso tendo mais dinheiro que o governo.' E completou: 'Enquanto a gente está levando o povo ao sacrifício, cortando algumas coisas para sobrar dinheiro para investir, eles aumentam para R$ 68 bilhões as emendas. É quase um assalto.' O presidente disse que vai conversar com a liderança do PT e que a disputa pode ser a primeira briga do novo mandato. O texto segue para sanção presidencial.",
     "importance": "O recorde de emendas define quem manda no dinheiro público em 2027, ano eleitoral, e abre o primeiro embate institucional do mandato que começa em janeiro.",
