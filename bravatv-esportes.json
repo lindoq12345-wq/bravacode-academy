@@ -137,6 +137,61 @@
           "status": "programado",
           "type": "video",
           "videoId": "vdiAV50Mf6k"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-20",
+          "detail": "Manchester City × Everton · Superliga Feminina Inglesa · 09:00 (Brasília)",
+          "id": "goat-man-city-everton-2026-12-20",
+          "kind": "Manchester City × Everton · Superliga Feminina Inglesa · sinal previsto às 08:50",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "QZAuSAZCp2s"
+        },
+        {
+          "channelId": "UC896QaWKoSGdZTmy9rHyU_g",
+          "date": "2026-12-20",
+          "detail": "Al Nassr × Al Kholood · Semifinal da Supercopa Saudita · 13:00 (Brasília)",
+          "id": "band-al-nassr-al-kholood-2026-12-20",
+          "kind": "Al Nassr × Al Kholood · Semifinal da Supercopa Saudita · sinal previsto às 12:50",
+          "name": "Esporte na Band",
+          "status": "programado",
+          "type": "video",
+          "videoId": "bPjQOnBsji4"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-20",
+          "detail": "Union Berlin × Hoffenheim · Bundesliga · 13:30 (Brasília)",
+          "id": "goat-union-berlin-hoffenheim-2026-12-20",
+          "kind": "Union Berlin × Hoffenheim · Bundesliga · sinal previsto às 13:20",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "Ta71vD5Sq6E"
+        },
+        {
+          "channelId": "UCuiLR4p6wQ3xLEm15pEn1Xw",
+          "date": "2026-12-20",
+          "detail": "Ferroviária × Palmeiras · Final do Paulistão Feminino (volta) · 15:30 (Brasília)",
+          "id": "record-news-ferroviaria-palmeiras-2026-12-20",
+          "kind": "Ferroviária × Palmeiras · Final do Paulistão Feminino (volta) · sinal previsto às 15:00",
+          "name": "Record News",
+          "status": "programado",
+          "type": "video",
+          "videoId": "W-VEI7Kma2s"
+        },
+        {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-20",
+          "detail": "Best Fist League 7 · Kickboxing em Florianópolis · 18:30 (Brasília)",
+          "id": "goat-bfl-7-2026-12-20",
+          "kind": "Best Fist League 7 · Kickboxing em Florianópolis",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "H4sBUK80WF0"
         }
       ],
       "title": null
