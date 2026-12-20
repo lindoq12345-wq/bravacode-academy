@@ -1,3 +1,10 @@
+import { initSwarmCursores } from "./swarm-cursores.js";
+import { bindTheme } from "./theme.js";
+
+// A trilha de certificação de IA não tem seletor de tema próprio.
+// Aplique a escolha salva nas outras páginas mesmo com movimento reduzido.
+if (document.getElementById("trilha-titulo")) bindTheme();
+initSwarmCursores();
 // Decorative entrances only. Content remains visible with JS disabled or motion reduced.
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const targets = '.portal-masthead,.portal-hero,.portal-story,.home-intro,.home-course,.renew-card,.carreira-hero,.carreira-card,.revista-card,.study-panel,.study-page > h1';
