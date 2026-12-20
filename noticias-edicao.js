@@ -1,5 +1,242 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
+{
+    "id": "lula-emendas-687-bilhoes-quase-assalto-2026-12-20",
+    "title": "Lula chama de quase um assalto os R$ 68,7 bilhões em emendas do Orçamento de 2027",
+    "dek": "Em São Bernardo do Campo, o presidente disse que só soube do valor recorde na sexta (18) e avisou que a briga pelo Orçamento pode ser a primeira do novo mandato.",
+    "summary": "O Congresso aprovou em 17/12 o Orçamento de 2027 com R$ 68,7 bilhões reservados para emendas parlamentares — o maior valor já registrado. São R$ 57,4 bilhões em emendas formais (individuais, de bancadas e de comissões) e mais R$ 11,3 bilhões em verbas sob gestão do Executivo, mas indicadas por parlamentares. O governo havia proposto R$ 44,8 bilhões; em 2026, as emendas somaram R$ 61 bilhões. Na noite de sexta (18), em ato do PT em São Bernardo do Campo, Lula disse: 'Fiquei sabendo agora que o Congresso aprovou R$ 68 bilhões em emendas. Como é que é possível governar esse país? É o Congresso tendo mais dinheiro que o governo.' E completou: 'Enquanto a gente está levando o povo ao sacrifício, cortando algumas coisas para sobrar dinheiro para investir, eles aumentam para R$ 68 bilhões as emendas. É quase um assalto.' O presidente disse que vai conversar com a liderança do PT e que a disputa pode ser a primeira briga do novo mandato. O texto segue para sanção presidencial.",
+    "importance": "O recorde de emendas define quem manda no dinheiro público em 2027, ano eleitoral, e abre o primeiro embate institucional do mandato que começa em janeiro.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Lula critica R$ 68 bi em emendas do Congresso: 'Um assalto'", "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/18/lula-critica-r-68-bi-em-emendas-do-congresso-um-assalto.ghtm", "publishedAt": "2026-12-18"},
+        {"name": "PT · Lula critica emendas e promete reação: 'Primeira briga no novo mandato'", "url": "https://pt.org.br/lula-critica-emendas-parlamentares-e-promete-reacao-primeira-briga-no-novo-mandato/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "eua-congresso-aprova-veto-carros-chineses-2042-2026-12-20",
+    "title": "Congresso dos EUA aprova veto a carros chineses até 2042; falta a assinatura de Trump",
+    "dek": "Câmara aprovou por 405 a 7 o Connected Vehicle Security Act; texto barra carros, software e peças ligados a China, Rússia, Irã e Coreia do Norte a partir de 2027.",
+    "summary": "O Senado dos Estados Unidos aprovou por consentimento unânime, em 16/12, e a Câmara ratificou em 17/12, por 405 votos a 7, o Connected Vehicle Security Act of 2026 (H.R. 8730). O texto seguiu para o presidente Donald Trump — ainda não é lei, falta a assinatura. Se sancionado, proíbe a partir de 1º de janeiro de 2027 importar, fabricar e vender veículos ligados a China, Rússia, Irã e Coreia do Norte, além do software de conectividade desses países em modelos 2027 em diante e do hardware de conectividade a partir de 2030; caminhões e ônibus entram até 2032. A proibição dura 15 anos após a promulgação — até pelo menos 2042 — e pode ser prorrogada pelo Departamento de Comércio em ciclos de cinco anos. Uma montadora entra no alvo quando a participação chinesa passa de 25% até 2029 e de 20% a partir de 2030. A justificativa oficial é a segurança nacional aplicada a veículos conectados.",
+    "importance": "Fecha o maior mercado do mundo para as montadoras chinesas e empurra essas marcas ainda mais para o Brasil, onde BYD e GWM já crescem rápido.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "BPB · Carros chineses nos EUA: Congresso aprova veto de 15 anos", "url": "https://bpb.com.br/economia/proibicao-carros-chineses-nos-eua/", "publishedAt": "2026-12-18"},
+        {"name": "Capital.com · Congreso de EEUU aprueba proyecto de ley que veta los autos chinos hasta 2042", "url": "https://capital.com/es-int/news/congreso-de-eeuu-aprueba-proyecto-de-ley-que-veta-los", "publishedAt": "2026-12-17"}
+    ]
+},
+{
+    "id": "minha-casa-minha-vida-2027-teto-290-mil-juros-menores-2026-12-20",
+    "title": "Minha Casa, Minha Vida 2027 terá teto de R$ 290 mil e juros menores para a classe média",
+    "dek": "Conselho do FGTS aprovou em 17/12 as novas regras: faixa 4 paga 9% ao ano até R$ 11,6 mil de renda; faixa 3 ganha subfaixa de 7% para quem ganha até R$ 7,6 mil.",
+    "summary": "O Conselho Curador do FGTS aprovou em 17/12 as novas regras do Minha Casa, Minha Vida para 2027, divulgadas pelo Ministério das Cidades. O teto do imóvel nas faixas 1 e 2 será reajustado, em média, em 6%, alcançando R$ 290 mil. Na faixa 4, destinada a famílias com renda de R$ 9.600,01 a R$ 13 mil, quem ganha até R$ 11,6 mil passa a pagar 9% de juros ao ano, em vez de 10%. Na faixa 3, que atende renda familiar de R$ 5 mil a R$ 9,6 mil com juros de 7,66% ao ano, haverá uma nova subfaixa para quem ganha de R$ 5.000,01 a R$ 7,6 mil, com juros de 7%. Em 2026, segundo o setor, o programa respondeu por cerca de 60% dos lançamentos de imóveis no país.",
+    "importance": "É o programa de casa própria mais procurado do país: teto maior e juro menor significam mais famílias conseguindo financiar, com parcela menor.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Ministério das Cidades · Novo ciclo do MCMV terá reajuste dos valores e juros diferenciados", "url": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2469", "publishedAt": "2026-12-17"},
+        {"name": "Radar do Cidadão · Minha Casa, Minha Vida 2027: faixas, teto, juros e como entrar", "url": "https://radardocidadao.social.br/2026/12/18/minha-casa-minha-vida-2027-faixas-teto-juros-como-entrar/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "gwm-ora-5-byd-atto-2-149990-eletrico-hibrido-2026-12-20",
+    "title": "GWM Ora 5 elétrico e BYD Atto 2 híbrido chegam aos R$ 149.990 no mesmo mês",
+    "dek": "Ora 5 BEV45 tem 177 cv e 293 km de autonomia pelo Inmetro; Atto 2 GL roda 33 km na bateria e usa gasolina ou etanol nas viagens. As duas ofertas valem até 31/12.",
+    "summary": "A GWM antecipou para 7/12 o início das vendas do Ora 5 BEV45 2027, versão de entrada do SUV 100% elétrico, por R$ 149.990 — R$ 20 mil a menos que a configuração BEV58. Ele tem motor de 177 cv, bateria de fosfato de ferro-lítio de 45,3 kWh e autonomia de 293 km pelo padrão do Inmetro (345 km pelo ciclo europeu WLTP), com 0 a 100 km/h em 8,8 segundos. O preço vale até 31/12 ou até o fim do estoque da campanha. No mesmo valor, a BYD oferece o Atto 2 GL 2027, híbrido flex, também por R$ 149.990 até 31/12, ante R$ 166.660 de referência. O Atto 2 roda 33 km na bateria pelo Inmetro e chega a 1.000 km combinados (gasolina e eletricidade) pelo padrão NEDC, com 15,8 km/l na cidade. É a disputa direta entre as duas chinesas na faixa dos R$ 150 mil: elétrico puro de um lado, híbrido flex do outro.",
+    "importance": "Dois SUVs chineses de marcas rivais pelo mesmo preço mostram como a briga entre BYD e GWM está barateando o carro eletrificado no Brasil.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "O Petróleo · GWM lança SUV elétrico de R$ 149.990 com 177 cv e autonomia de 293 km", "url": "https://opetroleo.com.br/gwm-lanca-suv-eletrico-de-r-149-990-com-177-cv-e-autonomia-de-293-km-no-brasil/", "publishedAt": "2026-12-17"},
+        {"name": "Carro Guia · Ora 5 ou Atto 2: qual SUV escolher por R$ 149.990?", "url": "https://carroguia.com.br/materia/gwm-ora-5-ou-byd-atto-2-qual-escolher-na-faixa-de-r-150-mil/", "publishedAt": "2026-12-15"}
+    ]
+},
+{
+    "id": "quatro-agentes-ia-muse-dots-grok-mausbot-2026-12-20",
+    "title": "Quatro agentes de IA, quatro jeitos de trabalhar: Muse, Dots, Grok Bot e MausBot",
+    "dek": "Assistente pessoal, funcionário 24h na nuvem, equipe de agentes e agente local no PC: o que muda é onde o agente roda, quem vê seus dados e quanto custa.",
+    "summary": "Muse (Meta): agente pessoal lançado pela Meta em setembro de 2026 e no Brasil desde 03/12, em português, no app, no site e no WhatsApp; tem versão grátis com limite de uso e planos pagos Power a partir de R$ 86 por mês e Max a partir de R$ 429 por mês. Dots (OpenAI): agentes pessoais dentro do ChatGPT, lançados em 29/09/2026; cada 'dot' tem seu próprio computador na nuvem e memória compartilhada com o ChatGPT; no Brasil, no plano Plus desde 02/12, em rollout gradual; incluídos no ChatGPT Plus (US$ 20 por mês). Grok Bot (xAI): equipe de agentes em paralelo, em beta desde 11/08/2026 e na versão 1.0 desde 11/11; incluído no X Premium (US$ 30 por mês), sem plano grátis. MausBot (OpenMausBot): projeto independente de código aberto no GitHub, com cerca de 33 mil estrelas e licença Apache 2.0; gratuito para baixar e rodar no próprio PC — mas os bots rodam sobre os CLIs Claude e Codex já logados ou o Grok que acompanha o app, ou seja, o 'cérebro' pode exigir uma assinatura. Os preços em dólar não incluem impostos e vêm de comparadores da imprensa especializada, não das páginas oficiais de preço de cada empresa.",
+    "importance": "Agentes de IA não são todos iguais — assistente pessoal, funcionário 24h, equipe de agentes e agente local: o que muda é onde roda (nuvem x seu PC), a privacidade dos dados e o preço.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Farol 7 · Meta's Muse Arrives in Brazil and Portugal: How It Compares With ChatGPT's Dots", "url": "https://farol7.pt/en/ai/metas-muse-arrives-in-brazil-and-portugal-how-it-compares-with-chatgpt-dots", "publishedAt": "2026-12-13"},
+        {"name": "DEV Community · Claude Duet vs ChatGPT Dots vs Grok Bot vs Muse", "url": "https://dev.to/projedefteri/claude-duet-vs-chatgpt-dots-vs-grok-bot-vs-muse-4g0k", "publishedAt": "2026-12-20"},
+        {"name": "GitHub · OpenMausBot, projeto aberto de agentes de IA", "url": "https://github.com/milind-soni/OpenMausBot", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "inmet-alerta-laranja-tempestades-sul-791-municipios-2026-12-20",
+    "title": "Alerta laranja: tempestades com ventos de até 100 km/h atingem o Sul neste fim de semana",
+    "dek": "Inmet colocou 791 municípios de cinco estados em alerta neste sábado (19); neste domingo (20) o alerta segue, em amarelo, para 3.245 municípios de 16 estados.",
+    "summary": "O Instituto Nacional de Meteorologia (Inmet) emitiu o aviso nº 28929, válido no sábado (19) das 8h45 às 23h59: 791 municípios sob alerta laranja de tempestades — 399 no Paraná, 206 em Santa Catarina, 138 em São Paulo, 44 em Mato Grosso do Sul e 4 no Rio Grande do Sul. A previsão é de chuva de 30 a 60 mm por hora (50 a 100 mm por dia), ventos de 60 a 100 km/h e queda de granizo, com risco de alagamentos, queda de árvores, estragos em plantações e corte de energia elétrica. Neste domingo (20), o alerta continua em nível amarelo (perigo potencial) para 3.245 municípios de 16 estados, com chuva de até 50 mm, ventos de 40 a 60 km/h e possibilidade de granizo. Em emergência, o número da Defesa Civil é 199.",
+    "importance": "É o fim de semana antes do Natal, com muita gente na estrada: o alerta cobre as três capitais do Sul e orienta a evitar vias alagadas e buscar abrigo longe de árvores.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "RadarAlerta · Aviso de tempestade (perigo) — MS, PR, RS, SC, SP", "url": "https://radaralerta.com.br/clima/aviso-tempestade-perigo-ms-pr-rs-sc-19-12-2026-56772/", "publishedAt": "2026-12-19"},
+        {"name": "Acessa · Inmet emite alerta laranja para tempestades em quatro estados", "url": "https://www.acessa.com/noticias/2026/12/346592-inmet-emite-alerta-laranja-para-tempestades-em-quatro-estados.html", "publishedAt": "2026-12-19"},
+        {"name": "Radar Meteorológico · Alerta de tempestade cobre 3.245 municípios de 16 estados neste domingo", "url": "https://radarmeteorologico.com.br/blog/alerta-tempestade-domingo-16-estados", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "liniker-fonte-nova-video-estadio-vazio-debate-2026-12-20",
+    "title": "Show de Liniker na Fonte Nova vira debate após vídeo de estádio vazio",
+    "dek": "Vídeo gravado logo depois do fim do show 'Bye Bye Caju', na sexta (18), viralizou; não há balanço oficial de público e o número de 4 mil pessoas que circula não está confirmado.",
+    "summary": "Liniker se apresentou na Arena Fonte Nova, em Salvador, na sexta-feira (18), no último show da turnê do álbum Caju — 'Bye Bye Caju' — com participação especial de Ivete Sangalo. Um vídeo filmado logo depois do encerramento, mostrando arquibancadas vazias e o público concentrado na pista, viralizou no sábado (19) e virou debate sobre o público do show. Algumas publicações estimaram cerca de 4 mil pessoas, mas não há balanço oficial e não se sabe quais setores da arena foram abertos à venda — o número não está confirmado. O vídeo, gravado quando o estádio naturalmente esvazia, sozinho não prova o tamanho da plateia. A turnê estreou em julho em São Paulo, com 48 mil pessoas, e passou pelo Rio de Janeiro e por Belém.",
+    "importance": "Mostra como um vídeo de poucos segundos, gravado depois do fim do show, vira polêmica nacional — e como números sem fonte oficial se espalham como se fossem fato.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Alô Alô Bahia · Liniker se despede da era Caju em show na Fonte Nova", "url": "https://aloalobahia.com/noticias/2026/12/18/liniker-se-despede-da-era-caju-em-show-na-fonte-nova-salvador-tem-um-espaco-gigantesco-no-meu-coracao/", "publishedAt": "2026-12-18"},
+        {"name": "Quenty · Liniker na Fonte Nova: vídeo do estádio vazio após o show vira treta sobre público", "url": "https://quenty.com.br/resumo/19-dezembro-2026/liniker-na-fonte-nova-video-do-estadio-vazio-apos-o-show-vira-treta-sobre-publico-em-salvador", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "filosofia-spinoza-compreender-em-vez-julgar-2026-12-20",
+    "title": "Frase do dia — Spinoza: compreender em vez de julgar",
+    "dek": "'Esforcei-me por não rir das ações humanas, nem chorar sobre elas, nem detestá-las, mas compreendê-las.' Baruch Spinoza, Tratado Político (1677).",
+    "summary": "Baruch Spinoza (1632–1677), filósofo holandês de origem judaico-portuguesa e um dos maiores nomes do racionalismo moderno, escreveu no Tratado Político, capítulo I, § 4 — obra inacabada, publicada no ano de sua morte. No original em latim: 'humanas actiones non ridere, non lugere, neque detestari, sed intelligere'. Spinoza propõe um método: em vez de rir, chorar ou odiar o que as pessoas fazem, buscar as causas por trás das ações — como quem estuda o calor, o frio e as tempestades, que também fazem parte da natureza. Compreender não é concordar nem desculpar: é entender por que algo acontece antes de julgar.",
+    "importance": "A frase resume o método de Spinoza — trocar o julgamento pela busca das causas — e vale para discutir qualquer polêmica do dia sem cair no ódio ou na zombaria.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Wikiquote · Baruch Spinoza", "url": "https://pt.wikiquote.org/wiki/Baruch_Spinoza", "publishedAt": "2026-12-20"},
+        {"name": "North Coast Antiquarian · A Pithy Quote and a Deep Rabbit Hole", "url": "https://northcoastantiquarian.com/2024/04/05/a-pithy-quote-and-a-deep-rabbit-hole/", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "fatos-reais-aviao-propaganda-copacabana-piloto-nada-2026-12-20",
+    "title": "Fatos Reais · O avião de propaganda que caiu no mar de Copacabana — e o piloto que saiu nadando",
+    "dek": "Monomotor caiu por volta do meio-dia de sábado (19), diante de uma praia cheia; o piloto, de 28 anos, nadou até a areia e foi liberado sem ferimentos. A causa ainda não foi divulgada.",
+    "summary": "FATO: um avião monomotor de propaganda caiu no mar entre a Praia do Diabo e o Forte de Copacabana, no Rio de Janeiro, por volta do meio-dia de sábado (19/12), diante de uma praia cheia. O piloto, de 28 anos e sozinho a bordo, saiu do avião e nadou até a areia, onde foi atendido pelos bombeiros e liberado no local, sem ferimentos, segundo o Corpo de Bombeiros, via Agência Brasil. O avião foi retirado do mar e levado para a areia. O caso foi registrado na 14ª DP (Leblon) e o CENIPA, órgão da Aeronáutica que investiga acidentes aéreos, apura o que aconteceu. A aeronave é um Cessna 170A de 1950, prefixo PT-AER, da empresa Mídia Rio Propaganda Aérea. BOATO: nas redes circulam palpites sobre a causa da queda — falha no motor, erro do piloto, risco da propaganda aérea sobre praia lotada. Nada disso foi confirmado por nenhuma autoridade. Também há divergência entre veículos: a Agência Brasil diz que o piloto não se feriu; outros relatos falam em ferimentos leves.",
+    "importance": "É o mistério do dia: um avião cai no mar, na praia mais famosa do país, em pleno sábado de sol — e ninguém sabe ainda por quê. A investigação vai dizer se foi falha mecânica, erro de operação ou outra causa.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Rádio Eldorado AM · Avião de propaganda cai no mar em Copacabana e piloto sobrevive", "url": "https://radioeldoradoam.com.br/2026/12/19/aviao-de-propaganda-cai-no-mar-em-copacabana-e-piloto-sobrevive/", "publishedAt": "2026-12-19"},
+        {"name": "AeroCorner · PT-AER Cessna 170A Goes Down off Copacabana", "url": "https://aerocorner.com/news/copacabana-advertising-plane-ditching-pilot-swims-ashore/", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "coritiba-renova-josue-2027-provoca-athletico-2026-12-20",
+    "title": "Coritiba renova com Josué até 2027 e provoca o Athletico nas redes",
+    "dek": "Líder de assistências do Brasileirão, com 13 passes em 35 jogos, o meia português de 36 anos fica no Coxa; clube ironizou a investida do rival com o Vovô Coxa e uma chamada recusada.",
+    "summary": "O Coritiba anunciou na sexta-feira (18) a renovação do meia português Josué, de 36 anos, até dezembro de 2027. Líder de assistências do Brasileirão 2026, com 13 passes para gol em 35 jogos (e dois gols), ele era alvo do Athletico-PR. No sábado (19), o Coxa comemorou a permanência com uma montagem nas redes sociais: o mascote Vovô Coxa recusando uma ligação com DDD 41, em referência à investida do rival. Segundo o jornalista Rogério Scarione, o Athletico procurou os representantes do meia, mas Josué recusou defender o rival; o presidente rubro-negro, Mario Celso Petraglia, disse que foram os representantes que ofereceram o jogador e que o clube não avançou. Em 2027, o Coxa disputa Paranaense, Brasileirão, Copa do Brasil e Sul-Americana.",
+    "importance": "Mantém no Coxa o principal garçom do último Brasileirão e alimenta a rivalidade do Atletiba fora de campo, na véspera da temporada 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Flashscore · Coritiba anuncia renovação de contrato com Josué", "url": "https://www.flashscore.com.br/noticias/coritiba-confirma-permanencia-de-josue-em-2027/CM45kSAr/", "publishedAt": "2026-12-18"},
+        {"name": "Coritiba FC · Coritiba usa renovação de Josué para provocar o Athletico", "url": "https://coritibafc.com/noticias-do-coritiba/coritiba-usa/", "publishedAt": "2026-12-19"},
+        {"name": "Gazeta do Paraná · Coritiba renova com meia Josué, destaque da temporada", "url": "https://gazetadoparana.com.br/esportes/coritiba-renova-com-meia-josue-destaque-da-temporada", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "inter-rebaixado-serie-b-2027-gremio-quita-dividas-2026-12-20",
+    "title": "Inter está rebaixado para a Série B de 2027; Grêmio e Corinthians quitam dívidas e escapam de punição",
+    "dek": "Com os pagamentos, acabou a última esperança colorada de escapar da queda por punição da Fifa: Inter e Botafogo disputam a segunda divisão em 2027.",
+    "summary": "Corinthians e Grêmio quitaram pendências financeiras que ameaçavam os dois clubes com a perda de seis pontos no Brasileirão — juntos, cerca de R$ 15,8 milhões. O Grêmio pagou aproximadamente R$ 10 milhões ao volante Gustavo Cuéllar e quitou os cinco bloqueios de registro; o presidente Odorico Roman confirmou a quitação e o clube foi liberado para inscrever reforços. O Corinthians pagou R$ 5,8 milhões a antigos auxiliares de Vítor Pereira e a um empresário. Com isso, acabou a última esperança do Internacional de escapar do rebaixamento por punições da Fifa: o Colorado, 18º colocado com 41 pontos após a derrota por 3 a 2 para o Cruzeiro, volta à Série B dez anos depois do primeiro rebaixamento, em 2016. Botafogo, Remo e Chapecoense também disputam a Série B em 2027, que já tem os 20 participantes definidos.",
+    "importance": "Fecha de vez a tabela do Brasileirão 2026 e define os 20 clubes da Série A 2027 — dois gigantes tradicionais fora da elite, com impacto em calendário e receitas.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Fato Verificado · Corinthians e Grêmio frustram última esperança do Internacional", "url": "https://fatoverificado.com/noticias/esportes/futebol/futebol-brasileiro/internacional/corinthians-e-gremio-frustram-ultima-esperanca-do-internacional", "publishedAt": "2026-12-19"},
+        {"name": "Flashscore · Grêmio quita dívidas e é liberado para inscrever reforços", "url": "https://www.flashscore.com.br/noticias/gremio-quita-dividas-com-clubes-paulistas-e-recebe-sinal-verde-para-inscrever-reforcos/dxwuU3LU/", "publishedAt": "2026-12-18"},
+        {"name": "Futebol RS · Inter admite reformulação total após Barcellos reconhecer erros e dívida de R$ 1 bilhão", "url": "https://www.futebolrs.com.br/noticia/inter-admite-reformulacao-total-apos-barcellos-reconhecer-erros-e-divida-de-r-1-bilhao", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "botafogo-encaminha-rodrigo-caetano-ceo-futebol-2026-12-20",
+    "title": "Botafogo encaminha Rodrigo Caetano como CEO do futebol para a Série B",
+    "dek": "Ex-coordenador das seleções da CBF deve assinar por três temporadas, com autonomia para reformular o departamento; ele só pode assinar depois que o vínculo com a CBF terminar, em 31/12.",
+    "summary": "O Botafogo encaminhou a contratação de Rodrigo Caetano para o cargo de CEO de futebol. Sem renovação na CBF, onde coordena as seleções masculinas desde fevereiro de 2024, o dirigente deve assinar por três temporadas e liderar a reformulação do departamento de futebol para a Série B de 2027, com autonomia sobre o setor. Como ainda tem vínculo com a entidade até o fim de dezembro, ele ainda não pode assinar. Caetano foi o nome escolhido por Gabriel de Alba, da GDA Luma, grupo que negocia a compra da SAF do Botafogo. Uma das primeiras missões do novo executivo será definir o substituto de Tite no comando técnico.",
+    "importance": "É a primeira grande decisão de bastidor do Botafogo após o rebaixamento — Caetano é um dos executivos mais respeitados do país e vai comandar a reconstrução do elenco.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Botafogo encaminha acerto com Rodrigo Caetano para CEO do futebol", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/19/botafogo-encaminha-acerto-com-rodrigo-caetano-para-ceo-do-futebol.htm", "publishedAt": "2026-12-19"},
+        {"name": "Jogada10 · Rodrigo Caetano aceita projeto e assume o futebol do Botafogo", "url": "https://jogada10.com.br/rodrigo-caetano-aceita-projeto-e-assume-o-futebol-do-botafogo/", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "nba-flagg-48-pontos-lakers-vencem-sem-doncic-2026-12-20",
+    "title": "Flagg marca 48 pontos na última noite como adolescente; Lakers vencem sem Doncic",
+    "dek": "Dallas bateu o Chicago por 128 a 107 no sábado (19); o calouro igualou um recorde de LeBron entre adolescentes. Lakers fizeram 114 a 106 no Denver sem o esloveno.",
+    "summary": "No sábado (19), o calouro Cooper Flagg, do Dallas Mavericks, marcou 48 pontos — recorde pessoal na temporada — na vitória por 128 a 107 sobre o Chicago Bulls, na última partida dele como adolescente. Flagg igualou LeBron James em número de jogos com 30 ou mais pontos antes dos 20 anos, com 20. No mesmo dia, o Los Angeles Lakers venceu o Denver Nuggets por 114 a 106 sem Luka Doncic, fora por uma contusão na panturrilha direita; Austin Reaves marcou 27 pontos. Na sexta, Doncic tinha feito 42 pontos na vitória por 131 a 116 sobre o Minnesota Timberwolves. Os Lakers somam quatro vitórias seguidas.",
+    "importance": "Flagg, de 19 anos, assina a maior atuação da carreira justamente no último jogo como adolescente, e os Lakers mostram força mesmo sem o seu maior pontuador.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Flashscore · NBA roundup: Cooper Flagg has historic night, Lakers defeat Nuggets without Luka", "url": "https://www.flashscore.ca/news/nba-recap-december-19-2026/Cpabdskg/", "publishedAt": "2026-12-19"},
+        {"name": "StayCurrentNews · NBA Saturday: Lakers Top Nuggets; Flagg Scores 48", "url": "https://staycurrentnews.com/nba-saturday-lakers-flagg-mavericks/", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "superliga-flamengo-turno-perfeito-fluminense-quarta-vitoria-2026-12-20",
+    "title": "Flamengo fecha o turno com 100% e Fluminense vence a quarta seguida na Superliga",
+    "dek": "Sesc RJ Flamengo bateu o Brusque por 3 a 0 e somou 33 pontos em 33 possíveis; Flu venceu o Mackenzie por 3 a 0 e subiu para o 6º lugar, com 17 pontos.",
+    "summary": "O Sesc RJ Flamengo venceu o Brusque por 3 sets a 0 fora de casa, no sábado (19), e fechou o primeiro turno da Superliga Feminina com 11 vitórias em 11 jogos — 33 pontos em 33 possíveis e só três sets perdidos. A ponteira Simone Lee foi a maior pontuadora, com 20 pontos. No mesmo dia, o Fluminense bateu o Batavo Mackenzie por 3 sets a 0 (25/21, 25/23 e 25/22), em Belo Horizonte, conquistou a quarta vitória seguida e subiu para a 6ª colocação, com 17 pontos. A levantadora Pri Heldes foi eleita a melhor em quadra. O Osasco venceu o Paulistano Barueri por 3 a 1 e assumiu o 3º lugar, com 24 pontos. Os cruzamentos provisórios das quartas de final da Copa Brasil seriam Flamengo x Brusque, Sesi Bauru x Mackenzie, Osasco x Fluminense e Minas x Praia.",
+    "importance": "O Flamengo confirma o favoritismo absoluto ao título com uma campanha perfeita, e o Flu fecha o ano em alta, garantindo vaga na Copa Brasil.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Web Vôlei · Superliga Feminina: classificação e cruzamentos da Copa Brasil", "url": "https://amp.webvolei.com.br/superliga-feminina-classificacao-copa-brasil-19-dezembro/", "publishedAt": "2026-12-20"},
+        {"name": "Fluminense · Fluminense bate Mackenzie e termina ano com quatro vitórias seguidas", "url": "https://www.fluminense.com.br/noticia/fluminense-bate-mackenzie-e-termina-ano-com-quatro-vitorias-seguidas-na-superliga-feminina", "publishedAt": "2026-12-19"}
+    ]
+},
+{
+    "id": "michel-pereira-derrota-estreia-fora-ufc-2026-12-20",
+    "title": "Michel Pereira perde na estreia fora do UFC, na Coreia do Sul",
+    "dek": "Brasileiro foi derrotado por decisão unânime pelo sul-coreano In Su Hwang na luta principal do Z-Fight Night 5, na manhã de sábado (19), em Incheon.",
+    "summary": "O brasileiro Michel Pereira, de 33 anos, perdeu por decisão unânime para o sul-coreano In Su Hwang na luta principal do Z-Fight Night 5, na manhã de sábado (19), em Incheon, na Coreia do Sul. Foi a terceira derrota do 'Paraense Voador' em 2026 e a primeira desde que deixou o UFC, em julho. Ele soma 32 vitórias e 16 derrotas na carreira; In Su Hwang chegou à 10ª vitória em 12 lutas. Michel já tem nova luta marcada: revanche contra o russo Abubakar Vagaev na ALF League, no dia 25 de dezembro.",
+    "importance": "O brasileiro tenta reconstruir a carreira fora do UFC e já tem compromisso marcado para o Natal — a sequência de derrotas pressiona o próximo passo.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-20T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Super Lutas · VÍDEO: Michel Pereira é Derrotado Em Primeira Luta Fora Do UFC", "url": "https://www.superlutas.com.br/noticias/388486/video-michel-pereira-derrotado-primeira-luta-fora-ufc/", "publishedAt": "2026-12-19"},
+        {"name": "Bloody Elbow · Former UFC fan-favorite loses first fight since leaving the UFC", "url": "https://bloodyelbow.com/2026/12/19/former-ufc-fan-favorite-loses-first-fight-since-alex-pereira-disputed-his-release-from-the-promotion/", "publishedAt": "2026-12-19"}
+    ]
+},
   {
     "id": "goiania-arena-brinquedos-onibus-2026-12-20",
     "title": "Natal do Bem prevê 24 mil brinquedos e ônibus gratuitos em Goiânia",
