@@ -439,10 +439,12 @@ function observarEntradas() {
       if (!isIntersecting) continue;
       entradas.unobserve(target);
       if (target.matches(":focus-within") || !target.isConnected || !enxameLigado() || document.hidden) continue;
-      const efeito = target.animate([
-        { translate: "0 32px", scale: ".96", opacity: .45 },
-        { translate: "0 0", scale: "1", opacity: 1 },
-      ], {
+      // Títulos e parágrafos crescem dentro da própria caixa. Só os cartões
+      // sobem, para que nenhuma linha atravesse o texto da linha seguinte.
+      const partida = target.matches(CARTOES)
+        ? { translate: "0 22px", scale: ".96", opacity: .45 }
+        : { translate: "0 0", scale: ".9", opacity: .55 };
+      const efeito = target.animate([partida, { translate: "0 0", scale: "1", opacity: 1 }], {
         duration: 660, delay: Math.min(5, ordem++) * 85,
         easing: "cubic-bezier(.18,.85,.23,1)", fill: "backwards",
       });
