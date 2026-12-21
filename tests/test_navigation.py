@@ -222,6 +222,55 @@ class NavigationTest(unittest.TestCase):
         expect(botoes.first).to_have_attribute("data-tv-id", ids[1])
         expect(botoes.first).to_contain_text("Última transmissão assistida")
 
+    def test_midia_tv_sem_imagem_informa_falha_e_revalida_ao_repetir(self):
+        ended = self.mock_tv_status(active=("LFOjqjDr_2I",))
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: route.fulfill(content_type="text/html", body="<body></body>"))
+        self.context.add_init_script("""
+          window.tentativas = 0;
+          window.YT = {PlayerState: {PLAYING:1, ENDED:0, PAUSED:2, BUFFERING:3}, Player: class {
+            constructor(frame, {events}) {
+              window.tentativas++;
+              window.falhaTV = () => events.onError({data:101});
+              queueMicrotask(() => events.onReady({target:this}));
+            }
+            getCurrentTime() {return 0;}
+            destroy() {}
+          }};
+        """)
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 700})
+        page.clock.install()
+        page.goto(self.url + "noticias.html")
+        page.locator("#brava-tv-open").click()
+        channel = page.locator('#brava-tv [data-tv-id="LFOjqjDr_2I"]')
+        tv = page.locator("#brava-tv-flutuante")
+        channel.click()
+        expect(tv.get_by_role("button", name="Tocar TV")).to_be_enabled()
+        page.clock.fast_forward(5200)
+        expect(tv).to_contain_text("A imagem ainda não abriu")
+        tv.get_by_role("button", name="Ver canais ao vivo").click()
+        expect(channel).to_be_visible()
+        page.clock.fast_forward(15000)
+        self.assertEqual(1, page.evaluate("window.tentativas"))
+        channel.click()
+        expect(tv.get_by_role("button", name="Tocar TV")).to_be_enabled()
+        page.evaluate("window.falhaTV()")
+        expect(tv.locator("iframe")).to_have_count(0)
+        expect(tv).to_contain_text("Não foi possível reproduzir o vídeo")
+        expect(tv).not_to_contain_text("Sem transmissão oficial")
+        retry = tv.get_by_role("button", name="Tentar novamente")
+        expect(retry).to_be_in_viewport(ratio=1)
+        retry.click()
+        expect(tv.get_by_role("button", name="Tocar TV")).to_be_enabled()
+        self.assertEqual(3, page.evaluate("window.tentativas"))
+        page.evaluate("window.falhaTV()")
+        ended.add("LFOjqjDr_2I")
+        retry.click()
+        expect(tv).to_contain_text("Sem outro sinal oficial ao vivo")
+        expect(tv.locator("iframe")).to_have_count(0)
+        self.assertEqual(3, page.evaluate("window.tentativas"))
+
     def test_brava_tv_on_both_radares_with_local_fallback(self):
         self.mock_tv_status()
         requested = []
