@@ -10,7 +10,7 @@ const TYPES = {
 };
 const normalize = value => String(value ?? "").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().trim().replace(/\s+/g," ");
 
-export function interpretRadioVoice(text) {
+export function interpretRadioVoice(text, regions = []) {
   const words = normalize(text).replace(/[.!?,]+$/, "").replace(/^radio brava[, ]+/, "");
   if (/^(?:pare|para|parar|pause|pausar|pausa|desligar|desligue)(?: (?:a )?radio)?$/.test(words)) return {action:"stop"};
   if (/^(?:continue|continuar|retomar|retome)$/.test(words)) return {action:"resume"};
@@ -19,12 +19,17 @@ export function interpretRadioVoice(text) {
   const station = request.replace(/^(?:(?:uma|a) )?radios?\s+(?:(?:de|do|da|dos|das)\s+)?/,"").trim();
   if (/^(?:qualquer radio|surpreenda-me|me surpreenda|musica|popular)$/.test(station)) return {action:"search",filters:{}};
   if (!station || ["tocar","ouvir","radio"].includes(station)) return {action:"unknown"};
-  if (Object.hasOwn(COUNTRIES,station)) return {action:"search",filters:{countrycode:COUNTRIES[station]}};
-  if (Object.hasOwn(TYPES,station)) return {action:"search",filters:{tag:TYPES[station]}};
-  for (const [country,code] of Object.entries(COUNTRIES)) {
-    const match = new RegExp("^(.*?) (?:de|do|da|dos|das) " + country + "$").exec(station);
-    if (match && Object.hasOwn(TYPES,match[1])) return {action:"search",filters:{tag:TYPES[match[1]],countrycode:code}};
+  // A lista pode chegar da API depois da primeira fala. Mantém os atalhos
+  // locais e trata nomes com sinais de pontuação como texto literal.
+  const countries = new Map(Object.entries(COUNTRIES));
+  for (const {code, name} of regions) {
+    if (/^[A-Z]{2}$/.test(code) && name) countries.set(normalize(name),code);
   }
+  if (countries.has(station)) return {action:"search",filters:{countrycode:countries.get(station)}};
+  if (Object.hasOwn(TYPES,station)) return {action:"search",filters:{tag:TYPES[station]}};
+  const match = /^(.*?) (?:de|do|da|dos|das) (.+)$/.exec(station);
+  if (match && Object.hasOwn(TYPES,match[1]) && countries.has(match[2]))
+    return {action:"search",filters:{tag:TYPES[match[1]],countrycode:countries.get(match[2])}};
   return {action:"search",filters:{name:request.slice(0,80)}};
 }
 

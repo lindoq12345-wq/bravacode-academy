@@ -1,3 +1,4 @@
+import { channelSignals, lastSignal, prioritizeSignals, rememberSignal, watchSignal } from "./radar-midia.js";
 import { classifyLiveCheck, embedUrl, isConfirmedTvLive, isDefinitivePlayerError, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
 
 const launcher = document.querySelector("#brava-tv-open");
@@ -224,7 +225,7 @@ function setup() {
   const loadingLimit = 14000;
   // Tentativas do MESMO vídeo antes de passar para o próximo sinal: uma
   // falha inconclusiva (verificação sem resposta, API do player sem
-  // carregar, sinal que não iniciou) não descarta um vídeo confirmado
+  // carregar) não descarta um vídeo confirmado
   // ao vivo — tenta ele de novo, com uma pausa curta entre as tentativas.
   const RETRY_SAME_VIDEO = 2;
   const RETRY_DELAY_MS = 1200;
@@ -248,7 +249,7 @@ function setup() {
     if (!readyPlayer) return;
     if (videoPlaying) {
       pausedByControl = true;
-      clearTimeout(timer);
+      cancelWatch();
       readyPlayer.pauseVideo?.();
     } else {
       pausedByControl = false;
@@ -296,9 +297,16 @@ function setup() {
     applyVolume();
   });
   radio?.addEventListener("playing", () => {
-    if (readyPlayer) { pausedByControl = true; clearTimeout(timer); readyPlayer.pauseVideo?.(); }
+    if (readyPlayer) { pausedByControl = true; cancelWatch(); readyPlayer.pauseVideo?.(); }
   });
-  let timer;
+  let stopWatch, retryTimer;
+
+  function cancelWatch() {
+    stopWatch?.();
+    stopWatch = undefined;
+    clearTimeout(retryTimer);
+    retryTimer = undefined;
+  }
   let activeCheck;
   let clearPopoutPlayback;
   const waitMessage = "Sem transmissão oficial ao vivo agora.";
@@ -346,13 +354,15 @@ function setup() {
     const agenda = catalog.status === "fulfilled"
       ? (catalog.value.groups.find((group) => group.id === "transmissoes")?.items || []).filter(isTvCandidate)
       : [];
-    const listed = channels.status === "fulfilled" ? channels.value.filter(isConfirmedTvLive) : [];
+    const listed = channels.status === "fulfilled" ? channelSignals(channels.value) : [];
     const candidates = [...new Map([...listed, ...agenda].map((item) => [item.videoId, videoSource(item)])).values()].slice(0, 50);
     let statuses;
     try { statuses = await liveStatuses(candidates.map((item) => item.videoId)); }
     catch { statuses = null; }
     if (request !== catalogRequest || !panel.open) return;
-    sources = candidates.filter((item) => statuses?.some((info) => info.videoId === item.videoId && isConfirmedTvLive(info)));
+    const confirmed = new Set(statuses?.filter(isConfirmedTvLive).map(item => item.videoId));
+    const recent = lastSignal("tv");
+    sources = prioritizeSignals(candidates.filter(item => confirmed.has(item.videoId)), recent);
     list.replaceChildren(...sources.map((source) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -360,12 +370,17 @@ function setup() {
       button.dataset.tvName = source.name;
       button.append(document.createTextNode(source.name + " "));
       const detail = document.createElement("small");
-      detail.textContent = source.detail ? "AO VIVO · " + source.detail : "AO VIVO";
+      const title = source.detail.replace(/^(?:🔴\s*)?ao vivo\b\s*[:·|–—-]?\s*/i, "").trim();
+      detail.textContent = title && title !== source.name ? "AO VIVO · " + title : "AO VIVO";
+      if (source.videoId === recent) {
+        detail.textContent += " · Última transmissão assistida";
+        button.dataset.lastWatched = "";
+      }
       button.append(detail);
       button.addEventListener("click", () => chooseTv([source, ...sources.filter((item) => item !== source)]));
       return button;
     }));
-    report(sources.length ? "Escolha um sinal oficial ao vivo." : statuses ? waitMessage
+    report(sources.length ? "Escolha um sinal oficial ao vivo." : statuses && channels.status === "fulfilled" ? waitMessage
       : "Não foi possível confirmar o sinal ao vivo agora.");
   }
 
@@ -399,7 +414,7 @@ function setup() {
 
   function stopVideo() {
     generation += 1;
-    clearTimeout(timer);
+    cancelWatch();
     clearInterval(activeCheck);
     clearPopoutPlayback?.();
     clearPopoutPlayback = undefined;
@@ -425,6 +440,15 @@ function setup() {
       if (flutuanteOpen) {
         flutuante.element.hidden = false;
         showFlutuanteMessage(waitMessage);
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "brava-tv-retry";
+        retry.textContent = "Ver canais ao vivo";
+        retry.addEventListener("click", async () => {
+          await closeFlutuante();
+          launcher.click();
+        });
+        flutuante.body.firstElementChild.append(retry);
       }
       report("Sem outro sinal oficial ao vivo agora.");
       return;
@@ -446,21 +470,16 @@ function setup() {
     // Tenta o MESMO vídeo de novo (com a pausa curta) quando a falha foi
     // inconclusiva. Só agenda uma retentativa por tentativa: se o usuário
     // trocar de canal ou fechar o player antes dela, ela não dispara.
-    let retryScheduled = false;
     const retrySame = () => {
-      if (retriesLeft <= 0 || retryScheduled) return false;
-      retryScheduled = true;
+      if (retryTimer !== undefined || pausedByControl) return true;
+      if (retriesLeft <= 0) return false;
+      cancelWatch();
       report(`Não foi possível confirmar ${name} agora. Tentando de novo…`);
-      setTimeout(() => {
-        if (lastOrder[0]?.videoId === source.videoId && (flutuanteOpen || panel.open || floatingWindow)) {
-          void play(queue, switched, retriesLeft - 1);
-        }
+      retryTimer = setTimeout(() => {
+        if (active() && !pausedByControl) void play(queue, switched, retriesLeft - 1);
       }, RETRY_DELAY_MS);
       return true;
     };
-    // O sinal não iniciou em 14 s: tenta o mesmo vídeo de novo antes de
-    // passar para o próximo.
-    const watchdog = () => { if (!active()) return; if (!retrySame()) advance(); };
     let verdict;
     try {
       const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
@@ -499,14 +518,32 @@ function setup() {
     }
     if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
     if (!popout) activeOutlet.append(frame);
-    timer = setTimeout(watchdog, loadingLimit);
+    // A confirmação da API evita reprises. O relógio do vídeo detecta
+    // travamentos mesmo quando o iframe não comunica um erro.
+    function monitor() {
+      if (stopWatch || !active() || pausedByControl || retryTimer !== undefined) return;
+      stopWatch = watchSignal({
+        readTime: () => {
+          try { return readyPlayer?.getCurrentTime?.(); }
+          catch { return undefined; }
+        },
+        suspended: () => activeHost.document.hidden,
+        onProgress: () => { if (active()) rememberSignal("tv", source.videoId); },
+        onTimeout: () => {
+          if (!active() || pausedByControl) return;
+          if (remaining.length) advance();
+          else if (!retrySame()) advance();
+        },
+      });
+    }
+    monitor();
     let checking = false;
     activeCheck = setInterval(async () => {
       if (!active() || checking || pausedByControl) return;
       checking = true;
       try {
         const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
-        if (classifyLiveCheck(info) === "not-live") advance();
+        if (!pausedByControl && classifyLiveCheck(info) === "not-live") advance();
       } catch { /* Verificação falhou: mantém o vídeo; a próxima checagem tenta de novo. */ }
       finally { checking = false; }
     }, 60000);
@@ -522,7 +559,7 @@ function setup() {
           || entry.intersectionRatio <= 0.5 || doc.visibilityState === "hidden") return;
         popoutStarted = true;
         disconnect();
-        timer = setTimeout(advance, loadingLimit);
+        monitor();
         target.playVideo();
       }
       // O YouTube só permite autoplay quando mais da metade do player está à vista.
@@ -552,17 +589,18 @@ function setup() {
             onNextUnavailable = () => {
               if (!active()) return;
               if (popout) popoutStarted = true;
-              timer = setTimeout(advance, loadingLimit);
+              monitor();
               readyPlayer?.playVideo?.();
             };
             applyVolume(readyPlayer);
-            clearTimeout(timer);
-            if (popout) startVisiblePopout(event?.target);
-            else timer = setTimeout(watchdog, loadingLimit);
+            if (popout) {
+              cancelWatch();
+              startVisiblePopout(event?.target);
+            }
             report(popout ? `${name} · Iniciando…` : switched ? `Sinal alternativo: ${name} · ${kind}. Se não iniciar, toque em Play.` : `${name} · ${kind}. Se não iniciar, toque em Play.`);
           },
           onError(event) {
-            if (!active()) return;
+            if (!active() || pausedByControl) return;
             if (event.data === 153 && floatingWindow?.host === activeHost) {
               returnFromFloating(floatingWindow);
               return;
@@ -573,29 +611,36 @@ function setup() {
           },
           onAutoplayBlocked(event) {
             if (generation !== turn) return;
-            clearTimeout(timer);
+            cancelWatch();
             const target = event?.target;
             if (popout && popoutStarted && !retriedMuted && target?.mute && target?.playVideo) {
               retriedMuted = true;
               target.mute();
-              timer = setTimeout(advance, loadingLimit);
+              monitor();
               target.playVideo();
               return;
             }
+            pausedByControl = true;
+            videoPlaying = false;
+            syncTv();
             report(popout ? `${name} · Toque em ▶ para assistir.` : `${name} · ${kind}. Toque em Play para ouvir ou assistir.`);
           },
           onStateChange(event) {
             if (generation !== turn) return;
-            clearTimeout(timer);
-            if (event.data === api.PlayerState.BUFFERING && !pausedByControl) timer = setTimeout(watchdog, loadingLimit);
+            if (event.data === api.PlayerState.BUFFERING) monitor();
             if (event.data === api.PlayerState.PAUSED) {
+              cancelWatch();
               videoPlaying = false;
               pausedByControl = true;
             }
             if (event.data === api.PlayerState.PLAYING) {
               videoPlaying = true;
               pausedByControl = false;
-              radio?.pause();
+              clearTimeout(retryTimer);
+              retryTimer = undefined;
+              if (typeof readyPlayer?.getCurrentTime === "function") monitor();
+              else cancelWatch();
+              dock?.dispatchEvent(new Event("brava-radio:pause"));
               const prefix = popout ? `${name} · Ao vivo` : `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
               if (popout && retriedMuted && event.target?.isMuted?.()) {
                 popout.sound.hidden = false;
