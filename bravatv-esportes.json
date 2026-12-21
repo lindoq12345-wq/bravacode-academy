@@ -4,6 +4,50 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-21",
+          "detail": "Al Riyadh × Al Hilal · Liga Saudita · 11:45 (Brasília)",
+          "id": "goat-al-riyadh-al-hilal-2026-12-21",
+          "kind": "Al Riyadh × Al Hilal · Liga Saudita · sinal previsto às 11:15",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "XseZua8n3BQ"
+        },
+        {
+          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+          "date": "2026-12-21",
+          "detail": "Praia Clube × Montes Claros · Superliga Masculina de Vôlei · 18:30 (Brasília)",
+          "id": "getv-praia-montes-claros-2026-12-21",
+          "kind": "Praia Clube × Montes Claros · Superliga Masculina de Vôlei · sinal previsto às 18:15",
+          "name": "ge tv",
+          "status": "programado",
+          "type": "video",
+          "videoId": "fLTvM7LHdF0"
+        },
+        {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-21",
+          "detail": "Corinthians × Cruzeiro · NBB · 20:00 (Brasília)",
+          "id": "nbb-corinthians-cruzeiro-2026-12-21",
+          "kind": "Corinthians × Cruzeiro · NBB · sinal previsto às 19:50",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "uw1teNaQI7E"
+        },
+        {
+          "channelId": "UCH-BU-Os3JSo2L8lBQxE8KA",
+          "date": "2026-12-21",
+          "detail": "Brasília × Bauru · NBB · 20:15 (Brasília)",
+          "id": "xsports-brasilia-bauru-2026-12-21",
+          "kind": "Brasília × Bauru · NBB · sinal previsto às 20:00",
+          "name": "Xsports",
+          "status": "programado",
+          "type": "video",
+          "videoId": "TrKdR2FPN18"
+        },
+        {
           "channelHandle": "goatbr",
           "channelId": "UCF1GPnfUJwl7nm6NLB_iggg",
           "date": "2026-12-10",
