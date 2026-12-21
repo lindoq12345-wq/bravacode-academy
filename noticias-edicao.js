@@ -1,6 +1,44 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "checagem-anthropic-model-7-boato-model-8-2026-12-21",
+    "title": "Model 7 existe, mas não há prova de que tenha criado um ‘Model 8’",
+    "dek": "Checagem do Radar: a Anthropic confirmou um modelo interno e avanços pontuais na pesquisa automatizada, não a criação autônoma de um sucessor.",
+    "summary": "Um vídeo nas redes sugere que o Model 7 teria criado sozinho a geração seguinte de IA. O relatório de 10 de dezembro confirma que Model 7 é o nome usado pela Anthropic para seu modelo interno mais avançado na época. A empresa relata casos em que seus modelos desenvolveram melhorias pontuais aproveitáveis em produção, mas diz que ainda não conseguem construir sucessores inteiros do zero. A Anthropic também adiou o pré-treinamento de seu próximo modelo avançado até janeiro para reforçar a proteção dos parâmetros do modelo e melhorar seu alinhamento. Pesquisas menores continuaram. O relatório não confirma a criação de um ‘Model 8’ pelo Model 7 nem atribui o adiamento a um incidente desse tipo.",
+    "importance": "Automatizar uma melhoria pontual é diferente de desenvolver e treinar uma nova geração de IA sem intervenção humana.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T21:02:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Anthropic · Atualização do relatório de riscos",
+            "url": "https://www.anthropic.com/news/risk-report-updates",
+            "publishedAt": "2026-12-10"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Model 7 is real, but there is no evidence it created a ‘Model 8’",
+            "dek": "Radar fact-check: Anthropic confirmed an internal model and limited advances in automated research, not the autonomous creation of a successor.",
+            "summary": "A video circulating on social media suggests Model 7 built the next generation of AI on its own. Anthropic’s December 10 report confirms that Model 7 was its name for its most advanced internal model at the time. The company reports cases in which its models developed individual improvements usable in production, but says they still cannot build entire successors from scratch. Anthropic also delayed pretraining its next frontier model until January to strengthen protections for model weights and improve alignment. Smaller-scale research continued. The report does not confirm that Model 7 created a ‘Model 8’ or attribute the delay to such an incident.",
+            "importance": "Automating an individual improvement is not the same as developing and training a new generation of AI without human intervention."
+        },
+        "zh-CN": {
+            "title": "Model 7 确有其事，但没有证据表明它创造了“Model 8”",
+            "dek": "Radar 事实核查：Anthropic 确认了内部模型和自动化研究的部分进展，并未确认该模型自主创造了后继模型。",
+            "summary": "社交媒体上一段视频暗示，Model 7 独立创造了下一代人工智能。Anthropic 在 12 月 10 日的报告中确认，Model 7 是当时公司最先进的内部模型的代号。公司称，其模型有时能独立完成可用于生产环境的单项改进，但仍无法从零构建完整的后继模型。Anthropic 还将下一代前沿模型的预训练推迟到 1 月，以加强对模型权重的保护并改进模型对齐。较小规模的研究仍在继续。报告没有证实 Model 7 创造了“Model 8”，也没有把推迟归因于这类事件。",
+            "importance": "自动完成单项改进，不等于在人类不介入的情况下开发并训练新一代人工智能。"
+        },
+        "ru": {
+            "title": "Model 7 существует, но нет доказательств, что она создала «Model 8»",
+            "dek": "Проверка Radar: Anthropic подтвердила существование внутренней модели и отдельные успехи в автоматизации исследований, но не автономное создание преемницы.",
+            "summary": "В ролике, который распространяется в соцсетях, предполагается, что Model 7 самостоятельно создала следующее поколение ИИ. В отчёте от 10 декабря Anthropic подтверждает: Model 7 — обозначение самой продвинутой на тот момент внутренней модели компании. Anthropic описывает случаи, когда её модели самостоятельно разработали отдельные улучшения, пригодные для внедрения, но заявляет, что они пока не могут создавать полноценные модели-преемницы с нуля. Компания отложила предобучение следующей передовой модели до января, чтобы усилить защиту весов и улучшить согласование поведения модели с заданными целями. Менее масштабные исследования продолжились. В отчёте не подтверждается, что Model 7 создала «Model 8», и отсрочка не связывается с таким инцидентом.",
+            "importance": "Автоматизировать отдельное улучшение — не то же самое, что разработать и обучить новое поколение ИИ без участия человека."
+        }
+    }
+},
+{
     "id": "marco-legal-ia-votacao-hoje-11h-camara-senado-2026-12-21",
     "title": "Câmara encerra sessão sem votar o Marco Legal da IA",
     "dek": "O PL 2.338/2023 não foi apreciado em 21 de dezembro e ainda não tem nova data oficial para votação.",
