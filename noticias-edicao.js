@@ -1138,18 +1138,63 @@ export const editorialItems = [
 },
 {
     "id": "openai-gpt-live-12-voz-video-tempo-real-2026-12-19",
-    "title": "OpenAI lança GPT-Live-1.2: o ChatGPT agora ouve, fala e vê ao mesmo tempo",
-    "dek": "Modelo de voz em tempo real ganha vídeo full-duplex: câmera e tela compartilhada entram na conversa; vira o padrão de voz dos planos pagos.",
-    "summary": "A OpenAI lançou em 18/12 o GPT-Live-1.2, modelo de voz em tempo real que agora processa vídeo full-duplex: ele escuta, fala e enxerga a câmera ou a tela compartilhada ao mesmo tempo. Virou o modelo de voz padrão do ChatGPT para assinantes Plus, Pro, Business e Enterprise, com vídeo ao vivo e compartilhamento de tela no iOS e no Android; os planos Free e Go recebem uma versão mais leve, a Quip. Na API, a sessão custa US$ 0,05 por minuto com áudio e US$ 0,07 por minuto com vídeo. São 15 vozes novas no ChatGPT, 41 no total em 11 idiomas. A própria OpenAI avisa que o vídeo pode errar movimentos rápidos e ler textos pequenos errado.",
-    "importance": "É a primeira vez que o modo de voz do ChatGPT enxerga o que o usuário mostra, o que muda o atendimento por voz, o suporte técnico e a ajuda passo a passo.",
+    "title": "OpenAI lança GPT-Live-1.2: voz e vídeo em conversas de tempo real",
+    "dek": "Câmera e tela compartilhada dão contexto ao ChatGPT; desenvolvedores podem construir agentes audiovisuais pela API.",
+    "summary": "A OpenAI apresentou em 18 de dezembro o GPT-Live-1.2, modelo que interpreta vídeo ao vivo mesmo enquanto responde por voz. Ele pode orientar tarefas passo a passo, traduzir textos visíveis e ajudar a navegar em aplicativos. A câmera só é usada quando o usuário ativa o vídeo. No ChatGPT, o novo modelo é o padrão de voz para Plus, Pro, Business e Enterprise, com vídeo e compartilhamento de tela no iOS e Android; Free e Go usam o Quip, apenas com áudio. O modelo também está presente no Codex e nas chamadas com Dot. A atualização acrescenta 15 vozes ao ChatGPT. Para desenvolvedores, a API cobra US$ 0,05/min de sessão ativa com áudio, US$ 0,07/min com vídeo e US$ 0,02/min em espera; ferramentas e modelos auxiliares são cobrados à parte. A OpenAI alerta que o sistema ainda pode interpretar incorretamente textos pequenos, movimentos rápidos e etapas de tarefas.",
+    "importance": "Agentes que interpretam o contexto visual enquanto conversam abrem possibilidades de tutoria, acessibilidade, atendimento e suporte técnico. As respostas devem ser verificadas quando houver consequências importantes; não substituem a avaliação humana.",
     "category": "ia",
     "region": "mundo",
     "publishedAt": "2026-12-19T10:00:00Z",
     "breaking": false,
     "sources": [
-        {"name": "Sulat · OpenAI GPT-Live-1.2 with live video, tested against 1.1", "url": "https://news.sulat.com/2026/12/19/gpt-live-video/", "publishedAt": "2026-12-19"},
-        {"name": "Dealroom · OpenAI's GPT-Live-1.2 adds live video at $0.05 per minute in the API", "url": "https://dealroom.co/news/183452-openai-s-gpt-live-1-2-adds-live-video-at-0-05-per-minute-in-the-api/", "publishedAt": "2026-12-19"}
-    ]
+        {
+            "name": "OpenAI · anúncio oficial em português",
+            "url": "https://openai.com/pt-BR/index/introducing-gpt-live-1-2/",
+            "publishedAt": "2026-12-18"
+        },
+        {
+            "name": "OpenAI · documentação da API",
+            "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+            "publishedAt": "2026-12-18"
+        },
+        {
+            "name": "OpenAI · relatório de segurança",
+            "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+            "publishedAt": "2026-12-18"
+        },
+        {
+            "name": "Sulat · OpenAI GPT-Live-1.2 with live video, tested against 1.1",
+            "url": "https://news.sulat.com/2026/12/19/gpt-live-video/",
+            "publishedAt": "2026-12-19"
+        },
+        {
+            "name": "Dealroom · OpenAI's GPT-Live-1.2 adds live video at $0.05 per minute in the API",
+            "url": "https://dealroom.co/news/183452-openai-s-gpt-live-1-2-adds-live-video-at-0-05-per-minute-in-the-api/",
+            "publishedAt": "2026-12-19"
+        }
+    ],
+    "country": "eua",
+    "featuredUntil": "2026-12-22T10:00:00Z",
+    "translations": {
+        "en": {
+            "title": "OpenAI launches GPT-Live-1.2 with real-time voice and video",
+            "dek": "Live camera and screen sharing give ChatGPT visual context; developers can build audiovisual agents through the API.",
+            "summary": "On December 18, OpenAI introduced GPT-Live-1.2, which interprets live video while responding by voice. It can guide users through tasks, translate visible text and help navigate apps. Camera input is enabled by the user. It is the default voice model for Plus, Pro, Business and Enterprise in ChatGPT, with live video and screen sharing on iOS and Android; Free and Go use the audio-only Quip. It also powers Codex voice and Dot calls. ChatGPT adds 15 voices. API sessions cost $0.05/min for active audio, $0.07/min with video and $0.02/min on standby; backend models and tools are billed separately. OpenAI warns that small text, fast movement and task steps can still be misinterpreted.",
+            "importance": "Visual context enables tutoring, accessibility, customer service and technical support. Verify responses when consequences matter; the model does not replace human assessment."
+        },
+        "zh-CN": {
+            "title": "OpenAI 发布 GPT-Live-1.2，支持实时语音与视频对话",
+            "dek": "摄像头和屏幕共享为 ChatGPT 提供视觉信息，开发者可通过 API 构建视听智能体。",
+            "summary": "OpenAI 于12月18日发布 GPT-Live-1.2，可在语音回复的同时处理实时视频，帮助用户逐步完成任务、翻译可见文字及使用应用程序。摄像头由用户主动开启。它是 ChatGPT Plus、Pro、Business 和 Enterprise 的默认语音模型，iOS 和 Android 支持实时视频及屏幕共享；Free 和 Go 使用仅支持音频的 Quip。Codex 语音和 Dot 通话也使用该模型。ChatGPT 新增15种声音。API 音频会话每分钟0.05美元，视频0.07美元，待机0.02美元，后端模型和工具另行计费。OpenAI 提醒，模型仍可能误读小字、快速动作或任务步骤。",
+            "importance": "视觉信息可用于教学、无障碍服务、客服和技术支持。涉及重要后果时应核实回答，不能取代人工判断。"
+        },
+        "ru": {
+            "title": "OpenAI представила GPT-Live-1.2 с голосом и видео в реальном времени",
+            "dek": "Камера и демонстрация экрана дают ChatGPT визуальный контекст, а API позволяет создавать аудиовизуальных агентов.",
+            "summary": "18 декабря OpenAI представила GPT-Live-1.2: модель анализирует видео в реальном времени, продолжая голосовой ответ. Она помогает выполнять задачи, переводить видимый текст и пользоваться приложениями. Камеру включает сам пользователь. Модель стала стандартной для голосовых разговоров ChatGPT в тарифах Plus, Pro, Business и Enterprise; на iOS и Android доступны видео и демонстрация экрана. Free и Go используют аудиоверсию Quip. Новая модель также работает в Codex и звонках с Dot. В ChatGPT добавлено 15 голосов. API стоит $0,05 за минуту активного аудио, $0,07 с видео и $0,02 в режиме ожидания; инструменты и серверные модели оплачиваются отдельно. Возможны ошибки при чтении мелкого текста, быстрых движениях и определении этапов задач.",
+            "importance": "Визуальный контекст полезен для обучения, доступности, обслуживания клиентов и технической поддержки. В важных ситуациях ответы нужно проверять: модель не заменяет человеческую оценку."
+        }
+    }
 },
 {
     "id": "meta-muse-glimmer-15-modelo-aberto-local-2026-12-19",
