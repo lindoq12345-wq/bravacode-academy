@@ -1,6 +1,333 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "palmeiras-penta-paulista-feminino-2026-12-20",
+  "title": "Palmeiras vira sobre a Ferroviária e chega ao quinto Paulista feminino",
+  "dek": "As Palestrinas venceram por 3 a 1 em Araraquara no domingo (20), após o empate por 1 a 1 na ida.",
+  "summary": "A Ferroviária saiu na frente na Fonte Luminosa. Brena Carolina empatou, Glaucia colocou o Palmeiras em vantagem no segundo tempo e Lorena Benítez fechou o placar nos acréscimos. A vitória deu ao clube a terceira conquista estadual consecutiva.",
+  "importance": "Com cinco taças, o Palmeiras passou a ser o maior campeão do campeonato.",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "sudeste",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Palmeiras · Resultado da final",
+      "url": "https://palmeiras.com.br/noticias/palmeiras-vence-ferroviaria-e-conquista-pentacampeonato-do-paulistao-f/",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "name": "Federação Paulista · Primeiro jogo da final",
+      "url": "https://www.futebolpaulista.com.br/Noticias/Detalhe.aspx?Noticia=33720",
+      "publishedAt": "2026-12-16"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Palmeiras comes from behind to win its fifth São Paulo women’s title",
+      "dek": "Palmeiras beat Ferroviária 3–1 in Araraquara on Sunday, December 20, after a 1–1 draw in the first leg.",
+      "summary": "Ferroviária scored first at Fonte Luminosa. Brena Carolina equalized, Glaucia put Palmeiras ahead in the second half and Lorena Benítez sealed the win in stoppage time. It was the club’s third straight state title.",
+      "importance": "With five trophies, Palmeiras became the competition’s most successful club."
+    },
+    "zh-CN": {
+      "title": "帕尔梅拉斯逆转费罗维亚里亚，第五次夺得圣保罗州女足冠军",
+      "dek": "12月20日星期日，帕尔梅拉斯在阿拉拉夸拉以3比1获胜，首回合双方战成1比1。",
+      "summary": "费罗维亚里亚在丰特卢米诺萨球场率先进球。布雷娜·卡罗利娜扳平比分，格劳西亚在下半场反超，洛雷娜·贝尼特斯在补时阶段锁定胜局。这是帕尔梅拉斯连续第三次夺得州冠军。",
+      "importance": "帕尔梅拉斯以五次夺冠成为这项赛事夺冠次数最多的球队。"
+    },
+    "ru": {
+      "title": "«Палмейрас» одержал волевую победу и в пятый раз выиграл женский чемпионат штата Сан-Паулу",
+      "dek": "В воскресенье, 20 декабря, «Палмейрас» победил «Ферровиарию» со счётом 3:1 в Араракуаре. Первая встреча завершилась 1:1.",
+      "summary": "На стадионе «Фонте Луминоса» «Ферровиария» открыла счёт. Брена Каролина сравняла его, Глаусия вывела «Палмейрас» вперёд во втором тайме, а Лорена Бенитес забила в добавленное время. Это третий титул клуба подряд.",
+      "importance": "Пять трофеев сделали «Палмейрас» самым титулованным клубом турнира."
+    }
+  }
+},
+{
+  "id": "china-lpr-dezembro-3-35-2026-12-21",
+  "title": "China mantém juros de referência para empréstimos e hipotecas",
+  "dek": "A taxa de um ano ficou em 3% e a de mais de cinco anos, usada como referência em hipotecas, permaneceu em 3,5%.",
+  "summary": "O Centro Nacional de Financiamento Interbancário divulgou nesta segunda-feira (21) os mesmos percentuais da leitura anterior. As duas taxas, conhecidas pela sigla LPR, servem de referência para empréstimos bancários.",
+  "importance": "O anúncio não traz um novo corte nas referências do crédito empresarial e imobiliário chinês.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "china",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Xinhua · Taxas de referência do crédito na China",
+      "url": "https://english.news.cn/20261221/d7d5667b7366409ca9de13f066a82cf4/c.html",
+      "publishedAt": "2026-12-21"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China leaves lending and mortgage benchmarks unchanged",
+      "dek": "The one-year rate held at 3%, while the over-five-year rate used as a mortgage benchmark stayed at 3.5%.",
+      "summary": "The National Interbank Funding Center published the same rates as the previous reading on Monday, December 21. Both rates, known as loan prime rates or LPRs, are benchmarks for bank lending.",
+      "importance": "The announcement brings no new cut in China’s benchmark borrowing rates for businesses and homebuyers."
+    },
+    "zh-CN": {
+      "title": "中国维持贷款和住房贷款参考利率不变",
+      "dek": "一年期利率维持在3%，作为房贷参考的五年期以上利率仍为3.5%。",
+      "summary": "12月21日星期一，全国银行间同业拆借中心公布的数值与上一次相同。这两项贷款市场报价利率（LPR）是银行贷款的定价参考。",
+      "importance": "此次公布未下调中国企业贷款和住房贷款的参考利率。"
+    },
+    "ru": {
+      "title": "Китай сохранил ориентиры по кредитным и ипотечным ставкам",
+      "dek": "Годовая ставка осталась на уровне 3%, а ставка на срок свыше пяти лет, служащая ориентиром для ипотеки, — 3,5%.",
+      "summary": "В понедельник, 21 декабря, Национальный центр межбанковского финансирования опубликовал те же значения, что и в предыдущем месяце. Эти ставки, известные как LPR, служат ориентирами для банковских кредитов.",
+      "importance": "Нового снижения ориентиров для корпоративных и ипотечных кредитов в Китае не произошло."
+    }
+  }
+},
+{
+  "id": "waico-regimento-secretaria-xangai-2026-12-19",
+  "title": "Conselho de organização internacional de IA aprova regras de funcionamento em Xangai",
+  "dek": "Em reunião no sábado (19), a WAICO aprovou seu regimento e designou seu primeiro secretário-geral, segundo o governo chinês.",
+  "summary": "O conselho da Organização Mundial de Cooperação em Inteligência Artificial também aprovou regras para o secretariado e discutiu prioridades para 2027. O governo da China, anfitrião, divulgou o balanço no domingo.",
+  "importance": "A decisão dá estrutura de trabalho à entidade. Não equivale a uma lei internacional de inteligência artificial.",
+  "category": "politica",
+  "region": "mundo",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Conselho de Estado da China · Sessão plenária em Xangai",
+      "url": "https://english.www.gov.cn/news/202612/20/content_WS6b27347ec6d00ca5f9a0f0e2.html",
+      "publishedAt": "2026-12-20"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "International AI body’s council adopts operating rules in Shanghai",
+      "dek": "The WAICO council approved its rules and appointed its first secretary-general on Saturday, December 19, according to China’s government.",
+      "summary": "The World AI Cooperation Organization council also adopted rules for its secretariat and discussed priorities for 2027. China, the host country, released its account of the meeting on Sunday.",
+      "importance": "The decision provides a working structure for the organization. It does not amount to an international AI law."
+    },
+    "zh-CN": {
+      "title": "国际人工智能组织理事会在上海通过工作规则",
+      "dek": "据中国政府消息，世界人工智能合作组织理事会于12月19日星期六通过议事规则，并任命首任秘书长。",
+      "summary": "理事会还通过了秘书处工作规定，并讨论了2027年的工作重点。东道国中国于星期日公布了会议情况。",
+      "importance": "这项决定明确了组织的运作机制，并不等同于制定国际人工智能法律。"
+    },
+    "ru": {
+      "title": "Совет международной организации по ИИ утвердил правила работы в Шанхае",
+      "dek": "Как сообщило правительство Китая, в субботу, 19 декабря, совет WAICO утвердил регламент и назначил первого генерального секретаря.",
+      "summary": "Совет Всемирной организации сотрудничества в области искусственного интеллекта также утвердил правила работы секретариата и обсудил приоритеты на 2027 год. Китай как принимающая сторона опубликовал итоги в воскресенье.",
+      "importance": "Решение определяет порядок работы организации, но не является международным законом об ИИ."
+    }
+  }
+},
+{
+  "id": "anthropic-opus-regras-pesquisa-ia-2026-12-18",
+  "title": "Anthropic anuncia limites para pesquisa de pré-treinamento no próximo Claude Opus",
+  "dek": "A mudança foi anunciada em 18 de dezembro e ainda não é um lançamento de modelo.",
+  "summary": "A empresa diz que o próximo Opus terá restrições para pedidos de pesquisa sobre pré-treinamento, a fase inicial de desenvolvimento de um modelo de linguagem. A Anthropic também afirmou que fez mudanças específicas no treinamento de seus modelos públicos desde o Claude Fable 5.2.",
+  "importance": "O anúncio delimita um tipo de uso de pesquisa. Não anuncia o bloqueio geral ao uso do Claude para programar.",
+  "category": "ia",
+  "region": "mundo",
+  "country": "eua",
+  "desk": "tecnologia",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Anthropic · Anúncio sobre regras para pesquisa em IA",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedAt": "2026-12-18"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Anthropic announces limits on pretraining research for the next Claude Opus",
+      "dek": "The company announced the change on December 18; it did not release a new model.",
+      "summary": "Anthropic says the next Opus will restrict requests for research on pretraining, the initial stage of developing a language model. The company also says it has made targeted changes to how it trains public models since Claude Fable 5.2.",
+      "importance": "The announcement covers a specific research use. It does not announce a blanket ban on using Claude for coding."
+    },
+    "zh-CN": {
+      "title": "Anthropic宣布下一代Claude Opus将限制预训练研究用途",
+      "dek": "Anthropic于12月18日宣布这项变更，并未发布新模型。",
+      "summary": "公司表示，下一代Opus将限制有关预训练的研究请求。预训练是开发语言模型的初始阶段。Anthropic也表示，自Claude Fable 5.2以来，已对公开模型的训练方式作出有针对性的调整。",
+      "importance": "公告针对特定研究用途，并未宣布全面禁止使用Claude编程。"
+    },
+    "ru": {
+      "title": "Anthropic объявила об ограничениях для исследований предобучения в следующем Claude Opus",
+      "dek": "Компания объявила об изменении 18 декабря, но не выпустила новую модель.",
+      "summary": "По словам Anthropic, следующий Opus будет ограничивать исследовательские запросы о предобучении — начальном этапе разработки языковой модели. Компания также сообщила, что после Claude Fable 5.2 внесла целевые изменения в обучение общедоступных моделей.",
+      "importance": "Объявление касается конкретного исследовательского применения. Общего запрета использовать Claude для программирования не объявлено."
+    }
+  }
+},
+{
+  "id": "vingadores-doutor-destino-balanco-mundial-2026-12-20",
+  "title": "Disney estima estreia mundial de US$ 975 milhões para Vingadores: Doutor Destino",
+  "dek": "O balanço de domingo (20) é global e vem depois dos primeiros números de bilheteria no Brasil.",
+  "summary": "A Disney estima US$ 365 milhões nos cinemas dos Estados Unidos e do Canadá no primeiro fim de semana. No mundo, os US$ 975 milhões colocariam o filme atrás apenas de Vingadores: Ultimato entre as maiores estreias. Os valores de abertura são estimativas divulgadas pelo estúdio.",
+  "importance": "O balanço mundial dimensiona a estreia além do mercado brasileiro, sem antecipar a arrecadação final.",
+  "category": "tech",
+  "region": "mundo",
+  "desk": "entretenimento",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Disney · Estimativa da bilheteria mundial do fim de semana",
+      "url": "https://thewaltdisneycompany.com/news/avengers-doomsday-record-box-office-opening/",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "name": "Associated Press · Balanço do fim de semana nos cinemas",
+      "url": "https://apnews.com/article/4549d0e79e1546418144cca71bb7b836",
+      "publishedAt": "2026-12-20"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Disney estimates a $975 million global opening for Avengers: Doomsday",
+      "dek": "Sunday’s worldwide estimate follows the first box office figures from Brazil.",
+      "summary": "Disney estimates a first weekend of $365 million in the US and Canada. The $975 million worldwide estimate would place the film behind only Avengers: Endgame among the biggest opening weekends. The figures are studio estimates.",
+      "importance": "The global tally puts the opening in context beyond Brazil without predicting the film’s final gross."
+    },
+    "zh-CN": {
+      "title": "迪士尼预计《复仇者联盟：末日之战》全球首周末票房达9.75亿美元",
+      "dek": "12月20日星期日的全球估算继巴西首批票房数据之后公布。",
+      "summary": "迪士尼预计影片首周末在美国和加拿大收获3.65亿美元。按9.75亿美元的全球估算，该片的首周末成绩仅次于《复仇者联盟：终局之战》。这些数字是制片方公布的估算。",
+      "importance": "全球数据让读者看到巴西市场之外的开画表现，但并非影片的最终票房。"
+    },
+    "ru": {
+      "title": "Disney оценила мировой старт фильма «Мстители: Судный день» в $975 млн",
+      "dek": "Мировая оценка, опубликованная в воскресенье, 20 декабря, появилась после первых данных по Бразилии.",
+      "summary": "Disney оценила сборы первого уик-энда в США и Канаде в $365 млн. Мировая сумма в $975 млн поставила бы фильм на второе место по стартовым сборам после картины «Мстители: Финал». Это оценки студии.",
+      "importance": "Мировые данные показывают масштаб премьеры за пределами Бразилии, но не предсказывают итоговые сборы."
+    }
+  }
+},
+{
+  "id": "move-brasil-leapmotor-b10-c10-lista-flex-2026-12-20",
+  "title": "Lista do Move Brasil classifica versões do Leapmotor B10 e C10 como híbridas flex",
+  "dek": "A descrição aparece no cadastro federal, mas não confirma que os modelos flex já estão nas lojas.",
+  "summary": "A tabela do MDIC separa as versões elétricas das variantes com extensor de autonomia, catalogadas como híbridas flex. A reportagem do Guru dos Carros verificou que as versões híbridas vendidas hoje ainda usam gasolina no gerador e que o cadastro não explica a diferença.",
+  "importance": "Para taxistas e motoristas de aplicativo, constar no programa não substitui a confirmação da versão e do combustível na compra.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "auto",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "MDIC · Relação de veículos financiáveis atualizada em 18/12",
+      "url": "https://www.gov.br/mdic/pt-br/assuntos/sdic/move-brasil/taxi-e-aplicativos/lista-dos-bens-financiaveis/veiculos",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "name": "Guru dos Carros · Comparação do cadastro com as versões em venda",
+      "url": "https://gurudoscarros.com.br/2026/12/20/leapmotor-avanca-com-hibridos-flex-nacionais-versoes-ja-aparecem-em-lista-do-move-brasil/",
+      "publishedAt": "2026-12-20"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s Move Brasil list labels Leapmotor B10 and C10 variants as flex-fuel hybrids",
+      "dek": "The label appears in the federal register but does not confirm that flex-fuel versions are already in dealers’ showrooms.",
+      "summary": "The industry ministry’s table separates the battery-electric versions from range-extender variants catalogued as flex-fuel hybrids. Guru dos Carros found that the hybrids currently sold still use gasoline in the generator and that the register gives no explanation for the difference.",
+      "importance": "Taxi and ride-hailing drivers should not treat the program listing as confirmation of the version and fuel offered at purchase."
+    },
+    "zh-CN": {
+      "title": "巴西Move Brasil名单将零跑B10和C10的部分版本列为灵活燃料混动车",
+      "dek": "联邦名录采用了这一分类，但并不确认灵活燃料版已经到店销售。",
+      "summary": "巴西发展、工业、贸易和服务部的表格区分纯电版和被列为灵活燃料混动车的增程版。Guru dos Carros核实，目前销售的混动车仍使用汽油发电，名录没有解释两者的差异。",
+      "importance": "对于出租车和网约车司机，入选融资项目并不能替代购车时对具体版本和燃料的确认。"
+    },
+    "ru": {
+      "title": "В списке Move Brasil версии Leapmotor B10 и C10 обозначены как многотопливные гибриды",
+      "dek": "Отметка в федеральном реестре не означает, что эти версии уже поступили в продажу.",
+      "summary": "Таблица министерства промышленности отделяет электромобили от версий с увеличителем запаса хода, обозначенных как многотопливные гибриды. Издание Guru dos Carros выяснило, что генератор продаваемых сейчас гибридов по-прежнему работает на бензине, а реестр не объясняет это различие.",
+      "importance": "Таксистам и водителям сервисов поездок важно отдельно уточнять комплектацию и топливо при покупке."
+    }
+  }
+},
+{
+  "id": "derpr-reaberturas-rodovias-norte-do-parana-2026-12-20",
+  "title": "Cinco trechos do Norte do Paraná voltam a ter tráfego nos dois sentidos",
+  "dek": "No balanço de domingo (20), a PR-451 operava em meia pista e outros dois trechos seguiam totalmente bloqueados.",
+  "summary": "O DER/PR informou a liberação em pontos das rodovias PR-466, PR-650 e PR-082. Mantinha-se o bloqueio total da PR-218 no km 34, em Joaquim Távora, e da PR-535 no km 30, na ponte sobre o Rio do Tigre.",
+  "importance": "É uma referência para planejar o deslocamento, não uma garantia de pista livre: o DER advertiu que novos transbordamentos podem voltar a interromper o tráfego.",
+  "category": "politica",
+  "region": "brasil",
+  "brazilRegion": "sul",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "DER/PR · Balanço das interdições em 20 de dezembro",
+      "url": "https://www.parana.pr.gov.br/aen/Noticia/DERPR-libera-trafego-em-trechos-de-rodovias-no-Norte-do-Parana",
+      "publishedAt": "2026-12-20"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Five road sections in northern Paraná reopen in both directions",
+      "dek": "In Sunday’s update, one lane of PR-451 was open and two other sections remained fully closed.",
+      "summary": "Paraná’s road department said sections of highways PR-466, PR-650 and PR-082 had reopened. PR-218 at km 34 in Joaquim Távora and PR-535 at km 30 on the bridge over the Rio do Tigre remained fully closed.",
+      "importance": "The update helps people plan their trips but does not guarantee a clear road: the department warned that renewed flooding could disrupt traffic again."
+    },
+    "zh-CN": {
+      "title": "巴西巴拉那州北部五处路段恢复双向通行",
+      "dek": "12月20日星期日的通报显示，PR-451一处路段仅开放一条车道，另有两处仍完全封闭。",
+      "summary": "巴拉那州公路部门称，PR-466、PR-650和PR-082的部分路段重新开放。若阿金塔沃拉市PR-218公路第34公里处，以及跨越蒂格雷河的PR-535公路第30公里处仍完全封闭。",
+      "importance": "这项通报可用于规划出行，但不保证道路持续畅通：公路部门提醒，再次涨水可能导致交通中断。"
+    },
+    "ru": {
+      "title": "На севере штата Парана пять участков дорог открыли в обе стороны",
+      "dek": "По данным на воскресенье, 20 декабря, на PR-451 открыли одну полосу, а ещё два участка оставались полностью закрытыми.",
+      "summary": "Дорожное ведомство Параны сообщило об открытии участков трасс PR-466, PR-650 и PR-082. Участок PR-218 на 34-м километре в Жоакин-Таворе и мост через Риу-ду-Тигри на 30-м километре PR-535 оставались закрытыми.",
+      "importance": "Сведения помогают спланировать поездку, но не гарантируют свободный проезд: при новом подъёме воды движение может вновь прерваться."
+    }
+  }
+},
+{
+  "id": "icmbio-reforca-monitoramento-oleo-litoral-nordeste-2026-12-20",
+  "title": "ICMBio passa a integrar os relatórios sobre óleo no litoral do Nordeste",
+  "dek": "O balanço federal de domingo (20) mostra menos de 1% de cobertura por resíduos na areia vistoriada em Pitimbu, na Paraíba.",
+  "summary": "O Ministério do Meio Ambiente informou que ampliou as inspeções na Paraíba, em Pernambuco e no Rio Grande do Norte. As buscas da Marinha não identificaram novas manchas nas rotas percorridas. A origem dos resíduos segue sob investigação.",
+  "importance": "A participação do ICMBio inclui atenção específica às áreas ambientalmente sensíveis. O dado de Pitimbu vale apenas para a superfície vistoriada.",
+  "category": "tech",
+  "region": "brasil",
+  "brazilRegion": "nordeste",
+  "publishedAt": "2026-12-21T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Ministério do Meio Ambiente · Balanço das vistorias no domingo",
+      "url": "https://www.gov.br/mma/pt-br/noticias/governo-federal-amplia-monitoramento-do-litoral-do-nordeste-e-nao-identifica-agravamento-da-ocorrencia-de-oleo",
+      "publishedAt": "2026-12-20"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s biodiversity agency joins reporting on oil along the northeast coast",
+      "dek": "Sunday’s federal report put oil residue coverage below 1% of the sand surveyed in Pitimbu, Paraíba.",
+      "summary": "Brazil’s environment ministry expanded inspections in Paraíba, Pernambuco and Rio Grande do Norte. Navy searches found no new slicks along the routes surveyed. The source of the residue remains under investigation.",
+      "importance": "ICMBio’s involvement adds attention to environmentally sensitive areas. The Pitimbu figure refers only to the area inspected."
+    },
+    "zh-CN": {
+      "title": "巴西生物多样性保护机构加入东北沿海油污监测报告工作",
+      "dek": "12月20日星期日的联邦报告显示，帕拉伊巴州皮廷布受检查沙面的油污残留覆盖率低于1%。",
+      "summary": "巴西环境部扩大了在帕拉伊巴州、伯南布哥州和北里奥格兰德州的巡查。海军在走查航线上未发现新油膜。残留物来源仍在调查。",
+      "importance": "ICMBio参与报告后将特别关注生态敏感区域。皮廷布的比例仅适用于受检查的表面。"
+    },
+    "ru": {
+      "title": "Бразильский институт биоразнообразия подключился к отчётам о нефтяных загрязнениях на северо-востоке",
+      "dek": "По федеральному отчёту за воскресенье, 20 декабря, нефтяные остатки покрывали менее 1% обследованной поверхности песка в Питимбу, штат Параиба.",
+      "summary": "Минприроды Бразилии расширило проверки в Параибе, Пернамбуку и Риу-Гранди-ду-Норти. Военно-морские силы не обнаружили новых пятен на обследованных маршрутах. Источник загрязнения ещё расследуется.",
+      "importance": "Участие ICMBio позволит уделять отдельное внимание экологически уязвимым территориям. Показатель Питимбу относится только к обследованной площади."
+    }
+  }
+},
+{
     "id": "lula-emendas-687-bilhoes-quase-assalto-2026-12-20",
     "title": "Lula chama de quase um assalto os R$ 68,7 bilhões em emendas do Orçamento de 2027",
     "dek": "Em São Bernardo do Campo, o presidente disse que só soube do valor recorde na sexta (18) e avisou que a briga pelo Orçamento pode ser a primeira do novo mandato.",
