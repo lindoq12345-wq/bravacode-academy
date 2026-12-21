@@ -2,18 +2,41 @@
 export const editorialItems = [
 {
     "id": "marco-legal-ia-votacao-hoje-11h-camara-senado-2026-12-21",
-    "title": "Câmara e Senado votam hoje o marco legal da IA; sessão começa às 11h",
-    "dek": "PL 2.338/2023 classifica os sistemas por risco, cria o Conselho Brasileiro de IA e prevê multa de até 2% do faturamento; se a Câmara mudar o texto, ele volta ao Senado.",
-    "summary": "A Câmara dos Deputados vota nesta segunda-feira (21), em sessão marcada para as 11h, o projeto que regulamenta a inteligência artificial no Brasil, o PL 2.338/2023. O acordo entre os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, prevê a apreciação nas duas Casas no mesmo dia, antes do recesso parlamentar, que começa em 23/12. A votação estava marcada para quinta (17), mas saiu da pauta porque a sessão do Congresso se estendeu na análise de vetos e do Orçamento. O requerimento de urgência foi aprovado na quarta (16) por 298 votos a 154, com duas abstenções. O substitutivo do relator, deputado Aguinaldo Ribeiro (PP-PB), classifica os sistemas de IA por nível de risco, cria o Conselho Brasileiro de Inteligência Artificial (CBIA), vinculado à Casa Civil, restringe o reconhecimento facial em espaços públicos e mantém a remuneração de titulares de direitos autorais quando obras protegidas forem usadas no treinamento de sistemas generativos. A multa pode chegar a 2% do faturamento bruto global do grupo econômico, e a maior parte das regras teria 12 meses para entrar em vigor. PL, Novo e Missão apresentaram requerimentos de obstrução, e a votação deve ser disputada, com possibilidade de novo adiamento.",
-    "importance": "É a primeira lei geral de IA do país: define o que empresas e governos podem fazer com a tecnologia, quem fiscaliza e quanto custa descumprir — e o texto que sair hoje ainda pode mudar no Senado.",
+    "title": "Câmara encerra sessão sem votar o Marco Legal da IA",
+    "dek": "O PL 2.338/2023 não foi apreciado em 21 de dezembro e ainda não tem nova data oficial para votação.",
+    "summary": "A Câmara dos Deputados encerrou a ordem do dia de 21 de dezembro sem apreciar o PL 2.338/2023, que propõe regras para o uso de inteligência artificial no Brasil. A urgência aprovada em 16 de dezembro acelera a tramitação, mas não equivale à aprovação do projeto. A versão anterior desta matéria informava que a votação ocorreria no dia 21; a sessão terminou sem a votação.",
+    "importance": "O projeto segue em tramitação. A aprovação da urgência não põe em vigor as regras propostas.",
     "category": "politica",
     "region": "brasil",
     "publishedAt": "2026-12-21T10:00:00Z",
     "breaking": false,
     "sources": [
-        {"name": "Poder360 · Câmara deve analisar Marco da IA nesta 2ª feira", "url": "https://portaldasradios.com.br/noticias/camara-deve-analisar-marco-da-ia-nesta-2-feira-leia-o-que-pode-mudar-1797845456530-672", "publishedAt": "2026-12-21"},
-        {"name": "ConexãoTC · Votação do marco legal da IA é adiada para segunda, 21", "url": "https://conexaotc.com.br/post/9306/votacao-do-marco-legal-da-ia-e-adiada-para-segunda-feira-21", "publishedAt": "2026-12-20"}
-    ]
+        {
+            "name": "Câmara dos Deputados · Tramitação do PL 2.338/2023",
+            "url": "https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262",
+            "publishedAt": "2026-12-21"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Brazil’s Chamber ends session without voting on AI bill",
+            "dek": "Bill 2,338/2023 was not taken up on December 21, and no new vote date has been officially announced.",
+            "summary": "Brazil’s Chamber of Deputies closed its December 21 agenda without considering Bill 2,338/2023, which proposes rules for the use of artificial intelligence in Brazil. Lawmakers approved fast-track status on December 16, not the bill itself. An earlier version of this article said the vote would take place on December 21; the session ended without a vote.",
+            "importance": "The bill remains under consideration. Fast-track status does not put the proposed rules into force."
+        },
+        "zh-CN": {
+            "title": "巴西众议院结束会议，未就人工智能法案投票",
+            "dek": "第2338/2023号法案未在12月21日审议，官方尚未公布新的投票日期。",
+            "summary": "巴西众议院12月21日结束当日议程，未审议旨在规范巴西人工智能使用的第2338/2023号法案。众议院12月16日批准的是加快审议程序，而非批准法案本身。本文此前称投票将在21日举行，但会议结束时并未投票。",
+            "importance": "法案仍处于立法审议阶段。加快审议不意味着拟议规则已经生效。"
+        },
+        "ru": {
+            "title": "Палата депутатов Бразилии завершила заседание без голосования по законопроекту об ИИ",
+            "dek": "Проект № 2338/2023 не рассмотрели 21 декабря. Новую дату голосования официально не объявили.",
+            "summary": "Палата депутатов Бразилии завершила рассмотрение повестки 21 декабря, не рассмотрев проект № 2338/2023 о правилах использования искусственного интеллекта. 16 декабря депутаты одобрили ускоренный порядок рассмотрения, а не сам законопроект. В предыдущей версии статьи говорилось, что голосование пройдёт 21 декабря, однако заседание закончилось без голосования.",
+            "importance": "Законопроект остаётся на рассмотрении. Ускоренная процедура не означает, что предложенные правила вступили в силу."
+        }
+    }
 },
 {
     "id": "lula-investimento-21-pib-trabuco-fazenda-surpresa-2026-12-21",
