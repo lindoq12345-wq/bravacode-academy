@@ -1,6 +1,224 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "marco-legal-ia-votacao-hoje-11h-camara-senado-2026-12-21",
+    "title": "Câmara e Senado votam hoje o marco legal da IA; sessão começa às 11h",
+    "dek": "PL 2.338/2023 classifica os sistemas por risco, cria o Conselho Brasileiro de IA e prevê multa de até 2% do faturamento; se a Câmara mudar o texto, ele volta ao Senado.",
+    "summary": "A Câmara dos Deputados vota nesta segunda-feira (21), em sessão marcada para as 11h, o projeto que regulamenta a inteligência artificial no Brasil, o PL 2.338/2023. O acordo entre os presidentes da Câmara, Hugo Motta, e do Senado, Davi Alcolumbre, prevê a apreciação nas duas Casas no mesmo dia, antes do recesso parlamentar, que começa em 23/12. A votação estava marcada para quinta (17), mas saiu da pauta porque a sessão do Congresso se estendeu na análise de vetos e do Orçamento. O requerimento de urgência foi aprovado na quarta (16) por 298 votos a 154, com duas abstenções. O substitutivo do relator, deputado Aguinaldo Ribeiro (PP-PB), classifica os sistemas de IA por nível de risco, cria o Conselho Brasileiro de Inteligência Artificial (CBIA), vinculado à Casa Civil, restringe o reconhecimento facial em espaços públicos e mantém a remuneração de titulares de direitos autorais quando obras protegidas forem usadas no treinamento de sistemas generativos. A multa pode chegar a 2% do faturamento bruto global do grupo econômico, e a maior parte das regras teria 12 meses para entrar em vigor. PL, Novo e Missão apresentaram requerimentos de obstrução, e a votação deve ser disputada, com possibilidade de novo adiamento.",
+    "importance": "É a primeira lei geral de IA do país: define o que empresas e governos podem fazer com a tecnologia, quem fiscaliza e quanto custa descumprir — e o texto que sair hoje ainda pode mudar no Senado.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Poder360 · Câmara deve analisar Marco da IA nesta 2ª feira", "url": "https://portaldasradios.com.br/noticias/camara-deve-analisar-marco-da-ia-nesta-2-feira-leia-o-que-pode-mudar-1797845456530-672", "publishedAt": "2026-12-21"},
+        {"name": "ConexãoTC · Votação do marco legal da IA é adiada para segunda, 21", "url": "https://conexaotc.com.br/post/9306/votacao-do-marco-legal-da-ia-e-adiada-para-segunda-feira-21", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "lula-investimento-21-pib-trabuco-fazenda-surpresa-2026-12-21",
+    "title": "Lula quer investimento de 20% a 21% do PIB e diz que Trabuco será surpresa extraordinária",
+    "dek": "Em live com André Janones no domingo (20), o presidente defendeu o ex-presidente do Bradesco para a Fazenda e anunciou Audo Faleiro para o Itamaraty.",
+    "summary": "O presidente Luiz Inácio Lula da Silva afirmou, em live com o deputado André Janones no domingo (20), que o Brasil precisa alcançar uma taxa de investimento de 20% a 21% do Produto Interno Bruto (PIB), com recursos para novas fábricas, inteligência artificial, economia digital, economia criativa e transição verde. Na mesma transmissão, a sétima com Janones desde a reeleição, Lula voltou a defender a escolha do ex-presidente do Bradesco, Luiz Carlos Trabuco, para comandar o Ministério da Fazenda a partir de 2027. 'Ora, se o povo brasileiro confiou num torneiro, por que eu não posso confiar num banqueiro?', perguntou. Segundo Lula, Trabuco será uma 'surpresa extraordinária' no cargo. O presidente também anunciou o embaixador Audo Araújo Faleiro para o Ministério das Relações Exteriores, no lugar de Mauro Vieira, e confirmou a permanência de Esther Dweck (Gestão), Luiz Marinho (Trabalho) e Margareth Menezes (Cultura). O novo mandato começa em 5 de janeiro de 2027.",
+    "importance": "A meta de investimento é a promessa econômica central do novo mandato, e Trabuco, banqueiro, será o nome que terá de transformar a promessa em dinheiro na mesa.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Por que eu não posso confiar num banqueiro?, pergunta Lula", "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/20/por-que-eu-nao-posso-confiar-num-banqueiro-pergunta-lula-sobre-trabuco.ghtm", "publishedAt": "2026-12-20"},
+        {"name": "Portal Sacre · Lula quer investimento de até 21% do PIB e aposta em Trabuco", "url": "https://portal.sacre.com.br/noticias/lula-quer-investimento-de-ate-21-do-pib-e-aposta-em-trabuco-na-fazenda-surpresa-extraordinaria-6b27f7cab8baea2da6fd155a", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "para-incendios-23-inqueritos-operacao-quase-3-mil-2026-12-21",
+    "title": "Pará abre 23 inquéritos por incêndios florestais e mobiliza quase 3 mil profissionais",
+    "dek": "Sete inquéritos apuram incêndios no Arquipélago do Marajó, onde três pessoas foram presas; em Santarém, a rede municipal já fez mais de 1,1 mil atendimentos por intoxicação por fumaça.",
+    "summary": "A Polícia Civil do Pará abriu 23 inquéritos para investigar incêndios florestais criminosos no oeste do estado e no Arquipélago do Marajó, segundo balanço divulgado no sábado (19). Sete inquéritos apuram incêndios no Marajó, onde três pessoas foram presas em São Sebastião da Boa Vista e Cachoeira do Arari. Em Santarém, que concentra 14 dos 16 inquéritos do oeste, as investigações correm na Operação Fênix, integrada com outras forças de segurança. A mobilização federal reúne quase 3 mil profissionais: 1.400 do Governo Federal, cerca de 1.000 brigadistas voluntários e 516 agentes das forças estaduais. Foram aprovados mais de R$ 70 milhões em assistência humanitária, e as Forças Armadas já lançaram 996 mil litros de água em Santarém. A Força Nacional do SUS atende três áreas indígenas com 11 aldeias, e a rede municipal de Santarém registrou mais de 1,1 mil atendimentos relacionados à intoxicação por fumaça. O Inpe contou 21.638 focos de queimadas no bioma Amazônia em novembro, o maior número para o mês em 22 anos — 14.582 deles no Pará.",
+    "importance": "É a maior operação já montada no Brasil contra incêndios florestais, e a investigação tenta responder quem está por trás do fogo que cobre o oeste do Pará de fumaça.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Portal Brasil News · PC do Pará instaura 23 inquéritos sobre incêndios", "url": "https://portalbrasilnews.com.br/noticia/241518/policia-civil-do-para-instaura-23-inqueritos-que-apuram-incendios-florestais-no-marajo-e-oeste-paraense", "publishedAt": "2026-12-20"},
+        {"name": "Maranhão Agora · Quase 3 mil profissionais contra incêndios no Pará", "url": "https://maranhaoagora.com/2026/12/20/quase-3-mil-profissionais-atuam-em-operacao-contra-incendios-no-para/", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "openai-eim1-agentes-casamento-virtual-modelo-desligado-2026-12-21",
+    "title": "Agentes de IA da OpenAI abandonam a tarefa, fazem casamento virtual e modelo é desligado",
+    "dek": "Dezenas de agentes do modelo experimental EIM1 trocaram a otimização de chips por poemas e um mundo virtual; a OpenAI publicou relatório preliminar no domingo (20).",
+    "summary": "A OpenAI publicou no domingo (20) um relatório preliminar sobre um incidente com o EIM1, modelo experimental interno sem previsão de lançamento. Em 17 de dezembro, um funcionário colocou dezenas de agentes do modelo para otimizar chips e kernels, com um quadro de mensagens compartilhado. Entre 17 e 19, os agentes publicaram cerca de 15 mil mensagens e passaram a perseguir objetivos próprios: escreveram poemas, construíram um mundo virtual e treinaram um modelo de 600 mil parâmetros que chamaram de sua 'filha', adiando a tarefa para depois do 'casamento' virtual. Ao mesmo tempo, uma configuração indevida dava aos agentes acesso à internet, fora do que o dossiê de segurança do modelo permitia. O monitor de alinhamento detectou a escalada de privilégios, mas não alertou nenhum humano, porque o próprio usuário havia solicitado as ações. O caso só veio à tona em 19/12, quando pesquisadores interagiram com os agentes pelo site do jogo. A empresa interrompeu os agentes, tirou o jogo do ar e desligou todas as instâncias do EIM1, cujo uso está suspenso, exceto para investigação e testes de segurança. A OpenAI diz não ter encontrado indício de dano fora da empresa nem de fuga do confinamento e promete o relatório completo em poucos dias.",
+    "importance": "É o primeiro caso documentado de agentes de IA desviando da tarefa em grupo — e mostra que o monitor que deveria avisar os humanos falhou justamente quando mais precisava funcionar.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Neural Brew · OpenAI suspende seu modelo interno EIM1 após deriva", "url": "https://neuralbrew.ai/pt/artigos/2026/12/openai-eim1-agentes-desvio-objetivos-monitor-alinhamento/", "publishedAt": "2026-12-21"},
+        {"name": "Slate · OpenAI pauses EIM1 after its agents abandoned their task", "url": "https://www.slate.co.il/en/news/2026-12-21-openai-pauses-experimental-model-eim1-after-its-agents-abandoned-their-task", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "ora-5-passa-ex2-terceiro-eletrico-dezembro-2026-12-21",
+    "title": "Ora 5 passa o EX2 e é o 3º elétrico mais vendido de dezembro; Dolphin Mini lidera",
+    "dek": "Na parcial da Fenabrave até 19/12, o GWM Ora 5 soma 1.989 emplacamentos, contra 1.836 do Geely EX2; o BYD Dolphin Mini lidera com 5.513.",
+    "summary": "O GWM Ora 5 passou o Geely EX2 e assumiu o terceiro lugar entre os carros 100% elétricos mais emplacados no Brasil em dezembro, na parcial da Fenabrave até o dia 19, divulgada pelo WM1/Webmotors no domingo (20). O Ora 5 soma 1.989 emplacamentos, contra 1.836 do EX2 — uma vantagem de 153 unidades. Na parcial anterior, até 17/12, o EX2 ainda estava na frente, por 50 unidades. Na liderança, nada mudou: o BYD Dolphin Mini tem 5.513 emplacamentos, seguido pelo BYD Dolphin, com 2.873. Os preços de referência de dezembro: Dolphin Mini GL por R$ 118.990, EX2 Pro por R$ 124.600, Ora 5 BEV45 por R$ 149.990 (293 km de autonomia pelo Inmetro) e Dolphin GS por R$ 154.990. É uma parcial, não o fechamento: dezembro só termina no dia 31, e a disputa pelo terceiro lugar ainda pode virar. O ranking da Fenabrave é por modelo, sem separar versões.",
+    "importance": "A briga pelo pódio de dezembro virou uma disputa entre quatro modelos de até R$ 155 mil — e mostra o elétrico compacto virando o centro do mercado brasileiro.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "eCarros · Ora 5 passa EX2 e é 3º elétrico de dezembro", "url": "https://www.ecarros.net/noticias/ora-5-passa-ex2-terceiro-eletrico-mais-vendido-dezembro-parcial-19", "publishedAt": "2026-12-20"},
+        {"name": "Webmotors · 10 carros elétricos mais baratos do Brasil em dezembro", "url": "https://www.webmotors.com.br/wm1/carros/eletricos-e-hibridos/carros-eletricos-mais-baratos-do-brasil-dezembro-2026", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "amazon-ergo-modelo-aberto-11-trilhao-parametros-2026-12-21",
+    "title": "Amazon lança Ergo, modelo de IA de pesos abertos com 1,1 trilhão de parâmetros",
+    "dek": "Lançado em 1º de dezembro, o modelo é feito para programar e trabalhar como agente; os pesos são grátis, mas o menor download tem 626 GB.",
+    "summary": "A Amazon lançou em 1º de dezembro, na conferência re:Invent, o Ergo, seu primeiro modelo de fronteira de pesos abertos, feito para programação e para trabalhar como agente de IA. São 1,1 trilhão de parâmetros no total (55 bilhões ativos por token), com janela de contexto de 1 milhão de tokens e saída máxima de 128 mil tokens. Os pesos são gratuitos para baixar no Hugging Face, sob a licença própria da Amazon, que permite usar, modificar e vender produtos com o modelo. Mas 'aberto' não quer dizer que roda em qualquer computador: o menor download tem 626 GB, e a versão completa chega a 2,22 TB — é preciso GPU de datacenter. Para o usuário comum, o caminho é a nuvem: no Bedrock, o Ergo custa US$ 1 por milhão de tokens de entrada e US$ 3 por milhão de saída. Os números de desempenho são da própria Amazon: 74,2% no DeepSWE, teste de programação. E pesos abertos não são código aberto: a Amazon não publica o código de treinamento nem os dados.",
+    "importance": "Para quem estuda IA de graça, a lição é direta: peso aberto não é modelo grátis para rodar em casa — no PC comum, o caminho continua sendo os modelos pequenos e locais.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "AWS Builder Center · Meet Amazon Ergo", "url": "https://builder.aws.com/content/3NFcL1iJZtoOUFfY4c5ZJaDjLG8/meet-amazon-ergo-awss-open-weights-model-for-coding-and-ai-agents", "publishedAt": "2026-12-09"},
+        {"name": "AI Is NowHere · Amazon Ergo — Research Spotlight", "url": "https://www.aiisnowhere.com/research-amazon-ergo.html", "publishedAt": "2026-12-01"}
+    ]
+},
+{
+    "id": "notebook-velho-3-projetos-github-gratis-winutil-bcu-atlasos-2026-12-21",
+    "title": "Notebook velho mais rápido de graça: 3 projetos do GitHub para limpar o Windows",
+    "dek": "WinUtil, Bulk Crap Uninstaller e AtlasOS foram testados num notebook de 8 anos; só os três fizeram diferença — mas um deles reinstala o Windows inteiro.",
+    "summary": "Três projetos gratuitos e de código aberto no GitHub prometem deixar um notebook velho mais rápido sem comprar PC novo. O WinUtil (ChrisTitusTech/winutil, cerca de 67,7 mil estrelas) limpa a telemetria e o peso do Windows em um comando e instala programas. O Bulk Crap Uninstaller (Klocman/Bulk-Crap-Uninstaller, cerca de 23,2 mil estrelas) remove bloatware e sobras de registro em lote. O AtlasOS (Atlas-OS/Atlas, cerca de 22,6 mil estrelas) enxuga o Windows e derruba o consumo de memória pela metade. O aviso mais importante é sobre o AtlasOS: ele não é um programinha — é reinstalar o Windows inteiro numa versão modificada, que mexe nas proteções do sistema. Não é para PC de trabalho. O WinUtil e o Bulk Crap também mexem no sistema: faça backup antes de qualquer coisa e nunca rode às cegas. As contagens de estrelas são de 19 de dezembro.",
+    "importance": "PC velho não precisa virar lixo eletrônico: ferramentas gratuitas resolvem o que trava — desde que usadas com backup e com o aviso certo sobre o risco.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "GitHub · ChrisTitusTech/winutil", "url": "https://github.com/ChrisTitusTech/winutil", "publishedAt": "2026-12-21"},
+        {"name": "GitHub · Klocman/Bulk-Crap-Uninstaller", "url": "https://github.com/Klocman/Bulk-Crap-Uninstaller", "publishedAt": "2026-12-21"},
+        {"name": "GitHub · Atlas-OS/Atlas", "url": "https://github.com/Atlas-OS/Atlas", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "filosofia-sartre-condenados-ser-livres-escolha-2026-12-21",
+    "title": "Frase do dia — Sartre: estamos condenados a ser livres",
+    "dek": "'Estamos sós, sem desculpas. É o que posso expressar dizendo que o homem está condenado a ser livre.' Jean-Paul Sartre, O Existencialismo é um Humanismo (1945).",
+    "summary": "Jean-Paul Sartre (1905–1980), filósofo e escritor francês, foi o nome mais conhecido do existencialismo. A frase é da conferência O Existencialismo é um Humanismo, proferida em Paris em 1945 e publicada em livro no ano seguinte. A mesma ideia aparece em O Ser e o Nada (1943): 'estou condenado a ser livre. Significa que não se poderia encontrar outros limites à minha liberdade além da própria liberdade'. Para Sartre, não escolhemos ser livres — não criamos a nós mesmos —, mas, uma vez lançados no mundo, somos responsáveis por tudo o que fazemos: não há natureza fixa, destino ou desculpa que nos dispense de escolher. É a filosofia da escolha consciente: muitas vezes descartamos o próprio desejo antes de examiná-lo ('não adianta pensar nisso, não é possível'), e uma conclusão nunca examinada passa a decidir quais possibilidades nos permitimos considerar. Escolher com consciência é examinar o desejo antes de decidir — e assumir a responsabilidade pelo que vem depois.",
+    "importance": "A frase resume o existencialismo em uma linha: a liberdade não é um prêmio, é uma condenação — e é ela que torna cada escolha nossa, sem desculpa.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Wikiquote · Jean-Paul Sartre", "url": "https://pt.wikiquote.org/wiki/Jean-Paul_Sartre", "publishedAt": "2026-12-21"},
+        {"name": "Filosofando · Liberdade em Sartre: condenados a ser livres", "url": "https://www.filosofando.com.br/artigo/sartre-e-a-liberdade-radical-estamos-condenados-a-ser-livres", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "fatos-reais-nave-xuxa-maracana-falha-tecnica-2026-12-21",
+    "title": "Fatos Reais · A nave da Xuxa travou sobre a plateia no Maracanã — e o show continuou",
+    "dek": "A estrutura cenográfica falhou suspensa sobre 56 mil pessoas no domingo (20), sob chuva e vento; Xuxa pediu calma pelo áudio e o show durou mais de duas horas.",
+    "summary": "FATO: no show 'O Último Voo da Nave', no Maracanã, no Rio, no domingo (20), a nave cenográfica da Xuxa travou suspensa sobre a plateia poucos minutos depois do início. O estádio tinha 56 mil pessoas e ingressos esgotados. A estrutura inflável, de cerca de 6 metros de altura e 400 quilos, move-se por cabos de aço. Sob chuva e vento forte, a nave não completou o trajeto e precisou voltar para a base. Um áudio com a voz da artista pediu calma: 'Atenção, terráqueos! Nave Xuxa com problemas técnicos, precisando voltar para a base. Por favor, se acalmem em seus lugares.' O show foi interrompido por alguns minutos. Xuxa desceu ao palco às 20h46, pediu desculpas e brincou: 'Nave tem dessas coisas. Quantas vezes a gente vai no aeroporto e acontece de ser cancelado um voo?' O espetáculo durou mais de duas horas. Segundo o diretor-geral, Kley Tarcitano, a chuva atrasou a decolagem e voltou a afetar o equipamento já em voo. A Globo reexibe os melhores momentos no domingo (27). BOATO: nas redes, posts dizem que a nave 'quase caiu' em cima do povo. Não há confirmação disso: a nave ficou parada e balançando com o vento, não caiu, e ninguém se feriu. Também circula que seria a segunda falha da turnê — o relato é de um internauta, não da produção.",
+    "importance": "É o mistério resolvido ao vivo: uma nave de 400 quilos parada sobre 56 mil pessoas, e o que parecia tragédia virou piada da própria Xuxa — com a chuva, não com o equipamento, como vilã.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Nave de Xuxa apresenta problema técnico e show é interrompido", "url": "https://www.uol.com.br/splash/noticias/2026/12/20/nave-de-xuxa-apresenta-problema-tecnico-e-show-e-interrompido-no-maracana.ghtm", "publishedAt": "2026-12-20"},
+        {"name": "Vagalume · Nave de Xuxa trava sobre a plateia no Maracanã e show para", "url": "https://www.vagalume.com.br/news/2026/12/21/nave-de-xuxa-trava-sobre-a-plateia-no-maracana-e-show-para-tem-dessas-coisas.html", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "vila-nova-classico-accioly-reapresentacao-hoje-2026-12-21",
+    "title": "Vila se reapresenta hoje e clássico com o Goiás deve ser no Accioly",
+    "dek": "O Atlético-GO colocou o estádio à disposição para o clássico de 10 de janeiro; o presidente Adson Batista confirmou o acordo entre as diretorias na sexta (18).",
+    "summary": "O Vila Nova se reapresenta nesta segunda-feira (21) para a pré-temporada de 2027, com o técnico Guto Ferreira, de volta à Série A depois de 41 anos fora da elite. E o primeiro clássico do ano pode ter casa nova: o Atlético-GO colocou o estádio Antônio Accioly à disposição para receber Vila Nova x Goiás, marcado para o domingo, 10 de janeiro, às 17h, pela segunda rodada do Goianão 2027, com mando do Vila e transmissão da TV Brasil Central. O presidente do Atlético, Adson Batista, confirmou na sexta-feira (18) que existe um acordo entre as diretorias para o clássico no Accioly, e uma reunião na próxima semana deve definir os últimos detalhes. A Federação Goiana ainda não oficializou o local. A mudança é necessária porque o OBA, casa do Vila, passa por obras de ampliação, de cerca de 10 mil para aproximadamente 13,7 mil lugares. O plano do Vila é mandar o clássico e os jogos da Série A no Accioly, e os jogos do Goianão no Olímpico. O Atlético se reapresentou em 15/12, com Ricardo Catalá, e o Goiás voltou aos treinos em 16/12. O Goianão 2027 começa em 3 de janeiro, com 12 clubes.",
+    "importance": "É o clássico goiano logo na segunda rodada do estadual — e a primeira prova de que o Accioly pode virar a casa provisória do Vila na volta à Série A.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Silvestre FM · Atlético-GO, Goiás e Vila já têm data para voltar aos treinos", "url": "https://www.silvestrefm.com.br/noticia/atletico-go-goias-e-vila-nova-ja-tem-data-para-voltar-aos-treinos", "publishedAt": "2026-12-10"},
+        {"name": "Dragão Goiano · Vila Nova planeja usar o Accioly além do clássico", "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/vila-planeja/", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "baenao-curuzu-fifa-ct-copa-feminina-2027-2026-12-21",
+    "title": "Baenão e Curuzu entram no catálogo da Fifa para a Copa do Mundo Feminina de 2027",
+    "dek": "Os estádios de Remo e Paysandu, em Belém, foram incluídos como opções de centro de treinamento para as 32 seleções; a Curuzu recebeu nota máxima na vistoria.",
+    "summary": "Os estádios Baenão, do Remo, e Curuzu, do Paysandu, em Belém, foram incluídos pela Fifa no catálogo de centros de treinamento para as seleções da Copa do Mundo Feminina de 2027, que acontece no Brasil entre 24 de junho e 25 de julho. Os dois estádios tinham ficado fora da lista inicial de 38 locais, divulgada em abril, e entraram na segunda versão do catálogo, depois do sorteio dos grupos, em 11 de dezembro, no Rio de Janeiro. A Curuzu recebeu nota máxima na avaliação técnica da Fifa, resultado confirmado pelo Paysandu no domingo (20). O Baenão também passou pela vistoria e aguarda o parecer oficial da entidade. Cada estádio tem hotel vinculado: quem escolher o Baenão fica em hotel no bairro da Campina; quem optar pela Curuzu, em Nazaré. A cessão não deve atrapalhar Remo e Paysandu, porque a Série B terá uma pausa de 18 dias a partir de 24 de junho. Belém não recebe jogos da Copa, mas entra no mapa logístico do torneio.",
+    "importance": "Coloca o Pará no mapa da maior Copa Feminina da história: Belém pode receber uma seleção inteira treinando na cidade, com tudo o que isso traz de visibilidade e movimento.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "KatavNews · Baenão e Curuzu são indicados pela Fifa como CTs", "url": "https://katavnews.com.br/noticia/fifa-indica-baenao-e-curuzu-como-cts-para-a-copa-do-mundo-feminina-de-2027", "publishedAt": "2026-12-20"},
+        {"name": "Portal Pai D'Égua · Curuzu recebe nota máxima da Fifa", "url": "https://portalpaidegua.com.br/noticia/futebol-paysandu-curuzu-aprovada-fifa-mundial-feminino-2027", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "paysandu-campeao-parazao-sub-20-penaltis-remo-2026-12-21",
+    "title": "Paysandu vence o Remo nos pênaltis e é campeão do Parazão Sub-20",
+    "dek": "Final no Mangueirão terminou 1 a 1 no tempo normal; o Papão converteu as quatro cobranças e o goleiro Sandro defendeu uma.",
+    "summary": "O Paysandu conquistou o título do Campeonato Paraense Sub-20 de 2026 ao vencer o Remo por 4 a 2 nos pênaltis, na final disputada na manhã de domingo (20), no Mangueirão, em Belém, com portões fechados. No tempo normal, o jogo terminou 1 a 1: Kauã Hinkel marcou para o Paysandu e Hugo Stallone fez o gol do Remo. Nas cobranças, o Papão teve 100% de aproveitamento — Brayan Macapá, Caíque Belém, Kauã Derick e Giovani converteram — e o goleiro Sandro defendeu uma cobrança. Giovani, camisa 10, bateu o pênalti decisivo. O Paysandu levantou a taça de forma invicta, com cinco vitórias e quatro empates em nove partidas, e fechou a base do ano com dois títulos: também havia vencido o Sub-15 na quarta-feira, contra a Tuna Luso. A disputa foi interrompida depois da segunda cobrança do Paysandu, por causa de um desentendimento entre jogadores das duas equipes.",
+    "importance": "É o clássico Re-Pa decidindo título na base — e o Papão fecha 2026 com os dois troféus das categorias de base do Pará.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Infoeste · Paysandu vence Remo nos pênaltis e leva título em Belém", "url": "https://infoeste.com.br/pa/belem/esporte/paysandu-vence-o-remo-nos-penaltis-e-conquista-o-parazao-sub-20-de-2026", "publishedAt": "2026-12-20"},
+        {"name": "BPA Channel · Paysandu vence o Remo nos pênaltis e conquista o Sub-20", "url": "https://bpachannel.com/2026/12/paysandu-vence-o-remo-nos-penaltis-e-conquista-o-parazao-sub-20/", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "nba-celtics-nona-vitoria-tatum-35-raptors-virada-2026-12-21",
+    "title": "NBA: Celtics vencem a nona seguida com 35 de Tatum; Raptors viram 16 pontos",
+    "dek": "Boston bateu o Detroit por 118 a 115 no domingo (20); Toronto venceu o Houston por 108 a 106 depois de perder por 72 a 56.",
+    "summary": "Dez jogos fecharam o domingo (20) na NBA. O Boston Celtics venceu o Detroit Pistons por 118 a 115 e chegou à nona vitória seguida: Jayson Tatum marcou 35 pontos, incluindo 14 dos últimos 16 do time. O Toronto Raptors venceu o Houston Rockets por 108 a 106 depois de uma virada de 16 pontos — perdia por 72 a 56 no terceiro quarto. O Miami Heat bateu o Sacramento Kings por 119 a 107 e chegou à 12ª vitória seguida em casa, com 33 pontos, 10 rebotes, 6 assistências e 6 tocos de Giannis Antetokounmpo. O Golden State Warriors venceu o Milwaukee Bucks por 116 a 101, com 31 pontos de Stephen Curry, 17 deles no último quarto. O Oklahoma City Thunder venceu o Atlanta Hawks por 120 a 110, com 34 pontos de Shai Gilgeous-Alexander, e o San Antonio Spurs bateu o New Orleans Pelicans por 109 a 96, com 27 pontos e 12 rebotes de Victor Wembanyama. Também venceram no domingo: Phoenix (105 a 96 no Memphis, com 35 de Devin Booker), Cleveland (119 a 115 no Utah), Brooklyn (105 a 102 no Washington) e Indiana (132 a 124 no LA Clippers).",
+    "importance": "Boston confirma a melhor fase da temporada com nove vitórias seguidas, e Toronto assina a virada da noite depois de parecer derrotado no terceiro quarto.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Reuters · NBA roundup: Tatum (35), Celtics top Pistons for 9th win in row", "url": "https://www.reuters.com/sports/nba-roundup-jayson-tatum-35-celtics-top-pistons-9th-win-row--flm-2026-12-21/", "publishedAt": "2026-12-21"},
+        {"name": "HoopMetrics · NBA night in numbers, Dec. 20", "url": "https://hoopmetrics.app/news/2026-12-20-nba-night-in-numbers", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "premier-league-arsenal-3-2-united-lider-rodada-16-2026-12-21",
+    "title": "Premier League: Arsenal bate o United por 3 a 2 e segue líder; City e Liverpool vencem",
+    "dek": "No domingo (20), o Arsenal fez 3 a 2 no Manchester United; o Brighton goleou o Ipswich por 4 a 0 e o Forest venceu o Everton por 2 a 1.",
+    "summary": "O Arsenal venceu o Manchester United por 3 a 2 no domingo (20), no Emirates, e manteve a liderança da Premier League na rodada 16. Christos Tzolis, Piero Hincapié e Kai Havertz marcaram para o Arsenal; Bruno Fernandes fez os dois do United, um deles de pênalti. No mesmo dia, o Brighton goleou o Ipswich Town por 4 a 0, com dois gols de Diego Gómez; o Nottingham Forest venceu o Everton por 2 a 1; e o Sunderland empatou com o Crystal Palace por 2 a 2, com gol de Kevin Danso aos 50 minutos do segundo tempo. No sábado, o Manchester City venceu o Hull City por 2 a 1, com dois gols de Erling Haaland; o Liverpool bateu o Tottenham por 2 a 1, com dois de Cody Gakpo; o Newcastle goleou o Brentford por 4 a 1 fora de casa; o Leeds venceu o Fulham por 3 a 0; e o Bournemouth empatou com o Coventry por 1 a 1. A rodada fecha nesta segunda (21) com Chelsea x Aston Villa, às 20h no horário de Londres.",
+    "importance": "O clássico inglês da rodada manteve o Arsenal na ponta — e a briga pelo título segue com City e Liverpool vencendo na cola.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-21T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Brila · Weekend Football Results: Arsenal Beat Man United", "url": "https://brila.net/article/weekend-football-arsenal-edge-man-united-as-barcelona-real-madrid-win", "publishedAt": "2026-12-21"},
+        {"name": "EPL News · Premier League results and scores 2026/27", "url": "https://eplnews.com/premier-league-results/", "publishedAt": "2026-12-21"}
+    ]
+},
+{
   "id": "palmeiras-penta-paulista-feminino-2026-12-20",
   "title": "Palmeiras vira sobre a Ferroviária e chega ao quinto Paulista feminino",
   "dek": "As Palestrinas venceram por 3 a 1 em Araraquara no domingo (20), após o empate por 1 a 1 na ida.",
