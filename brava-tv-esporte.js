@@ -182,12 +182,32 @@ function setup() {
     flutuante.body.replaceChildren();
   }
 
-  function showFlutuanteMessage(message) {
-    flutuante.body.replaceChildren();
+  function channelMenuButton() {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "brava-tv-retry";
+    button.textContent = "Ver canais ao vivo";
+    button.addEventListener("click", async () => {
+      await closeFlutuante();
+      launcher.click();
+    });
+    return button;
+  }
+
+  function showFlutuanteMessage(message, retryable) {
     const text = document.createElement("p");
     text.className = "brava-tv-flutuante-msg";
     text.textContent = message;
-    flutuante.body.append(text);
+    if (retryable && manualOrder.length) {
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "brava-tv-retry";
+      retry.textContent = "Tentar novamente";
+      retry.addEventListener("click", () => chooseTv(manualOrder), {once:true});
+      text.append(retry);
+    }
+    text.append(channelMenuButton());
+    flutuante.body.replaceChildren(text);
   }
 
   // Fechar espera a saída da tela cheia: enquanto a janela está em
@@ -426,7 +446,7 @@ function setup() {
     floatingWindow?.outlet.replaceChildren();
   }
 
-  async function play(order, switched = false, retriesLeft = RETRY_SAME_VIDEO) {
+  async function play(order, { switched = false, retriesLeft = RETRY_SAME_VIDEO, failure } = {}) {
     const queue = [...new Map(order.map(videoSource).filter(Boolean).map((item) => [item.videoId, item])).values()];
     lastOrder = queue;
     const keepMini = switched && flutuante.element.hasAttribute("data-mini");
@@ -439,18 +459,10 @@ function setup() {
       if (floatingWindow) dismissFloating();
       if (flutuanteOpen) {
         flutuante.element.hidden = false;
-        showFlutuanteMessage(waitMessage);
-        const retry = document.createElement("button");
-        retry.type = "button";
-        retry.className = "brava-tv-retry";
-        retry.textContent = "Ver canais ao vivo";
-        retry.addEventListener("click", async () => {
-          await closeFlutuante();
-          launcher.click();
-        });
-        flutuante.body.firstElementChild.append(retry);
+        flutuante.title.textContent = "TV ao vivo";
+        showFlutuanteMessage(failure || waitMessage, Boolean(failure));
       }
-      report("Sem outro sinal oficial ao vivo agora.");
+      report(failure ? "Você também pode ouvir rádio nesta janela." : "Sem outro sinal oficial ao vivo agora.");
       return;
     }
     const {name, detail: kind} = source;
@@ -466,7 +478,10 @@ function setup() {
     flutuante.external.disabled = true;
     report(switched ? `Sinal anterior indisponível. Tentando ${name}…` : `Conferindo se ${name} está ao vivo…`);
     const active = () => generation === turn && (panel.open || flutuanteOpen || floatingWindow);
-    const advance = () => { if (active()) void play(remaining, true); };
+    const playbackError = "Não foi possível reproduzir o vídeo. Confira a conexão ou escolha outro canal.";
+    const advance = (reason = failure) => {
+      if (active()) void play(remaining, {switched:true, failure:reason});
+    };
     // Tenta o MESMO vídeo de novo (com a pausa curta) quando a falha foi
     // inconclusiva. Só agenda uma retentativa por tentativa: se o usuário
     // trocar de canal ou fechar o player antes dela, ela não dispara.
@@ -476,7 +491,7 @@ function setup() {
       cancelWatch();
       report(`Não foi possível confirmar ${name} agora. Tentando de novo…`);
       retryTimer = setTimeout(() => {
-        if (active() && !pausedByControl) void play(queue, switched, retriesLeft - 1);
+        if (active() && !pausedByControl) void play(queue, {switched, retriesLeft:retriesLeft - 1, failure});
       }, RETRY_DELAY_MS);
       return true;
     };
@@ -490,7 +505,7 @@ function setup() {
     if (!active()) return;
     if (verdict === "unknown") {
       if (retrySame()) return;
-      advance();
+      advance("Não foi possível verificar se a transmissão está ao vivo.");
       return;
     }
     if (verdict === "not-live") { advance(); return; }
@@ -513,7 +528,7 @@ function setup() {
     try { api = await getAPI(activeHost); } catch {
       if (!active()) return;
       if (retrySame()) return;
-      advance();
+      advance(playbackError);
       return;
     }
     if (generation !== turn || (!panel.open && !flutuanteOpen && !floatingWindow)) return;
@@ -522,17 +537,27 @@ function setup() {
     // travamentos mesmo quando o iframe não comunica um erro.
     function monitor() {
       if (stopWatch || !active() || pausedByControl || retryTimer !== undefined) return;
+      const waiting = "A imagem ainda não abriu. Tentando conectar…";
       stopWatch = watchSignal({
         readTime: () => {
           try { return readyPlayer?.getCurrentTime?.(); }
           catch { return undefined; }
         },
         suspended: () => activeHost.document.hidden,
-        onProgress: () => { if (active()) rememberSignal("tv", source.videoId); },
+        onWaiting: () => {
+          if (!active() || pausedByControl) return;
+          report(waiting);
+          if (!popout) flutuante.statusLine.append(channelMenuButton());
+        },
+        onProgress: () => {
+          if (!active()) return;
+          failure = undefined;
+          rememberSignal("tv", source.videoId);
+          if ((popout?.status || flutuante.statusLine).textContent.startsWith(waiting)) report(name + " · Ao vivo");
+        },
         onTimeout: () => {
           if (!active() || pausedByControl) return;
-          if (remaining.length) advance();
-          else if (!retrySame()) advance();
+          if (remaining.length || !retrySame()) advance(playbackError);
         },
       });
     }
@@ -605,9 +630,9 @@ function setup() {
               returnFromFloating(floatingWindow);
               return;
             }
-            if (isDefinitivePlayerError(event.data)) { advance(); return; }
+            if (isDefinitivePlayerError(event.data)) { advance(playbackError); return; }
             if (retrySame()) return;
-            advance();
+            advance(playbackError);
           },
           onAutoplayBlocked(event) {
             if (generation !== turn) return;
@@ -632,6 +657,7 @@ function setup() {
               cancelWatch();
               videoPlaying = false;
               pausedByControl = true;
+              report("Transmissão pausada. Toque em Play para continuar.");
             }
             if (event.data === api.PlayerState.PLAYING) {
               videoPlaying = true;
@@ -658,7 +684,7 @@ function setup() {
           },
         },
       });
-    } catch { advance(); }
+    } catch { advance(playbackError); }
   }
 
   function dismissFloating() {

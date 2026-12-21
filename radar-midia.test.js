@@ -47,18 +47,31 @@ test("a TV mantém as lives simultâneas, elimina duplicatas e filtra encerradas
 
 function simulate(t, initialTime = 0) {
   let time = initialTime, now = 0, tick, hidden = false;
-  const events = [];
+  const events = [], waiting = [];
   t.mock.method(performance, "now", () => now);
   t.mock.method(globalThis, "setInterval", fn => { tick = fn; return 1; });
   t.mock.method(globalThis, "clearInterval", () => {});
   const stop = watchSignal({
     readTime: () => time, suspended: () => hidden, onProgress: () => events.push("progress"),
+    onWaiting: () => waiting.push(now),
     onTimeout: reason => events.push(reason),
   });
-  return {events, stop, sample(at, position, suspended = false) {
+  return {events, waiting, stop, sample(at, position, suspended = false) {
     now = at; time = position; hidden = suspended; tick();
   }};
 }
+
+test("o aviso de espera aparece uma vez e não interrompe a abertura do vídeo", t => {
+  const s = simulate(t);
+  s.sample(3900,0);
+  assert.deepEqual(s.waiting,[]);
+  s.sample(4000,0);
+  s.sample(6000,0);
+  s.sample(8100,1);
+  s.sample(13000,2);
+  assert.deepEqual(s.waiting,[4000]);
+  assert.deepEqual(s.events,["progress"]);
+});
 
 test("prontidão sem avanço expira em 12 s e só dispara uma troca", t => {
   const s = simulate(t);

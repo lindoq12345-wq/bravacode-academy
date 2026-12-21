@@ -57,10 +57,11 @@ export function prioritizeSignals(signals, id) {
 
 // Um único relógio por tentativa. "Pronto", "carregando" e "tocando" não
 // provam progresso. Só avançar na linha do tempo renova o prazo de espera.
-export function watchSignal({ readTime, onTimeout, onProgress, suspended = () => false }) {
+export function watchSignal({ readTime, onTimeout, onProgress, onWaiting, suspended = () => false }) {
   let last = readTime();
   let since = performance.now();
   let started = false;
+  let notified = false;
   let stopped = false;
   function stop() {
     stopped = true;
@@ -86,9 +87,13 @@ export function watchSignal({ readTime, onTimeout, onProgress, suspended = () =>
         }
       }
     }
-    if (now - since >= (started ? 25000 : 12000)) {
+    const idle = now - since;
+    if (idle >= (started ? 25000 : 12000)) {
       stop();
       onTimeout(started ? "stalled" : "opening");
+    } else if (!started && !notified && idle >= 4000) {
+      notified = true;
+      onWaiting?.();
     }
   }
   const interval = setInterval(sample, 1000);

@@ -282,6 +282,12 @@ body:has(#brava-volume-panel:not([hidden])) #radio-brava { z-index: 73; }
 .brava-tv-flutuante:not(:fullscreen) { max-height: calc(100dvh - 4.35rem); overflow-y: auto; }
 
 #brava-tv [data-last-watched] { border-inline-start: .22rem solid var(--tv-focus); }
+#brava-tv-flutuante .brava-tv-flutuante-msg { gap: .45rem; }
+#brava-tv-flutuante:not(:fullscreen) .brava-tv-flutuante-body:has(.brava-tv-flutuante-msg) { aspect-ratio: auto; }
+#brava-tv-flutuante .brava-tv-flutuante-status:has(.brava-tv-retry) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem;
+}
+#brava-tv-flutuante[data-mini] .brava-tv-flutuante-status { display: none; }
 #brava-tv-flutuante .brava-tv-retry {
   appearance: none; width: auto; min-height: 44px; padding: .5rem .85rem;
   border: 1px solid #9dc9ff; border-radius: .6rem; color: #102340;
