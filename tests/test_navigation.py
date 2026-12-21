@@ -197,7 +197,9 @@ class NavigationTest(unittest.TestCase):
             }};
         """)
         page = self.page
-        page.clock.install()
+        agora = datetime(2026, 12, 21, 14, 0, tzinfo=timezone.utc)
+        page.clock.install(time=agora)
+        page.clock.pause_at(agora + timedelta(seconds=5))
         page.goto(self.url + "noticias.html")
         page.locator("#brava-tv-open").click()
         botoes = page.locator("#brava-tv [data-tv-id]")
@@ -205,15 +207,22 @@ class NavigationTest(unittest.TestCase):
         botoes.first.click()
         tv = page.locator("#brava-tv-flutuante")
         expect(tv.get_by_role("button", name="Pausar TV")).to_be_enabled()
-        page.clock.fast_forward(1100)  # amostra inicial do player já pronto
+        # run_for executa todas as leituras de 1 s. Um salto único pode
+        # pular a leitura que distingue o início da reprodução da pausa.
+        page.clock.run_for(1100)
         page.evaluate("window.playerTeste.tempo=2")
-        page.clock.fast_forward(1500)
-        page.clock.fast_forward(27000)
+        page.clock.run_for(1100)
+        ultimo = "localStorage.getItem('radar-em-foco:ultimo-tv')"
+        self.assertEqual(ids[0], page.evaluate(ultimo))
+        page.clock.run_for(24000)
+        self.assertEqual([ids[0]], page.evaluate("window.aberturas"))
+        page.clock.run_for(2000)
         expect(tv.locator("iframe")).to_have_attribute("src", re.compile(ids[1]))
         expect(tv.get_by_role("button", name="Pausar TV")).to_be_enabled()
-        page.clock.fast_forward(1100)
+        page.clock.run_for(1100)
         page.evaluate("window.playerTeste.tempo=3")
-        page.clock.fast_forward(1500)
+        page.clock.run_for(1100)
+        self.assertEqual(ids[1], page.evaluate(ultimo))
         tv.get_by_role("button", name="Pausar TV").click()
         page.clock.fast_forward(40000)
         self.assertEqual(ids, page.evaluate("window.aberturas"))
