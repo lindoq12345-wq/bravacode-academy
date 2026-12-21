@@ -1,3 +1,5 @@
+import { lastSignal, radarStations, rememberSignal, watchSignal } from "./radar-midia.js";
+import { loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
 import { interpretRadioVoice, safeStream } from "./radio-radar-core.js";
 
 function bindDockDrag(root) {
@@ -125,11 +127,74 @@ if (root) {
   let loadingStream = false;
   const more = root.querySelector("[data-more]");
   const country = form.elements.countrycode;
+  const regions = [];
+  const countryNames = new Map();
+  const directory = document.createElement("div");
+  directory.className = "radio-world";
+  const heading = document.createElement("strong");
+  heading.textContent = "🌎 Rádios do mundo";
+  const coverage = document.createElement("small");
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.textContent = "Ver todas";
+  clear.hidden = true;
+  clear.addEventListener("click", () => {
+    form.reset();
+    void search({}, {manual:true});
+  });
+  directory.append(heading, coverage, clear);
+  form.before(directory);
   const storageKey = "bravacode-radar-radio-auto";
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   let stations = [], active = -1, filters = {}, offset = 0, canLoadMore = false;
   let recognizer, voiceHost, voiceView, pending, playback = 0, attempted = new Set();
   const views = new Set();
+  let stopWatch, currentStation, stationRequest;
+  let tuned = false;
+
+  // A lista do Radar independe da pesquisa mundial. Só é carregada quando
+  // alguém abre o seletor ou pede áudio pela primeira vez.
+  function regionalStations() {
+    if (!stationRequest) {
+      stationRequest = loadTransmissions((url, options) => fetch(url, { ...options, signal: AbortSignal.timeout(6000) }))
+        .then(data => radarStations(data.groups))
+        .then(items => {
+          if (!items.length) return [];
+          const shortcuts = document.createElement("div");
+          shortcuts.className = "radio-picks";
+          const label = document.createElement("label");
+          label.textContent = "Rádios de Goiás e do Brasil";
+          const select = document.createElement("select");
+          for (const item of items) select.add(new Option(item.name, item.id));
+          const saved = lastSignal("radio");
+          if (items.some(item => item.id === saved)) select.value = saved;
+          label.append(select);
+          const listen = document.createElement("button");
+          listen.type = "button";
+          listen.textContent = "Ouvir";
+          listen.addEventListener("click", () => {
+            pending?.abort();
+            useRegional(items, select.value, true);
+          });
+          shortcuts.append(label, listen);
+          panel.querySelector(".radio-search-heading").after(shortcuts);
+          return items;
+        })
+        .catch(() => { stationRequest = undefined; return []; });
+    }
+    return stationRequest;
+  }
+
+  function useRegional(items, id, start) {
+    stations = items;
+    canLoadMore = false;
+    clear.hidden = false;
+    active = items.findIndex(item => item.id === id);
+    attempted.clear();
+    show();
+    if (start) void play(Math.max(0, active));
+    else if (active < 0) say("Catálogo indisponível. Escolha uma das rádios do Radar.");
+  }
 
   const say = message => {
     status.textContent = message;
@@ -155,7 +220,8 @@ if (root) {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = station.name + (station.country ? " · " + station.country : "");
+      const region = countryNames.get(station.country) || station.country;
+      button.textContent = station.name + (region ? " · " + region : "");
       button.setAttribute("aria-pressed", String(active === index));
       button.addEventListener("click", () => { attempted.clear(); void play(index); });
       item.append(button);
@@ -166,83 +232,185 @@ if (root) {
     for (const view of views) updateChoices(view);
     more.hidden = !canLoadMore;
   }
-  async function play(index) {
-    const station = stations[index];
-    if (!station) return;
-    attempted.add(index);
-    const token = ++playback;
-    active = index;
-    now.textContent = station.name;
-    audio.src = station.url;
-    loadingStream = true;
+  function stopMonitoring() {
+    stopWatch?.();
+    stopWatch = undefined;
+    loadingStream = false;
+    tuned = false;
+    playback++;
+  }
+
+  function failedSignal() {
+    if (!tuned) return;
+    stopMonitoring();
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
     updateTransport();
-    show();
+    if (autoEnabled() && active >= 0 && stations[active]?.id === currentStation?.id) step(true);
+    else say("Estação sem sinal. Toque em Play para tentar de novo ou escolha outra rádio.");
+  }
+
+  function monitor() {
+    if (stopWatch || !currentStation) return;
+    tuned = true;
+    const token = playback;
+    stopWatch = watchSignal({
+      readTime: () => audio.currentTime,
+      onProgress: () => {
+        if (token !== playback) return;
+        rememberSignal("radio", currentStation.id);
+        rememberSignal("pais", currentStation.countrycode || "world");
+        const select = panel.querySelector(".radio-picks select");
+        if (select && currentStation.id.startsWith("local-")) select.value = currentStation.id;
+      },
+      onTimeout: () => { if (token === playback) failedSignal(); },
+    });
+  }
+
+  async function startAudio() {
+    stopMonitoring();
+    const token = playback;
+    loadingStream = true;
+    monitor();
+    updateTransport();
     say("Conectando à estação…");
     try { await audio.play(); }
     catch (error) {
-      if (token !== playback || error.name === "AbortError") return;
-      if (error.name === "NotAllowedError") say("Toque em Play de novo para iniciar o áudio.");
-      else if (!audio.error) say("Não foi possível iniciar esta estação. Experimente a próxima.");
+      if (token !== playback) return;
+      if (error.name === "NotAllowedError" || error.name === "AbortError") {
+        stopMonitoring();
+        updateTransport();
+        say("Toque em Play de novo para iniciar o áudio.");
+      } else failedSignal();
     } finally {
       if (token === playback) { loadingStream = false; updateTransport(); }
     }
   }
+
+  function play(index) {
+    const station = stations[index];
+    if (!station) return;
+    attempted.add(station.id);
+    active = index;
+    currentStation = station;
+    now.textContent = station.name;
+    audio.src = station.url;
+    show();
+    return startAudio();
+  }
+
   function step(failed = false, direction = 1) {
     if (!stations.length) return;
     if (!failed) attempted.clear();
     for (let shift=1;shift<=stations.length;shift++) {
       const position = active < 0 ? (direction === 1 ? -1 : 0) : active;
       const candidate = (position + shift * direction + stations.length) % stations.length;
-      if (!attempted.has(candidate)) { void play(candidate); return; }
+      if (!attempted.has(stations[candidate].id)) { void play(candidate); return; }
     }
     say("O sinal das estações não abriu. Busque outras rádios ou tente novamente.");
   }
-  async function search(input,{start=false,append=false}={}) {
+  async function search(input,{start=false,append=false,manual=false}={}) {
     pending?.abort();
     const own = new AbortController();
+    const opening = !manual && !append && !Object.values(input).some(Boolean);
+    const recentCountry = opening ? lastSignal("pais") : null;
+    if (/^[A-Z]{2}$/.test(recentCountry)) input = {countrycode:recentCountry};
+    const defaultList = !append && !Object.values(input).some(Boolean);
+    const local = regionalStations();
     pending = own;
-    if (!append) { filters = input; offset = 0; }
+    if (!append) {
+      filters = input;
+      offset = 0;
+      if (!manual) {
+        country.value = input.countrycode || "";
+        form.elements.name.value = input.name || "";
+        form.elements.tag.value = input.tag || "";
+      }
+    }
     say("Procurando estações…");
     more.disabled = true;
     try {
+      const saved = opening ? lastSignal("radio") : null;
+      if (saved?.startsWith("local-")) {
+        const items = await local;
+        if (own.signal.aborted) return;
+        if (items.some(item => item.id === saved)) {
+          useRegional(items, saved, start || autoEnabled());
+          if (!start && !autoEnabled()) say("Última estação: " + stations[active].name);
+          return;
+        }
+      }
       const query = new URLSearchParams({...filters,offset:String(offset)});
-      const response = await fetch("./api/radio-radar?" + query, {signal:own.signal});
+      const response = await fetch("./api/radio-radar?" + query, {signal:AbortSignal.any([own.signal, AbortSignal.timeout(10000)])});
       if (!response.ok) throw new Error("catalog");
       const result = await response.json();
       if (own.signal.aborted) return;
       const verified = (Array.isArray(result.stations) ? result.stations : []).flatMap(item => {
         const url = safeStream(item?.url);
-        return url && typeof item.name === "string" ? [{...item,url}] : [];
+        return url && typeof item.name === "string" && typeof item.id === "string"
+          ? [{...item,url,countrycode:filters.countrycode}] : [];
       });
-      const previous = stations[active]?.id;
+      if (!verified.length && defaultList && !result.hasMore) throw new Error("catalog");
+      const previous = currentStation?.id ?? saved;
       stations = [...new Map([...(append ? stations : []),...verified].map(item=>[item.id,item])).values()];
       active = stations.findIndex(item => item.id === previous);
       offset = result.nextOffset;
       canLoadMore = Boolean(result.hasMore && Number.isSafeInteger(offset) && offset > 0);
+      clear.hidden = !Object.values(filters).some(Boolean);
       show();
-      say(stations.length ? stations.length + " estação(ões) encontradas." : "Nenhuma estação encontrada. Tente outro nome, país ou gênero.");
-      if (!append && stations.length && (start || autoEnabled())) { attempted.clear(); await play(0); }
-    } catch (error) { if (error.name !== "AbortError") say("O catálogo está indisponível agora. Tente novamente."); }
+      if (!append) results.scrollTop = 0;
+      if (manual && !panel.hidden && results.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom)
+        panel.scrollTop += results.getBoundingClientRect().bottom - panel.getBoundingClientRect().bottom + 10;
+      say(stations.length ? (stations.length === 1 ? "1 estação encontrada." : stations.length + " estações encontradas.")
+        : canLoadMore ? "Toque em Mais estações para ver outras opções." : "Nenhuma estação encontrada. Tente outro nome, país ou gênero.");
+      if (!append && stations.length && (start || autoEnabled())) {
+        attempted.clear();
+        void play(opening ? Math.max(0, active) : 0);
+      }
+    } catch {
+      if (own.signal.aborted) return;
+      const items = opening || defaultList ? await local : [];
+      if (own.signal.aborted) return;
+      if (items.length) useRegional(items, lastSignal("radio"), start || autoEnabled());
+      else say("O catálogo está indisponível agora. Tente novamente.");
+    }
     finally { if (pending === own) { pending = undefined; more.disabled = false; } }
   }
 
   form.addEventListener("submit",event=>{
     event.preventDefault();
-    void search(Object.fromEntries([...new FormData(form)].filter(([,value])=>value)));
+    void search(Object.fromEntries([...new FormData(form)].filter(([,value])=>value.trim())),{manual:true});
   });
   next.addEventListener("click",()=>step());
   previous?.addEventListener("click",()=>step(false,-1));
   more.addEventListener("click",()=>void search(filters,{append:true}));
-  audio.addEventListener("playing",()=>{ loadingStream = false; updateTransport(); say("No ar: " + now.textContent); });
-  audio.addEventListener("play",updateTransport);
-  audio.addEventListener("pause",()=>{ loadingStream = false; updateTransport(); if (audio.getAttribute("src") && !audio.error) say("Reprodução pausada."); });
-  audio.addEventListener("error",()=>{
+  audio.addEventListener("playing",()=>{
+    if (!audio.getAttribute("src") || audio.paused) return;
+    monitor();
     loadingStream = false;
     updateTransport();
-    if (autoEnabled()) step(true);
-    else say("Esta estação está sem sinal. Tente outra ou use Próxima rádio.");
+    say("No ar: " + now.textContent);
   });
-  audio.addEventListener("ended",()=>{ updateTransport(); if (autoEnabled()) step(true); });
+  audio.addEventListener("play",()=>{ if (!audio.paused) monitor(); updateTransport(); });
+  audio.addEventListener("pause",()=>{
+    if (!audio.paused || audio.ended || audio.error || !tuned) return;
+    stopMonitoring();
+    updateTransport();
+    if (audio.getAttribute("src")) say("Reprodução pausada.");
+  });
+  audio.addEventListener("error",()=>{ if (audio.error) failedSignal(); });
+  audio.addEventListener("ended",()=>{ if (audio.ended) failedSignal(); });
+  function pauseRadio() {
+    stopMonitoring();
+    audio.pause();
+    updateTransport();
+    if (audio.getAttribute("src")) say("Reprodução pausada.");
+  }
+  root.addEventListener("brava-radio:pause", () => {
+    pending?.abort();
+    if (tuned || !audio.paused) pauseRadio();
+  });
   auto.addEventListener("click",()=>{
     const enabled = !autoEnabled();
     setAuto(enabled);
@@ -279,14 +447,14 @@ if (root) {
     };
     instance.onerror = () => { finish(); say("Não consegui usar o microfone. Você pode pesquisar pelo teclado."); };
     instance.onresult = event => {
-      const command = interpretRadioVoice(event.results[0][0].transcript);
+      const command = interpretRadioVoice(event.results[0][0].transcript, regions);
       if (command.action === "search") void search(command.filters,{start:true});
-      else if (command.action === "stop") { audio.pause(); say("Reprodução pausada."); }
+      else if (command.action === "stop") pauseRadio();
       else if (command.action === "next") step();
-      else if (command.action === "resume" && audio.getAttribute("src")) void audio.play().catch(()=>say("Use o botão de reprodução do player."));
+      else if (command.action === "resume" && audio.getAttribute("src")) void startAudio();
       else say("Tente dizer: tocar jazz do Brasil, próxima rádio ou parar.");
     };
-    try { instance.start(); } catch { finish(); say("O microfone não abriu. Use a busca pelo teclado."); }
+    try { instance.start(); void loadCountries(); } catch { finish(); say("O microfone não abriu. Use a busca pelo teclado."); }
   }
   if (Recognition) {
     voice.disabled = false;
@@ -339,16 +507,31 @@ if (root) {
     };
   });
 
+  let fetchingCountries = false;
   async function loadCountries() {
+    if (fetchingCountries || regions.length) return;
+    fetchingCountries = true;
     try {
-      const res=await fetch("./api/radio-radar?lista=paises");
+      const res=await fetch("./api/radio-radar?lista=paises", {signal:AbortSignal.timeout(10000)});
       if (!res.ok) return;
       const items=await res.json();
-      const display = new Intl.DisplayNames(["pt-BR"],{type:"region"});
-      items.map(item=>({code:item.code,name:display.of(item.code) || item.name}))
-        .sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"))
-        .forEach(item=>country.add(new Option(item.name,item.code)));
+      if (!Array.isArray(items)) return;
+      const display = Intl.DisplayNames && new Intl.DisplayNames(["pt-BR"],{type:"region",fallback:"none"});
+      const unique = new Map();
+      for (const item of items) {
+        if (!/^[A-Z]{2}$/.test(item?.code) || !item.name) continue;
+        const name = display?.of(item.code) || item.name;
+        unique.set(item.code, name);
+        countryNames.set(item.name, name);
+      }
+      for (const [code, name] of unique) regions.push({code, name});
+      regions.sort((a,b)=>a.name.localeCompare(b.name,"pt-BR"));
+      for (const item of regions) country.add(new Option(item.name,item.code));
+      if (filters.countrycode && unique.has(filters.countrycode)) country.value = filters.countrycode;
+      if (regions.length > 1) coverage.textContent = regions.length + " países e territórios";
+      if (stations.length) show();
     } catch { /* station search remains available */ }
+    finally { fetchingCountries = false; }
   }
 
   let saved=false;
@@ -358,9 +541,9 @@ if (root) {
   function showOptions(open) {
     panel.hidden = !open;
     expand.setAttribute("aria-expanded",String(open));
+    if (open) void loadCountries();
     if (open && !root.dataset.radioReady) {
       root.dataset.radioReady = "true";
-      void loadCountries();
       if (!stations.length && !pending) void search({});
     }
   }
@@ -386,9 +569,9 @@ if (root) {
   });
   miniPlay.disabled = false;
   function toggleRadio() {
-    if (!audio.paused || loadingStream) { audio.pause(); loadingStream=false; updateTransport(); return; }
+    if (!audio.paused || loadingStream) { pauseRadio(); return; }
     if (audio.getAttribute("src") && !audio.error) {
-      void audio.play().catch(()=>say("Use o controle de reprodução nas opções da rádio."));
+      void startAudio();
     } else if (stations.length) {
       attempted.clear();
       void play(Math.max(active,0));
@@ -399,6 +582,6 @@ if (root) {
   miniPlay.addEventListener("click",toggleRadio);
   function onHash() { if (window.location.hash === "#radio-brava") { showOptions(true); } }
   window.addEventListener("hashchange",onHash);
-  window.addEventListener("pagehide",()=>{ recognizer?.abort(); pending?.abort(); audio.pause(); });
+  window.addEventListener("pagehide",()=>{ recognizer?.abort(); pending?.abort(); pauseRadio(); });
   onHash();
 }

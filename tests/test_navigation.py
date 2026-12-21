@@ -82,6 +82,146 @@ class NavigationTest(unittest.TestCase):
         self.context.route("**/api/youtube-live?ids=*", status)
         return ended
 
+    def test_midia_radios_regionais_sem_catalogo_e_sem_autoplay(self):
+        self.context.route("**/api/radio-radar?*", lambda route: route.fulfill(status=502, json={}))
+        self.context.add_init_script("""
+            window.tocou = 0;
+            Object.defineProperties(HTMLMediaElement.prototype, {
+              paused: {get(){return !this.ligado;}},
+              currentTime: {get(){return this.ligado ? 2 : 0;}}
+            });
+            HTMLMediaElement.prototype.play = async function() {
+              window.tocou++; this.ligado = true; this.dispatchEvent(new Event('playing'));
+            };
+            HTMLMediaElement.prototype.pause = function() {
+              this.ligado = false; this.dispatchEvent(new Event('pause'));
+            };
+        """)
+        self.page.clock.install()
+        for path in ("noticias.html", "bravatv.html"):
+            self.page.goto(self.url + path + "#radio-brava")
+            dock = self.page.locator("#radio-brava")
+            options = dock.get_by_role("combobox", name="Rádios de Goiás e do Brasil")
+            expect(options.locator('option[value="local-sagres-730"]')).to_have_count(1)
+            self.assertEqual(0, self.page.evaluate("window.tocou"))
+            if path == "noticias.html":
+                options.select_option(label="Sagres 730")
+                dock.get_by_role("button", name="Ouvir", exact=True).click()
+                expect(dock.locator("[data-now]")).to_have_text("Sagres 730")
+                self.page.clock.fast_forward(1500)
+                dock.locator("[data-mini-play]").click()
+                self.page.clock.fast_forward(30000)
+                self.assertEqual(1, self.page.evaluate("window.tocou"))
+            else:
+                expect(options).to_have_value("local-sagres-730")
+
+    def test_midia_mundo_filtros_paginacao_e_volta_da_regional(self):
+        def catalog(route):
+            params = parse_qs(urlparse(route.request.url).query)
+            if "lista" in params:
+                return route.fulfill(json=[{"name": "Japan", "code": "JP"}, {"name": "Brazil", "code": "BR"},
+                                           {"name": "Japan", "code": "JP"}, {"name": "Inválido", "code": "123"}])
+            if params.get("countrycode") == ["JP"] and params.get("tag") == ["jazz"]:
+                name = "Osaka" if params.get("offset") == ["18"] else "Tóquio"
+                country = "Japan"
+            else:
+                name, country = "Mundial", "Brazil"
+            return route.fulfill(json={"stations": [{"id": "id-" + name, "name": name, "country": country,
+                                    "url": "https://audio.example.org/live"}],
+                                    "hasMore": name == "Tóquio", "nextOffset": 18})
+        self.context.route("**/api/radio-radar?*", catalog)
+        self.context.add_init_script("localStorage.setItem('radar-em-foco:ultimo-radio','local-sagres-730')")
+        self.page.set_viewport_size({"width": 320, "height": 700})
+        self.page.goto(self.url + "noticias.html#radio-brava")
+        dock = self.page.locator("#radio-brava")
+        expect(dock.locator(".radio-world")).to_contain_text("2 países e territórios")
+        expect(dock.locator("ul")).to_contain_text("Sagres 730")
+        dock.get_by_role("button", name="Ver todas").click()
+        expect(dock.locator("ul")).to_contain_text("Mundial · Brasil")
+        dock.locator("select[name=countrycode]").select_option(label="Japão")
+        dock.locator("select[name=tag]").select_option("jazz")
+        dock.get_by_role("button", name="Buscar rádios").click()
+        expect(dock.locator("ul")).to_contain_text("Tóquio · Japão")
+        dock.get_by_role("button", name="Mais estações").click()
+        expect(dock.locator("ul button")).to_have_count(2)
+        expect(dock.locator("ul")).to_contain_text("Osaka · Japão")
+        dock.get_by_role("button", name="Ver todas").click()
+        expect(dock.locator("ul")).to_contain_text("Mundial · Brasil")
+        expect(dock.locator("select[name=countrycode]")).to_have_value("")
+        expect(dock.locator("select[name=tag]")).to_have_value("")
+        self.assertTrue(dock.locator("audio").evaluate("a => a.paused"))
+
+    def test_midia_radio_lenta_avanca_uma_vez_e_respeita_bloqueio(self):
+        self.context.route("**/api/radio-radar?*", lambda route: route.fulfill(
+            json=[] if "lista=paises" in route.request.url else {"stations": [
+                {"id": nome, "name": nome, "url": f"https://audio.example.org/{nome}"}
+                for nome in ("A", "B", "C")]}))
+        self.context.add_init_script("""
+            window.pedidos = [];
+            HTMLMediaElement.prototype.play = function() {
+              window.pedidos.push(this.src.split('/').pop());
+              if (window.pedidos.length===1) return new Promise(()=>{});
+              return Promise.reject(new DOMException('Pressione Play','NotAllowedError'));
+            };
+        """)
+        self.page.clock.install()
+        self.page.goto(self.url + "noticias.html#radio-brava")
+        dock = self.page.locator("#radio-brava")
+        expect(dock.locator("ul button")).to_have_count(3)
+        dock.locator("[data-auto]").click()
+        self.page.clock.fast_forward(13000)
+        expect(dock.locator(".radio-mini-status")).to_contain_text("Toque em Play")
+        self.page.clock.fast_forward(30000)
+        self.assertEqual(["A", "B"], self.page.evaluate("window.pedidos"))
+
+    def test_midia_tv_varias_lives_travamento_pausa_e_retorno(self):
+        ids = ["teste000001", "teste000002"]
+        lives = [{"videoId": key, "title": key, "live": True, "embeddable": True} for key in ids]
+        self.context.route("**/api/youtube-live", lambda route: route.fulfill(
+            json={"channels":[{"name": "Esporte", "lives": lives}]}))
+        self.context.route("**/api/youtube-live?ids=*", lambda route: route.fulfill(json={"videos": lives}))
+        self.context.route("https://www.youtube-nocookie.com/embed/**",
+                           lambda route: route.fulfill(content_type="text/html", body="<p>Teste</p>"))
+        self.context.add_init_script("""
+            window.aberturas = [];
+            window.YT = {PlayerState: {PLAYING:1, ENDED:0, PAUSED:2, BUFFERING:3}, Player: class {
+              constructor(frame, {events}) {
+                this.events = events; window.aberturas.push(frame.src.split('/embed/')[1].split('?')[0]);
+                window.playerTeste = this; this.tempo = 0;
+                queueMicrotask(()=>{events.onReady({target:this}); this.playVideo();});
+              }
+              getCurrentTime() {return this.tempo;}
+              playVideo() {this.events.onStateChange({target:this,data:1});}
+              pauseVideo() {this.events.onStateChange({target:this,data:2});}
+              destroy() {}
+            }};
+        """)
+        page = self.page
+        page.clock.install()
+        page.goto(self.url + "noticias.html")
+        page.locator("#brava-tv-open").click()
+        botoes = page.locator("#brava-tv [data-tv-id]")
+        expect(botoes).to_have_count(2)
+        botoes.first.click()
+        tv = page.locator("#brava-tv-flutuante")
+        expect(tv.get_by_role("button", name="Pausar TV")).to_be_enabled()
+        page.clock.fast_forward(1100)  # amostra inicial do player já pronto
+        page.evaluate("window.playerTeste.tempo=2")
+        page.clock.fast_forward(1500)
+        page.clock.fast_forward(27000)
+        expect(tv.locator("iframe")).to_have_attribute("src", re.compile(ids[1]))
+        expect(tv.get_by_role("button", name="Pausar TV")).to_be_enabled()
+        page.clock.fast_forward(1100)
+        page.evaluate("window.playerTeste.tempo=3")
+        page.clock.fast_forward(1500)
+        tv.get_by_role("button", name="Pausar TV").click()
+        page.clock.fast_forward(40000)
+        self.assertEqual(ids, page.evaluate("window.aberturas"))
+        tv.get_by_role("button", name="Fechar player").click()
+        page.locator("#brava-tv-open").click()
+        expect(botoes.first).to_have_attribute("data-tv-id", ids[1])
+        expect(botoes.first).to_contain_text("Última transmissão assistida")
+
     def test_brava_tv_on_both_radares_with_local_fallback(self):
         self.mock_tv_status()
         requested = []

@@ -45,7 +45,8 @@
 #brava-tv button { color: var(--tv-ink); background: var(--tv-chip); border: 1px solid var(--tv-line); min-height: 44px; border-radius: .55rem; cursor: pointer; }
 #brava-tv :is([data-tv-mini], [data-tv-close]) { width: 44px; flex: 0 0 44px; font-size: 1.15rem; }
  #brava-tv :is([data-tv-id], [data-tv-audio]) { padding: .3rem .55rem; text-align: left; font-size: .82rem; font-weight: 700; }
- #brava-tv :is([data-tv-id], [data-tv-audio]) small { display: block; font-weight: 500; color: var(--tv-muted); }
+ #brava-tv [data-tv-id] { display: block; overflow-wrap: anywhere; }
+ #brava-tv :is([data-tv-id], [data-tv-audio]) small { display: block; margin-top: .18rem; font-weight: 500; color: var(--tv-muted); }
  #brava-tv :is([data-tv-id], [data-tv-audio])[aria-pressed="true"] { box-shadow: inset .19rem 0 var(--tv-focus); border-color: var(--tv-focus); }
 #brava-tv-open:focus-visible, #brava-tv button:focus-visible { outline: 2px solid #d45ca5; outline-offset: 2px; }
 #brava-tv [data-tv-outlet]:empty { display: none; }
@@ -279,3 +280,10 @@ body:has(#brava-volume-panel:not([hidden])) #radio-brava { z-index: 73; }
 }
 
 .brava-tv-flutuante:not(:fullscreen) { max-height: calc(100dvh - 4.35rem); overflow-y: auto; }
+
+#brava-tv [data-last-watched] { border-inline-start: .22rem solid var(--tv-focus); }
+#brava-tv-flutuante .brava-tv-retry {
+  appearance: none; width: auto; min-height: 44px; padding: .5rem .85rem;
+  border: 1px solid #9dc9ff; border-radius: .6rem; color: #102340;
+  background: #bfdbfe; cursor: pointer; font: 650 .88rem/1.25 system-ui;
+}
