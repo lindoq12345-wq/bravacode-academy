@@ -4,6 +4,17 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UCas3I6sh_-cf6O2fI1FO9vQ",
+          "date": "2026-12-22",
+          "detail": "Flamengo × Cora São Caetano · Superliga B Feminina · 19:00 (Brasília)",
+          "id": "cbv-flamengo-cora-sao-caetano-2026-12-22",
+          "kind": "Flamengo × Cora São Caetano · Superliga B Feminina · sinal previsto às 18:45",
+          "name": "Canal Vôlei Brasil",
+          "status": "programado",
+          "type": "video",
+          "videoId": "zSkq5hKHgDI"
+        },
+        {
           "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
           "date": "2026-12-21",
           "detail": "Al Riyadh × Al Hilal · Liga Saudita · 11:45 (Brasília)",
