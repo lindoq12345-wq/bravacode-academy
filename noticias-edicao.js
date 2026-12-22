@@ -1,6 +1,61 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "radar-auto-golf-foshan-automacao-industrial-2026-12-22",
+  "title": "Radar Auto · Por dentro da fábrica chinesa do Golf: como os robôs transformaram a indústria automotiva",
+  "dek": "A unidade da FAW-Volkswagen em Foshan reúne estampagem, soldagem, pintura e montagem; a fabricante já relatava intensa automação em 2020.",
+  "summary": "Um vídeo divulgado nas redes mostra o que seria a produção do Golf na China. A Volkswagen Group China identifica a oitava geração do modelo entre os produtos de sua fábrica em Foshan, na província de Guangdong, operada pela joint venture FAW-Volkswagen. Em comunicado de 30 de novembro de 2020, o grupo informou que a planta tinha mais de 1.200 robôs no setor de soldagem e a pintura era quase totalmente automatizada. A modernização também permitia fabricar veículos convencionais da plataforma MQB e elétricos da plataforma MEB na mesma linha. Esses números são históricos: não confirmam a data, a autoria nem todas as cenas do vídeo que circula agora. No Brasil, o Golf GTI voltou oficialmente em 2026 e a Volkswagen anunciou um segundo lote em maio. A ficha brasileira indica 245 cv, câmbio automático de sete marchas e aceleração de 0 a 100 km/h em 6,1 segundos. Não há, nessas fontes, anúncio de chegada ao país de um Golf produzido na China.",
+  "importance": "A reportagem mostra como a automação, a padronização de plataformas e as linhas flexíveis podem transformar a fabricação de veículos. Para quem acompanha o Golf no Brasil, é importante separar a tecnologia industrial chinesa das versões realmente anunciadas para o nosso mercado.",
+  "category": "tech",
+  "desk": "auto",
+  "region": "mundo",
+  "country": "china",
+  "publishedAt": "2026-12-22T19:51:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Volkswagen Group China · Fábrica de Foshan (consulta em 22/12/2026)",
+      "url": "https://m.volkswagengroupchina.com.cn/en/volkswagengroupchina/plant2",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "name": "Volkswagen Group · Comunicado sobre produção em Foshan e Anting",
+      "url": "https://www.volkswagen-group.com/en/press-releases/volkswagen-group-commences-climate-friendly-meb-production-at-foshan-and-anting-plants-17115",
+      "publishedAt": "2020-11-30"
+    },
+    {
+      "name": "Volkswagen Brasil · Segundo lote do Golf GTI",
+      "url": "https://newsroom-br.itd.vw.com.br/news/2859",
+      "publishedAt": "2026-05-11"
+    },
+    {
+      "name": "Volkswagen Brasil · Ficha do Golf GTI (consulta em 22/12/2026)",
+      "url": "https://www.vw.com.br/pt/carros/golf.html",
+      "publishedAt": "2026-12-22"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Inside the Chinese Golf factory: how robots transformed automotive manufacturing",
+      "dek": "FAW-Volkswagen’s Foshan site combines stamping, welding, painting and assembly; the company reported intensive automation as early as 2020.",
+      "summary": "A social-media video purports to show Golf production in China. Volkswagen Group China lists the eighth-generation Golf among the products of the FAW-Volkswagen joint venture’s plant in Foshan, Guangdong. On November 30, 2020, the group reported more than 1,200 welding robots and an almost fully automated paint shop. The upgraded plant could build conventional MQB and electric MEB vehicles on the same line. These historical figures do not establish when the circulating video was filmed, who made it or whether every scene is authentic. In Brazil, the Golf GTI officially returned in 2026, with Volkswagen announcing a second batch in May. Its Brazilian specifications list 245 hp, a seven-speed automatic transmission and 0–100 km/h in 6.1 seconds. The cited sources do not announce a Chinese-built Golf for Brazil.",
+      "importance": "Automation, shared vehicle platforms and flexible assembly lines are changing car manufacturing. Brazilian buyers should distinguish factory technology from models actually announced for their market."
+    },
+    "zh-CN": {
+      "title": "探访中国高尔夫工厂：机器人如何改变汽车制造",
+      "dek": "一汽-大众佛山工厂涵盖冲压、焊装、涂装和总装；企业早在2020年就公布了高度自动化的数据。",
+      "summary": "社交媒体上一段视频声称展示中国高尔夫生产线。大众汽车集团（中国）的资料将第八代高尔夫列为广东佛山一汽-大众工厂的产品之一。集团2020年11月30日发布的资料显示，该工厂焊装车间拥有1200多台机器人，涂装车间几乎完全自动化。升级后的生产线可以兼容MQB燃油车型和MEB纯电动车型。这些历史数据不能证明网络视频的拍摄日期、作者或所有画面的真实性。高尔夫GTI于2026年正式重返巴西市场，大众于5月宣布第二批车型。巴西版官方参数为245马力、七速自动变速箱，百公里加速6.1秒。上述资料未宣布中国制造的高尔夫将进入巴西市场。",
+      "importance": "自动化、平台标准化和柔性生产线正在改变汽车制造。巴西消费者需要区分中国工厂的生产技术与当地正式公布的车型。"
+    },
+    "ru": {
+      "title": "На китайском заводе Golf: как роботы изменили автомобильное производство",
+      "dek": "Завод FAW-Volkswagen в Фошане объединяет штамповку, сварку, окраску и сборку; компания сообщала о высокой автоматизации ещё в 2020 году.",
+      "summary": "В соцсетях распространяется видео, предположительно снятое на производстве Golf в Китае. Volkswagen Group China относит Golf восьмого поколения к продукции завода совместного предприятия FAW-Volkswagen в Фошане, провинция Гуандун. 30 ноября 2020 года Volkswagen сообщал о более чем 1 200 сварочных роботах и почти полностью автоматизированной окраске. Модернизация позволила выпускать на одной линии традиционные автомобили MQB и электромобили MEB. Эти данные не подтверждают дату, авторство или подлинность всех кадров ролика. В 2026 году Golf GTI официально вернулся в Бразилию; в мае Volkswagen объявил вторую партию. У бразильской версии 245 л. с., семиступенчатая автоматическая коробка и разгон до 100 км/ч за 6,1 секунды. Цитируемые источники не объявляли поставки Golf китайской сборки в Бразилию.",
+      "importance": "Автоматизация, унификация платформ и гибкие линии меняют автопроизводство. Бразильским покупателям важно отличать возможности китайского завода от моделей, официально объявленных для их рынка."
+    }
+  }
+},
+{
     "id": "marco-legal-ia-adiado-fevereiro-2027-2026-12-22",
     "title": "Câmara adia marco legal da IA para fevereiro de 2027; votação fica para a próxima legislatura",
     "dek": "Líderes decidiram na segunda (21) adiar a votação do PL 2.338/2023; o relator apresenta novo parecer com uma semana de antecedência e o texto ainda volta ao Senado.",
