@@ -5,10 +5,11 @@ import {
   FilosofiaCard,
   TvChannelCard,
   TvFilters,
+  TvOnDemandCard,
   VagasCard,
   AtendeAiChat,
 } from "./components.jsx";
-import { CATEGORIES, CATEGORY_LABELS, BRAZIL_REGIONS, REGION_LABELS, TV_CHANNELS, WHATSAPP_CHANNEL, validateJobLink } from "./data.js";
+import { CATEGORIES, CATEGORY_LABELS, BRAZIL_REGIONS, REGION_LABELS, TV_CHANNELS, TV_ON_DEMAND, TV_ON_DEMAND_GROUP_LABELS, TV_ON_DEMAND_GROUP_ORDER, WHATSAPP_CHANNEL, validateJobLink } from "./data.js";
 import { RadarPage } from "./radar-page.jsx";
 import { worldCountries, worldLocation } from "../../news-geography.js";
 import { articlePath } from "../../news-links.js";
@@ -172,12 +173,27 @@ function sportsPlace(item) {
 export function TvPage() {
   const counts = { todos: TV_CHANNELS.length };
   for (const channel of TV_CHANNELS) counts[channel.category] = (counts[channel.category] ?? 0) + 1;
+  const onDemandGroups = TV_ON_DEMAND_GROUP_ORDER
+    .map((group) => [group, TV_ON_DEMAND.filter((item) => item.group === group)])
+    .filter(([, items]) => items.length > 0);
   return (
     <>
       <TvFilters counts={counts} />
       <div id="bravatv-grade" className="bravatv-grade">
         {TV_CHANNELS.map((channel) => (<TvChannelCard key={channel.id} channel={channel} />))}
       </div>
+      <section className="bravatv-filmes" aria-labelledby="bravatv-filmes-title">
+        <h2 id="bravatv-filmes-title">Maratonas e filmes completos</h2>
+        <p>Filmes, séries e maratonas para assistir quando quiser, sem sair daqui: toque em um título e ele abre na janela flutuante da TV ao vivo. Tudo gratuito e legal — canal oficial ou domínio público, sem link externo.</p>
+        {onDemandGroups.map(([group, items]) => (
+          <div key={group}>
+            <h3>{TV_ON_DEMAND_GROUP_LABELS[group]}</h3>
+            <div className="bravatv-filme-grade">
+              {items.map((item) => (<TvOnDemandCard key={item.videoId} item={item} />))}
+            </div>
+          </div>
+        ))}
+      </section>
     </>
   );
 }

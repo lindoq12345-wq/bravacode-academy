@@ -1,5 +1,5 @@
 import { channelSignals, lastSignal, prioritizeSignals, rememberSignal, watchSignal } from "./radar-midia.js";
-import { classifyLiveCheck, embedUrl, isConfirmedTvLive, isDefinitivePlayerError, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
+import { classifyLiveCheck, embedUrl, isConfirmedTvLive, isDefinitivePlayerError, isPlayableTvRequest, isTvCandidate, isValidVideoId, loadTransmissions } from "./bravatv-esportes.js?v=aovivo1";
 
 const launcher = document.querySelector("#brava-tv-open");
 const panel = document.querySelector("#brava-tv");
@@ -284,6 +284,14 @@ function setup() {
     const current = manualOrder.findIndex(item => item.videoId === lastOrder[0].videoId);
     if (current < 0) return;
     const candidates = Array.from({length:n-1}, (_, i) => manualOrder[(current + (i+1)*direction + n) % n]);
+    // Filme, série ou maratona sob demanda não passa pela verificação ao
+    // vivo: o próximo da lista é o próximo sob demanda da mesma fila.
+    if (manualOrder[current].onDemand === true) {
+      const queue = candidates.filter(item => item.onDemand === true);
+      if (queue.length) void play(queue);
+      else report("Sem outro filme ou maratona nesta lista.");
+      return;
+    }
     choosingChannel = true;
     syncTv();
     try {
@@ -343,7 +351,7 @@ function setup() {
 
   function videoSource(entry) {
     if (!isValidVideoId(entry?.videoId)) return null;
-    return { videoId: entry.videoId, name: entry.name || "Transmissão", detail: entry.title || entry.detail || "" };
+    return { videoId: entry.videoId, name: entry.name || "Transmissão", detail: entry.title || entry.detail || "", onDemand: entry?.onDemand === true };
   }
 
   async function liveStatuses(ids) {
@@ -449,6 +457,9 @@ function setup() {
   async function play(order, { switched = false, retriesLeft = RETRY_SAME_VIDEO, failure } = {}) {
     const queue = [...new Map(order.map(videoSource).filter(Boolean).map((item) => [item.videoId, item])).values()];
     lastOrder = queue;
+    // Sob demanda (filme, série ou maratona gravada): o vídeo já foi
+    // conferido como incorporável e não passa pela verificação ao vivo.
+    const wasOnDemand = order.some((item) => item?.onDemand === true);
     const keepMini = switched && flutuante.element.hasAttribute("data-mini");
     stopVideo();
     const [source, ...remaining] = queue;
@@ -460,12 +471,13 @@ function setup() {
       if (flutuanteOpen) {
         flutuante.element.hidden = false;
         flutuante.title.textContent = "TV ao vivo";
-        showFlutuanteMessage(failure || waitMessage, Boolean(failure));
+        showFlutuanteMessage(failure || (wasOnDemand ? "Fim da lista de filmes e maratonas." : waitMessage), Boolean(failure));
       }
-      report(failure ? "Você também pode ouvir rádio nesta janela." : "Sem outro sinal oficial ao vivo agora.");
+      report(failure ? "Você também pode ouvir rádio nesta janela." : wasOnDemand ? "Fim da lista de filmes e maratonas." : "Sem outro sinal oficial ao vivo agora.");
       return;
     }
     const {name, detail: kind} = source;
+    const onDemand = source.onDemand === true;
     if (floatingWindow) {
       flutuante.element.hidden = true;
       flutuanteOpen = true;
@@ -476,7 +488,7 @@ function setup() {
     const turn = generation;
     if (floating) floating.disabled = true;
     flutuante.external.disabled = true;
-    report(switched ? `Sinal anterior indisponível. Tentando ${name}…` : `Conferindo se ${name} está ao vivo…`);
+    report(switched ? `Sinal anterior indisponível. Tentando ${name}…` : onDemand ? `Carregando ${name}…` : `Conferindo se ${name} está ao vivo…`);
     const active = () => generation === turn && (panel.open || flutuanteOpen || floatingWindow);
     const playbackError = "Não foi possível reproduzir o vídeo. Confira a conexão ou escolha outro canal.";
     const advance = (reason = failure) => {
@@ -496,11 +508,14 @@ function setup() {
       return true;
     };
     let verdict;
-    try {
-      const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
-      verdict = classifyLiveCheck(info);
-    } catch {
-      verdict = "unknown";
+    if (onDemand) verdict = "live";
+    else {
+      try {
+        const info = (await liveStatuses([source.videoId])).find((item) => item.videoId === source.videoId);
+        verdict = classifyLiveCheck(info);
+      } catch {
+        verdict = "unknown";
+      }
     }
     if (!active()) return;
     if (verdict === "unknown") {
@@ -553,7 +568,7 @@ function setup() {
           if (!active()) return;
           failure = undefined;
           rememberSignal("tv", source.videoId);
-          if ((popout?.status || flutuante.statusLine).textContent.startsWith(waiting)) report(name + " · Ao vivo");
+          if ((popout?.status || flutuante.statusLine).textContent.startsWith(waiting)) report(name + (onDemand ? " · Assistindo" : " · Ao vivo"));
         },
         onTimeout: () => {
           if (!active() || pausedByControl) return;
@@ -563,7 +578,8 @@ function setup() {
     }
     monitor();
     let checking = false;
-    activeCheck = setInterval(async () => {
+    // Sob demanda não revalida ao vivo: o vídeo gravado não "cai do ar".
+    if (!onDemand) activeCheck = setInterval(async () => {
       if (!active() || checking || pausedByControl) return;
       checking = true;
       try {
@@ -667,7 +683,7 @@ function setup() {
               if (typeof readyPlayer?.getCurrentTime === "function") monitor();
               else cancelWatch();
               dock?.dispatchEvent(new Event("brava-radio:pause"));
-              const prefix = popout ? `${name} · Ao vivo` : `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
+              const prefix = popout ? `${name} · ${onDemand ? "Assistindo" : "Ao vivo"}` : `${switched ? "Sinal alternativo: " : ""}${name} · ${kind}.`;
               if (popout && retriedMuted && event.target?.isMuted?.()) {
                 popout.sound.hidden = false;
                 popout.sound.onclick = () => {
@@ -773,8 +789,16 @@ function setup() {
   // O listener fica disponível antes de qualquer consulta de catálogo.
   window.addEventListener("brava-tv:play", (event) => {
     const detail = event?.detail || {};
-    if (detail.liveOnly !== true || !isValidVideoId(detail.videoId)) return;
-    const alternatives = Array.isArray(detail.fallbacks) ? detail.fallbacks.filter((item) => item.liveOnly === true) : [];
+    if (!isPlayableTvRequest(detail)) return;
+    // Filme, série ou maratona: a ordem vem no pedido (o filme tocado e
+    // os demais da seção), para o botão de próximo trocar de filme sem
+    // passar pela verificação ao vivo.
+    if (detail.onDemand === true && Array.isArray(detail.order) && detail.order.length > 0) {
+      chooseTv(detail.order);
+      return;
+    }
+    const alternatives = detail.liveOnly === true && Array.isArray(detail.fallbacks)
+      ? detail.fallbacks.filter((item) => item.liveOnly === true) : [];
     chooseTv([detail, ...alternatives, ...sources]);
   });
 
