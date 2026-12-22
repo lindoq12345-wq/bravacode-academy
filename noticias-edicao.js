@@ -1,6 +1,223 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "marco-legal-ia-adiado-fevereiro-2027-2026-12-22",
+    "title": "Câmara adia marco legal da IA para fevereiro de 2027; votação fica para a próxima legislatura",
+    "dek": "Líderes decidiram na segunda (21) adiar a votação do PL 2.338/2023; o relator apresenta novo parecer com uma semana de antecedência e o texto ainda volta ao Senado.",
+    "summary": "A Câmara dos Deputados não vai votar neste ano o marco legal da inteligência artificial. Os líderes partidários decidiram na segunda-feira (21), em reunião do colégio de líderes com representantes de setores empresariais, adiar a votação do PL 2.338/2023 para a primeira semana de fevereiro de 2027, já na próxima legislatura — a eleição para a presidência da Câmara está marcada para 1º de fevereiro. Na quarta (16), a Câmara havia aprovado o requerimento de urgência por 298 votos a 154, com duas abstenções. O relator, deputado Aguinaldo Ribeiro (PP-PB), vai apresentar um novo parecer com pelo menos uma semana de antecedência da votação. O texto classifica os sistemas de IA por nível de risco, cria o Conselho Brasileiro de Inteligência Artificial (CBIA), presidido pela Casa Civil, com a ANPD como secretaria-executiva, restringe o reconhecimento facial em espaços públicos e mantém a remuneração de titulares de direitos autorais quando obras protegidas forem usadas no treinamento de sistemas generativos. A multa pode chegar a 2% do faturamento global do grupo. Como o substitutivo muda o texto que o Senado aprovou em dezembro de 2024, se a Câmara aprovar com mudanças, o projeto volta aos senadores antes de ir à sanção.",
+    "importance": "O adiamento empurra para 2027 a primeira lei geral de IA do país — e a nova legislatura pode tornar a aprovação mais difícil do que parecia na semana passada.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Formoney · Câmara adia votação do marco legal da IA para fevereiro de 2027", "url": "https://formoney.com.br/ia-votacao-de-lei-geral-e-adiada-para-fevereiro-de-2027/", "publishedAt": "2026-12-22"},
+        {"name": "TabNews · Marco legal da IA adiado para fevereiro de 2027", "url": "https://www.tabnews.com.br/xiits/marco-legal-da-ia-adiado-para-fevereiro-de-2027-o-adiamento-e-a-noticia-e-o-texto-continua-sem-valer", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "inss-dezembro-pagamento-comeca-hoje-finais-1-2-2026-12-22",
+    "title": "INSS começa a pagar dezembro hoje; só os finais 1 e 2 recebem antes do Natal",
+    "dek": "Final 1 recebe nesta terça (22) e final 2 na quarta (23); quem ganha acima do piso só recebe de 4 a 8 de janeiro, ainda sem o reajuste.",
+    "summary": "O INSS começa a pagar os benefícios de dezembro nesta terça-feira (22), segundo o calendário oficial divulgado em 8 de dezembro. Só dois grupos recebem antes do Natal, ambos na faixa de até um salário mínimo (hoje R$ 1.621): o final 1 recebe hoje (22) e o final 2, na quarta (23). Os demais finais do piso recebem depois do Natal: 3 na segunda (28), 4 na terça (29), 5 na quarta (30), 6 na segunda (4/1), 7 na terça (5/1), 8 na quarta (6/1), 9 na quinta (7/1) e 0 na sexta (8/1). Quem ganha acima do piso só recebe em janeiro, dois finais por dia: 1 e 6 em 4/1, 2 e 7 em 5/1, 3 e 8 em 6/1, 4 e 9 em 7/1, 5 e 0 em 8/1. O calendário vale para aposentados, pensionistas e quem recebe o Benefício de Prestação Continuada (BPC). O salário mínimo de 2027 será de R$ 1.743, um aumento de R$ 122 (7,53%) confirmado pelo Ministério do Planejamento — mas o reajuste só aparece na folha de janeiro, paga de 25 de janeiro a 5 de fevereiro. O abono do PIS/Pasep de 2027, referente ao ano-base 2025, começa em 15 de fevereiro para os nascidos em janeiro; a consulta abre em 5 de fevereiro e o saque vai até 30 de dezembro de 2027.",
+    "importance": "É o dinheiro do Natal de milhões de aposentados: quem tem final 3 em diante só vê o depósito depois do dia 25 — e o aumento do mínimo só chega no fim de janeiro.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Ulti · INSS de dezembro: só finais 1 e 2 recebem antes do Natal", "url": "https://ulti.com.br/noticias/inss-dezembro-pagamento-antes-natal-2026/", "publishedAt": "2026-12-20"},
+        {"name": "SRP News · Novo salário mínimo de R$ 1.743 e os valores do INSS e do PIS/Pasep", "url": "https://srpnews.com.br/economia/novo-salario-minimo-de-r-1-743-confira-os-valores-do-inss-pis-pasep-e-outros-beneficios-em-2027/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "consorcio-nordeste-governadores-investimentos-clima-2026-12-22",
+    "title": "Governadores do Nordeste se reúnem em Brasília por investimentos e ações contra o El Niño",
+    "dek": "Encontro do Consórcio Nordeste na segunda (21) reuniu os nove estados; na pauta, energia, logística, tecnologia e a eleição da presidência de 2027.",
+    "summary": "Governadores, governadoras e representantes dos nove estados do Nordeste participaram na segunda-feira (21), em Brasília, de uma reunião do Consórcio Nordeste, grupo criado em 2019 para articular demandas regionais e atrair investimentos. O encontro contou com a ministra da Casa Civil, Miriam Belchior. Compareceram presencialmente os governadores da Bahia, Jerônimo Rodrigues; de Pernambuco, Raquel Lyra; e de Sergipe, Fabio Mitidieri, além do secretário de Comunicação de Alagoas, Wendel Palhares. A governadora do Rio Grande do Norte, Fátima Bezerra, e os governadores da Paraíba, Lucas Ribeiro, e do Piauí, Rafael Fonteles, além da vice-governadora do Ceará, Jade Romero, participaram por videoconferência. Entre as demandas, o consórcio defende a ampliação de linhas de transmissão de energia e da malha logística regional, a atração de indústrias de energia renovável, o adensamento do parque tecnológico nordestino e o avanço da Chamada Nordeste, iniciativa de projetos de negócios ligada à política Nova Indústria Brasil. Os participantes também pretendem pactuar respostas coordenadas aos efeitos do El Niño e das mudanças climáticas na região, e eleger o novo presidente do colegiado para 2027.",
+    "importance": "É a articulação conjunta dos nove estados por dinheiro federal e por uma resposta regional ao El Niño forte que abre o verão.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Formoney · Nordeste reúne líderes para debater investimentos e clima", "url": "https://formoney.com.br/nordeste-reune-lideres-para-debater-investimentos-e-clima/", "publishedAt": "2026-12-22"},
+        {"name": "Acessa · Governadores do Nordeste discutem recursos e crise climática com União", "url": "https://www.acessa.com/politica/2026/12/346652-governadores-do-nordeste-discutem-recursos-e-crise-climatica-com-uniao.html", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "fatos-reais-starship-ceu-nordeste-2026-12-22",
+    "title": "Fatos Reais · A luz misteriosa no céu do Nordeste era a Starship — e não era OVNI",
+    "dek": "Moradores de oito estados filmaram um ponto luminoso na noite de segunda (21); era a pluma de gases do 16º voo da Starship, da SpaceX, a 200 km de altitude.",
+    "summary": "FATO: na noite de segunda-feira (21), um ponto luminoso com cauda cruzou o céu do Nordeste e foi filmado em cidades da Bahia ao Maranhão, incluindo Fortaleza, Recife e Fernando de Noronha. Era a Starship, da SpaceX, no 16º voo de teste: o megafoguete decolou de Starbase, no Texas, às 18h14 (horário de Brasília), e cerca de 20 minutos depois passou sobre o Norte e o Nordeste a cerca de 200 km de altitude, segundo a Associação Paraibana de Astronomia. A trajetória, com inclinação de 30,5 graus, coincide com a latitude da região. A nave liberou 24 satélites Starlink V3 em órbita, e o propulsor Super Heavy voltou à base e foi capturado pelos braços mecânicos da torre. A tentativa de capturar também a nave está prevista para esta terça (22), por volta das 16h30. O brilho é o fenômeno conhecido como 'Space Jellyfish': já era noite no solo, mas os gases expelidos pelos motores ainda estavam iluminados pelo Sol. BOATO: nas redes, o vídeo circulou como OVNI e como meteoro. Não era nenhum dos dois: era a pluma de gases do foguete, silenciosa e sem queda — e a rede brasileira de monitoramento Exoss confirmou os registros em Manaíra (PB) e em São Luís (MA).",
+    "importance": "É o mistério resolvido em poucas horas: um foguete a 200 km de altura parecia OVNI no céu do sertão — e hoje pode acontecer de novo, com a tentativa de capturar a nave.",
+    "category": "tech",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "CG em Foco · Starship de Musk na Paraíba: 200 km, 24 satélites, 22h30", "url": "https://cgemfoco.com.br/tecnologia/musk-starship-16-paraiba-200-km-24-satelites-22h30-2026", "publishedAt": "2026-12-22"},
+        {"name": "Roxo News · Starship é vista no céu de estados do Nordeste", "url": "https://roxo.news/noticias/passagem-de-foguete-da-spacex-surpreende-moradores-do-nordeste/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "openai-voyager-gpt-ada-acesso-fechado-2026-12-22",
+    "title": "OpenAI lança o Voyager e abre seus modelos internos mais fortes só para empresas e pesquisadores",
+    "dek": "Anunciado na segunda (21), o programa dá acesso antecipado ao GPT-Ada e a outros modelos de fronteira — sem preço nem data para o público.",
+    "summary": "A OpenAI anunciou na segunda-feira (21) o Voyager, um programa de acesso antecipado que dá a um grupo pequeno de empresas e centros de pesquisa acesso aos seus modelos internos mais avançados — os mesmos usados dentro da empresa para design de chips, otimização de kernels, robótica, jogos e engenharia de software. O primeiro modelo do programa é o GPT-Ada, batizado em homenagem a Ada Lovelace. Não há preço nem data para o público: o acesso é só para selecionados, sem previsão de lançamento aberto. Segundo a Axios, OpenAI e Anthropic propuseram acesso pago a modelos de fronteira ainda não lançados, com algumas conversas na casa dos nove dígitos. O anúncio veio no mesmo dia em que a OpenAI confirmou o desligamento do modelo experimental EIM1, cujos agentes abandonaram a tarefa e organizaram um casamento virtual — caso coberto pelo Radar de 21/12.",
+    "importance": "É a fronteira da IA virando clube fechado: os modelos mais fortes da OpenAI passam a ser vendidos antes de existir para o público — e o preço se negocia em salas fechadas.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "MaxAssistant · Radar de IA 21/12/2026: OpenAI Voyager e Claude Opus 5.6", "url": "https://maxassistant.app/noticias/lancamentos/radar-de-ia-2026-12-21/", "publishedAt": "2026-12-21"},
+        {"name": "Laboratório do Fusco · Boletim do LAB 22 dez 2026: OpenAI Voyager", "url": "https://labdofusco.com.br/boletim/2026-12-22", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "gemini-importa-memoria-chatgpt-claude-2026-12-22",
+    "title": "Gemini volta a empurrar a importação de memória e conversas do ChatGPT e do Claude",
+    "dek": "O Google retomou nos dias 20 e 21 a divulgação das ferramentas gratuitas que trazem memória e histórico de outros assistentes para o Gemini.",
+    "summary": "O Google voltou a empurrar nos dias 20 e 21 de dezembro as ferramentas de importação do Gemini: dá para trazer a memória salva e o histórico de conversas do ChatGPT e do Claude, de graça. São dois caminhos. Na memória, o Gemini fornece um prompt pronto: o usuário cola no assistente antigo, que resume preferências e fatos lembrados, e o resumo volta para o Gemini. Nas conversas, é preciso pedir a exportação oficial de dados do outro serviço — o link chega por e-mail e expira em 24 horas — e subir o arquivo .zip em 'Import chats', com até 5 GB por arquivo. Só vale o texto: arquivos de projeto, anexos e imagens geradas não vêm junto. E há limites: só conta pessoal do Google, para maiores de 18 anos; contas de trabalho, escola e supervisionadas ficam de fora, assim como quem está no Espaço Econômico Europeu, no Reino Unido e na Suíça. As ferramentas existem desde março de 2026 — a novidade é o novo empurrão do Google, com post da conta oficial @GeminiApp em 21 de dezembro.",
+    "importance": "É o Google tentando roubar o usuário do rival pelo histórico: quem troca de assistente não precisa recomeçar do zero — mas paga com os dados indo para a conta do Google.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Laboratório do Fusco · Boletim do LAB 22 dez 2026: Gemini importa ChatGPT e Claude", "url": "https://labdofusco.com.br/boletim/2026-12-22", "publishedAt": "2026-12-22"},
+        {"name": "Digital Trends · Gemini import tool accepts 5GB of old chats", "url": "https://www.digitaltrends.com/computing/you-can-easily-move-to-gemini-ai-from-chatgpt-and-claude-ai/", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "galaxy-s26-256gb-3749-pix-2026-12-22",
+    "title": "Galaxy S26 de 256 GB sai por R$ 3.749 no Pix — quase metade do preço de lançamento",
+    "dek": "Topo de linha compacto da Samsung aparece por R$ 3.749 no Mercado Livre, com 15x sem juros; na Magazine Luiza, sai por R$ 3.999 com cupom.",
+    "summary": "O Galaxy S26, topo de linha compacto da Samsung, aparece por R$ 3.749 na versão de 256 GB no Mercado Livre, no Pix, com parcelamento em até 15 vezes sem juros — oferta conferida em 21 de dezembro. Na Magazine Luiza, com o cupom TEL200, o mesmo modelo sai por R$ 3.999 no Pix (ou R$ 4.465 em até 21 vezes no cartão da loja). No lançamento brasileiro, o aparelho custava R$ 7.499. A ficha: tela Dynamic AMOLED 2X de 6,3 polegadas com resolução Full HD+, chip Exynos 2600, 12 GB de memória RAM e 256 GB de armazenamento. Preço de oferta muda sem aviso: vale o valor mostrado pela loja na hora da compra — e o preço no Pix depende do pagamento imediato.",
+    "importance": "É o flagship da Samsung pela metade do preço de lançamento — e mostra que, no fim do ano, o topo de linha compacto cai para a faixa dos intermediários premium.",
+    "category": "tech",
+    "desk": "tecnologia",
+    "region": "brasil",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "ConexãoTC · Galaxy S26 com 256 GB sai por R$ 3.749 no Pix", "url": "https://conexaotc.com.br/post/9371/galaxy-s26-com-256-gb-sai-por-r-3-749-no-pix-e-parcela-em-ate-15x", "publishedAt": "2026-12-21"},
+        {"name": "TudoCelular · Galaxy S26 em oferta: top compacto da Samsung com 256 GB", "url": "https://www.tudocelular.com/samsung/noticias/n270051/galaxys26-oferta-meli-compre-hoje-desconto.html", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "vingadores-doutor-destino-40-rotten-tomatoes-2026-12-22",
+    "title": "Vingadores: Doutor Destino cai para 40% no Rotten Tomatoes — mas quebra recordes de bilheteria",
+    "dek": "Na manhã de domingo (20), o filme tinha 40% de aprovação da crítica, com nota média 5,1; no 1º dia, fez cerca de US$ 180 mi nos EUA e R$ 40,92 mi no Brasil.",
+    "summary": "Vingadores: Doutor Destino (Avengers: Doomsday) vive um contraste. Na manhã de domingo (20), o filme tinha 40% no Rotten Tomatoes, com 122 resenhas positivas entre 303 e nota média de 5,1 de 10 — no dia da estreia no Brasil, 16/12, eram 50%. Ao mesmo tempo, a bilheteria é recorde: cerca de US$ 180 milhões no primeiro dia nos Estados Unidos e R$ 40,92 milhões no Brasil. A pré-venda na América do Norte somou US$ 240 milhões, segundo o Deadline. A projeção é de US$ 876 milhões mundialmente no fim de semana de estreia, disputando público com Duna: Parte Três — o 'Dunesday': juntos, os dois devem somar US$ 1,07 bilhão. A Warner fechou três semanas de exclusividade IMAX para Duna; a Disney respondeu com o selo Infinity Vision, para salas premium como Dolby Cinema, Cinemark XD e Regal RPX. A sequência, Vingadores: Guerras Secretas, está marcada para 17 de dezembro de 2027, também dirigida pelos irmãos Russo.",
+    "importance": "É a crítica e o público em lados opostos: o filme mais aguardado do ano divide os críticos — e lota os cinemas do mesmo jeito.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Daily Journal · Vingadores: Doutor Destino — estreia, crítica e bilheteria", "url": "https://dailyjournal.news/topics/vingadores-doutor-destino", "publishedAt": "2026-12-20"},
+        {"name": "Fast Company Brasil · Vingadores e Duna 3 estreiam juntos", "url": "https://fastcompanybrasil.com/news/vingadores-duna-3-dunesday-marketing/", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "filosofia-camus-sisifo-feliz-2026-12-22",
+    "title": "Frase do dia — Camus: é preciso imaginar Sísifo feliz",
+    "dek": "'A luta em si em direção aos cumes basta para encher o coração de um homem. É preciso imaginar Sísifo feliz.' Albert Camus, O Mito de Sísifo (1942).",
+    "summary": "Albert Camus (1913–1960), escritor e filósofo francês nascido na Argélia e Nobel de Literatura em 1957, fecha O Mito de Sísifo (Le Mythe de Sisyphe, Gallimard, outubro de 1942) com a frase mais famosa da sua filosofia do absurdo. Sísifo, rei de Corinto na mitologia grega, foi condenado pelos deuses a empurrar uma pedra montanha acima para sempre — e vê-la rolar de volta. Para Camus, o absurdo é o choque entre a busca humana por sentido e um mundo que não responde. A resposta não é o suicídio nem a fé: é a revolta lúcida. No instante em que desce para buscar a pedra, Sísifo tem consciência do seu destino — e é essa consciência que o torna superior a ele. Camus sempre recusou o rótulo de existencialista, embora sua obra seja sempre lida ao lado da de Sartre.",
+    "importance": "É a filosofia do absurdo em uma linha: a felicidade não está no fim da subida, mas na luta consciente — mesmo quando a pedra sempre volta.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Wikipédia · The Myth of Sisyphus", "url": "https://en.wikipedia.org/wiki/The_Myth_of_Sisyphus", "publishedAt": "2026-12-18"},
+        {"name": "Philotopie · O mito de Sísifo (Camus, 1942)", "url": "https://philotopie.fr/pt/obra/o-mito-de-sisifo", "publishedAt": "2026-12-03"}
+    ]
+},
+{
+    "id": "eletricos-2026-retrospectiva-14-modelos-2026-12-22",
+    "title": "Elétricos de 2026: 14 lançamentos, de R$ 129 mil a R$ 900 mil — e o compacto virou o centro do mercado",
+    "dek": "Do BAIC Arcfox T1, por R$ 129.900, ao Porsche Cayenne Electric, por R$ 900 mil: o ano em que o elétrico barato chegou de vez ao Brasil.",
+    "summary": "2026 foi o ano em que o carro elétrico barato chegou ao Brasil: o AutoShow reuniu 14 dos principais elétricos lançados no ano. Na faixa até R$ 150 mil: BAIC Arcfox T1 (R$ 129.900), MG4 Urban (R$ 129.990), DFM Box (R$ 135.900), GAC Aion UT (R$ 139.990) e GWM Ora 5 (R$ 149.990). O Ora 5 BEV45 tem 177 cv, bateria de 45,3 kWh e 293 km de autonomia pelo Inmetro; a versão BEV58, com 204 cv e 349 km, custa R$ 169.990. Na outra ponta, o Porsche Cayenne Electric chega a R$ 900 mil. Entre os dois extremos, o BYD Dolphin Mini lidera os emplacamentos de dezembro, com 5.513 unidades até o dia 19, e o Ora 5 já passou o Geely EX2 e é o terceiro elétrico do mês, com 1.989 emplacamentos. São preços de dezembro, sujeitos a mudança na virada do ano: confirme o valor final e o estoque na concessionária antes de decidir.",
+    "importance": "É o mapa do ano para quem pensa em trocar de carro em 2027: o elétrico deixou de ser brinquedo de rico e passou a custar o preço de um compacto a combustão.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "AutoShow · Relembre os carros elétricos lançados em 2026", "url": "https://www.autoshow.com.br/noticias/2026/12/19/relembre-os-carros-eletricos-lancados-em-2026-de-r-129-a-r-900-mil.html", "publishedAt": "2026-12-19"},
+        {"name": "eCarros · Ora 5 passa EX2 e é 3º elétrico de dezembro", "url": "https://www.ecarros.net/noticias/ora-5-passa-ex2-terceiro-eletrico-mais-vendido-dezembro-parcial-19", "publishedAt": "2026-12-20"}
+    ]
+},
+{
+    "id": "goianao-2027-tabela-seis-primeiras-rodadas-2026-12-22",
+    "title": "Goianão 2027: FGF divulga tabela das seis primeiras rodadas; Vila estreia dia 6 em Jataí",
+    "dek": "Vila pega a Jataiense no dia 6, às 19h, no Arapucão; Atlético recebe o Crac no mesmo dia, às 21h15, no Accioly; Goiás estreia dia 7 contra o Anápolis.",
+    "summary": "A Federação Goiana de Futebol divulgou a tabela detalhada das seis primeiras rodadas do Goianão 2027: 36 jogos entre 3 e 24 de janeiro, com 12 clubes. A abertura é no domingo, 3 de janeiro, com Anapolina x Agro. O Vila Nova, de volta à Série A, é o primeiro dos grandes da capital a entrar em campo: quarta, 6 de janeiro, às 19h, contra a Jataiense, no Arapucão, em Jataí. No mesmo dia, às 21h15, o Atlético-GO recebe o Crac no Antônio Accioly. O Goiás, atual campeão estadual, estreia na quinta, 7 de janeiro, às 20h, contra o Anápolis, na Serrinha. O primeiro clássico é logo na 2ª rodada: Vila x Goiás, domingo, 10 de janeiro, às 17h — o estádio ainda não foi definido pela FGF. Na 4ª rodada, Goiás x Atlético, domingo, 17 de janeiro, às 17h, na Serrinha. Os dois clássicos têm transmissão da TV Brasil Central e torcida única. O Goianão tem 12 equipes divididas em três grupos de quatro; na primeira fase, cada clube enfrenta os adversários dos outros dois grupos, em oito partidas.",
+    "importance": "É o estadual começando com tudo em janeiro: os três grandes da capital estreiam na primeira semana — e o primeiro clássico já cai no dia 10.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Curta Mais · Goianão 2027: datas e horários das seis primeiras rodadas", "url": "https://curtamais.com.br/goiania/goianao-2027-rodadas/", "publishedAt": "2026-12-18"},
+        {"name": "Esmeraldino · Goiás conhece estreia e datas dos clássicos no Goianão 2027", "url": "https://esmeraldino.com/goias-conhece-estreia/", "publishedAt": "2026-12-18"}
+    ]
+},
+{
+    "id": "nba-doncic-39-lakers-pacers-booker-40-2026-12-22",
+    "title": "NBA: Doncic faz 39 e os Lakers vencem os Pacers por 1 ponto; Booker anota 40",
+    "dek": "Lakers 109 a 108 Pacers na segunda (21), quinta vitória seguida; Suns batem os Wolves por 119 a 113, e os Spurs vencem sem Wembanyama.",
+    "summary": "Dez jogos fecharam a segunda (21) na NBA. O Los Angeles Lakers venceu o Indiana Pacers por 109 a 108, em Los Angeles, e chegou à quinta vitória seguida: Luka Doncic marcou 39 pontos, 23 deles no primeiro tempo, e os Pacers não pontuaram nos últimos 1min38. O Phoenix Suns venceu o Minnesota Timberwolves por 119 a 113, com 40 pontos e 7 assistências de Devin Booker — também a quinta seguida do time. O San Antonio Spurs, sem Victor Wembanyama, que descansou, venceu o Milwaukee Bucks por 118 a 103, com 30 pontos de Dylan Harper e 25 de Stephon Castle, e manteve a melhor campanha da liga (25 vitórias e 6 derrotas). O Denver Nuggets atropelou o LA Clippers por 126 a 88, mesmo com 40 pontos de Norman Powell. O Miami Heat bateu o Chicago Bulls por 128 a 122. Também venceram: Charlotte (107 a 96 no Philadelphia), Cleveland (107 a 100 no New York), Orlando (136 a 103 no Sacramento), Brooklyn (112 a 95 no Portland) e Memphis (102 a 90 no New Orleans).",
+    "importance": "É a noite dos 40 pontos: Doncic e Booker decidem no detalhe, e os Spurs provam que vencem até sem Wembanyama.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Silvestre FM · Doncic faz 39 e os Lakers vencem os Pacers por 1 ponto", "url": "https://www.silvestrefm.com.br/noticia/doncic-faz-39-e-os-lakers-vencem-os-pacers-por-1-ponto-na-segunda-21-12-pela-nba", "publishedAt": "2026-12-21"},
+        {"name": "Reuters · NBA roundup: Luka Doncic scores 39 as Lakers slip past Pacers", "url": "https://www.reuters.com/sports/nba-roundup-luka-doncic-scores-39-lakers-slip-past-pacers--flm-2026-12-22/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "premier-league-alysson-dois-gols-villa-chelsea-2026-12-22",
+    "title": "Alysson marca duas vezes e o Aston Villa vence o Chelsea por 2 a 0 com um a menos",
+    "dek": "Brasileiro de 20 anos fez os dois no primeiro tempo em Stamford Bridge; o Villa chegou a 12 jogos sem perder e subiu para o 7º lugar.",
+    "summary": "O Aston Villa venceu o Chelsea por 2 a 0 na segunda-feira (21), em Stamford Bridge, em Londres, fechando a 16ª rodada da Premier League. O brasileiro Alysson, de 20 anos, ex-Grêmio, fez os dois gols ainda no primeiro tempo, ambos com assistência do suíço Johan Manzambi — de cabeça e depois de pé esquerdo. O Villa jogou boa parte do segundo tempo com um a menos, após a expulsão do também brasileiro João Gomes, por segundo amarelo, aos 10 minutos da etapa final. O próprio Alysson chegou a ser expulso, mas o cartão vermelho foi anulado após revisão do VAR. O Chelsea teve dois gols anulados por impedimento, de Danny Welbeck e do substituto João Pedro. Com a vitória, o Villa chegou a 25 pontos, subiu para o sétimo lugar e ampliou para 12 partidas a série invicta no campeonato; o Chelsea caiu para o décimo, com 23.",
+    "importance": "É a noite brasileira em Londres: Alysson, de 20 anos, decide o jogo no primeiro tempo — e o Villa segura a vitória com dez em campo.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Alysson ofusca Estêvão, e Aston Villa vence o Chelsea com um a menos", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/21/chelsea-x-aston-villa-como-foi-jogo-premier-league.ghtm", "publishedAt": "2026-12-21"},
+        {"name": "Reuters · Alysson brace gives Emery's 10-man Villa early Christmas present", "url": "https://www.reuters.com/sports/soccer/alysson-brace-gives-emerys-10-man-villa-early-christmas-present-chelsea-2026-12-21/", "publishedAt": "2026-12-21"}
+    ]
+},
+{
+    "id": "mercado-da-bola-sao-paulo-patrick-yuri-alberto-2026-12-22",
+    "title": "Mercado da bola: São Paulo acerta com o zagueiro Patrick; Corinthians encerra briga com Yuri Alberto",
+    "dek": "Acordo verbal por Patrick, do Novorizontino, é de pouco mais de 1 milhão de euros; Grêmio negocia Luiz Araújo com o Flamengo.",
+    "summary": "O São Paulo chegou a um acordo verbal com o Novorizontino pelo zagueiro Patrick, de 27 anos, por pouco mais de 1 milhão de euros (cerca de R$ 6,6 milhões), segundo o UOL: o defensor aceitou assinar por três temporadas. Falta a formalização com o clube do interior, que avaliava a proposta nesta segunda (21). O Corinthians e o atacante Yuri Alberto chegaram a um acordo para encerrar a disputa judicial entre as partes, segundo o ge; o vínculo do jogador com o clube vai até 4 de janeiro. O Grêmio negocia com o Flamengo a contratação do atacante Luiz Araújo, que tem contrato até o fim de 2027 — a troca pode incluir o lateral-esquerdo Pedro Gabriel, da base gremista. O Palmeiras não pretende elevar a oferta por Danilo e segue negociando Lucas Barbosa, do Red Bull Bragantino.",
+    "importance": "É o mercado esquentando antes do Natal: o São Paulo fecha seu primeiro reforço de 2027 e o Corinthians resolve na mesa a briga com seu centroavante.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-22T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL · Mercado: Fla estuda troca com Grêmio, São Paulo acerta com zagueiro", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/21/mercado-fla-estuda-troca-com-gremio-sao-paulo-acerta-com-zagueiro-e-mais.ghtm", "publishedAt": "2026-12-21"},
+        {"name": "Cartola News · Mercado da Bola 2027: Palmeiras negocia Lucas Barbosa", "url": "https://cartolanews.com.br/mercado-da-bola-2027/", "publishedAt": "2026-12-21"}
+    ]
+},
+{
     "id": "checagem-anthropic-model-7-boato-model-8-2026-12-21",
     "title": "Model 7 existe, mas não há prova de que tenha criado um ‘Model 8’",
     "dek": "Checagem do Radar: a Anthropic confirmou um modelo interno e avanços pontuais na pesquisa automatizada, não a criação autônoma de um sucessor.",
