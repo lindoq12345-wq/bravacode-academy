@@ -1,6 +1,213 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "natal-goiania-o-que-abre-e-fecha-24-25-dezembro-2026-12-23",
+    "title": "Natal em Goiânia: urgência e vacinação funcionam no feriado; Atende Fácil e zoológico fecham",
+    "dek": "Rede de urgência e emergência opera 24 horas nos dias 24 e 25; oito centros de vacinação abrem das 8h às 18h. Coleta de lixo segue normal e Ecopontos passam a operar 24 horas.",
+    "summary": "A Prefeitura de Goiânia mantém os serviços essenciais em plantão no feriado prolongado de Natal. A rede de urgência e emergência funciona 24 horas: Cais de Campinas, Vila Nova, Finsocial, Bairro Goiá, Cândida de Morais e Novo Mundo, além das UPAs Noroeste, Itaipu, Jardim América e Chácara do Governador. Os oito Centros Municipais de Vacinação abrem das 8h às 18h. O Atende Fácil e o Zoológico fecham nos dias 24 e 25, com retomada no sábado (26) e expediente normal na segunda-feira (28). A coleta de lixo funciona normalmente, os Ecopontos passam a operar 24 horas e o Parque Mutirama abre no dia 24, das 17h às 20h.",
+    "importance": "É o guia prático de fim de ano para quem mora em Goiânia: saúde, vacinação e serviços de plantão em um só lugar, sem precisar sair de casa para descobrir o que está aberto.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "ANP · Natal em Goiânia: serviços essenciais funcionam no feriado", "url": "https://anp.com.br/natal-em-goiania-servicos-essenciais-funcionam-mas-atende-facil-e-zoologico-fecham-nos-dias-24-e-25-de-dezembro/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "ipva-2027-goias-consulta-valores-venais-2026-12-23",
+    "title": "IPVA 2027: Goiás libera consulta aos valores venais dos veículos",
+    "dek": "Tabela usa levantamento da Fipe, com variação média de 1,43% nos preços. Parcela única até 15 de janeiro de 2027 tem desconto de 8%.",
+    "summary": "Os proprietários de veículos registrados em Goiás já podem consultar os valores venais que servirão de base para o cálculo do IPVA 2027, no site da Secretaria da Economia. A tabela usa levantamento da Fipe, que identificou variação média de 1,43% nos preços dos veículos. Os valores foram fixados pela Instrução Normativa nº 231/SRE, publicada no Diário Oficial em 15 de dezembro de 2026. O pagamento em parcela única até 15 de janeiro de 2027 tem desconto de 8%, e os vencimentos seguem no dia 15 de cada mês.",
+    "importance": "Quem tem carro em Goiás já pode saber quanto vai pagar de IPVA no ano que vem — e garantir o desconto da parcela única em janeiro.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Expresso 360 · IPVA 2027: Goiás libera consulta aos valores venais", "url": "https://expresso360.com.br/ipva-2027-goias-libera-consulta-aos-valores-venais-dos-veiculos/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "casas-custo-zero-iaciara-49-familias-2026-12-23",
+    "title": "49 famílias ganham casa própria a custo zero em Iaciara, no Nordeste goiano",
+    "dek": "Entrega do programa Pra Ter Onde Morar foi feita na terça (22), com investimento estadual de R$ 8,3 milhões. Hoje (23), outras 36 casas são entregues em Catalão.",
+    "summary": "O governador Daniel Vilela entregou na terça-feira (22) as chaves de 49 casas a custo zero em Iaciara, no Nordeste goiano, pelo programa Pra Ter Onde Morar – Casas a Custo Zero, com investimento estadual de R$ 8,3 milhões. As moradias são doadas às famílias, sem cobrança de parcelas, e a seleção incluiu inscrição, sorteio e análise de documentos, com renda familiar de até um salário mínimo e meio e vínculo de pelo menos cinco anos com o município. Hoje (23), às 9h, o governador entrega outras 36 casas do programa em Catalão. Segundo o governo, o programa já beneficiou mais de 8 mil famílias em Goiás.",
+    "importance": "É moradia gratuita para famílias em vulnerabilidade social — e o programa segue avançando pelo interior goiano, com nova entrega marcada para hoje.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Blog Antônio Carlos · Vilela entrega 49 casas a custo zero em Iaciara", "url": "https://blogantoniocarlos.com.br/governador-daniel-vilela-entrega-49-casas-a-custo-zero-em-iaciara-go/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "brb-reestruturacao-projeto-votacao-camara-df-2026-12-23",
+    "title": "Projeto para executar a reestruturação do BRB vai à votação hoje na Câmara do DF",
+    "dek": "Texto enviado em regime de urgência executa acordo homologado pelo STF em 18/12 e cria empresa pública para quitar obrigações do banco, com fundo de reserva.",
+    "summary": "A governadora do Distrito Federal, Celina Leão, enviou à Câmara Legislativa do DF, em regime de urgência, o projeto de lei que executa o acordo firmado entre o GDF e a União para enfrentar a crise financeira do BRB (Banco de Brasília), com votação prevista para hoje (23). O acordo foi homologado pelo ministro Luiz Fux, do STF, em 18 de dezembro. A proposta cria uma empresa pública não financeira para administrar e quitar obrigações do BRB — principalmente depósitos judiciais, administrativos e precatórios — e um Fundo de Reserva Extraordinário para garantir esses pagamentos.",
+    "importance": "É o passo legislativo que decide o futuro do banco público do DF e a garantia dos depósitos sob sua guarda.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Negócios Agora · Projeto para executar reestruturação do BRB vai à votação", "url": "https://negociosagora.com.br/2026/12/22/celina-envia-a-camara-do-df-projeto-para-executar-reestruturacao-do-brb/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "ibovespa-cai-dolar-565-ultimo-pregao-antes-natal-2026-12-23",
+    "title": "Ibovespa cai 0,86% e dólar fecha estável a R$ 5,65 no último pregão antes do Natal",
+    "dek": "Bolsa interrompe sequência de quatro altas, pressionada por Vale, bancos e incertezas fiscais. Hoje (23) é o último dia de negociação antes do feriado.",
+    "summary": "O Ibovespa fechou a terça-feira (22) em queda de 0,86%, aos 165.944,87 pontos, interrompendo uma sequência de quatro sessões de alta, pressionado por Vale, bancos e incertezas fiscais, em dia de baixa liquidez antes do Natal. O dólar comercial fechou praticamente estável, em leve baixa de 0,02%, cotado a R$ 5,655 na venda. Hoje (23) é o último dia de negociação na bolsa brasileira antes do feriado de Natal.",
+    "importance": "Fecha o retrato da economia na véspera do Natal, com a bolsa devolvendo os ganhos da véspera e o câmbio parado.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UOL Economia · Fechamento: dólar e bolsa em 22 de dezembro de 2026", "url": "https://economia.uol.com.br/cotacoes/noticias/redacao/2026/12/22/fechamento-dolar-e-bolsa-22-de-dezembro-de-2026.ghtm", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "vingadores-doutor-destino-1-bilhao-seis-dias-2026-12-23",
+    "title": "Vingadores: Doutor Destino passa de US$ 1 bilhão em só seis dias de cinema",
+    "dek": "Filme somou cerca de US$ 1,08 bilhão no mundo até segunda (21) e bateu o recorde de maior segunda-feira da história nas bilheterias norte-americanas.",
+    "summary": "Vingadores: Doutor Destino ultrapassou US$ 1 bilhão em bilheteria mundial na segunda-feira (21), apenas seis dias após a estreia, somando cerca de US$ 1,08 bilhão — US$ 412,5 milhões na América do Norte e US$ 667 milhões no resto do mundo. O filme também bateu o recorde de maior segunda-feira da história nas bilheterias norte-americanas, com US$ 47,1 milhões. É o segundo filme mais rápido a chegar ao bilhão, empatado com Homem-Aranha: Um Novo Dia e atrás apenas de Vingadores: Ultimato, que levou cinco dias em 2019. A marca vem mesmo com a recepção dividida da crítica: 39% de aprovação no Rotten Tomatoes, segundo a cobertura.",
+    "importance": "Confirma o filme como o maior evento de cinema do ano, mesmo com a crítica dividida — e mostra que o público lotou os cinemas na semana de estreia.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "mundo",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Omelete · Doutor Destino bate US$ 1 bilhão e quebra novo recorde", "url": "https://www.omelete.com.br/filmes/vingadores-doutor-destino-bate-us-1-bilhao-e-quebra-novo-recorde-de-bilheteria", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "superman-netflix-24-dezembro-hbo-max-2026-12-23",
+    "title": "Superman chega à Netflix nesta quinta (24) e continua também na HBO Max",
+    "dek": "Filme de James Gunn, com David Corenswet, é um dos principais lançamentos licenciados da Netflix para o Natal. A sequência, Homem do Amanhã, chega em 8 de julho de 2027.",
+    "summary": "O filme Superman (2025), de James Gunn, entra no catálogo da Netflix nesta quinta-feira, 24 de dezembro, como um dos principais lançamentos licenciados do serviço para o Natal. A chegada à Netflix não tira o filme da HBO Max: ele ficará disponível nas duas plataformas ao mesmo tempo. O longa, estrelado por David Corenswet, arrecadou cerca de US$ 618,7 milhões no mundo e abre o novo Universo DC, cuja sequência, Homem do Amanhã, chega aos cinemas em 8 de julho de 2027.",
+    "importance": "É o filme de super-herói do ano chegando ao streaming na véspera de Natal, acessível em dois catálogos ao mesmo tempo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Versemedia · Superman chega à Netflix em 24 de dezembro e segue na HBO Max", "url": "https://www.versemedia.com.br/noticias/superman-netflix-24-dezembro-hbo-max", "publishedAt": "2026-12-23"}
+    ]
+},
+{
+    "id": "kimi-k32-flash-modelo-barato-chips-chineses-2026-12-23",
+    "title": "Chinesa Moonshot lança modelo de IA barato que roda em chips da China, sem Nvidia",
+    "dek": "Kimi K3.2 Flash tem contexto de 1 milhão de tokens e preço planejado de US$ 0,30 por milhão de tokens de entrada. API e pesos abertos só chegam nas próximas semanas.",
+    "summary": "A Moonshot AI, empresa de Pequim dona do assistente Kimi, lançou na terça-feira (22) o Kimi K3.2 Flash, modelo rápido e barato para o trabalho do dia a dia, com contexto de 1 milhão de tokens e leitura de texto, imagem e vídeo. O preço planejado para empresas é de US$ 0,30 por milhão de tokens de entrada e US$ 1,20 por milhão de tokens de resposta. Segundo a empresa, o modelo foi ajustado para rodar nos chips chineses Ascend 950DT (Huawei) e Zhenwu M890 (Alibaba) sem perder qualidade. O lançamento saiu poucas horas depois de a Câmara dos EUA aprovar o pacote que aperta o bloqueio aos chips de IA para a China. Ressalva: a API e os arquivos do modelo só chegam nas próximas semanas, sem data fechada, e os testes de desempenho divulgados são da própria empresa — ainda sem verificação independente.",
+    "importance": "É a resposta chinesa ao bloqueio americano de chips: IA competitiva rodando em hardware nacional — mas a prova de que funciona assim só vem quando os pesos forem liberados.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "china",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Tested Intelligence · Moonshot lança Kimi K3.2 Flash para chips chineses", "url": "https://testedintelligence.com/moonshot-kimi-k3-2-flash/", "publishedAt": "2026-12-22"},
+        {"name": "Lattice · Kimi K3.2 Flash: IA barata feita para chips chineses", "url": "https://lattice.kynguyen.cc/posts/kimi-k32-flash-cheap-agent-ai-built-for-chinese-chips", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "filosofia-schopenhauer-pendulo-dor-tedio-2026-12-23",
+    "title": "Filosofia · Schopenhauer: a vida oscila, como um pêndulo, entre a dor e o tédio",
+    "dek": "Frase de Arthur Schopenhauer (1788–1860), filósofo alemão do século XIX, em O mundo como vontade e representação (1818).",
+    "summary": "Arthur Schopenhauer (1788–1860), filósofo alemão do século XIX, escreveu em O mundo como vontade e representação (1818, volume I, § 57): a vida oscila, como um pêndulo, entre a dor e o tédio. No original em alemão: Das Leben schwingt also, gleich einem Pendel, hin und her, zwischen dem Schmerz und der Langeweile. Para Schopenhauer, o desejo nunca se satisfaz por completo: quando falta algo, sofremos; quando conseguimos o que queríamos, cai o tédio — e a vida balança sem parar entre os dois extremos.",
+    "importance": "É um retrato direto da insatisfação humana que atravessa dois séculos — e explica por que nem a conquista acalma: o desejo só troca de alvo.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Wikiquote · Schopenhauer — citações", "url": "https://pt.wikiquote.org/wiki/Schopenhauer", "publishedAt": "2026-12-23"}
+    ]
+},
+{
+    "id": "fatos-reais-compra-do-mes-carrinho-ultraprocessados-2026-12-23",
+    "title": "Fatos Reais · O vídeo da compra do mês só de besteira que voltou a viralizar — e não é novo",
+    "dek": "Um vídeo antigo de compra do mês voltou a circular em dezembro e reabriu o debate: carrinho cheio de ultraprocessados, porta-malas quase vazio e a frase sobre a seção de frutas.",
+    "summary": "FATO: um vídeo de compra do mês voltou a circular nas redes em dezembro de 2026. Nele, uma mulher enche o carrinho de refrigerante, salgadinho, doces, miojo, paçoca, pipoca, ovos e temperos — e diz que passou pela seção de frutas sem nem olhar. O vídeo não é novo: internautas lembram que ele tem cerca de dois anos, e o preço da pipoca no vídeo, bem abaixo do atual, reforça que as imagens não são recentes. O que se sustenta é que uma tiktoker viralizou mostrando compras do mês com ultraprocessados, e que o perfil Choquei republicou no TikTok um vídeo com essa descrição. BOATO: não há confirmação de que a compra foi encenada só para gerar engajamento, de que ela abandonou o carrinho no mercado, nem de que ela se arrependeu, teve depressão ou fez bariátrica — tudo isso são suposições de internautas, sem apuração. Também não dá para confirmar que o vídeo republicado pelo Choquei seja exatamente o mesmo original. O porta-malas quase vazio no fim do vídeo foi o detalhe que mais alimentou a desconfiança — mas é uma observação de quem assistiu, não uma prova.",
+    "importance": "Mostra como um conteúdo antigo ganha segunda vida tratado como novidade — e como a internet fiscaliza cada detalhe, do carrinho ao porta-malas, antes de separar fato de palpite.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Quenty · Compra do mês com ultraprocessados vira debate", "url": "https://quenty.com.br/resumo/22-dezembro-2026/compra-do-mes-com-carrinho-de-ultraprocessados-vira-debate-porta-malas-vazio-e-sessao-de-fruta-eu-nem-olhei", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "supercopa-rei-2027-flamengo-palmeiras-mane-garrincha-2026-12-23",
+    "title": "Supercopa Rei 2027: Flamengo x Palmeiras decidem o primeiro título do ano em Brasília",
+    "dek": "CBF confirmou na terça (22) o jogo único em 24 de janeiro de 2027, às 16h, na Arena Elo Mané Garrincha. É o terceiro encontro dos dois clubes na Supercopa, todos em Brasília.",
+    "summary": "A CBF confirmou na terça-feira (22) que Flamengo e Palmeiras disputam a Supercopa Rei 2027 em jogo único no dia 24 de janeiro de 2027, domingo, às 16h, na Arena Elo Mané Garrincha, em Brasília. O Flamengo chega como campeão do Brasileirão 2026 e o Palmeiras como campeão da Copa do Brasil — título conquistado no mesmo estádio, em 6 de dezembro, com vitória por 2 a 1 sobre o Grêmio. Será o terceiro encontro dos dois clubes na Supercopa, todos em Brasília.",
+    "importance": "É o primeiro título da temporada 2027 do futebol brasileiro e o duelo entre os dois maiores clubes do país no momento — em Brasília, onde a decisão já virou tradição.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "CBF · Supercopa Rei 2027: Flamengo e Palmeiras decidem em Brasília", "url": "https://www.cbf.com.br/futebol-brasileiro/noticias/supercopa/a/supercopa-rei-2027-flamengo-e-palmeiras-decidem-o-primeiro-titulo-do-ano-em-brasilia", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "vila-nova-renan-peixoto-emprestimo-athletico-2026-12-23",
+    "title": "Vila Nova acerta empréstimo de Renan Peixoto, do Athletico, para a temporada 2027",
+    "dek": "Atacante de 26 anos chega por empréstimo até o fim de 2027, com opção de compra de 1,2 milhão de euros. Acordo ainda depende da oficialização dos clubes.",
+    "summary": "O Vila Nova acertou o empréstimo do atacante Renan Peixoto, de 26 anos, do Athletico-PR, para a temporada 2027. O negócio prevê empréstimo até o fim de 2027, com opção de compra fixada em 1,2 milhão de euros (cerca de R$ 7,3 milhões), e inclui a ida de dois atletas da base do Vila — o lateral-esquerdo Rayner e o atacante Enzo Gabriel — para o Athletico. A informação é da Rádio Itatiaia, com confirmação do jornalista Venê Casagrande; o acordo ainda depende da oficialização dos clubes. Peixoto marcou 8 gols em 27 jogos pelo Athletico em 2025, mas perdeu espaço em 2026.",
+    "importance": "É o reforço de ataque do Vila para a volta à Série A após 41 anos — o clube estreia no Goianão em 6 de janeiro contra a Jataiense.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "UmDois Esportes · Athletico empresta Renan Peixoto a rival da Série A", "url": "https://www.umdoisesportes.com.br/athletico/athletico-emprestimo-atacante-renan-peixoto-rival-serie-a/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "atletico-go-bruno-matias-ray-breno-transfer-ban-2026-12-23",
+    "title": "Atlético-GO acerta Bruno Matias e Ray Breno, mas precisa quitar transfer ban para registrá-los",
+    "dek": "Volante ex-Chapecoense e meia revelado pelo Vasco são o segundo e o terceiro reforços do Dragão para 2027. Janela brasileira abre em 4 de janeiro.",
+    "summary": "O Atlético-GO acertou a contratação do volante Bruno Matias, ex-Chapecoense, e do meia Ray Breno, de 22 anos, revelado pelo Vasco e emprestado ao Juventude em 2026, para a temporada 2027. Com eles, o Dragão soma três reforços — o primeiro foi o lateral-direito Elias, emprestado pelo Vila Nova. O clube, porém, precisa resolver um transfer ban da FIFA ligado a uma dívida com o atacante uruguaio Alejo Cruz antes de poder registrar os novos jogadores; a janela brasileira abre em 4 de janeiro.",
+    "importance": "O Dragão monta o elenco para Goianão, Copa do Brasil, Copa Centro-Oeste e Série B, mas o impeditivo burocrático pode travar as inscrições.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "Futebol Interior · Atlético-GO contrata Bruno Matias e Ray Breno", "url": "https://www.futebolinterior.com.br/atletico-go-contrata-bruno-matias-e-ray-breno/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
+    "id": "lazio-campea-supercoppa-inter-2-1-isaksen-2026-12-23",
+    "title": "Lazio vence a Inter por 2 a 1 e é campeã da Supercoppa Italiana",
+    "dek": "Gustav Isaksen marcou os dois gols da Lazio na final de terça (22), no San Siro. É o sexto título da Lazio na competição — o primeiro desde 2019.",
+    "summary": "A Lazio venceu a Inter por 2 a 1 na final da Supercoppa Italiana, na terça-feira (22), no San Siro, em Milão, e conquistou o sexto título da competição — o primeiro desde 2019. Gustav Isaksen marcou os dois gols da Lazio, aos 29 e aos 56 minutos; Djed Spence descontou para a Inter aos 76. O goleiro Christos Mandas fez defesas decisivas no fim, inclusive em Pio Esposito e Curtis Jones. A Lazio quebrou uma sequência de 10 jogos sem vencer a Inter.",
+    "importance": "A Lazio, de Gennaro Gattuso, leva o primeiro troféu da temporada italiana e se consolida como rival direta da Inter na briga pelo título da Serie A.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-23T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {"name": "LiveScore · Supercoppa: Inter 1-2 Lazio, Isaksen dá o título à Lazio", "url": "https://www.livescore.com/en/news/football/serie-a/supercoppa-inter-1-2-lazio-isaksen-double-gives-super-gattuso-the-trophy-football-italia/", "publishedAt": "2026-12-22"}
+    ]
+},
+{
   "id": "radar-auto-golf-foshan-automacao-industrial-2026-12-22",
   "title": "Radar Auto · Por dentro da fábrica chinesa do Golf: como os robôs transformaram a indústria automotiva",
   "dek": "A unidade da FAW-Volkswagen em Foshan reúne estampagem, soldagem, pintura e montagem; a fabricante já relatava intensa automação em 2020.",
