@@ -4,6 +4,50 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-23",
+          "detail": "Al Ahli × Al Nassr · Supercopa Saudita · Final · 13:00 (Brasília)",
+          "id": "goat-al-ahli-al-nassr-2026-12-23",
+          "kind": "Al Ahli × Al Nassr · Supercopa Saudita · Final · sinal previsto às 12:00",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "U82994672_8"
+        },
+        {
+          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+          "date": "2026-12-23",
+          "detail": "Guarulhos × Sesi Bauru · Superliga Masculina de Vôlei · 18:30 (Brasília)",
+          "id": "getv-guarulhos-sesi-bauru-2026-12-23",
+          "kind": "Guarulhos × Sesi Bauru · Superliga Masculina de Vôlei · sinal previsto às 18:00",
+          "name": "ge tv",
+          "status": "programado",
+          "type": "video",
+          "videoId": "qNNBR7aihV0"
+        },
+        {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-23",
+          "detail": "União Corinthians × Mogi Basquete · NBB · 19:30 (Brasília)",
+          "id": "nbb-uniao-corinthians-mogi-2026-12-23",
+          "kind": "União Corinthians × Mogi Basquete · NBB · sinal previsto às 19:30",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "Npn3xgtpqFU"
+        },
+        {
+          "channelId": "UCH-BU-Os3JSo2L8lBQxE8KA",
+          "date": "2026-12-23",
+          "detail": "Flamengo × Pinheiros · NBB · 20:00 (Brasília)",
+          "id": "xsports-flamengo-pinheiros-2026-12-23",
+          "kind": "Flamengo × Pinheiros · NBB · sinal previsto às 19:45",
+          "name": "Xsports",
+          "status": "programado",
+          "type": "video",
+          "videoId": "70a5zOiRSS4"
+        },
+        {
           "channelId": "UCas3I6sh_-cf6O2fI1FO9vQ",
           "date": "2026-12-22",
           "detail": "Flamengo × Cora São Caetano · Superliga B Feminina · 19:00 (Brasília)",
