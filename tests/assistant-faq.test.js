@@ -9,9 +9,9 @@ test("responde perguntas frequentes ignorando acentos e maiúsculas", () => {
 });
 
 test("orienta estudantes em trilhas, projetos e progresso", () => {
-  assert.match(answerAssistantQuestion("Estou começando agora"), /trilha de Python, que tem 40 aulas/i);
+  assert.match(answerAssistantQuestion("Estou começando agora"), /começa pela trilha de Python, com 40 aulas/i);
   assert.match(answerAssistantQuestion("Quero uma ideia de projeto"), /lista de tarefas/i);
-  assert.match(answerAssistantQuestion("Como salvo meu progresso?"), /fica salvo neste navegador/i);
+  assert.match(answerAssistantQuestion("Como salvo meu progresso?"), /área de membros/i);
   assert.match(answerAssistantQuestion("Tem oficina de n8n?"), /oficinas de automação com IA e n8n/i);
 });
 
