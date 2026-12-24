@@ -2514,6 +2514,29 @@ class NavigationTest(unittest.TestCase):
         page.get_by_text("Mostrar código para copiar manualmente", exact=True).click()
         expect(page.get_by_label("Código Pix Copia e Cola")).to_have_value(fixture["pixPayload"])
 
+    def test_sem_cursores_animados_em_todas_as_paginas(self):
+        # Mesmo visitantes com a preferência antiga ligada recebem um site limpo.
+        self.context.add_init_script("if (window === window.top) localStorage.setItem('swarm-cursores','on')")
+        self.page.clock.install()
+        seletor = "#swarm-cursores,#swarm-ambiente,#swarm-toggle,[data-enxame]"
+        paths = ("", "noticias.html", "radar-esporte.html", "bravatv.html",
+                 "vagas-tech.html", "estudar.html", "ingles-entrevistas.html",
+                 "certificacao-ia.html", "verificar.html", "system-design.html",
+                 "atendeai-demo.html", "atendeai-documentacao.html")
+        for largura, tema in ((390, "light"), (1280, "dark")):
+            self.page.set_viewport_size({"width": largura, "height": 844})
+            self.page.emulate_media(color_scheme=tema, reduced_motion="no-preference")
+            for path in paths:
+                with self.subTest(path=path, largura=largura):
+                    self.page.goto(self.url + path, wait_until="domcontentloaded")
+                    self.page.clock.fast_forward(6500)
+                    expect(self.page.locator(seletor)).to_have_count(0)
+                    self.page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                    self.page.mouse.click(5, 5)
+                    self.page.clock.fast_forward(6500)
+                    expect(self.page.locator(seletor)).to_have_count(0)
+                    self.assertFalse(self.page.evaluate("Boolean(window.__swarmCursores)"))
+
     def test_system_design_lab_end_to_end(self):
         self.page.goto(self.url + "#cursos")
         link = self.page.get_by_role("link", name="Abrir laboratório de System Design", exact=False)
