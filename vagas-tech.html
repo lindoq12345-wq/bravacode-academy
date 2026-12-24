@@ -4,173 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d1a">
-  <link rel="icon" href="./radar-canivete-icone-512.png?v=canivete1">
-  <link rel="stylesheet" href="./style.css?v=0.4.0-visual1">
-  <link rel="stylesheet" href="./visual-refresh.css?v=0.4.1-nav1">
-  <link rel="stylesheet" href="./carreira.css?v=1">
-  <link rel="stylesheet" href="./react.css?v=react1">
-  <link rel="stylesheet" href="./brava-cinema.css?v=reel1">
-  <link rel="stylesheet" href="./brava-nav.css?v=temas1">
-  <link rel="stylesheet" href="./brava-press.css?v=icones1">
-  <script type="module" src="./brava-press.js?v=icones1"></script>
-  <script type="module" src="./brava-motion.js?v=semcursores1"></script>
-  <title>Vagas de tecnologia · Radar em Foco</title>
-  <meta name="description" content="Consulte vagas de tecnologia em portais oficiais, com filtros de Brasil, América Latina e Estados Unidos.">
+  <title>Vagas de tecnologia · Radar Code Academy</title>
+  <meta name="description" content="O painel de vagas de tecnologia agora é exclusivo para assinantes do curso Radar Code Academy.">
   <link rel="canonical" href="https://bravacode-academy.vercel.app/vagas-tech.html">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Radar em Foco">
-  <meta property="og:title" content="Vagas de tecnologia · Radar em Foco">
-  <meta property="og:description" content="Consulte vagas de tecnologia em portais oficiais, com filtros de Brasil, América Latina e Estados Unidos.">
-  <meta property="og:url" content="https://bravacode-academy.vercel.app/vagas-tech.html">
-  <meta property="og:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Radar em Foco: educação gratuita em tecnologia">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Vagas de tecnologia · Radar em Foco">
-  <meta name="twitter:description" content="Consulte vagas de tecnologia em portais oficiais, com filtros de Brasil, América Latina e Estados Unidos.">
-  <meta name="twitter:image" content="https://bravacode-academy.vercel.app/bravacode-social.png">
-  <meta name="twitter:image:alt" content="Radar em Foco: educação gratuita em tecnologia">
-  <script type="module" src="./react-bundle.js?v=semcursores1"></script>
+  <link rel="icon" href="./radar-canivete-icone-512.png">
+  <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
+  <link rel="stylesheet" href="./brava-nav.css?v=temas1">
+  <script>try{document.documentElement.dataset.theme=JSON.parse(localStorage.getItem("bravacode.theme")||'"dark"')}catch(e){}</script>
+  <style>
+    .lock-main{flex:1;display:flex;align-items:center;justify-content:center;padding:2.5rem 1rem}
+    .lock-card{max-width:36rem;text-align:center}
+    .lock-card h1{font-size:2rem;margin:.5rem 0 1rem}
+    .lock-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
+    .lock-actions a{display:inline-block;padding:.75rem 1.25rem;border-radius:.5rem;font-weight:700;text-decoration:none}
+    .sd-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem}
+    .sd-kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+  </style>
 </head>
 <body class="carreira-page">
-  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
   <header class="site-header carreira-header">
-    <a class="brand" href="./#inicio" aria-label="Radar em Foco, início"><span class="brand-mark">&lt;/&gt;</span><span>Radar <small>EM FOCO</small></span></a>
+    <a class="brand" href="./" aria-label="Radar em Foco, início"><span class="brand-mark">&lt;/&gt;</span><span>Radar <small>EM FOCO</small></span></a>
     <nav aria-label="Carreira internacional">
-      <a href="./#cursos">Cursos</a>
-      <a href="./ingles-entrevistas.html">Inglês</a>
-      <a data-nav-tone="radio" href="./noticias.html#radio-brava">Rádio ao vivo</a>
       <a href="./vagas-tech.html" aria-current="page">Vagas</a>
-      <a data-nav-tone="radar" href="./noticias.html">Radar</a>
-        <a data-nav-tone="radar" href="./radar-esporte.html">Radar do Esporte</a>
-        <a data-nav-tone="radar" href="./bravatv.html">TV ao vivo</a>
-        <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Radar Entretenimento</a>
-            <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Radar Auto</a>
-            <a data-nav-tone="radar" href="./noticias.html#revista-feed-title" lang="pt-BR">Em alta</a>
-            <a data-nav-tone="progress" href="./#filosofia" lang="pt-BR">Filosofia</a>
-            <a data-nav-tone="courses" href="./atendeai-demo.html" lang="pt-BR">AtendeAI</a>
-      <a href="./#apoio"><span aria-hidden="true">💚</span> Apoie via Pix</a>
-      <button class="carreira-button" type="button" id="vagas-theme" hidden>Alternar tema</button>
+      <a href="./noticias.html">Notícias gratuitas</a>
     </nav>
   </header>
-  <main class="carreira-shell" id="conteudo" tabindex="-1">
-    <section class="carreira-hero" aria-labelledby="vagas-titulo">
-      <p class="carreira-eyebrow">Carreira internacional</p>
-      <div id="react-root" data-page="vagas"><!--react-ssr:vagas--></div>
-      <h2 id="vagas-linkedin">Vagas no LinkedIn</h2>
-      <p>Anúncios publicados no LinkedIn. A candidatura é sempre no anúncio original.</p>
-      <ul class="carreira-grid" aria-label="Vagas publicadas no LinkedIn">
-        <li class="carreira-card">
-          <h3>Junior Forward Deployed AI Engineer</h3>
-          <p class="career-job-meta">FullStack · Remoto, América Latina</p>
-          <a href="https://www.linkedin.com/jobs/view/4493240053/" aria-label="Ver anúncio oficial: Junior Forward Deployed AI Engineer, FullStack">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Junior Forward Deployed AI Engineer – Business Consultant</h3>
-          <p class="career-job-meta">FullStack · Remoto, América Latina</p>
-          <a href="https://www.linkedin.com/jobs/view/4497866241/" aria-label="Ver anúncio oficial: Junior Forward Deployed AI Engineer – Business Consultant, FullStack">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Software Engineer I – GenAI</h3>
-          <p class="career-job-meta">GRAN · Remoto, Brasil · CLT</p>
-          <a href="https://www.linkedin.com/jobs/view/4492655776/" aria-label="Ver anúncio oficial: Software Engineer I – GenAI, GRAN">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>AI Engineer/Anthropic-Campus Hire - US West</h3>
-          <p class="career-job-meta">NewRocket · Remoto, EUA</p>
-          <a href="https://www.linkedin.com/jobs/view/4495785456/" aria-label="Ver anúncio oficial: AI Engineer/Anthropic-Campus Hire - US West, NewRocket">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Junior Forward Deployed AI Engineer - Business Consultant - Remote - USA</h3>
-          <p class="career-job-meta">FullStack · Remoto, EUA</p>
-          <a href="https://www.linkedin.com/jobs/view/4497850987/" aria-label="Ver anúncio oficial: Junior Forward Deployed AI Engineer - Business Consultant - Remote - USA, FullStack">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Data Scientist (Entry Level) - LLMs for Fraud Detection</h3>
-          <p class="career-job-meta">DataVisor · Remoto, EUA</p>
-          <a href="https://www.linkedin.com/jobs/view/4495788281/" aria-label="Ver anúncio oficial: Data Scientist (Entry Level) - LLMs for Fraud Detection, DataVisor">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Engenheiro(a) de Software Júnior (IA e Automação)</h3>
-          <p class="career-job-meta">SoftExpert · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4494230154/" aria-label="Ver anúncio oficial: Engenheiro(a) de Software Júnior (IA e Automação), SoftExpert">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Junior Back-End Engineer - Management Solutions (Brazil)</h3>
-          <p class="career-job-meta">Truelogic · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4501044827/" aria-label="Ver anúncio oficial: Junior Back-End Engineer - Management Solutions (Brazil), Truelogic">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Junior Software Engineer (Brazil)</h3>
-          <p class="career-job-meta">Sezzle · Remoto, Brasil · USD 1.500–2.700/mês</p>
-          <a href="https://www.linkedin.com/jobs/view/4498180468/" aria-label="Ver anúncio oficial: Junior Software Engineer (Brazil), Sezzle">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Associate GTM AI Engineer, Sales &amp; Marketing (remote work, LATAM)</h3>
-          <p class="career-job-meta">TuxCare · Remoto, América Latina</p>
-          <a href="https://www.linkedin.com/jobs/view/4496138214/" aria-label="Ver anúncio oficial: Associate GTM AI Engineer, Sales & Marketing (remote work, LATAM), TuxCare">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>AI Engineer | PL (Remote)</h3>
-          <p class="career-job-meta">Compass UOL · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4500478019/" aria-label="Ver anúncio oficial: AI Engineer | PL (Remote), Compass UOL">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Software Engineer, New Grad (Zara) (Remote)</h3>
-          <p class="career-job-meta">Crewlia · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4501703511/" aria-label="Ver anúncio oficial: Software Engineer, New Grad (Zara) (Remote), Crewlia">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Software Engineer</h3>
-          <p class="career-job-meta">Flex · Remoto, Brasil · USD 55.000–75.000/ano</p>
-          <a href="https://www.linkedin.com/jobs/view/4500073867/" aria-label="Ver anúncio oficial: Software Engineer, Flex">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>AI Engineer | PL (Remote)</h3>
-          <p class="career-job-meta">AI/R · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4500477836/" aria-label="Ver anúncio oficial: AI Engineer | PL (Remote), AI/R">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Pessoa Engenheira de IA</h3>
-          <p class="career-job-meta">MJV Technology &amp; Innovation · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4500188677/" aria-label="Ver anúncio oficial: Pessoa Engenheira de IA, MJV Technology &amp; Innovation">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Atendente ao Cliente</h3>
-          <p class="career-job-meta">Jobbol · Remoto, Goiânia, GO</p>
-          <a href="https://www.linkedin.com/jobs/view/4501533601/" aria-label="Ver anúncio oficial: Atendente ao Cliente, Jobbol">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Analista de Suporte</h3>
-          <p class="career-job-meta">Gaudium · Remoto, Brasil · R$ 3.622,00–R$ 4.128,00</p>
-          <a href="https://www.linkedin.com/jobs/view/4499501981/" aria-label="Ver anúncio oficial: Analista de Suporte, Gaudium">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Agente de Atendimento Receptivo Home Office</h3>
-          <p class="career-job-meta">Tel Contact Center · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4501593288/" aria-label="Ver anúncio oficial: Agente de Atendimento Receptivo Home Office, Tel Contact Center">Ver anúncio oficial ↗</a>
-        </li>
-        <li class="carreira-card">
-          <h3>Agente de Service Desk</h3>
-          <p class="career-job-meta">SONDA · Remoto, Brasil</p>
-          <a href="https://www.linkedin.com/jobs/view/4501549361/" aria-label="Ver anúncio oficial: Agente de Service Desk, SONDA">Ver anúncio oficial ↗</a>
-        </li>
-      </ul>
-    </section>
-    <section class="career-section" aria-labelledby="vagas-fontes">
-      <h2 id="vagas-fontes">Fontes oficiais</h2>
-      <p>O painel consulta os portais públicos de carreira via Greenhouse. Visite a empresa para ver a lista completa e confirmar se o anúncio ainda está aberto.</p>
-      <div class="carreira-actions">
-        <a href="https://job-boards.greenhouse.io/gitlab">GitLab ↗</a>
-        <a href="https://job-boards.greenhouse.io/alpaca">Alpaca ↗</a>
-        <a href="https://job-boards.greenhouse.io/caylent">Caylent ↗</a>
-        <a href="https://job-boards.greenhouse.io/nortal">Nortal ↗</a>
+  <main id="conteudo" class="lock-main" tabindex="-1">
+    <section class="lock-card" aria-labelledby="lock-title">
+      <p class="sd-kicker"><span aria-hidden="true">◉</span> RADAR CODE ACADEMY · CONTEÚDO EXCLUSIVO PARA ASSINANTES</p>
+      <h1 id="lock-title">Vagas de tecnologia</h1>
+      <p>O painel de vagas de tecnologia, com os murais oficiais das empresas, agora é exclusivo para assinantes do curso Radar Code Academy.</p>
+      <div class="lock-actions">
+        <a class="button" href="https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U">Comprar no Hotmart — R$ 97</a>
+        <a class="button" href="https://pay.kiwify.com.br/h8vgBbt">Comprar na Kiwify — R$ 97</a>
       </div>
+      <p>O acesso ao curso é pela área de membros da Hotmart ou da Kiwify, após a compra. As notícias do Radar continuam gratuitas.</p>
+      <p><a href="./noticias.html">Ver as notícias gratuitas →</a> · <a href="./">Voltar para a home</a></p>
     </section>
   </main>
-  <footer class="site-footer carreira-footer"><span>Radar em Foco · Educação gratuita · Carreira em tecnologia.</span><span>Curso livre; não equivale a diploma reconhecido pelo MEC.</span></footer>
+  <footer class="site-footer"><span>Radar em Foco · Notícias gratuitas · Conteúdo original.</span></footer>
 </body>
 </html>
-<!-- Vagas no LinkedIn atualizadas em 2026-12-12 (19 vagas). -->

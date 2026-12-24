@@ -101,11 +101,11 @@ export function DashboardStats({ newsCount, vagasCount, liveCount }) {
   return (
     <div className="react-stats" role="group" aria-label="Números do Radar">
       <StatCard value="480h" label="planejadas de cursos" />
-      <StatCard value="12" label="módulos gratuitos" />
+      <StatCard value="18" label="módulos do curso" />
       <StatCard value={String(newsCount)} label="notícias no Radar" />
       {typeof vagasCount === "number" ? <StatCard value={String(vagasCount)} label="vagas abertas" /> : null}
       {typeof liveCount === "number" ? <StatCard value={String(liveCount)} label="canais ao vivo agora" /> : null}
-      <StatCard value="R$ 0" label="gratuito, sem conta" />
+      <StatCard value="R$ 97" label="lançamento do curso" />
     </div>
   );
 }
@@ -128,7 +128,7 @@ export function PixSupport() {
   return (
     <section className="react-card react-pix" id="apoio" aria-labelledby="react-apoio-title">
       <h2 id="react-apoio-title">Apoie via Pix</h2>
-      <p>Todo o conteúdo é gratuito. Contribuir é opcional e não libera aulas ou certificados.</p>
+      <p>As notícias do Radar são gratuitas. Contribuir é opcional e não libera o curso.</p>
       <p>
         <a className="react-button" href={`${SITE_URL}#apoio`}>Apoie via Pix</a>{" "}
         <a className="react-button react-button-ghost" href={WHATSAPP_CHANNEL} target="_blank" rel="noopener noreferrer">

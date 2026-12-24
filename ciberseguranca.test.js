@@ -35,13 +35,23 @@ test("Dez módulos, perguntas e progresso isolado por trilha", () => {
   assert.deepEqual(normalizeProgress(null),[]);
   assert.equal(checkAnswer("inexistente",0),false);
 });
-test("Publicação, catálogo e navegação offline", () => {
+test("bloqueio para assinantes: tela de venda, sem simulador publicado", () => {
   const read = path => readFileSync(new URL(path,import.meta.url),"utf8");
-  for (const file of ["index.html","app.js","estudar.html","sitemap.xml"]) assert.match(read(file),/ciberseguranca\.html/);
-  for (const file of ["ciberseguranca.html","ciberseguranca.css","ciberseguranca.js","ciberseguranca-core.js"]) {
-    assert.ok(read("build.mjs").includes(`"${file}"`));
-    assert.ok(read("service-worker.js").includes(`"./${file}"`));
+  const page = read("ciberseguranca.html");
+  assert.match(page, /CONTEÚDO EXCLUSIVO PARA ASSINANTES/);
+  assert.match(page, /hotmart\.com\/pt-br\/marketplace\/produtos\/radar-code-academy\/S109152599U/);
+  assert.match(page, /pay\.kiwify\.com\.br\/h8vgBbt/);
+  assert.doesNotMatch(page, /<script[^>]*ciberseguranca\.js/);
+  assert.doesNotMatch(page, /id="simulador"|id="cs-case"/);
+  // O JS e o CSS do Lab não são publicados: fora do build e do cache offline.
+  for (const file of ["ciberseguranca.js", "ciberseguranca-core.js", "ciberseguranca.css"]) {
+    assert.ok(!read("build.mjs").includes(`"${file}"`), `${file} fora do build`);
+    assert.ok(!read("service-worker.js").includes(file), `${file} fora do cache`);
   }
+  // A página de bloqueio continua publicada, mas sem link gratuito no catálogo.
+  assert.ok(read("build.mjs").includes(`"ciberseguranca.html"`));
+  assert.doesNotMatch(read("sitemap.xml"), /ciberseguranca\.html/);
+  for (const file of ["index.html", "app.js", "estudar.html"]) assert.doesNotMatch(read(file), /ciberseguranca\.html/);
   assert.match(read("ciberseguranca.js"),/bravacode\.ciberseguranca\.v1/);
   assert.doesNotMatch(read("ciberseguranca.js"),/fetch\(|XMLHttpRequest|WebSocket|swarm-cursores/);
 });

@@ -60,7 +60,7 @@ export const HUB_LINKS = [
   { href: "./noticias.html#revista-feed-title", label: "Radar Auto", desc: "Carros, elétricos e chineses" },
   { href: "./noticias.html#revista-feed-title", label: "Em alta", desc: "Assuntos em alta nas redes" },
   { href: "./#filosofia", label: "Filosofia", desc: "Pensamento do dia" },
-  { href: "./atendeai-demo.html", label: "AtendeAI", desc: "Atendente automático de demonstração" },
+  { href: "./vendas.html", label: "Curso", desc: "Curso Radar Code Academy — R$ 97 no lançamento" },
   { href: "./#apoio", label: "Apoie via Pix", desc: "Contribuição voluntária" },
 ];
 

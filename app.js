@@ -216,7 +216,7 @@ function catalogMarkup() {
     <p>Combine LLMs, RAG, MCP e agentes de IA em um laboratório de matrícula com três casos de atendimento.</p>
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
-   <div class="catalog-pathways"><section class="practice-workbench" aria-labelledby="system-design-title"><h2 id="system-design-title">🏗️ System Design Lab</h2><p>Aprenda a projetar sistemas escaláveis em dez módulos, com desafios, quizzes e simulação de carga.</p><a class="text-button" href="./system-design.html">Abrir laboratório de System Design →</a></section><section class="practice-workbench" aria-labelledby="ciberseguranca-title"><h2 id="ciberseguranca-title">🛡️ Cibersegurança Lab</h2><p>Proteja redes, dados e sistemas em dez módulos, com exercícios, quizzes e oito cenários de segurança simulados.</p><a class="text-button" href="./ciberseguranca.html">Abrir laboratório de Cibersegurança →</a></section>${openCourses.map(openCourseMarkup).join('')}</div>
+   <div class="catalog-pathways"><section class="practice-workbench" aria-labelledby="curso-vendas-title"><h2 id="curso-vendas-title">🎓 Curso Radar Code Academy</h2><p>Programação e IA do zero, em português, direto no navegador: 119 aulas em 18 módulos, com certificado de conclusão. R$ 97 no lançamento.</p><a class="text-button" href="./vendas.html">Ver o curso — R$ 97 →</a></section></div>
    ${careerLinksMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
@@ -224,7 +224,7 @@ function catalogMarkup() {
     <h2>Certificado de conclusão</h2>
     <p>Ao concluir um curso, gere o certificado imprimível na página <a href="#progresso">Progresso</a>. O documento comprova a conclusão de um curso livre.</p>
    </aside>
-   <p class="small-note">A formação é gratuita. O progresso fica neste navegador enquanto a sincronização estiver indisponível.</p>
+   <p class="small-note">O curso Radar Code Academy é pago (R$ 97 no lançamento). O progresso fica neste navegador enquanto a sincronização estiver indisponível.</p>
   </div>
  </section>`;
 }
@@ -250,12 +250,12 @@ function academyHeroMarkup() {
  return `<section class="home-intro localized-home" id="inicio" ${lang}>
   <div class="home-floats" aria-hidden="true"><span class="home-float">while</span><span class="home-float">import</span><span class="home-float">for</span><span class="home-float">AI</span><span class="home-float">def</span><span class="home-float">&lt;/&gt;</span></div>
   <div class="home-copy">
-   <p class="eyebrow">ACADEMY · ENSINO GRATUITO</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
+   <p class="eyebrow">ACADEMY · CURSO DE PROGRAMAÇÃO E IA</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
    <p class="home-tagline">Da notícia ao próximo projeto.</p>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="#cursos">${esc(tr('exploreCourses'))}</a>
     <a class="text-button" href="#modulo-1">${esc(tr('startPython'))}</a></div>
-   <div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>${modules.length}</strong> ${esc(tr('modules'))}</span><span><strong>R$ 0</strong> ${esc(tr('free'))}</span></div>
+   <div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>18</strong> ${esc(tr('modules'))}</span><span><strong>R$ 97</strong> ${esc(tr('free'))}</span></div>
   </div>
   <article class="study-card" aria-labelledby="featured-title">
    <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>
@@ -572,7 +572,7 @@ async function renderSupport(){
  if(view!==supportView||location.hash!=='#apoio')return;
  const currency=(value)=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
  const configured=Boolean(pix);
- main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie via Pix</h1><p>Todo o conteúdo continua gratuito. O apoio é opcional, não é uma cobrança e não libera aulas, certificados ou qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Apoie no app do seu banco</h2>${renderPixQRCode(pix)}${pix.pixPayload?`<div class="pix-copy-block"><button id="copy-pix-payload" type="button"><span aria-hidden="true">📋</span> Copiar código Pix</button><p class="small-note">No mesmo celular, copie o código, abra seu banco e escolha <strong>Pix Copia e Cola</strong>. Escolha o valor e confirme apenas no aplicativo do banco.</p><details><summary>Mostrar código para copiar manualmente</summary><label for="pix-payload-text">Código Pix Copia e Cola</label><textarea id="pix-payload-text" rows="4" readonly>${esc(pix.pixPayload)}</textarea></details><p id="pix-payload-status" class="status-line" role="status" aria-live="polite"></p></div>`:''}<p>Os valores abaixo são sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div><p class="small-note">Se preferir, copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
+ main.innerHTML=`<section class="support-page"><p class="eyebrow">EDUCAÇÃO LIVRE</p><h1>Apoie via Pix</h1><p>As notícias do Radar continuam gratuitas. O apoio é opcional, não é uma cobrança e não libera o curso nem qualquer benefício educacional.</p>${configured?`<section class="pix-panel"><p class="eyebrow">APOIO VOLUNTÁRIO VIA PIX</p><h2>Apoie no app do seu banco</h2>${renderPixQRCode(pix)}${pix.pixPayload?`<div class="pix-copy-block"><button id="copy-pix-payload" type="button"><span aria-hidden="true">📋</span> Copiar código Pix</button><p class="small-note">No mesmo celular, copie o código, abra seu banco e escolha <strong>Pix Copia e Cola</strong>. Escolha o valor e confirme apenas no aplicativo do banco.</p><details><summary>Mostrar código para copiar manualmente</summary><label for="pix-payload-text">Código Pix Copia e Cola</label><textarea id="pix-payload-text" rows="4" readonly>${esc(pix.pixPayload)}</textarea></details><p id="pix-payload-status" class="status-line" role="status" aria-live="polite"></p></div>`:''}<p>Os valores abaixo são sugestões. Você também pode contribuir com qualquer valor ou não contribuir.</p><fieldset class="pix-amount-options"><legend>Valor sugerido</legend><div class="pix-amount-choices">${pixSuggestedAmounts.map((amount)=>`<button type="button" class="secondary" data-pix-amount="${amount}" aria-pressed="false">${currency(amount)}</button>`).join('')}</div><div class="pix-custom-field"><label for="pix-custom-amount">Ou informe outro valor</label><div class="pix-input-wrap"><span aria-hidden="true">R$</span><input id="pix-custom-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Qualquer valor"></div></div><p id="pix-amount-status" class="small-note" role="status" aria-live="polite">Se escolher um valor, informe-o manualmente no aplicativo do seu banco.</p></fieldset><div class="pix-recipient"><p><strong>Recebedor:</strong> ${esc(pix.recipient)}</p><p><strong>Chave Pix:</strong><code class="pix-key">${esc(pix.key)}</code></p><button id="copy-pix" type="button">Copiar chave Pix</button><p id="pix-status" class="status-line" role="status" aria-live="polite"></p></div><p class="small-note">Se preferir, copie a chave e conclua a transferência no aplicativo do seu banco. Antes de confirmar, confira se o recebedor é <strong>${esc(pix.recipient)}</strong> e digite o valor desejado.</p><p class="small-note">O apoio é enviado diretamente ao recebedor indicado. A destinação dos valores será informada quando houver arrecadação.</p></section>`:'<p class="notice">O Pix ainda não está configurado. Não há cobrança nem transferência disponível.</p>'}</section>`;
  bindPixQRCode(main);
  const custom=document.querySelector('#pix-custom-amount'),amountStatus=document.querySelector('#pix-amount-status');
  const amountButtons=[...document.querySelectorAll('[data-pix-amount]')];
@@ -583,10 +583,10 @@ async function renderSupport(){
 }
 let supportView=0;
 const pageDetails = {
-  inicio: ['Radar em Foco: cursos gratuitos, tecnologia e IA','Trilhas gratuitas, laboratório Python no navegador e notícias do Brasil e do mundo. Aprenda no seu ritmo no RadarCode.'],
-  cursos: ['Trilhas de cursos','Explore as trilhas originais do RadarCode e cursos com certificado gratuito do Aprenda Mais e da Escola Virtual.Gov.'],
+  inicio: ['Radar em Foco: curso de programação e IA, tecnologia e notícias','Curso de programação e IA em português e notícias gratuitas do Brasil e do mundo. Aprenda no seu ritmo no RadarCode.'],
+  cursos: ['Curso Radar Code Academy','Conheça o curso de programação e IA e os cursos com certificado gratuito do Aprenda Mais e da Escola Virtual.Gov.'],
   progresso: ['Meu progresso e certificados','Acompanhe unidades concluídas e emita seu comprovante local de curso livre.'],
-  apoio: ['Apoie via Pix','A contribuição é voluntária. O conteúdo continua gratuito, com ou sem apoio.'],
+  apoio: ['Apoie via Pix','A contribuição é voluntária. As notícias continuam gratuitas, com ou sem apoio.'],
   buscar: ['Busca no currículo','Encontre aulas e oficinas originais do RadarCode.'],
 };
 function updatePageMeta(route,item,query){
