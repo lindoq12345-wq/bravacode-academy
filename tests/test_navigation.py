@@ -2537,6 +2537,73 @@ class NavigationTest(unittest.TestCase):
                     expect(self.page.locator(seletor)).to_have_count(0)
                     self.assertFalse(self.page.evaluate("Boolean(window.__swarmCursores)"))
 
+    def test_ciberseguranca_lab_end_to_end(self):
+        self.page.goto(self.url + "#cursos")
+        self.page.get_by_role("link", name="Abrir laboratório de Cibersegurança").click()
+        expect(self.page.get_by_role("heading", name="Cibersegurança Lab")).to_be_visible()
+        expect(self.page.locator("#cs-reviewed")).to_have_text("0")
+        self.page.locator('[data-action="review"]').click()
+        expect(self.page.locator("#cs-feedback")).to_contain_text("Reconsidere")
+        expect(self.page.locator("#cs-reviewed")).to_have_text("1")
+        expect(self.page.locator("#cs-correct")).to_have_text("0")
+        for index, action in enumerate(("allow","contain","contain","review","allow","contain","review","allow")):
+            self.page.locator(f'[data-action="{action}"]').click()
+            expect(self.page.locator("#cs-feedback")).to_contain_text("Correto!")
+            expect(self.page.locator("#cs-correct")).to_have_text(str(index+1))
+            self.page.locator("#cs-next").click()
+        expect(self.page.locator("#cs-pending")).to_have_text("0")
+        self.page.locator("#cs-reset").click()
+        expect(self.page.locator("#cs-reviewed")).to_have_text("0")
+        expect(self.page.locator("#cs-pending")).to_have_text("8")
+        expect(self.page.locator(".sd-lesson")).to_have_count(10)
+        for index, answer in enumerate((1,2,0,1,0,2,1,0,1,2)):
+            card = self.page.locator(".sd-lesson").nth(index)
+            card.locator("summary").click()
+            if index == 0:
+                card.locator('input[value="0"]').check()
+                card.get_by_role("button", name="Verificar resposta").click()
+                expect(card.locator(".sd-feedback")).to_contain_text("Ainda não")
+            card.locator(f'input[value="{answer}"]').check()
+            card.get_by_role("button", name="Verificar resposta").click()
+            expect(card.locator(".sd-feedback")).to_contain_text("Correto!")
+            card.locator("summary").click()
+        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
+        self.page.reload()
+        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
+        self.assertIsNone(self.page.evaluate("localStorage.getItem('bravacode.system-design.v1')"))
+        for _ in range(2):
+            current = self.page.locator("html").get_attribute("data-theme")
+            self.page.locator("#sd-theme").click()
+            expect(self.page.locator("html")).to_have_attribute("data-theme","dark" if current == "light" else "light")
+            for width in (320,390,1280):
+                with self.subTest(width=width, theme=current):
+                    self.page.set_viewport_size({"width":width,"height":850})
+                    self.page.evaluate("document.fonts.ready")
+                    dimensions = self.page.evaluate("""() => ({
+                      width: innerWidth, content: document.documentElement.scrollWidth,
+                      overflow: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).slice(0,10).map(el => ({tag:el.tagName,id:el.id,cls:String(el.className)}))
+                    })""")
+                    self.assertLessEqual(dimensions["content"],dimensions["width"]+1,str(dimensions))
+                    expect(self.page.locator("#swarm-cursores,#swarm-toggle")).to_have_count(0)
+        self.page.get_by_role("link",name="Sala de estudo",exact=False).click()
+        expect(self.page.get_by_role("link",name="Cibersegurança Lab",exact=False)).to_be_visible()
+
+    def test_ciberseguranca_lab_offline_and_no_js(self):
+        self.page.evaluate("navigator.serviceWorker.ready")
+        self.page.wait_for_function("Boolean(navigator.serviceWorker.controller)")
+        self.context.set_offline(True)
+        self.page.goto(self.url + "ciberseguranca.html")
+        expect(self.page.locator(".sd-lesson")).to_have_count(10)
+        self.page.locator('[data-action="allow"]').click()
+        expect(self.page.locator("#cs-correct")).to_have_text("1")
+        no_js = self.browser.new_context(java_script_enabled=False, service_workers="block")
+        self.addCleanup(no_js.close)
+        page = no_js.new_page()
+        page.goto(self.url + "ciberseguranca.html")
+        expect(page.get_by_role("heading",name="Cibersegurança Lab")).to_be_visible()
+        expect(page.locator("noscript ol li")).to_have_count(10)
+        expect(page.get_by_role("link",name="Catálogo",exact=False).first).to_be_visible()
+
     def test_system_design_lab_end_to_end(self):
         self.page.goto(self.url + "#cursos")
         link = self.page.get_by_role("link", name="Abrir laboratório de System Design", exact=False)

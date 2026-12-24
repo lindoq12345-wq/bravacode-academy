@@ -1,0 +1,47 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {scenarios, actions, evaluateDecision, scoreDecisions, normalizeDecisions, modules, normalizeProgress, checkAnswer} from "./ciberseguranca-core.js";
+
+test("Oito alertas fictícios com três escolhas, feedback e decisão correta", () => {
+  assert.equal(scenarios.length,8);
+  assert.equal(new Set(scenarios.map(s=>s.id)).size,8);
+  for (const scenario of scenarios) {
+    assert.ok(scenario.detail && scenario.evidence && scenario.reason);
+    assert.equal(actions.filter(action=>evaluateDecision(scenario.id,action).correct).length,1);
+  }
+  assert.throws(()=>evaluateDecision("inexistente","allow"),RangeError);
+  assert.throws(()=>evaluateDecision("login","inválido"),RangeError);
+});
+test("Pontuação revisável e sem duplicar o mesmo evento", () => {
+  assert.deepEqual(scoreDecisions({}),{reviewed:0,correct:0,pending:8});
+  const attempted={login:"review",phishing:"contain"};
+  assert.deepEqual(scoreDecisions(attempted),{reviewed:2,correct:1,pending:6});
+  attempted.login="allow";
+  assert.deepEqual(scoreDecisions(attempted),{reviewed:2,correct:2,pending:6});
+  assert.deepEqual(normalizeDecisions({login:"allow",unknown:"allow",phishing:"bad"}),{login:"allow"});
+  assert.deepEqual(normalizeDecisions(null),{});
+  assert.deepEqual(scoreDecisions(Object.fromEntries(scenarios.map(s=>[s.id,s.action]))),{reviewed:8,correct:8,pending:0});
+});
+test("Dez módulos, perguntas e progresso isolado por trilha", () => {
+  assert.equal(modules.length,10);
+  assert.equal(new Set(modules.map(m=>m.id)).size,10);
+  for (const m of modules) {
+    assert.ok(m.lesson && m.example && m.practice && m.question && m.explanation);
+    assert.equal(m.options.length,3);
+    assert.equal(m.options.filter((_,i)=>checkAnswer(m.id,i)).length,1);
+  }
+  assert.deepEqual(normalizeProgress(["incidentes","incidentes","cache","fundamentos"]),["fundamentos","incidentes"]);
+  assert.deepEqual(normalizeProgress(null),[]);
+  assert.equal(checkAnswer("inexistente",0),false);
+});
+test("Publicação, catálogo e navegação offline", () => {
+  const read = path => readFileSync(new URL(path,import.meta.url),"utf8");
+  for (const file of ["index.html","app.js","estudar.html","sitemap.xml"]) assert.match(read(file),/ciberseguranca\.html/);
+  for (const file of ["ciberseguranca.html","ciberseguranca.css","ciberseguranca.js","ciberseguranca-core.js"]) {
+    assert.ok(read("build.mjs").includes(`"${file}"`));
+    assert.ok(read("service-worker.js").includes(`"./${file}"`));
+  }
+  assert.match(read("ciberseguranca.js"),/bravacode\.ciberseguranca\.v1/);
+  assert.doesNotMatch(read("ciberseguranca.js"),/fetch\(|XMLHttpRequest|WebSocket|swarm-cursores/);
+});
