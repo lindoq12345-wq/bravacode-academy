@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <title>Cibersegurança Lab · Radar Code Academy</title>
+  <meta name="description" content="Aprenda cibersegurança defensiva na prática: dez módulos, exercícios e simulador de triagem de segurança gratuito.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/ciberseguranca.html">
+  <link rel="icon" href="./radar-canivete-icone-512.png">
+  <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
+  <link rel="stylesheet" href="./system-design.css">
+  <script type="module" src="./ciberseguranca.js"></script>
+  <link rel="stylesheet" href="./ciberseguranca.css">
+</head>
+<body class="sd-page cs-page">
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <header class="sd-header">
+    <a class="brand" href="./#inicio" aria-label="Radar em Foco, início"><span class="brand-mark">&lt;/&gt;</span><span>Radar <small>EM FOCO</small></span></a>
+    <nav aria-label="Menu do laboratório"><a href="./#cursos">📚 Catálogo</a><a href="./estudar.html">🎓 Sala de estudo</a><button type="button" id="sd-theme" aria-pressed="false">☀️ Tema claro</button></nav>
+  </header>
+  <main id="conteudo" class="sd-main" tabindex="-1">
+    <section class="sd-hero" aria-labelledby="sd-title">
+      <p class="sd-kicker"><span aria-hidden="true">◉</span> RADAR CODE ACADEMY · LABORATÓRIO GRATUITO</p>
+      <h1 id="sd-title">Cibersegurança <span>Lab</span></h1>
+      <p>Aprenda a proteger sistemas, redes e pessoas. Pratique decisões de segurança e resposta a incidentes em um ambiente fictício, sem sair da Academy.</p>
+      <div class="sd-tags"><span>10 módulos</span><span>10 exercícios</span><span>8 cenários interativos</span><span>100% gratuito</span></div>
+      <div class="sd-actions"><a class="sd-primary" href="#simulador">🛡️ Experimentar simulador</a><a href="#trilha">Explorar trilha →</a></div>
+    </section>
+    <section class="sd-panel sd-simulator" id="simulador" aria-labelledby="sd-sim-title">
+      <header><p class="sd-kicker">LAB 01 · CENTRAL DE SEGURANÇA (SOC)</p><h2 id="sd-sim-title">Qual é a decisão segura?</h2><p>Analise os alertas de uma empresa fictícia, escolha a ação mais adequada e receba feedback.</p></header>
+      <div class="sd-lab-grid">
+        <div class="sd-controls">
+          <label for="cs-case">Cenário</label>
+          <select id="cs-case"></select>
+          <p class="sd-note">Selecione a decisão. Você pode revisar e tentar de novo.</p>
+          <button type="button" data-action="allow">✅ Permitir</button>
+          <button type="button" data-action="review">🔎 Investigar</button>
+          <button type="button" data-action="contain">🛡️ Conter / bloquear</button>
+          <button type="button" id="cs-next">Próximo cenário →</button>
+          <button type="button" id="cs-reset">↻ Reiniciar simulação</button>
+        </div>
+        <div class="sd-visual cs-visual">
+          <span class="cs-icon" id="cs-icon" aria-hidden="true">🔑</span>
+          <p class="sd-kicker" id="cs-case-label">CENÁRIO 01 DE 08</p>
+          <h3 id="cs-case-title">Acesso habitual</h3>
+          <p id="cs-detail">Funcionária usa dispositivo cadastrado, autenticação multifator aprovada e horário habitual.</p>
+          <div class="cs-evidence"><strong>Indícios</strong><p id="cs-evidence">Identidade validada · local conhecido · MFA aprovado</p></div>
+          <p class="cs-feedback sd-feedback" id="cs-feedback" role="status" aria-live="polite">Selecione uma ação para avaliar.</p>
+        </div>
+      </div>
+      <div class="sd-metrics" aria-live="polite" aria-atomic="true">
+        <div><span>Analisados</span><strong id="cs-reviewed">0</strong></div><div><span>Acertos</span><strong id="cs-correct">0</strong></div><div><span>Pendentes</span><strong id="cs-pending">8</strong></div>
+      </div>
+      <p class="sd-note">Simulação didática com dados fictícios. As ações são apenas decisões locais: não acessam redes, dispositivos ou contas reais. Em situações reais, siga a autorização e os procedimentos da organização.</p>
+      <noscript><p>Ative JavaScript para praticar a triagem dos oito alertas simulados.</p></noscript>
+    </section>
+    <section id="trilha" class="sd-panel" aria-labelledby="sd-path-title">
+      <header><p class="sd-kicker">TRILHA DE APRENDIZAGEM</p><h2 id="sd-path-title">Dos fundamentos à defesa de sistemas</h2><p>Estude cada conceito, faça o desafio e responda ao quiz para registrar seu avanço.</p></header>
+      <div class="sd-progress"><label for="sd-progress">Progresso desta trilha <strong id="sd-progress-label">0 de 10 módulos</strong></label><progress id="sd-progress" max="10" value="0"></progress><small>Salvo apenas neste navegador, sem cadastro.</small></div>
+      <noscript><ol><li>Fundamentos</li><li>Identidade e MFA</li><li>Redes e firewall</li><li>Engenharia social e phishing</li><li>Criptografia e TLS</li><li>Aplicações web seguras</li><li>Gestão de vulnerabilidades</li><li>Privacidade e backups</li><li>Monitoramento e SOC</li><li>Resposta a incidentes e carreira</li></ol></noscript>
+      <div class="sd-lessons" id="sd-lessons"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Radar em Foco · Educação gratuita · Conteúdo original.</span><a href="./#cursos">Voltar ao catálogo</a><span>Curso livre, sem equivalência a diploma reconhecido pelo MEC.</span></footer>
+</body>
+</html>

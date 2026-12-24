@@ -1,0 +1,11 @@
+.cs-page .sd-hero,.cs-page .sd-panel {animation:none}
+.cs-visual {justify-content:flex-start;align-items:stretch;gap:.8rem;text-align:left;min-height:310px}
+.cs-visual h3 {font-size:clamp(1.35rem,3vw,1.9rem);margin:0;overflow-wrap:anywhere}
+.cs-visual p {margin:0;line-height:1.55;overflow-wrap:anywhere}
+.cs-icon {display:grid;place-items:center;width:3.2rem;height:3.2rem;font-size:1.7rem;background:var(--raised);border:1px solid var(--line);border-radius:14px}
+.cs-evidence {background:var(--surface);padding:.85rem;border-radius:12px;border:1px solid var(--line)}
+.cs-evidence p {color:var(--muted);font-size:.9rem;margin:.35rem 0 0}
+.cs-feedback {padding:.8rem;border-left:4px solid var(--control-border);background:var(--surface);border-radius:8px}
+.cs-feedback[data-result=correct] {border-color:var(--good)}
+.cs-feedback[data-result=incorrect] {border-color:var(--bad)}
+.cs-page button[data-action][aria-pressed=true] {outline:2px solid var(--strong);outline-offset:2px}
