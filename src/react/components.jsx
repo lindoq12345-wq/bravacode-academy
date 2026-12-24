@@ -52,7 +52,7 @@ export function parseStatValue(value) {
   return { prefix: match[1], number: Number(match[2]), suffix: match[3] };
 }
 
-export function StatCard({ value, label }) {
+export function StatCard({ value, label, href }) {
   const ref = React.useRef(null);
   // O SSR e a primeira renderização do cliente mostram o valor final:
   // a contagem só acontece depois, via efeito, sem quebrar a hidratação.
@@ -91,7 +91,7 @@ export function StatCard({ value, label }) {
 
   return (
     <div className="react-stat" ref={ref}>
-      <strong>{display}</strong>
+      {href ? <a href={href}><strong>{display}</strong></a> : <strong>{display}</strong>}
       <span>{label}</span>
     </div>
   );
@@ -105,7 +105,7 @@ export function DashboardStats({ newsCount, vagasCount, liveCount }) {
       <StatCard value={String(newsCount)} label="notícias no Radar" />
       {typeof vagasCount === "number" ? <StatCard value={String(vagasCount)} label="vagas abertas" /> : null}
       {typeof liveCount === "number" ? <StatCard value={String(liveCount)} label="canais ao vivo agora" /> : null}
-      <StatCard value="R$ 97" label="lançamento do curso" />
+      <StatCard value="R$ 97" label="lançamento do curso" href="./vendas.html" />
     </div>
   );
 }

@@ -1773,7 +1773,7 @@ class NavigationTest(unittest.TestCase):
         self.page.keyboard.press("Tab")
         expect(self.page.locator("[href='#cursos'][data-route]")).to_be_focused()
         self.page.keyboard.press("Enter")
-        expect(self.page.locator("main .catalog")).to_be_visible()
+        expect(self.page.locator("main .lock-card")).to_be_visible()
         expect(self.page.locator("main")).to_be_focused()
         expect(toggle).to_have_attribute("aria-expanded", "false")
         self.page.locator(".skip").focus()
@@ -1834,84 +1834,38 @@ class NavigationTest(unittest.TestCase):
         self.page.set_viewport_size({"width": 768, "height": 800})
         expect(toggle).to_be_focused()
 
-    def test_next_lesson_with_existing_progress(self):
-        link = self.page.locator(".study-link")
-        expect(link).to_have_attribute("href", "#python-01")
-        self.page.evaluate("localStorage.setItem('bravacode.progress', JSON.stringify(['python-01', 'python-03']))")
-        self.page.reload()
-        expect(link).to_have_attribute("href", "#python-02")
-        expect(self.page.locator("#python-track-progress")).to_have_attribute("value", "2")
-        self.page.evaluate("""localStorage.setItem('bravacode.progress', JSON.stringify(
-          Array.from({length:40}, (_,i) => 'python-' + String(i+1).padStart(2,'0'))))""")
-        self.page.reload()
-        expect(link).to_have_attribute("href", "#python-01")
-        expect(link).to_contain_text("Revisar primeira aula")
-        expect(self.page.locator("#python-track-progress")).to_have_attribute("value", "40")
-
-    def test_aprenda_mais_courses_are_additive_and_link_to_the_provider(self):
-        self.page.goto(self.url + "#cursos")
-        external = self.page.get_by_role("region", name="Cursos gratuitos no Aprenda Mais")
-        expect(external).to_be_visible()
-        expect(self.page.get_by_role("heading", name="Introdução ao HTML na prática")).to_be_visible()
-        expect(self.page.get_by_role("heading", name="Introdução à proteção digital")).to_be_visible()
-        expect(self.page.get_by_role("heading", name="Módulos da formação")).to_be_visible()
-        for title, hours, course_id, issuer in [
-            ("Python Fundamental 1", "20h", "3469", "IFSC"),
-            ("Inteligência Artificial I", "40h", "3366", "IFTM"),
-        ]:
-            with self.subTest(course=title):
-                card = external.get_by_role("region", name=title)
-                expect(card).to_contain_text(hours)
-                expect(card).to_contain_text(issuer)
-                expect(card).to_contain_text("31/01/2027")
-                target = f"https://aprendamais.mec.gov.br/course/info.php?id={course_id}"
-                self.context.route(target, lambda route: route.fulfill(body="Aprenda Mais"))
-                link = card.get_by_role("link", name=f"Ver {title} no Aprenda Mais", exact=False)
-                expect(link).to_have_attribute("href", target)
-                expect(link).to_have_attribute("rel", "noopener noreferrer")
-                link.focus()
-                with self.page.expect_popup() as opened:
-                    link.press("Enter")
-                popup = opened.value
-                expect(popup).to_have_url(target)
-                popup.close()
-                expect(self.page).to_have_url(self.url + "#cursos")
-        self.page.set_viewport_size({"width": 320, "height": 844})
-        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
-
-    def test_official_catalogs_distinguish_mec_and_escola_virtual(self):
-        self.page.set_viewport_size({"width": 320, "height": 844})
-        self.page.goto(self.url + "#cursos")
-        mec = self.page.get_by_role("region", name="Cursos gratuitos no Aprenda Mais")
-        evg = self.page.get_by_role("region", name="Cursos gratuitos na Escola Virtual.Gov")
-        expect(mec.locator("h3")).to_have_count(6)
-        expect(evg.locator("h3")).to_have_count(4)
-        expect(mec.get_by_role("region", name="HTML5:", exact=False)).to_contain_text("ensino técnico ou graduação")
-        expect(evg.get_by_role("region", name="Aprendendo com Python")).to_contain_text("Certificado gratuito pela Enap")
-        expect(evg.get_by_role("link", name="Ver Aprendendo com Python", exact=False)).to_have_attribute(
-            "href", "https://www.escolavirtual.gov.br/cursos/aprendendo-com-python")
-        expect(evg.get_by_role("link", name="Ver catálogo da Escola Virtual.Gov")).to_be_visible()
-        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 320)
-        self.page.goto(self.url + "#buscar?q=LGPD")
-        expect(self.page.get_by_role("region", name="Cursos gratuitos na Escola Virtual.Gov").locator("h3")).to_have_count(1)
-
-    def test_search_and_offline_navigation(self):
-        query = self.page.get_by_role("searchbox")
-        query.fill("RAG")
-        query.press("Enter")
-        expect(self.page.locator(".search-results h1")).to_contain_text("RAG")
-        expect(self.page.locator(".search-results a").first).to_be_visible()
+    def test_locked_routes_and_offline_navigation(self):
+        self.page.goto(self.url + "#python-01")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_be_visible()
         self.page.evaluate("navigator.serviceWorker.ready")
         self.page.wait_for_function("Boolean(navigator.serviceWorker.controller)")
         self.context.set_offline(True)
         self.page.reload()
-        expect(self.page.locator(".search-results h1")).to_contain_text("RAG")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
         self.page.locator(".brand").click()
-        expect(self.page.locator(".study-link")).to_be_visible()
+        expect(self.page.locator(".study-link")).to_have_attribute("href", "./vendas.html")
         self.page.locator("#nav-toggle").click()
         self.page.locator("[data-route][href='#progresso']").click()
-        expect(self.page.locator("h1")).to_have_text("Meu progresso")
+        expect(self.page.locator("h1")).to_have_text("Conteúdo exclusivo para assinantes")
 
+    def test_home_python_module_is_locked_for_subscribers(self):
+        expect(self.page.locator(".study-link")).to_have_attribute("href", "./vendas.html")
+        self.page.goto(self.url + "#python-01")
+        expect(self.page.get_by_role("heading", level=1)).to_have_text("Conteúdo exclusivo para assinantes")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+        )
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("script[src*='python-lab.js']")).to_have_count(0)
+        expect(self.page.locator("script[src*='courses.js']")).to_have_count(0)
+        self.page.goto(self.url + "#modulo-1")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        self.assertEqual(True, self.page.evaluate(
+            "document.documentElement.scrollWidth <= window.innerWidth"))
 
     def test_career_course_is_locked_for_subscribers(self):
         self.page.goto(self.url + "ingles-entrevistas.html")
@@ -2581,29 +2535,6 @@ class NavigationTest(unittest.TestCase):
         }""")
         self.page.locator("#install-app").click()
         self.page.wait_for_function("window.bravaInstallPromptCalled === true")
-
-    @unittest.skipUnless(os.environ.get("BRAVACODE_TEST_PYODIDE") == "1",
-                         "Execute com BRAVACODE_TEST_PYODIDE=1 e acesso à CDN ou fixtures oficiais.")
-    def test_lab_runs_python_in_real_worker(self):
-        context = self.browser.new_context(service_workers="block")
-        self.addCleanup(context.close)
-        context.route("**/npm/codemirror@*/**", lambda route: route.abort())
-        cache = os.environ.get("BRAVACODE_PYODIDE_FIXTURES")
-        if cache:
-            mime = {"mjs":"application/javascript","wasm":"application/wasm","zip":"application/zip","json":"application/json"}
-            def route_pyodide(route):
-                name = route.request.url.split("/")[-1].split("?")[0]
-                source = Path(cache) / name
-                if source.is_file():
-                    route.fulfill(path=str(source), content_type=mime.get(source.suffix[1:],"application/octet-stream"),
-                                  headers={"Access-Control-Allow-Origin":"*","Cross-Origin-Resource-Policy":"cross-origin"})
-                else: route.continue_()
-            context.route("https://cdn.jsdelivr.net/pyodide/v314.0.8/full/**",route_pyodide)
-        page = context.new_page()
-        page.goto(self.url + "#python-01")
-        page.locator("#python-code").fill("print(6 * 7)")
-        page.locator("#run-python").click()
-        expect(page.locator("#python-output")).to_contain_text("42",timeout=35000)
 
 if __name__ == "__main__":
     if os.environ.get("CI"):

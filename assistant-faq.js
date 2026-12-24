@@ -23,7 +23,7 @@ export function answerAssistantQuestion(value) {
   if (!question) return "Escreva uma dúvida sobre cursos, estudos ou recursos do Radar em Foco.";
 
   if (hasAny(question, ["certificado", "comprovante", "diploma"])) {
-    return "O comprovante de conclusão é gratuito e local. O Radar em Foco oferece cursos livres: ele não tem validação pública e não equivale a diploma reconhecido pelo MEC.";
+    return "O certificado de conclusão do curso Radar Code Academy é liberado ao concluir o curso, pela Hotmart ou pela Kiwify. O Radar em Foco oferece cursos livres: o certificado não equivale a diploma reconhecido pelo MEC.";
   }
 
   if (hasAny(question, ["pix", "apoio", "contribuir", "doar", "preco", "pagar", "pagamento", "gratuito", "gratuita", "gratuitos", "gratuitas", "gratis"])) {
@@ -31,7 +31,7 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["progresso", "salvar", "sincronizar", "sincronizacao", "conta", "dispositivo"])) {
-    return "Seu progresso fica salvo neste navegador. A sincronização entre dispositivos depende de uma conta e de um projeto Supabase configurado; se essa opção não estiver ativa, os dados não serão sincronizados.";
+    return "Depois da compra, seu progresso fica na área de membros da Hotmart ou da Kiwify. Sem compra, não há progresso salvo no site.";
   }
 
   if (hasAny(question, ["projeto", "ideia"])) {
@@ -39,24 +39,24 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["n8n", "automacao", "oficina"])) {
-    return "O Radar em Foco tem oficinas de automação com IA e n8n. Abra a seção Cursos e procure pelas oficinas para ver as atividades e os materiais disponíveis.";
+    return "As oficinas de automação com IA e n8n fazem parte do curso Radar Code Academy. Veja o curso na página de vendas.";
   }
 
   if (hasAny(question, ["arquitetura", "sistema"])) {
-    return "A trilha de Arquitetura de Software com IA aborda decisões de projeto, documentação e uso responsável de IA. Você a encontra na seção Cursos.";
+    return "A trilha de Arquitetura de Software com IA faz parte do curso Radar Code Academy. Veja o curso na página de vendas.";
   }
 
   if (hasAny(question, ["python", "comecando", "comecar", "iniciante", "primeiro"])) {
-    return "Se está começando, siga a trilha de Python, que tem 40 aulas, na ordem e pratique os exercícios antes de avançar. Depois, você pode explorar os módulos de IA e as oficinas.";
+    return "Se está começando, o curso Radar Code Academy começa pela trilha de Python, com 40 aulas, e segue para os módulos de IA. Custa R$ 97 no lançamento, na Hotmart ou na Kiwify.";
   }
 
   if (hasAny(question, ["curso", "cursos", "trilha", "trilhas", "estudar", "aprender"])) {
-    return "A plataforma reúne 40 aulas de Python, conteúdos de Fundamentos de IA e LLMs e prompts, além de uma trilha de Arquitetura de Software com IA e oficinas de automação com n8n. Abra Cursos para explorar o currículo.";
+    return "O curso Radar Code Academy tem 119 aulas em 18 módulos: Python, Fundamentos de IA e LLMs, Arquitetura de Software com IA e oficinas de automação com n8n. Custa R$ 97 no lançamento, na Hotmart ou na Kiwify.";
   }
 
   if (hasAny(question, ["ola", "oi", "bom dia", "boa tarde", "boa noite"])) {
-    return "Olá! Posso responder dúvidas comuns sobre cursos, Python, projetos, certificados, Pix e progresso. O que você gostaria de saber?";
+    return "Olá! Posso responder dúvidas comuns sobre o curso, Python, projetos, certificados, Pix e as notícias gratuitas. O que você gostaria de saber?";
   }
 
-  return "Ainda não tenho uma resposta pronta para essa pergunta. Posso ajudar com cursos, Python, ideias de projeto, certificado, Pix ou progresso. Evite enviar dados pessoais.";
+  return "Ainda não tenho uma resposta pronta para essa pergunta. Posso ajudar com o curso, Python, ideias de projeto, certificado, Pix ou as notícias gratuitas. Evite enviar dados pessoais.";
 }

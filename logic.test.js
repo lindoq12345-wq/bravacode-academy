@@ -242,7 +242,8 @@ test("PWA declara instalação, ícones válidos e cache do app shell", () => {
   const worker = readFileSync(new URL("./service-worker.js", import.meta.url), "utf8");
   assert.match(worker, /caches\.open\(CACHE_NAME\).*addAll/);
   assert.doesNotMatch(worker, /ignoreSearch/);
-  assert.match(worker, /certificates\.js\?v=0\.4\.0-intl5/);
+  assert.match(worker, /"\.\/vendas\.html"/);
+  assert.doesNotMatch(worker, /certificates\.js\?v=0\.4\.0-intl5/);
 });
 
 
