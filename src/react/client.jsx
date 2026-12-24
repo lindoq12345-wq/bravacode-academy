@@ -1,5 +1,6 @@
 import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
+import { Analytics } from "@vercel/analytics/react";
 import { PAGES } from "./pages.jsx";
 import { bindTheme } from "../../theme.js";
 
@@ -32,7 +33,12 @@ if (root) {
   const Page = PAGES[page];
   if (Page) {
     const initial = window.__REACT_INITIAL__ ?? {};
-    const element = <Page {...initial} />;
+    const element = (
+      <>
+        <Page {...initial} />
+        <Analytics />
+      </>
+    );
     if (root.dataset.ssr === "1") {
       hydrateRoot(root, element);
     } else {

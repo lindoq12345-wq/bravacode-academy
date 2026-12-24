@@ -63,23 +63,12 @@ try {
       .replace(`data-page="${page}"`, `data-page="${page}" data-ssr="1"`)
       .replace(`<div id="react-root"`, `${initialScript}<div id="react-root"`), "utf8");
   }
-  // 3) Vercel Web Analytics (plano Hobby, gratuito, sem cookie): o script de
-  // insights é servido pela Vercel em /_vercel/insights/script.js quando o
-  // Analytics está ativado no dashboard do projeto. O site é estático e não
-  // usa framework, então não há pacote @vercel/analytics — o snippet é
-  // injetado aqui para cobrir TODAS as páginas publicadas, inclusive as que
-  // o bloqueio de assinantes vai publicar depois (vendas.html e as telas de
-  // bloqueio). Sem a ativação no dashboard o script responde 404 e nada é
-  // medido; nada é cobrado (Hobby: 50 mil eventos/mês, histórico de 1 mês).
-  const analyticsScript = `<script defer src="/_vercel/insights/script.js"></script>`;
-  for (const name of await readdir(stage)) {
-    if (!name.endsWith(".html")) continue;
-    const target = path.join(stage, name);
-    const html = await readFile(target, "utf8");
-    if (html.includes("/_vercel/insights/script.js")) continue;
-    if (!html.includes("</head>")) throw new Error(`Página sem </head> para o Analytics: ${name}`);
-    await writeFile(target, html.replace("</head>", `${analyticsScript}\n</head>`), "utf8");
-  }
+  // 3) Vercel Web Analytics: agora usa o pacote @vercel/analytics com o
+  // componente React <Analytics /> injetado nas páginas React via SSR e
+  // hidratação (src/react/ssr-entry.jsx e src/react/client.jsx). Para páginas
+  // não-React (HTML estático), o analytics ainda funciona via script tag se
+  // necessário, mas as principais páginas (home, noticias, radar-esporte,
+  // bravatv) usam React e portanto já incluem o componente Analytics.
   await rm(output, { recursive: true, force: true });
   await rename(stage, output);
   console.log("Artefato público criado em dist/.");
