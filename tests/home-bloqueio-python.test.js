@@ -17,6 +17,9 @@ test("home: botão Começar com Python leva para a página de vendas", () => {
   const page = contents("../index.html");
   assert.match(page, /href="\.\/vendas\.html">Começar com Python/);
   assert.match(page, /href="\.\/vendas\.html">Abrir a trilha Python/);
+  assert.match(page, /<a href="\.\/vendas\.html"><strong>R\$ 97<\/strong><\/a> lançamento/);
+  assert.doesNotMatch(page, /aprendamais\.mec\.gov\.br/);
+  assert.doesNotMatch(page, /escolavirtual\.gov\.br/);
   assert.doesNotMatch(page, /href="#modulo-1"/);
   assert.doesNotMatch(page, /href="#python-01"/);
   assert.doesNotMatch(page, /python-lab\.css/);
@@ -38,6 +41,12 @@ test("home (app.js): nenhuma rota de aula/lab; rotas de curso viram tela de bloq
   assert.match(app, new RegExp(HOTMART));
   assert.match(app, new RegExp(KIWIFY));
   assert.match(app, /href="\.\/vendas\.html">\$\{esc\(tr\('startPython'\)\)\}/);
+  assert.match(app, /<a href="\.\/vendas\.html"><strong>R\$ 97<\/strong><\/a> \$\{esc\(tr\('free'\)\)\}/);
+});
+
+test("home (React): o R$ 97 do quadro de números leva para a página de vendas", () => {
+  const components = contents("../src/react/components.jsx");
+  assert.match(components, /<StatCard value="R\$ 97" label="lançamento do curso" href="\.\/vendas\.html" \/>/);
 });
 
 test("JS do curso fora do que a home publica e do cache offline", () => {
