@@ -2576,9 +2576,15 @@ class NavigationTest(unittest.TestCase):
             self.page.locator("#sd-theme").click()
             expect(self.page.locator("html")).to_have_attribute("data-theme","dark" if current == "light" else "light")
             for width in (320,390,1280):
-                self.page.set_viewport_size({"width":width,"height":850})
-                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-                expect(self.page.locator("#swarm-cursores,#swarm-toggle")).to_have_count(0)
+                with self.subTest(width=width, theme=current):
+                    self.page.set_viewport_size({"width":width,"height":850})
+                    self.page.evaluate("document.fonts.ready")
+                    dimensions = self.page.evaluate("""() => ({
+                      width: innerWidth, content: document.documentElement.scrollWidth,
+                      overflow: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).slice(0,10).map(el => ({tag:el.tagName,id:el.id,cls:String(el.className)}))
+                    })""")
+                    self.assertLessEqual(dimensions["content"],dimensions["width"]+1,str(dimensions))
+                    expect(self.page.locator("#swarm-cursores,#swarm-toggle")).to_have_count(0)
         self.page.get_by_role("link",name="Sala de estudo",exact=False).click()
         expect(self.page.get_by_role("link",name="Cibersegurança Lab",exact=False)).to_be_visible()
 

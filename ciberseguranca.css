@@ -9,3 +9,19 @@
 .cs-feedback[data-result=correct] {border-color:var(--good)}
 .cs-feedback[data-result=incorrect] {border-color:var(--bad)}
 .cs-page button[data-action][aria-pressed=true] {outline:2px solid var(--strong);outline-offset:2px}
+/* Tamanhos intrínsecos de selects, textos longos e fontes variam por navegador. */
+.cs-page .sd-hero h1,.cs-page .sd-panel h2,.cs-page .sd-metrics span,
+.cs-page .sd-progress label,.cs-page .sd-complete,.cs-page .site-footer {overflow-wrap:anywhere}
+.cs-page .sd-controls,.cs-page .sd-visual,.cs-page .sd-lessons,
+.cs-page .sd-progress,.cs-page .sd-lesson,.cs-page .sd-quiz,.cs-page .sd-metrics div {min-width:0;min-inline-size:0;max-width:100%}
+.cs-page .sd-controls,.cs-page .sd-lessons,.cs-page .sd-progress,.cs-page .sd-quiz {grid-template-columns:minmax(0,1fr)}
+.cs-page .sd-controls select,.cs-page .sd-controls button,.cs-page .sd-progress progress {min-width:0;max-width:100%}
+.cs-page .sd-lesson summary .sd-complete {flex:0 1 auto;min-width:0}
+.cs-page .sd-lesson summary > span:first-child,.cs-page .sd-lesson summary::after {flex:none}
+@media(max-width:380px) {
+  .cs-page .sd-hero h1 {font-size:clamp(1.65rem,9.3vw,2.25rem);letter-spacing:-.04em}
+  .cs-page .sd-header nav {min-width:0;max-width:100%}
+  .cs-page .sd-controls,.cs-page .sd-visual {padding:.8rem}
+  .cs-page .sd-metrics {gap:.35rem}
+  .cs-page .sd-metrics div {padding:.45rem}
+}
