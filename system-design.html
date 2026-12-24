@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d1a">
+  <title>System Design Lab · Radar Code Academy</title>
+  <meta name="description" content="Aprenda arquitetura de sistemas na prática: dez módulos, exercícios e simulador de distribuição de carga gratuito.">
+  <link rel="canonical" href="https://bravacode-academy.vercel.app/system-design.html">
+  <link rel="icon" href="./radar-canivete-icone-512.png">
+  <link rel="stylesheet" href="./style.css?v=0.4.1-certificado1">
+  <link rel="stylesheet" href="./system-design.css">
+  <script type="module" src="./system-design.js"></script>
+</head>
+<body class="sd-page">
+  <a class="skip" href="#conteudo">Ir ao conteúdo</a>
+  <header class="sd-header">
+    <a class="brand" href="./#inicio" aria-label="Radar em Foco, início"><span class="brand-mark">&lt;/&gt;</span><span>Radar <small>EM FOCO</small></span></a>
+    <nav aria-label="Menu do laboratório"><a href="./#cursos">📚 Catálogo</a><a href="./estudar.html">🎓 Sala de estudo</a><button type="button" id="sd-theme" aria-pressed="false">☀️ Tema claro</button></nav>
+  </header>
+  <main id="conteudo" class="sd-main" tabindex="-1">
+    <section class="sd-hero" aria-labelledby="sd-title">
+      <p class="sd-kicker"><span aria-hidden="true">◉</span> RADAR CODE ACADEMY · LABORATÓRIO GRATUITO</p>
+      <h1 id="sd-title">System Design <span>Lab</span></h1>
+      <p>Aprenda a projetar sistemas escaláveis na prática. Explore arquitetura, cache, bancos, microsserviços e segurança, sem sair da Academy.</p>
+      <div class="sd-tags"><span>10 módulos</span><span>10 exercícios</span><span>Simulação interativa</span><span>100% gratuito</span></div>
+      <div class="sd-actions"><a class="sd-primary" href="#simulador">⚡ Experimentar simulador</a><a href="#trilha">Explorar trilha →</a></div>
+    </section>
+    <section class="sd-panel sd-simulator" id="simulador" aria-labelledby="sd-sim-title">
+      <header><p class="sd-kicker">LAB 01 · BALANCEAMENTO DE CARGA</p><h2 id="sd-sim-title">Como distribuir usuários?</h2><p>Altere a carga e a infraestrutura e observe como cada servidor se comporta.</p></header>
+      <div class="sd-lab-grid">
+        <div class="sd-controls">
+          <label for="sd-users">Usuários simultâneos <output id="sd-users-value" for="sd-users">3.000</output></label>
+          <input id="sd-users" type="range" min="0" max="10000" step="100" value="3000">
+          <label for="sd-servers">Servidores <output id="sd-servers-value" for="sd-servers">3</output></label>
+          <input id="sd-servers" type="range" min="1" max="6" step="1" value="3">
+          <label for="sd-strategy">Estratégia</label>
+          <select id="sd-strategy"><option value="balanced">Distribuição uniforme</option><option value="single">Servidor único</option></select>
+          <label class="sd-check"><input type="checkbox" id="sd-failure"> Simular falha do último servidor</label>
+          <button type="button" id="sd-reset">↻ Restaurar simulação</button>
+        </div>
+        <div class="sd-visual">
+          <div class="sd-request"><span aria-hidden="true">👥</span><strong id="sd-request-users">3.000</strong><small>Usuários simultâneos</small></div>
+          <div class="sd-connector" aria-hidden="true"></div>
+          <div class="sd-balancer" id="sd-router">⚖️ Balanceador</div>
+          <div class="sd-connector" aria-hidden="true"></div>
+          <div class="sd-nodes" id="sd-nodes" aria-label="Distribuição por servidor"></div>
+        </div>
+      </div>
+      <div class="sd-metrics" aria-live="polite" aria-atomic="true">
+        <div><span>Atendidos</span><strong id="sd-served">3.000</strong></div><div><span>Na fila</span><strong id="sd-queued">0</strong></div><div><span>Capacidade ativa</span><strong id="sd-capacity">3.000</strong></div>
+      </div>
+      <p class="sd-note">Modelo didático: 1.000 usuários por servidor ativo; carga inteira dividida sem perda, excedente em fila. Não é benchmark nem simulação de latência real. Experimente desligar um servidor para entender gargalos.</p>
+      <noscript><p>Ative o JavaScript para executar o simulador: na configuração inicial, três servidores recebem 1.000 usuários cada.</p></noscript>
+    </section>
+    <section id="trilha" class="sd-panel" aria-labelledby="sd-path-title">
+      <header><p class="sd-kicker">TRILHA DE APRENDIZAGEM</p><h2 id="sd-path-title">Do primeiro diagrama à entrevista</h2><p>Estude cada conceito, faça o desafio e responda ao quiz para registrar seu avanço.</p></header>
+      <div class="sd-progress"><label for="sd-progress">Progresso desta trilha <strong id="sd-progress-label">0 de 10 módulos</strong></label><progress id="sd-progress" max="10" value="0"></progress><small>Salvo apenas neste navegador, sem cadastro.</small></div>
+      <noscript><ol><li>Fundamentos de arquitetura</li><li>Balanceamento de carga</li><li>Cache e Redis</li><li>SQL e NoSQL</li><li>Replicação e sharding</li><li>Microsserviços</li><li>Sistemas distribuídos</li><li>Segurança</li><li>Escalabilidade</li><li>Entrevistas de System Design</li></ol></noscript>
+      <div class="sd-lessons" id="sd-lessons"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Radar em Foco · Educação gratuita · Conteúdo original.</span><a href="./#cursos">Voltar ao catálogo</a><span>Curso livre, sem equivalência a diploma reconhecido pelo MEC.</span></footer>
+</body>
+</html>
