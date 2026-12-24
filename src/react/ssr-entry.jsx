@@ -4,6 +4,7 @@ import React from "react";
 // para casar o DOM do servidor com o do cliente — sem eles, a hidratação
 // falha com erro #418 (ex.: "Todos" no cliente vs "Todos · 13" no servidor).
 import { renderToString } from "react-dom/server";
+import { Analytics } from "@vercel/analytics/react";
 import { PAGES } from "./pages.jsx";
 import { fetchNews } from "../../noticias-feed.js";
 
@@ -37,13 +38,13 @@ export function renderAllWithInitial() {
     home: { initialItems },
   };
   const fragments = {
-    radar: renderToString(<PAGES.radar initialItems={initialItems} />),
-    esporte: renderToString(<PAGES.esporte initialItems={sports} />),
-    tv: renderToString(<PAGES.tv />),
-    vagas: renderToString(<PAGES.vagas initialJobs={[]} />),
-    atendeai: renderToString(<PAGES.atendeai />),
-    atendeaidocs: renderToString(<PAGES.atendeaidocs />),
-    home: renderToString(<PAGES.home initialItems={initialItems} />),
+    radar: renderToString(<><PAGES.radar initialItems={initialItems} /><Analytics /></>),
+    esporte: renderToString(<><PAGES.esporte initialItems={sports} /><Analytics /></>),
+    tv: renderToString(<><PAGES.tv /><Analytics /></>),
+    vagas: renderToString(<><PAGES.vagas initialJobs={[]} /><Analytics /></>),
+    atendeai: renderToString(<><PAGES.atendeai /><Analytics /></>),
+    atendeaidocs: renderToString(<><PAGES.atendeaidocs /><Analytics /></>),
+    home: renderToString(<><PAGES.home initialItems={initialItems} /><Analytics /></>),
   };
   return { fragments, initial };
 }
