@@ -4,7 +4,7 @@ import { normalizeRadarTranslations } from './radar-translation-schema.js';
 import { worldLocation } from './news-geography.js';
 
 export const NEWS_CACHE = 'public, max-age=60, s-maxage=120, stale-while-revalidate=60';
-const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'tech', 'ia', 'filosofia']);
+const CATEGORIES = new Set(['politica', 'economia', 'esportes', 'entretenimento', 'tech', 'ia', 'filosofia']);
 const CARD_DESKS = new Set(['vagas', 'em-alta', 'tecnologia', 'entretenimento', 'auto']);
 const REGIONS = new Set(['brasil', 'mundo']);
 const BRAZIL_REGIONS = new Set(['norte', 'nordeste', 'centro-oeste', 'sudeste', 'sul']);
