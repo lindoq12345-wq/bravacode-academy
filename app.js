@@ -216,7 +216,7 @@ function catalogMarkup() {
     <p>Combine LLMs, RAG, MCP e agentes de IA em um laboratório de matrícula com três casos de atendimento.</p>
     <a class="text-button" href="#${architectureRoute}">Abrir trilha de arquitetura de IA →</a>
    </section></div>
-   <div class="catalog-pathways">${openCourses.map(openCourseMarkup).join('')}</div>
+   <div class="catalog-pathways"><section class="practice-workbench" aria-labelledby="system-design-title"><h2 id="system-design-title">🏗️ System Design Lab</h2><p>Aprenda a projetar sistemas escaláveis em dez módulos, com desafios, quizzes e simulação de carga.</p><a class="text-button" href="./system-design.html">Abrir laboratório de System Design →</a></section>${openCourses.map(openCourseMarkup).join('')}</div>
    ${careerLinksMarkup()}
    <div class="catalog-toolbar"><h2>Módulos da formação</h2><button class="quiet-button" id="catalog-toggle" type="button" aria-controls="catalog-modules">Expandir todos</button></div>
    <div class="catalog-modules" id="catalog-modules">${rows}</div>
