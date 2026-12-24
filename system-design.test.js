@@ -51,11 +51,21 @@ test("dez módulos únicos com exercícios, quiz corrigível e progresso seguro"
   assert.deepEqual(normalizeProgress(["cache", "cache", "inexistente", "arquitetura"]), ["arquitetura", "cache"]);
   assert.deepEqual(normalizeProgress(null), []);
 });
-test("integração no catálogo, build, sitemap e cache offline", () => {
+test("bloqueio para assinantes: tela de venda, sem simulador publicado", () => {
   const contents = path => readFileSync(new URL(path, import.meta.url), "utf8");
-  for (const file of ["index.html","app.js","estudar.html","sitemap.xml"]) assert.match(contents("./"+file), /system-design\.html/);
-  for (const file of ["system-design.html","system-design.js","system-design.css","system-design-core.js"]) {
-    assert.ok(contents("./build.mjs").includes(`"${file}"`));
-    assert.ok(contents("./service-worker.js").includes(`"./${file}"`));
+  const page = contents("./system-design.html");
+  assert.match(page, /CONTEÚDO EXCLUSIVO PARA ASSINANTES/);
+  assert.match(page, /hotmart\.com\/pt-br\/marketplace\/produtos\/radar-code-academy\/S109152599U/);
+  assert.match(page, /pay\.kiwify\.com\.br\/h8vgBbt/);
+  assert.doesNotMatch(page, /<script[^>]*system-design\.js/);
+  assert.doesNotMatch(page, /id="simulador"|id="sd-users"/);
+  // O JS e o CSS do Lab não são publicados: fora do build e do cache offline.
+  for (const file of ["system-design.js", "system-design-core.js", "system-design.css"]) {
+    assert.ok(!contents("./build.mjs").includes(`"${file}"`), `${file} fora do build`);
+    assert.ok(!contents("./service-worker.js").includes(file), `${file} fora do cache`);
   }
+  // A página de bloqueio continua publicada, mas sem link gratuito no catálogo.
+  assert.ok(contents("./build.mjs").includes(`"system-design.html"`));
+  assert.doesNotMatch(contents("./sitemap.xml"), /system-design\.html/);
+  for (const file of ["index.html", "app.js", "estudar.html"]) assert.doesNotMatch(contents("./" + file), /system-design\.html/);
 });

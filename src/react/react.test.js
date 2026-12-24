@@ -81,15 +81,15 @@ test("Home: estatísticas com os valores finais do SSR", () => {
   // O contador animado só roda no cliente; o SSR tem que trazer o valor
   // final, senão o conteúdo some sem JavaScript e a hidratação quebra.
   assert.match(pages.home, /<strong>480h<\/strong>/);
-  assert.match(pages.home, /<strong>12<\/strong>/);
-  assert.match(pages.home, /<strong>R\$ 0<\/strong>/);
+  assert.match(pages.home, /<strong>18<\/strong>/);
+  assert.match(pages.home, /<strong>R\$ 97<\/strong>/);
   assert.match(pages.home, /<strong>\d+<\/strong><span>notícias no Radar<\/span>/);
 });
 
 test("Contador: parseStatValue separa prefixo, número e sufixo", () => {
   assert.deepEqual(parseStatValue("480h"), { prefix: "", number: 480, suffix: "h" });
   assert.deepEqual(parseStatValue("12"), { prefix: "", number: 12, suffix: "" });
-  assert.deepEqual(parseStatValue("R$ 0"), { prefix: "R$ ", number: 0, suffix: "" });
+  assert.deepEqual(parseStatValue("R$ 97"), { prefix: "R$ ", number: 97, suffix: "" });
   assert.deepEqual(parseStatValue("100"), { prefix: "", number: 100, suffix: "" });
   assert.equal(parseStatValue("grátis"), null);
 });

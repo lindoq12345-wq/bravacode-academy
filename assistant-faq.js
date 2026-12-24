@@ -27,7 +27,7 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["pix", "apoio", "contribuir", "doar", "preco", "pagar", "pagamento", "gratuito", "gratuita", "gratuitos", "gratuitas", "gratis"])) {
-    return "Os cursos e projetos continuam gratuitos. Se quiser, você pode apoiar voluntariamente por Pix nos valores sugeridos de R$ 10, R$ 20 ou R$ 50. A contribuição é manual e não libera aulas ou benefícios.";
+    return "O curso Radar Code Academy custa R$ 97 no lançamento (na Hotmart ou na Kiwify), com 119 aulas em 18 módulos e certificado. As notícias do Radar continuam gratuitas. Se quiser, você pode apoiar voluntariamente por Pix nos valores sugeridos de R$ 10, R$ 20 ou R$ 50. A contribuição é manual e não libera o curso.";
   }
 
   if (hasAny(question, ["progresso", "salvar", "sincronizar", "sincronizacao", "conta", "dispositivo"])) {

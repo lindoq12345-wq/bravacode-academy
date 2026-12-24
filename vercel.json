@@ -6,6 +6,10 @@
     { "source": "/noticia-:id([a-f0-9]{16}).html", "destination": "/api/noticia?id=:id" },
     { "source": "/capa-:id([a-f0-9]{16})-:version([a-f0-9]{10}).png", "destination": "/api/noticia?id=:id&capa=1" }
   ],
+  "redirects": [
+    { "source": "/atendeai-demo.html", "destination": "/vendas.html", "permanent": false },
+    { "source": "/atendeai-documentacao.html", "destination": "/vendas.html", "permanent": false }
+  ],
   "functions": {
     "api/noticia.js": { "includeFiles": "noticias.html" }
   },
@@ -48,6 +52,10 @@
         { "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" },
         { "key": "Content-Security-Policy", "value": "frame-src https://www.youtube-nocookie.com; img-src 'self' https://i.ytimg.com data:; connect-src 'self'" }
       ]
+    },
+    {
+      "source": "/vendas.html",
+      "headers": [{ "key": "Cross-Origin-Embedder-Policy", "value": "unsafe-none" }]
     },
     {
       "source": "/python-worker.js",

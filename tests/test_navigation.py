@@ -1805,12 +1805,18 @@ class NavigationTest(unittest.TestCase):
         self.page.keyboard.press("Escape")
         expect(self.page.locator("#profile-popover")).to_be_hidden()
 
-    def test_study_room_uses_the_same_theme(self):
+    def test_study_room_is_locked_for_subscribers(self):
         self.page.goto(self.url + "estudar.html")
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
         expect(self.page.get_by_role("heading", name="Sala de estudo", exact=True)).to_be_visible()
-        self.page.get_by_role("link", name="HTML para iniciantes", exact=True).click()
-        expect(self.page.get_by_role("heading", name="Monte a primeira página de um evento")).to_be_visible()
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+        )
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("script[src*='sala-de-estudo.js']")).to_have_count(0)
         self.page.goto(self.url)
         self.page.get_by_role("button", name="Ativar tema claro").click()
         self.page.goto(self.url + "estudar.html")
@@ -1907,57 +1913,36 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("h1")).to_have_text("Meu progresso")
 
 
-    def test_career_course_persists_progress(self):
-        # A capa e os cartões acima do curso mudam de altura enquanto as notícias carregam.
-        expect(self.page.locator("#portal-content")).to_have_attribute("aria-busy", "false")
-        career_link = self.page.get_by_role("link", name="Inglês para entrevistas")
-        career_link.scroll_into_view_if_needed()
-        career_link.click()
-        expect(self.page).to_have_url(self.url + "ingles-entrevistas.html")
+    def test_career_course_is_locked_for_subscribers(self):
+        self.page.goto(self.url + "ingles-entrevistas.html")
         expect(self.page.get_by_role("heading", level=1)).to_have_text(
             "Inglês para entrevistas de tecnologia nos EUA"
         )
-        expect(self.page.locator(".lesson-card")).to_have_count(5)
-        self.page.get_by_role("checkbox", name="Concluir aula 1").check()
-        expect(self.page.locator("#course-progress-status")).to_have_text("1 de 5 aulas concluídas")
-        self.page.reload()
-        expect(self.page.get_by_role("checkbox", name="Concluir aula 1")).to_be_checked()
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+        )
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("script[src*='ingles-entrevistas.js']")).to_have_count(0)
+        expect(self.page.locator(".lesson-card")).to_have_count(0)
         self.assertEqual(True, self.page.evaluate(
             "document.documentElement.scrollWidth <= window.innerWidth"
         ))
 
-    def test_career_jobs_filters_and_offline_failure(self):
-        context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
-        self.addCleanup(context.close)
-        page = context.new_page()
-        fixture = {
-            "checkedAt": "2026-12-03T12:00:00Z",
-            "sources": [{"company": "GitLab", "ok": True}, {"company": "Nortal", "ok": False}],
-            "jobs": [
-                {"title": "Software Engineer", "company": "GitLab", "location": "United States",
-                 "regions": ["usa"], "url": "https://job-boards.greenhouse.io/gitlab/jobs/100"},
-                {"title": "Cloud Engineer", "company": "Caylent", "location": "Brazil",
-                 "regions": ["br-latam"], "url": "https://job-boards.greenhouse.io/caylent/jobs/200"},
-            ],
-        }
-        page.route("**/api/vagas-tech", lambda route: route.fulfill(json=fixture))
-        page.goto(self.url)
-        page.get_by_role("link", name="Vagas de tecnologia").click()
-        expect(page.get_by_role("heading", level=1)).to_have_text("Vagas de tecnologia")
-        expect(page.locator("#vagas-lista li")).to_have_count(2)
-        expect(page.locator("#vagas-parcial")).to_contain_text("Nortal")
-        page.locator("#vagas-regiao").select_option("br-latam")
-        expect(page.locator("#vagas-lista li")).to_have_count(1)
-        expect(page.get_by_role("link", name="Ver anúncio oficial: Cloud Engineer, Caylent")).to_have_attribute(
-            "href", "https://job-boards.greenhouse.io/caylent/jobs/200"
+    def test_career_jobs_page_is_locked_for_subscribers(self):
+        self.page.goto(self.url + "vagas-tech.html")
+        expect(self.page.get_by_role("heading", level=1)).to_have_text("Vagas de tecnologia")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
         )
-        page.get_by_role("searchbox").fill("não existe")
-        expect(page.locator("#vagas-estado")).to_contain_text("Nenhuma vaga encontrada")
-        page.unroute("**/api/vagas-tech")
-        page.route("**/api/vagas-tech", lambda route: route.fulfill(status=503))
-        page.get_by_role("button", name="Atualizar vagas").click()
-        expect(page.locator("#vagas-estado")).to_contain_text("Não foi possível carregar")
-        expect(page.locator("#vagas-lista li")).to_have_count(0)
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("#vagas-lista")).to_have_count(0)
+        expect(self.page.locator("script[src*='vagas-tech.js']")).to_have_count(0)
 
     def test_news_opens_internal_article_and_preserves_sections(self):
         context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
@@ -2303,9 +2288,9 @@ class NavigationTest(unittest.TestCase):
 
     def test_emojis_follow_controls_across_routes_without_relabeling(self):
         routes = (
-            "", "estudar.html", "ingles-entrevistas.html", "noticias.html",
+            "", "noticias.html",
             "noticia-6a1303b262698613.html", "radar-esporte.html", "bravatv.html",
-            "vagas-tech.html", "verificar.html",
+            "verificar.html",
         )
         for width in (390, 1366):
             self.page.set_viewport_size({"width": width, "height": 844})
@@ -2398,8 +2383,7 @@ class NavigationTest(unittest.TestCase):
         expect(trigger).to_have_attribute("aria-expanded", "true")
 
     def test_video_palette_is_shared_and_readable_across_the_academy(self):
-        routes = ("", "#cursos", "#python-01", "noticias.html", "estudar.html",
-                  "ingles-entrevistas.html", "vagas-tech.html", "verificar.html")
+        routes = ("", "#cursos", "#python-01", "noticias.html", "verificar.html")
         for theme, expected in (("dark", "#0d0b16"), ("light", "#fbf7ff")):
             context = self.browser.new_context(viewport={"width": 390, "height": 844},
                                                reduced_motion="reduce")
@@ -2495,7 +2479,7 @@ class NavigationTest(unittest.TestCase):
         context.grant_permissions(["clipboard-read", "clipboard-write"], origin=self.url.rstrip("/"))
         page = context.new_page()
         page.route("**/api/pix-config", lambda route: route.fulfill(json=fixture))
-        for path in ("radar-esporte.html", "bravatv.html", "estudar.html", "ingles-entrevistas.html", "vagas-tech.html", "verificar.html"):
+        for path in ("radar-esporte.html", "bravatv.html", "verificar.html"):
             page.goto(self.url + path)
             link = page.locator('header a[href="./#apoio"]')
             if not link.is_visible():
@@ -2520,9 +2504,7 @@ class NavigationTest(unittest.TestCase):
         self.page.clock.install()
         seletor = "#swarm-cursores,#swarm-ambiente,#swarm-toggle,[data-enxame]"
         paths = ("", "noticias.html", "radar-esporte.html", "bravatv.html",
-                 "vagas-tech.html", "estudar.html", "ingles-entrevistas.html",
-                 "certificacao-ia.html", "verificar.html", "system-design.html",
-                 "atendeai-demo.html", "atendeai-documentacao.html")
+                 "verificar.html", "vendas.html")
         for largura, tema in ((390, "light"), (1280, "dark")):
             self.page.set_viewport_size({"width": largura, "height": 844})
             self.page.emulate_media(color_scheme=tema, reduced_motion="no-preference")
@@ -2537,139 +2519,55 @@ class NavigationTest(unittest.TestCase):
                     expect(self.page.locator(seletor)).to_have_count(0)
                     self.assertFalse(self.page.evaluate("Boolean(window.__swarmCursores)"))
 
-    def test_ciberseguranca_lab_end_to_end(self):
-        self.page.goto(self.url + "#cursos")
-        self.page.get_by_role("link", name="Abrir laboratório de Cibersegurança").click()
-        expect(self.page.get_by_role("heading", name="Cibersegurança Lab")).to_be_visible()
-        expect(self.page.locator("#cs-reviewed")).to_have_text("0")
-        self.page.locator('[data-action="review"]').click()
-        expect(self.page.locator("#cs-feedback")).to_contain_text("Reconsidere")
-        expect(self.page.locator("#cs-reviewed")).to_have_text("1")
-        expect(self.page.locator("#cs-correct")).to_have_text("0")
-        for index, action in enumerate(("allow","contain","contain","review","allow","contain","review","allow")):
-            self.page.locator(f'[data-action="{action}"]').click()
-            expect(self.page.locator("#cs-feedback")).to_contain_text("Correto!")
-            expect(self.page.locator("#cs-correct")).to_have_text(str(index+1))
-            self.page.locator("#cs-next").click()
-        expect(self.page.locator("#cs-pending")).to_have_text("0")
-        self.page.locator("#cs-reset").click()
-        expect(self.page.locator("#cs-reviewed")).to_have_text("0")
-        expect(self.page.locator("#cs-pending")).to_have_text("8")
-        expect(self.page.locator(".sd-lesson")).to_have_count(10)
-        for index, answer in enumerate((1,2,0,1,0,2,1,0,1,2)):
-            card = self.page.locator(".sd-lesson").nth(index)
-            card.locator("summary").click()
-            if index == 0:
-                card.locator('input[value="0"]').check()
-                card.get_by_role("button", name="Verificar resposta").click()
-                expect(card.locator(".sd-feedback")).to_contain_text("Ainda não")
-            card.locator(f'input[value="{answer}"]').check()
-            card.get_by_role("button", name="Verificar resposta").click()
-            expect(card.locator(".sd-feedback")).to_contain_text("Correto!")
-            card.locator("summary").click()
-        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
-        self.page.reload()
-        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
-        self.assertIsNone(self.page.evaluate("localStorage.getItem('bravacode.system-design.v1')"))
-        for _ in range(2):
-            current = self.page.locator("html").get_attribute("data-theme")
-            self.page.locator("#sd-theme").click()
-            expect(self.page.locator("html")).to_have_attribute("data-theme","dark" if current == "light" else "light")
-            for width in (320,390,1280):
-                with self.subTest(width=width, theme=current):
-                    self.page.set_viewport_size({"width":width,"height":850})
-                    self.page.evaluate("document.fonts.ready")
-                    dimensions = self.page.evaluate("""() => ({
-                      width: innerWidth, content: document.documentElement.scrollWidth,
-                      overflow: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 1).slice(0,10).map(el => ({tag:el.tagName,id:el.id,cls:String(el.className)}))
-                    })""")
-                    self.assertLessEqual(dimensions["content"],dimensions["width"]+1,str(dimensions))
-                    expect(self.page.locator("#swarm-cursores,#swarm-toggle")).to_have_count(0)
-        self.page.get_by_role("link",name="Sala de estudo",exact=False).click()
-        expect(self.page.get_by_role("link",name="Cibersegurança Lab",exact=False)).to_be_visible()
-
-    def test_ciberseguranca_lab_offline_and_no_js(self):
-        self.page.evaluate("navigator.serviceWorker.ready")
-        self.page.wait_for_function("Boolean(navigator.serviceWorker.controller)")
-        self.context.set_offline(True)
+    def test_ciberseguranca_lab_is_locked_for_subscribers(self):
         self.page.goto(self.url + "ciberseguranca.html")
-        expect(self.page.locator(".sd-lesson")).to_have_count(10)
-        self.page.locator('[data-action="allow"]').click()
-        expect(self.page.locator("#cs-correct")).to_have_text("1")
+        expect(self.page.get_by_role("heading", name="Cibersegurança Lab")).to_be_visible()
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+        )
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("#simulador")).to_have_count(0)
+        expect(self.page.locator("#cs-case")).to_have_count(0)
+        expect(self.page.locator(".sd-lesson")).to_have_count(0)
+        expect(self.page.locator("script[src*='ciberseguranca.js']")).to_have_count(0)
+        for width in (320, 390, 1280):
+            self.page.set_viewport_size({"width": width, "height": 850})
+            self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
+        # Sem JavaScript a tela de bloqueio continua legível.
         no_js = self.browser.new_context(java_script_enabled=False, service_workers="block")
         self.addCleanup(no_js.close)
         page = no_js.new_page()
         page.goto(self.url + "ciberseguranca.html")
-        expect(page.get_by_role("heading",name="Cibersegurança Lab")).to_be_visible()
-        expect(page.locator("noscript ol li")).to_have_count(10)
-        expect(page.get_by_role("link",name="Catálogo",exact=False).first).to_be_visible()
+        expect(page.get_by_role("heading", name="Cibersegurança Lab")).to_be_visible()
+        expect(page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
 
-    def test_system_design_lab_end_to_end(self):
-        self.page.goto(self.url + "#cursos")
-        link = self.page.get_by_role("link", name="Abrir laboratório de System Design", exact=False)
-        expect(link).to_be_visible()
-        link.click()
+    def test_system_design_lab_is_locked_for_subscribers(self):
+        self.page.goto(self.url + "system-design.html")
         expect(self.page.get_by_role("heading", name="System Design Lab")).to_be_visible()
-        expect(self.page.locator("#sd-served")).to_have_text("3.000")
-        expect(self.page.locator("#sd-nodes .sd-node")).to_have_count(3)
-        expect(self.page.locator("#sd-nodes .sd-node strong")).to_have_text(["1.000", "1.000", "1.000"])
-        self.page.locator("#sd-strategy").select_option("single")
-        expect(self.page.locator("#sd-queued")).to_have_text("2.000")
-        self.page.locator("#sd-reset").click()
-        self.page.locator("#sd-failure").check()
-        expect(self.page.locator("#sd-queued")).to_have_text("1.000")
-        expect(self.page.locator('[data-state="offline"]')).to_have_count(1)
-        self.page.locator("#sd-reset").click()
-        self.page.locator("#sd-users").fill("4500")
-        expect(self.page.locator("#sd-queued")).to_have_text("1.500")
-        self.page.locator("#sd-servers").fill("5")
-        expect(self.page.locator("#sd-queued")).to_have_text("0")
-        expect(self.page.locator(".sd-lesson")).to_have_count(10)
-        correct = [1,0,2,0,1,2,0,1,2,0]
-        for index, answer in enumerate(correct):
-            card = self.page.locator(".sd-lesson").nth(index)
-            card.locator("summary").click()
-            if index == 0:
-                card.locator('input[value="0"]').check()
-                card.get_by_role("button", name="Verificar resposta").click()
-                expect(card.locator(".sd-feedback")).to_contain_text("Ainda não")
-                expect(self.page.locator("#sd-progress")).to_have_attribute("value", "0")
-            card.locator(f'input[value="{answer}"]').check()
-            card.get_by_role("button", name="Verificar resposta").click()
-            expect(card.locator(".sd-feedback")).to_contain_text("Correto!")
-            expect(card.locator(".sd-complete")).to_contain_text("Concluído")
-            card.locator("summary").click()
-        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
-        self.page.reload()
-        expect(self.page.locator("#sd-progress-label")).to_have_text("10 de 10 módulos")
-        self.page.locator("#sd-theme").click()
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
-        self.page.reload()
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+            "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+        )
+        expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+            "href", "https://pay.kiwify.com.br/h8vgBbt"
+        )
+        expect(self.page.locator("#simulador")).to_have_count(0)
+        expect(self.page.locator("#sd-users")).to_have_count(0)
+        expect(self.page.locator(".sd-lesson")).to_have_count(0)
+        expect(self.page.locator("script[src*='system-design.js']")).to_have_count(0)
         for width in (320, 390, 1280):
             self.page.set_viewport_size({"width": width, "height": 850})
             self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"))
-        self.page.locator("#sd-theme").click()
-        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
-        self.page.get_by_role("link", name="Sala de estudo", exact=False).click()
-        expect(self.page.get_by_role("link", name="System Design Lab", exact=False)).to_be_visible()
-
-    def test_system_design_lab_offline_and_no_js(self):
-        self.page.evaluate("navigator.serviceWorker.ready")
-        self.page.wait_for_function("Boolean(navigator.serviceWorker.controller)")
-        self.context.set_offline(True)
-        self.page.goto(self.url + "system-design.html")
-        expect(self.page.locator("#sd-served")).to_have_text("3.000")
-        expect(self.page.locator(".sd-lesson")).to_have_count(10)
-        self.page.locator("#sd-failure").check()
-        expect(self.page.locator("#sd-queued")).to_have_text("1.000")
+        # Sem JavaScript a tela de bloqueio continua legível.
         no_js = self.browser.new_context(java_script_enabled=False, service_workers="block")
         self.addCleanup(no_js.close)
         page = no_js.new_page()
         page.goto(self.url + "system-design.html")
         expect(page.get_by_role("heading", name="System Design Lab")).to_be_visible()
-        expect(page.locator("noscript ol li")).to_have_count(10)
-        expect(page.get_by_role("link", name="Catálogo", exact=False).first).to_be_visible()
+        expect(page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
 
     def test_install_prompt_and_fallback(self):
         self.page.locator("#nav-toggle").click()

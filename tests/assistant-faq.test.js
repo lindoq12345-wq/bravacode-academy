@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { answerAssistantQuestion } from "../assistant-faq.js";
 
 test("responde perguntas frequentes ignorando acentos e maiúsculas", () => {
-  assert.match(answerAssistantQuestion("OS CURSOS SÃO GRATUITOS?"), /cursos e projetos continuam gratuitos/i);
+  assert.match(answerAssistantQuestion("OS CURSOS SÃO GRATUITOS?"), /curso Radar Code Academy custa R\$ 97 no lançamento/i);
   assert.match(answerAssistantQuestion("Como funciona o certificado?"), /não equivale a diploma reconhecido pelo MEC/i);
   assert.match(answerAssistantQuestion("Como apoio via PIX?"), /R\$ 10, R\$ 20 ou R\$ 50/);
 });
