@@ -13,10 +13,12 @@ import {
   WHATSAPP_CHANNEL,
   CONTACT_EMAIL,
   TV_CATEGORY_LABELS,
+  TV_ON_DEMAND,
   formatDatePtBr,
   validateJobLink,
   VAGA_REGION_LABELS,
 } from "./data.js";
+import { thumbnailUrl } from "../../bravatv-esportes.js";
 
 // Componentes React compartilhados. Estilo em react.css (painel escuro
 // moderno). Nenhum componente toca na barra da Rádio (área do Dot).
@@ -183,6 +185,41 @@ export function TvFilters({ counts }) {
         </button>
       ))}
     </div>
+  );
+}
+
+// Cartão de filme, série ou maratona SOB DEMANDA da BravaTV. Não passa
+// pela verificação ao vivo: o vídeo já foi conferido como tocável e
+// incorporável. O play pede a reprodução à janela flutuante da barra
+// (brava-tv-esporte.js, evento brava-tv:play) — nada abre o YouTube.
+// A ordem leva o título tocado e os demais da seção, para o botão de
+// próximo trocar de filme sem voltar para os canais ao vivo.
+export function TvOnDemandCard({ item }) {
+  const play = () => {
+    const order = [item, ...TV_ON_DEMAND.filter((other) => other.videoId !== item.videoId)]
+      .map((entry) => ({ videoId: entry.videoId, name: entry.title, detail: entry.detail, embeddable: true, onDemand: true }));
+    window.dispatchEvent(new CustomEvent("brava-tv:play", { detail: {
+      videoId: item.videoId,
+      name: item.title,
+      detail: item.detail,
+      embeddable: true,
+      onDemand: true,
+      order,
+    } }));
+  };
+  return (
+    <article className="bravatv-filme-card" data-video-id={item.videoId} data-grupo={item.group}>
+      <button type="button" className="bravatv-filme-main" onClick={play} aria-label={`Assistir: ${item.title}`}>
+        <span className="bravatv-filme-thumb" aria-hidden="true">
+          <img src={thumbnailUrl(item.videoId)} alt="" loading="lazy" referrerPolicy="no-referrer" />
+        </span>
+        <span className="bravatv-card-text">
+          <strong className="bravatv-name">{item.title}</strong>
+          <span className="bravatv-state">{item.detail}</span>
+          <span className="bravatv-title">{item.source}</span>
+        </span>
+      </button>
+    </article>
   );
 }
 
