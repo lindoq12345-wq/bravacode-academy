@@ -100,7 +100,7 @@ export function StatCard({ value, label, href }) {
 export function DashboardStats({ newsCount, vagasCount, liveCount }) {
   return (
     <div className="react-stats" role="group" aria-label="Números do Radar">
-      <StatCard value="18" label="módulos do curso" />
+      <StatCard value="20" label="módulos do curso" />
       <StatCard value={String(newsCount)} label="notícias no Radar" />
       {typeof vagasCount === "number" ? <StatCard value={String(vagasCount)} label="vagas abertas" /> : null}
       {typeof liveCount === "number" ? <StatCard value={String(liveCount)} label="canais ao vivo agora" /> : null}

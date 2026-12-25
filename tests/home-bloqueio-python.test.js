@@ -17,7 +17,7 @@ test("home: um único botão principal leva à página de vendas sem duração p
   const page = contents("../index.html");
   assert.doesNotMatch(page, /Começar com Python/);
   assert.match(page, /<div class="action-row"><a class="button" href="\.\/vendas\.html">Ver o curso — R\$ 97<\/a><\/div>/);
-  assert.match(page, /<div class="home-facts"><span><strong>18<\/strong> módulos/);
+  assert.match(page, /<div class="home-facts"><span><strong>20<\/strong> módulos/);
   assert.doesNotMatch(page, /480h/);
   assert.match(page, /href="\.\/vendas\.html">Abrir a trilha Python/);
   assert.match(page, /<a href="\.\/vendas\.html"><strong>R\$ 97<\/strong><\/a> lançamento/);

@@ -2130,7 +2130,7 @@ class NavigationTest(unittest.TestCase):
                     expect(cta).to_have_attribute("href", "./vendas.html")
                     expect(hero.get_by_role("link", name="Começar com Python", exact=True)).to_have_count(0)
                     expect(hero.locator(".home-facts > span")).to_have_count(2)
-                    expect(hero.locator(".home-facts")).to_contain_text("18 módulos")
+                    expect(hero.locator(".home-facts")).to_contain_text("20 módulos")
                     expect(hero.locator(".home-facts")).to_contain_text("R$ 97")
                     expect(page.locator("body")).not_to_contain_text("≈ 2h")
                     expect(page.locator("body")).not_to_contain_text("480h")
