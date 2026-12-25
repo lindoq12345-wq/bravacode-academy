@@ -5809,45 +5809,7 @@ export const editorialItems = [
       }
     ]
   },
-  {
-    "id": "cinco-editais-515-vagas-iff-sao-jose-pinhais-2026-12-15",
-    "title": "Cinco editais publicados nesta segunda somam 515 vagas de concurso",
-    "dek": "Destaques: IFF com 131 vagas e salários de até R$ 13.753,96; São José dos Pinhais (PR) com 83 vagas; Parintins (AM) com 301.",
-    "summary": "Foram publicados nesta segunda-feira (14) cinco editais de concurso público, com 515 vagas mais cadastro de reserva. O Instituto Federal Fluminense (IFF) concentra 131 vagas — 40 para professor e 91 para técnico-administrativo —, com salários de até R$ 13.753,96 e inscrições de 15 de dezembro a 18 de janeiro de 2027. A Prefeitura de São José dos Pinhais (PR) oferece 83 vagas mais cadastro de reserva, com inscrições de 14 de dezembro a 11 de fevereiro de 2027 e salários de até R$ 11.666,28. A Prefeitura de Parintins (AM) publicou edital com 301 vagas, com inscrições de 21 de dezembro a 21 de janeiro de 2027. A Prefeitura de Lucas do Rio Verde (MT) abriu cadastro de reserva, com remuneração de até R$ 22.671,56 e inscrições de 16 de dezembro a 20 de janeiro de 2027.",
-    "importance": "São vagas novas, com inscrições abrindo hoje e nos próximos dias — inclusive no Sul (Paraná) e no Centro-Oeste (Mato Grosso), as regiões prioritárias do dia, e no Norte (Amazonas).",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "publishedAt": "2026-12-15T10:00:00Z",
-    "breaking": false,
-    "sources": [
       {
-        "name": "Gran Cursos · Concurso público: 5 editais publicados em 14 de dezembro",
-        "url": "https://blog.grancursosonline.com.br/concurso-publico-14-dezembro-2026/",
-        "publishedAt": "2026-12-14"
-      }
-    ]
-  },
-  {
-    "id": "ministerio-saude-prorroga-inscricoes-759-vagas-2026-12-15",
-    "title": "Ministério da Saúde prorroga inscrições do concurso de 759 vagas até 21/12",
-    "dek": "Prazo, que terminava nesta segunda (14), vai até as 20h de domingo (21); taxa é de R$ 60 e a prova segue em 17 de janeiro.",
-    "summary": "Foi publicado no Diário Oficial da União desta segunda-feira (14) o edital que prorroga até as 20h de 21 de dezembro as inscrições do concurso do Ministério da Saúde para temporários. São 759 vagas — 300 imediatas e 459 de cadastro de reserva —, com taxa de R$ 60 e banca Instituto Avalia. Os salários vão de R$ 4.740,51 (técnico administrativo) a R$ 10.354,29 (gestor), e as vagas são para nível superior, com lotação em Brasília, Belém, Belo Horizonte, Curitiba, Goiânia, Recife e São Paulo. A prova segue marcada para 17 de janeiro de 2027. Quem perdeu o prazo original, que terminava nesta segunda (14), ganhou uma semana extra para se inscrever.",
-    "importance": "É uma das maiores seleções abertas do momento, com vagas em sete capitais — e a prorrogação dá uma segunda chance a quem não conseguiu se inscrever a tempo.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "publishedAt": "2026-12-15T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Folha QConcursos · Concurso Ministério da Saúde tem inscrições prorrogadas",
-        "url": "https://folha.qconcursos.com/n/concurso-ministerio-da-saude-inscricoes-prorrogadas-2026",
-        "publishedAt": "2026-12-14"
-      }
-    ]
-  },
-  {
     "id": "vingadores-doutor-destino-premiere-mundial-2026-12-15",
     "title": "Vingadores: Doutor Destino tem première mundial em Los Angeles",
     "dek": "Evento no Intuit Dome foi transmitido ao vivo por Disney+, YouTube e TikTok; filme estreia nos cinemas dos EUA em 18 de dezembro.",
@@ -6071,47 +6033,7 @@ export const editorialItems = [
       }
     ]
   },
-  {
-    "id": "cetesb-concurso-107-vagas-encerra-hoje-2026-12-14",
-    "title": "Cetesb: inscrições para 107 vagas encerram hoje (14), às 23h59",
-    "dek": "São 84 vagas de nível superior e 23 de nível médio, com salários de R$ 5.614,38 a R$ 12.023,52; provas em 21 de fevereiro de 2027.",
-    "summary": "Terminam nesta segunda-feira (14), às 23h59, as inscrições para o concurso da Cetesb, com 107 vagas para profissionais de níveis médio e superior em 12 regiões do estado de São Paulo. Os salários variam de R$ 5.614,38 a R$ 12.023,52. Do total, 84 vagas são de nível superior e 23 de nível médio; a Grande São Paulo concentra 72 oportunidades. As inscrições são feitas no site da Fundação Carlos Chagas (FCC), com taxas de R$ 60 (nível médio) e R$ 90 (nível superior). As provas estão previstas para 21 de fevereiro de 2027, em dez cidades paulistas.",
-    "importance": "É o último dia para concorrer a uma das seleções mais procuradas do estado, com salários acima de R$ 12 mil e vagas em várias regiões.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "sudeste",
-    "publishedAt": "2026-12-14T10:00:00Z",
-    "breaking": false,
-    "sources": [
       {
-        "name": "Agência SP · Concurso da Cetesb: inscrições encerram hoje",
-        "url": "https://www.agenciasp.sp.gov.br/meio-ambiente/concurso-da-cetesb-com-107-vagas-encerra-inscricoes-na-segunda-feira-14/",
-        "publishedAt": "2026-12-13"
-      }
-    ]
-  },
-  {
-    "id": "camara-santa-helena-go-concurso-25-vagas-2026-12-14",
-    "title": "Câmara de Santa Helena de Goiás abre concurso com 25 vagas imediatas",
-    "dek": "Salários de R$ 2.002,58 a R$ 3.386,33; inscrições até 13 de janeiro de 2027 no site do Itame, com isenção até 19 de dezembro.",
-    "summary": "Começaram às 10h deste domingo (13) as inscrições para o concurso da Câmara Municipal de Santa Helena de Goiás, com 25 vagas imediatas e 75 para cadastro de reserva. Os salários variam de R$ 2.002,58 a R$ 3.386,33, para cinco cargos: motorista, vigilante, agente administrativo, técnico legislativo e analista legislativo, com jornada de 40 horas semanais. As inscrições vão até 13 de janeiro de 2027, no site do Itame; a isenção da taxa pode ser pedida de 13 a 19 de dezembro. As provas objetivas estão previstas para 21 de fevereiro de 2027.",
-    "importance": "Oportunidade de emprego público no interior goiano, com vagas para todos os níveis de escolaridade e duas vagas imediatas reservadas a pessoas com deficiência.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "centro-oeste",
-    "publishedAt": "2026-12-14T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "GYN Notícias · Concurso da Câmara de Santa Helena de Goiás",
-        "url": "https://www.gynnoticias.com.br/cidades/concurso-da-camara-de-santa-helena-de-goias-abre-inscricoes-neste-domingo-13/6422",
-        "publishedAt": "2026-12-13"
-      }
-    ]
-  },
-  {
     "id": "lula-g20-miami-xi-sheinbaum-carney-2026-12-14",
     "title": "Lula participa da cúpula do G20 em Miami com encontros com Xi, México e Canadá",
     "dek": "Cúpula acontece hoje e amanhã; Brasil defende o multilateralismo e contesta a exclusão da África do Sul.",
@@ -6188,27 +6110,7 @@ export const editorialItems = [
       }
     ]
   },
-  {
-    "id": "tce-ma-suspende-concurso-unificado-2763-vagas-2026-12-14",
-    "title": "TCE suspende o Concurso Unificado do Maranhão, com 2.763 vagas",
-    "dek": "Inscrições que abririam hoje estão suspensas por decisão cautelar; orientação é não gerar nem pagar boleto até comunicado oficial.",
-    "summary": "O Tribunal de Contas do Maranhão (TCE-MA) determinou a suspensão cautelar dos dois editais do Concurso Unificado do estado, que somam 2.763 vagas imediatas. A decisão foi publicada em 11 de dezembro e atinge a abertura das inscrições e dos pedidos de isenção do primeiro edital (2.317 vagas, incluindo 2.170 da Educação), prevista para hoje, 14 de dezembro, e também as inscrições do segundo edital (446 vagas), previstas para 5 de janeiro de 2027. A medida é provisória, após representação da comissão de transição do governo estadual, e a orientação é não gerar nem pagar boleto até comunicado oficial da banca FCC.",
-    "importance": "Milhares de candidatos aguardavam a abertura das inscrições hoje; a suspensão não é cancelamento, mas exige atenção para não perder dinheiro com a taxa.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "nordeste",
-    "publishedAt": "2026-12-14T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Zé dos Concursos · TCE suspende Concurso Unificado do MA",
-        "url": "https://zedosconcursos.com.br/noticias/concurso-unificado-maranhao-2026-suspenso-tce-inscricoes",
-        "publishedAt": "2026-12-13"
-      }
-    ]
-  },
-  {
+    {
     "id": "vingadores-doutor-destino-finalizado-estreia-2026-12-14",
     "title": "Vingadores: Doutor Destino é finalizado a poucos dias da estreia nos cinemas",
     "dek": "Filme estreia quinta-feira (17); irmãos Russo pararam de mexer no longa há cerca de uma semana e meia.",
@@ -6412,52 +6314,7 @@ export const editorialItems = [
       }
     }
   },
-  {
-    "id": "concurso-ima-sc-18-vagas-prazo-14-dezembro-2026",
-    "title": "Concurso ambiental de Santa Catarina recebe inscrições até as 23h59",
-    "dek": "Seleção do IMA oferece 18 vagas imediatas e cadastro de reserva para níveis técnico e superior.",
-    "summary": "O prazo de inscrição no concurso do Instituto do Meio Ambiente de Santa Catarina termina às 23h59 desta segunda-feira, 14 de dezembro. São 18 vagas imediatas, além de cadastro de reserva. As inscrições são feitas pela página da FURB, organizadora do concurso.",
-    "importance": "Quem tem interesse precisa conferir no edital os requisitos do cargo e o cronograma. Cadastro de reserva não garante convocação.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "sul",
-    "publishedAt": "2026-12-14T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "IMA-SC · Vagas e horário de encerramento",
-        "url": "https://www.ima.sc.gov.br/inscricoes-para-concurso-publico-do-ima-seguem-abertas-ate-14-de-dezembro/",
-        "publishedAt": "2026-12-08"
-      },
-      {
-        "name": "FURB · Edital e inscrições",
-        "url": "https://concursos.furb.br/informacoes/584/",
-        "publishedAt": "2026-11-04"
-      }
-    ],
-    "translations": {
-      "en": {
-        "title": "Santa Catarina environmental agency job applications close at 11:59 p.m.",
-        "dek": "The IMA recruitment offers 18 immediate openings and a reserve list for technical and university-level positions.",
-        "summary": "Applications for the Santa Catarina environmental agency’s competitive recruitment close at 11:59 p.m. on Monday, December 14. There are 18 immediate openings, plus a reserve list. Candidates apply through the website of FURB, the organizer.",
-        "importance": "Candidates should check the official notice for role requirements and the timetable. Placement on the reserve list does not guarantee an appointment."
-      },
-      "zh-CN": {
-        "title": "巴西圣卡塔琳娜州环境机构招聘报名于23时59分截止",
-        "dek": "该机构开放18个即时职位，并设候补名单，面向符合技术教育或高等教育要求的人员。",
-        "summary": "圣卡塔琳娜州环境研究所公开招聘的报名将于12月14日星期一23时59分结束。本次招聘有18个即时职位，另设候补名单。申请者须通过承办方FURB的网站报名。",
-        "importance": "有意者应查看官方公告，核对岗位要求和时间表。进入候补名单不保证获聘。"
-      },
-      "ru": {
-        "title": "Приём заявок на конкурс экологического ведомства Санта-Катарины завершится в 23:59",
-        "dek": "Институт окружающей среды IMA предлагает 18 вакансий и формирует кадровый резерв для должностей с техническим или высшим образованием.",
-        "summary": "Приём заявок на конкурс Института окружающей среды штата Санта-Катарина заканчивается в понедельник, 14 декабря, в 23:59. Есть 18 открытых вакансий, также формируется резерв. Заявки принимаются на сайте организатора FURB.",
-        "importance": "Кандидатам следует сверить требования к должности и график по официальному объявлению. Попадание в резерв не гарантирует назначения."
-      }
-    }
-  },
-  {
+    {
     "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
     "title": "CEIA-UFG disponibiliza pesos do Lumi, modelo de IA em português brasileiro",
     "dek": "O modelo de 4 bilhões de parâmetros está no Hugging Face. O cartão público ainda não declara a licença desta versão.",
@@ -6600,67 +6457,7 @@ export const editorialItems = [
       }
     ]
   },
-  {
-    "id": "concurso-aparecida-goiania-educacao-2956-vagas-2026-12-13",
-    "title": "Concurso da Educação de Aparecida de Goiânia prorroga inscrições até segunda (15)",
-    "dek": "São 2.956 vagas imediatas e 3.903 para cadastro de reserva, com salários de até R$ 4.508,28; provas em 31 de janeiro de 2027.",
-    "summary": "A Prefeitura de Aparecida de Goiânia prorrogou até 15 de dezembro as inscrições do concurso público da Educação, conforme o Edital Complementar nº 02/2026, publicado no Diário Oficial do município em 8 de dezembro. São 2.956 vagas imediatas e 3.903 para cadastro de reserva, para agente educativo, auxiliar de secretaria e professores de nível médio, técnico e superior. Os salários chegam a R$ 4.508,28. As inscrições são só pela internet, no portal do Instituto Verbena/UFG, com taxa de R$ 130 (nível médio/técnico) ou R$ 150 (superior). As provas objetiva e de redação serão em 31 de janeiro de 2027. É a retomada do concurso da Educação no município após 13 anos.",
-    "importance": "É o maior concurso do Centro-Oeste nesta semana e a prorrogação reabre a chance para quem perdeu o prazo original, que terminava em 9 de dezembro. São quase 3 mil vagas imediatas na rede municipal de ensino, com inscrições abertas só até segunda-feira.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "centro-oeste",
-    "publishedAt": "2026-12-13T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Prefeitura de Aparecida de Goiânia · Concurso da Educação prorrogado até 15/12",
-        "url": "https://aparecida.go.gov.br/concurso-da-educacao-de-aparecida-tem-inscricoes-prorrogadas-ate-15-de-dezembro",
-        "publishedAt": "2026-12-08"
-      }
-    ]
-  },
-  {
-    "id": "pss-ministerio-saude-759-vagas-ate-14-dezembro-2026-12-13",
-    "title": "Seleção do Ministério da Saúde encerra inscrições nesta segunda (14): 759 vagas",
-    "dek": "São 300 vagas imediatas e 459 de cadastro de reserva, para nível superior, com salários de R$ 4.740,51 a R$ 10.354,29; prova em 17 de janeiro.",
-    "summary": "O processo seletivo simplificado do Ministério da Saúde (Edital nº 1/2026) encerra as inscrições às 23h59 desta segunda-feira (14), no site do Instituto Avalia. São 759 oportunidades de nível superior — 300 imediatas e 459 para cadastro de reserva — em seis perfis: técnico administrativo, gestor e quatro especialidades de analista. Os salários vão de R$ 4.740,51 a R$ 10.354,29, mais auxílio-alimentação de R$ 1.192. É contratação temporária, por um ano, prorrogável. A taxa é de R$ 60, com pagamento até 15 de dezembro, e a prova objetiva será em 17 de janeiro de 2027, em sete capitais, incluindo Goiânia e Brasília.",
-    "importance": "É uma das maiores seleções federais abertas no momento, com salário inicial alto para nível superior e vagas em sete capitais. O prazo vence amanhã — quem deixar para depois perde a chance.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "centro-oeste",
-    "publishedAt": "2026-12-13T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Gran Cursos Online · Concurso Ministério da Saúde: edital aberto com 759 vagas!",
-        "url": "https://blog.grancursosonline.com.br/concurso-ministerio-da-saude-temporarios/",
-        "publishedAt": "2026-12-09"
-      }
-    ]
-  },
-  {
-    "id": "concurso-policia-civil-pe-1315-vagas-ate-16-dezembro-2026-12-13",
-    "title": "Concurso da Polícia Civil de Pernambuco: inscrições para 1.315 vagas até terça (16)",
-    "dek": "São 1.200 vagas de agente, 70 de escrivão e 45 de delegado, com salários de R$ 5.667,92 a R$ 13.560; provas em março de 2027.",
-    "summary": "O concurso da Polícia Civil de Pernambuco (Edital nº 1/2026, banca Cebraspe) recebe inscrições até as 18h de terça-feira (16), no site do Cebraspe. São 1.315 vagas imediatas de nível superior: 1.200 de agente de polícia, 70 de escrivão e 45 de delegado. Os salários iniciais são de R$ 5.667,92 para agente e escrivão e de R$ 13.560 para delegado. As taxas são de R$ 250 (agente e escrivão) e R$ 350 (delegado), com pagamento até 18 de dezembro. As provas objetiva e discursiva serão em 7 e 14 de março de 2027.",
-    "importance": "É um dos maiores concursos policiais do país, com mais de mil vagas e salário inicial acima de R$ 5,6 mil para qualquer área de formação superior. O prazo fecha na terça — restam poucos dias.",
-    "category": "economia",
-    "desk": "vagas",
-    "region": "brasil",
-    "brazilRegion": "nordeste",
-    "publishedAt": "2026-12-13T10:00:00Z",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Gran Cursos Online · Concurso PC PE: inscrições abertas; 1.315 vagas!",
-        "url": "https://blog.grancursosonline.com.br/concurso-policia-civil-pe/",
-        "publishedAt": "2026-12-04"
-      }
-    ]
-  },
-  {
+        {
     "id": "natal-do-bem-goias-27-mil-brinquedos-2026-12-13",
     "title": "Natal do Bem entrega mais de 27 mil brinquedos em Aparecida e Anápolis",
     "dek": "Campanha do Governo de Goiás prevê 600 mil brinquedos nos 246 municípios, com investimento de R$ 24,84 milhões em 2026.",
@@ -7473,47 +7270,7 @@ export const editorialItems = [
       }
     }
   },
-  {
-    "id": "estagio-cade-dados-projeto-cerebro-dezembro-2026",
-    "desk": "vagas",
-    "cardUntil": "2026-12-14T03:00:00Z",
-    "title": "Cade recebe currículos para estágio em análise de dados até domingo (13)",
-    "dek": "A seleção do Projeto Cérebro tem uma vaga para estudantes de Economia, Estatística ou Ciência de Dados.",
-    "summary": "O Cade recebe currículos até 13 de dezembro para uma vaga de estágio no Projeto Cérebro, que analisa dados de licitações e compras públicas para identificar indícios de cartel. A seleção prevê jornada semanal de 20 ou 30 horas e pode ser presencial ou remota, conforme o edital. Para graduação, as bolsas informadas são de R$ 1.055,89 (quatro horas diárias) e R$ 1.508,42 (seis horas diárias).",
-    "importance": "Confira os requisitos, a modalidade e o endereço de inscrição no edital oficial. Conhecer SQL e métodos de aprendizado de máquina conta como diferencial, mas a formação exigida é a indicada no edital.",
-    "category": "economia",
-    "region": "brasil",
-    "breaking": false,
-    "sources": [
-      {
-        "name": "Cade · Seleção para o Projeto Cérebro",
-        "url": "https://www.gov.br/cade/pt-br/assuntos/noticias/cade-abre-vaga-de-estagio-para-estudantes-de-economia-estatistica-e-ciencia-de-dados",
-        "publishedAt": "2026-12-01"
-      }
-    ],
-    "publishedAt": "2026-12-11T23:35:30Z",
-    "translations": {
-      "en": {
-        "title": "Cade accepts applications for a data internship through December 13",
-        "dek": "The Cérebro Project has one opening for students in economics, statistics or data science.",
-        "summary": "Brazil’s competition authority uses public procurement data to detect signs of collusion. Its selection offers a 20- or 30-hour week, with in-person or remote work depending on the call.",
-        "importance": "Check eligibility, working arrangements and the application email in the official notice."
-      },
-      "zh-CN": {
-        "title": "巴西反垄断机构Cade数据实习接受申请至12月13日",
-        "dek": "Cérebro项目招收一名经济学、统计学或数据科学专业学生。",
-        "summary": "该项目分析公共采购数据以识别串标迹象。实习每周20或30小时，可按公告规定现场或远程进行。",
-        "importance": "请在官方公告中核对资格、工作安排和申请邮箱。"
-      },
-      "ru": {
-        "title": "Cade принимает заявки на стажировку по анализу данных до 13 декабря",
-        "dek": "В проекте Cérebro открыто одно место для студентов экономики, статистики или науки о данных.",
-        "summary": "Бразильское антимонопольное ведомство анализирует госзакупки для выявления признаков сговора. Работа занимает 20 или 30 часов в неделю; формат указан в объявлении.",
-        "importance": "Проверьте требования, формат и адрес для подачи заявки в официальном объявлении."
-      }
-    }
-  },
-  {
+    {
     "id": "buscas-do-ano-google-brasil-2026",
     "desk": "em-alta",
     "title": "Da Copa ao meme “67”: o que ganhou força nas buscas dos brasileiros em 2026",
