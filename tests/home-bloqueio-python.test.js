@@ -13,9 +13,12 @@ const COURSE_FILES = [
   "account-manager.js", "logic.js", "sync-utils.js", "python-lab.css",
 ];
 
-test("home: botão Começar com Python leva para a página de vendas", () => {
+test("home: um único botão principal leva à página de vendas e exibe duração de vídeo", () => {
   const page = contents("../index.html");
-  assert.match(page, /href="\.\/vendas\.html">Começar com Python/);
+  assert.doesNotMatch(page, /Começar com Python/);
+  assert.match(page, /<div class="action-row"><a class="button" href="\.\/vendas\.html">Ver o curso — R\$ 97<\/a><\/div>/);
+  assert.match(page, /<strong>≈ 2h<\/strong> de conteúdo em vídeo/);
+  assert.doesNotMatch(page, /480h/);
   assert.match(page, /href="\.\/vendas\.html">Abrir a trilha Python/);
   assert.match(page, /<a href="\.\/vendas\.html"><strong>R\$ 97<\/strong><\/a> lançamento/);
   assert.doesNotMatch(page, /aprendamais\.mec\.gov\.br/);
@@ -40,7 +43,9 @@ test("home (app.js): nenhuma rota de aula/lab; rotas de curso viram tela de bloq
   assert.match(app, /Conteúdo exclusivo para assinantes/);
   assert.match(app, new RegExp(HOTMART));
   assert.match(app, new RegExp(KIWIFY));
-  assert.match(app, /href="\.\/vendas\.html">\$\{esc\(tr\('startPython'\)\)\}/);
+  assert.doesNotMatch(app, /startPython|480h/);
+  assert.match(app, /<div class="action-row"><a class="button" href="\.\/vendas\.html">\$\{esc\(tr\('exploreCourses'\)\)\}<\/a><\/div>/);
+  assert.match(app, /<strong>≈ 2h<\/strong> \$\{esc\(tr\('videoDuration'\)\)\}/);
   assert.match(app, /<a href="\.\/vendas\.html"><strong>R\$ 97<\/strong><\/a> \$\{esc\(tr\('free'\)\)\}/);
 });
 
