@@ -2116,6 +2116,29 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
 
+    def test_home_course_offer_has_single_cta_without_planned_hours(self):
+        for js in (True, False):
+            for width in (320, 1440):
+                with self.subTest(js=js, width=width):
+                    context = self.browser.new_context(java_script_enabled=js, viewport={"width": width, "height": 844}, reduced_motion="reduce", service_workers="block")
+                    self.addCleanup(context.close)
+                    page = context.new_page()
+                    page.goto(self.url)
+                    hero = page.locator(".home-intro")
+                    expect(hero.locator(".home-copy .action-row a")).to_have_count(1)
+                    cta = hero.locator(".home-copy .action-row").get_by_role("link", name="Ver o curso — R$ 97", exact=True)
+                    expect(cta).to_have_attribute("href", "./vendas.html")
+                    expect(hero.get_by_role("link", name="Começar com Python", exact=True)).to_have_count(0)
+                    expect(hero.locator(".home-facts > span")).to_have_count(2)
+                    expect(hero.locator(".home-facts")).to_contain_text("18 módulos")
+                    expect(hero.locator(".home-facts")).to_contain_text("R$ 97")
+                    expect(page.locator("body")).not_to_contain_text("≈ 2h")
+                    expect(page.locator("body")).not_to_contain_text("480h")
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                    cta.click()
+                    expect(page).to_have_url(self.url + "vendas.html")
+                    expect(page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_be_visible()
+
     def test_home_refreshes_headline_after_brasilia_edition(self):
         context = self.browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
         self.addCleanup(context.close)

@@ -78,9 +78,8 @@ function academyHeroMarkup() {
    <p class="eyebrow">ACADEMY · CURSO DE PROGRAMAÇÃO E IA</p><h2>${esc(tr('heroTop'))}<br><span>${esc(tr('heroBottom'))}</span></h2>
    <p class="home-tagline">Da notícia ao próximo projeto.</p>
    <p>${esc(tr('heroDescription'))}</p>
-   <div class="action-row"><a class="button" href="./vendas.html">${esc(tr('exploreCourses'))}</a>
-    <a class="text-button" href="./vendas.html">${esc(tr('startPython'))}</a></div>
-   <div class="home-facts"><span><strong>480h</strong> ${esc(tr('planned'))}</span><span><strong>18</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
+   <div class="action-row"><a class="button" href="./vendas.html">${esc(tr('exploreCourses'))}</a></div>
+   <div class="home-facts"><span><strong>18</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
   </div>
   <article class="study-card" aria-labelledby="featured-title">
    <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>
