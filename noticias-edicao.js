@@ -1,6 +1,469 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "china-plano-espacial-2027-2026-12-25",
+  "title": "China apresenta plano de oito missões espaciais para 2027",
+  "dek": "Programa reúne operações na estação Tiangong e testes lunares.",
+  "summary": "A agência espacial tripulada chinesa anunciou em 24 de dezembro oito missões previstas para 2027. O plano inclui duas missões tripuladas, uma missão de carga, a sonda Chang'e-7 e quatro voos de teste. Entre os objetivos estão a investigação do polo sul lunar e a avaliação de equipamentos para exploração futura.",
+  "importance": "O calendário mostra as próximas etapas da exploração espacial chinesa; missões planejadas ainda não são missões realizadas.",
+  "category": "tech",
+  "region": "mundo",
+  "desk": "tecnologia",
+  "country": "china",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Xinhua · Conselho de Estado da China",
+      "url": "https://english.www.gov.cn/news/202612/25/content_WS6b2dbf5ac6d00ca5f9a0f187.html",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China outlines eight space missions for 2027",
+      "dek": "The programme includes Tiangong station operations and lunar tests.",
+      "summary": "China's crewed space agency announced eight planned missions on December 24. They include two crewed missions, one cargo mission, Chang'e-7 and four test flights. Goals include studying the lunar south pole and evaluating equipment for future exploration.",
+      "importance": "The timetable illustrates the next steps in China's space exploration; planned missions are not completed missions."
+    },
+    "zh-CN": {
+      "title": "中国公布2027年八项航天任务计划",
+      "dek": "计划包括天宫空间站任务和月球相关试验。",
+      "summary": "中国载人航天工程办公室于12月24日公布2027年计划开展的八项任务，包括两次载人任务、一次货运任务、嫦娥七号和四次飞行试验。目标包括探测月球南极和评估未来探测设备。",
+      "importance": "这份计划展示了中国航天探索的下一阶段，计划中的任务尚未完成。"
+    },
+    "ru": {
+      "title": "Китай представил план восьми космических миссий на 2027 год",
+      "dek": "Программа включает работу станции «Тяньгун» и лунные испытания.",
+      "summary": "24 декабря китайское управление пилотируемой космонавтики объявило о восьми запланированных миссиях: двух пилотируемых, одной грузовой, «Чанъэ-7» и четырёх испытательных полётах. Среди целей — изучение южного полюса Луны и проверка оборудования для будущих исследований.",
+      "importance": "График показывает следующие шаги китайской космонавтики; запланированные миссии ещё не выполнены."
+    }
+  }
+},
+{
+  "id": "lula-pronunciamento-natal-transporte-2026-12-25",
+  "title": "Lula anuncia intenção de ampliar a tarifa zero aos fins de semana em 2027",
+  "dek": "Pronunciamento de Natal destacou custo de vida, trabalho e transporte.",
+  "summary": "Na noite de 24 de dezembro, o presidente fez um balanço do governo e apresentou prioridades para o próximo mandato. Entre elas, anunciou tarifa zero no transporte público aos fins de semana, incluindo metrô, para o próximo ano. Também mencionou mudanças na jornada de trabalho e reconheceu a pressão do custo de vida.",
+  "importance": "O anúncio é uma proposta de governo: regras, financiamento e implantação precisam ser acompanhados antes de tratar a gratuidade como disponível em todo o país.",
+  "category": "politica",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Agência Brasil · Pronunciamento de Natal",
+      "url": "https://agenciabrasil.ebc.com.br/politica/noticia/2026-12/em-pronunciamento-lula-celebra-fim-da-escala-6x1-e-fim-das-bets",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "name": "UOL · Balanço e prioridades",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/24/lula-pronunciamento-natal.ghtm",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Lula sets out plan for free weekend transport in 2027",
+      "dek": "The Christmas address highlighted living costs, work and transport.",
+      "summary": "On December 24, the president reviewed his administration and outlined priorities for the next term. He announced plans for free weekend public transport, including metro services, next year. He also discussed working-hours changes and acknowledged cost-of-living pressure.",
+      "importance": "The announcement is a government proposal; rules, funding and implementation still need to be tracked before nationwide free travel can be regarded as available."
+    },
+    "zh-CN": {
+      "title": "卢拉提出2027年扩大周末免费公共交通的计划",
+      "dek": "圣诞讲话聚焦生活成本、劳动与交通。",
+      "summary": "12月24日晚，巴西总统回顾执政情况并提出下一个任期的重点。他宣布计划明年在周末实行公共交通免费，包括地铁。他还谈到工作时间的变化，并承认生活成本压力。",
+      "importance": "这是政府提出的计划，需继续关注规则、资金和落实情况，不能将其视为全国已经可以免费乘车。"
+    },
+    "ru": {
+      "title": "Лула объявил о плане бесплатного транспорта по выходным в 2027 году",
+      "dek": "Рождественское обращение затронуло стоимость жизни, труд и транспорт.",
+      "summary": "Вечером 24 декабря президент подвёл итоги работы правительства и назвал приоритеты следующего срока. Он объявил о намерении сделать общественный транспорт, включая метро, бесплатным по выходным в следующем году. Он также упомянул изменения рабочего графика и рост расходов населения.",
+      "importance": "Это правительственный план; условия, финансирование и реализацию ещё предстоит отслеживать, прежде чем говорить о бесплатном проезде по всей стране."
+    }
+  }
+},
+{
+  "id": "ipca15-dezembro-2026-12-25",
+  "title": "Prévia da inflação acelera em dezembro e fecha 2026 em 5,08%",
+  "dek": "IPCA-15 registra 0,67% no mês, após 0,22% em novembro.",
+  "summary": "O levantamento do IBGE divulgado em 23 de dezembro aponta que alimentação e bebidas subiram 1,34% no mês. Alimentação, transporte e habitação concentraram cerca de 82% do impacto do indicador. O acumulado anual do IPCA-15 ficou em 5,08%.",
+  "importance": "O indicador ajuda a acompanhar o orçamento familiar, mas é uma prévia com período de coleta próprio, não o resultado final do IPCA de dezembro.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "IBGE · IPCA-15 dezembro de 2026",
+      "url": "https://ftp.ibge.gov.br/Precos_Indices_de_Precos_ao_Consumidor/IPCA_15/Fasciculo_Indicadores_IBGE/ipca-15_202612Fasciculo.pdf",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Inflation preview rises in December, ending 2026 at 5.08%",
+      "dek": "IPCA-15 increased 0.67% after 0.22% in November.",
+      "summary": "IBGE's December 23 release shows food and beverage prices rose 1.34% in the month. Food, transport and housing accounted for around 82% of the indicator's impact. Annual IPCA-15 inflation reached 5.08%.",
+      "importance": "The indicator helps track household costs, but uses its own collection period and is not the final December IPCA figure."
+    },
+    "zh-CN": {
+      "title": "巴西12月通胀预览加快，2026年累计上涨5.08%",
+      "dek": "IPCA-15环比上涨0.67%，11月为0.22%。",
+      "summary": "巴西地理统计局12月23日发布数据显示，食品和饮料当月上涨1.34%。食品、交通和住房约占指标涨幅贡献的82%。全年IPCA-15累计上涨5.08%。",
+      "importance": "该指标有助于了解家庭支出，但采用独立的采价周期，并非12月最终IPCA数据。"
+    },
+    "ru": {
+      "title": "Предварительная инфляция в Бразилии ускорилась в декабре, итог 2026 года — 5,08%",
+      "dek": "IPCA-15 вырос на 0,67% после 0,22% в ноябре.",
+      "summary": "По данным IBGE от 23 декабря, продукты питания и напитки подорожали за месяц на 1,34%. Питание, транспорт и жильё обеспечили около 82% вклада в рост показателя. Годовой IPCA-15 составил 5,08%.",
+      "importance": "Индекс помогает следить за расходами семей, но имеет собственный период сбора цен и не является окончательным декабрьским IPCA."
+    }
+  }
+},
+{
+  "id": "recife-baile-menino-deus-natal-2026-12-25",
+  "title": "Natal no Recife tem espetáculo gratuito com ritmos brasileiros e transmissão online",
+  "dek": "Baile do Menino Deus encerra temporada de 2026 nesta sexta, às 20h.",
+  "summary": "No Marco Zero, a montagem que une teatro, dança e música popular realiza sua última apresentação de 2026 em 25 de dezembro. O Ministério da Cultura informa que o espetáculo terá entrada gratuita, acessibilidade e transmissão ao vivo pelo YouTube.",
+  "importance": "A produção oferece uma opção cultural de Natal tanto para quem está no Recife quanto para quem acompanha a distância.",
+  "category": "tech",
+  "region": "brasil",
+  "desk": "entretenimento",
+  "brazilRegion": "nordeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Ministério da Cultura · Baile do Menino Deus",
+      "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/com-apoio-da-lei-rouanet-baile-do-menino-deus-celebra-natal-com-a-identidade-cultural-brasileira-no-recife",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Recife celebrates Christmas with a free show featuring Brazilian rhythms",
+      "dek": "Baile do Menino Deus closes its 2026 season on Friday at 8 pm local time.",
+      "summary": "On December 25, the production combining theatre, dance and popular music holds its final 2026 performance at Marco Zero. Brazil's Ministry of Culture says admission is free, with accessibility services and a YouTube livestream.",
+      "importance": "The production offers a holiday cultural option for people in Recife and remote viewers."
+    },
+    "zh-CN": {
+      "title": "累西腓举办巴西音乐风格免费圣诞演出并直播",
+      "dek": "Baile do Menino Deus演出于周五当地时间20时结束2026年演出季。",
+      "summary": "12月25日，这部融合戏剧、舞蹈和民间音乐的作品将在Marco Zero广场进行2026年最后一场演出。巴西文化部表示，演出免费入场，提供无障碍服务并在YouTube直播。",
+      "importance": "当地居民和远程观众都可以欣赏这一圣诞文化节目。"
+    },
+    "ru": {
+      "title": "В Ресифи пройдёт бесплатное рождественское шоу с бразильской музыкой",
+      "dek": "Baile do Menino Deus завершает сезон 2026 года в пятницу в 20:00 по местному времени.",
+      "summary": "25 декабря на площади Марко-Зеро состоится последнее представление сезона, объединяющее театр, танец и народную музыку. Министерство культуры Бразилии сообщает о бесплатном входе, доступной среде и трансляции на YouTube.",
+      "importance": "Это культурная программа для жителей Ресифи и зрителей из других мест."
+    }
+  }
+},
+{
+  "id": "natal-rn-espetaculo-drones-2026-12-25",
+  "title": "Duzentos drones desenham figuras natalinas no céu de Natal",
+  "dek": "Apresentação na Vila de Mirassol combinou luzes, cultura e celebração da cidade.",
+  "summary": "A Prefeitura de Natal divulgou em 24 de dezembro um balanço do espetáculo que reuniu 200 drones na Vila de Mirassol. Durante cerca de 12 minutos, as aeronaves formaram figuras festivas e homenagens ao aniversário da capital potiguar.",
+  "importance": "A atividade mostra como a tecnologia de iluminação aérea pode integrar eventos culturais públicos.",
+  "category": "tech",
+  "region": "brasil",
+  "desk": "em-alta",
+  "brazilRegion": "nordeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Natal · Espetáculo na Vila de Mirassol",
+      "url": "https://natal.rn.gov.br/news/post2/46429",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Two hundred drones create Christmas images over Natal",
+      "dek": "The Vila de Mirassol show mixed light, culture and the city's anniversary.",
+      "summary": "On December 24, Natal's city government reported on a 200-drone display at Vila de Mirassol. Over about 12 minutes, the aircraft formed festive designs and tributes to the city.",
+      "importance": "The performance shows how aerial light technology can become part of public cultural events."
+    },
+    "zh-CN": {
+      "title": "200架无人机在纳塔尔上空呈现圣诞图案",
+      "dek": "Vila de Mirassol的演出融合灯光、文化和城市庆典。",
+      "summary": "纳塔尔市政府于12月24日发布活动回顾：200架无人机在Vila de Mirassol进行约12分钟的灯光演出，组成节日图案并向城市周年纪念致敬。",
+      "importance": "该活动展示了空中灯光技术如何融入公共文化活动。"
+    },
+    "ru": {
+      "title": "Двести дронов создали рождественские фигуры над Наталом",
+      "dek": "Шоу в Вила-де-Мирасол объединило свет, культуру и годовщину города.",
+      "summary": "24 декабря власти Натала рассказали о выступлении 200 дронов в Вила-де-Мирасол. Около 12 минут аппараты создавали праздничные изображения и композиции в честь города.",
+      "importance": "Выступление показывает, как воздушные световые технологии могут использоваться на публичных культурных мероприятиях."
+    }
+  }
+},
+{
+  "id": "paraguacu-concurso-100-vagas-2026-12-25",
+  "title": "Concurso em Paraguaçu (MG) prevê 100 vagas e inscrições a partir de 28 de dezembro",
+  "dek": "Edital municipal contempla vários níveis de escolaridade; inscrições vão até 27 de janeiro.",
+  "summary": "A prefeitura informou que o concurso terá 100 vagas imediatas e cadastro de reserva, com execução pelo Instituto IBDO Projetos. O período informado para inscrições é de 28 de dezembro a 27 de janeiro de 2027; a solicitação de isenção está prevista de 28 a 30 de dezembro. Consulte o edital oficial antes de participar.",
+  "importance": "É uma oportunidade de planejar a candidatura e verificar o cargo, os requisitos e as condições de isenção.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "vagas",
+  "brazilRegion": "sudeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Paraguaçu · Edital 01/2026",
+      "url": "https://paraguacu.mg.gov.br/site/paraguacu_abre_concurso_publico_com_100_vagas",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Paraguaçu, Minas Gerais, announces 100 public-service openings",
+      "dek": "The municipal exam offers roles at several education levels; applications run December 28 to January 27.",
+      "summary": "The city says the recruitment process offers 100 immediate openings and a reserve list, administered by Instituto IBDO Projetos. Applications are scheduled from December 28 to January 27, 2027, with fee-waiver requests planned for December 28–30. Check the official notice before applying.",
+      "importance": "Applicants can plan ahead and verify job requirements and fee-waiver eligibility."
+    },
+    "zh-CN": {
+      "title": "米纳斯吉拉斯州帕拉瓜苏公务招聘提供100个岗位",
+      "dek": "市政招聘覆盖多个学历层次，报名时间为12月28日至1月27日。",
+      "summary": "市政府表示，此次招聘提供100个即时岗位及候补名单，由Instituto IBDO Projetos组织。报名计划为12月28日至2027年1月27日，免报名费申请时间为12月28日至30日。报名前请查阅官方公告。",
+      "importance": "求职者可提前准备并确认岗位要求及免缴报名费条件。"
+    },
+    "ru": {
+      "title": "В Парагуасу (Минас-Жерайс) объявлено 100 вакансий муниципальной службы",
+      "dek": "Конкурс для кандидатов с разным уровнем образования; заявки с 28 декабря по 27 января.",
+      "summary": "Мэрия сообщила о 100 непосредственных вакансиях и резервном списке; конкурс организует Instituto IBDO Projetos. Приём заявок запланирован с 28 декабря по 27 января 2027 года, заявления об освобождении от сбора — с 28 по 30 декабря. Перед участием ознакомьтесь с официальным объявлением.",
+      "importance": "Кандидаты могут заранее проверить требования и условия освобождения от сбора."
+    }
+  },
+  "cardUntil": "2027-01-28T03:00:00Z"
+},
+{
+  "id": "cuiaba-tarifa-zero-natal-2026-12-25",
+  "title": "Cuiabá oferece ônibus municipais gratuitos durante o Natal",
+  "dek": "Decreto municipal vale até 23h59 desta sexta-feira, 25 de dezembro.",
+  "summary": "A prefeitura informou que as linhas regulares municipais não cobram passagem no feriado. Para utilizar a gratuidade, o passageiro deve apresentar o Cartão Transporte na catraca. As linhas intermunicipais não estão abrangidas.",
+  "importance": "A medida facilita deslocamentos neste feriado; o benefício e as condições são específicos da rede municipal de Cuiabá.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Cuiabá · Transporte no Natal",
+      "url": "https://cuiaba.mt.gov.br/noticias/cuiaba-tera-transporte-coletivo-gratuito-no-feriado-de-natal",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Cuiabá offers free municipal buses on Christmas Day",
+      "dek": "The city decree applies until 11:59 pm on Friday, December 25.",
+      "summary": "The municipality says regular municipal bus routes are free on the holiday. Passengers must validate their transport card at the turnstile. Intermunicipal routes are not included.",
+      "importance": "The measure helps people travel during the holiday; the benefit and conditions apply specifically to Cuiabá's municipal network."
+    },
+    "zh-CN": {
+      "title": "库亚巴市圣诞节提供免费市内公交",
+      "dek": "市政法令有效至12月25日周五23时59分。",
+      "summary": "市政府表示，节日期间常规市内公交免收车费。乘客需要在闸机刷交通卡。跨市公交线路不在适用范围内。",
+      "importance": "该措施方便节日出行，仅适用于库亚巴市内公共交通网络。"
+    },
+    "ru": {
+      "title": "Куяба предлагает бесплатный проезд на муниципальных автобусах в Рождество",
+      "dek": "Муниципальный указ действует до 23:59 пятницы, 25 декабря.",
+      "summary": "Мэрия сообщила, что обычные муниципальные автобусные маршруты бесплатны в праздник. Пассажирам нужно приложить транспортную карту к турникету. Межмуниципальные маршруты не входят в программу.",
+      "importance": "Мера облегчает праздничные поездки; льгота действует только в муниципальной сети Куябы."
+    }
+  }
+},
+{
+  "id": "vila-nova-mailton-negociacao-2026-12-25",
+  "title": "Vila Nova encaminha negociação por Maílton para a Série A de 2027",
+  "dek": "Lateral pertence ao São Paulo; acordo ainda aguarda formalização.",
+  "summary": "Reportagens do ge e do Mais Goiás de 24 de dezembro apontam avanço nas conversas para o empréstimo do lateral Maílton. O atleta atuou pelo Fortaleza em 2026. O negócio é tratado como encaminhado pelas fontes, não como contratação já oficializada pelo clube.",
+  "importance": "O possível reforço faz parte da montagem do elenco colorado para o retorno à elite nacional.",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "ge · Negociação do Vila Nova",
+      "url": "https://ge.globo.com/go/futebol/noticia/2026/12/24/vila-nova-negocia-contratacao-do-lateral-direito-mailton-do-sao-paulo.ghtml",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "name": "Mais Goiás · Mercado do futebol goiano",
+      "url": "https://www.maisgoias.com.br/esportes/futebol/futebol-goiano/vila-nova/vila-nova-encaminha-contratacao-de-artilheiro-do-fortaleza-na-serie-b-2026/",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Vila Nova moves closer to loan deal for Maílton",
+      "dek": "The São Paulo full-back's agreement is still awaiting formal confirmation.",
+      "summary": "Reports from ge and Mais Goiás on December 24 describe progress in negotiations to borrow full-back Maílton, who played for Fortaleza in 2026. The sources describe the deal as progressing, not as a signing officially announced by the club.",
+      "importance": "The potential addition is part of Vila Nova's squad planning for its return to the top division."
+    },
+    "zh-CN": {
+      "title": "维拉诺瓦接近租借马伊尔顿备战2027年巴甲",
+      "dek": "这名边后卫属于圣保罗俱乐部，协议尚待正式确认。",
+      "summary": "ge和Mais Goiás于12月24日报道，租借边后卫马伊尔顿的谈判取得进展。他在2026年效力福塔莱萨。报道指出谈判接近达成，而非俱乐部已正式宣布签约。",
+      "importance": "这笔潜在引援是维拉诺瓦重返巴西顶级联赛的阵容建设之一。"
+    },
+    "ru": {
+      "title": "«Вила-Нова» приблизилась к аренде Маилтона на сезон Серии A 2027",
+      "dek": "Защитник принадлежит «Сан-Паулу»; соглашение ещё не оформлено.",
+      "summary": "24 декабря ge и Mais Goiás сообщили о продвижении переговоров об аренде крайнего защитника Маилтона, выступавшего в 2026 году за «Форталезу». По их данным, сделка близка, но клуб ещё не объявил о подписании.",
+      "importance": "Возможное усиление связано с подготовкой «Вила-Новы» к возвращению в высший дивизион."
+    }
+  }
+},
+{
+  "id": "nba-lebron-los-angeles-natal-2026-12-25",
+  "title": "LeBron volta a Los Angeles como adversário na rodada de Natal da NBA",
+  "dek": "Philadelphia 76ers e Los Angeles Lakers têm encontro marcado às 19h de Brasília.",
+  "summary": "A prévia divulgada pela NBA na véspera de Natal destaca o retorno de LeBron James à quadra de seu antigo clube no confronto desta sexta-feira. A partida está programada para 17h no horário da costa leste americana, 19h em Brasília. A escalação final ainda depende das equipes.",
+  "importance": "O jogo reúne um dos nomes históricos da liga e sua antiga equipe, em uma data tradicional da temporada regular.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "eua",
+  "worldRegion": "oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "NBA · Spotlight de Natal",
+      "url": "https://www.nba.com/news/christmas-day-spotlight-76ers-lakers",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "LeBron returns to Los Angeles as an opponent on NBA Christmas Day",
+      "dek": "Philadelphia and the Lakers are scheduled to meet at 5 pm Eastern.",
+      "summary": "The NBA's Christmas Eve preview highlighted LeBron James returning to his former team's home arena on Friday. The game is scheduled for 5 pm ET, or 7 pm Brasília time. Final lineups depend on the teams.",
+      "importance": "The matchup brings a historic player against his former team on a traditional regular-season date."
+    },
+    "zh-CN": {
+      "title": "勒布朗在NBA圣诞大战中以对手身份重返洛杉矶",
+      "dek": "费城76人与洛杉矶湖人计划于美东时间17时交锋。",
+      "summary": "NBA平安夜发布的前瞻强调，勒布朗·詹姆斯将于周五回到前东家的主场。比赛计划于美东时间17时、巴西利亚时间19时开始。最终出场名单取决于各队安排。",
+      "importance": "这场比赛让一位历史级球员在常规赛传统节日赛程中面对前东家。"
+    },
+    "ru": {
+      "title": "Леброн возвращается в Лос-Анджелес как соперник в рождественском матче НБА",
+      "dek": "«Филадельфия» и «Лейкерс» должны встретиться в 17:00 по восточному времени США.",
+      "summary": "В превью НБА, опубликованном накануне Рождества, отмечено возвращение Леброна Джеймса на домашнюю арену бывшей команды в пятницу. Начало запланировано на 17:00 ET, или 19:00 по Бразилиа. Окончательные составы определят команды.",
+      "importance": "В традиционный день регулярного сезона один из выдающихся игроков лиги встретится со своей прежней командой."
+    }
+  }
+},
+{
+  "id": "ibu-cas-russia-biatlo-2026-12-25",
+  "title": "Restrição a biatletas russos permanece após decisão arbitral",
+  "dek": "IBU informa que contestação foi rejeitada por questões processuais.",
+  "summary": "Em 23 de dezembro, a União Internacional de Biatlo informou que o Tribunal Arbitral do Esporte rejeitou a contestação apresentada por entidades russas e oito atletas. Segundo a IBU, a decisão envolveu competência e legitimidade processual; a exclusão das competições da entidade permanece.",
+  "importance": "O resultado mantém a situação atual no biatlo e não representa uma regra geral para todas as modalidades esportivas.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "russia",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "IBU · Comunicado oficial",
+      "url": "https://www.biathlonworld.com/news/cas-dismisses-claims-by-rbu-rpc-and-russian-athletes/4176NFqSLSq3maeIqpZvGy",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "name": "Reuters · Decisão do CAS",
+      "url": "https://www.reuters.com/sports/ibu-ban-russian-athletes-remains-place-after-cas-ruling-2026-12-23/",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Restrictions on Russian biathletes remain after arbitration ruling",
+      "dek": "The IBU says the challenge was dismissed on procedural grounds.",
+      "summary": "On December 23, the International Biathlon Union reported that the Court of Arbitration for Sport dismissed a challenge by Russian organisations and eight athletes. According to the IBU, jurisdiction and standing were at issue; exclusion from IBU events remains in place.",
+      "importance": "The outcome maintains the current position in biathlon and is not a general rule for every sport."
+    },
+    "zh-CN": {
+      "title": "仲裁裁决后俄罗斯冬季两项运动员限制仍有效",
+      "dek": "国际冬季两项联盟表示，申诉因程序问题被驳回。",
+      "summary": "12月23日，国际冬季两项联盟称，国际体育仲裁法庭驳回俄罗斯相关组织及八名运动员提出的申诉。据该联盟，案件涉及管辖权及诉讼资格问题；俄罗斯相关人员仍不能参加该联盟比赛。",
+      "importance": "裁决维持冬季两项现状，并不代表适用于所有体育项目的一般规则。"
+    },
+    "ru": {
+      "title": "Ограничения для российских биатлонистов остаются после решения CAS",
+      "dek": "IBU сообщила, что жалоба отклонена по процессуальным основаниям.",
+      "summary": "23 декабря Международный союз биатлонистов сообщил, что Спортивный арбитражный суд отклонил требования российских организаций и восьми спортсменов. По данным IBU, решение касалось юрисдикции и права на иск; отстранение от соревнований IBU сохраняется.",
+      "importance": "Решение сохраняет положение в биатлоне и не является общим правилом для всех видов спорта."
+    }
+  }
+},
+{
+  "id": "eua-china-chip-ia-projeto-trump-2026-12-25",
+  "title": "Trump diz que pretende sancionar novas restrições a chips de IA para a China",
+  "dek": "Pequim critica o projeto aprovado pelo Congresso dos EUA.",
+  "summary": "Em 24 de dezembro, segundo a Reuters, Donald Trump declarou que pretende assinar uma proposta que endurece controles sobre exportações de chips avançados. No mesmo dia, a chancelaria chinesa criticou a iniciativa e afirmou que sua adoção prejudicaria as cadeias globais de semicondutores. A declaração de intenção não é confirmação de que o texto entrou em vigor.",
+  "importance": "Mudanças nas regras de exportação podem afetar o acesso a componentes para inteligência artificial; é necessário acompanhar a sanção e a regulamentação.",
+  "category": "ia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-25T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Reuters · Declaração de Trump",
+      "url": "https://www.reuters.com/world/trump-sign-chip-export-controls-into-law-soon-nbc-news-reports-2026-12-24/",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "name": "Ministério das Relações Exteriores da China · Coletiva",
+      "url": "https://www.mfa.gov.cn/eng./xw/fyrbt/lxjzh/202612/t20261224_12085881.html",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Trump says he plans to sign new restrictions on AI chips for China",
+      "dek": "Beijing criticises the bill passed by the US Congress.",
+      "summary": "On December 24, Reuters reported that Donald Trump intends to sign a bill tightening controls on advanced chip exports. The same day, China's foreign ministry criticised the initiative, saying adoption would disrupt global semiconductor supply chains. A statement of intent does not confirm that the bill is in force.",
+      "importance": "Changes to export rules could affect access to AI components; signing and implementation still need to be tracked."
+    },
+    "zh-CN": {
+      "title": "特朗普表示计划签署对华人工智能芯片出口新限制法案",
+      "dek": "北京批评美国国会通过的法案。",
+      "summary": "据路透社12月24日报道，特朗普表示打算签署一项收紧先进芯片出口管制的法案。同日，中国外交部批评该措施，称其实施将扰乱全球半导体供应链。签署意向并不意味着法案已经生效。",
+      "importance": "出口规则变化可能影响人工智能零部件的获取，仍需关注签署和实施进展。"
+    },
+    "ru": {
+      "title": "Трамп сообщил о намерении подписать новые ограничения на экспорт ИИ-чипов в Китай",
+      "dek": "Пекин критикует законопроект, одобренный Конгрессом США.",
+      "summary": "По данным Reuters от 24 декабря, Дональд Трамп намерен подписать законопроект, ужесточающий контроль экспорта передовых чипов. В тот же день МИД Китая раскритиковал инициативу, заявив, что её принятие нарушит глобальные цепочки поставок полупроводников. Намерение подписать не означает вступления закона в силу.",
+      "importance": "Изменение правил может повлиять на доступ к компонентам для ИИ; необходимо следить за подписанием и реализацией."
+    }
+  }
+},
+{
     "id": "natal-goiania-o-que-abre-e-fecha-24-25-dezembro-2026-12-23",
     "title": "Natal em Goiânia: urgência e vacinação funcionam no feriado; Atende Fácil e zoológico fecham",
     "dek": "Rede de urgência e emergência opera 24 horas nos dias 24 e 25; oito centros de vacinação abrem das 8h às 18h. Coleta de lixo segue normal e Ecopontos passam a operar 24 horas.",
