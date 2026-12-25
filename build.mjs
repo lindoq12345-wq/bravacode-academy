@@ -23,7 +23,7 @@ const publicFiles = [
   "brava-cinema.css", "brava-nav.css", "brava-press.css", "brava-press.js", "brava-tv-esporte.css", "brava-tv-esporte.js", "bravatv.css", "bravatv.js", "bravatv-esportes.js", "bravatv-esportes.json", "brava-orbit.svg", "carreira.css", "course-catalog.css", "home-animado.css", "home-brava-media.css", "home-redesign.css", "home-brava-media.js", "noticias.css", "portal-front.css",
   "radio-radar.css", "radar-banner.css", "radar-esporte.css", "style.css", "theme-switch.css", "visual-refresh.css",
   // Browser modules, workers and public config defaults
-  "account.js", "apoio-pix.js", "app.js",
+  "account.js", "news-account.js", "apoio-pix.js", "app.js",
   "assistant-faq.js", "brava-motion.js", "certificado-assinado.js", "config.js",
   "home-animado.js", "home-redesign.js", "radio-radar.js", "radio-radar-core.js", "radar-midia.js", "radar-idiomas.js", "radar-traducoes.js", "radar-acervo.js", "radar-translation-schema.js", "radar-acervo-editorial.js", "radar-acervo-revisao.js", "radar-acervo-revisoes.js", "news-community.js", "news-geography.js", "news-links.js", "i18n.js", "navigation.js", "noticias.js", "portal-front.js", "radar-esporte-noticias.js", "radar-esporte-tema.js", "radar-escudos.js", "radar-champions.js", "radar-champions-dados.js", "radar-placar.js", "radar-placar-data.js", "radar-campeonatos.js", "radar-campeonatos-dados.js", "radar-tabelas-data.js",
   "service-worker.js", "swarm-cursores.js", "theme.js", "verificar.js",

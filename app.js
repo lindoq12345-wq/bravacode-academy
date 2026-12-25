@@ -4,6 +4,7 @@ import { bindNavigation } from './navigation.js?v=radar-nav1';
 import { loadPixSettings, pixSuggestedAmounts } from './config.js?v=pix-menu1';
 import { renderPixQRCode, bindPixQRCode } from './apoio-pix.js?v=pix-menu1';
 import { supportedLocales, normalizeLocale, directionForLocale, translate } from './i18n.js?v=0.4.2-certificado1';
+import { isNewsAuthCallback, mountNewsAccount } from './news-account.js?v=contanoticias1';
 import { answerAssistantQuestion } from './assistant-faq.js?v=0.4.0-faq1';
 
 const main=document.querySelector('#main'), esc=(s)=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,7 +115,7 @@ function philosophyMarkup() {
  ];
  const day = Math.floor(Date.now() / 86400000);
  const [quote, author, era] = quotes[day % quotes.length];
- return `<section class="philosophy-block" id="filosofia" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
+ return `<section class="philosophy-block" id="filosofia-pensamento" lang="pt-BR" dir="ltr" aria-labelledby="filosofia-title">
   <div class="philosophy-copy">
    <p class="eyebrow">FILOSOFIA · PENSAMENTO DO DIA</p>
    <h2 id="filosofia-title">Frases dos grandes pensadores de todos os séculos</h2>
@@ -208,16 +209,31 @@ function lockScreenMarkup(){
   <p><a href="./noticias.html">Ver as notícias gratuitas →</a> · <a href="./">Voltar para a home</a></p>
  </div></section>`;
 }
+const initialAuthUrl = new URL(location.href);
+if (isNewsAuthCallback(initialAuthUrl) && initialAuthUrl.searchParams.get('conta') !== '1') {
+ initialAuthUrl.searchParams.set('conta', '1');
+ history.replaceState(history.state, '', initialAuthUrl);
+}
 function render(){
  if (location.hash.split('?')[0] === '#planos') history.replaceState(history.state, '', '#apoio');
  const [route]=(location.hash.slice(1)||'inicio').split('?');
- updatePageMeta(route);
+ const url = new URL(location.href);
+ const account = url.searchParams.get('conta') === '1' && (route === 'inicio' || isNewsAuthCallback(url));
+ if (account) {
+  document.title = 'Conta do Radar · Radar em Foco';
+  if (!main.querySelector('#news-account-view')) {
+   main.innerHTML = '<div id="news-account-view" class="news-account-view"></div>';
+   mountNewsAccount(main.querySelector('#news-account-view'));
+  }
+  return;
+ }
+ updatePageMeta(route === 'filosofia' ? 'inicio' : route);
  for (const link of document.querySelectorAll('.primary-nav [data-route]')) {
   if (link.hash === '#' + route) link.setAttribute('aria-current', 'page');
   else link.removeAttribute('aria-current');
  }
  if(route==='apoio'){void renderSupport().then(()=>{if(location.hash==='#apoio'&&!main.querySelector('.language-notice'))addLocaleNotice()});return}
- if(route!=='inicio'){
+ if(route!=='inicio' && route!=='filosofia'){
   main.innerHTML=lockScreenMarkup();
   addLocaleNotice();
   return;
@@ -237,5 +253,19 @@ function render(){
  if (!edition.dataset.enhanced) { edition.dataset.enhanced='true'; bindFront(edition); }
  addLocaleNotice();
 }
-window.addEventListener('hashchange',()=>{render();main.focus({preventScroll:true});window.scrollTo(0,0)});
+function focusPublicRoute() {
+ if (location.hash === '#filosofia') {
+  const target = main.querySelector('#filosofia') || main.querySelector('#filosofia-pensamento');
+  if (target) {
+   target.setAttribute('tabindex', '-1');
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'start',behavior:'instant'});
+   return;
+  }
+ }
+ main.focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{render();focusPublicRoute()});
 render();
+if (location.hash === '#filosofia') requestAnimationFrame(focusPublicRoute);

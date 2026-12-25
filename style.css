@@ -148,3 +148,5 @@ body{background:var(--bg);color:var(--text);letter-spacing:.005em}#python-code,#
 .lock-card h1{font-size:2rem;margin:.5rem 0 1rem}
 .lock-actions{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0}
 .lock-actions .button{padding:.75rem 1.25rem}
+
+.news-account-view{padding:2rem 1rem;display:grid;place-items:center}.news-account-card{box-sizing:border-box;width:min(100%,36rem);min-width:0;padding:clamp(1rem,4vw,2rem);background:var(--surface);border:1px solid var(--line);border-radius:1rem;overflow-wrap:anywhere}.news-account-card button{min-height:44px}.news-account-card .account-form{max-width:100%}.news-account-card input{min-width:0;box-sizing:border-box}.news-account-card .account-mode-switch{grid-template-columns:repeat(2,minmax(0,1fr))}

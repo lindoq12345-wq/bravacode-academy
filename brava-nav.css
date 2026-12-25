@@ -102,7 +102,7 @@
   color:var(--menu-text);
   background-color:color-mix(in srgb,var(--menu-panel) 93%,var(--menu-active));
 }
-:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header) nav a[href]:not(.radar-whatsapp),
+:root[data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) nav a[href]:not(.radar-whatsapp),
 :root[data-theme] .study-header>a:not(.brand) {
   display:inline-flex;
   align-items:center;
@@ -177,7 +177,7 @@
 
 /* Todos os temas visíveis no cabeçalho (sem agrupamento "Mais"):
    desktop quebra em duas linhas; mobile abre em grade com tudo à vista. */
-:is(.academy-header,.revista-header,.sports-header,.carreira-header) nav {
+:is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) nav {
   display:flex;flex-wrap:wrap;align-items:center;gap:.32rem;
 }
 .academy-header .nav-panel { flex:1 1 30rem;min-width:0; }
