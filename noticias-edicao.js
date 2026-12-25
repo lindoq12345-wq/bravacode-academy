@@ -1,6 +1,386 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "natal-calor-41-temporais-sul-parana-recorde-2026-12-25",
+    "title": "Natal de calor de até 41 °C e temporais no Sul; Paraná bate 41,6 °C pela primeira vez no ano",
+    "dek": "Rio Grande do Sul segue sob alerta laranja para tempestades nesta sexta (25), com ventos de até 100 km/h e risco de granizo. Florianópolis pode chegar a 41 °C.",
+    "summary": "O Natal segue com calor extremo em boa parte do país e temporais concentrados no Sul. O Paraná registrou 41,6 °C em Guaraqueçaba, a primeira vez acima de 40 °C no estado neste ano, e Balneário Camboriú está em alerta vermelho para calor até sábado (26). Em Florianópolis, os termômetros podem chegar a 41 °C nesta sexta (25), com pancadas e trovoadas à tarde. No Rio Grande do Sul, o Inmet mantém alerta laranja para tempestades: chuva de até 100 mm por dia, ventos de até 100 km/h e possibilidade de granizo, com maior risco na Campanha e no sul do estado e possibilidade de tornados. Porto Alegre deve registrar até 32 °C nesta sexta. Para sábado (26), o Inmet emitiu alerta laranja de tempestade para 882 municípios de Santa Catarina, Rio Grande do Sul e Paraná, com a chegada de uma frente fria. O alerta vermelho de onda de calor, para 16 estados e o Distrito Federal, segue válido até as 18h de segunda (28). Em caso de alagamento ou queda de árvore, o telefone da Defesa Civil é 199; em emergência com risco à vida, o Corpo de Bombeiros atende pelo 193.",
+    "importance": "É o Natal mais quente do ano no Sul e, ao mesmo tempo, de temporal: o calor recorde no Paraná e a chuva forte no Rio Grande do Sul pedem atenção redobrada no feriado.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Natal terá calor de até 42 °C e temporais no Sul",
+            "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/24/natal-tera-calor-de-ate-42c-no-rio-e-risco-de-temporais-em-sp-e-no-sul.ghtm",
+            "publishedAt": "2026-12-24"
+        },
+        {
+            "name": "O Bairrista · Temporal previsto para sábado (26) no RS",
+            "url": "https://obairrista.news/materia/garibaldi-serra-tem-calor-33c-sexta-risco-temporal-sabado-d6ddb8",
+            "publishedAt": "2026-12-25"
+        }
+    ]
+},
+{
+    "id": "holanda-proibe-oculos-meta-privacidade-2026-12-25",
+    "title": "Justiça da Holanda proíbe venda dos óculos inteligentes da Meta por risco à privacidade",
+    "dek": "Decisão liminar de quinta (24) também proíbe a empresa de usar gravações de moradores do país para treinar modelos de IA. A Meta diz que vai recorrer.",
+    "summary": "Um tribunal de Amsterdã determinou na quinta-feira (24) que a Meta interrompa imediatamente a venda de seus óculos inteligentes com câmera nos Países Baixos, por entender que os dispositivos permitem filmagens ocultas em larga escala e representam uma ameaça inaceitável à privacidade. A decisão, em caráter liminar, vale para os modelos Ray-Ban e Oakley e alcança também as lojas que revendem os produtos. O tribunal também proibiu a Meta de processar gravações de pessoas que moram no país ou de usá-las para treinar modelos de inteligência artificial. Em caso de descumprimento, a empresa pagará multa de 100 mil euros por dia, até o limite de 10 milhões de euros, a partir de 18 de janeiro. O tribunal considerou que o design discreto dos óculos e a luz indicadora de gravação, pequena e fácil de bloquear, facilitam filmar pessoas sem que elas saibam — e rejeitou o argumento da Meta de que a responsabilidade pelo mau uso seria só de quem filma. A Meta afirmou que discorda da decisão e vai recorrer.",
+    "importance": "É uma das restrições mais duras já impostas a óculos com câmera no mundo — e pode abrir caminho para regras mais rígidas de privacidade na Europa.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Reuters · Justiça holandesa suspende vendas de óculos da Meta",
+            "url": "https://www.reuters.com/pt/tecnologia/75MKG3MIVNI77FLUYBTTYEYWOM-2026-12-24/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "harry-potter-estreia-hoje-hbo-max-plano-mais-caro-2026-12-25",
+    "title": "Série de Harry Potter estreia hoje na HBO Max; plano mais barato subiu 23% antes da estreia",
+    "dek": "Os dois primeiros episódios chegam às 5h desta sexta (25). O plano Básico com anúncios passou de R$ 29,90 para R$ 36,90 por mês.",
+    "summary": "A série de Harry Potter estreia nesta sexta-feira (25), dia de Natal, na HBO Max, com os dois primeiros episódios às 5h no horário de Brasília. A primeira temporada adapta Harry Potter e a Pedra Filosofal em oito episódios, com novo elenco — Dominic McLaughlin como Harry, Arabella Stanton como Hermione e Alastair Stout como Rony — e os demais capítulos chegam aos domingos, de 3 de janeiro a 7 de fevereiro de 2027. A estreia chega com a HBO Max mais cara: dez dias antes, o plano mais barato subiu de R$ 29,90 para R$ 36,90 por mês, alta de 23,4%. O plano Standard passou de R$ 44,90 para R$ 51,90 e o Platinum, de R$ 55,90 para R$ 66,90. O reajuste vale para novas assinaturas desde 15 de dezembro; quem já assina e paga direto à HBO Max ou por loja de aplicativos só sente o valor novo na primeira cobrança a partir de 14 de janeiro de 2027. A segunda temporada, que vai adaptar A Câmara Secreta, já está confirmada.",
+    "importance": "É a estreia mais aguardada do ano no streaming — e quem for assinar agora paga o preço novo: vale comparar os planos antes de apertar o botão.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ulti · Harry Potter na HBO Max: preço novo e como pagar 1 mês",
+            "url": "https://ulti.com.br/noticias/serie-harry-potter-estreia-episodios-2026/",
+            "publishedAt": "2026-12-20"
+        }
+    ]
+},
+{
+    "id": "carros-chineses-2027-dez-modelos-chegam-brasil-2026-12-25",
+    "title": "Dez carros chineses devem chegar ao Brasil em 2027; sete já estão confirmados pelas marcas",
+    "dek": "A venda de marcas chinesas mais que dobrou no Brasil em 2026, segundo a Fenabrave. A lista inclui a picape Mako, da BYD, e quatro marcas estreantes.",
+    "summary": "A ofensiva dos carros chineses no Brasil continua em 2027: dez modelos devem chegar ao país no ano que vem, sete deles já confirmados pelas próprias marcas, segundo levantamento do UOL. A venda de carros de marcas chinesas mais que dobrou no Brasil em 2026, de acordo com a Fenabrave. Entre os destaques está a picape BYD Mako, que será produzida em Camaçari (BA) para enfrentar a Fiat Toro, com previsão para o primeiro trimestre de 2027 e preço estimado em R$ 190 mil na versão intermediária. A lista inclui ainda o Jaecoo 8, maior SUV da marca do grupo Chery, com sete lugares e previsão para o primeiro trimestre; o Lynk & Co 08, do grupo Geely, vendido pela Renault Geely do Brasil; o iCaur V27, elétrico com extensor de alcance; e o Omoda 4, SUV compacto para enfrentar Creta e T-Cross. Quatro marcas estreiam no país em 2027. Os preços citados são estimativas do UOL, não tabelas oficiais das marcas.",
+    "importance": "A invasão chinesa, que já dobrou as vendas em 2026, ganha fôlego em 2027 — com picape nacional da BYD e quatro marcas novas disputando o mercado.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL Carros · 10 carros chineses que devem chegar em 2027",
+            "url": "https://www.uol.com.br/carros/noticias/redacao/2026/12/22/vai-trocar-de-carro-em-2027-veja-10-chineses-que-devem-chegar-ao-brasil.htm",
+            "publishedAt": "2026-12-22"
+        }
+    ]
+},
+{
+    "id": "filosofia-heraclito-rio-duas-vezes-2026-12-25",
+    "title": "Filosofia · Heráclito: não se pode entrar duas vezes no mesmo rio",
+    "dek": "Heráclito de Éfeso (c. 540–480 a.C.), o filósofo do fluxo: tudo muda, sem parar — e é a mudança que mantém as coisas sendo o que são.",
+    "summary": "Heráclito de Éfeso (c. 540–480 a.C.), filósofo pré-socrático conhecido como 'o Obscuro', deixou uma das imagens mais famosas da filosofia: a do rio. A frase popular 'não se pode entrar duas vezes no mesmo rio' não é uma citação literal dele — o livro de Heráclito se perdeu, e o que sobrevive são fragmentos citados por autores posteriores. Platão, no Crátilo (402a), relata que Heráclito comparava as coisas ao curso de um rio e dizia que não se pode entrar duas vezes no mesmo rio. O fragmento mais aceito como palavra dele, o 22B12, diz: 'Sobre os que entram nos mesmos rios, outras e outras águas fluem'. A ideia é a mesma: o rio continua sendo o mesmo rio justamente porque a água não para de mudar — a permanência e a mudança não se cancelam, são dois lados da mesma coisa. Para Heráclito, tudo está em fluxo: nada permanece parado, e é a mudança constante que mantém o mundo sendo o que é.",
+    "importance": "É a imagem mais famosa do pensamento do fluxo: o que parece parado — um rio, uma vida, um dia — só continua sendo o que é porque está sempre mudando.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Portal Filosófico · Sobre a Natureza, de Heráclito",
+            "url": "https://portalfilosofico.com.br/obras/heraclito-natureza",
+            "publishedAt": "2026-12-10"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-meme-24-25-26-natal-2026-12-25",
+    "title": "Fatos Reais · O meme 24/25/26: a véspera de Natal que 'inventou' um mês",
+    "dek": "O post que viralizou diz que, pela primeira vez na história, a véspera de Natal caiu num 24/25/26. O calendário discorda — mas a brincadeira tem um fundo de verdade.",
+    "summary": "FATO: nos últimos dias, um meme tomou o X, o Threads e o TikTok e chegou ao auge na véspera de Natal: a frase diz que, pela primeira vez na história, a véspera de Natal caiu num 24/25/26 — e que nunca mais veremos isso. A brincadeira cola três números que não têm nada a ver um com o outro: o 24 da véspera, o 25 do Natal e o 26 de 2026. Escrita de verdade, a véspera de hoje é 24/12/26: não existe mês 25 em calendário nenhum. A origem exata ninguém provou; a versão mais antiga encontrada é uma piada postada no X em março de 2026, e o post mais ligado à explosão da brincadeira é o de @marvo_sneh_, de 14 de dezembro. No Brasil, o print do advogado Bruno T. Farah, de 15 de dezembro, passou de 1,6 milhão de visualizações. BOATO: a parte do 'primeira vez na história' é falsa — a mesma escadinha já apareceu em 1926, quando a véspera também caiu no dia 24, o Natal no dia 25 e o ano também terminava em 26. E ela volta em 2126. O padrão se repete a cada século, sempre que o ano termina em 26. Ou seja: não é um milagre único, é uma coincidência de numeração que acontece uma vez por geração.",
+    "importance": "Mostra como uma coincidência de números vira 'fato histórico' nas redes — e como a checagem mais simples, olhar o calendário, desmonta a graça sem estragar a piada.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "PopVerse News · 24/25/26: o meme que inventou um mês no Natal",
+            "url": "https://popversenews.com.br/materia/meme-24-25-26-natal-hoje/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "prf-operacao-natal-santa-catarina-litoral-2026-12-25",
+    "title": "PRF faz Operação Natal em Santa Catarina até domingo; movimento ao litoral pode subir 75%",
+    "dek": "A operação nas rodovias federais começou à 0h de quinta (24) e vai até as 23h59 de domingo (27), com reforço na fiscalização e no policiamento.",
+    "summary": "A Polícia Rodoviária Federal faz a Operação Natal nas rodovias federais de Santa Catarina desde a 0h de quinta-feira (24) até as 23h59 de domingo (27), com reforço na fiscalização e no policiamento. O movimento rumo ao litoral pode crescer até 75% no feriado. No litoral do Paraná, as pulseiras de identificação gratuitas para crianças estão disponíveis nos 111 postos de guarda-vidas, das 8h às 19h — os Bombeiros recomendam o uso também por idosos e pessoas com Alzheimer. No Rio Grande do Sul, as agências do Tudo Fácil fecham nos dias 24 e 25, e o atendimento presencial da maioria dos órgãos estaduais volta na segunda-feira (28).",
+    "importance": "É o guia prático do feriado no Sul: estrada com movimento forte, fiscalização reforçada e serviços com horário alterado — bom conferir antes de pegar a estrada.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Painel do Sul · Guia do feriado no Paraná, SC e RS",
+            "url": "https://paineldosul.com.br/2026/12/24/feliz-natal-painel-do-sul-guia-feriado-pr-sc-rs/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "goianao-2027-comeca-3-janeiro-interior-preparado-2026-12-25",
+    "title": "Goianão 2027 começa em 3 de janeiro; clubes do interior chegam mais preparados que os da capital",
+    "dek": "Abertura será Anapolina x Agro, em Anápolis. As cotas de TV são de R$ 240 mil para os clubes do interior e R$ 810 mil para Goiás, Vila e Atlético.",
+    "summary": "O Campeonato Goiano de 2027 começa em 3 de janeiro, com Anapolina x Agro na abertura, e os clubes do interior chegam mais preparados que os da capital nesta reta final de pré-temporada. Equipes como Goiatuba, Anapolina, Rio Verde e Agro treinam há mais tempo e já fizeram jogos preparatórios, enquanto a preparação dos clubes de Goiânia está só começando. As nove equipes do interior disputam a elite do futebol goiano na próxima temporada. As cotas de TV serão de R$ 240 mil para os clubes do interior e R$ 810 mil para os três da capital. O Goiás, atual campeão, quer o bicampeonato; o Vila Nova, que manteve a base de 2026 e renovou com o técnico Guto Ferreira, aparece como favorito para levantar a taça. O Atlético-GO é o que menos se movimentou até agora e segue impedido de registrar reforços por causa do transfer ban da Fifa. O Vila deve mandar seus primeiros jogos no estádio Antônio Accioly, do Atlético, porque o Onésio Brasileiro Alvarenga passa por obras — o clássico contra o Goiás, na segunda rodada, está confirmado para o Accioly.",
+    "importance": "Faltam dez dias para a bola rolar — e, desta vez, o interior chega na frente na preparação: a briga pelo título promete ser mais aberta que nos últimos anos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Prensa Mercosur · Goianão começa em dez dias",
+            "url": "https://prensamercosur.org/2026/12/24/goianao-comeca-em-dez-dias-clubes-do-interior-estao-melhor-preparados/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "vila-nova-fecha-volante-cristiano-ex-atletico-2026-12-25",
+    "title": "Vila Nova fecha com o volante Cristiano, ex-Atlético-GO, para a terceira passagem pelo clube",
+    "dek": "O vice-presidente Hugo Jorge Bravo confirmou o acerto. Cristiano, de 26 anos, disputa o Paulistão pelo Noroeste antes de se apresentar ao Tigrão.",
+    "summary": "O Vila Nova acertou a contratação do volante Cristiano, que disputou a última Série B pelo Atlético-GO. O vice-presidente do clube, Hugo Jorge Bravo, confirmou o acerto. Será a terceira passagem do jogador pelo clube colorado, que ele defendeu em 2023 e 2024, além da primeira rodada do Goianão de 2025. Diferentemente dos demais reforços, Cristiano não se apresenta de imediato: ele pertence ao Noroeste, de Bauru, e disputa o Campeonato Paulista pelo clube antes de se juntar ao elenco de Guto Ferreira para a temporada de 2027 — a final do Paulistão está prevista para 7 de março. Natural de Bauru, Cristiano Claudinei Nogueira tem 26 anos, começou no XV de Jaú e tem passagem pela primeira divisão nacional pelo Red Bull Bragantino. O Vila terá um calendário cheio em 2027: Goianão, Copa do Brasil, Copa Centro-Oeste e a Série A, competição em que a permanência na elite será um dos principais desafios.",
+    "importance": "É mais uma peça para o meio-campo de Guto Ferreira — e um jogador que conhece o clube e o futebol goiano por dentro, na volta do Tigrão à Série A após 41 anos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Foco Goiás · Vila fecha com volante ex-Atlético-GO",
+            "url": "https://focogoias.com.br/vila-nova-fecha-contratacao-de-volante-que-defendeu-o-atletico-go-no-brasileirao/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "goias-transfer-ban-anresf-gege-crb-2026-12-25",
+    "title": "Goiás sofre transfer ban por atraso no pagamento de parcelas do empréstimo de Gegê",
+    "dek": "O clube foi denunciado pelo CRB e punido pela Agência Nacional de Regulação e Sustentabilidade do Futebol (ANRESF). A renovação com o volante Felipe Machado está avançada.",
+    "summary": "O Goiás foi denunciado pelo CRB e sofreu transfer ban aplicado pela Agência Nacional de Regulação e Sustentabilidade do Futebol (ANRESF), devido ao atraso no pagamento de parcelas referentes ao empréstimo do jogador Gegê. Enquanto durar a punição, o clube fica impedido de registrar novos jogadores. A diretoria esmeraldina trabalha para resolver a pendência e liberar os registros para a temporada de 2027, em que o clube defende o título do Goianão e disputa a Série B pelo quarto ano consecutivo. Em paralelo, o clube tem negociações avançadas com o volante Felipe Machado para a renovação de contrato visando a temporada de 2027 — o acordo está bem encaminhado entre as partes.",
+    "importance": "É um problema a dez dias do Goianão: o atual campeão precisa quitar a pendência para registrar os reforços da reformulação comandada por Roger Silva.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-25T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Prensa Mercosur · Goianão começa em dez dias",
+            "url": "https://prensamercosur.org/2026/12/24/goianao-comeca-em-dez-dias-clubes-do-interior-estao-melhor-preparados/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "indulto-natal-2026-lula-exclui-8-janeiro-faccoes-2026-12-24",
+    "title": "Lula assina indulto de Natal e deixa de fora condenados do 8 de Janeiro e de facções",
+    "dek": "Decreto 13.218/26, publicado em edição extra do Diário Oficial na quarta (23), também veda o perdão a crimes hediondos, tortura, terrorismo e violência contra a mulher.",
+    "summary": "O presidente Luiz Inácio Lula da Silva assinou na quarta-feira (23) o decreto 13.218/26, que concede o indulto natalino de 2026 e fixa os critérios para perdão ou redução de pena. O texto mantém de fora do benefício os condenados por crimes contra o Estado Democrático de Direito — o que inclui os envolvidos nos atos de 8 de janeiro de 2023 e o ex-presidente Jair Bolsonaro — e, como novidade deste ano, os condenados pelos crimes criados pela Lei Antifacção, como liderança de facção criminosa e milícia privada. Também ficam de fora crimes hediondos, tortura, terrorismo, racismo, genocídio, tráfico de drogas, crimes sexuais, feminicídio e violência contra a mulher. O indulto não é automático: cada caso precisa ser analisado e aprovado pelo juiz da execução penal, e só vale para condenados por crimes sem violência ou grave ameaça que tenham cumprido as frações exigidas até 25 de dezembro.",
+    "importance": "É o perdão anual mais aguardado do ano — e o decreto deste ano desenha com clareza quem fica dentro e quem fica fora, num tema que mexe com o debate político e com milhares de processos.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Lula assina indulto de Natal e exclui condenados pelo 8/1",
+            "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/23/lula-assina-indulto-de-natal-e-confirma-exclusao-de-condenados-pelo-81.ghtm",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
+    "id": "onda-calor-inmet-alerta-vermelho-16-estados-2026-12-24",
+    "title": "Inmet emite alerta vermelho de calor para 16 estados e o DF; Rio pode chegar a 40 °C no Natal",
+    "dek": "Aviso de grande perigo vale até as 18h de segunda (28). São Paulo tem máxima prevista de 38 °C; no Sul, temporais com rajadas acima de 90 km/h.",
+    "summary": "O Instituto Nacional de Meteorologia (Inmet) emitiu na quarta-feira (23) um alerta vermelho — o nível máximo da escala — para uma onda de calor que atinge 2.257 municípios de 16 estados e do Distrito Federal, válido até as 18h da segunda-feira (28). As temperaturas podem ficar mais de 5 °C acima da média histórica do período. Entre as capitais, o Rio de Janeiro lidera a previsão, com máxima de 40 °C até 25 de dezembro; São Paulo pode chegar a 38 °C, Cuiabá e Teresina a 39 °C. No Sul, o cenário é outro: o Rio Grande do Sul pode ter acumulados de até 120 mm de chuva, rajadas acima de 90 km/h, granizo e possibilidade de tornados. O Inmet orienta acompanhar as atualizações e acionar a Defesa Civil pelo telefone 199 quando necessário.",
+    "importance": "É o Natal mais quente do ano para boa parte do país — e, ao mesmo tempo, de temporal no Sul: saber onde o calor aperta e onde a chuva vem forte ajuda a planejar a ceia e a viagem.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Portal das Rádios · Inmet põe 16 estados e DF em alerta vermelho",
+            "url": "https://portaldasradios.com.br/noticias/calor-extremo-inmet-poe-16-estados-e-df-em-alerta-vermelho-1798081248935-809",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "aneel-bandeira-verde-janeiro-2027-2026-12-24",
+    "title": "Conta de luz começa 2027 sem taxa extra: Aneel mantém bandeira verde em janeiro",
+    "dek": "É o quarto mês seguido com a bandeira verde, em vigor desde outubro. Chuvas e reservatórios cheios dispensam o acionamento de termelétricas.",
+    "summary": "A Agência Nacional de Energia Elétrica (Aneel) anunciou na quarta-feira (23) que a bandeira tarifária de janeiro de 2027 será verde — ou seja, as contas de luz não terão cobrança adicional no primeiro mês do ano. É o quarto mês seguido com a bandeira verde, em vigor desde outubro. Segundo a agência, o volume de chuvas e os níveis dos reservatórios das hidrelétricas permitem manter a geração mais barata, sem precisar acionar as termelétricas. Na bandeira verde não há acréscimo; na amarela, o adicional é de R$ 1,88 a cada 100 kWh consumidos; na vermelha patamar 1, R$ 4,46; e na vermelha patamar 2, R$ 7,87.",
+    "importance": "É dinheiro a menos na conta de luz logo no mês em que as despesas de fim de ano pesam — e um alívio que dura desde outubro.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Aneel · Ano novo começa com bandeira tarifária verde em janeiro",
+            "url": "https://www.gov.br/aneel/pt-br/assuntos/noticias/2026/ano-novo-comeca-com-bandeira-tarifaria-verde-em-janeiro",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
+    "id": "sam-altman-agencia-federal-regular-ia-2026-12-24",
+    "title": "Chefe da OpenAI pede agência federal dos EUA para limitar o quanto a IA pode ficar inteligente",
+    "dek": "Sam Altman propôs no X, na terça (23), um órgão para fiscalizar os laboratórios mais avançados e colocar limites de capacidade nos modelos.",
+    "summary": "O CEO da OpenAI, Sam Altman, propôs na terça-feira (23), em publicação no X, a criação de uma agência federal nos Estados Unidos só para supervisionar os riscos da inteligência artificial. Na proposta, a agência cuidaria apenas das poucas empresas que desenvolvem os sistemas mais avançados, capazes de causar danos catastróficos — o aplicativo comum ficaria de fora. Ela poderia inspecionar o trabalho dentro das empresas, definir limites comuns de capacidade e, com o tempo, limitar o quanto a IA pode ser inteligente em comparação com as pessoas. Altman escreveu que os modelos já são mais inteligentes que as pessoas em alguns aspectos importantes. Por enquanto é só uma proposta numa rede social: não é projeto de lei e não há sinal de que a Casa Branca tenha aceitado a ideia.",
+    "importance": "O pedido chama atenção porque vem de dentro: quem pede um fiscal com poder de entrar na empresa e limitar o produto é o chefe de uma das empresas que seriam fiscalizadas.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Olhar Digital · Sam Altman quer agência dos EUA para regular IA",
+            "url": "https://olhardigital.com.br/2026/12/23/inteligencia-artificial/sam-altman-propoe-agencia-federal-para-fiscalizar-riscos-da-inteligencia-artificial/",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
+    "id": "emily-em-paris-temporada-final-harry-potter-estreia-natal-2026-12-24",
+    "title": "Emily em Paris se despede hoje na Netflix; série de Harry Potter estreia amanhã na HBO Max",
+    "dek": "A 6ª e última temporada de Emily em Paris chega nesta quinta (24). Nos cinemas, estreia o drama brasileiro Cinco Júlias.",
+    "summary": "A véspera de Natal chega com estreias de peso no streaming e no cinema. Hoje (24), a Netflix lança a 6ª e última temporada de Emily em Paris, com Lily Collins se despedindo de Emily Cooper, além de Top Gun: Maverick e o filme Incompletos no catálogo. Nos cinemas, estreia o drama brasileiro Cinco Júlias, de Matheus Souza, com Jade Picon, sobre cinco adolescentes chamadas Júlia que têm mensagens íntimas expostas após um vazamento. Amanhã (25), dia de Natal, a HBO Max estreia a nova série Harry Potter e a Pedra Filosofal, com os dois primeiros episódios, às 5h — a primeira temporada adapta o primeiro livro em oito episódios.",
+    "importance": "É o guia do que assistir na ceia e no dia de Natal: a despedida de uma das séries mais populares da Netflix e a estreia mais aguardada do ano no streaming.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Estação Nerd · Estreias da semana de 21 a 27 de dezembro",
+            "url": "https://estacaonerd.com/estreias-da-semana-21-a-27-dezembro-2026/",
+            "publishedAt": "2026-12-21"
+        }
+    ],
+    "desk": "entretenimento"
+},
+{
+    "id": "byd-derruba-precos-dezembro-dolphin-mini-109990-2026-12-24",
+    "title": "BYD derruba preços em dezembro: Dolphin Mini sai por R$ 109.990 e descontos chegam a R$ 35 mil",
+    "dek": "Ofertas valem até 31 de dezembro. Atto 2 sai por R$ 149.990 e a picape Shark caiu R$ 31 mil.",
+    "summary": "A BYD intensificou a estratégia comercial no Brasil em dezembro, com descontos, bônus na troca de usados e condições especiais de financiamento para elétricos e híbridos. Entre os destaques, o Dolphin Mini sai por R$ 109.990 em condição promocional, o SUV híbrido Atto 2 por R$ 149.990 e a picape Shark recebeu redução de R$ 31 mil, passando de R$ 344.990 para R$ 313.990. O Song Plus Premium tem desconto de R$ 35 mil, chegando a R$ 264.800. As condições valem até 31 de dezembro de 2026, conforme as regras de cada oferta e a disponibilidade dos estoques. A fabricante tem fábrica em Camaçari, na Bahia.",
+    "importance": "É a última semana para aproveitar os preços promocionais do ano — e o Dolphin Mini segue como o elétrico mais vendido do Brasil.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "O Petróleo · BYD derruba preços em dezembro no Brasil",
+            "url": "https://opetroleo.com.br/byd-derruba-precos-em-dezembro-com-carros-a-partir-de-r-109-mil-e-descontos-de-ate-r-35-mil/",
+            "publishedAt": "2026-12-12"
+        }
+    ]
+},
+{
+    "id": "filosofia-marco-aurelio-felicidade-pensamentos-2026-12-24",
+    "title": "Filosofia · Marco Aurélio: a felicidade da sua vida depende da qualidade dos seus pensamentos",
+    "dek": "Frase atribuída a Marco Aurélio (121–180), imperador romano e filósofo estoico, a partir de Meditações, livro 5, § 16.",
+    "summary": "Marco Aurélio (121–180), imperador romano e filósofo estoico, escreveu nas Meditações — anotações pessoais que nunca foram pensadas para publicação — que a alma se tinge da cor dos pensamentos: 'tais como são os teus pensamentos habituais, tal será também o caráter da tua mente; porque a alma é tingida pelos pensamentos' (livro 5, § 16). Daí nasceu a frase popular 'A felicidade da sua vida depende da qualidade dos seus pensamentos' — uma paráfrase moderna, não a tradução literal do texto, mas fiel à ideia dele. Para Marco Aurélio, não controlamos os acontecimentos externos, só o juízo que fazemos deles — e é esse juízo que decide como vivemos o que acontece.",
+    "importance": "É o coração do estoicismo em uma linha: a vida não muda pelo que acontece fora, mas pela qualidade do que pensamos sobre o que acontece.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Aurelius Meditations · Marco Aurélio e a qualidade dos pensamentos",
+            "url": "https://aurelius-meditations.pages.dev/blog/marcus-aurelius-happiness-quality-of-your-thoughts-meditations-3-9/",
+            "publishedAt": "2026-11-30"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-video-falso-silvio-santos-sbt-2026-12-24",
+    "title": "Fatos Reais · O vídeo falso que diz que Silvio Santos apareceu de madrugada no SBT",
+    "dek": "Um suposto 'sinal invadido' com o apresentador viralizou nas redes. Checagens mostram que é montagem de IA no formato de creepypasta.",
+    "summary": "FATO: um vídeo que afirma que Silvio Santos apareceu de madrugada na programação do SBT viralizou nas redes sociais nos últimos dias. As imagens mostram o apresentador com distorções visuais e efeitos sonoros que simulam uma falha no sinal — mas são características de montagem digital com IA, no formato das chamadas creepypastas, histórias fictícias de terror que simulam acontecimentos reais. Não há registro confiável da suposta interrupção da programação, nem a frase foi localizada nos canais oficiais da emissora. O que é real: Silvio Santos voltou a aparecer virtualmente num evento oficial do SBT depois de sua morte, em 12 de dezembro de 2025, quando uma representação digital dele foi usada na cerimônia de lançamento do SBT News, data em que completaria 95 anos. BOATO: a aparição na madrugada, a invasão do sinal e o comunicado oficial do SBT não existem — são invenção do vídeo. Checagens publicadas desde domingo (20) já desmentiram as diferentes versões da história.",
+    "importance": "Mostra como a IA barateou a fabricação de 'aparições' impossíveis — e como um fato real, a homenagem digital de 2025, foi usado para dar verniz de verdade a uma invenção.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "EnAgora · Silvio Santos apareceu de madrugada no SBT? Entenda",
+            "url": "https://enmagora.com.br/silvio-santos-apareceu-sbt-madrugada-video-fake/",
+            "publishedAt": "2026-12-23"
+        }
+    ],
+    "desk": "entretenimento"
+},
+{
+    "id": "tadeu-deixa-goias-internacional-2029-2026-12-24",
+    "title": "Tadeu deixa o Goiás após oito temporadas e acerta com o Internacional até 2029",
+    "dek": "Goleiro de 34 anos abriu mão de cerca de R$ 1,3 milhão que tinha a receber do clube para viabilizar a rescisão. Foram 413 jogos e 14 gols.",
+    "summary": "O goleiro Tadeu está de saída do Goiás após oito temporadas. Na terça-feira (22), ele e seus representantes acertaram a rescisão com a diretoria esmeraldina — o vínculo ia até 2029 — e o jogador abriu mão de cerca de R$ 1,3 milhão em valores que tinha a receber do clube para viabilizar a liberação. A tendência é o acerto com o Internacional, com contrato de três temporadas, até o fim de 2029, onde ele voltará a trabalhar com o técnico Jair Ventura. Tadeu chegou ao Goiás em 2019, disputou 413 partidas, marcou 14 gols e conquistou o Campeonato Goiano de 2026 e a Copa Verde de 2023. O Inter, porém, ainda precisa resolver cinco transfer bans na Fifa para registrar novos jogadores.",
+    "importance": "É o fim de uma era na Serrinha: sai um dos maiores ídolos recentes do clube, goleiro-artilheiro e capitão, e o Goiás agora precisa achar um substituto à altura para 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Futebol RS · Inter acerta contratação de Tadeu, ex-Goiás, até 2029",
+            "url": "https://www.futebolrs.com.br/noticia/inter-acerta-contratacao-do-goleiro-artilheiro-tadeu-ex-goias-ate-2029",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "igor-carius-anunciado-goias-defendeu-tres-grandes-2026-12-24",
+    "title": "Goiás anuncia Igor Cariús, lateral que já defendeu os três grandes do estado",
+    "dek": "Campeão goiano pelo Atlético-GO em 2021, ele estava no Vila Nova e chega com contrato até o fim de 2027.",
+    "summary": "O Goiás anunciou oficialmente o lateral Igor Cariús como reforço para a temporada de 2027. Campeão goiano pelo Atlético-GO em 2021, Cariús defendeu o Vila Nova na reta final da campanha que garantiu o acesso do clube à Série A em 2026 e agora entra para o grupo de atletas que vestiram a camisa dos três grandes clubes de Goiás: Atlético-GO, Vila Nova e Goiás. Ele assinou contrato definitivo até o fim de 2027, com renovação automática caso metas sejam alcançadas, entre elas o acesso à Série A. É o terceiro reforço anunciado pelo Goiás para o elenco de Roger Silva, depois do zagueiro Fábio Alemão e do meia Jean Lucas.",
+    "importance": "É um reforço que conhece o futebol goiano por dentro — e um capítulo raro: poucos jogadores vestiram as três camisas grandes do estado.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-24T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Dragão Goiano · Igor Cariús é anunciado pelo Goiás",
+            "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/igor-carius-e-anunciado-por-rival/",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
   "id": "china-plano-espacial-2027-2026-12-25",
   "title": "China apresenta plano de oito missões espaciais para 2027",
   "dek": "Programa reúne operações na estação Tiangong e testes lunares.",
