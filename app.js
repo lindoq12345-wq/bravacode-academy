@@ -79,13 +79,13 @@ function academyHeroMarkup() {
    <p class="home-tagline">Da notícia ao próximo projeto.</p>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="./vendas.html">${esc(tr('exploreCourses'))}</a></div>
-   <div class="home-facts"><span><strong>18</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
+   <div class="home-facts"><span><strong>20</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
   </div>
   <article class="study-card" aria-labelledby="featured-title">
    <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>
    <div class="hero-code" aria-hidden="true"><div class="hero-code-bar"><i></i><i></i><i></i><span>primeiro-projeto.py</span></div><div class="hero-code-lines"><span class="hero-code-line" style="--line:0"><b>def</b> construir_futuro():</span><span class="hero-code-line" style="--line:1">&nbsp;&nbsp;ideia = <em>"aprender programação"</em></span><span class="hero-code-line" style="--line:2">&nbsp;&nbsp;<b>return</b> praticar(ideia) <span># todo dia</span></span></div></div>
    <h2 id="featured-title" lang="pt-BR" dir="ltr">Seu primeiro programa em Python</h2>
-   <p lang="pt-BR" dir="ltr">Escreva, execute e revise código direto no navegador, sem instalar programas. O curso Radar Code Academy tem 18 módulos e 119 aulas.</p>
+   <p lang="pt-BR" dir="ltr">Escreva, execute e revise código direto no navegador, sem instalar programas. O curso Radar Code Academy tem 20 módulos e 139 aulas.</p>
    <a class="study-link" href="./vendas.html">Ver o curso — R$ 97<span aria-hidden="true">→</span></a>
   </article>
  </section>`;

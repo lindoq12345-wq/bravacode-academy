@@ -81,7 +81,7 @@ test("Home: estatísticas com os valores finais do SSR", () => {
   // O contador animado só roda no cliente; o SSR tem que trazer o valor
   // final, senão o conteúdo some sem JavaScript e a hidratação quebra.
   assert.doesNotMatch(pages.home, /480h/);
-  assert.match(pages.home, /<strong>18<\/strong>/);
+  assert.match(pages.home, /<strong>20<\/strong>/);
   assert.match(pages.home, /<strong>R\$ 97<\/strong>/);
   assert.match(pages.home, /<strong>\d+<\/strong><span>notícias no Radar<\/span>/);
 });
