@@ -2116,7 +2116,7 @@ class NavigationTest(unittest.TestCase):
         expect(page.get_by_role("link", name="Abrir o Radar", exact=True)).to_be_visible()
         expect(page.locator("#featured-title")).to_be_visible()
 
-    def test_home_course_offer_has_single_cta_and_real_video_duration(self):
+    def test_home_course_offer_has_single_cta_without_planned_hours(self):
         for js in (True, False):
             for width in (320, 1440):
                 with self.subTest(js=js, width=width):
@@ -2129,8 +2129,10 @@ class NavigationTest(unittest.TestCase):
                     cta = hero.locator(".home-copy .action-row").get_by_role("link", name="Ver o curso — R$ 97", exact=True)
                     expect(cta).to_have_attribute("href", "./vendas.html")
                     expect(hero.get_by_role("link", name="Começar com Python", exact=True)).to_have_count(0)
-                    expect(hero.locator(".home-facts")).to_contain_text("≈ 2h")
-                    expect(hero.locator(".home-facts")).to_contain_text("de conteúdo em vídeo")
+                    expect(hero.locator(".home-facts > span")).to_have_count(2)
+                    expect(hero.locator(".home-facts")).to_contain_text("18 módulos")
+                    expect(hero.locator(".home-facts")).to_contain_text("R$ 97")
+                    expect(page.locator("body")).not_to_contain_text("≈ 2h")
                     expect(page.locator("body")).not_to_contain_text("480h")
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     cta.click()

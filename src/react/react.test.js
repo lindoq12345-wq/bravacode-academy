@@ -80,7 +80,6 @@ test("SSR gera todas as páginas migradas", () => {
 test("Home: estatísticas com os valores finais do SSR", () => {
   // O contador animado só roda no cliente; o SSR tem que trazer o valor
   // final, senão o conteúdo some sem JavaScript e a hidratação quebra.
-  assert.match(pages.home, /<strong>≈ 2h<\/strong><span>de conteúdo em vídeo<\/span>/);
   assert.doesNotMatch(pages.home, /480h/);
   assert.match(pages.home, /<strong>18<\/strong>/);
   assert.match(pages.home, /<strong>R\$ 97<\/strong>/);
@@ -145,7 +144,7 @@ test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
   // do portal (app.js) e a seção #apoio estática com o widget Pix — duas
   // cópias geravam nomes acessíveis duplicados e ids #apoio duplicados.
   assert.match(pages.home, /Painel Radar em Foco/);
-  assert.match(pages.home, /≈ 2h/);
+  assert.doesNotMatch(pages.home, /480h|≈ 2h/);
   assert.match(pages.home, /Últimas do Radar/);
   assert.match(pages.home, /Filosofia · Pensamento do dia/);
   assert.doesNotMatch(pages.home, /id="apoio"/);

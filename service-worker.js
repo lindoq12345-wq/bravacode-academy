@@ -1,6 +1,6 @@
-const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-semcursores1-midia2-systemdesign1-ciberseguranca1-assinantes1-homepython1-debug1-ofertahoras1";
+const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-semcursores1-midia2-systemdesign1-ciberseguranca1-assinantes1-homepython1-debug1-ofertalimpa1";
 const PRECACHE = [
-  "./app.js?v=pro1-destaques-radarcode1", "./app.js?v=oferta-horas1", "./portal-front.js?v=capa7h1-radarcode1", "./noticias.js?v=temas1-radarcode1", "./radar-idiomas.js?v=radarcode1", "./radio-radar.js?v=radioaovivo1", "./brava-tv-esporte.js?v=tvaovivo1",
+  "./app.js?v=pro1-destaques-radarcode1", "./app.js?v=oferta-limpa1", "./portal-front.js?v=capa7h1-radarcode1", "./noticias.js?v=temas1-radarcode1", "./radar-idiomas.js?v=radarcode1", "./radio-radar.js?v=radioaovivo1", "./brava-tv-esporte.js?v=tvaovivo1",
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=temas1", "./brava-press.css?v=icones1", "./brava-press.js?v=icone-unico1", "./style.css?v=pix-menu1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=semcursores1", "./swarm-cursores.js",
   "./", "./index.html", "./manifest.webmanifest", "./manifest.webmanifest?v=0.4.0-rubi2", "./manifest.webmanifest?v=radar-em-foco1",
   "./icon.svg", "./icon.svg?v=0.4.0-rubi2", "./icon-192.png", "./icon-192.png?v=0.4.0-rubi2", "./icon-512.png", "./icon-512.png?v=0.4.0-rubi2", "./icon-maskable-512.png", "./icon-maskable-512.png?v=0.4.0-rubi2",
@@ -11,7 +11,7 @@ const PRECACHE = [
   "./brava-tv-esporte.css?v=controles1", "./brava-tv-esporte.js?v=janela1", "./brava-tv-esporte.js?v=volume1", "./brava-tv-esporte.js?v=fifa2", "./brava-tv-esporte.js?v=controles1", "./bravatv-esportes.js?v=aovivo1", "./radar-esporte.html", "./radar-esporte-noticias.js?v=unida1", "./radar-esporte.css?v=fifa2", "./radar-banner.css?v=1", "./radar-banner.css?v=azul1", "./radio-radar.css?v=mini2", "./radio-radar.css?v=arrastar1", "./radio-radar.js?v=controle1", "./radio-radar.js?v=arrastar1", "./radio-radar-core.js", "./radar-midia.js", "./radar-banner.css?v=fundo1", "./radar-esporte-tema.js?v=1", "./radar-escudos.js?v=1", "./radar-champions.js?v=1", "./radar-champions-dados.js?v=1", "./radar-placar.js?v=times1", "./radar-placar-data.js?v=times1", "./radar-campeonatos.js?v=times1", "./radar-campeonatos-dados.js?v=times1", "./radar-tabelas-data.js?v=times1",
   "./carreira.css", "./carreira.css?v=1", "./theme.js", "./vendas.html",
   "./style.css?v=0.4.1-certificado1",
-  "./theme.js?v=1", "./navigation.js?v=radar-nav1", "./i18n.js?v=0.4.2-certificado1", "./i18n.js?v=oferta-horas1",
+  "./theme.js?v=1", "./navigation.js?v=radar-nav1", "./i18n.js?v=0.4.2-certificado1",
   "./config.js?v=pix-menu1", "./apoio-pix.js?v=pix-menu1", "./verificar.html", "./verificar.js", "./certificado-assinado.js", "./config.js?v=0.4.0-pix2",
   "./account.js?v=noticias-sociais1", "./news-account.js?v=contanoticias1",
 ];
