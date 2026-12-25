@@ -721,7 +721,7 @@ class NavigationTest(unittest.TestCase):
                 sports = nav.get_by_role("link", name="Radar do Esporte", exact=True)
                 expect(sports).to_have_attribute("href", "./radar-esporte.html")
                 if width > 1152:
-                    for control in (sports, self.page.locator("#theme"), self.page.locator("#profile-menu summary")):
+                    for control in (sports, self.page.locator("#theme"), nav.get_by_role("link", name="Curso", exact=True)):
                         expect(control).to_be_in_viewport(ratio=1)
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 sports.click()
@@ -1142,7 +1142,10 @@ class NavigationTest(unittest.TestCase):
                 if width <= 1152:
                     toggle.click()
                 expect(header.get_by_role("link", name="Conta")).to_be_visible()
-                expect(header.get_by_role("link", name="AtendeAI", exact=True)).to_be_visible()
+                course = header.get_by_role("link", name="Curso", exact=True)
+                expect(course).to_be_visible()
+                expect(course).to_have_attribute("href", "./vendas.html")
+                expect(header.get_by_role("link", name="AtendeAI", exact=True)).to_have_count(0)
                 if width <= 1152:
                     self.page.keyboard.press("Escape")
                     expect(toggle).to_be_focused()
@@ -1513,7 +1516,7 @@ class NavigationTest(unittest.TestCase):
             "oauthProviders": {},
         }))
         sdk = '''
-        const user = __USER__;
+        let user = __USER__ || (sessionStorage.getItem("test-news-auth") === "1" ? {id:"d5e449e3-f657-4ac9-85fc-083c727def26",email:"aluno@example.test",email_confirmed_at:"2026-12-03T10:00:00Z"} : null);
         const result = data => ({ data, error: null });
         const likedByArticle = new Map();
         window.communityRpcCalls = [];
@@ -1523,6 +1526,13 @@ class NavigationTest(unittest.TestCase):
               onAuthStateChange: () => ({data:{subscription:{unsubscribe(){}}}}),
               getSession: async () => result({session: user ? {user} : null}),
               getUser: async () => result({user}),
+              signInWithPassword: async ({email,password}) => {
+                if (email !== "aluno@example.test" || password !== "teste-sintetico-123!") return {data:null,error:{code:"invalid_credentials"}};
+                user = {id:"d5e449e3-f657-4ac9-85fc-083c727def26",email,email_confirmed_at:"2026-12-03T10:00:00Z"};
+                sessionStorage.setItem("test-news-auth","1");
+                return result({user});
+              },
+              signOut: async () => { user = null; sessionStorage.removeItem("test-news-auth"); return result(null); },
             },
             from: () => ({select: () => ({eq: () => ({maybeSingle: async () => result({
               completed_lessons: [], lesson_drafts: {}, revision: 0,
@@ -1702,12 +1712,57 @@ class NavigationTest(unittest.TestCase):
     def test_community_login_offers_return_to_the_same_article(self):
         page = self.community_page(verified=True)
         page.goto(self.url + "?conta=1&noticia=aaaaaaaaaaaaaaaa#inicio")
-        expect(page.locator("#profile-menu")).to_have_attribute("open", "")
+        expect(page.get_by_role("heading", name="Conta do Radar", exact=True)).to_be_visible()
+        expect(page.get_by_role("heading", name="Conta conectada", exact=True)).to_be_visible()
+        expect(page.locator("#profile-menu")).to_have_count(0)
+        expect(page.get_by_text("Esta conta não libera cursos ou laboratórios de assinantes.", exact=False)).to_be_visible()
         link = page.get_by_role("link", name="Voltar para a notícia", exact=True)
         expect(link).to_be_visible()
         expect(link).to_have_attribute("href", "/noticias.html#noticia-aaaaaaaaaaaaaaaa")
         link.click()
         expect(page.locator("#revista-artigo").get_by_role("heading", level=1)).to_have_text("Primeira notícia")
+
+    def test_news_login_guest_signin_return_and_subscriber_routes_stay_locked(self):
+        page = self.community_page()
+        first = page.locator("#revista-lista > article").first
+        first.get_by_role("button", name="Comentar").click()
+        first.get_by_role("link", name="Abrir minha conta").click()
+        expect(page.get_by_role("heading", name="Conta do Radar")).to_be_visible()
+        form = page.locator("#news-account-form")
+        expect(form).to_be_visible()
+        form.get_by_label("E-mail").fill("aluno@example.test")
+        form.get_by_label("Senha").fill("incorreta")
+        form.get_by_role("button", name="Entrar", exact=True).click()
+        expect(page.locator("#account-feedback")).to_contain_text("Não foi possível")
+        form.get_by_label("E-mail").fill("aluno@example.test")
+        form.get_by_label("Senha").fill("teste-sintetico-123!")
+        form.get_by_role("button", name="Entrar", exact=True).click()
+        expect(page.get_by_role("heading", name="Conta conectada")).to_be_visible()
+        page.get_by_role("link", name="Voltar para a notícia").click()
+        expect(page.locator("#revista-artigo h1")).to_have_text("Primeira notícia")
+        page.goto(self.url + "#python-01")
+        expect(page.get_by_role("heading", name="Conteúdo exclusivo para assinantes", exact=True)).to_be_visible()
+        self.assertEqual(page.locator("script[src*='python-lab.js']").count(), 0)
+        page.goto(self.url + "?conta=1&noticia=//externo.test#inicio")
+        expect(page.get_by_role("link", name="Voltar às notícias")).to_have_attribute("href", "./noticias.html")
+        page.get_by_role("button", name="Sair", exact=True).click()
+        expect(page.get_by_role("heading", name="Entrar na conta")).to_be_visible()
+
+    def test_public_philosophy_anchor_does_not_lock_the_portal(self):
+        for width in (320, 390, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                self.page.goto(self.url + "#filosofia")
+                expect(self.page.locator("main .lock-card")).to_have_count(0)
+                expect(self.page.locator("main #filosofia, main #filosofia-pensamento").first).to_be_visible()
+                expect(self.page.locator("#featured-title")).to_be_visible()
+                expect(self.page.locator("#portal-front")).to_be_visible()
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                self.page.goto(self.url + "#python-01")
+                expect(self.page.locator("main .lock-card")).to_be_visible()
+                self.page.goto(self.url + "#filosofia")
+                expect(self.page.locator("main .lock-card")).to_have_count(0)
+                expect(self.page.locator("main #filosofia, main #filosofia-pensamento").first).to_be_visible()
 
     def test_layout_and_controls(self):
         for width in (320, 390, 768, 1024, 1280):
@@ -1785,7 +1840,7 @@ class NavigationTest(unittest.TestCase):
         self.page.locator("main h1").click()
         expect(toggle).to_have_attribute("aria-expanded", "false")
 
-    def test_theme_language_and_profile(self):
+    def test_theme_language_and_public_menu(self):
         html = self.page.locator("html")
         expect(html).to_have_attribute("data-theme", "dark")
         self.page.emulate_media(color_scheme="light")
@@ -1799,11 +1854,11 @@ class NavigationTest(unittest.TestCase):
         expect(html).to_have_attribute("dir", "rtl")
         expect(self.page.locator("#nav-toggle")).to_contain_text("القائمة")
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), 390)
-        self.page.locator("#profile-menu summary").click()
-        expect(self.page.locator("#profile-popover")).to_be_visible()
-        expect(self.page.locator("#primary-nav")).to_be_hidden()
+        expect(self.page.locator("#profile-menu")).to_have_count(0)
+        expect(self.page.locator("#primary-nav")).to_be_visible()
         self.page.keyboard.press("Escape")
-        expect(self.page.locator("#profile-popover")).to_be_hidden()
+        expect(self.page.locator("#primary-nav")).to_be_hidden()
+        expect(self.page.locator("#nav-toggle")).to_be_focused()
 
     def test_study_room_is_locked_for_subscribers(self):
         self.page.goto(self.url + "estudar.html")
@@ -1836,13 +1891,13 @@ class NavigationTest(unittest.TestCase):
 
     def test_locked_routes_and_offline_navigation(self):
         self.page.goto(self.url + "#python-01")
-        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Conteúdo exclusivo para assinantes", exact=True)).to_be_visible()
         expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_be_visible()
         self.page.evaluate("navigator.serviceWorker.ready")
         self.page.wait_for_function("Boolean(navigator.serviceWorker.controller)")
         self.context.set_offline(True)
         self.page.reload()
-        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Conteúdo exclusivo para assinantes", exact=True)).to_be_visible()
         self.page.locator(".brand").click()
         expect(self.page.locator(".study-link")).to_have_attribute("href", "./vendas.html")
         self.page.locator("#nav-toggle").click()
@@ -1853,7 +1908,7 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator(".study-link")).to_have_attribute("href", "./vendas.html")
         self.page.goto(self.url + "#python-01")
         expect(self.page.get_by_role("heading", level=1)).to_have_text("Conteúdo exclusivo para assinantes")
-        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Conteúdo exclusivo para assinantes", exact=True)).to_be_visible()
         expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
             "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
         )
@@ -1863,9 +1918,27 @@ class NavigationTest(unittest.TestCase):
         expect(self.page.locator("script[src*='python-lab.js']")).to_have_count(0)
         expect(self.page.locator("script[src*='courses.js']")).to_have_count(0)
         self.page.goto(self.url + "#modulo-1")
-        expect(self.page.get_by_text("CONTEÚDO EXCLUSIVO PARA ASSINANTES")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Conteúdo exclusivo para assinantes", exact=True)).to_be_visible()
         self.assertEqual(True, self.page.evaluate(
             "document.documentElement.scrollWidth <= window.innerWidth"))
+
+    def test_sales_page_keeps_offer_bio_and_checkout_links(self):
+        for width in (320, 390, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                response = self.page.goto(self.url + "vendas.html")
+                self.assertTrue(response.ok)
+                expect(self.page.get_by_role("heading", name="Quem criou o curso")).to_be_visible()
+                expect(self.page.get_by_role("link", name="Comprar no Hotmart — R$ 97")).to_have_attribute(
+                    "href", "https://hotmart.com/pt-br/marketplace/produtos/radar-code-academy/S109152599U"
+                )
+                expect(self.page.get_by_role("link", name="Comprar na Kiwify — R$ 97")).to_have_attribute(
+                    "href", "https://pay.kiwify.com.br/h8vgBbt"
+                )
+                expect(self.page.get_by_role("link", name="@radarcodeacademy no Instagram").first).to_have_attribute(
+                    "href", "https://www.instagram.com/radarcodeacademy"
+                )
+                self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
 
     def test_career_course_is_locked_for_subscribers(self):
         self.page.goto(self.url + "ingles-entrevistas.html")
@@ -2416,7 +2489,8 @@ class NavigationTest(unittest.TestCase):
         page.go_back()
         page.get_by_role("link", name="Ver catálogo de cursos").click()
         expect(page).to_have_url(self.url + "#cursos")
-        expect(page.get_by_role("heading", name="Cursos e guias gratuitos")).to_be_visible()
+        expect(page.get_by_role("heading", name="Curso Radar Code Academy", exact=True)).to_be_visible()
+        expect(page.get_by_role("link", name="Comprar o curso Radar Code Academy — R$ 97 no lançamento")).to_have_attribute("href", "./vendas.html")
         expect(page.locator("footer")).to_contain_text(expected)
         self.assertEqual((page.request.get(self.url + "sitemap.xml")).status, 200)
         self.assertEqual((page.request.get(self.url + "robots.txt")).status, 200)

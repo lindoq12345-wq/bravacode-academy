@@ -1,4 +1,4 @@
-const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-semcursores1-midia2-systemdesign1-ciberseguranca1-assinantes1-homepython1";
+const CACHE_NAME = "bravacode-shell-radar-em-foco-radarcode1-semcursores1-midia2-systemdesign1-ciberseguranca1-assinantes1-homepython1-debug1";
 const PRECACHE = [
   "./app.js?v=pro1-destaques-radarcode1", "./portal-front.js?v=capa7h1-radarcode1", "./noticias.js?v=temas1-radarcode1", "./radar-idiomas.js?v=radarcode1", "./radio-radar.js?v=radioaovivo1", "./brava-tv-esporte.js?v=tvaovivo1",
   "./brava-cinema.css?v=reel1", "./brava-nav.css?v=temas1", "./brava-press.css?v=icones1", "./brava-press.js?v=icone-unico1", "./style.css?v=pix-menu1", "./brava-orbit.svg?v=reel1", "./brava-motion.js?v=semcursores1", "./swarm-cursores.js",
@@ -13,7 +13,7 @@ const PRECACHE = [
   "./style.css?v=0.4.1-certificado1",
   "./theme.js?v=1", "./navigation.js?v=radar-nav1", "./i18n.js?v=0.4.2-certificado1",
   "./config.js?v=pix-menu1", "./apoio-pix.js?v=pix-menu1", "./verificar.html", "./verificar.js", "./certificado-assinado.js", "./config.js?v=0.4.0-pix2",
-  "./account.js?v=noticias-sociais1",
+  "./account.js?v=noticias-sociais1", "./news-account.js?v=contanoticias1",
 ];
 
 self.addEventListener("install", event => {
