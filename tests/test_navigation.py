@@ -1803,7 +1803,9 @@ class NavigationTest(unittest.TestCase):
                 page.locator("#pc-ram").select_option("16 GB")
                 page.locator("#pc-ssd").select_option("1 TB")
                 page.locator("#pc-gpu").select_option("AMD Radeon dedicada")
-                page.locator("#pc-case").select_option("Gamer discreto")
+                page.locator("#pc-case").select_option("Gamer discreto (Mid Tower)")
+                page.locator("#pc-hdd").select_option("2 TB")
+                page.locator("#pc-monitor").select_option("27 polegadas")
                 page.locator("#pc-budget").select_option("R$ 2.000 a R$ 3.000")
                 page.locator("#pc-details").fill("Minecraft & Python")
                 summary = page.locator("#pc-summary")
@@ -1812,7 +1814,7 @@ class NavigationTest(unittest.TestCase):
                 link = page.locator("#pc-whatsapp").get_attribute("href")
                 self.assertEqual(urlparse(link).hostname, "wa.me")
                 message = parse_qs(urlparse(link).query)["text"][0]
-                for text in ("Jogos leves", "AMD Ryzen", "16 GB", "1 TB", "AMD Radeon dedicada", "Gamer discreto", "R$ 2.000 a R$ 3.000", "Minecraft & Python"):
+                for text in ("Jogos leves", "AMD Ryzen", "16 GB", "1 TB", "AMD Radeon dedicada", "Gamer discreto (Mid Tower)", "HD adicional: 2 TB", "Monitor: 27 polegadas", "R$ 2.000 a R$ 3.000", "Minecraft & Python"):
                     self.assertIn(text, message)
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                 page.get_by_role("button", name="Limpar seleção").click()

@@ -46,8 +46,9 @@ test('três fotos ilustrativas individuais entregues no build',()=>{
 test('Monte seu PC: preferências, orçamento e WhatsApp sem preço prometido',()=>{
   assert.match(page,/href="#monte-seu-pc">Monte seu PC<\/a>/);
   assert.match(page,/id="monte-seu-pc"/);
-  assert.equal((page.match(/<select id="pc-/g)||[]).length,8);
+  assert.equal((page.match(/<select id="pc-/g)||[]).length,10);
   assert.match(page,/id="pc-whatsapp" class="button" href="https:\/\/wa\.me\/5562981036811\?/);
   assert.match(page,/As escolhas são preferências/);
+  for(const id of ["pc-ssd","pc-hdd","pc-case","pc-monitor"]) assert.ok(page.includes(`id="${id}"`));
   assert.match(page,/Nenhuma compra é realizada neste site/);
 });
