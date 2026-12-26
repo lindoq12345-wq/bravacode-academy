@@ -143,11 +143,6 @@ export const editorialItems = [
       "name": "Terra · Mercado de veículos",
       "url": "https://www.terra.com.br/mobilidade/carros/brasil-volta-a-vender-3-milhoes-de-veiculos-apos-12-anos,1be5044bdcc64c9e409d7926fd352378gm1dmmv6.html",
       "publishedAt": "2026-12-25"
-    },
-    {
-      "name": "Anfavea · Carta de dezembro de 2026",
-      "url": "https://www.anfavea.com.br/cartas/carta487.pdf",
-      "publishedAt": "2026-12"
     }
   ],
   "translations": {
@@ -350,11 +345,6 @@ export const editorialItems = [
       "name": "Centro Dragão do Mar · Programação cultural",
       "url": "https://dragaodomar.org.br/centro-dragao-do-mar-recebe-espetaculo-da-cia-teatral-acontece-e-exibicao-especial-de-natal-do-se-achegue-cinema-na-praca/",
       "publishedAt": "2026-12-22"
-    },
-    {
-      "name": "Centro Dragão do Mar · Agenda de dezembro",
-      "url": "https://dragaodomar.org.br/programacao/dezembro/",
-      "publishedAt": "2026-12"
     }
   ],
   "translations": {
