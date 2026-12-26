@@ -13,11 +13,11 @@ test('Loja Gamer: 3 configurações, valores novos, compatibilidade e encomendas
   assert.equal((page.match(/href="https:\/\/wa\.me\/5562981036811\?/g)||[]).length,3);
   assert.match(page,/sem frete/);
 });
-test('catálogo: 10 produtos, 3 lojas, links sem comissão e fotos locais',()=>{
+test('catálogo: 10 produtos, 3 lojas, sem links externos e fotos locais',()=>{
   assert.equal((page.match(/class="card product-card"/g)||[]).length,10);
   assert.equal((page.match(/class="card store"/g)||[]).length,3);
   const external=[...page.matchAll(/href="(https:\/\/[^"]+)"/g)].map(m=>new URL(m[1]));
-  assert.equal(external.filter(u=>['www.kabum.com.br','www.magazineluiza.com.br','www.amazon.com.br'].includes(u.hostname)).length,13);
+  assert.equal(external.filter(u=>['www.kabum.com.br','www.magazineluiza.com.br','www.amazon.com.br'].includes(u.hostname)).length,0);
   assert.ok(external.every(u=>!['tag','aff_id','affiliate','utm_source'].some(k=>u.searchParams.has(k))));
   for(const image of ['loja-gamer-capa-768.webp','loja-gamer-capa-1440.webp']){
     assert.ok(readFileSync(new URL(image,import.meta.url)).length>10000);

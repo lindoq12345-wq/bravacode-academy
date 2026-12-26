@@ -1766,6 +1766,7 @@ class NavigationTest(unittest.TestCase):
                     expect(page.locator("[data-build=gamer-leve] .build-price")).to_have_text("R$ 2.558,39")
                     expect(page.locator("[data-build=intermediario] .build-price")).to_have_text("Sob orçamento")
                     expect(page.locator("#lojas .store")).to_have_count(3)
+                    expect(page.locator("#catalogo a[href], #lojas a[href]")).to_have_count(0)
                     expect(page.locator("figure img")).to_be_visible()
                     self.assertEqual(page.request.get(self.url + "loja-gamer-capa-768.webp").status, 200)
                     self.assertEqual(page.request.get(self.url + "loja-gamer-capa-1440.webp").status, 200)
