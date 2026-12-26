@@ -1,6 +1,384 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "xangai-creditos-ia-empresas-unipessoais-2026-12-26",
+  "title": "Xangai cria créditos de IA para negócios de uma pessoa só",
+  "dek": "Empresas elegíveis poderão receber até 5 mil yuans por mês, com teto total de 50 mil por empresa.",
+  "summary": "A comissão municipal de economia de Xangai anunciou em 23 de dezembro dez medidas de apoio a microempresas que usam IA. Os créditos cobrem consumo de serviços de inteligência artificial por uma plataforma municipal, e o pacote prevê acesso a recursos de agentes e ferramentas digitais. A agência Xinhua destacou a iniciativa em 25 de dezembro, ao relatar medidas semelhantes em outras cidades chinesas.",
+  "importance": "O custo de operar agentes pode ser expressivo para quem empreende sozinho. A iniciativa é voltada a empresas elegíveis na China, não constitui benefício disponível no Brasil.",
+  "category": "ia",
+  "region": "mundo",
+  "country": "china",
+  "worldRegion": "leste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Xangai · Medidas para microempresas",
+      "url": "https://touch.shio.gov.cn/jsp/zfxw_detail_en.jsp?id=20261223174543365",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "name": "Xinhua · InKunming",
+      "url": "https://www.kunming.cn/en/c/2026-12-25/14095752.shtml",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Shanghai introduces AI credits for one-person businesses",
+      "dek": "Eligible companies can receive up to 5,000 yuan per month, with a total cap of 50,000 yuan per company.",
+      "summary": "On December 23, Shanghai's economic commission announced ten measures supporting AI-powered microbusinesses. Credits cover AI service usage through a municipal platform, and the package provides access to agent resources and digital tools. Xinhua highlighted the initiative on December 25 in its reporting on similar measures in other Chinese cities.",
+      "importance": "Running agents can be costly for solo entrepreneurs. This initiative targets eligible companies in China; it is not a benefit available in Brazil."
+    },
+    "zh-CN": {
+      "title": "上海为一人企业推出人工智能使用补贴",
+      "dek": "符合条件的企业每月最高可获5000元，单个企业累计上限为5万元。",
+      "summary": "12月23日，上海市经济信息化主管部门公布了支持人工智能微型企业的十项措施。通过市级平台提供的额度用于支付人工智能服务费用，方案还提供智能体及数字工具资源。新华社12月25日报道了这一举措，以及中国其他城市的类似措施。",
+      "importance": "对独立创业者而言，运行智能体可能产生较高成本。该政策面向中国符合条件的企业，并非巴西可申请的福利。"
+    },
+    "ru": {
+      "title": "Шанхай вводит кредиты на ИИ для компаний одного человека",
+      "dek": "Подходящие компании могут получать до 5 тысяч юаней в месяц, всего до 50 тысяч юаней на компанию.",
+      "summary": "23 декабря экономическая комиссия Шанхая объявила десять мер поддержки микропредприятий, использующих ИИ. Кредиты покрывают использование сервисов через городскую платформу; пакет также предусматривает доступ к ИИ-агентам и цифровым инструментам. 25 декабря агентство Синьхуа сообщило об этой инициативе и аналогичных мерах в других городах Китая.",
+      "importance": "Эксплуатация агентов может быть дорогой для предпринимателя без команды. Программа предназначена для подходящих компаний в Китае и не является льготой в Бразилии."
+    }
+  }
+},
+{
+  "id": "papercut-aviso-atualizacao-seguranca-2026-12-26",
+  "title": "PaperCut orienta equipes de TI a preparar correção de segurança",
+  "dek": "As versões NG/MF 26.0.8 e 25.0.15 estão previstas para 29 de dezembro.",
+  "summary": "O aviso oficial de 24 de dezembro relata atividade maliciosa contra servidores PaperCut NG/MF expostos à internet. A fabricante recomenda restringir o acesso externo até a atualização, conferir sinais de comprometimento e reservar uma janela de manutenção. O lançamento está previsto para 23h UTC de 28 de dezembro, ou 20h em Brasília.",
+  "importance": "Escolas e empresas que administram impressão com a ferramenta podem organizar a manutenção antes da chegada da correção. O aviso não significa que todos os servidores tenham sido comprometidos.",
+  "category": "tech",
+  "region": "mundo",
+  "desk": "tecnologia",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "PaperCut · Aviso oficial de segurança",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "publishedAt": "2026-12-24"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "PaperCut asks IT teams to prepare for a security update",
+      "dek": "NG/MF versions 26.0.8 and 25.0.15 are scheduled for December 29.",
+      "summary": "The official December 24 advisory reports malicious activity against internet-exposed PaperCut NG/MF servers. The vendor recommends restricting external access until the update, checking for signs of compromise and reserving a maintenance window. The release is scheduled for December 28 at 23:00 UTC, or 20:00 in Brasília.",
+      "importance": "Schools and businesses that use the printing software can plan maintenance ahead of the fix. The advisory does not mean every server has been compromised."
+    },
+    "zh-CN": {
+      "title": "PaperCut提醒IT团队为安全更新做好准备",
+      "dek": "NG/MF 26.0.8和25.0.15版本计划于12月29日发布。",
+      "summary": "12月24日官方公告称，暴露在互联网上的PaperCut NG/MF服务器受到恶意活动影响。厂商建议在更新前限制外部访问、检查受侵迹象并预留维护时间。计划发布时间为12月28日23时（UTC），即巴西利亚时间20时。",
+      "importance": "使用该打印管理软件的学校和企业可以提前安排维护。公告并不意味着所有服务器均已遭到入侵。"
+    },
+    "ru": {
+      "title": "PaperCut призывает ИТ-команды подготовиться к обновлению безопасности",
+      "dek": "Версии NG/MF 26.0.8 и 25.0.15 запланированы на 29 декабря.",
+      "summary": "В официальном предупреждении от 24 декабря сообщается о вредоносной активности против доступных из интернета серверов PaperCut NG/MF. Производитель рекомендует ограничить внешний доступ до обновления, проверить признаки компрометации и выделить время на обслуживание. Выпуск запланирован на 28 декабря в 23:00 UTC, или 20:00 по времени Бразилиа.",
+      "importance": "Школы и предприятия, использующие программу управления печатью, могут заранее спланировать обслуживание. Предупреждение не означает, что все серверы взломаны."
+    }
+  }
+},
+{
+  "id": "russia-refinarias-novas-unidades-2026-12-26",
+  "title": "Governo russo anuncia novas unidades de refino para abastecimento interno",
+  "dek": "Medida foi comunicada após reunião sobre combustíveis em 25 de dezembro.",
+  "summary": "Segundo a Reuters, o governo russo informou que instalações adicionais em refinarias entraram em operação. O Ministério da Energia espera ampliar a capacidade de processamento de petróleo e a oferta doméstica de derivados. Ainda não há confirmação independente do volume adicional efetivamente entregue.",
+  "importance": "A capacidade de refino afeta o abastecimento e os fluxos de comércio de combustíveis; o anúncio é uma expectativa do governo, não prova de normalização.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "russia",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Reuters · Mercado de combustíveis na Rússia",
+      "url": "https://www.reuters.com/business/energy/russian-government-says-new-equipment-oil-plants-will-boost-fuel-supply-2026-12-25/",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Russia announces new refinery units for domestic fuel supply",
+      "dek": "The measure was reported after a meeting on December 25.",
+      "summary": "According to Reuters, the Russian government said additional refinery units had entered operation. The Energy Ministry expects more crude-processing capacity and greater domestic availability of refined products. The actual additional volume delivered has not been independently confirmed.",
+      "importance": "Refining capacity affects fuel supply and trade flows; the announcement expresses a government expectation, not proof that supply has normalized."
+    },
+    "zh-CN": {
+      "title": "俄罗斯政府宣布新增炼油装置以保障国内供应",
+      "dek": "该消息于12月25日燃料市场会议后公布。",
+      "summary": "据路透社报道，俄罗斯政府表示，部分炼油厂的新装置已投入运行。能源部预计原油加工能力和国内成品油供应将增加。实际新增供应量尚未得到独立确认。",
+      "importance": "炼油能力影响燃料供应及贸易流向。该公告表达的是政府预期，并不证明供应已恢复正常。"
+    },
+    "ru": {
+      "title": "В России объявили о новых установках на НПЗ для внутреннего рынка",
+      "dek": "О мере сообщили после совещания по топливу 25 декабря.",
+      "summary": "По данным Reuters, российское правительство сообщило о вводе дополнительных установок на нефтеперерабатывающих заводах. Минэнерго рассчитывает увеличить объем переработки нефти и предложение нефтепродуктов на внутреннем рынке. Фактический дополнительный объем поставок пока не подтвержден независимо.",
+      "importance": "Перерабатывающие мощности влияют на снабжение топливом и торговые потоки. Заявление отражает ожидания правительства, а не доказательство нормализации рынка."
+    }
+  }
+},
+{
+  "id": "brasil-emplacamentos-tres-milhoes-2026-12-26",
+  "title": "Mercado brasileiro supera 3 milhões de veículos emplacados em 2026",
+  "dek": "É a primeira vez desde 2014 que o total anual de veículos novos cruza esse patamar.",
+  "summary": "Segundo dados da Anfavea citados pela reportagem de 25 de dezembro do Terra, o Brasil alcançou 3 milhões de emplacamentos no início da semana. Entre janeiro e novembro, foram 2,79 milhões de emplacamentos, alta anual de 15,9%, e 2,65 milhões de veículos produzidos, avanço de 7,7%. A entidade projeta 3,1 milhões de emplacamentos no fechamento do ano.",
+  "importance": "Vendas e produção não avançam na mesma proporção. A diferença ajuda a entender as mudanças no mercado de veículos e os desafios enfrentados pela indústria nacional.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "auto",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Terra · Mercado de veículos",
+      "url": "https://www.terra.com.br/mobilidade/carros/brasil-volta-a-vender-3-milhoes-de-veiculos-apos-12-anos,1be5044bdcc64c9e409d7926fd352378gm1dmmv6.html",
+      "publishedAt": "2026-12-25"
+    },
+    {
+      "name": "Anfavea · Carta de dezembro de 2026",
+      "url": "https://www.anfavea.com.br/cartas/carta487.pdf",
+      "publishedAt": "2026-12"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil passes three million new vehicle registrations in 2026",
+      "dek": "It is the first year since 2014 in which annual new vehicle registrations have crossed that threshold.",
+      "summary": "According to Anfavea data cited by Terra on December 25, Brazil reached three million registrations early in the week. January-November registrations totaled 2.79 million, up 15.9% year on year, and output reached 2.65 million vehicles, up 7.7%. The association projects 3.1 million registrations for the full year.",
+      "importance": "Sales and production are not growing at the same pace. The gap helps explain how the vehicle market is changing and the challenges facing domestic industry."
+    },
+    "zh-CN": {
+      "title": "巴西2026年新车登记量突破300万辆",
+      "dek": "这是自2014年以来年度新车登记量首次超过这一水平。",
+      "summary": "据Terra于12月25日援引巴西汽车制造商协会Anfavea的数据，巴西本周初达到300万辆登记量。1月至11月，新车登记量为279万辆，同比增长15.9%；产量为265万辆，增长7.7%。该协会预计全年登记量将达到310万辆。",
+      "importance": "销售和生产的增速并不相同。这种差距有助于理解汽车市场变化及本土产业面临的挑战。"
+    },
+    "ru": {
+      "title": "В Бразилии в 2026 году зарегистрировали более трех миллионов новых автомобилей",
+      "dek": "Годовое число регистраций новых транспортных средств впервые с 2014 года превысило этот рубеж.",
+      "summary": "По данным Anfavea, приведенным Terra 25 декабря, Бразилия достигла трех миллионов регистраций в начале недели. За январь–ноябрь зарегистрировали 2,79 млн машин, на 15,9% больше год к году; производство составило 2,65 млн, рост на 7,7%. Ассоциация прогнозирует 3,1 млн регистраций по итогам года.",
+      "importance": "Продажи и производство растут разными темпами. Этот разрыв помогает понять изменения автомобильного рынка и трудности отечественной промышленности."
+    }
+  }
+},
+{
+  "id": "datafolha-congresso-dezembro-2026-12-26",
+  "title": "Datafolha mede avaliação do Congresso no fim da legislatura",
+  "dek": "32% classificam a atuação como ruim ou péssima; em dezembro de 2022, eram 26%.",
+  "summary": "Em pesquisa divulgada pela Folha em 25 de dezembro, 20% avaliaram a atuação do Congresso como ótima ou boa e 43% como regular. O levantamento ouviu 2.002 pessoas em 117 cidades nos dias 16 e 17, com margem máxima de dois pontos percentuais. A expectativa positiva para a próxima legislatura foi de 46%.",
+  "importance": "A pesquisa retrata opiniões dos entrevistados no encerramento do mandato atual, não o resultado de eleições nem uma previsão garantida de atuação dos próximos parlamentares.",
+  "category": "politica",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Folha · Pesquisa Datafolha",
+      "url": "https://www1.folha.uol.com.br/poder/2026/12/datafolha-avaliacao-negativa-do-congresso-sobe-de-26-para-32.shtml",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Datafolha measures public opinion of Congress as its term ends",
+      "dek": "32% rate its work negatively; the figure was 26% in December 2022.",
+      "summary": "In a survey published by Folha on December 25, 20% rated Congress positively and 43% rated it average. The poll surveyed 2,002 people in 117 cities on December 16 and 17, with a maximum margin of error of two percentage points. Positive expectations for the next term reached 46%.",
+      "importance": "The survey reflects respondents' views at the end of the current term, not election results or a guaranteed prediction of the next Congress's performance."
+    },
+    "zh-CN": {
+      "title": "Datafolha调查本届巴西国会任期结束前的公众评价",
+      "dek": "32%受访者给出负面评价；2022年12月这一比例为26%。",
+      "summary": "《圣保罗页报》12月25日发布的调查显示，20%的受访者给予正面评价，43%认为表现一般。调查于12月16日至17日在117座城市访问2002人，最大误差为两个百分点。46%对下一届国会持积极预期。",
+      "importance": "调查反映本届任期结束之际受访者的观点，不是选举结果，也不能保证下一届议员的实际表现。"
+    },
+    "ru": {
+      "title": "Datafolha оценила отношение бразильцев к Конгрессу в конце срока",
+      "dek": "32% оценили работу отрицательно; в декабре 2022 года таких было 26%.",
+      "summary": "По опросу, опубликованному Folha 25 декабря, 20% положительно оценили работу Конгресса, 43% — как среднюю. 16 и 17 декабря опрошены 2 002 человека в 117 городах, максимальная погрешность составила два процентных пункта. Положительных ожиданий от следующего состава — 46%.",
+      "importance": "Опрос отражает мнения респондентов к концу текущего срока, а не результаты выборов или гарантированный прогноз работы будущего парламента."
+    }
+  }
+},
+{
+  "id": "campo-grande-onibus-sabado-pos-natal-2026-12-26",
+  "title": "Ônibus de Campo Grande retornam à grade de sábado após o Natal",
+  "dek": "A operação de 26 de dezembro prevê quatro veículos de reserva nos terminais.",
+  "summary": "A Agetran informou que neste sábado todas as linhas seguem o plano operacional de sábado, após a programação de feriado do dia 25. Quatro ônibus com tripulação ficam de reserva entre 5h e 18h30; a operação pode ser ajustada conforme a demanda.",
+  "importance": "Quem precisa sair neste sábado em Campo Grande deve consultar os horários da linha e contar com a grade de sábado, não com a de domingo e feriado.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Campo Grande · Operação Natal",
+      "url": "https://www.campogrande.ms.gov.br/cgnoticias/noticia/operacao-natal-altera-funcionamento-dos-onibus/",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Campo Grande buses return to Saturday schedules after Christmas",
+      "dek": "The December 26 operation includes four reserve vehicles at terminals.",
+      "summary": "Agetran says all routes follow the Saturday operating schedule after the December 25 holiday timetable. Four staffed buses are on standby from 5:00 am to 6:30 pm, and operations may be adjusted according to demand.",
+      "importance": "Saturday travellers in Campo Grande should check their route times and use the Saturday schedule rather than the Sunday and holiday timetable."
+    },
+    "zh-CN": {
+      "title": "大坎普圣诞节后恢复周六公交班次",
+      "dek": "12月26日的运营安排包括在终点站配备四辆备用公交车。",
+      "summary": "当地交通管理机构Agetran表示，12月25日执行节假日班次之后，本周六各条线路恢复周六运行安排。四辆配备工作人员的公交车于5时至18时30分待命，并可根据需求调整运营。",
+      "importance": "周六在大坎普出行的居民应查询具体线路时间，按周六而非周日及节假日时刻表规划行程。"
+    },
+    "ru": {
+      "title": "Кампу-Гранди после Рождества возвращает субботнее автобусное расписание",
+      "dek": "26 декабря на терминалах предусмотрены четыре резервных автобуса.",
+      "summary": "Agetran сообщила, что после праздничного расписания 25 декабря все маршруты в субботу перейдут на субботний график. Четыре автобуса с экипажами будут в резерве с 5:00 до 18:30; работу можно скорректировать с учетом спроса.",
+      "importance": "Пассажирам Кампу-Гранди следует проверить время своего маршрута и ориентироваться на субботний, а не воскресный или праздничный график."
+    }
+  }
+},
+{
+  "id": "sao-miguel-arcanjo-concurso-02-2026-12-26",
+  "title": "Concurso municipal de São Miguel Arcanjo está com inscrições abertas",
+  "dek": "O edital 02/2026 recebe candidaturas até 25 de janeiro; pedidos de isenção vão até 28 de dezembro.",
+  "summary": "O Instituto Avança SP informa que o concurso oferece vagas imediatas e cadastro de reserva em áreas como educação, saúde e edificações. São cinco vagas imediatas para agente de apoio escolar e cinco para coordenador pedagógico, além de outras funções. A prova está prevista para 28 de fevereiro de 2027. Os requisitos, taxas e salários estão no edital oficial.",
+  "importance": "Quem pretende solicitar isenção deve conferir o prazo e as condições do edital antes de se inscrever.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "vagas",
+  "brazilRegion": "sudeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Avança SP · Edital, vagas e inscrições",
+      "url": "https://avancasp.selecao.net.br/informacoes/305/",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "São Miguel Arcanjo municipal recruitment is open",
+      "dek": "Applications under notice 02/2026 close January 25; fee waiver requests close December 28.",
+      "summary": "The Avança SP institute says the competition offers immediate openings and reserve lists in education, healthcare and construction-related work. There are five immediate school support positions and five pedagogical coordinator positions, among others. The exam is scheduled for February 28, 2027. Requirements, fees and salaries appear in the official notice.",
+      "importance": "Anyone planning to request a fee waiver should check the notice's deadline and conditions before applying."
+    },
+    "zh-CN": {
+      "title": "圣米格尔阿尔坎茹市公务招聘开始报名",
+      "dek": "02/2026号公告的报名截止于1月25日，费用减免申请截止于12月28日。",
+      "summary": "Avança SP机构表示，该招聘涉及教育、医疗和建筑技术等领域的即时岗位和候补名单。其中学校辅助岗位和教学协调岗位各有5个即时名额，另有其他职位。考试预计于2027年2月28日举行。具体资格、费用和薪酬详见官方公告。",
+      "importance": "希望申请报名费减免的人员应提前核对截止日期和公告条件。"
+    },
+    "ru": {
+      "title": "В Сан-Мигел-Арканжу открыт муниципальный конкурс",
+      "dek": "По объявлению 02/2026 заявки принимаются до 25 января, просьбы об освобождении от взноса — до 28 декабря.",
+      "summary": "Avança SP сообщает о вакансиях и резервных списках в сфере образования, здравоохранения и строительных специальностей. Среди прочих должностей есть по пять непосредственных вакансий помощников в школах и педагогических координаторов. Экзамен намечен на 28 февраля 2027 года. Требования, взносы и зарплаты указаны в официальном объявлении.",
+      "importance": "Желающим освободиться от регистрационного взноса следует заранее проверить срок и условия объявления."
+    }
+  }
+},
+{
+  "id": "wembanyama-spurs-knicks-natal-2026-12-26",
+  "title": "Wembanyama decide reencontro entre Spurs e Knicks com 41 pontos",
+  "dek": "San Antonio venceu por 93 a 91 em Nova York na rodada de Natal da NBA.",
+  "summary": "O pivô francês somou também 13 rebotes nesta sexta-feira, 25 de dezembro, no primeiro encontro entre os times após as finais da NBA. Foi sua segunda partida de Natal com pelo menos 40 pontos e 10 rebotes, marca que o coloca ao lado de Wilt Chamberlain e Nikola Jokic nesse recorte histórico, segundo a NBA.",
+  "importance": "O resultado revela a força de San Antonio na temporada regular e registra uma atuação histórica no tradicional calendário de Natal.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "eua",
+  "worldRegion": "nordeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "NBA · Relato da Associated Press e estatísticas",
+      "url": "https://www.nba.com/news/victor-wembanyama-uses-another-huge-game-on-christmas-day-to-make-sure-the-spurs-finish-the-knicks-this-time",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Wembanyama scores 41 as Spurs edge Knicks in Finals rematch",
+      "dek": "San Antonio won 93–91 in New York on NBA Christmas Day.",
+      "summary": "The French center also collected 13 rebounds on Friday, December 25, in the teams' first meeting since the NBA Finals. It was his second Christmas game with at least 40 points and 10 rebounds, matching Wilt Chamberlain and Nikola Jokic in that historical category, according to the NBA.",
+      "importance": "The result showcases San Antonio's regular-season form and marks a historic performance on the NBA's Christmas schedule."
+    },
+    "zh-CN": {
+      "title": "文班亚马砍下41分，马刺在总决赛重赛中险胜尼克斯",
+      "dek": "NBA圣诞大战中，圣安东尼奥在纽约以93比91获胜。",
+      "summary": "12月25日周五，两队自NBA总决赛后首次交锋，法国中锋还拿下13个篮板。据NBA统计，这是他第二次在圣诞大战中至少得到40分和10个篮板，在这一历史纪录上追平威尔特·张伯伦和尼古拉·约基奇。",
+      "importance": "这场胜利展现马刺常规赛的实力，也为NBA圣诞赛程留下历史性表现。"
+    },
+    "ru": {
+      "title": "Вембаньяма набрал 41 очко, «Спёрс» обыграли «Никс» в повторении финала",
+      "dek": "«Сан-Антонио» победил в Нью-Йорке со счетом 93:91 в рождественском матче НБА.",
+      "summary": "В пятницу, 25 декабря, французский центровой также сделал 13 подборов в первой встрече команд после финала НБА. По данным лиги, это его второй рождественский матч с не менее чем 40 очками и 10 подборами: по этому показателю он сравнялся с Уилтом Чемберленом и Николой Йокичем.",
+      "importance": "Результат демонстрирует форму «Сан-Антонио» в регулярном сезоне и отмечает историческое выступление в рождественской программе НБА."
+    }
+  }
+},
+{
+  "id": "fortaleza-planetario-musica-estrelas-2026-12-26",
+  "title": "Planetário de Fortaleza tem encontro gratuito entre música e astronomia neste sábado",
+  "dek": "A atividade Música nas Estrelas está marcada para 15h no Dragão do Mar.",
+  "summary": "Conforme a programação oficial, o Planetário Rubens de Azevedo recebe o professor Guilherme Cruz em 26 de dezembro. São 50 lugares, com retirada gratuita de ingressos na bilheteria a partir das 14h. A agenda regular também prevê sessões a partir das 17h neste sábado e domingo, com ingresso de R$ 10 a R$ 20; a programação pode sofrer alterações.",
+  "importance": "É uma opção de lazer educativo para todas as idades. A gratuidade é da atividade das 15h; as sessões regulares têm cobrança.",
+  "category": "tech",
+  "region": "brasil",
+  "desk": "entretenimento",
+  "brazilRegion": "nordeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-26T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Centro Dragão do Mar · Programação cultural",
+      "url": "https://dragaodomar.org.br/centro-dragao-do-mar-recebe-espetaculo-da-cia-teatral-acontece-e-exibicao-especial-de-natal-do-se-achegue-cinema-na-praca/",
+      "publishedAt": "2026-12-22"
+    },
+    {
+      "name": "Centro Dragão do Mar · Agenda de dezembro",
+      "url": "https://dragaodomar.org.br/programacao/dezembro/",
+      "publishedAt": "2026-12"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Fortaleza planetarium offers free music-and-astronomy event on Saturday",
+      "dek": "Music among the Stars is scheduled for 3 pm at Dragão do Mar.",
+      "summary": "According to the official programme, Rubens de Azevedo Planetarium hosts professor Guilherme Cruz on December 26. There are 50 places, with free tickets available at the box office from 2 pm. Regular sessions are also scheduled from 5 pm on Saturday and Sunday, costing R$10 to R$20; the programme is subject to change.",
+      "importance": "This is an educational leisure option for all ages. The 3 pm activity is free; regular sessions charge admission."
+    },
+    "zh-CN": {
+      "title": "福塔莱萨天文馆本周六举行免费音乐与天文活动",
+      "dek": "“星辰间的音乐”活动计划于15时在Dragão do Mar文化中心举行。",
+      "summary": "根据官方日程，鲁本斯·德阿泽维多天文馆将于12月26日迎来吉列尔梅·克鲁兹教授。活动共50个名额，14时起可在售票处免费领取门票。本周六和周日17时起还有常规场次，票价10至20雷亚尔；安排可能调整。",
+      "importance": "这是一项适合各年龄层的教育休闲活动。15时场次免费，常规场次需要购票。"
+    },
+    "ru": {
+      "title": "Планетарий Форталезы проведет бесплатную встречу музыки и астрономии в субботу",
+      "dek": "Мероприятие «Музыка среди звезд» намечено на 15:00 в центре Dragão do Mar.",
+      "summary": "Согласно официальной программе, 26 декабря планетарий Рубенса де Азеведо примет профессора Гильерме Круза. Предусмотрено 50 мест; бесплатные билеты можно получить в кассе с 14:00. Обычные сеансы в субботу и воскресенье начинаются с 17:00, стоимость от 10 до 20 реалов; программа может измениться.",
+      "importance": "Это познавательный досуг для всех возрастов. Бесплатным является мероприятие в 15:00; обычные сеансы платные."
+    }
+  }
+},
+{
     "id": "natal-calor-41-temporais-sul-parana-recorde-2026-12-25",
     "title": "Natal de calor de até 41 °C e temporais no Sul; Paraná bate 41,6 °C pela primeira vez no ano",
     "dek": "Rio Grande do Sul segue sob alerta laranja para tempestades nesta sexta (25), com ventos de até 100 km/h e risco de granizo. Florianópolis pode chegar a 41 °C.",
