@@ -4,6 +4,17 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UCw5-xj3AKqEizC7MvHaIPqA",
+          "date": "2026-12-26",
+          "detail": "Everton × Sunderland · Premier League · 12:00 (Brasília)",
+          "id": "espn-everton-sunderland-2026-12-26",
+          "kind": "Everton × Sunderland · Premier League · sinal previsto às 12:00",
+          "name": "ESPN Brasil",
+          "status": "programado",
+          "type": "video",
+          "videoId": "KAyFeu9yaAs"
+        },
+        {
           "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
           "date": "2026-12-23",
           "detail": "Al Ahli × Al Nassr · Supercopa Saudita · Final · 13:00 (Brasília)",
@@ -361,6 +372,6 @@
     }
   ],
   "note": "Agenda de candidatos oficiais para a BravaTV. Na seção transmissoes, cadastre apenas eventos programados, com data ISO; só a API confirma se podem tocar ao vivo. Os registros de rádio não são lidos pelo painel de TV.",
-  "updated": "2026-12-14",
+  "updated": "2026-12-26",
   "version": 1
 }
