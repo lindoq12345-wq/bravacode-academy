@@ -21,3 +21,30 @@ function render(){
 search.addEventListener('input',render);
 category.addEventListener('change',render);
 document.querySelector('#gamer-filters').hidden=false;
+
+const pcForm=document.querySelector('#pc-builder-form');
+const pcSummary=document.querySelector('#pc-summary');
+const pcWhatsapp=document.querySelector('#pc-whatsapp');
+function updatePC(){
+  const choices=[...pcForm.querySelectorAll('select[data-label]')].map(el=>[el.dataset.label,el.value]);
+  const details=pcForm.querySelector('#pc-details').value.trim();
+  if(details)choices.push(['Jogos ou programas',details]);
+  pcSummary.replaceChildren(...choices.map(([label,value])=>{
+    const row=document.createElement('div');
+    const title=document.createElement('dt');
+    const description=document.createElement('dd');
+    title.textContent=label;
+    description.textContent=value;
+    row.append(title,description);
+    return row;
+  }));
+  const message=['Olá, Loja Gamer! Quero montar um PC personalizado e receber um orçamento.',...choices.map(([label,value])=>label+': '+value),'Por favor, confirme a compatibilidade, disponibilidade, prazo, frete e valor final.'].join('\n');
+  pcWhatsapp.href='https://wa.me/5562981036811?text='+encodeURIComponent(message);
+}
+pcForm.addEventListener('input',updatePC);
+pcForm.addEventListener('change',updatePC);
+pcForm.addEventListener('reset',()=>setTimeout(updatePC,0));
+pcForm.addEventListener('submit',event=>event.preventDefault());
+updatePC();
+pcForm.hidden=false;
+pcSummary.hidden=false;

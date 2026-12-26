@@ -10,7 +10,7 @@ test('Loja Gamer: 3 configurações, valores novos, compatibilidade e encomendas
   assert.match(page,/Sob orçamento/);
   assert.match(page,/A320M AM4 DDR4/);
   assert.doesNotMatch(page,/R\$ (1\.830,23|3\.596,84|4\.294,33|6\.571,22)|A520/);
-  assert.equal((page.match(/href="https:\/\/wa\.me\/5562981036811\?/g)||[]).length,3);
+  assert.equal((page.match(/class="button build-cta" href="https:\/\/wa\.me\/5562981036811\?/g)||[]).length,3);
   assert.match(page,/sem frete/);
 });
 test('catálogo: 10 produtos, sem referências comerciais e fotos locais',()=>{
@@ -41,4 +41,14 @@ test('três fotos ilustrativas individuais entregues no build',()=>{
     assert.ok(page.includes(image));
     assert.ok(read('./build.mjs').includes(image));
   }
+});
+
+test('Monte seu PC: preferências, orçamento e WhatsApp sem preço prometido',()=>{
+  assert.match(page,/href="#monte-seu-pc">Monte seu PC<\/a>/);
+  assert.match(page,/id="monte-seu-pc"/);
+  assert.equal((page.match(/<select id="pc-/g)||[]).length,10);
+  assert.match(page,/id="pc-whatsapp" class="button" href="https:\/\/wa\.me\/5562981036811\?/);
+  assert.match(page,/As escolhas são preferências/);
+  for(const id of ["pc-ssd","pc-hdd","pc-case","pc-monitor"]) assert.ok(page.includes(`id="${id}"`));
+  assert.match(page,/Nenhuma compra é realizada neste site/);
 });
