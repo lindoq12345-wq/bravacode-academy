@@ -1762,6 +1762,9 @@ class NavigationTest(unittest.TestCase):
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                     expect(page.locator(".product-card:visible")).to_have_count(10)
                     expect(page.locator(".rg-build")).to_have_count(3)
+                    expect(page.locator(".build-photo img")).to_have_count(3)
+                    for image in ("escritorio", "gamer-leve", "intermediario"):
+                        self.assertEqual(page.request.get(self.url + "loja-gamer-" + image + ".webp").status, 200)
                     expect(page.locator("[data-build=escritorio] .build-price")).to_have_text("R$ 1.930,23")
                     expect(page.locator("[data-build=gamer-leve] .build-price")).to_have_text("R$ 2.558,39")
                     expect(page.locator("[data-build=intermediario] .build-price")).to_have_text("Sob orçamento")

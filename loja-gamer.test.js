@@ -32,3 +32,13 @@ test('Loja Gamer acessível nos menus principais e no artefato',()=>{
   assert.match(read('./sitemap.xml'),/loja-gamer\.html/);
   for(const file of ['loja-gamer.html','loja-gamer.css','loja-gamer.js']) assert.ok(read('./build.mjs').includes(file));
 });
+
+test('três fotos ilustrativas individuais entregues no build',()=>{
+  assert.equal((page.match(/class="build-photo"/g)||[]).length,3);
+  for(const name of ['escritorio','gamer-leve','intermediario']){
+    const image='loja-gamer-'+name+'.webp';
+    assert.ok(readFileSync(new URL(image,import.meta.url)).length>10000);
+    assert.ok(page.includes(image));
+    assert.ok(read('./build.mjs').includes(image));
+  }
+});

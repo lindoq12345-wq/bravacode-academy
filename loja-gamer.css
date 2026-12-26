@@ -35,3 +35,6 @@ body.portal-edition.loja-gamer .button:hover{filter:brightness(1.12)}
 .loja-gamer section[id]{scroll-margin-top:8rem}
 @media(max-width:850px){.loja-gamer .gamer-hero{grid-template-columns:1fr}.loja-gamer .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.loja-gamer .grid{grid-template-columns:1fr}.loja-gamer .gamer-nav{order:3;width:100%;justify-content:space-between}.loja-gamer .gamer-nav a{padding:.5rem .3rem;font-size:.85rem}.loja-gamer .gamer-actions{align-items:stretch;flex-direction:column}body.portal-edition.loja-gamer .gamer-header{position:static}.loja-gamer .gamer-hero{padding:1rem}}
+
+.loja-gamer .build-photo img{aspect-ratio:4/5;object-fit:cover;object-position:center;max-height:340px;background:var(--surface)}
+.loja-gamer .build-photo figcaption{font-size:.72rem;line-height:1.4}
