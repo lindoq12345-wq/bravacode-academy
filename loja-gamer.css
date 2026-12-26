@@ -54,3 +54,5 @@ body.portal-edition.loja-gamer .button:hover{filter:brightness(1.12)}
 .loja-gamer .pc-summary dd{margin:0;overflow-wrap:anywhere;font-weight:650}
 @media(max-width:850px){.loja-gamer .pc-builder{grid-template-columns:1fr}}
 @media(max-width:560px){.loja-gamer .pc-builder-fields{grid-template-columns:1fr}.loja-gamer .pc-builder-form .button{width:100%}}
+
+.loja-gamer .gamer-hero figure img{aspect-ratio:16/9;object-fit:cover}
