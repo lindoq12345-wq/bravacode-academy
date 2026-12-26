@@ -43,7 +43,7 @@ function updatePC(){
 }
 pcForm.addEventListener('input',updatePC);
 pcForm.addEventListener('change',updatePC);
-pcForm.addEventListener('reset',()=>queueMicrotask(updatePC));
+pcForm.addEventListener('reset',()=>setTimeout(updatePC,0));
 pcForm.addEventListener('submit',event=>event.preventDefault());
 updatePC();
 pcForm.hidden=false;

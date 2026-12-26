@@ -1818,6 +1818,8 @@ class NavigationTest(unittest.TestCase):
                     self.assertIn(text, message)
                 self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
                 page.get_by_role("button", name="Limpar seleção").click()
+                expect(page.locator("#pc-budget")).to_have_value("Ainda não defini")
+                expect(page.locator("#pc-details")).to_have_value("")
                 expect(summary).to_contain_text("Ainda não defini")
                 expect(summary).not_to_contain_text("Minecraft & Python")
                 self.assertNotIn("Minecraft & Python", parse_qs(urlparse(page.locator("#pc-whatsapp").get_attribute("href")).query)["text"][0])
