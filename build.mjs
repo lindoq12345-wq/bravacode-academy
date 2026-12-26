@@ -14,7 +14,7 @@ const publicFiles = [
   "react-bundle.js", "react.css",
   // Pages and site discovery
   "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-teste-real.svg",
-  "vagas-tech.html", "verificar.html", "certificacao-ia.html", "system-design.html", "ciberseguranca.html", "vendas.html", "loja-gamer.html", "loja-gamer.css", "loja-gamer.js", "loja-gamer-capa-768.webp", "loja-gamer-capa-1440.webp", "robots.txt", "sitemap.xml", "manifest.webmanifest",
+  "vagas-tech.html", "verificar.html", "certificacao-ia.html", "system-design.html", "ciberseguranca.html", "vendas.html", "loja-gamer.html", "loja-gamer.css", "loja-gamer.js", "loja-gamer-capa-768.webp", "loja-gamer-capa-1440.webp", "loja-gamer-escritorio.webp", "loja-gamer-gamer-leve.webp", "loja-gamer-intermediario.webp", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Guias do curso (antes públicos): agora exclusivos para assinantes — fora do artefato.
   "triagem-de-pautas.json",
   // Visual assets
