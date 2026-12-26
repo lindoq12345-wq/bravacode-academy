@@ -1748,6 +1748,37 @@ class NavigationTest(unittest.TestCase):
         page.get_by_role("button", name="Sair", exact=True).click()
         expect(page.get_by_role("heading", name="Entrar na conta")).to_be_visible()
 
+    def test_loja_gamer_catalogue_prices_filters_and_theme(self):
+        page = self.page
+        for width in (320, 390, 768, 1440):
+            with self.subTest(width=width):
+                page.set_viewport_size({"width": width, "height": 844})
+                page.goto(self.url + "loja-gamer.html")
+                expect(page.locator("#gamer-search")).to_be_visible()
+                for theme in ("dark", "light"):
+                    if page.locator("html").get_attribute("data-theme") != theme:
+                        page.locator("#gamer-theme").click()
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                    expect(page.locator(".product-card:visible")).to_have_count(10)
+                    expect(page.locator(".rg-build")).to_have_count(3)
+                    expect(page.locator("[data-build=escritorio] .build-price")).to_have_text("R$ 1.930,23")
+                    expect(page.locator("[data-build=gamer-leve] .build-price")).to_have_text("R$ 2.558,39")
+                    expect(page.locator("[data-build=intermediario] .build-price")).to_have_text("Sob orçamento")
+                    expect(page.locator("#lojas .store")).to_have_count(3)
+                    expect(page.locator("figure img")).to_be_visible()
+                    page.wait_for_function("document.querySelector('figure img').naturalWidth > 0")
+                    page.locator("#gamer-search").fill("G203")
+                    expect(page.locator(".product-card:visible")).to_have_count(1)
+                    page.locator("#gamer-search").fill("")
+                    page.locator("#gamer-category").select_option("PCs")
+                    expect(page.locator(".product-card:visible")).to_have_count(3)
+                    page.locator("#gamer-category").select_option("Tudo")
+                    links = page.locator(".build-cta").evaluate_all("(xs) => xs.map(x => x.href)")
+                    self.assertEqual(len(links), 3)
+                    self.assertTrue(all(urlparse(link).hostname == "wa.me" for link in links))
+                    self.assertIn("1.930,23", parse_qs(urlparse(links[0]).query)["text"][0])
+
     def test_public_philosophy_anchor_does_not_lock_the_portal(self):
         for width in (320, 390, 1440):
             with self.subTest(width=width):
