@@ -1790,6 +1790,36 @@ class NavigationTest(unittest.TestCase):
                     self.assertTrue(all(urlparse(link).hostname == "wa.me" for link in links))
                     self.assertIn("1.930,23", parse_qs(urlparse(links[0]).query)["text"][0])
 
+    def test_loja_gamer_monte_seu_pc_quote(self):
+        page = self.page
+        for width in (390, 1440):
+            with self.subTest(width=width):
+                page.set_viewport_size({"width": width, "height": 844})
+                page.goto(self.url + "loja-gamer.html")
+                page.get_by_role("link", name="Monte seu PC", exact=True).click()
+                expect(page.locator("#pc-builder-form")).to_be_visible()
+                page.locator("#pc-uso").select_option("Jogos leves")
+                page.locator("#pc-cpu").select_option("AMD Ryzen")
+                page.locator("#pc-ram").select_option("16 GB")
+                page.locator("#pc-ssd").select_option("1 TB")
+                page.locator("#pc-gpu").select_option("AMD Radeon dedicada")
+                page.locator("#pc-case").select_option("Gamer discreto")
+                page.locator("#pc-budget").select_option("R$ 2.000 a R$ 3.000")
+                page.locator("#pc-details").fill("Minecraft & Python")
+                summary = page.locator("#pc-summary")
+                expect(summary).to_contain_text("Jogos leves")
+                expect(summary).to_contain_text("Minecraft & Python")
+                link = page.locator("#pc-whatsapp").get_attribute("href")
+                self.assertEqual(urlparse(link).hostname, "wa.me")
+                message = parse_qs(urlparse(link).query)["text"][0]
+                for text in ("Jogos leves", "AMD Ryzen", "16 GB", "1 TB", "AMD Radeon dedicada", "Gamer discreto", "R$ 2.000 a R$ 3.000", "Minecraft & Python"):
+                    self.assertIn(text, message)
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
+                page.get_by_role("button", name="Limpar seleção").click()
+                expect(summary).to_contain_text("Ainda não defini")
+                expect(summary).not_to_contain_text("Minecraft & Python")
+                self.assertNotIn("Minecraft & Python", parse_qs(urlparse(page.locator("#pc-whatsapp").get_attribute("href")).query)["text"][0])
+
     def test_public_philosophy_anchor_does_not_lock_the_portal(self):
         for width in (320, 390, 1440):
             with self.subTest(width=width):

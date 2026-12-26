@@ -38,3 +38,19 @@ body.portal-edition.loja-gamer .button:hover{filter:brightness(1.12)}
 
 .loja-gamer .build-photo img{aspect-ratio:4/5;object-fit:cover;object-position:center;max-height:340px;background:var(--surface)}
 .loja-gamer .build-photo figcaption{font-size:.72rem;line-height:1.4}
+
+/* PC configurator, using the portal's existing colour tokens and responsive cards */
+.loja-gamer .pc-builder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:1.1rem;align-items:start;margin-top:1.25rem}
+.loja-gamer .pc-builder-form,.loja-gamer .pc-builder-summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--pro-radius);box-shadow:var(--shadow-soft);padding:clamp(1rem,2.5vw,1.75rem);min-width:0}
+.loja-gamer .pc-builder-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-bottom:1.2rem}
+.loja-gamer .pc-builder-fields label{display:grid;gap:.4rem;align-content:start;font-weight:700;min-width:0}
+.loja-gamer .pc-builder-wide{grid-column:1/-1}
+.loja-gamer .pc-builder-fields textarea{resize:vertical;width:100%;min-height:86px;padding:.65rem .8rem;font:inherit;border:1px solid var(--control-border);border-radius:var(--pro-radius-sm);background:var(--control-bg);color:var(--text)}
+.loja-gamer .pc-builder-summary{display:grid;gap:.8rem}
+.loja-gamer .pc-builder-summary h3,.loja-gamer .pc-builder-summary p{margin:0}
+.loja-gamer .pc-summary{display:grid;gap:0;margin:0;padding:0}
+.loja-gamer .pc-summary div{display:grid;gap:.2rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.loja-gamer .pc-summary dt{font-size:.8rem;color:var(--muted);font-weight:700}
+.loja-gamer .pc-summary dd{margin:0;overflow-wrap:anywhere;font-weight:650}
+@media(max-width:850px){.loja-gamer .pc-builder{grid-template-columns:1fr}}
+@media(max-width:560px){.loja-gamer .pc-builder-fields{grid-template-columns:1fr}.loja-gamer .pc-builder-form .button{width:100%}}
