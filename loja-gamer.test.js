@@ -19,7 +19,7 @@ test('catálogo: 10 produtos, sem referências comerciais e fotos locais',()=>{
   const external=[...page.matchAll(/href="(https:\/\/[^"]+)"/g)].map(m=>new URL(m[1]));
   assert.equal(external.filter(u=>['www.kabum.com.br','www.magazineluiza.com.br','www.amazon.com.br'].includes(u.hostname)).length,0);
   assert.ok(external.every(u=>!['tag','aff_id','affiliate','utm_source'].some(k=>u.searchParams.has(k))));
-  for(const image of ['loja-gamer-capa-768.webp','loja-gamer-capa-1440.webp']){
+  for(const image of ['loja-gamer-muse-768.webp','loja-gamer-muse-1440.webp']){
     assert.ok(readFileSync(new URL(image,import.meta.url)).length>10000);
     assert.ok(page.includes(image));
     assert.ok(read('./build.mjs').includes(image));
