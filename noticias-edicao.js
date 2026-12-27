@@ -1,6 +1,136 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "vila-nova-anuncia-fabinho-2026-12-27",
+  "title": "Vila Nova confirma Fabinho para o ataque na Série A",
+  "dek": "Ex-Coritiba, o atacante assinou até o fim de 2027.",
+  "summary": "O Vila Nova anunciou no sábado (26) a chegada de Fabinho, de 27 anos, para a temporada de 2027. O atacante defendeu o Coritiba em 2026 e foi revelado pelo São Paulo. O contrato com a equipe goiana vai até 31 de dezembro de 2027.",
+  "importance": "A contratação reforça o ataque do Tigre na preparação para voltar à Série A.",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "ge · Vila Nova",
+      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/26/vila-nova-oficializa-contratacao-do-atacante-fabinho-ex-coritiba.ghtml",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "name": "UmDois Esportes · anúncio do reforço",
+      "url": "https://www.umdoisesportes.com.br/coritiba/atacante-coritiba-anunciado-rival-serie-a-brasileirao/",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Vila Nova signs Fabinho for its return to Série A",
+      "dek": "The former Coritiba forward signed through the end of 2027.",
+      "summary": "On Saturday, December 26, Vila Nova announced 27-year-old forward Fabinho as a signing for the 2027 season. He played for Coritiba in 2026 and came through São Paulo’s academy. His contract with the Goiás club runs until December 31, 2027.",
+      "importance": "The signing adds an attacking option as Vila Nova prepares for its return to the Brazilian top flight."
+    },
+    "zh-CN": {
+      "title": "维拉诺瓦签下前锋法比尼奥，备战巴甲",
+      "dek": "这名前科里蒂巴前锋的合同有效期至2027年底。",
+      "summary": "12月26日星期六，维拉诺瓦宣布签下27岁的前锋法比尼奥，备战2027赛季。他出自圣保罗青训，2026年效力于科里蒂巴，与这家戈亚斯州俱乐部的合同至2027年12月31日。",
+      "importance": "维拉诺瓦将重返巴西顶级联赛，这笔签约为球队增加了一个进攻选择。"
+    },
+    "ru": {
+      "title": "«Вила-Нова» подписала Фабиньо перед возвращением в Серию А",
+      "dek": "Бывший нападающий «Коритибы» подписал контракт до конца 2027 года.",
+      "summary": "В субботу, 26 декабря, «Вила-Нова» объявила о переходе 27-летнего нападающего Фабиньо на сезон 2027 года. Он воспитанник «Сан-Паулу», а в 2026 году выступал за «Коритибу». Контракт с клубом из штата Гояс действует до 31 декабря 2027 года.",
+      "importance": "Новый игрок усилит атаку команды перед возвращением в высший дивизион Бразилии."
+    }
+  }
+},
+{
+  "id": "mover-novo-calendario-pegada-carbono-2026-12-27",
+  "title": "Programa Mover dá mais tempo para medir emissões dos veículos",
+  "dek": "Primeira entrega de dados passa para julho de 2027; ciclo completo entra na exigência em 2030.",
+  "summary": "A Portaria GM/MDIC nº 386, publicada em 24 de dezembro, detalha o cálculo da pegada de carbono dos veículos e estabelece um calendário gradual. O primeiro relatório, com entrega até 1º de julho de 2027, cobre a etapa de produção até a entrada na fábrica ou no país. O cálculo de todo o ciclo passa a ser exigido em 2030.",
+  "importance": "A regra muda o cronograma de medição para montadoras e importadoras. Não extingue a obrigação de calcular as emissões dos veículos.",
+  "category": "economia",
+  "desk": "auto",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Diário Oficial da União · Portaria GM/MDIC nº 386",
+      "url": "https://www.in.gov.br/web/dou/-/portaria-gm/mdic-n-386-de-23-de-dezembro-de-2026-752655880",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "name": "Quatro Rodas · análise do cronograma",
+      "url": "https://quatrorodas.abril.com.br/noticias/governo-adia-metas-ambientais-do-mover-ate-2030-mas-aperta-cerco-a-autopecas-importadas/",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s Mover programme gives carmakers more time to report emissions",
+      "dek": "The first data filing moves to July 2027, with full lifecycle reporting required in 2030.",
+      "summary": "Brazil’s Ministry of Development, Industry and Trade published Ordinance 386 on December 24, specifying how vehicle carbon footprints should be measured and phasing in the requirements. The first report, due by July 1, 2027, covers production up to the factory gate or entry into Brazil. Full lifecycle accounting becomes mandatory in 2030.",
+      "importance": "The change gives manufacturers and importers more time. It does not remove the obligation to calculate vehicle emissions."
+    },
+    "zh-CN": {
+      "title": "巴西Mover计划延长汽车碳排放数据申报期限",
+      "dek": "首份数据报告延至2027年7月提交，2030年起须覆盖全生命周期。",
+      "summary": "巴西发展、工业和贸易部12月24日公布第386号条例，明确汽车碳足迹的计算方式，并分阶段推行申报要求。首份报告须于2027年7月1日前提交，涵盖生产至车辆进入工厂或巴西境内的阶段。全生命周期核算自2030年起成为强制要求。",
+      "importance": "新规为汽车制造商和进口商调整了时间表，但没有取消核算汽车排放的义务。"
+    },
+    "ru": {
+      "title": "Бразильская программа Mover даёт автопрому больше времени на отчётность о выбросах",
+      "dek": "Первый отчёт перенесён на июль 2027 года, а учёт полного жизненного цикла станет обязательным в 2030 году.",
+      "summary": "Минпромторг Бразилии опубликовал 24 декабря постановление № 386, уточняющее расчёт углеродного следа автомобилей и вводящее требования поэтапно. Первый отчёт нужно подать до 1 июля 2027 года; он охватывает этап производства до поступления на завод или ввоза в страну. В 2030 году потребуется учитывать весь жизненный цикл.",
+      "importance": "Для производителей и импортёров меняются сроки, но обязанность рассчитывать выбросы автомобилей сохраняется."
+    }
+  }
+},
+{
+  "id": "itupeva-concurso-79-vagas-ultimo-dia-2026-12-27",
+  "title": "Inscrições para 79 vagas nos concursos de Itupeva terminam neste domingo",
+  "dek": "A cidade paulista oferece oportunidades de vários níveis de escolaridade e cadastro reserva.",
+  "summary": "A Prefeitura de Itupeva (SP) informa que o prazo de inscrição nos dois concursos com 79 vagas efetivas acaba em 27 de dezembro. A inscrição é feita pela internet. Os editais separam cargos por escolaridade e também preveem cadastro reserva.",
+  "importance": "Quem pretende participar deve conferir as exigências do cargo e o horário de encerramento no edital antes de se inscrever.",
+  "category": "economia",
+  "desk": "vagas",
+  "region": "brasil",
+  "brazilRegion": "sudeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Itupeva · editais e inscrições",
+      "url": "https://www.itupeva.sp.gov.br/noticias/prefeitura-de-itupeva-abre-concurso-publico-com-79-vagas-e-salarios-de-ate-r-132-mil"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Registration for 79 municipal jobs in Itupeva ends on Sunday",
+      "dek": "The São Paulo state municipality offers jobs at several education levels and a reserve list.",
+      "summary": "The municipality of Itupeva says applications for two competitive recruitment processes covering 79 permanent positions close on December 27. Applications are online. The notices group positions by education level and also provide for reserve lists.",
+      "importance": "Applicants should check the job requirements and the exact closing time in the notice before applying."
+    },
+    "zh-CN": {
+      "title": "巴西伊图佩瓦市79个公务岗位周日截止报名",
+      "dek": "圣保罗州这座城市提供面向不同学历的岗位，并设候补名单。",
+      "summary": "伊图佩瓦市政府表示，两项公开招聘共提供79个正式岗位，报名于12月27日结束。考生须通过网络报名。招聘公告按照学历列出岗位，并设候补名单。",
+      "importance": "有意报名者应先核对公告中的岗位要求及具体截止时间。"
+    },
+    "ru": {
+      "title": "Приём заявок на 79 муниципальных вакансий в Итувеве завершается в воскресенье",
+      "dek": "В муниципалитете штата Сан-Паулу есть вакансии с разными требованиями к образованию и кадровый резерв.",
+      "summary": "Администрация Итувевы сообщила, что 27 декабря завершается приём заявок на два конкурса, в рамках которых открыто 79 постоянных вакансий. Заявки принимаются онлайн. В объявлениях должности сгруппированы по требованиям к образованию и предусмотрен резерв.",
+      "importance": "Перед подачей заявки следует сверить требования к должности и точное время окончания приёма с текстом объявления."
+    }
+  }
+},
+{
   "id": "xangai-creditos-ia-empresas-unipessoais-2026-12-26",
   "title": "Xangai cria créditos de IA para negócios de uma pessoa só",
   "dek": "Empresas elegíveis poderão receber até 5 mil yuans por mês, com teto total de 50 mil por empresa.",
