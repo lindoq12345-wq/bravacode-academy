@@ -1,6 +1,52 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "china-tokens-ia-novembro-2026-12-27",
+  "title": "China informa uso de mais de 1,2 quatrilhão de tokens de IA por dia",
+  "dek": "O volume diário mais que dobrou desde junho, segundo a Administração Nacional de Dados do país.",
+  "summary": "Em informação divulgada neste domingo (27), o órgão chinês informou que, ao fim de novembro, o uso diário ultrapassava 1,2 quatrilhão de tokens, ante 500 trilhões em junho. Para 2027, o órgão pretende avançar em padrões de medição, tarifação e avaliação da qualidade desses serviços.",
+  "importance": "Tokens são unidades de processamento usadas por modelos de IA. O volume não indica o número de pessoas ou de consultas, mas ajuda a entender a escala do consumo de computação.",
+  "category": "ia",
+  "desk": "tecnologia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "country": "china",
+  "sources": [
+    {
+      "name": "Administração Nacional de Dados da China · People's Daily",
+      "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1227/20261227102329184220824_pc.html",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "name": "Administração Nacional de Dados · CCTV",
+      "url": "https://www.nda.gov.cn/sjj/swdt/mtsy/1226/20261226210353265162394_pc.html",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China reports more than 1.2 quadrillion AI tokens used per day",
+      "dek": "Daily volume has more than doubled since June, according to the National Data Administration.",
+      "summary": "In information published on Sunday, December 27, the agency said daily usage exceeded 1.2 quadrillion tokens at the end of November, up from 500 trillion in June. For 2027, it plans to advance standards for measuring, pricing and evaluating the quality of these services.",
+      "importance": "Tokens are processing units used by AI models. The volume does not represent a number of people or queries, but helps explain the scale of computing consumption."
+    },
+    "zh-CN": {
+      "title": "中国公布人工智能日均词元调用量超过1200万亿",
+      "dek": "据国家数据局介绍，日均调用量较6月份翻了一倍多。",
+      "summary": "国家数据局公布的信息显示，截至11月底，中国日均词元调用量超过1200万亿，6月份为500万亿。2027年，该部门计划进一步完善词元计量、计费和服务质量评测等标准。",
+      "importance": "词元是人工智能模型处理信息的计量单位。词元调用量并非用户数或查询次数，但有助于了解计算资源的使用规模。"
+    },
+    "ru": {
+      "title": "Китай сообщил об использовании более 1,2 квадриллиона токенов ИИ в сутки",
+      "dek": "По данным Национального управления данных, суточный объём более чем удвоился с июня.",
+      "summary": "В информации, опубликованной 27 декабря, ведомство сообщило, что к концу ноября суточное использование превышало 1,2 квадриллиона токенов против 500 триллионов в июне. В 2027 году планируется развивать стандарты измерения, тарификации и оценки качества таких услуг.",
+      "importance": "Токены — единицы обработки информации моделями ИИ. Их объём не равен числу людей или запросов, но помогает оценить масштаб потребления вычислительных ресурсов."
+    }
+  }
+},
+{
   "id": "vila-nova-anuncia-fabinho-2026-12-27",
   "title": "Vila Nova confirma Fabinho para o ataque na Série A",
   "dek": "Ex-Coritiba, o atacante assinou até o fim de 2027.",
@@ -49,7 +95,7 @@ export const editorialItems = [
   "id": "mover-novo-calendario-pegada-carbono-2026-12-27",
   "title": "Programa Mover dá mais tempo para medir emissões dos veículos",
   "dek": "Primeira entrega de dados passa para julho de 2027; ciclo completo entra na exigência em 2030.",
-  "summary": "A Portaria GM/MDIC nº 386, publicada em 24 de dezembro, detalha o cálculo da pegada de carbono dos veículos e estabelece um calendário gradual. O primeiro relatório, com entrega até 1º de julho de 2027, cobre a etapa de produção até a entrada na fábrica ou no país. O cálculo de todo o ciclo passa a ser exigido em 2030.",
+  "summary": "A Portaria GM/MDIC nº 386, publicada em 24 de dezembro, estabelece a medição gradual das emissões. O primeiro relatório de pegada dos veículos leves, previsto até 1º de julho de 2027, cobre materiais, fabricação de peças e logística até a montadora ou a entrada no Brasil. A exigência de todas as etapas do ciclo de vida dos veículos leves começa em 2030. O inventário das fábricas é uma obrigação distinta.",
   "importance": "A regra muda o cronograma de medição para montadoras e importadoras. Não extingue a obrigação de calcular as emissões dos veículos.",
   "category": "economia",
   "desk": "auto",
@@ -67,35 +113,40 @@ export const editorialItems = [
       "name": "Quatro Rodas · análise do cronograma",
       "url": "https://quatrorodas.abril.com.br/noticias/governo-adia-metas-ambientais-do-mover-ate-2030-mas-aperta-cerco-a-autopecas-importadas/",
       "publishedAt": "2026-12-26"
+    },
+    {
+      "name": "Diário do Transporte · distinção entre inventário e pegada",
+      "url": "https://diariodotransporte.com.br/2026/12/24/governo-federal-define-regras-para-medir-emissoes-na-fabricacao-de-onibus-e-outros-veiculos-e-preve-tratamento-especifico-para-chassis-e-carrocerias/",
+      "publishedAt": "2026-12-24"
     }
   ],
   "translations": {
     "en": {
       "title": "Brazil’s Mover programme gives carmakers more time to report emissions",
       "dek": "The first data filing moves to July 2027, with full lifecycle reporting required in 2030.",
-      "summary": "Brazil’s Ministry of Development, Industry and Trade published Ordinance 386 on December 24, specifying how vehicle carbon footprints should be measured and phasing in the requirements. The first report, due by July 1, 2027, covers production up to the factory gate or entry into Brazil. Full lifecycle accounting becomes mandatory in 2030.",
+      "summary": "Brazil’s Ordinance 386, published December 24, phases in emissions measurement. The first light-vehicle footprint report, due by July 1, 2027, covers materials, component manufacturing and logistics to the assembly plant or entry into Brazil. Reporting for every stage of light vehicles’ lifecycle begins in 2030. Factory emissions inventories are a separate obligation.",
       "importance": "The change gives manufacturers and importers more time. It does not remove the obligation to calculate vehicle emissions."
     },
     "zh-CN": {
       "title": "巴西Mover计划延长汽车碳排放数据申报期限",
       "dek": "首份数据报告延至2027年7月提交，2030年起须覆盖全生命周期。",
-      "summary": "巴西发展、工业和贸易部12月24日公布第386号条例，明确汽车碳足迹的计算方式，并分阶段推行申报要求。首份报告须于2027年7月1日前提交，涵盖生产至车辆进入工厂或巴西境内的阶段。全生命周期核算自2030年起成为强制要求。",
+      "summary": "巴西12月24日公布的第386号条例分阶段实施排放核算。轻型车辆首份碳足迹报告须于2027年7月1日前提交，涵盖材料、零部件制造及运抵装配厂或巴西境内的物流环节。2030年起要求涵盖轻型车辆全生命周期各阶段。工厂排放清单属于另一项义务。",
       "importance": "新规为汽车制造商和进口商调整了时间表，但没有取消核算汽车排放的义务。"
     },
     "ru": {
       "title": "Бразильская программа Mover даёт автопрому больше времени на отчётность о выбросах",
       "dek": "Первый отчёт перенесён на июль 2027 года, а учёт полного жизненного цикла станет обязательным в 2030 году.",
-      "summary": "Минпромторг Бразилии опубликовал 24 декабря постановление № 386, уточняющее расчёт углеродного следа автомобилей и вводящее требования поэтапно. Первый отчёт нужно подать до 1 июля 2027 года; он охватывает этап производства до поступления на завод или ввоза в страну. В 2030 году потребуется учитывать весь жизненный цикл.",
+      "summary": "Опубликованное 24 декабря бразильское постановление № 386 вводит учёт выбросов поэтапно. Первый отчёт об углеродном следе лёгких автомобилей, срок подачи которого — 1 июля 2027 года, охватывает материалы, производство деталей и логистику до завода или ввоза в Бразилию. Учёт всех этапов жизненного цикла лёгких автомобилей начнётся в 2030 году. Инвентаризация выбросов заводов — отдельная обязанность.",
       "importance": "Для производителей и импортёров меняются сроки, но обязанность рассчитывать выбросы автомобилей сохраняется."
     }
   }
 },
 {
-  "id": "itupeva-concurso-79-vagas-ultimo-dia-2026-12-27",
-  "title": "Inscrições para 79 vagas nos concursos de Itupeva terminam neste domingo",
-  "dek": "A cidade paulista oferece oportunidades de vários níveis de escolaridade e cadastro reserva.",
-  "summary": "A Prefeitura de Itupeva (SP) informa que o prazo de inscrição nos dois concursos com 79 vagas efetivas acaba em 27 de dezembro. A inscrição é feita pela internet. Os editais separam cargos por escolaridade e também preveem cadastro reserva.",
-  "importance": "Quem pretende participar deve conferir as exigências do cargo e o horário de encerramento no edital antes de se inscrever.",
+  "id": "itupeva-concurso-sete-vagas-prazo-2026-12-27",
+  "title": "Itupeva encerra inscrições de sete vagas neste domingo; outro edital segue suspenso",
+  "dek": "O concurso 005/2026 fecha às 23h59; as 72 vagas do edital 004/2026 não estão abertas.",
+  "summary": "A banca IDCAP informa que o concurso 005/2026 de Itupeva (SP) está em andamento e encerra inscrições em 27 de dezembro às 23h59. São três vagas de condutor de veículos de urgência, três de motorista de veículos leves e pesados e uma de operador de empilhadeira, além de cadastro de reserva. O concurso 004/2026, com 72 vagas, permanece suspenso conforme a banca e o comunicado municipal de 30 de novembro.",
+  "importance": "O candidato precisa conferir o número do edital antes de se inscrever: apenas o 005/2026 mantém o prazo informado.",
   "category": "economia",
   "desk": "vagas",
   "region": "brasil",
@@ -105,28 +156,215 @@ export const editorialItems = [
   "breaking": false,
   "sources": [
     {
-      "name": "Prefeitura de Itupeva · editais e inscrições",
-      "url": "https://www.itupeva.sp.gov.br/noticias/prefeitura-de-itupeva-abre-concurso-publico-com-79-vagas-e-salarios-de-ate-r-132-mil"
+      "name": "IDCAP · Edital 005/2026 e situação do processo",
+      "url": "https://idcap.selecao.net.br/informacoes/279/",
+      "publishedAt": "2026-11-19"
+    },
+    {
+      "name": "Prefeitura de Itupeva · Comunicado de suspensão do edital 004",
+      "url": "https://itupeva.sp.gov.br/noticias/prefeitura-de-itupeva-vai-recorrer-de-suspensao-de-concurso-publico-com-base-em-legislacao-municipal-de-2015",
+      "publishedAt": "2026-11-30"
+    },
+    {
+      "name": "IDCAP · Situação do edital 004/2026",
+      "url": "https://idcap.selecao.net.br/informacoes/280/",
+      "publishedAt": "2026-11-30"
     }
   ],
   "translations": {
     "en": {
-      "title": "Registration for 79 municipal jobs in Itupeva ends on Sunday",
-      "dek": "The São Paulo state municipality offers jobs at several education levels and a reserve list.",
-      "summary": "The municipality of Itupeva says applications for two competitive recruitment processes covering 79 permanent positions close on December 27. Applications are online. The notices group positions by education level and also provide for reserve lists.",
-      "importance": "Applicants should check the job requirements and the exact closing time in the notice before applying."
+      "title": "Itupeva closes applications for seven jobs on Sunday; other recruitment remains suspended",
+      "dek": "Notice 005/2026 closes at 23:59; the 72 positions in notice 004/2026 are not open.",
+      "summary": "The IDCAP examination board lists Itupeva's recruitment process 005/2026 as ongoing, with applications closing at 23:59 on December 27. It offers three emergency vehicle driver jobs, three light and heavy vehicle driver jobs and one forklift operator job, plus a reserve list. The separate process 004/2026, with 72 positions, remains suspended according to IDCAP and the municipality’s November 30 notice.",
+      "importance": "Applicants should check the notice number before registering: only process 005/2026 retains the stated deadline."
     },
     "zh-CN": {
-      "title": "巴西伊图佩瓦市79个公务岗位周日截止报名",
-      "dek": "圣保罗州这座城市提供面向不同学历的岗位，并设候补名单。",
-      "summary": "伊图佩瓦市政府表示，两项公开招聘共提供79个正式岗位，报名于12月27日结束。考生须通过网络报名。招聘公告按照学历列出岗位，并设候补名单。",
-      "importance": "有意报名者应先核对公告中的岗位要求及具体截止时间。"
+      "title": "伊图佩瓦市7个岗位周日截止报名，另一项招聘仍暂停",
+      "dek": "第005/2026号招聘公告于23时59分截止；第004/2026号公告的72个岗位不开放报名。",
+      "summary": "考试机构IDCAP显示，圣保罗州伊图佩瓦市第005/2026号招聘仍在进行，12月27日23时59分截止报名。招聘包括3名应急车辆司机、3名轻重型车辆司机和1名叉车操作员，并设候补名单。根据IDCAP及市政府11月30日公告，另有72个岗位的第004/2026号招聘仍处于暂停状态。",
+      "importance": "报名者应注意招聘公告编号：只有第005/2026号招聘维持上述截止时间。"
     },
     "ru": {
-      "title": "Приём заявок на 79 муниципальных вакансий в Итувеве завершается в воскресенье",
-      "dek": "В муниципалитете штата Сан-Паулу есть вакансии с разными требованиями к образованию и кадровый резерв.",
-      "summary": "Администрация Итувевы сообщила, что 27 декабря завершается приём заявок на два конкурса, в рамках которых открыто 79 постоянных вакансий. Заявки принимаются онлайн. В объявлениях должности сгруппированы по требованиям к образованию и предусмотрен резерв.",
-      "importance": "Перед подачей заявки следует сверить требования к должности и точное время окончания приёма с текстом объявления."
+      "title": "В Итувеве в воскресенье заканчивается приём заявок на семь вакансий; другой конкурс приостановлен",
+      "dek": "Конкурс 005/2026 закрывается в 23:59; 72 вакансии конкурса 004/2026 не открыты для заявок.",
+      "summary": "По данным экзаменационной комиссии IDCAP, конкурс 005/2026 в Итувеве (штат Сан-Паулу) продолжается, приём заявок завершится 27 декабря в 23:59. Предлагаются три вакансии водителя экстренных служб, три водителя лёгких и тяжёлых автомобилей и одна вакансия оператора погрузчика, а также кадровый резерв. Отдельный конкурс 004/2026 на 72 места остаётся приостановленным, согласно IDCAP и сообщению муниципалитета от 30 ноября.",
+      "importance": "Перед регистрацией следует проверить номер конкурса: только 005/2026 сохраняет указанный срок."
+    }
+  }
+},
+{
+  "id": "china-lucros-industriais-novembro-2026-12-27",
+  "title": "Lucro industrial da China cresce 14,8% até novembro, com ritmo menor no mês",
+  "dek": "O índice acumulado contrasta com o crescimento de 4,9% em novembro, ante um ano antes.",
+  "summary": "O instituto nacional de estatística da China divulgou em 27 de dezembro uma alta de 14,8% no lucro das empresas industriais de maior porte entre janeiro e novembro de 2026. O segmento de computadores, telecomunicações e outros eletrônicos registrou avanço de 103,1%, enquanto a fabricação de veículos caiu 28,5% no mesmo período.",
+  "importance": "Os dados ilustram diferenças entre setores industriais, em vez de indicar uma recuperação uniforme da economia chinesa.",
+  "category": "economia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "country": "china",
+  "sources": [
+    {
+      "name": "Instituto Nacional de Estatística da China",
+      "url": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202612/t20261227_1966160.html",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "name": "Reuters · Economia chinesa",
+      "url": "https://www.reuters.com/markets/asia/chinas-industrial-profits-rise-148-january-november-2026-12-27/",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China’s industrial profits rise 14.8% through November, with slower monthly growth",
+      "dek": "The cumulative increase contrasts with November’s 4.9% year-on-year gain.",
+      "summary": "On December 27, China’s National Bureau of Statistics reported 14.8% growth in profits at larger industrial enterprises from January to November 2026. Computer, communications and other electronics manufacturing profits rose 103.1%, while motor vehicle manufacturing profits fell 28.5% over the same period.",
+      "importance": "The figures illustrate differences across industrial sectors rather than a uniform recovery in China’s economy."
+    },
+    "zh-CN": {
+      "title": "中国前11个月工业企业利润增长14.8%，11月增速较低",
+      "dek": "累计同比增幅高于11月单月4.9%的同比增幅。",
+      "summary": "中国国家统计局12月27日公布，2026年1至11月规模以上工业企业利润同比增长14.8%。同期计算机、通信和其他电子设备制造业利润增长103.1%，汽车制造业利润下降28.5%。",
+      "importance": "这些数据反映出各工业行业表现存在差异，而不是中国经济出现全面一致的复苏。"
+    },
+    "ru": {
+      "title": "Промышленная прибыль Китая за январь–ноябрь выросла на 14,8%, в ноябре рост замедлился",
+      "dek": "Накопленный рост контрастирует с ноябрьским увеличением на 4,9% в годовом выражении.",
+      "summary": "Национальное бюро статистики Китая 27 декабря сообщило о росте прибыли крупных промышленных предприятий на 14,8% в январе–ноябре 2026 года. Прибыль производителей компьютеров, средств связи и другой электроники выросла на 103,1%, тогда как в автомобильной промышленности снизилась на 28,5%.",
+      "importance": "Показатели свидетельствуют о различиях между отраслями промышленности, а не о равномерном восстановлении китайской экономики."
+    }
+  }
+},
+{
+  "id": "eua-memorando-terceirizacao-trabalho-2026-12-27",
+  "title": "EUA determinam estudo sobre transferência de empregos administrativos ao exterior",
+  "dek": "Memorando presidencial de 24 de dezembro prevê avaliações em 45 e 90 dias.",
+  "summary": "A Casa Branca publicou uma ordem para avaliar a transferência de funções especializadas de empresas americanas para outros países. O Conselho de Assessores Econômicos deverá medir efeitos sobre empregos e salários em até 45 dias; uma segunda avaliação deverá examinar contratos federais em até 90 dias.",
+  "importance": "O estudo pode orientar medidas futuras sobre serviços terceirizados e centros de operações internacionais, inclusive tecnologia e contabilidade. O memorando não cria, por si só, uma proibição geral de contratação no exterior.",
+  "category": "politica",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "country": "eua",
+  "sources": [
+    {
+      "name": "Casa Branca · Memorando presidencial",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/protecting-american-workers-from-the-corporate-offshoring-of-white-collar-jobs/",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "name": "Financial Express · Contexto sobre terceirização",
+      "url": "https://www.financialexpress.com/jobs-career/37-layoffs-india-expansion-frozen-perm-why-us-job-offshoring-memo-singles-out-kroger-4419810/",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "US orders a study of white-collar job offshoring",
+      "dek": "A December 24 presidential memorandum calls for assessments within 45 and 90 days.",
+      "summary": "The White House published a directive to study the transfer of skilled roles by US companies to other countries. The Council of Economic Advisers is to assess effects on jobs and wages within 45 days; a second assessment is to examine federal contracting within 90 days.",
+      "importance": "The studies could inform future measures affecting outsourced services and overseas operations centres, including technology and accounting. The memorandum itself does not establish a general ban on hiring abroad."
+    },
+    "zh-CN": {
+      "title": "美国下令研究白领岗位向海外转移问题",
+      "dek": "12月24日发布的总统备忘录要求分别在45天和90天内完成评估。",
+      "summary": "白宫发布指令，研究美国企业将专业岗位转移至其他国家的情况。经济顾问委员会须在45天内评估对就业和薪资的影响；另一项评估须在90天内审查联邦政府采购合同。",
+      "importance": "相关研究可能成为未来制定外包服务和海外运营中心政策的依据，涉及科技、会计等领域。该备忘录本身并未全面禁止海外招聘。"
+    },
+    "ru": {
+      "title": "В США поручили изучить перенос квалифицированных офисных рабочих мест за рубеж",
+      "dek": "Президентский меморандум от 24 декабря предусматривает оценки в течение 45 и 90 дней.",
+      "summary": "Белый дом распорядился изучить передачу квалифицированных функций американских компаний за рубеж. Совет экономических консультантов должен в течение 45 дней оценить влияние на занятость и зарплаты; отдельная оценка федеральных контрактов должна быть завершена в течение 90 дней.",
+      "importance": "Исследования могут стать основой будущих мер в сфере аутсорсинга и зарубежных операционных центров, включая технологии и бухгалтерию. Сам меморандум не вводит общего запрета на найм за рубежом."
+    }
+  }
+},
+{
+  "id": "russia-novo-governador-interino-murmansk-2026-12-27",
+  "title": "Putin nomeia governador interino para Murmansk",
+  "dek": "Semyon Mashkautsan assume por decreto até que um governador eleito tome posse.",
+  "summary": "Em 26 de dezembro, a agência Interfax informou que Vladimir Putin assinou o decreto nomeando Semyon Mashkautsan para o governo interino de Murmansk. O independente Barents Observer confirmou a mudança e registrou que ele havia chefiado a administração de ocupação russa em parte da região ucraniana de Kherson.",
+  "importance": "A troca altera o comando de uma região no noroeste da Rússia, importante para a mineração e o porto ártico. Kherson é território ucraniano parcialmente ocupado pela Rússia.",
+  "category": "politica",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "country": "russia",
+  "worldRegion": "noroeste",
+  "sources": [
+    {
+      "name": "Interfax · Decreto de nomeação",
+      "url": "https://www.interfax.ru/russia/1139082",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "name": "The Independent Barents Observer · Mudança em Murmansk",
+      "url": "https://www.thebarentsobserver.com/news/putin-appoints-new-murmansk-governor-from-russianoccupied-ukraine/464476",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Putin appoints acting governor for Murmansk",
+      "dek": "Semyon Mashkautsan takes office by decree until an elected governor assumes the post.",
+      "summary": "On December 26, Interfax reported that Vladimir Putin had signed a decree appointing Semyon Mashkautsan acting governor of Murmansk. The independent Barents Observer confirmed the change and reported that he previously led the Russian occupation administration in part of Ukraine’s Kherson region.",
+      "importance": "The appointment changes the leadership of a region in northwestern Russia important to mining and its Arctic port. Kherson is Ukrainian territory partially occupied by Russia."
+    },
+    "zh-CN": {
+      "title": "普京任命摩尔曼斯克州代理州长",
+      "dek": "谢苗·马什考灿根据总统令就任，直至当选州长履职。",
+      "summary": "12月26日，国际文传电讯社报道，弗拉基米尔·普京签署命令，任命谢苗·马什考灿为摩尔曼斯克州代理州长。独立媒体《巴伦支观察报》证实了这一变动，并指出他此前领导乌克兰赫尔松州部分地区的俄罗斯占领当局。",
+      "importance": "这一任命改变了俄罗斯西北部一个对采矿和北极港口具有重要意义的地区的领导层。赫尔松属于乌克兰，部分地区被俄罗斯占领。"
+    },
+    "ru": {
+      "title": "Путин назначил временно исполняющего обязанности губернатора Мурманской области",
+      "dek": "Семён Машкауцан назначен указом до вступления в должность избранного губернатора.",
+      "summary": "26 декабря агентство «Интерфакс» сообщило, что Владимир Путин подписал указ о назначении Семёна Машкауцана врио губернатора Мурманской области. Независимое издание The Barents Observer подтвердило назначение и отметило, что ранее он возглавлял российскую оккупационную администрацию на части территории Херсонской области Украины.",
+      "importance": "Назначение меняет руководство региона на северо-западе России, важного для горнодобывающей промышленности и арктического порта. Херсонская область — территория Украины, частично оккупированная Россией."
+    }
+  }
+},
+{
+  "id": "netflix-nova-serie-romance-japonesa-2026-12-27",
+  "title": "Netflix confirma nova série japonesa de romance com estreia prevista para 2028",
+  "dek": "Yumi Kawai e Masaki Okada protagonizarão a produção escrita por Yuji Sakamoto.",
+  "summary": "A Netflix anunciou em 25 de dezembro que aprovou uma série japonesa de romance ainda sem título oficial, com roteiro de Yuji Sakamoto e direção de Nobuhiro Doi. A produção terá Yumi Kawai e Masaki Okada no elenco principal, com previsão de lançamento mundial em 2028. Não foi divulgada data exata.",
+  "importance": "O anúncio amplia os projetos japoneses da plataforma e marca a primeira série de Sakamoto dentro de sua parceria com a Netflix. Ainda não é uma estreia disponível para assistir.",
+  "category": "tech",
+  "desk": "entretenimento",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Netflix · Anúncio oficial do elenco e da produção",
+      "url": "https://about.netflix.com/en/news/untitled-japanese-romance-series-2028",
+      "publishedAt": "2026-12-25"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Netflix confirms new Japanese romance series planned for 2028",
+      "dek": "Yumi Kawai and Masaki Okada will star in the series written by Yuji Sakamoto.",
+      "summary": "On December 25, Netflix announced that it had greenlit an untitled Japanese romance series written by Yuji Sakamoto and directed by Nobuhiro Doi. Yumi Kawai and Masaki Okada will lead the cast, with a worldwide release planned for 2028. No exact date was announced.",
+      "importance": "The announcement expands Netflix’s Japanese projects and marks Sakamoto’s first series under his partnership with the platform. It is not yet available to watch."
+    },
+    "zh-CN": {
+      "title": "Netflix确认制作日本爱情剧，预计2028年上线",
+      "dek": "坂元裕二编剧，河合优实和冈田将生主演。",
+      "summary": "Netflix于12月25日宣布，将制作一部尚未正式定名的日本爱情剧，由坂元裕二编剧、土井裕泰执导，河合优实和冈田将生主演，预计2028年全球上线。具体日期尚未公布。",
+      "importance": "这一项目丰富了Netflix的日本内容，也是坂元裕二与平台合作后的首部剧集，目前尚无法观看。"
+    },
+    "ru": {
+      "title": "Netflix подтвердила новый японский романтический сериал, премьера намечена на 2028 год",
+      "dek": "Юми Каваи и Масаки Окада исполнят главные роли в сериале по сценарию Юдзи Сакамото.",
+      "summary": "25 декабря Netflix объявила о запуске производства японского романтического сериала без официального названия. Сценарист — Юдзи Сакамото, режиссёр — Нобухиро Дои. Главные роли исполнят Юми Каваи и Масаки Окада; мировой релиз намечен на 2028 год. Точная дата не объявлена.",
+      "importance": "Проект расширяет японский каталог Netflix и станет первым сериалом Сакамото в рамках его сотрудничества с платформой. Сериал пока недоступен для просмотра."
     }
   }
 },
