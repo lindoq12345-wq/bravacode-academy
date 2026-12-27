@@ -1,6 +1,52 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "inmet-alerta-vermelho-calor-goias-2026-12-27",
+  "title": "INMET renova alerta vermelho de onda de calor em Goiás até 29 de dezembro",
+  "dek": "Aviso de grande perigo inclui Goiânia e outras áreas do Centro-Oeste; termina às 23h59 de terça-feira (29), no horário de Brasília.",
+  "summary": "O Instituto Nacional de Meteorologia (INMET) emitiu neste domingo (27), às 8h45, um novo aviso de grau máximo para calor persistente. A vigência vai até terça-feira (29), às 23h59. A área abrange Goiás, incluindo Goiânia, e partes de outros estados, além do Distrito Federal. O aviso indica risco à saúde associado a temperaturas cerca de 5 °C acima da média por mais de cinco dias.",
+  "importance": "Acompanhe as atualizações do INMET e confira a área do aviso antes de planejar atividades ao ar livre. Em situações de risco, a Defesa Civil pode ser acionada pelo 199.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-27T16:09:00Z",
+  "breaking": false,
+  "featuredUntil": "2026-12-30T02:59:00Z",
+  "sources": [
+    {
+      "name": "INMET · Avisos meteorológicos",
+      "url": "https://avisos.inmet.gov.br/56876",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "name": "Agência Sertão · cobertura do aviso nº 28999",
+      "url": "https://agenciasertao.com/tempo/analise/alerta-onda-de-calor-28999-br-2026-12-27/",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "INMET renews red heatwave warning in Goiás through December 29",
+      "dek": "The highest-level warning includes Goiânia and other parts of Brazil's Center-West, ending Tuesday at 11:59 p.m. Brasília time.",
+      "summary": "Brazil’s National Institute of Meteorology (INMET) issued a new highest-level warning for persistent heat at 8:45 a.m. on Sunday, December 27. It remains in effect until Tuesday, December 29, at 11:59 p.m. The area includes Goiás, including Goiânia, parts of other states and the Federal District. The warning indicates health risks associated with temperatures around 5°C above average for more than five days.",
+      "importance": "Follow INMET updates and check the warning area before planning outdoor activities. In dangerous situations, Brazil’s Civil Defense can be reached on 199."
+    },
+    "zh-CN": {
+      "title": "巴西国家气象研究所延长戈亚斯州热浪红色预警至12月29日",
+      "dek": "最高级别预警覆盖戈亚尼亚及巴西中西部其他地区，有效期至巴西利亚时间周二23时59分。",
+      "summary": "12月27日星期日上午8时45分，巴西国家气象研究所发布持续高温的最高级别预警，持续至12月29日星期二23时59分。预警覆盖戈亚斯州（包括戈亚尼亚市）、其他州的部分地区以及联邦区。气温连续五天以上比平均水平高约5摄氏度，可能危害健康。",
+      "importance": "请关注巴西国家气象研究所的更新，安排户外活动前查看预警范围。遇到危险情况，可拨打巴西民防部门电话199。"
+    },
+    "ru": {
+      "title": "INMET продлил красное предупреждение о жаре в Гоясе до 29 декабря",
+      "dek": "Предупреждение высшего уровня включает Гоянию и другие районы центрально-западной Бразилии и действует до 23:59 вторника по времени Бразилиа.",
+      "summary": "Национальный институт метеорологии Бразилии (INMET) выпустил новое предупреждение высшего уровня о продолжительной жаре в воскресенье, 27 декабря, в 8:45. Оно действует до 23:59 вторника, 29 декабря. Зона включает штат Гояс, в том числе Гоянию, части других штатов и Федеральный округ. Предупреждение указывает на риск для здоровья при температуре примерно на 5 °C выше средней более пяти дней.",
+      "importance": "Следите за обновлениями INMET и проверяйте зону предупреждения перед планированием мероприятий на открытом воздухе. В опасной ситуации можно обратиться в службу гражданской защиты Бразилии по номеру 199."
+    }
+  }
+},
+{
   "id": "china-tokens-ia-novembro-2026-12-27",
   "title": "China informa uso de mais de 1,2 quatrilhão de tokens de IA por dia",
   "dek": "O volume diário mais que dobrou desde junho, segundo a Administração Nacional de Dados do país.",
