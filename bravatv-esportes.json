@@ -4,6 +4,39 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-27",
+          "detail": "São José Basketball × Brasília Basquete · NBB · 11:00 (Brasília)",
+          "id": "nbb-sao-jose-brasilia-2026-12-27",
+          "kind": "São José Basketball × Brasília Basquete · NBB · sinal previsto às 10:50",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "AvjWXTIWnw4"
+        },
+        {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-27",
+          "detail": "Minas Storm × Flamengo · NBB · 17:00 (Brasília)",
+          "id": "nbb-minas-flamengo-2026-12-27",
+          "kind": "Minas Storm × Flamengo · NBB · sinal previsto às 17:00",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "ZMJxI_2Pp5o"
+        },
+        {
+          "channelId": "UCgCKagVhzGnZcuP9bSMgMCg",
+          "date": "2026-12-27",
+          "detail": "Jogo das Estrelas de Zico · Futebol beneficente · 18:00 (Brasília)",
+          "id": "getv-jogo-estrelas-zico-2026-12-27",
+          "kind": "Jogo das Estrelas de Zico · sinal previsto às 15:30; Jogo dos Artistas às 16:00",
+          "name": "ge tv",
+          "status": "programado",
+          "type": "video",
+          "videoId": "TEF3wocVKjU"
+        },
+        {
           "channelId": "UCw5-xj3AKqEizC7MvHaIPqA",
           "date": "2026-12-26",
           "detail": "Everton × Sunderland · Premier League · 12:00 (Brasília)",
