@@ -1,6 +1,394 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "brasileiros-retornam-russia-27-dez-2026-12-28",
+  "title": "Seis brasileiros antes detidos na Rússia chegam a Brasília",
+  "dek": "O retorno ocorreu no domingo (27), segundo nota dos ministérios da Justiça e das Relações Exteriores.",
+  "summary": "Entre os seis cidadãos está a atleta Letícia Villar. Os ministérios informaram que o grupo retornou após medidas de expulsão das autoridades russas e negociações diplomáticas. Uma entrega por extradição de um cidadão russo também foi concluída, em cumprimento a decisão definitiva do STF e a tratado bilateral.",
+  "importance": "O caso envolve assistência consular e cooperação jurídica internacional. A nota não caracteriza a chegada dos brasileiros como uma extradição.",
+  "category": "politica",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "MJSP e MRE · nota conjunta",
+      "url": "https://www.gov.br/mj/pt-br/assuntos/noticias/nota-conjunta-mjsp-mre-retorno-de-cidadaos-brasileiros-presos-na-russia",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Six Brazilians previously detained in Russia arrive in Brasília",
+      "dek": "Brazil’s justice and foreign ministries reported the return on Sunday, December 27.",
+      "summary": "Athlete Letícia Villar was among the six citizens. The ministries said the group returned following expulsion measures by Russian authorities and diplomatic negotiations. The extradition of a Russian citizen was also completed pursuant to a final Brazilian Supreme Court ruling and a bilateral treaty.",
+      "importance": "The case involves consular assistance and international legal cooperation. The statement does not describe the Brazilians’ return as extradition."
+    },
+    "zh-CN": {
+      "title": "六名此前在俄罗斯被扣留的巴西公民抵达巴西利亚",
+      "dek": "巴西司法部和外交部通报，六人于12月27日星期日回国。",
+      "summary": "六人包括运动员莱蒂西亚·维拉尔。两部门表示，俄罗斯当局采取驱逐措施并经过外交协商后，该团体返回巴西。另有一名俄罗斯公民依据巴西联邦最高法院终审裁决和双边条约完成引渡。",
+      "importance": "此案涉及领事协助与国际司法合作。通报并未将巴西公民回国称为引渡。"
+    },
+    "ru": {
+      "title": "Шесть ранее задержанных в России граждан Бразилии прибыли в Бразилиа",
+      "dek": "Министерства юстиции и иностранных дел Бразилии сообщили об их возвращении 27 декабря.",
+      "summary": "Среди шести граждан — спортсменка Летисия Виллар. Ведомства сообщили, что группа вернулась после решений российских властей о выдворении и дипломатических переговоров. В соответствии с окончательным решением Верховного федерального суда Бразилии и двусторонним договором также была завершена экстрадиция гражданина России.",
+      "importance": "Случай связан с консульской помощью и международным правовым сотрудничеством. В сообщении возвращение бразильцев не названо экстрадицией."
+    }
+  }
+},
+{
+  "id": "natal-limpeza-oleo-praias-28-dez-2026-12-28",
+  "title": "Natal anuncia reforço na retirada de óleo das praias nesta segunda",
+  "dek": "Prefeitura prevê mobilizar 100 trabalhadores e duas máquinas de limpeza.",
+  "summary": "Após vistorias no fim de semana, a Semurb informou que encontrou fragmentos de óleo nas praias de Ponta Negra à Redinha. O município anunciou reforço da limpeza em 28 de dezembro. A procedência do material permanece sob investigação; a presença de resíduos não implica que toda a extensão das praias esteja coberta.",
+  "importance": "A prefeitura orienta a não tocar no óleo nem recolhê-lo por conta própria, mantendo crianças e animais longe dos fragmentos.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "brazilRegion": "nordeste",
+  "sources": [
+    {
+      "name": "Prefeitura do Natal · Semurb",
+      "url": "https://natal.rn.gov.br/news/post2/46437",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Natal increases beach oil cleanup efforts on Monday",
+      "dek": "The city plans to deploy 100 workers and two beach-cleaning machines.",
+      "summary": "After weekend inspections, the city's environmental department reported oil fragments on beaches from Ponta Negra to Redinha. Officials announced additional cleaning on December 28. The source remains under investigation; the discovery does not mean every stretch of the beaches is covered.",
+      "importance": "The city advises residents not to handle or collect the oil themselves and to keep children and animals away."
+    },
+    "zh-CN": {
+      "title": "巴西纳塔尔市周一加强海滩油污清理",
+      "dek": "市政府计划投入100名工作人员和两台清洁设备。",
+      "summary": "周末巡查后，市环境部门表示在蓬塔内格拉至雷迪尼亚的海滩发现油污碎片。市政府宣布12月28日增加清理力量。油污来源仍在调查中；发现残留物并不意味着整片海滩均被覆盖。",
+      "importance": "市政府建议市民不要触摸或自行清理油污，并让儿童和动物远离。"
+    },
+    "ru": {
+      "title": "Натал усиливает очистку пляжей от нефтяных остатков в понедельник",
+      "dek": "Муниципалитет планирует задействовать 100 работников и две машины для уборки пляжей.",
+      "summary": "После проверок в выходные городская экологическая служба сообщила о фрагментах нефтепродуктов на пляжах от Понта-Негра до Рединьи. На 28 декабря анонсировано усиление уборки. Источник загрязнения расследуется; наличие фрагментов не означает, что пляжи покрыты целиком.",
+      "importance": "Городские власти советуют не трогать и не собирать остатки самостоятельно, не подпускать к ним детей и животных."
+    }
+  }
+},
+{
+  "id": "china-pagamentos-incidente-ia-caixin-2026-12-28",
+  "title": "Relato aponta ataques com IA a sistemas de pagamento na China",
+  "dek": "Reuters repercutiu informação do Caixin sobre dezenas de empresas; prejuízo total não foi divulgado.",
+  "summary": "Conforme reportagem do Caixin divulgada pela Reuters em 27 de dezembro, invasões com auxílio de IA atingiram contas de liquidação ligadas a mais de 50 empresas de pagamentos. Uma companhia teria sofrido perdas de milhões de yuans. O relato cita fontes do setor e não estabelece um balanço definitivo dos danos.",
+  "importance": "O episódio reforça a necessidade de controles de autorização, monitoramento de transações e auditoria de sistemas financeiros, independentemente da ferramenta usada pelo atacante.",
+  "category": "tech",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "desk": "tecnologia",
+  "country": "china",
+  "sources": [
+    {
+      "name": "Reuters · reportagem baseada no Caixin",
+      "url": "https://www.reuters.com/legal/government/ai-powered-hack-hits-over-50-chinese-payment-firms-caixin-reports-2026-12-27/",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Report describes AI-assisted attacks on payment systems in China",
+      "dek": "Reuters cited Caixin’s reporting on dozens of companies; the total loss was not disclosed.",
+      "summary": "According to Caixin’s reporting relayed by Reuters on December 27, AI-assisted intrusions affected settlement accounts linked to more than 50 payment firms. One company reportedly lost millions of yuan. The report cites industry sources and does not establish a final damage tally.",
+      "importance": "The case underscores the need for authorization controls, transaction monitoring and financial-system audits, regardless of an attacker’s tools."
+    },
+    "zh-CN": {
+      "title": "报道称中国支付系统遭到借助人工智能的攻击",
+      "dek": "路透社转述财新关于数十家企业的报道，损失总额尚未公布。",
+      "summary": "据路透社12月27日转述的财新报道，借助人工智能的入侵影响了50多家支付机构相关的结算账户。据报道，其中一家企业损失数百万元人民币。该消息援引行业人士，尚未确定损失总额。",
+      "importance": "无论攻击者使用何种工具，此事都突显了金融系统授权控制、交易监测和审计的重要性。"
+    },
+    "ru": {
+      "title": "СМИ сообщили об атаках с помощью ИИ на платёжные системы в Китае",
+      "dek": "Reuters сослался на публикацию Caixin о десятках компаний; общий ущерб не раскрыт.",
+      "summary": "По данным Caixin, которые 27 декабря передал Reuters, вторжения с использованием ИИ затронули расчётные счета, связанные более чем с 50 платёжными компаниями. Одна компания, как сообщается, потеряла несколько миллионов юаней. Публикация ссылается на источники в отрасли и не устанавливает окончательный размер ущерба.",
+      "importance": "Случай подчёркивает важность контроля полномочий, мониторинга операций и аудита финансовых систем независимо от инструментов злоумышленника."
+    }
+  }
+},
+{
+  "id": "russia-conselho-mercado-capitais-2026-12-28",
+  "title": "Rússia cria conselho para coordenar políticas do mercado de capitais",
+  "dek": "Grupo será presidido pelo ministro das Finanças, Anton Siluanov.",
+  "summary": "O primeiro-ministro Mikhail Mishustin aprovou a formação do conselho, segundo comunicado divulgado no sábado (26). O órgão reunirá governo, Banco da Rússia e representantes do setor financeiro para discutir formas de ampliar o mercado de ações e a captação de investimentos.",
+  "importance": "A criação do grupo indica uma iniciativa de coordenação. Ainda não demonstra resultados concretos na captação de capital.",
+  "category": "economia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "country": "russia",
+  "sources": [
+    {
+      "name": "Объясняем.рф · comunicado sobre o conselho",
+      "url": "https://xn--90aivcdt6dxbc.xn--p1ai/articles/news/pravitelstvo-sozdalo-koordinatsionnyy-sovet-po-razvitiyu-fondovogo-rynka/",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "name": "Interfax · composição do conselho",
+      "url": "https://www.interfax.ru/business/1139055",
+      "publishedAt": "2026-12-26"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Russia establishes council to coordinate capital-market policy",
+      "dek": "Finance Minister Anton Siluanov will chair the group.",
+      "summary": "Prime Minister Mikhail Mishustin approved the council’s formation, according to a statement released Saturday, December 26. It will bring together government, the Bank of Russia and financial-industry representatives to discuss ways to expand the stock market and investment financing.",
+      "importance": "The council establishes a coordination initiative; it does not yet demonstrate actual progress in attracting capital."
+    },
+    "zh-CN": {
+      "title": "俄罗斯成立资本市场政策协调委员会",
+      "dek": "俄财政部长安东·西卢安诺夫将担任委员会主席。",
+      "summary": "据12月26日星期六发布的消息，总理米哈伊尔·米舒斯京批准成立委员会。委员会将汇集政府、俄罗斯央行和金融行业代表，讨论扩大股票市场和投资融资的方法。",
+      "importance": "委员会的成立体现政策协调意图，但并不意味着已经取得实际融资成果。"
+    },
+    "ru": {
+      "title": "В России создан совет для координации политики на рынке капитала",
+      "dek": "Совет возглавит министр финансов Антон Силуанов.",
+      "summary": "Согласно сообщению от 26 декабря, премьер-министр Михаил Мишустин утвердил состав совета. В него войдут представители правительства, Банка России и финансовой отрасли для обсуждения развития фондового рынка и привлечения инвестиций.",
+      "importance": "Создание совета — шаг к координации, а не свидетельство уже достигнутых результатов по привлечению капитала."
+    }
+  }
+},
+{
+  "id": "auto-crescimento-dolphin-mini-11-meses-2026-12-28",
+  "title": "Dolphin Mini lidera avanço em unidades entre modelos já vendidos no início de 2025",
+  "dek": "Comparação dos primeiros 11 meses de 2025 e 2026 indica expansão forte do compacto elétrico.",
+  "summary": "Levantamento do UOL Carros publicado nesta segunda (28) aponta que o Dolphin Mini acrescentou cerca de 48 mil emplacamentos frente ao mesmo período de 2025, chegando perto de 77 mil em 2026. O relatório da Fenabrave também registra aproximadamente 77 mil automóveis do modelo até novembro. A análise compara somente modelos já comercializados em janeiro de 2025.",
+  "importance": "O recorte mede crescimento absoluto, não a liderança geral de vendas nem o resultado fechado de dezembro.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "desk": "auto",
+  "sources": [
+    {
+      "name": "UOL Carros · comparação de emplacamentos",
+      "url": "https://www.uol.com.br/carros/noticias/redacao/2026/12/28/novas-fabricas-locadoras-e-fila-o-que-fez-estes-carros-dispararem-em-2026.htm",
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "name": "Fenabrave · Informativo 287, p. 7",
+      "url": "https://www.fenabrave.org.br/portal/files/2026_11_02.pdf#page=7",
+      "publishedAt": "2026-12-03"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Dolphin Mini leads unit growth among models already sold in early 2025",
+      "dek": "A comparison of the first 11 months of 2025 and 2026 shows strong growth for the compact EV.",
+      "summary": "A UOL Carros analysis published on Monday, December 28 found that the Dolphin Mini added about 48,000 registrations versus the same period of 2025, reaching nearly 77,000 in 2026. Fenabrave’s report likewise records about 77,000 cars of the model through November. The comparison includes only models already sold in January 2025.",
+      "importance": "The measure ranks absolute growth, not overall sales leadership or final December results."
+    },
+    "zh-CN": {
+      "title": "在2025年初已销售的车型中，海鸥巴西版销量增量领先",
+      "dek": "2025年与2026年前11个月的对比显示，这款小型电动车增长强劲。",
+      "summary": "UOL Carros于12月28日发布的分析显示，Dolphin Mini较2025年同期增加约4.8万辆注册量，2026年前11个月接近7.7万辆。Fenabrave报告也统计到约7.7万辆。比较仅涵盖2025年1月已销售的车型。",
+      "importance": "该比较衡量绝对增量，并不代表总销量第一或12月最终结果。"
+    },
+    "ru": {
+      "title": "Dolphin Mini лидирует по приросту регистраций среди моделей, продававшихся в начале 2025 года",
+      "dek": "Сравнение первых 11 месяцев 2025 и 2026 годов показывает заметный рост компактного электромобиля.",
+      "summary": "По анализу UOL Carros от 28 декабря, регистрации Dolphin Mini выросли примерно на 48 тыс. относительно того же периода 2025 года, почти до 77 тыс. в 2026 году. Отчёт Fenabrave также фиксирует около 77 тыс. автомобилей модели по ноябрь. Сравнение включает только модели, продававшиеся в январе 2025 года.",
+      "importance": "Речь об абсолютном приросте, а не лидерстве по общим продажам или окончательном результате декабря."
+    }
+  }
+},
+{
+  "id": "formosa-saude-selecao-inscricoes-2026-12-28",
+  "title": "Formosa (GO) prevê abertura de seleção temporária na saúde nesta segunda",
+  "dek": "Período anunciado vai de 28 de dezembro a 5 de janeiro de 2027.",
+  "summary": "O aviso do processo seletivo simplificado 001/2026 prevê contratação temporária de profissionais de psicologia, pedagogia, fonoaudiologia, terapia ocupacional, nutrição, assistência social, farmácia e fisioterapia. O comunicado oficial não informa o total de vagas. Consulte o edital completo da prefeitura para instruções de inscrição e requisitos.",
+  "importance": "É uma oportunidade regional para profissionais habilitados; não confunda o aviso com confirmação de inscrição ou contratação.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "desk": "vagas",
+  "brazilRegion": "centro-oeste",
+  "sources": [
+    {
+      "name": "Prefeitura de Formosa · aviso do Edital 001/2026",
+      "url": "https://formosa.go.gov.br/wp-content/uploads/2026/12/AVISO_EDITAL_001-26_assinado__1_.pdf",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "name": "Diário Oficial dos Municípios de Goiás · 21/12, p. 59",
+      "url": "https://diariooficial.abc.go.gov.br/portal/edicoes/download/7497#page=59",
+      "publishedAt": "2026-12-21"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Formosa, Goiás plans to open temporary healthcare recruitment on Monday",
+      "dek": "The announced application window runs from December 28 to January 5, 2027.",
+      "summary": "Notice 001/2026 outlines temporary recruitment for psychology, education, speech therapy, occupational therapy, nutrition, social work, pharmacy and physiotherapy professionals. The official notice does not specify the total positions. Consult the municipality’s full call for applications and eligibility requirements.",
+      "importance": "This is a regional opportunity for qualified professionals; the notice does not confirm registration or hiring."
+    },
+    "zh-CN": {
+      "title": "戈亚斯州福莫萨市计划周一启动临时医疗卫生招聘",
+      "dek": "公告报名期为12月28日至2027年1月5日。",
+      "summary": "第001/2026号简化招聘公告拟临时聘用心理、教育、言语治疗、职业治疗、营养、社会工作、药学与物理治疗专业人员。官方通知未列出岗位总数。报名办法及资格要求请查阅市政府完整公告。",
+      "importance": "这是符合资格专业人员的地区就业机会；公告不代表已报名或已获聘。"
+    },
+    "ru": {
+      "title": "В Формозе (штат Гояс) в понедельник планируют открыть набор временных работников здравоохранения",
+      "dek": "Заявленный срок подачи заявок — с 28 декабря по 5 января 2027 года.",
+      "summary": "Объявление № 001/2026 предусматривает временный найм специалистов по психологии, педагогике, логопедии, трудотерапии, питанию, социальной работе, фармации и физиотерапии. В уведомлении не указано общее число мест. Порядок подачи и требования следует проверить в полном муниципальном объявлении.",
+      "importance": "Это региональная возможность для квалифицированных специалистов; уведомление не подтверждает регистрацию или трудоустройство."
+    }
+  }
+},
+{
+  "id": "sesc-verao-2027-programacao-2026-12-28",
+  "title": "Sesc Verão anuncia atividades gratuitas a partir de 9 de janeiro em SP",
+  "dek": "A 32ª edição vai até 21 de fevereiro e combina esporte, lazer e cultura.",
+  "summary": "O Sesc São Paulo apresentou no domingo (27) a temporada de 2027, com atividades físicas e culturais para diferentes idades em suas unidades e espaços públicos. A programação reúne práticas corporais, dança e modalidades adaptadas. Datas e requisitos específicos variam conforme a atividade.",
+  "importance": "Quem pretende participar pode consultar os detalhes por unidade antes de sair de casa.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "desk": "entretenimento",
+  "brazilRegion": "sudeste",
+  "sources": [
+    {
+      "name": "Sesc São Paulo · programação editorial",
+      "url": "https://www.sescsp.org.br/editorial/vem-chegando-o-sesc-verao-o-calor-no-coracao/",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Sesc Verão announces free activities in São Paulo from January 9",
+      "dek": "The 32nd edition runs through February 21, combining sport, leisure and culture.",
+      "summary": "Sesc São Paulo presented its 2027 season on Sunday, December 27, with physical and cultural activities for different ages at its facilities and public spaces. The programme includes movement activities, dance and adapted sports. Individual dates and participation requirements vary.",
+      "importance": "Visitors can check details for each facility before travelling."
+    },
+    "zh-CN": {
+      "title": "圣保罗Sesc夏季活动1月9日起免费开放",
+      "dek": "第32届活动将持续至2月21日，融合体育、休闲与文化。",
+      "summary": "圣保罗Sesc于12月27日星期日公布2027年活动安排，将在各场馆和公共空间为不同年龄人群提供体育及文化活动，包括身体运动、舞蹈和适应性体育。具体日期和参与要求因项目而异。",
+      "importance": "计划参加者可出门前查阅各场馆的详细安排。"
+    },
+    "ru": {
+      "title": "Sesc Verão объявляет бесплатные мероприятия в Сан-Паулу с 9 января",
+      "dek": "32-й сезон продлится до 21 февраля, объединяя спорт, досуг и культуру.",
+      "summary": "27 декабря Sesc São Paulo представил программу 2027 года для людей разных возрастов в своих центрах и общественных пространствах. Среди мероприятий — физические практики, танцы и адаптивный спорт. Даты и требования зависят от конкретного мероприятия.",
+      "importance": "Перед поездкой стоит уточнить детали для выбранного центра."
+    }
+  }
+},
+{
+  "id": "nbb-flamengo-minas-77-68-2026-12-28",
+  "title": "Flamengo vence Minas por 77 a 68 no NBB",
+  "dek": "Rubro-negro levou a melhor no confronto do domingo (27) em Belo Horizonte.",
+  "summary": "A Liga Nacional de Basquete registra o resultado da partida da 12ª rodada, disputada às 17h. Foi uma vitória fora de casa do Flamengo diante do Minas Storm, com placar final de 77 a 68. O clube divulgou que foi seu quarto triunfo consecutivo.",
+  "importance": "O resultado é parte da reta final do primeiro turno, que antecede a definição dos cruzamentos da Copa Super 8.",
+  "category": "esportes",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "brazilRegion": "sudeste",
+  "sources": [
+    {
+      "name": "Liga Nacional de Basquete · NBB",
+      "url": "https://lnb.com.br/nbb/",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "name": "Flamengo · cobertura do basquete",
+      "url": "https://www.flamengo.com.br/noticias/basquete",
+      "publishedAt": "2026-12-27"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Flamengo beats Minas 77–68 in the NBB",
+      "dek": "Flamengo won Sunday's December 27 matchup in Belo Horizonte.",
+      "summary": "Brazil’s National Basketball League lists the result of the round 12 game, played at 5 p.m. Flamengo won on the road against Minas Storm, finishing 77–68. The club reported it was its fourth consecutive victory.",
+      "importance": "The result comes near the end of the first half of the season, before the Super 8 Cup matchups are set."
+    },
+    "zh-CN": {
+      "title": "巴西NBB联赛弗拉门戈77比68击败米纳斯",
+      "dek": "弗拉门戈于12月27日星期日在贝洛奥里藏特获胜。",
+      "summary": "巴西国家篮球联赛公布了17时举行的第12轮比赛结果。弗拉门戈客场以77比68战胜米纳斯Storm。俱乐部表示这是球队连续第四场胜利。",
+      "importance": "比赛属于第一循环末段，此后将确定超级八强杯的对阵。"
+    },
+    "ru": {
+      "title": "«Фламенго» победил «Минас» со счётом 77:68 в НББ",
+      "dek": "Команда выиграла матч 27 декабря в Белу-Оризонти.",
+      "summary": "Национальная баскетбольная лига Бразилии зафиксировала результат встречи 12-го тура, начавшейся в 17:00. «Фламенго» одержал гостевую победу над «Минас Сторм» — 77:68. Клуб сообщил, что это четвёртая победа подряд.",
+      "importance": "Матч состоялся в конце первого круга, перед определением пар Кубка Super 8."
+    }
+  }
+},
+{
+  "id": "nba-knicks-nets-fim-serie-derrotas-2026-12-28",
+  "title": "Knicks superam Nets por 115 a 106 e encerram sequência de derrotas",
+  "dek": "Equipe de Nova York voltou a vencer após quatro reveses consecutivos.",
+  "summary": "A NBA registrou o triunfo dos Knicks sobre os Brooklyn Nets no domingo (27). A vitória por nove pontos deixou o time com 16 vitórias e 16 derrotas na temporada regular, segundo a recapitulação da liga.",
+  "importance": "O resultado marca a recuperação do equilíbrio no retrospecto da equipe, sem definir classificação final.",
+  "category": "esportes",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-28T10:00:00Z",
+  "breaking": false,
+  "country": "eua",
+  "worldRegion": "nordeste",
+  "sources": [
+    {
+      "name": "NBA · ficha oficial Knicks x Nets",
+      "url": "https://www.nba.com/game/bkn-vs-nyk-0022600449",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "name": "NBA · recapitulação da rodada",
+      "url": "https://www.nba.com/watch/list/collection/2026-27-game-recaps",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Knicks beat Nets 115–106 to end losing streak",
+      "dek": "New York returned to winning ways after four consecutive losses.",
+      "summary": "The NBA recorded the Knicks’ victory over the Brooklyn Nets on Sunday, December 27. The nine-point win moved the team to 16 wins and 16 losses in the regular season, according to the league recap.",
+      "importance": "The result brings the team back to an even record; final standings remain undecided."
+    },
+    "zh-CN": {
+      "title": "尼克斯115比106战胜篮网，结束连败",
+      "dek": "纽约队结束四场连败。",
+      "summary": "NBA记录显示，尼克斯于12月27日星期日击败布鲁克林篮网。联盟赛事回顾显示，这场9分优势的胜利使尼克斯常规赛战绩达到16胜16负。",
+      "importance": "球队胜负场次重新持平，但赛季最终排名尚未确定。"
+    },
+    "ru": {
+      "title": "«Никс» победили «Нетс» со счётом 115:106 и прервали серию поражений",
+      "dek": "Нью-йоркская команда выиграла после четырёх поражений подряд.",
+      "summary": "НБА зафиксировала победу «Никс» над «Бруклин Нетс» 27 декабря. Согласно обзору лиги, победа с разницей в девять очков довела результат команды в регулярном чемпионате до 16 побед и 16 поражений.",
+      "importance": "Команда сравняла число побед и поражений; итоговое положение в таблице ещё не определено."
+    }
+  }
+},
+{
   "id": "inmet-alerta-vermelho-calor-goias-2026-12-27",
   "title": "INMET renova alerta vermelho de onda de calor em Goiás até 29 de dezembro",
   "dek": "Aviso de grande perigo inclui Goiânia e outras áreas do Centro-Oeste; termina às 23h59 de terça-feira (29), no horário de Brasília.",
