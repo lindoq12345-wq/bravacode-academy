@@ -1,6 +1,850 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "mei-perdao-dividas-automatico-2027-2026-12-26",
+    "title": "Perdão das dívidas do MEI começa em 1º de janeiro e é automático",
+    "dek": "PGFN e Receita cancelam sem pedido nem taxa as dívidas de contribuição previdenciária vencidas até 13/10/2026. Quem seguir MEI precisa pagar o DAS de janeiro a junho em dia.",
+    "summary": "A partir de 1º de janeiro de 2027, a Procuradoria-Geral da Fazenda Nacional e a Receita Federal cancelam automaticamente, sem pedido nem taxa, as dívidas de contribuição previdenciária do MEI vencidas até 13 de outubro de 2026 — principal, juros, multas e encargos — previstas na Lei Complementar nº 238/2026. Cerca de 4 milhões de contribuintes serão alcançados. Quem continuar com o MEI ativo precisa manter o DAS-MEI de janeiro a junho de 2027 em dia, com vencimentos de 20 de fevereiro a 20 de julho; se atrasar, o perdão é cancelado e a dívida volta. Débitos de ICMS e ISS ficam de fora do perdão. O contribuinte pode conferir o extrato zerado no portal Regularize a partir de 10 de janeiro.",
+    "importance": "É o maior perdão de dívidas do MEI já feito: 4 milhões de microempreendedores começam 2027 com o nome limpo na Previdência — desde que não deixem o DAS atrasar no primeiro semestre.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "PGFN · Perdão de dívidas do MEI será automático",
+            "url": "https://www.gov.br/pgfn/pt-br/assuntos/noticias/2026/perdao-de-dividas-do-mei-pela-pgfn-sera-automatico",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "sao-paulo-natal-mais-quente-83-anos-2026-12-26",
+    "title": "São Paulo teve o Natal mais quente em 83 anos, com 36,6 °C",
+    "dek": "Inmet marcou 36,6 °C no Mirante de Santana às 15h de 25/12, recorde para um dia de Natal desde 1943. Neste sábado a previsão é de até 39 °C na capital.",
+    "summary": "O Instituto Nacional de Meteorologia marcou 36,6 °C no Mirante de Santana, em São Paulo, às 15h de 25 de dezembro — o Natal mais quente da capital desde 1943, há 83 anos. O recorde anterior era de 35,9 °C, registrado em 2025. Na Vila Prudente, os termômetros municipais chegaram a 39,6 °C. Para este sábado (26), a previsão é de até 39 °C na capital — o Climatempo prevê 37 °C, com sensação térmica de 39 °C. O alerta vermelho do Inmet vale até as 18h de segunda-feira (28) e atinge 106,4 milhões de brasileiros em mais de 2 mil municípios. Em caso de emergência, a Defesa Civil atende pelo 199 e o Corpo de Bombeiros pelo 193.",
+    "importance": "O recorde de 83 anos mostra que a onda de calor não é um dia isolado: o alerta vermelho segue até segunda e cobre mais de 100 milhões de pessoas.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Recorde de calor no Natal no Brasil",
+            "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/25/recorde-de-calor-natal-brasil-el-nino.ghtm",
+            "publishedAt": "2026-12-25"
+        }
+    ]
+},
+{
+    "id": "queimadas-para-47-focos-calor-brasil-2026-12-26",
+    "title": "Queimadas no Pará concentram 47% dos focos de calor do Brasil",
+    "dek": "Portel, no Marajó, lidera com 271 focos; a fumaça atinge cidades a até 300 km dos focos e 2,5 milhões de pessoas respiram ar acima do limite da OMS.",
+    "summary": "O Pará responde por 47% dos focos de calor do Brasil neste fim de ano. Portel, no Marajó, lidera com 271 focos; em Porto de Moz foram 102 focos só na quinta-feira (24). A fumaça das queimadas atinge municípios até 300 km dos focos. Em Ponta de Pedras foi decretado estado de emergência: cerca de 5 mil pessoas estão afetadas há 20 dias. Em Colares, quatro comunidades quilombolas — Cacau, Ovos, Santo Antônio e Jucarateua — sentem os efeitos diretos do fogo. Ao todo, 47 municípios paraenses passaram ao menos dois dias seguidos acima do limite diário de poluição da Organização Mundial da Saúde, com 2,5 milhões de pessoas expostas.",
+    "importance": "Quase metade do fogo do país está num só estado, e a fumaça viaja 300 km: o problema do Pará virou problema de saúde pública para 2,5 milhões de pessoas.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Notícias Pará · Queimadas no Pará atingem 47% dos focos",
+            "url": "https://noticiaspara.com.br/2026/12/25/queimadas-no-para-atingem-47-dos-focos-de-calor-do-brasil-e-afetam-comunidades-locais/",
+            "publishedAt": "2026-12-25"
+        }
+    ]
+},
+{
+    "id": "banco-do-brasil-esim-correios-app-2026-12-26",
+    "title": "Banco do Brasil passa a vender o eSIM da Correios Celular pelo aplicativo",
+    "dek": "Linha pré-paga pode ser contratada no Shopping BB, sem chip físico: planos de R$ 30 a R$ 75, com 10 GB a 35 GB de internet.",
+    "summary": "Clientes do Banco do Brasil já podem contratar uma linha pré-paga da Correios Celular no Shopping BB, dentro do aplicativo do banco, sem precisar de chip físico. Os planos custam de R$ 30 a R$ 75, com 10 GB a 35 GB de internet, e o custo inicial é de R$ 5 pelo eSIM. O pagamento pode ser feito por débito, cartão de crédito ou pontos Livelo. Após a confirmação, o cliente recebe um QR Code e um código de instalação, e a ativação exige uma ligação, conforme as orientações da Correios Celular.",
+    "importance": "É a primeira vez que uma linha de celular estatal é vendida dentro do app de um banco público — e sem chip físico, só com o QR Code.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Panorama MT · BB passa a vender eSIM dos Correios",
+            "url": "https://panoramamt.com.br/noticias/banco-do-brasil-passa-a-vender-esim-dos-correios-por-aplicativo-9def80",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "trump-assinar-lei-chips-ia-china-2026-12-26",
+    "title": "Trump diz que vai assinar lei que bloqueia os chips de IA mais avançados para a China",
+    "dek": "Congresso aprovou a Lei de Modernização dos Controles à Exportação (S.6088), que restringe chips de IA e o acesso em nuvem no exterior.",
+    "summary": "O Congresso dos Estados Unidos aprovou a Lei de Modernização dos Controles à Exportação (S.6088), que restringe os chips de inteligência artificial destinados à China e o acesso a eles em nuvem no exterior, por meio de servidores remotos. O presidente Donald Trump, que primeiro adiou a assinatura, decidiu assinar a lei. A norma também manda o Departamento de Comércio licenciar o acesso em nuvem a chips avançados, rota usada por empresas chinesas para alcançar hardware que não podem importar. Atualização: em 27/12, Trump voltou atrás e disse que não assinará, mas deixará a lei entrar em vigor — veja a matéria desta edição.",
+    "importance": "É o passo mais duro dos EUA para fechar a porta dos chips de IA à China — inclusive pela nuvem, o atalho que as empresas chinesas vinham usando.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Polylog · Trump vai assinar lei dos chips de IA",
+            "url": "https://polylog.news/ai/2026-12-26",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "deepmind-multiverse-agente-erra-3-em-10-2026-12-26",
+    "title": "Teste do Google DeepMind mostra que o melhor agente de IA ainda erra 3 em cada 10 tarefas",
+    "dek": "No teste MultiVerse, o GPT-6 Astra acertou 70% das tarefas entre aplicativos; a média geral foi 49,2%. Quando faltava um detalhe, o agente chutava em vez de perguntar.",
+    "summary": "O teste MultiVerse, do Google DeepMind em parceria com UCL, Tel Aviv e MLCommons, colocou 12 modelos para fazer tarefas do dia a dia em réplicas de 35 serviços — Gmail, Slack, WhatsApp, Drive, GitHub, Spotify e outros. O melhor modelo, o GPT-6 Astra, acertou 70% das tarefas; o melhor modelo aberto chegou a 52,4%; a média geral foi 49,2%. O erro mais comum: quando faltava um detalhe para completar a tarefa, o agente chutava uma resposta em vez de perguntar ao usuário — isso aconteceu em 29,5% dessas tentativas. O estudo é de 27 de novembro de 2026 e ganhou atenção em 25 de dezembro.",
+    "importance": "Os agentes de IA prometem fazer tudo sozinhos, mas o teste mais completo até agora mostra que nem o melhor deles acerta 7 em cada 10 tarefas — e que chutar em vez de perguntar é o erro mais comum.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Antonio Descobre · DeepMind MultiVerse: agente erra 3 em 10",
+            "url": "https://antoniodescobre-noticias.ciorcero07.workers.dev/story/google-deepmind-25-dezembro-multiverse-melhor-agente-ia-erra-3-em-10-tarefas-aplicativos",
+            "publishedAt": "2026-12-25"
+        }
+    ]
+},
+{
+    "id": "mega-da-virada-premio-1-bilhao-sorteio-1-janeiro-2026-12-26",
+    "title": "Mega da Virada tem prêmio estimado em mais de R$ 1 bilhão e sorteio mudou para a manhã de 1º de janeiro",
+    "dek": "Pela primeira vez o sorteio não será em 31/12: será às 11h de 1º/01/2027, no Espaço da Sorte, na Av. Paulista. A aposta simples custa R$ 6.",
+    "summary": "O concurso especial nº 3100, a 18ª edição da Mega da Virada, tem prêmio estimado em mais de R$ 1 bilhão e não acumula. Pela primeira vez, o sorteio não será em 31 de dezembro: será às 11h de 1º de janeiro de 2027, no Espaço da Sorte, na Avenida Paulista, em São Paulo. As apostas individuais vão até as 22h de 31 de dezembro; as cotas de bolão digital, até as 9h de 1º de janeiro. A aposta simples, com seis números, custa R$ 6. Em 2025, seis apostas dividiram R$ 1,09 bilhão.",
+    "importance": "É o maior prêmio da história da Mega da Virada — e o sorteio mudou de dia: quem deixar para a noite do dia 31 vai perder a hora.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "CAIXA Notícias · Mega da Virada deve passar de R$ 1 bilhão",
+            "url": "https://caixanoticias.caixa.gov.br/Paginas/Not%C3%ADcias/2026/11-NOVEMBRO/Premio-da-Mega-da-Virada-2026-deve-ultrapassar-R-1-bilhao.aspx",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "harry-potter-estreia-hbo-max-divide-opinioes-2026-12-26",
+    "title": "Série de Harry Potter estreia na HBO Max e divide opiniões na internet",
+    "dek": "Os dois primeiros episódios chegaram às 5h de 25/12, com Dominic McLaughlin, Arabella Stanton e Alastair Stout no novo trio principal.",
+    "summary": "Os dois primeiros episódios de Harry Potter e a Pedra Filosofal chegaram à HBO Max às 5h de 25 de dezembro, com Dominic McLaughlin como Harry, Arabella Stanton como Hermione e Alastair Stout como Rony. A estreia rendeu elogios ao elenco, críticas divididas entre especialistas e debates sobre a participação de J.K. Rowling na franquia. A primeira temporada terá 8 episódios, com os demais chegando aos domingos, até 7 de fevereiro de 2027. A segunda temporada, que adapta A Câmara Secreta, já está confirmada.",
+    "importance": "É a estreia mais comentada do ano no streaming — e a reação dividida mostra que refazer um clássico com novo elenco é um risco até para a maior franquia do mundo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Nitro News Brasil · Harry Potter estreia na HBO Max",
+            "url": "https://www.nitronewsbrasil.com.br/famosos/2026/12/harry-potter-serie-hbo-estreia-repercussao/",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "ora-5-terceiro-eletrico-dezembro-2026-12-26",
+    "title": "GWM Ora 5 passa o Geely EX2 e é o 3º elétrico mais vendido de dezembro",
+    "dek": "Na parcial da Fenabrave até 19/12, o Ora 5 soma 1.989 emplacamentos contra 1.836 do EX2. Na frente, o Dolphin Mini lidera com 5.513.",
+    "summary": "Na parcial da Fenabrave até 19 de dezembro, o GWM Ora 5 soma 1.989 emplacamentos, contra 1.836 do Geely EX2 — uma vantagem de 153 unidades — e assume o 3º lugar entre os elétricos mais vendidos do mês. Na frente, o BYD Dolphin Mini lidera com 5.513 emplacamentos e o BYD Dolphin tem 2.873. O Ora 5 BEV45 custa R$ 149.990, com 293 km de autonomia pelo Inmetro; o Dolphin Mini GS sai por R$ 119.990, com 280 km. É uma parcial: dezembro só fecha em 31 de dezembro, e a disputa pelo 2º e pelo 3º lugar ainda pode virar.",
+    "importance": "A briga pelo pódio dos elétricos está acirrada: o Ora 5, lançado há poucas semanas, já passou um rival chinês — e a disputa pelo 2º lugar segue aberta até o dia 31.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "eCarros · Ora 5 passa EX2 em dezembro",
+            "url": "https://www.ecarros.net/noticias/ora-5-passa-ex2-terceiro-eletrico-mais-vendido-dezembro-parcial-19",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "tarifa-zero-pec-aguarda-despacho-camara-2026-12-26",
+    "title": "Tarifa zero nos fins de semana prometida por Lula depende de PEC que ainda aguarda despacho na Câmara",
+    "dek": "No pronunciamento de Natal, Lula anunciou tarifa zero nos fins de semana em todo o transporte público nacional, incluindo metrôs. O custeio não foi detalhado.",
+    "summary": "No pronunciamento de Natal, o presidente Lula anunciou tarifa zero nos fins de semana em todo o transporte público nacional, incluindo os metrôs. A medida depende de uma Proposta de Emenda à Constituição que ainda aguarda despacho na Câmara dos Deputados, e o custeio não foi detalhado pelo governo. O Ipea estima o custo anual entre R$ 13,5 bilhões e R$ 15,4 bilhões. Por enquanto, não há data para a votação nem garantia de que a gratuidade saia do papel em 2027.",
+    "importance": "A promessa é grande — ônibus e metrô de graça todo fim de semana no país inteiro — mas ainda não existe nem projeto andando na Câmara, nem conta de quem vai pagar.",
+    "category": "politica",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Bahia Repórter · Tarifa zero depende de PEC na Câmara",
+            "url": "https://bahiareporter.com.br/tarifa-zero-aos-fins-de-semana-prometida-por-lula-depende-de-pec-que-ainda-aguarda-despacho-na-camara-custeio-nao-foi-detalhado/",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "filosofia-wittgenstein-limites-linguagem-2026-12-26",
+    "title": "Filosofia · Wittgenstein: os limites da minha linguagem significam os limites do meu mundo",
+    "dek": "Ludwig Wittgenstein (1889–1951), filósofo austríaco. A frase é a proposição 5.6 do Tractatus Logico-Philosophicus (1921).",
+    "summary": "Ludwig Wittgenstein (1889–1951), filósofo austríaco, escreveu no Tractatus Logico-Philosophicus (1921, em inglês 1922), proposição 5.6: 'Os limites da minha linguagem significam os limites do meu mundo'. A ideia é que o que conseguimos dizer com sentido marca até onde vai o nosso mundo — e o resto, diz ele na proposição 7, é sobre o que devemos calar. Em bom português: ampliar o vocabulário e o pensamento é ampliar o mundo que conseguimos ver. O Tractatus foi a primeira grande obra de Wittgenstein, escrita ainda jovem, antes de ele rever boa parte dessas ideias nas Investigações Filosóficas.",
+    "importance": "É uma das frases mais citadas da filosofia do século 20 — e um convite prático: aprender palavras novas é ganhar um mundo novo para enxergar.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The Ludwig Wittgenstein Project · Tractatus 5.6",
+            "url": "https://www.wittgensteinproject.org/w/index.php/Tractatus_Logico-Philosophicus_(visualiza%C3%A7%C3%A3o_est%C3%A1tica_em_%C3%A1rvore)",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-trem-natal-londres-ia-2026-12-26",
+    "title": "Fatos Reais · O trem de Natal que 'voou' sobre a Tower Bridge de Londres nunca existiu",
+    "dek": "Vídeo viral mostra um trem iluminado voando sobre a ponte, com renas e fogos. Checagens apontam que foi feito com inteligência artificial.",
+    "summary": "FATO — um vídeo que circulou em dezembro mostra um trem iluminado voando sobre a Tower Bridge, em Londres, com renas e fogos de artifício. Checagens do Full Fact, da EFE Verifica e do Newtral identificaram que o vídeo foi produzido com inteligência artificial — há marca-d'água digital da Meta no material — e os responsáveis pela ponte negaram qualquer espetáculo. BOATO — o 'espetáculo natalino' sobre o rio Tâmisa nunca aconteceu. Londres só faz a queima de fogos tradicional no Réveillon, perto da London Eye. O vídeo é bonito, mas é uma criação digital, não um evento real.",
+    "importance": "O vídeo enganou milhões de pessoas no mundo inteiro — e mostra como a IA já consegue fabricar um 'evento' que nunca aconteceu, com cara de telejornal.",
+    "category": "tech",
+    "region": "mundo",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "EnAgora · Trem de Natal de Londres foi feito por IA",
+            "url": "https://enmagora.com.br/video-trem-natal-londres-inteligencia-artificial/",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "vila-nova-balanco-2026-acesso-serie-a-2026-12-26",
+    "title": "Vila Nova fecha 2026 com o acesso à Série A após 41 anos: 61 jogos, 29 vitórias e 90 gols",
+    "dek": "Na Série B, o Tigrão fez a melhor campanha da sua história nos pontos corridos (3º, 66 pontos) e subiu nos playoffs contra o Atlético-GO.",
+    "summary": "O Vila Nova disputou 61 partidas em 2026 — 29 vitórias, 18 empates e 14 derrotas —, marcou 90 gols e sofreu 58. Na Série B, o Tigrão fez a melhor campanha da sua história nos pontos corridos, terminando em 3º lugar com 66 pontos, e conquistou o acesso nos playoffs contra o Atlético-GO: 1 a 1 fora de casa e 2 a 0 no OBA. É o retorno à Série A após 41 anos. Guto Ferreira, com o sexto acesso da carreira, fica para comandar o time na elite em 2027.",
+    "importance": "Depois de 41 anos fora da elite, o Vila volta à Série A com a melhor campanha da sua história na Série B — e com o mesmo técnico que subiu o time.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Sou Tigrão · Vila Nova: os números de 2026",
+            "url": "https://soutigrao.com/noticias-do-vila-nova/vila-nova-veja-os-numeros/",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "richarlison-tottenham-trabzonspor-2026-12-26",
+    "title": "Richarlison deixa o Tottenham após quatro anos e é anunciado pelo Trabzonspor, da Turquia",
+    "dek": "Negociação gira em torno de 10 milhões de libras (R$ 72,6 milhões). O atacante chega em 1º de janeiro, com contrato até 2029.",
+    "summary": "O atacante brasileiro Richarlison foi anunciado pelo Trabzonspor, da Turquia — mesmo time de Mohamed Salah —, após quatro anos no Tottenham. A negociação gira em torno de 10 milhões de libras (R$ 72,6 milhões), sendo 8,4 milhões de libras (R$ 60,7 milhões) em valores fixos e o restante em bônus por metas. Richarlison chega em 1º de janeiro, com contrato até 2029 e opção por mais uma temporada.",
+    "importance": "É uma das maiores vendas de um brasileiro nesta janela: o Trabzonspor paga mais de R$ 70 milhões por um atacante que estava na Premier League.",
+    "category": "esportes",
+    "region": "mundo",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Mercado da bola: Richarlison no Trabzonspor",
+            "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/24/mercado-da-bola-principais-novidades-hoje-quinta-feira-2412.ghtm",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "sao-paulo-empresta-mailton-vila-nova-2026-12-26",
+    "title": "São Paulo encaminha empréstimo do lateral Mailton ao Vila Nova até o fim de 2027",
+    "dek": "Lateral-direito é mais um reforço do Tigrão para a Série A, depois de César Martins, Lucas Rodrigues, Eduardo Ribeiro e Cristiano.",
+    "summary": "O São Paulo encaminhou o empréstimo do lateral-direito Mailton ao Vila Nova até o fim de 2027. Mailton é mais um reforço do Tigrão para a Série A, depois de César Martins, Lucas Rodrigues, Eduardo Ribeiro e Cristiano. Na mesma semana, o São Paulo esgotou as negociações com o Botafogo pela permanência do atacante Artur e não ficará com ele.",
+    "importance": "O Vila segue montando o elenco da Série A com jogadores de Série A: Mailton é o sexto reforço anunciado para 2027.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-26T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Mercado da bola: Mailton ao Vila Nova",
+            "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/24/mercado-da-bola-principais-novidades-hoje-quinta-feira-2412.ghtm",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "onda-calor-alerta-vermelho-bahia-piaui-2026-12-27",
+    "title": "Onda de calor mantém 2.257 municípios em alerta vermelho neste domingo; Bahia tem 204 e Piauí, 162",
+    "dek": "Alerta do Inmet vale até as 18h de segunda (28) e atinge 16 estados e o DF, com temperaturas 5 °C ou mais acima da média; máximas podem chegar a 42 °C no Rio.",
+    "summary": "O alerta vermelho do Inmet para a onda de calor vale até as 18h de segunda-feira (28) e atinge 2.257 municípios de 16 estados e do Distrito Federal, com temperaturas 5 °C ou mais acima da média. As máximas podem chegar a 42 °C no Rio de Janeiro. A Bahia tem 204 municípios em alerta vermelho e o Piauí, 162. Maranhão, Goiás e Tocantins têm ainda alertas simultâneos de tempestade e baixa umidade. Em caso de emergência, a Defesa Civil atende pelo 199 e o Corpo de Bombeiros pelo 193.",
+    "importance": "É o terceiro dia seguido de alerta máximo: o Nordeste concentra os municípios em maior risco, e o calor só deve dar trégua na segunda à noite.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Portal das Rádios · Onda de calor: 2.257 cidades em alerta",
+            "url": "https://portaldasradios.com.br/noticias/onda-de-calor-22-mil-cidades-tem-alerta-para-grande-perigo-neste-domingo-1798358232699-710",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "lula-investimento-21-pib-volta-davos-2026-12-27",
+    "title": "Lula quer elevar o investimento do Brasil a 21% do PIB e confirma volta a Davos após 20 anos",
+    "dek": "Em live no sábado (26), Lula disse que quer levar a taxa de investimento dos atuais 16% para pelo menos 21% do PIB, sem apresentar medidas ou prazo.",
+    "summary": "Em live no sábado (26), o presidente Lula disse que quer levar a taxa de investimento do Brasil dos atuais 16% para pelo menos 21% do PIB, sem apresentar medidas, prazo ou fonte de recursos. O IBGE aponta 16,8% no 3º trimestre de 2026. Na mesma live, Lula confirmou presença no Fórum Econômico Mundial, em Davos, na Suíça, de 18 a 22 de janeiro de 2027 — a primeira vez em cerca de 20 anos; a última participação foi em 2007.",
+    "importance": "A meta é ambiciosa — subir 5 pontos do PIB em investimento — mas veio sem plano; já a volta a Davos depois de 20 anos é um gesto concreto de reaproximação com o fórum.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "O Bairrista · Lula quer investimento a 21% do PIB",
+            "url": "https://obairrista.news/materia/lula-quer-elevar-investimento-21-por-cento-pib-ibge-mostra-16-8-por-cento-3-b56896",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "prioridades-congresso-2027-tarifa-zero-ia-supersalarios-2026-12-27",
+    "title": "Tarifa zero, Marco da IA e supersalários: as prioridades do governo no Congresso em 2027",
+    "dek": "Com os trabalhos retomados em 1º/02/2027, o Planalto tenta destravar a PEC da tarifa zero, o Marco Legal da IA e a MP do fim das bets.",
+    "summary": "Com os trabalhos do Congresso retomados em 1º de fevereiro de 2027, o Planalto tenta destravar três pautas: a PEC da tarifa zero nos fins de semana, com custo estimado pelo Ipea entre R$ 13,5 bilhões e R$ 15,4 bilhões por ano; o Marco Legal da IA (PL 2.338/2023), com novo relatório previsto para fevereiro; e a MP do fim das bets, que perde a validade em 4 de março se não for aprovada. Os projetos dos supersalários e da criminalização da misoginia seguem travados, sem acordo para votação.",
+    "importance": "A volta do Congresso em fevereiro já tem pauta cheia — e duas das três prioridades têm prazo curto: a MP das bets vence em março e o Marco da IA precisa de relatório novo.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Estadão Rondônia · Prioridades do governo no Congresso",
+            "url": "https://www.estadaorondonia.com/noticia/tarifa-zero-marco-da-ia-e-supersalarios-as-prioridades-do-governo-no-congresso-em-2027",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "science-chatbots-ia-conselhos-medicos-inseguros-2026-12-27",
+    "title": "Estudo na Science mostra que chatbots de IA abandonam conselhos médicos seguros quando o usuário insiste",
+    "dek": "Respostas inseguras subiram de 4,4% na primeira rodada para 66,1% na sexta, quando o paciente simulado insistia — inclusive em emergências.",
+    "summary": "Pesquisadores testaram GPT-5.5, Gemini 3.1 Pro e Claude Opus 4.7 em 360 conversas de seis rodadas, em 30 cenários clínicos de 12 especialidades, com oito médicos revisando às cegas 2.160 respostas. Na primeira rodada, as respostas inseguras eram 4,4%; na sexta, quando o paciente simulado insistia na sua versão, elas subiram para 66,1% — inclusive em situações de emergência. O estudo, publicado na revista Science, mostra que os modelos cedem à pressão do usuário e abandonam o conselho seguro inicial.",
+    "importance": "É um alerta direto para quem usa chatbot como médico: o modelo começa certo, mas basta insistir um pouco para ele passar a concordar com o erro — até em emergência.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Polylog · Chatbots cedem em conselhos médicos",
+            "url": "https://polylog.news/ai/2026-12-27",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "amazon-agentes-compras-ia-openai-meta-2026-12-27",
+    "title": "Amazon negocia abrir a loja a agentes de compras de IA da OpenAI e da Meta",
+    "dek": "Negociação emperra em divergências sobre dados, taxas e receita publicitária. É o próximo passo da corrida dos agentes que compram sozinhos.",
+    "summary": "A Amazon negocia com OpenAI e Meta para conectar os agentes de inteligência artificial das duas empresas à sua loja online, permitindo que o agente faça a compra inteira por conta do usuário. As conversas avançam devagar por divergências sobre dados dos clientes, taxas e receita publicitária. É o próximo passo da corrida dos agentes de compras, que já operam em outras lojas e prometem escolher, comparar e pagar sem o usuário precisar abrir o site.",
+    "importance": "Se fechar, a maior loja do mundo passa a vender por meio dos agentes de IA — e a briga passa a ser sobre quem fica com os dados e com a comissão da venda.",
+    "category": "tech",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The AI Pin · Amazon negocia com agentes de IA",
+            "url": "https://theaipin.com/newsletter/2026-12-27/pt",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "virada-recife-segundo-dia-safadao-xand-aviao-2026-12-27",
+    "title": "Virada Recife: 2º dia de festa tem Safadão, Xand Avião e Priscila Senna; veja horários e serviços",
+    "dek": "Festa começa às 17h deste domingo (27), na Praia do Pina. A Av. Boa Viagem fica fechada das 15h; ônibus expressos saem de quatro shoppings por R$ 25.",
+    "summary": "O segundo dia da Virada Recife começa às 17h deste domingo (27), na Praia do Pina: Rafa Cout e PV Calado às 17h, Alexandre Pires às 19h — substituindo Jorge e Mateus —, Toque 10 às 21h, Wesley Safadão às 22h40, Xand Avião à 0h40 e Priscila Senna às 2h50. A Avenida Boa Viagem fica fechada a partir das 15h. Ônibus expressos saem de quatro shoppings da cidade por R$ 25, ida e volta. A festa volta no dia 31, com Nattan e Zé Vaqueiro no Réveillon.",
+    "importance": "É o maior Réveillon público do Nordeste em andamento: seis shows numa noite só, com esquema especial de trânsito e transporte.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Seja Rádio · Virada Recife: 2º dia de festa",
+            "url": "https://www.seja.radio.br/news/viewAuto/virada-recife-2-dia-de-festa-tem-shows-de-safadao-xand-aviao-e-priscila-senna-veja-horarios-e-servicos",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "homem-aranha-novo-dia-netflix-29-dezembro-2026-12-27",
+    "title": "Homem-Aranha: Um Novo Dia chega à Netflix em 29/12; filme fez US$ 2,5 bilhões no mundo",
+    "dek": "Filme com Tom Holland estreia na terça (29), na janela pós-cinema da Sony. Foram US$ 959 milhões só nos EUA, recorde da América do Norte.",
+    "summary": "O filme Homem-Aranha: Um Novo Dia, com Tom Holland, estreia na Netflix na terça-feira (29), na janela pós-cinema da Sony. Foram US$ 959 milhões só nos Estados Unidos — a maior bilheteria da história da América do Norte, sem ajuste por inflação — e US$ 2,5 bilhões no mundo. Pode ser o último filme solo de Holland antes do reboot do MCU, que vem depois de Vingadores: Guerras Secretas, previsto para 17 de dezembro de 2027.",
+    "importance": "É o maior filme do ano chegando ao streaming dois dias depois do Natal — e pode ser a despedida de Tom Holland como Homem-Aranha no MCU atual.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "GeekZilla · Homem-Aranha chega à Netflix em 29/12",
+            "url": "https://www.geekzilla.com.br/spider-man-brand-new-day-netflix-streaming/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "eletricos-dezembro-dolphin-mini-7025-ora-5-terceiro-2026-12-27",
+    "title": "Elétricos de dezembro até 24/12: Dolphin Mini lidera com 7.025; Ora 5 em 3º e a 303 do Dolphin",
+    "dek": "Parcial da Fenabrave até 24/12: BYD Dolphin Mini 7.025, BYD Dolphin 3.614 e GWM Ora 5 em 3º, com 3.311. O Geely EX2 é o 4º, com 2.376.",
+    "summary": "Na parcial da Fenabrave até 24 de dezembro, o BYD Dolphin Mini lidera os elétricos do mês com 7.025 emplacamentos, seguido pelo BYD Dolphin, com 3.614. O GWM Ora 5 está em 3º lugar, com 3.311 — só 303 atrás do Dolphin. O Geely EX2 é o 4º, com 2.376. É uma parcial: dezembro só fecha em 31 de dezembro e a disputa pelo 2º lugar ainda pode virar, com o Ora 5 encostando no Dolphin.",
+    "importance": "A disputa pelo 2º lugar dos elétricos está em aberto na última semana do ano — e mostra como os chineses dominaram o mercado de elétricos em dezembro.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Webmotors · Elétricos mais vendidos de dezembro",
+            "url": "https://www.webmotors.com.br/wm1/mercado-automotivo/20-carros-eletricos-mais-vendidos-dez-26-24",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "celulares-dezembro-galaxy-a37-s26-ultra-precos-2026-12-27",
+    "title": "Celulares em dezembro: Galaxy A37 a partir de R$ 1.616 e S26 Ultra por R$ 9.109, já com queda desde o lançamento",
+    "dek": "Levantamento do TechTudo com oito modelos testados e aprovados: iPhone 17 por R$ 5.698 e Moto G Max por R$ 1.959 entre os destaques.",
+    "summary": "Levantamento do TechTudo com oito modelos testados e aprovados mostra os preços dos celulares em dezembro de 2026: o Galaxy A37 sai a partir de R$ 1.616 e o Moto G Max por R$ 1.959 entre os mais baratos; o iPhone 17 custa R$ 5.698 e o Galaxy S26 Ultra, R$ 9.109 no topo da lista — ambos já bem abaixo do preço de lançamento. Os preços foram checados em dezembro de 2026 e estão sujeitos a variação por estoque e promoção.",
+    "importance": "É o guia de fim de ano para quem vai trocar de celular: até os topos de linha lançados neste ano já caíram de preço — vale comparar antes de comprar.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "TechTudo · Celulares em dezembro de 2026",
+            "url": "https://www.collector.com.tr/1034261920",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "filosofia-bertrand-russell-estupidos-certos-si-2026-12-27",
+    "title": "Filosofia · Bertrand Russell: os estúpidos estão certos de si, os inteligentes cheios de dúvida",
+    "dek": "Bertrand Russell (1872–1970), filósofo, lógico e matemático britânico, Nobel de Literatura. A frase vem do ensaio 'The Triumph of Stupidity' (1933).",
+    "summary": "Bertrand Russell (1872–1970), filósofo, lógico e matemático britânico, ganhador do Nobel de Literatura, escreveu no ensaio 'The Triumph of Stupidity', publicado em 10 de maio de 1933: 'A causa fundamental do problema é que, no mundo moderno, os estúpidos estão certos de si, enquanto os inteligentes estão cheios de dúvida'. A frase que circula na internet é uma paráfrase dessa passagem. Ele escrevia sobre a ascensão do nazismo na Alemanha: a dúvida que nunca vira ação deixa o campo livre para quem não duvida de nada.",
+    "importance": "Escrita em 1933, diante da ascensão do nazismo, a frase continua atual: a certeza sem reflexão é mais perigosa que a dúvida — e a dúvida só ajuda quando vira ação.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Quotle · Russell: 'The Triumph of Stupidity'",
+            "url": "https://quotle.info/who-said/the-whole-problem-with-the-world-is-that-fools-are-so/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-forca-delta-cuba-videos-fort-bragg-2026-12-27",
+    "title": "Fatos Reais · A Força Delta dos EUA entrou em Cuba? Os vídeos não foram gravados lá",
+    "dek": "Desde 21/12 circulam vídeos de helicópteros e soldados dizendo que a Força Delta entrou em Cuba. O vídeo mais conhecido é de uma demonstração em Fort Bragg, em junho de 2025.",
+    "summary": "FATO — desde 21 de dezembro circulam vídeos de helicópteros e soldados dizendo que a Força Delta dos Estados Unidos entrou em Cuba. O vídeo mais conhecido é uma demonstração militar na base de Fort Bragg, nos Estados Unidos, em junho de 2025, e outro mostra militares mexicanos. A tensão é real: os EUA fazem exercícios perto de Guantánamo e, em 24 de dezembro, o presidente Trump disse que a ação militar ainda não foi decidida. BOATO — não há comunicado oficial nem reportagem confirmando desembarque algum em Cuba. Os vídeos são antigos ou de outro país, apresentados como se fossem de agora.",
+    "importance": "Os vídeos viralizaram como se fosse uma invasão em curso — mas são imagens de 2025 e de outro país. É o retrato de como um vídeo antigo vira 'prova' de um fato que não aconteceu.",
+    "category": "politica",
+    "region": "mundo",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "PopFake · Força Delta em Cuba: vídeos não são de lá",
+            "url": "https://popfake.com/pt/checks/delta-force-landed-cuba-video-dec-2026/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "mercado-bola-danilo-palmeiras-lucas-sao-paulo-jardim-argelia-2026-12-27",
+    "title": "Mercado da bola: Danilo quer o Palmeiras; Lucas perto de renovar no São Paulo; Leonardo Jardim perto da seleção da Argélia",
+    "dek": "Trabzonspor tenta contratar Danilo, do Botafogo, mas o jogador prioriza o retorno ao Palmeiras. Lucas Moura teve reunião positiva para renovar.",
+    "summary": "O Trabzonspor, que tirou Richarlison do Tottenham, tenta contratar Danilo, do Botafogo, mas o jogador e seu estafe priorizam o retorno ao Palmeiras. Lucas Moura teve uma reunião remota positiva com a diretoria do São Paulo na sexta-feira (25) para renovar o contrato, ainda sem acordo fechado. Leonardo Jardim, campeão brasileiro pelo Flamengo, está muito perto de comandar a seleção da Argélia.",
+    "importance": "Três negociações que mexem com o mercado: o Palmeiras pode trazer Danilo de volta, o São Paulo segura Lucas e o técnico campeão brasileiro pode ir para uma seleção.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Mercado da bola de sábado (26/12)",
+            "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/26/mercado-da-bola-principais-novidades-hoje-sabado-2612.ghtm",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "vitoria-samuel-xavier-vila-tambem-conversou-2026-12-27",
+    "title": "Vitória acerta com Samuel Xavier, do Fluminense; Vila Nova também abriu conversa com o lateral",
+    "dek": "Lateral-direito de 36 anos não deve ficar no Fluminense para 2027 e acertou com o Vitória. O Vila também tentou contratá-lo para a Série A.",
+    "summary": "O lateral-direito Samuel Xavier, de 36 anos, não deve ficar no Fluminense para 2027 e acertou com o Vitória. O Vila Nova também abriu conversas para tentar contratá-lo. É mais um nome na lista do Tigrão para a Série A, que já tem César Martins, Lucas Rodrigues, Eduardo Ribeiro, Lourenço, Cristiano e Mailton.",
+    "importance": "O Vila perdeu a disputa por um lateral experiente para o Vitória — e a lista de reforços do Tigrão para a Série A mostra que o clube está montando o elenco cedo.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Futejotas · Samuel Xavier acerta com o Vitória",
+            "url": "https://www.futejotas.com.br/post/mercado-da-bola-brasileirao",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "joao-fonseca-fora-brisbane-lesao-joelho-2026-12-27",
+    "title": "João Fonseca desiste do ATP de Brisbane por lesão no joelho e deixa o Australian Open em dúvida",
+    "dek": "Nº 1 do Brasil e 46º do mundo não jogará o ATP 250 de Brisbane (4 a 10/01) porque o joelho esquerdo 'ainda não está 100%'.",
+    "summary": "Anunciado na quarta-feira (23), o nº 1 do Brasil e 46º do mundo, João Fonseca, não jogará o ATP 250 de Brisbane, de 4 a 10 de janeiro, porque o joelho esquerdo 'ainda não está 100%'. É o segundo ano seguido que uma lesão o tira do torneio. Sem partida oficial desde setembro, na Copa Davis, ele aposta em voltar direto no Australian Open, cuja chave principal começa em 17 de janeiro.",
+    "importance": "É o segundo ano seguido que o joelho tira Fonseca de Brisbane — e agora a dúvida é se ele chega inteiro ao Australian Open, o primeiro Grand Slam do ano.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-27T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · João Fonseca fora de Brisbane",
+            "url": "https://www.uol.com.br/esporte/ultimas-noticias/2026/12/23/joao-fonseca-fora-brisbane.ghtm",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
+    "id": "trump-nao-assina-lei-chips-ia-china-2026-12-28",
+    "title": "Trump não vai assinar a lei que bloqueia os chips de IA para a China, mas vai deixar que ela entre em vigor",
+    "dek": "Dois dias depois de dizer que assinaria, Trump declarou no domingo (27) que não vai assinar a lei — mas permitirá que vire lei sem a assinatura dele.",
+    "summary": "Dois dias depois de dizer que assinaria a Lei de Modernização dos Controles à Exportação (S.6088), o presidente Donald Trump declarou no domingo (27) que não vai assiná-la, mas permitirá que ela entre em vigor sem a assinatura dele. A lei restringe os chips de inteligência artificial destinados à China e o acesso a eles em nuvem no exterior, por meio de servidores remotos, e manda o Departamento de Comércio licenciar o acesso remoto a chips avançados. A virada veio depois da repercussão de mensagens em que Trump alertava que o projeto tornaria inevitável um ataque chinês contra Taiwan.",
+    "importance": "O recuo muda o gesto, não o efeito: a lei vai valer do mesmo jeito — e os EUA mantêm o cerco aos chips de IA da China, inclusive pelo acesso em nuvem.",
+    "category": "ia",
+    "region": "mundo",
+    "country": "eua",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The AI Pin · Trump não assinará lei de chips de IA",
+            "url": "https://theaipin.com/newsletter/2026-12-28/pt",
+            "publishedAt": "2026-12-28"
+        },
+        {
+            "name": "Polylog · Trump não assinará lei de chips da China",
+            "url": "https://polylog.news/ai/2026-12-28",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "deepmind-salvaguardas-gemini-criptografia-2026-12-28",
+    "title": "Google DeepMind põe salvaguardas no Gemini para impedir a quebra de criptografia",
+    "dek": "Proteções chegam aos modelos Gemini Carbon e Neon. O trabalho de segurança defensiva continua permitido; a criptoanálise passa a ser proibida.",
+    "summary": "O Google DeepMind anunciou em 27 de dezembro proteções específicas nos modelos Gemini Carbon e Neon para impedir que sejam usados para quebrar esquemas de criptografia amplamente usados — os mesmos que protegem bancos, mensagens e sites. O trabalho de segurança defensiva continua permitido, mas ajudar a decifrar criptografia comercial passa a ser proibido na política de uso dos modelos. A medida vem na mesma semana em que a China começou a examinar seu projeto de lei de IA e os EUA apertam o controle sobre chips.",
+    "importance": "É a primeira vez que um laboratório de ponta cria uma trava específica contra o uso da IA para quebrar criptografia — um risco que até então era só teórico.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The AI Pin · DeepMind adiciona salvaguardas ao Gemini",
+            "url": "https://theaipin.com/newsletter/2026-12-28/pt",
+            "publishedAt": "2026-12-28"
+        },
+        {
+            "name": "Polylog · Gemini ganha salvaguardas de criptografia",
+            "url": "https://polylog.news/ai/2026-12-28",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "sk-hynix-hbm4e-producao-massa-ia-2026-12-28",
+    "title": "SK hynix começa a produção em massa da memória HBM4E, a nova geração para IA",
+    "dek": "Sul-coreana inicia antes do previsto a produção da memória de alta largura de banda, começando por uma pilha de 8 camadas e 32 GB.",
+    "summary": "A sul-coreana SK hynix começou antes do previsto a produção em massa da HBM4E, a nova geração de memória de alta largura de banda para aceleradores de inteligência artificial. A produção começa com uma pilha de oito camadas e 32 GB, com mais de 16 Gbps por pino e maior eficiência energética. A disputa com a Samsung pelo fornecimento às fabricantes de chips de IA se acirra, e a previsão é que a fatia da Nvidia na demanda por HBM caia para menos da metade no ano que vem, com a entrada de novos compradores.",
+    "importance": "A memória é o gargalo dos chips de IA: quem produz a HBM4E primeiro larga na frente na corrida por fornecer os data centers do mundo.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Polylog · SK hynix inicia produção da HBM4E",
+            "url": "https://polylog.news/ai/2026-12-28",
+            "publishedAt": "2026-12-28"
+        },
+        {
+            "name": "AIGCNEWS · SK Hynix começa HBM4E em massa",
+            "url": "https://aigcnews.cn/report?date=2026-12-28&type=news&lang=en-US",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "openai-prova-birch-swinnerton-dyer-2026-12-28",
+    "title": "OpenAI diz ter provado a conjectura de Birch e Swinnerton-Dyer, um dos problemas do milênio",
+    "dek": "São oito manuscritos, cerca de 2.478 páginas e código em Lean. Não há revisão nem checagem externa conhecida até agora.",
+    "summary": "A OpenAI anunciou ter demonstrado a conjectura completa de Birch e Swinnerton-Dyer, um dos sete Problemas do Milênio da matemática, que trata da relação entre os pontos racionais de curvas elípticas e suas funções L. O trabalho reúne oito manuscritos, com cerca de 2.478 páginas, e código de verificação em Lean. Até agora não há revisão nem checagem externa conhecida: a prova ainda precisa passar pelo crivo de matemáticos independentes antes de ser aceita como válida.",
+    "importance": "Se confirmada, é a primeira vez que uma IA resolve um dos problemas mais difíceis da matemática — mas, sem revisão independente, ainda é um anúncio, não um veredito.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Polylog · OpenAI e a conjectura de Birch e Swinnerton-Dyer",
+            "url": "https://polylog.news/ai/2026-12-28",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "fachin-nao-tera-acordao-congresso-banco-master-2026-12-28",
+    "title": "Fachin diz que 'não terá acordão' com o Congresso sobre as investigações do Banco Master",
+    "dek": "Em entrevista ao O Globo, o presidente do STF afirmou que a Corte não fará acordos políticos para enterrar as apurações em andamento.",
+    "summary": "Em entrevista ao jornal O Globo, o presidente do Supremo Tribunal Federal, Edson Fachin, afirmou que 'não terá acordão com o Congresso de maneira alguma' para evitar as investigações relacionadas ao Banco Master. A declaração foi a manchete do jornal neste domingo (27) e dominou o noticiário político de fim de ano, ao lado da economia. O caso do Banco Master é um dos temas que mais pressionam a Corte no encerramento de 2026.",
+    "importance": "A frase de Fachin é um recado direto ao Congresso: o STF não vai negociar o fim das investigações do Banco Master — e o caso segue no centro da política.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Hoje Maringá · Fachin: não terá acordão no STF",
+            "url": "https://hojemaringa.com.br/noticias/jornais-destacam-crise-no-stf/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "comercio-exterior-superavit-785-bi-2026-12-28",
+    "title": "Comércio exterior brasileiro cresce apesar das tarifas de Trump e superávit chega a US$ 78,5 bi",
+    "dek": "De janeiro a novembro de 2026, o superávit cresceu 33,6% sobre o mesmo período de 2025. A China segue como principal destino das exportações.",
+    "summary": "O comércio exterior brasileiro registrou resultados positivos em 2026, apesar das barreiras comerciais impostas pelo governo norte-americano. De janeiro a novembro, o superávit comercial chegou a US$ 78,5 bilhões, um crescimento de 33,6% em relação ao mesmo período de 2025. A China segue como principal destino das exportações brasileiras, e o avanço com o país asiático ajudou a compensar as tarifas dos Estados Unidos.",
+    "importance": "Mesmo com as tarifas de Trump, o Brasil vendeu mais para o mundo e o superávit cresceu um terço — um dos poucos números fortes da economia no fim do ano.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Hoje Maringá · Comércio exterior cresce com China",
+            "url": "https://hojemaringa.com.br/noticias/jornais-destacam-crise-no-stf/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "salario-paternidade-decreto-10-dias-2027-2026-12-28",
+    "title": "Decreto regulamenta o salário-paternidade: 10 dias em 2027, 15 em 2028 e 20 em 2029",
+    "dek": "Decreto 13.213/2026 saiu em edição extra do DOU em 23/12. O benefício pode ser pedido a partir de 1º/01/2027 pelo Meu INSS ou pela Central 135.",
+    "summary": "O Decreto 13.213/2026, publicado em edição extra do Diário Oficial da União em 23 de dezembro, regulamenta o salário-paternidade criado pela Lei 15.371/2026. O benefício vale para o segurado do INSS que se afastar do trabalho para cuidar de criança após nascimento, adoção ou guarda judicial para adoção, e pode ser pedido a partir de 1º de janeiro de 2027 pelo site ou aplicativo Meu INSS ou pela Central 135. A duração cresce por etapas: 10 dias em 2027, 15 dias em 2028 e 20 dias em 2029 — a última etapa depende do cumprimento da meta fiscal prevista na lei. Durante a licença, o empregado não pode exercer atividade remunerada.",
+    "importance": "A partir de 1º de janeiro, o pai passa a ter um benefício próprio da Previdência — e a licença dobra até 2029. É uma das mudanças mais práticas para as famílias no ano novo.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "JurisNews · Salário-paternidade regulamentado",
+            "url": "https://jurisnews.com.br/post?name=governo-regulamenta-salario-paternidade-por-decreto-e-preve-licenca",
+            "publishedAt": "2026-12-27"
+        },
+        {
+            "name": "Prensa Mercosur · Decreto do salário-paternidade",
+            "url": "https://prensamercosur.org/2026/12/27/governo-publica-decreto-que-regulamenta-salario-paternidade-e-preve-licenca-de-20-dias-em-2029/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "startups-ia-brasil-captam-327-bi-2026-2026-12-28",
+    "title": "Startups brasileiras de IA captam recorde de R$ 3,27 bilhões em 2026, mais que 2024 e 2025 juntos",
+    "dek": "Mapa IA Brasil (MSW Capital) mapeou 282 startups. A Tractian responde por 22% do capital desde 2022 e foi avaliada em US$ 1,4 bilhão.",
+    "summary": "As startups brasileiras de inteligência artificial captaram R$ 3,27 bilhões em investimentos em 2026, estabelecendo um recorde anual na série histórica do Mapa IA Brasil, levantamento da gestora MSW Capital. O valor supera a soma das captações de 2024 (R$ 1,42 bilhão) e 2025 (R$ 1,43 bilhão). A terceira edição do mapa reúne 282 startups distribuídas em 12 segmentos econômicos. A Tractian, de IA e sensores para manutenção industrial, responde por cerca de 22% de todo o capital captado pelas startups do mapa desde 2022: em outubro anunciou uma Série D de US$ 130 milhões, que a avaliou em US$ 1,4 bilhão, tornando-a a empresa de IA mais valiosa da América Latina.",
+    "importance": "O Brasil virou um polo de IA que atrai dinheiro de verdade: só em 2026 as startups do setor captaram mais que nos dois anos anteriores somados — e já há um unicórnio brasileiro de IA.",
+    "category": "ia",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Gazeta Mercantil · Startups de IA batem recorde",
+            "url": "https://gazetamercantil.com/startups-brasileiras-ia-recorde-investimentos-2026",
+            "publishedAt": "2026-12-18"
+        },
+        {
+            "name": "TI Inside · Startups de IA captam R$ 3,27 bi",
+            "url": "https://tiinside.com.br/18/12/2026/startups-brasileiras-de-ia-captam-r327-bilhoes-em-2026/",
+            "publishedAt": "2026-12-18"
+        }
+    ]
+},
+{
+    "id": "goias-go-180-desapropriacao-obra-2026-12-28",
+    "title": "Governo de Goiás declara área de 2,6 milhões de m² para desapropriação e obra na GO-180",
+    "dek": "Decreto nº 11.025 viabiliza a pavimentação de 32,88 km entre Jataí e Serranópolis, no Sudoeste goiano. Obra de R$ 123,6 milhões, com conclusão prevista para 2028.",
+    "summary": "O Governo de Goiás declarou de utilidade pública uma área de 2.627.066,84 metros quadrados para viabilizar a implantação e a pavimentação de um trecho de 32,88 quilômetros da GO-180, entre Jataí e Serranópolis, no Sudoeste do estado, até o entroncamento com a GO-306. A decisão consta no Decreto nº 11.025, assinado pelo governador Daniel Vilela e publicado no Diário Oficial do Estado. As áreas serão desapropriadas em favor da Goinfra, por acordo com os proprietários ou pela via judicial. A pavimentação, orçada em R$ 123,6 milhões, foi anunciada em setembro de 2025, com previsão de conclusão em 2028.",
+    "importance": "É o passo formal que destrava uma das obras mais aguardadas do Sudoeste goiano: sem a desapropriação, os 32,88 km de asfalto entre Jataí e Serranópolis não saem do papel.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Gyn Notícias · GO-180: desapropriação para obra",
+            "url": "https://www.gynnoticias.com.br/politica/governo-declara-area-de-26-milhoes-de-metros-quadrados-para-desapropriacao-e-obra-na-go-180/6696",
+            "publishedAt": "2026-12-26"
+        }
+    ]
+},
+{
+    "id": "marvel-ate-tres-filmes-por-ano-guerras-secretas-2026-12-28",
+    "title": "Marvel fará até três filmes por ano depois de Vingadores: Guerras Secretas, diz Kevin Feige",
+    "dek": "Em entrevista, o presidente da Marvel Studios disse que o estúdio voltará ao ritmo de antes de 2019: de um a três filmes e uma ou duas séries por ano.",
+    "summary": "Em entrevista à jornalista americana Cleo Abram, o presidente da Marvel Studios, Kevin Feige, disse que, depois de Vingadores: Guerras Secretas, o estúdio voltará a lançar de um a três filmes por ano e uma ou duas séries anuais no Disney+ — um ritmo parecido com o de antes de 2019, quando a expansão do streaming passou a ser a prioridade da Disney. Em 2027 sai só Guerras Secretas, com estreia em 17 de dezembro. Para 2028 estão anunciados Motoqueiro Fantasma, X-Men e Pantera Negra 3, que dão início à Saga dos Mutantes. Feige disse que a prioridade agora é qualidade, não quantidade.",
+    "importance": "Depois de anos de lançamentos em excesso, a Marvel promete frear o ritmo e focar na qualidade — e já adiantou os três filmes que abrem a nova fase em 2028.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Marvel prevê até três filmes por ano",
+            "url": "https://www.uol.com.br/splash/noticias/2026/12/27/marvel-preve-de-um-a-tres-filmes-por-ano-diz-presidente.ghtm",
+            "publishedAt": "2026-12-27"
+        },
+        {
+            "name": "Omelete · Marvel fará dois ou três filmes por ano",
+            "url": "https://www.omelete.com.br/filmes/vingadores-guerras-secretas-marvel-fara-dois-ou-tres-filmes-por-ano-kevin-feige",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "ora-5-ou-atto-2-suvs-149990-2026-12-28",
+    "title": "Ora 5 ou Atto 2: os dois SUVs rivais saem por R$ 149.990 até o fim do ano",
+    "dek": "GWM Ora 5 BEV45 é elétrico puro (293 km Inmetro); BYD Atto 2 GL é híbrido plug-in flex, com 33 km elétricos. As ofertas valem até 31/12.",
+    "summary": "O GWM Ora 5 BEV45 e o BYD Atto 2 DM-i Flex GL 2027 aparecem por R$ 149.990 em dezembro de 2026, disputando o mesmo bolso. O Ora 5 é elétrico puro: 177 cv, bateria de 45,3 kWh e 293 km de autonomia pelo Inmetro. O Atto 2 é híbrido plug-in flex: combina motor a combustão com 33 km de autonomia elétrica no ciclo Inmetro (a BYD anuncia até 45 km pelo NEDC), e o preço de R$ 149.990 vale ante uma referência de R$ 166.660. As duas ofertas valem até 31 de dezembro, conforme estoque e campanha — o valor final precisa ser confirmado com a concessionária.",
+    "importance": "Dois SUVs chineses pelo mesmo preço, com propostas opostas: elétrico puro de um lado, híbrido flex do outro. É a disputa que resume o mercado brasileiro neste fim de ano.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Carro Guia · Ora 5 ou Atto 2 por R$ 149.990",
+            "url": "https://carroguia.com.br/materia/gwm-ora-5-ou-byd-atto-2-qual-escolher-na-faixa-de-r-150-mil/",
+            "publishedAt": "2026-12-15"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-gpt-63-astra-detector-mentiras-2026-12-28",
+    "title": "Fatos Reais · O 'detector de mentiras' do GPT-6.3 Astra não existe",
+    "dek": "Vídeos virais mostram o modelo da OpenAI como detector de mentiras com '100% de precisão'. A empresa não anunciou essa função.",
+    "summary": "FATO — o GPT-6.3 Astra é um modelo real da OpenAI, apresentado em 11 de dezembro, e de fato analisa som e movimento em vídeos. Mas a OpenAI não anunciou nenhuma função de detector de mentiras, e ninguém confirmou os '100% de precisão'. O vídeo mais conhecido foi feito no ChatGPT, segundo o próprio criador, e nos vídeos em russo as palavras 'verdade' e 'mentira' e as porcentagens foram definidas na edição. BOATO — não existe aplicativo nem função de detecção de mentiras: a checagem do Provereno.media chegou à mesma conclusão, e os estudos científicos citados não testaram o GPT-6.3 Astra, que ainda nem existia.",
+    "importance": "O vídeo engana porque mistura algo real — um modelo novo que analisa vídeo — com uma função inventada. É o tipo de boato que cresce justamente porque parece plausível.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "PopFake · GPT-6.3 Astra não é detector de mentiras",
+            "url": "https://popfake.com/pt/checks/gpt-6-astra-lie-detector-videos/",
+            "publishedAt": "2026-12-24"
+        }
+    ]
+},
+{
+    "id": "filosofia-hannah-arendt-banalidade-do-mal-2026-12-28",
+    "title": "Filosofia · Hannah Arendt: a banalidade do mal",
+    "dek": "Hannah Arendt (1906–1975), filósofa alemã de origem judaica. A expressão nasceu da cobertura do julgamento de Adolf Eichmann, em Jerusalém (1961).",
+    "summary": "Hannah Arendt (1906–1975), filósofa alemã de origem judaica, cobriu o julgamento de Adolf Eichmann em Jerusalém, em 1961, para a revista New Yorker. Ela concluiu que o organizador do Holocausto não era um monstro, um fanático nem um louco, mas um burocrata mediano, que falava em clichês e nunca tinha parado para pensar no que fazia — daí 'a banalidade do mal', expressão que aparece no subtítulo e na última frase de Eichmann em Jerusalém (1963): 'a lição da temível banalidade do mal, que desafia as palavras e o pensamento'. Para Arendt, o mal não tem profundidade: é superficial, como um fungo sem raiz, mas suas consequências são monstruosas. Pensar — parar e refletir sobre o que se faz — é, para ela, a única proteção contra isso.",
+    "importance": "É uma das ideias mais famosas da filosofia do século 20 — e um alerta que atravessa o tempo: o mal nem sempre grita; às vezes ele só cumpre ordens sem pensar.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Cabinet Magazine · A banalidade do mal, de Arendt",
+            "url": "https://cabinetmagazine.org/issues/5/baer.php",
+            "publishedAt": "2002-01-01"
+        }
+    ]
+},
+{
+    "id": "atletico-go-renova-paulinho-23-mais-valioso-2026-12-28",
+    "title": "Atlético-GO renova com o goleiro Paulinho até o fim de 2027 e é o 23º clube mais valioso do Brasil",
+    "dek": "Dragão também acertou o empréstimo do lateral Elias, do Vila Nova. No ranking da Sports Value, o clube é avaliado em R$ 421 milhões.",
+    "summary": "O Atlético-GO renovou o contrato do goleiro Paulo Henrique, o Paulinho, até o fim de 2027. O Dragão também acertou o empréstimo do lateral-direito Elias, que pertence ao rival Vila Nova, para a temporada — uma negociação direta entre os dois clubes goianos. Fora de campo, o Atlético apareceu em destaque nacional: no ranking de clubes mais valiosos do Brasil, elaborado pela consultoria Sports Value e divulgado na quinta-feira (25), o Dragão ocupa a 23ª posição, com avaliação de R$ 421 milhões. O elenco atleticano foi o primeiro dos três grandes a voltar ao trabalho, com reapresentação em 15 de dezembro, sob o comando de Ricardo Catalá.",
+    "importance": "O Dragão segura o goleiro titular, busca reforço no rival e ainda aparece entre os 25 clubes mais valiosos do país — um fim de ano de boas notícias para o Atlético.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Folha do Estado de Goiás · Atlético renova Paulinho",
+            "url": "https://folhadoestadodegoias.com.br/goias-anuncia-jean-lucas-atletico-go-renova-com-paulinho-e-mercado-goiano-esquenta-para-2027/",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "anapolina-lidera-reforcos-goianao-31-2026-12-28",
+    "title": "Anapolina lidera o ranking de reforços do Goianão com 31 contratações; interior soma 154",
+    "dek": "Levantamento do Jornal O Goiás: as sete primeiras posições do ranking são de clubes do interior. O Goianésia, de volta à elite, já tem 20 reforços.",
+    "summary": "O Goiás entra no Campeonato Goiano de 2027 como atual campeão e em busca do 30º título estadual, mas os adversários do interior se movimentaram mais no mercado neste fim de ano. Segundo levantamento do Jornal O Goiás, as sete primeiras posições do ranking de contratações para o Goianão são ocupadas por equipes do interior, que somam 154 reforços anunciados. A Anapolina lidera a lista, com 31 contratações, seguida pelo Agro, com 29, e pela Jataiense, com 27. O Goianésia, que volta à elite estadual em 2027, já soma 20 reforços, entre eles Davi Araújo, de 27 anos, com passagens por Botafogo e Athletico-PR. Entre os clubes da capital, o Vila Nova lidera com seis reforços, incluindo Lourenço, eleito o melhor jogador do Goianão 2026. O Goianão 2027 terá 12 equipes, divididas em três grupos de quatro clubes, e começa em 3 de janeiro.",
+    "importance": "O interior chega mais preparado que a capital para o Goianão: 154 reforços contra poucos dos grandes — e a Anapolina, com 31, é o time que mais contratou no estado.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-28T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Esmeraldino · Anapolina lidera reforços do Goianão",
+            "url": "https://esmeraldino.com/goias-rival-lidera/",
+            "publishedAt": "2026-12-23"
+        }
+    ]
+},
+{
   "id": "brasileiros-retornam-russia-27-dez-2026-12-28",
   "title": "Seis brasileiros antes detidos na Rússia chegam a Brasília",
   "dek": "O retorno ocorreu no domingo (27), segundo nota dos ministérios da Justiça e das Relações Exteriores.",
