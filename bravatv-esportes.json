@@ -5,6 +5,39 @@
       "items": [
         {
           "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-29",
+          "detail": "Paulistano × Ceisc/União Corinthians · NBB · 11:00 (Brasília)",
+          "id": "nbb-paulistano-uniao-corinthians-2026-12-29",
+          "kind": "Paulistano × Ceisc/União Corinthians · NBB · sinal previsto às 10:45",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "n2FRgMt1mCI"
+        },
+        {
+          "channelId": "UCOa-WaNwQaoyFHLCDk7qKIw",
+          "date": "2026-12-29",
+          "detail": "Itatiaiuçu Cruzeiro × Flamengo · NBB · 19:30 (Brasília)",
+          "id": "flamengotv-cruzeiro-flamengo-2026-12-29",
+          "kind": "Itatiaiuçu Cruzeiro × Flamengo · NBB · sinal previsto às 19:15",
+          "name": "Flamengo TV",
+          "status": "programado",
+          "type": "video",
+          "videoId": "ujZvY69jf4Q"
+        },
+        {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
+          "date": "2026-12-29",
+          "detail": "Corinthians × Caxias do Sul Basquete · NBB · 20:00 (Brasília)",
+          "id": "nbb-corinthians-caxias-do-sul-2026-12-29",
+          "kind": "Corinthians × Caxias do Sul Basquete · NBB · sinal previsto às 19:50",
+          "name": "NBB CAIXA",
+          "status": "programado",
+          "type": "video",
+          "videoId": "lkEhAY814pM"
+        },
+        {
+          "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
           "date": "2026-12-28",
           "detail": "Unifacisa × Basquete Cearense · NBB · 19:30 (Brasília)",
           "id": "nbb-unifacisa-basquete-cearense-2026-12-28",
