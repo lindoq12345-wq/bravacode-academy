@@ -1,6 +1,265 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "onda-calor-alerta-vermelho-1940-municipios-2026-12-29",
+    "title": "Onda de calor ganha força: Inmet mantém alerta vermelho para 1.940 municípios de 10 estados e do DF",
+    "dek": "Minas Gerais concentra 787 cidades em alerta, São Paulo 642 e o Rio 92. O Rio pode chegar a 39 °C hoje e 43 °C na quarta.",
+    "summary": "O Inmet mantém até as 23h59 desta terça-feira (29) o alerta vermelho — o mais alto da escala — para 1.940 municípios de 10 estados e do Distrito Federal. Minas Gerais concentra 787 cidades, São Paulo 642 e o Rio de Janeiro 92. Hoje o Rio pode chegar a 39 °C e São Paulo a 36 °C; na quarta-feira (30), a capital paulista pode bater 38 °C e o Rio 43 °C. A onda de calor atinge o país desde 23/12 e deve persistir até pelo menos 1º de janeiro. No Sul, há alerta de temporais com rajadas de até 70 km/h e risco de granizo. Em caso de emergência, a Defesa Civil atende pelo 199 e o Corpo de Bombeiros pelo 193.",
+    "importance": "É o alerta máximo do Inmet cobrindo quase 2 mil municípios: o calor extremo segue até o Ano-Novo e exige cuidado redobrado com hidratação, idosos e crianças.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "BlinkNews · Onda de calor ganha força em SP nesta terça",
+            "url": "https://blinknews.org/pt/news/onda-de-calor-ganha-forca-em-sp-nesta-terca-sul-tem-risco-de-temporais",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "lula-repudia-ataque-eua-cuba-onu-2026-12-29",
+    "title": "Lula repudia ataque dos EUA a Cuba e cobra reunião emergencial da ONU",
+    "dek": "Presidente classificou como inaceitáveis as ações militares americanas contra Cuba na madrugada de segunda (28).",
+    "summary": "O presidente Luiz Inácio Lula da Silva classificou como inaceitáveis as ações militares dos Estados Unidos contra Cuba, na madrugada de segunda-feira (28), afirmou que elas afrontam a América Latina e cobrou nesta segunda (28) uma reunião urgente do Conselho de Segurança da ONU. Brasil, Canadá e México pediram aos EUA que evitem novos ataques e cobraram respeito à autodeterminação de Cuba.",
+    "importance": "É o Brasil reagindo no mais alto nível a uma ação militar americana na vizinhança — e levando o caso ao Conselho de Segurança da ONU.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "O Fio · Lula repudia ataque dos EUA a Cuba",
+            "url": "https://juninmd.github.io/fast-news/edicoes/2026-12-29-manha",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "china-primeira-lei-ia-81-artigos-2026-12-29",
+    "title": "China começa a debater sua primeira lei abrangente de IA: 6 capítulos e 81 artigos",
+    "dek": "Projeto foi submetido à primeira leitura em 28/12 e propõe governança por níveis, com regras especiais para a 'IA crítica'.",
+    "summary": "O Comitê Permanente da Assembleia Popular Nacional da China submeteu em 28/12 à primeira leitura o projeto de Lei de Inteligência Artificial, com 6 capítulos e 81 artigos. O texto propõe governança por níveis e categorias, com regras especiais para a 'IA crítica' e definição de responsabilidades legais. Ainda é só o início do trâmite — o texto completo não foi divulgado e a lei não está aprovada; a sessão vai de 28 a 31/12.",
+    "importance": "É a primeira lei de IA da China — e o modelo que Pequim escolher vai influenciar a regulação de inteligência artificial no mundo inteiro.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "DPeakM · China começa a debater sua primeira lei de IA",
+            "url": "https://dpeakm.com/pt/daily/2026-12-29/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "mistral-invasao-sandboxes-vibe-anthropic-umber-finch-2026-12-29",
+    "title": "Mistral confirma invasão de sandboxes do Vibe e Anthropic desativa módulo oculto do Claude Desktop",
+    "dek": "Invasor acessou sandboxes temporários criados em 3 e 4/11; clientes foram orientados a trocar credenciais.",
+    "summary": "A Mistral confirmou em 27/12 que um invasor não identificado acessou um número limitado de sandboxes temporários do assistente Vibe, criados em 3 e 4/11, e orientou clientes a trocar credenciais. No mesmo fim de semana, a Anthropic desativou o módulo 'Umber Finch' do Claude Desktop, que examinava características do dispositivo — a versão 20.3155.2, de 28/12, já não o contém. O Google DeepMind também começou a bloquear o uso do Gemini para quebrar criptografia.",
+    "importance": "Dois alertas de segurança no mesmo fim de semana: um assistente de IA invadido e um módulo oculto no Claude — e o recado é trocar credenciais.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Avertigoland · Mistral confirma invasão de sandboxes do Vibe",
+            "url": "https://avertigoland.com/2026/12/inteligencia-artificial-nuevas-reglas-china-gemini/",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "vivo-ai-champions-100-profissionais-ia-2026-12-29",
+    "title": "Vivo quer formar 100 profissionais de IA em 100 diretorias com o programa AI Champions",
+    "dek": "Programa criado em agosto de 2026 tem jornada de 90 dias em três etapas e descentraliza o desenvolvimento de soluções de IA.",
+    "summary": "Segundo o NeoFeed, o programa AI Champions da Vivo, criado em agosto de 2026, descentraliza o desenvolvimento de soluções de IA na operadora, com uma jornada de 90 dias em três etapas, e prevê formar 100 profissionais em 100 diretorias — a expectativa é que os ganhos cubram o custo anual dos salários do grupo.",
+    "importance": "A maior operadora do país está espalhando a IA por todas as diretorias — e apostando que 100 profissionais formados pagam o próprio salário com os ganhos.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "My2Cents · Vivo quer formar 100 profissionais de IA",
+            "url": "https://www.my2cents.ai/pt-br/news/2026-12-29/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "bc-custo-total-emprestimo-pix-2026-12-29",
+    "title": "BC determina que bancos divulguem o custo total do empréstimo com Pix",
+    "dek": "Novas regras valem desde segunda (28): o cliente tem que ver quanto vai pagar de fato pela operação.",
+    "summary": "O Banco Central estabeleceu nesta segunda-feira (28) novas regras para que os bancos informem o custo total do empréstimo contratado com Pix, deixando claro ao cliente quanto ele vai pagar de fato pela operação. A medida entra no radar do mercado junto com os indicadores de desemprego e contas públicas desta terça.",
+    "importance": "Quem pega empréstimo no Pix vai passar a ver o custo total antes de fechar — menos surpresa na fatura e mais comparação entre bancos.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "O Fio · BC determina custo total do empréstimo com Pix",
+            "url": "https://juninmd.github.io/fast-news/edicoes/2026-12-29-manha",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "brasil-crescimento-2027-cortado-recessao-tecnica-2026-12-29",
+    "title": "Previsões de crescimento do Brasil em 2027 são cortadas e risco de recessão técnica cresce",
+    "dek": "Após o PIB cair 0,4% no 3º trimestre — a primeira queda desde 2021 —, bancos passam a projetar queda também no 4º trimestre.",
+    "summary": "Após o PIB cair 0,4% no 3º trimestre de 2026 — a primeira queda desde 2021 —, Santander, ASA e Manchester Investimentos passaram a projetar também queda no 4º trimestre, o que confirmaria recessão técnica. Economistas culpam a Selic em 13,75% e o endividamento recorde das famílias; o debate agora é quando o Banco Central poderá retomar os cortes de juros, com a inflação ainda acima da meta.",
+    "importance": "Dois trimestres seguidos de queda significam recessão técnica — e a dúvida agora é quando o Banco Central vai poder baixar os juros.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Primal · Previsões de crescimento do Brasil em 2027 são cortadas",
+            "url": "https://tsunami-dev.primal.net/news/forecasters-cut-brazil-2027-growth-on-recession-risk-3051814",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "homem-aranha-novo-dia-versao-estendida-netflix-eua-2026-12-29",
+    "title": "Homem-Aranha: Um Novo Dia ganha versão estendida na Netflix dos EUA hoje; no Brasil, o filme está na HBO Max",
+    "dek": "Versão estendida tem 7 a 10 minutos de cenas inéditas, com a volta de Rosario Dawson como Claire Temple.",
+    "summary": "A Netflix dos Estados Unidos lança hoje (29) a versão estendida de Homem-Aranha: Um Novo Dia, com 7 a 10 minutos de cenas inéditas, incluindo a volta de Rosario Dawson como Claire Temple e novas cenas nos créditos que ligam o filme a Vingadores: Doutor Destino. No Brasil, o filme está na HBO Max desde 27/11 no corte original — a versão estendida foi exibida aqui nos cinemas em 3/12, como 'Homem-Aranha: Um (Novo) Novo Dia' — e ainda não há data para chegar ao streaming brasileiro.",
+    "importance": "Quem é fã do Aranha ganha quase 10 minutos inéditos — mas, por aqui, a versão estendida só passou no cinema e ainda não tem data no streaming.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Critical Hits · Homem-Aranha: Um Novo Dia chega à Netflix dos EUA",
+            "url": "https://criticalhits.com.br/cinema-e-tv/homem-aranha-um-novo-dia-chega-a-netflix-dos-eua-em-29-de-dezembro-2/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "vingadores-doutor-destino-1-5-bilhao-bilheteria-2026-12-29",
+    "title": "Vingadores: Doutor Destino passa de US$ 1,5 bilhão em bilheteria mundial",
+    "dek": "Filme somou US$ 1,542 bilhão em cerca de 12 dias e liderou o fim de semana de Natal no Brasil, com R$ 36,07 milhões.",
+    "summary": "Vingadores: Doutor Destino ultrapassou US$ 1,5 bilhão em bilheteria mundial em cerca de 12 dias — US$ 1,542 bilhão até o fim de semana de 25 a 27/12 — e segue na liderança. No Brasil, o filme arrecadou R$ 36,07 milhões entre 24 e 27/12 e liderou o fim de semana de Natal. A estreia mundial foi em 18/12.",
+    "importance": "Em menos de duas semanas, o filme já é um dos maiores da história da Marvel — e o Brasil ajudou, com o fim de semana de Natal mais forte do cinema.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "GeekMega · Vingadores: Doutor Destino passa de US$ 1,5 bilhão",
+            "url": "https://news.geekmega.com/news/vingadores-doutor-destino-passa-de-us-1-5-bilhao-e-reforca-a-forca-da-marvel-nos-cinemas",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-vini-jr-carlinhos-maia-area-vip-2026-12-29",
+    "title": "Fatos Reais · Vini Jr. e Carlinhos Maia: o caso da área VIP em Japaratinga",
+    "dek": "Carlinhos Maia e Anderson Neiff foram retirados da área VIP de um show em Japaratinga (AL). Quem deu a ordem segue sem confirmação.",
+    "summary": "FATO — na madrugada de segunda (28), durante o show do Menos é Mais na festa Mil Sorrisos, em Japaratinga (AL), o influenciador Carlinhos Maia e o cantor Anderson Neiff foram retirados da área VIP em frente ao palco. BOATO — a versão inicial, de que a ordem teria partido de Vini Jr., não é um fato confirmado: a assessoria do jogador negou que ele tenha pedido a retirada, o vocalista do Menos é Mais também negou, e o próprio Carlinhos depois disse que não sabia ao certo quem havia pedido. Há três versões em circulação (o jogador, o grupo e as famílias) e nenhuma confirmação independente; Vini Jr. ainda não havia se pronunciado.",
+    "importance": "O vídeo da retirada viralizou e a culpa caiu no Vini Jr. — mas ninguém confirmou que foi ele quem pediu, e as versões se contradizem.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "nordeste",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Quenty · Carlinhos Maia diz que Vini Jr. o tirou da área VIP",
+            "url": "https://quenty.com.br/resumo/28-dezembro-2026/carlinhos-maia-diz-que-vini-jr-o-tirou-da-area-vip-em-show-do-menos-e-mais-equipe-do-jogador-nega",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "filosofia-hume-razao-escrava-paixoes-2026-12-29",
+    "title": "Filosofia · David Hume: a razão é escrava das paixões",
+    "dek": "David Hume (1711–1776), filósofo escocês do Iluminismo. A frase é do Tratado da Natureza Humana (1739–1740), livro II, parte III, seção III.",
+    "summary": "David Hume (1711–1776), filósofo escocês do Iluminismo, escreveu no Tratado da Natureza Humana (1739–1740), livro II, parte III, seção III: \"A razão é, e deve ser apenas, a escrava das paixões, e nunca poderá aspirar a qualquer outro cargo que não o de servi-las e obedecer-lhes\". Para Hume, a razão sozinha nunca move a vontade: ela só descobre os meios e as causas, enquanto os fins das nossas ações vêm das paixões — uma inversão da ideia de que a razão deve governar os sentimentos.",
+    "importance": "É uma das frases mais famosas da filosofia — e vira o senso comum de cabeça para baixo: quem manda nas nossas decisões não é a razão, é o que sentimos.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Original Sources · Tratado da Natureza Humana, de David Hume",
+            "url": "https://www.originalsources.com/Document.aspx?DocID=AL5SPVU6NAX78UR",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "atletico-go-tres-reforcos-emprestimo-2027-2026-12-29",
+    "title": "Atlético-GO acerta três reforços por empréstimo para 2027: Bruno Matias, Ray Breno e Elias",
+    "dek": "Volante ex-Chapecoense, meia ex-Vasco e lateral ex-Vila Nova chegam para o Goianão e a Série B, com o acesso como meta.",
+    "summary": "O Atlético-GO fechou três contratações para a temporada 2027, todas por empréstimo: o volante Bruno Matias, de 27 anos, ex-Chapecoense; o meia Ray Breno, de 22 anos, ex-Vasco; e o lateral-direito Elias, ex-Vila Nova. Os reforços chegam para a disputa do Goianão — estreia em 6/1 contra o Crac, às 21h15, no Accioly — e da Série B, com o acesso como meta. O clube não deve anunciar mais nomes até o fim do ano.",
+    "importance": "O Dragão fecha o ano com o elenco quase pronto para 2027: três reforços de uma vez, todos por empréstimo, mirando a volta à Série A.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Folha do Estado de Goiás · Atlético-GO acerta três contratações para 2027",
+            "url": "https://folhadoestadodegoias.com.br/atletico-go-acerta-tres-contratacoes-para-2027-bruno-matias-ray-breno-e-elias/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "mercado-bola-jardim-argelia-rochet-miami-klauss-2026-12-29",
+    "title": "Mercado da bola: Jardim encaminha acerto com a Argélia, Rochet vai para o Inter Miami e Grêmio anuncia João Klauss",
+    "dek": "Bahia contratou Wagner Leonardo e o São Paulo liberou três laterais-esquerdos, entre eles Patryck Lanza para o Sport.",
+    "summary": "O mercado da segunda (28) teve o ex-técnico do Flamengo Leonardo Jardim com acordo encaminhado para assumir a seleção da Argélia até 2030; o goleiro Sergio Rochet acertou a saída do Internacional para defender o Inter Miami, por um ano e meio, sem custos; o Grêmio anunciou o centroavante João Klauss, ex-LA Galaxy, até o fim de 2028; o Bahia contratou o zagueiro Wagner Leonardo, ex-Grêmio, até dezembro de 2028; e o São Paulo liberou três laterais-esquerdos — Iago Borduchi, Patryck Lanza (para o Sport) e Enzo Díaz (para o Racing).",
+    "importance": "A janela mexeu com todo mundo ao mesmo tempo: técnico brasileiro rumo a uma seleção, goleiro para o time do Messi e reforços em Grêmio e Bahia.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Mercado da bola: Jardim, Rochet e Klauss",
+            "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/28/mercado-saidas-no-sao-paulo-jardim-em-nova-selecao-e-rochet-fora-do-inter.ghtm",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
+    "id": "goias-patrick-de-paula-gabigol-santos-2027-2026-12-29",
+    "title": "Goiás acerta com o volante Patrick de Paula; Gabigol fica no Santos por novo empréstimo até 2027",
+    "dek": "Volante tricampeão da Libertadores estava livre após deixar o Sport; Santos arca com 100% dos vencimentos de Gabigol.",
+    "summary": "O Goiás anunciou nesta segunda (28) a contratação do meia Patrick de Paula, de 27 anos, volante tricampeão da Libertadores que estava livre depois de deixar o Sport (defendeu Remo e Sport em 2026). No mesmo dia, Cruzeiro e Santos alinharam um novo empréstimo de Gabigol ao Peixe até dezembro de 2027, com o Santos arcando com 100% dos vencimentos do atacante, artilheiro santista em 2026 com 26 gols e 12 assistências em 53 jogos.",
+    "importance": "O Goiás reforça o meio-campo com um tricampeão da Libertadores, e o Santos garante o seu artilheiro por mais uma temporada.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-29T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "GF Esporte · Goiás acerta com Patrick de Paula; Gabigol fica no Santos",
+            "url": "https://www.gfesporte.com.br/noticias/futebol/giro-do-futebol-acordo-entre-santos-e-cruzeiro-por-gabigol-e-reformula-o-no-galo-agitam-a-segunda-feira/30491/",
+            "publishedAt": "2026-12-28"
+        }
+    ]
+},
+{
   "id": "goias-cidades-canal-unico-2026-12-29",
   "title": "Goiás prepara portal único de programas estaduais para as 246 prefeituras",
   "dek": "O lançamento de Goiás Cidades está previsto para o primeiro trimestre de 2027.",
