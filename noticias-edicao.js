@@ -1,6 +1,498 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "goias-cidades-canal-unico-2026-12-29",
+  "title": "Goiás prepara portal único de programas estaduais para as 246 prefeituras",
+  "dek": "O lançamento de Goiás Cidades está previsto para o primeiro trimestre de 2027.",
+  "summary": "A Secretaria-Geral de Governo anunciou em 28 de dezembro um catálogo digital que pretende reunir programas de pelo menos 12 áreas, com requisitos, documentos e prazos para adesão municipal. O serviço ainda está em preparação.",
+  "importance": "A proposta busca facilitar o acesso de municípios com equipes técnicas pequenas; não é um novo benefício já disponível.",
+  "category": "politica",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:59Z",
+  "breaking": false,
+  "desk": "em-alta",
+  "brazilRegion": "centro-oeste",
+  "sources": [
+    {
+      "name": "Agência Goiás · Secretaria-Geral de Governo",
+      "url": "https://agencia.go.gov.br/prefeituras-goianas-terao-canal-unico-de-acesso-a-programas-estaduais/",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Goiás prepares one portal for state programmes across its 246 municipalities",
+      "dek": "Goiás Cidades is expected to launch in the first quarter of 2027.",
+      "summary": "On December 28, the state government announced a digital catalogue intended to cover at least 12 policy areas, with eligibility requirements, documents and application deadlines for municipalities. It is still in preparation.",
+      "importance": "The proposal aims to help municipalities with small technical teams; it is not a benefit already available."
+    },
+    "zh-CN": {
+      "title": "戈亚斯州计划为246个市建立统一州级项目门户",
+      "dek": "Goiás Cidades预计于2027年第一季度上线。",
+      "summary": "12月28日，州政府宣布筹建数字目录，拟覆盖至少12个政策领域，列出市级申请的条件、文件及期限。服务仍在筹备中。",
+      "importance": "该计划旨在帮助专业人员较少的市政府，并非已经开放的新福利。"
+    },
+    "ru": {
+      "title": "В штате Гояс готовят единый портал программ для 246 муниципалитетов",
+      "dek": "Запуск Goiás Cidades ожидается в первом квартале 2027 года.",
+      "summary": "28 декабря правительство штата объявило о подготовке цифрового каталога как минимум по 12 направлениям, с требованиями, документами и сроками подачи муниципальных заявок. Сервис ещё готовится.",
+      "importance": "Инициатива призвана помочь муниципалитетам с небольшими профильными подразделениями; новая льгота пока не открыта."
+    }
+  }
+},
+{
+  "id": "goias-cemac-pacientes-janeiro-outubro-2026-12-29",
+  "title": "Cadastro de pacientes de medicamentos de alto custo cresce 57,5% em Goiás",
+  "dek": "Comparação da SES considera janeiro a outubro de 2023 e de 2026.",
+  "summary": "Segundo balanço estadual divulgado no dia 28, o número de pacientes registrados no Cemac Juarez Barbosa passou de 90.210 para 142.067. O governo aponta a oferta descentralizada em policlínicas e unidades regionais entre as medidas para facilitar o acesso.",
+  "importance": "Os números medem o cadastro no serviço, não a cura de doenças nem a disponibilidade imediata de todos os tratamentos.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:58Z",
+  "breaking": false,
+  "brazilRegion": "centro-oeste",
+  "sources": [
+    {
+      "name": "SES Goiás · balanço do Cemac",
+      "url": "https://goias.gov.br/saude/governo-de-goias-amplia-em-575-numero-de-pacientes-atendidos-pelo-cemac-juarez-barbosa/",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "High-cost medicine programme registrations rise 57.5% in Goiás",
+      "dek": "The state health department compares January–October 2023 and 2026.",
+      "summary": "According to a state report released December 28, registrations at the Juarez Barbosa centre rose from 90,210 to 142,067. The government cites decentralised provision through clinics and regional units as one measure to improve access.",
+      "importance": "The figures measure programme registrations, not recovery rates or immediate availability of every treatment."
+    },
+    "zh-CN": {
+      "title": "戈亚斯州高价药品服务登记患者增加57.5%",
+      "dek": "州卫生部门对比2023年和2026年1月至10月的数据。",
+      "summary": "根据12月28日公布的州政府报告，Juarez Barbosa中心登记人数从90,210人增至142,067人。政府称，通过综合门诊和地区机构提供分散式服务是改善可及性的措施之一。",
+      "importance": "数字反映服务登记情况，并非疾病治愈率，也不代表所有治疗均可立即获得。"
+    },
+    "ru": {
+      "title": "Число зарегистрированных пациентов программы дорогостоящих лекарств в Гоясе выросло на 57,5%",
+      "dek": "Ведомство сравнивает январь–октябрь 2023 и 2026 годов.",
+      "summary": "По опубликованному 28 декабря отчёту штата, число зарегистрированных в центре Жуареса Барбозы выросло с 90 210 до 142 067. Власти называют предоставление услуг через поликлиники и региональные учреждения одной из мер по расширению доступа.",
+      "importance": "Данные отражают регистрацию в программе, а не выздоровление или немедленную доступность всех видов лечения."
+    }
+  }
+},
+{
+  "id": "banco-central-edital-tecnico-50-vagas-2026-12-29",
+  "title": "Edital do Banco Central oferece 50 vagas para técnico",
+  "dek": "Inscrições previstas de 4 de janeiro, às 16h, a 4 de fevereiro, às 18h de Brasília.",
+  "summary": "O concurso para técnico do Banco Central foi divulgado no Diário Oficial em 28 de dezembro. O edital prevê 50 vagas e cadastro de reserva, com seleção organizada pela FGV. A taxa de inscrição informada é de R$ 70.",
+  "importance": "Os interessados devem confirmar requisitos e cronograma no edital da organizadora antes de se inscrever.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:57Z",
+  "breaking": false,
+  "desk": "vagas",
+  "sources": [
+    {
+      "name": "FGV · página oficial do concurso",
+      "url": "https://conhecimento.fgv.br/concursos/bcb26/tecnico",
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "name": "FGV · Edital 2/2026",
+      "url": "https://conhecimento.fgv.br/sites/default/files/concursos/edital-tecnico_bcn-2026.pdf",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s central bank announces 50 technician vacancies",
+      "dek": "Applications are scheduled from January 4 at 4 p.m. to February 4 at 6 p.m. Brasília time.",
+      "summary": "The technician recruitment notice was published in the official gazette on December 28. It provides for 50 positions and a reserve list, with FGV administering the selection. The stated application fee is R$70.",
+      "importance": "Candidates should check eligibility and the timetable in the organiser’s notice before applying."
+    },
+    "zh-CN": {
+      "title": "巴西央行发布50个技术员岗位招聘公告",
+      "dek": "报名预计从巴西利亚时间1月4日16时至2月4日18时。",
+      "summary": "技术员招聘公告于12月28日在官方公报发布，计划招聘50人并建立候补名单，由FGV组织选拔。公告所列报名费为70雷亚尔。",
+      "importance": "申请者应在报名前查看组织方公告，确认资格条件和时间安排。"
+    },
+    "ru": {
+      "title": "Центробанк Бразилии объявил конкурс на 50 должностей техников",
+      "dek": "Заявки планируют принимать с 4 января, 16:00, до 4 февраля, 18:00 по времени Бразилиа.",
+      "summary": "Объявление опубликовано в официальном вестнике 28 декабря. Предусмотрены 50 вакансий и резервный список; конкурс проводит FGV. Указанный взнос — 70 реалов.",
+      "importance": "Соискателям следует проверить требования и сроки в документах организатора до подачи заявки."
+    }
+  }
+},
+{
+  "id": "osba-verao-2027-salvador-2026-12-29",
+  "title": "Orquestra da Bahia anuncia temporada de verão com visitas musicais a museus",
+  "dek": "Em Salvador, oito apresentações gratuitas estão previstas de 4 a 7 de janeiro.",
+  "summary": "A programação divulgada pela OSBA em 28 de dezembro também inclui um concerto com Sidney Magal em 9 de janeiro, na Concha Acústica, e um baile-concerto em 13 de fevereiro. Os ingressos para o concerto de 9/1 foram anunciados a R$80 (inteira) e R$40 (meia).",
+  "importance": "O público pode combinar atrações gratuitas com eventos pagos, consultando o serviço oficial.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:56Z",
+  "breaking": false,
+  "desk": "entretenimento",
+  "brazilRegion": "nordeste",
+  "sources": [
+    {
+      "name": "Governo da Bahia · programação OSBA",
+      "url": "https://www.ba.gov.br/comunicacao/noticias/2026-12/386797/com-sidney-magal-verao-da-osba-2027-celebra-o-amor-musica-classica-e-o",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Bahia orchestra announces summer season with museum performances",
+      "dek": "Eight free performances are planned in Salvador from January 4 to 7.",
+      "summary": "The programme released by OSBA on December 28 also includes a January 9 concert featuring Sidney Magal at Concha Acústica and a February 13 concert ball. January 9 tickets were announced at R$80 full price and R$40 reduced price.",
+      "importance": "Visitors can combine free performances with ticketed events and consult the official schedule."
+    },
+    "zh-CN": {
+      "title": "巴伊亚交响乐团公布含博物馆演出的夏季活动",
+      "dek": "萨尔瓦多计划在1月4日至7日举行八场免费演出。",
+      "summary": "OSBA于12月28日公布的日程还包括1月9日在Concha Acústica举行、有Sidney Magal参与的音乐会，以及2月13日的音乐舞会。1月9日音乐会公布的全票为80雷亚尔、半票为40雷亚尔。",
+      "importance": "观众可搭配免费与收费活动，并查看官方日程。"
+    },
+    "ru": {
+      "title": "Оркестр Баии объявил летнюю программу с выступлениями в музеях",
+      "dek": "В Салвадоре с 4 по 7 января запланированы восемь бесплатных выступлений.",
+      "summary": "В программе OSBA от 28 декабря также значатся концерт с Сиднеем Магалом 9 января в Concha Acústica и бал-концерт 13 февраля. Цена билета на 9 января объявлена в размере 80 реалов, льготного — 40.",
+      "importance": "Посетители могут сочетать бесплатные и платные мероприятия, сверившись с официальной программой."
+    }
+  }
+},
+{
+  "id": "df-renovacao-frota-90-onibus-eletricos-2026-12-29",
+  "title": "DF informa incorporação de 90 ônibus elétricos ao transporte coletivo em 2026",
+  "dek": "Balanço da Semob contabiliza 252 veículos incorporados entre abril e dezembro.",
+  "summary": "A Secretaria de Transporte e Mobilidade do Distrito Federal informou em 28 de dezembro que 90 dos 252 veículos incorporados ao sistema nesse período são elétricos. O balanço também registra expansão da malha cicloviária, que passou a totalizar 1.038 km.",
+  "importance": "Os dados descrevem a frota do transporte coletivo e a infraestrutura do DF; não são vendas nacionais de automóveis.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:55Z",
+  "breaking": false,
+  "desk": "auto",
+  "brazilRegion": "centro-oeste",
+  "sources": [
+    {
+      "name": "Agência Brasília · balanço da Semob",
+      "url": "https://www.agenciabrasilia.df.gov.br/w/df-fecha-2026-com-frota-renovada-90-onibus-eletricos-e-1.038-km-de-ciclovias",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Federal District reports adding 90 electric buses in 2026",
+      "dek": "The transport department counts 252 vehicles added between April and December.",
+      "summary": "On December 28, the Federal District transport department reported that 90 of the 252 vehicles added to the network in that period are electric. Its report also records an expanded cycle network, now totalling 1,038 km.",
+      "importance": "The figures describe local public transport and infrastructure, not national car sales."
+    },
+    "zh-CN": {
+      "title": "巴西联邦区称2026年新增90辆电动公交车",
+      "dek": "交通部门统计4月至12月新增252辆车。",
+      "summary": "联邦区交通与出行秘书处12月28日称，这段时期新增的252辆公交车辆中，有90辆为电动车。报告还记录自行车道网络扩展至1,038公里。",
+      "importance": "数据反映当地公共交通与基础设施，并非全国汽车销量。"
+    },
+    "ru": {
+      "title": "Федеральный округ Бразилии сообщил о добавлении 90 электробусов в 2026 году",
+      "dek": "С апреля по декабрь транспортная служба учла 252 новых транспортных средства.",
+      "summary": "28 декабря ведомство транспорта округа сообщило, что 90 из 252 машин, добавленных в этот период, являются электрическими. В отчёте также отмечено расширение сети велодорожек до 1 038 км.",
+      "importance": "Эти данные касаются местного общественного транспорта и инфраструктуры, а не общенациональных продаж автомобилей."
+    }
+  }
+},
+{
+  "id": "fazenda-relatorio-remessas-internacionais-2026-12-29",
+  "title": "Fazenda publica avaliação inicial da tributação de encomendas internacionais",
+  "dek": "Relatório registra adesão de 97,35% das remessas ao programa Remessa Conforme até 4 de dezembro.",
+  "summary": "Divulgado em 28 de dezembro, o documento reúne dados de encomendas e arrecadação, mas o Ministério considera o período ainda curto para concluir efeitos sobre emprego, preços e competitividade. Está previsto debate com entidades em fevereiro de 2027.",
+  "importance": "A avaliação acompanha os efeitos das regras aplicáveis ao comércio eletrônico; não anuncia uma mudança imediata de alíquota.",
+  "category": "economia",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:54Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Receita Federal · avaliação da Fazenda",
+      "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s finance ministry publishes initial review of international parcel taxation",
+      "dek": "It reports that 97.35% of parcels were declared under the compliance programme through December 4.",
+      "summary": "Released on December 28, the report gathers parcel and revenue data. The ministry says the period is too short to conclude impacts on employment, prices and competitiveness. A discussion with representative organisations is planned for February 2027.",
+      "importance": "The review examines the effects of e-commerce rules; it does not announce an immediate tax-rate change."
+    },
+    "zh-CN": {
+      "title": "巴西财政部公布国际包裹税收初步评估",
+      "dek": "截至12月4日，97.35%的国际包裹通过合规计划申报。",
+      "summary": "12月28日发布的报告汇总包裹数量和税收数据。财政部认为，现有时期太短，不足以就就业、价格与竞争力的影响得出结论。计划于2027年2月与代表机构讨论。",
+      "importance": "该评估跟踪电子商务规则的影响，并未宣布立即调整税率。"
+    },
+    "ru": {
+      "title": "Минфин Бразилии опубликовал первичную оценку налогообложения международных посылок",
+      "dek": "По данным отчёта, к 4 декабря 97,35% посылок декларировались в рамках программы соответствия.",
+      "summary": "В отчёте от 28 декабря собраны данные о посылках и поступлениях. Министерство считает период слишком коротким для окончательных выводов о занятости, ценах и конкурентоспособности. Обсуждение с профильными организациями намечено на февраль 2027 года.",
+      "importance": "Оценка изучает последствия правил электронной торговли, а не объявляет немедленное изменение налоговой ставки."
+    }
+  }
+},
+{
+  "id": "censo-politicas-mulheres-estrutura-2026-12-29",
+  "title": "Censo revela estruturas regionais das políticas públicas para mulheres",
+  "dek": "Levantamento identificou 1.806 órgãos e secretarias municipais e estaduais.",
+  "summary": "O Ministério das Mulheres apresentou em 28 de dezembro resultados de pesquisa realizada entre agosto e outubro. A base inclui 1.168 órgãos municipais com existência validada que responderam à pesquisa, além de 24 estados e do DF. Entre os órgãos municipais recenseados, 35,9% são secretarias exclusivas.",
+  "importance": "Os indicadores permitem comparar estruturas e condições de atendimento, respeitado o universo de respondentes.",
+  "category": "politica",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:53Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Secom · Censo de Políticas para as Mulheres",
+      "url": "https://www.gov.br/secom/pt-br/acompanhe-a-secom/noticias/2026/12/Censo-de-politicas-para-as-mulheres-revela-diferencas-regionais-na-estruturacao-das-politicas-publicas-para-as-mulheres-no-brasil",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Census maps regional structures for women’s public policy in Brazil",
+      "dek": "The survey identified 1,806 municipal and state-level bodies and departments.",
+      "summary": "On December 28, the Ministry of Women presented results of a survey conducted from August to October. The analytical sample includes 1,168 verified municipal bodies that responded, plus 24 states and the Federal District. Of the surveyed municipal bodies, 35.9% are dedicated departments.",
+      "importance": "The indicators allow comparisons of structures and services within the respondent population."
+    },
+    "zh-CN": {
+      "title": "巴西普查梳理各地区妇女公共政策机构",
+      "dek": "调查识别出1,806个市级和州级妇女政策机构或部门。",
+      "summary": "妇女部12月28日公布8月至10月开展的调查结果。分析样本包含1,168个确认存在且参与答卷的市级机构，以及24个州和联邦区。在调查的市级机构中，35.9%为专门部门。",
+      "importance": "指标有助于在有效答卷范围内比较机构设置和服务条件。"
+    },
+    "ru": {
+      "title": "Перепись показала различия в системе государственной политики в отношении женщин в Бразилии",
+      "dek": "Выявлено 1 806 муниципальных и региональных органов и ведомств.",
+      "summary": "28 декабря министерство по делам женщин представило результаты исследования, проведённого с августа по октябрь. В аналитическую базу вошли 1 168 подтверждённых муниципальных органов, ответивших на вопросы, 24 штата и Федеральный округ. Среди обследованных муниципальных органов 35,9% являются специализированными ведомствами.",
+      "importance": "Показатели позволяют сравнивать структуры и условия обслуживания в пределах выборки ответивших."
+    }
+  }
+},
+{
+  "id": "china-tarifas-importacao-936-itens-2026-12-29",
+  "title": "China anuncia tarifas provisórias de importação para 936 itens em 2027",
+  "dek": "A comissão tarifária divulgou em 28 de dezembro a programação válida a partir de 1º de janeiro.",
+  "summary": "O Ministério das Finanças informa que 936 itens terão tarifas de importação provisórias inferiores às da nação mais favorecida. O plano contempla componentes industriais, insumos e produtos médicos, além de mudanças nas classificações tarifárias.",
+  "importance": "A lista altera condições de importação de determinados bens, não constitui uma redução indiscriminada de todas as tarifas.",
+  "category": "economia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:52Z",
+  "breaking": false,
+  "country": "china",
+  "sources": [
+    {
+      "name": "Ministério das Finanças da China · plano tarifário",
+      "url": "https://gss.mof.gov.cn/gzdt/zhengcejiedu/202612/t20261228_4007459.htm",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China announces provisional import tariffs on 936 items in 2027",
+      "dek": "The tariff commission released the schedule on December 28, effective January 1.",
+      "summary": "The Ministry of Finance says 936 items will have provisional import rates below most-favoured-nation rates. The plan covers industrial components, inputs and medical products, alongside tariff classification changes.",
+      "importance": "The list changes import conditions for selected goods rather than reducing every tariff across the board."
+    },
+    "zh-CN": {
+      "title": "中国公布2027年936项商品进口暂定税率安排",
+      "dek": "关税税则委员会12月28日发布方案，自1月1日起实施。",
+      "summary": "财政部表示，936项商品将适用低于最惠国税率的进口暂定税率。安排涉及工业零部件、生产原料和医疗产品等，并调整部分税目分类。",
+      "importance": "措施改变特定商品的进口条件，并非所有关税统一下调。"
+    },
+    "ru": {
+      "title": "Китай объявил временные импортные ставки для 936 позиций на 2027 год",
+      "dek": "Тарифная комиссия опубликовала план 28 декабря с вступлением в силу 1 января.",
+      "summary": "По данным Минфина, для 936 позиций временные импортные ставки будут ниже ставок режима наибольшего благоприятствования. План охватывает промышленные комплектующие, сырьё и медицинскую продукцию, а также изменения классификации.",
+      "importance": "Перечень меняет условия ввоза отдельных товаров и не означает общего снижения всех пошлин."
+    }
+  }
+},
+{
+  "id": "russia-microcredito-devolucao-pagamentos-2026-12-29",
+  "title": "Banco da Rússia informa restituição de cerca de 1 bilhão de rublos por instituições de microcrédito",
+  "dek": "Segundo o regulador, o valor decorre de pagamentos a maior em empréstimos.",
+  "summary": "Em nota do dia 28, o banco central russo disse ter identificado casos de cobrança duplicada e arredondamento de valores devidos. As instituições desenvolveram com o regulador um mecanismo de devolução e já restituíram cerca de 1 bilhão de rublos, segundo a autoridade.",
+  "importance": "O órgão afirma que continuará acompanhando o caso; o anúncio não indica um cancelamento geral de dívidas.",
+  "category": "economia",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:51Z",
+  "breaking": false,
+  "country": "russia",
+  "sources": [
+    {
+      "name": "Banco da Rússia · comunicado",
+      "url": "https://www.cbr.ru/press/event/?id=33117",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Bank of Russia reports about one billion rubles repaid by microlenders",
+      "dek": "According to the regulator, the sum reflects loan overpayments.",
+      "summary": "In a December 28 statement, the Russian central bank said it had found duplicated collections and amounts rounded upwards. Microlenders and the regulator devised a repayment mechanism and returned about one billion rubles, according to the authority.",
+      "importance": "The authority says it will continue monitoring; this is not a general debt cancellation."
+    },
+    "zh-CN": {
+      "title": "俄罗斯央行称小额贷款机构已返还约10亿卢布",
+      "dek": "监管机构称，该金额来自贷款多付款项。",
+      "summary": "俄罗斯央行12月28日表示，监管发现重复扣款和应付款上取整等情况。据该机构称，小额贷款机构与监管方制定了返还机制，并已返还约10亿卢布。",
+      "importance": "央行称将继续跟踪；此公告不代表普遍免除债务。"
+    },
+    "ru": {
+      "title": "Банк России сообщил о возврате микрофинансовыми организациями около миллиарда рублей",
+      "dek": "По данным регулятора, речь идёт об излишних платежах по займам.",
+      "summary": "28 декабря Банк России сообщил, что выявил повторное взыскание платежей и округление сумм долга в большую сторону. МФО совместно с регулятором разработали механизм возврата и, по его данным, вернули около миллиарда рублей.",
+      "importance": "Регулятор продолжит наблюдение; сообщение не означает общего списания долгов."
+    }
+  }
+},
+{
+  "id": "vila-nova-rafael-santos-2026-12-29",
+  "title": "Vila Nova confirma Rafael Santos como reforço para 2027",
+  "dek": "O lateral-esquerdo de 28 anos estava no St. Louis City, dos EUA.",
+  "summary": "O anúncio do clube nas redes sociais foi registrado pelo Mais Goiás e pelo ge em 28 de dezembro. Rafael Santos atuou na MLS a partir de 2023 e volta ao futebol brasileiro após passagens pelos Estados Unidos.",
+  "importance": "O reforço integra a preparação do Vila Nova para disputar novamente a Série A.",
+  "category": "esportes",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:50Z",
+  "breaking": false,
+  "brazilRegion": "centro-oeste",
+  "sources": [
+    {
+      "name": "Mais Goiás · anúncio do clube",
+      "url": "https://www.maisgoias.com.br/esportes/futebol/futebol-goiano/vila-nova/vila-nova-busca-reforco-nos-eua-e-anuncia-lateral-com-passagem-pela-mls/",
+      "publishedAt": "2026-12-28"
+    },
+    {
+      "name": "ge · contratação oficial",
+      "url": "https://ge.globo.com/go/futebol/times/vila-nova/noticia/2026/12/28/vila-nova-oficializa-contratacao-do-lateral-esquerdo-rafael-santos.ghtml",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Vila Nova confirms Rafael Santos for 2027",
+      "dek": "The 28-year-old left-back was at St. Louis City in the United States.",
+      "summary": "The club’s social-media announcement was reported by Mais Goiás and ge on December 28. Rafael Santos played in MLS from 2023 and now returns to Brazilian football following his time in the US.",
+      "importance": "The signing is part of Vila Nova’s preparation for its return to the top flight."
+    },
+    "zh-CN": {
+      "title": "维拉诺瓦确认拉斐尔·桑托斯加盟2027赛季",
+      "dek": "这名28岁左后卫此前效力于美国圣路易斯城。",
+      "summary": "Mais Goiás和ge于12月28日报道了俱乐部社交媒体发布的公告。拉斐尔·桑托斯自2023年起征战美国职业足球大联盟，如今结束在美国的经历返回巴西足坛。",
+      "importance": "此次引援属于维拉诺瓦重返巴西甲级联赛的备战工作。"
+    },
+    "ru": {
+      "title": "«Вила Нова» подтвердила переход Рафаэла Сантоса на сезон 2027 года",
+      "dek": "28-летний левый защитник выступал за американский «Сент-Луис Сити».",
+      "summary": "Об объявлении клуба в соцсетях 28 декабря сообщили Mais Goiás и ge. С 2023 года Рафаэл Сантос выступал в MLS и теперь возвращается в бразильский футбол после периода в США.",
+      "importance": "Подписание стало частью подготовки «Вила Новы» к возвращению в высший дивизион."
+    }
+  }
+},
+{
+  "id": "nba-celtics-cavaliers-12-vitorias-2026-12-29",
+  "title": "Celtics chegam a 12 vitórias seguidas após superar Cavaliers",
+  "dek": "Boston venceu Cleveland por 134 a 120 na partida de 28 de dezembro.",
+  "summary": "O resumo oficial da NBA registra o placar final em Boston e 28 pontos de Payton Pritchard, com sete cestas de três. A sequência de 12 triunfos é a maior da equipe desde a temporada 2017–18.",
+  "importance": "O resultado amplia a sequência de Boston na temporada regular e interrompe a série de quatro vitórias de Cleveland.",
+  "category": "esportes",
+  "region": "mundo",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:49Z",
+  "breaking": false,
+  "country": "eua",
+  "sources": [
+    {
+      "name": "NBA · placar e resumo oficial",
+      "url": "https://www.nba.com/game/cle-vs-bos-0022600459",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Celtics reach 12 consecutive wins after beating Cavaliers",
+      "dek": "Boston defeated Cleveland 134–120 on December 28.",
+      "summary": "The NBA’s game recap lists the final score in Boston and 28 points for Payton Pritchard, including seven three-pointers. The 12-game winning streak is the team’s longest since 2017–18.",
+      "importance": "The result extends Boston’s regular-season run and ends Cleveland’s four-game winning streak."
+    },
+    "zh-CN": {
+      "title": "凯尔特人击败骑士，取得12连胜",
+      "dek": "波士顿队在12月28日以134比120战胜克利夫兰队。",
+      "summary": "NBA官方赛况记录波士顿主场的最终比分，以及佩顿·普里查德得到28分、命中七记三分球。12连胜是该队自2017—18赛季以来最长连胜。",
+      "importance": "此结果延长波士顿常规赛连胜纪录，也终结克利夫兰四连胜。"
+    },
+    "ru": {
+      "title": "«Бостон» одержал 12-ю победу подряд, обыграв «Кливленд»",
+      "dek": "Матч 28 декабря завершился со счётом 134:120.",
+      "summary": "В официальном обзоре НБА указан итоговый счёт в Бостоне и 28 очков Пэйтона Притчарда, включая семь трёхочковых. Серия из 12 побед стала самой длинной для команды с сезона 2017/18.",
+      "importance": "Результат продлил серию «Бостона» в регулярном чемпионате и прервал четырёхматчевую победную серию «Кливленда»."
+    }
+  }
+},
+{
+  "id": "para-pct-guama-balanco-incubacao-2026-12-29",
+  "title": "Parque tecnológico do Guamá divulga balanço de formação e incubação",
+  "dek": "A programação de 2026 capacitou mais de 400 pessoas, segundo a Agência Pará.",
+  "summary": "No balanço de 28 de dezembro, o governo paraense informa ações de capacitação e 141 mentorias, com 42 projetos classificados e 24 selecionados para incubação. O Parque Científico e Tecnológico Guamá envolve iniciativas de pesquisa, empresas e formação empreendedora.",
+  "importance": "Os resultados dão visibilidade a programas de inovação da região Norte, sem representar promessa de novas vagas abertas.",
+  "category": "tech",
+  "region": "brasil",
+  "lang": "pt-BR",
+  "publishedAt": "2026-12-29T10:06:48Z",
+  "breaking": false,
+  "desk": "tecnologia",
+  "brazilRegion": "norte",
+  "sources": [
+    {
+      "name": "Agência Pará · balanço do PCT Guamá",
+      "url": "https://www.agenciapara.com.br/noticia/81329/pct-guama-encerra-2026-com-novos-investimentos-pesquisas-premiadas-e-expansao-de-empresas",
+      "publishedAt": "2026-12-28"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Guamá technology park reports training and incubation results",
+      "dek": "Its 2026 programme trained more than 400 people, according to Agência Pará.",
+      "summary": "In a December 28 review, the Pará government reported training activities and 141 mentoring sessions, with 42 projects qualifying and 24 selected for incubation. The Guamá Science and Technology Park brings together research, companies and entrepreneurial training.",
+      "importance": "The results highlight innovation programmes in northern Brazil, rather than promising currently open positions."
+    },
+    "zh-CN": {
+      "title": "瓜马科技园公布培训与孵化成果",
+      "dek": "据帕拉州通讯社，2026年计划培训超过400人。",
+      "summary": "帕拉州政府12月28日的总结显示，开展了培训及141次导师辅导，42个项目进入资格名单，其中24个获选孵化。瓜马科技园汇集科研、企业及创业培训活动。",
+      "importance": "这些成果展现巴西北部创新项目，但不代表当前已有新岗位开放。"
+    },
+    "ru": {
+      "title": "Технопарк Гуама подвёл итоги обучения и инкубации проектов",
+      "dek": "По данным Agência Pará, в 2026 году в программе обучились более 400 человек.",
+      "summary": "В отчёте 28 декабря власти штата Пара упомянули учебные мероприятия и 141 консультацию наставников: 42 проекта прошли отбор, 24 выбраны для инкубации. Научно-технологический парк Гуама объединяет исследования, компании и обучение предпринимательству.",
+      "importance": "Результаты показывают развитие инновационных программ на севере Бразилии, но не означают открытия новых вакансий."
+    }
+  }
+},
+{
     "id": "mei-perdao-dividas-automatico-2027-2026-12-26",
     "title": "Perdão das dívidas do MEI começa em 1º de janeiro e é automático",
     "dek": "PGFN e Receita cancelam sem pedido nem taxa as dívidas de contribuição previdenciária vencidas até 13/10/2026. Quem seguir MEI precisa pagar o DAS de janeiro a junho em dia.",
