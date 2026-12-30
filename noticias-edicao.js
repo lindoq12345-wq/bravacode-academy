@@ -187,25 +187,6 @@ export const editorialItems = [
     ]
 },
 {
-    "id": "fatos-reais-sistema-guandu-nao-fecha-sete-dias-2026-12-30",
-    "title": "Fatos Reais · O Sistema Guandu não vai fechar por sete dias: o boato que circula no Rio",
-    "dek": "Mensagem viral diz que o sistema que abastece o Rio e a Baixada fecha a partir de 30/12; a checagem mostra que não há fechamento previsto.",
-    "summary": "FATO — circula nas redes a mensagem de que o Sistema Guandu, que abastece cerca de 80% da capital fluminense e da Baixada, seria fechado por sete dias a partir de 30 de dezembro de 2026. A checagem do Boatos.org concluiu que a afirmação é falsa: não há nenhum fechamento do sistema previsto para essa data. O que é real: a Cedae fez a manutenção anual preventiva do Guandu em novembro — a produção foi suspensa em 3/11 e retomada em 4/11, com normalização em até 72 horas — e o sistema opera com 100% da capacidade. BOATO — o 'fechamento de sete dias' não existe: nenhuma fonte oficial anunciou paralisação do Guandu para 30/12, e o governo do Rio informou em 28/12 que a produção de água está 100% normal nos principais sistemas da Cedae.",
-    "importance": "O boato mistura uma manutenção real de novembro com uma data inventada — e quem repassa pode fazer muita gente estocar água à toa no Réveillon.",
-    "category": "economia",
-    "region": "brasil",
-    "brazilRegion": "sudeste",
-    "publishedAt": "2026-12-30T10:00:00Z",
-    "breaking": false,
-    "sources": [
-        {
-            "name": "O Fio · É falso que Sistema Guandu será fechado por sete dias",
-            "url": "https://juninmd.github.io/fast-news/edicoes/2026-12-30-manha",
-            "publishedAt": "2026-12-30"
-        }
-    ]
-},
-{
     "id": "filosofia-socrates-so-sei-que-nada-sei-2026-12-30",
     "title": "Filosofia · Sócrates: 'Só sei que nada sei'",
     "dek": "Sócrates (c. 470–399 a.C.), filósofo grego. A frase resume o que Platão registra na Apologia: a sabedoria começa ao reconhecer a própria ignorância.",
