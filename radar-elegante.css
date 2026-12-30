@@ -276,3 +276,41 @@ html[data-radar-style][data-theme] .radar-display {
 html[data-radar-style][data-theme] .portal-reel-scenes .portal-reel-tab[aria-pressed="true"] {
   background:var(--button-bg); color:var(--button-text); border-color:var(--button-bg);
 }
+
+/* Protege contra métricas de fontes de sistema diferentes (Windows/Linux).
+   A quebra acontece no componente, nunca escondendo overflow do documento. */
+html[data-radar-style="vendas"][data-theme] :is(.hero-grid,.lesson-grid,.instructor,.who-grid,.build-grid,.phases,.stats,.platforms) > * { min-inline-size:0; }
+html[data-radar-style="vendas"][data-theme] :is(.wrap,.brand,.hero-ctas,.sticky .inner,.offer-card) { min-inline-size:0; max-inline-size:100%; }
+html[data-radar-style="vendas"][data-theme] :is(h1,h2,h3,p,li,a,summary,.brand span,.btn) { overflow-wrap:anywhere; }
+html[data-radar-style="vendas"][data-theme] .btn { min-inline-size:0; white-space:normal; text-align:center; }
+html[data-radar-style="vendas"][data-theme] details.mod summary > * { min-inline-size:0; }
+html[data-radar-style="vendas"][data-theme] details.mod summary .code { flex-shrink:0; }
+html[data-radar-style="vendas"][data-theme] .sticky .p { white-space:normal; flex-shrink:0; }
+@media(max-width:860px) {
+  html[data-radar-style="vendas"][data-theme] :is(.hero-grid,.lesson-grid,.instructor,.who-grid,.build-grid,.phases,.platforms) { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+  html[data-radar-style="vendas"][data-theme] .wrap { padding-inline:14px; }
+  html[data-radar-style="vendas"][data-theme] .offer-card { padding-inline:16px; }
+  html[data-radar-style="vendas"][data-theme] .brand > span:nth-child(2) { flex:1 1 12rem; }
+  html[data-radar-style="vendas"][data-theme] .sticky { padding-inline:10px; }
+  html[data-radar-style="vendas"][data-theme] .sticky .inner { gap:8px; flex-wrap:wrap; }
+  html[data-radar-style="vendas"][data-theme] .sticky .btn { flex:1 1 9rem; padding:10px 12px; white-space:normal; margin:0; }
+  html[data-radar-style="vendas"][data-theme] details.mod summary { padding:12px; gap:8px; flex-wrap:wrap; }
+  html[data-radar-style="vendas"][data-theme] details.mod summary .count { margin-inline-start:auto; }
+}
+html[data-radar-style][data-theme] .revista-page :is(.revista-hero,.revista-feed,.revista-grid) > * { min-inline-size:0; }
+html[data-radar-style][data-theme] .revista-page :is(.revista-hero h1,.revista-card h3,.react-card h3,.revista-filtros,.revista-filtro) { overflow-wrap:anywhere; max-inline-size:100%; min-inline-size:0; }
+@media(max-width:1024px) {
+  html[data-radar-style][data-theme] .revista-page .revista-feed { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .revista-page :is(.revista-hero,.revista-filtros) { max-inline-size:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .revista-page .revista-hero { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .revista-page .revista-hero .revista-arte { max-inline-size:min(100%,10rem); }
+  html[data-radar-style][data-theme] .revista-page .revista-filtros .revista-filtro { flex:1 1 9rem; min-inline-size:0; max-inline-size:100%; }
+  html[data-radar-style][data-theme] .revista-page .revista-filtros select { max-inline-size:100%; width:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .revista-page .revista-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html[data-radar-style][data-theme] .revista-page .revista-card:first-child { grid-column:1/-1; }
+}
+@media(max-width:490px) {
+  html[data-radar-style][data-theme] .revista-page .revista-grid { grid-template-columns:minmax(0,1fr); }
+}
