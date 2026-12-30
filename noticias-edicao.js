@@ -15215,4 +15215,83 @@ export const editorialItems = [
     }
   }
 },
+{
+  "id": "goias-posse-daniel-vilela-transmissao-2027-2026-12-30",
+  "title": "Goiás confirma posse de Daniel Vilela em 6 de janeiro",
+  "dek": "Cerimônia na Assembleia Legislativa terá transmissão ao vivo e telões para o público.",
+  "summary": "O governo de Goiás informou nesta quarta-feira (30) que a cerimônia de posse de Daniel Vilela e do vice-governador Luiz do Carmo está marcada para 6 de janeiro de 2027, às 9h30, na Assembleia Legislativa, em Goiânia. A TV Assembleia transmitirá a solenidade pela televisão, YouTube, site da Alego e aplicativo Deputados Aqui. O público poderá assistir em telões na sede do Legislativo, sem inscrição prévia e respeitando a capacidade dos espaços.",
+  "importance": "A solenidade marca a abertura do mandato de 2027 a 2031; o anúncio permite que a população acompanhe o início do novo governo.",
+  "category": "politica",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "publishedAt": "2026-12-30T16:03:48Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Governo de Goiás · Portal Goiás",
+      "url": "https://goias.gov.br/saiba-como-acompanhar-a-cerimonia-de-posse-de-daniel-vilela/",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Goiás confirms Daniel Vilela's inauguration for January 6",
+      "dek": "The Legislative Assembly ceremony will be broadcast live, with screens for the public.",
+      "summary": "The Goiás government announced on December 30 that Daniel Vilela and deputy governor Luiz do Carmo will be sworn in on January 6, 2027, at 9:30 a.m. at the Legislative Assembly in Goiânia. TV Assembleia will carry the event on television, YouTube, the Assembly website and the Deputados Aqui app. The public can also watch on screens at the Assembly without advance registration, subject to capacity.",
+      "importance": "The ceremony opens the 2027–2031 term; the announcement lets residents plan to follow the beginning of the new administration."
+    },
+    "zh-CN": {
+      "title": "戈亚斯州确认丹尼尔·维莱拉将于1月6日就职",
+      "dek": "州议会将直播仪式，并设置供公众观看的屏幕。",
+      "summary": "戈亚斯州政府12月30日宣布，州长丹尼尔·维莱拉与副州长路易斯·杜卡尔莫将于2027年1月6日上午9点30分在戈亚尼亚州议会宣誓就职。州议会电视台将在电视、YouTube、议会网站及 Deputados Aqui 应用上直播。公众也可在州议会观看大屏幕直播，无需事先报名，但受场地容量限制。",
+      "importance": "仪式将开启2027年至2031年的任期，公众可提前安排观看新一届政府就职。"
+    },
+    "ru": {
+      "title": "В штате Гояс подтвердили инаугурацию Даниэла Вилелы 6 января",
+      "dek": "Церемонию в законодательном собрании покажут в прямом эфире и на экранах для публики.",
+      "summary": "30 декабря правительство Гояса сообщило, что Даниэл Вилела и вице-губернатор Луис ду Карму вступят в должность 6 января 2027 года в 9:30 в законодательном собрании в Гоянии. Телеканал собрания проведёт трансляцию по телевидению, на YouTube, сайте собрания и в приложении Deputados Aqui. Зрители также смогут смотреть трансляцию на экранах в здании собрания без предварительной регистрации при наличии мест.",
+      "importance": "Церемония открывает срок полномочий 2027–2031 годов; объявление позволяет жителям заранее спланировать просмотр."
+    }
+  }
+},
+{
+  "id": "metro-df-banca-concurso-quadrix-2026-12-30",
+  "title": "Metrô-DF define banca para concurso com 222 vagas previstas",
+  "dek": "Instituto Quadrix organizará a seleção; remunerações previstas vão de R$ 4,8 mil a R$ 11,6 mil.",
+  "summary": "A Companhia do Metropolitano do Distrito Federal publicou em 30 de dezembro a autorização para contratar o Instituto Quadrix, responsável pela seleção para o quadro permanente e cadastro de reserva. O concurso prevê 222 vagas em carreiras destinadas a candidatos com formação de nível médio, técnico ou superior. Entre as funções estão operação, suporte, segurança, análise e atividades técnicas metroferroviárias. As datas, requisitos específicos e inscrições ainda dependem do edital.",
+  "importance": "A definição da banca é mais um passo para a abertura de oportunidades de emprego público no Distrito Federal. Os interessados devem aguardar o edital oficial.",
+  "category": "economia",
+  "desk": "vagas",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "publishedAt": "2026-12-30T16:03:47Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Agência Brasília · Informações do Metrô-DF",
+      "url": "https://www.agenciabrasilia.df.gov.br/w/metro-df-define-banca-que-vai-promover-o-concurso-publico-da-companhia?redirect=/noticias",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Metrô-DF selects exam organizer for recruitment with 222 planned vacancies",
+      "dek": "Instituto Quadrix will organize selection; expected pay ranges from R$4,800 to R$11,600.",
+      "summary": "On December 30, the Federal District metro operator published authorization to hire Instituto Quadrix to organize recruitment for permanent staff and a reserve list. The process envisages 222 vacancies for applicants with secondary, technical or higher education, including rail operations, support, safety, analyst and technical roles. Dates, specific requirements and applications still depend on the official notice.",
+      "importance": "Selecting the organizer is another step towards public-sector employment opportunities in the Federal District. Applicants should wait for the official notice."
+    },
+    "zh-CN": {
+      "title": "巴西联邦区地铁确定招聘考试承办机构，计划招录222人",
+      "dek": "Quadrix研究所将组织选拔，预计薪资为4800至11600雷亚尔。",
+      "summary": "巴西联邦区地铁公司12月30日公布授权聘请Quadrix研究所负责正式岗位和候补名单的招聘。计划招录222人，面向具有中学、职业技术或高等教育学历的申请者，涉及轨道运营、支持、安全、分析及技术岗位。具体要求、日期和报名安排仍需等待正式公告。",
+      "importance": "确定承办机构意味着联邦区公共部门招聘又迈进一步，申请者应等待官方招聘公告。"
+    },
+    "ru": {
+      "title": "Метро Федерального округа выбрало организатора конкурса на 222 планируемые вакансии",
+      "dek": "Отбор проведёт Instituto Quadrix; ожидаемая зарплата составляет от 4,8 до 11,6 тыс. реалов.",
+      "summary": "30 декабря оператор метро Федерального округа опубликовал разрешение на привлечение Instituto Quadrix для отбора постоянных сотрудников и формирования кадрового резерва. Планируется 222 вакансии для кандидатов со средним, техническим или высшим образованием, в том числе в сферах эксплуатации, поддержки, безопасности, аналитики и технических работ. Даты, конкретные требования и порядок подачи заявок будут определены официальным объявлением.",
+      "importance": "Выбор организатора приближает открытие рабочих мест в государственном секторе Федерального округа. Кандидатам следует дождаться официального объявления."
+    }
+  }
+},
 ];
