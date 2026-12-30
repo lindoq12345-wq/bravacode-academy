@@ -1,3 +1,5 @@
+// O novo design editorial dispensa movimento decorativo e contadores animados.
+if (!document.documentElement.dataset.radarStyle) {
 // Professional home motion layer.
 // Decorative only: content and controls remain usable without this module,
 // and every effect is disabled when the visitor prefers reduced motion.
@@ -166,3 +168,5 @@ reducedMotion.addEventListener?.('change', (event) => {
   if (!event.matches) return;
   document.querySelectorAll('[data-reveal]').forEach(revealNow);
 });
+
+}

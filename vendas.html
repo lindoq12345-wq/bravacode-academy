@@ -1,15 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-radar-style="vendas" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="Radar Code Academy: aprenda programação em Python e inteligência artificial do zero, em português. 119 aulas, 18 módulos e projetos práticos.">
 <link rel="icon" href="data:,">
 <title>Radar Code Academy — Programação e IA do zero</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#030b21; --bg2:#061331; --panel:#0a1a3f; --panel2:#0d2150;
@@ -162,6 +159,8 @@ footer a{color:var(--muted)}
   .btn,details.mod summary .chev{transition:none}
 }
 </style>
+  <link rel="stylesheet" href="./radar-elegante.css?v=editorial1">
+  <script type="module" src="./sales-theme.js"></script>
 </head>
 <body>
 
@@ -171,6 +170,7 @@ footer a{color:var(--muted)}
       <div class="brand">
         <span class="mark">&lt;/&gt;</span>
         <span>Radar Code Academy<small>Programação e IA em português</small></span>
+        <button class="sales-theme" id="sales-theme" type="button" hidden>Claro</button>
       </div>
       <h1>Do zero ao seu <span class="hl">primeiro agente de IA</span>, programando em Python.</h1>
       <p class="sub">Uma trilha completa e direta ao ponto: lógica, Python, inteligência artificial, IA local, RAG e agentes autônomos — com projetos em cada etapa e linguagem simples, sem enrolação.</p>
