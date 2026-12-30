@@ -317,3 +317,38 @@ html[data-radar-style][data-theme] .revista-page :is(.revista-hero h1,.revista-c
 /* Selos editoriais também mantêm contraste AA com o novo dourado. */
 html[data-radar-style][data-theme] .react-badge:not(.react-badge-live) { background:var(--palette-soft); color:var(--palette-accent); }
 html[data-radar-style][data-theme] .react-badge-live { background:#a12639; color:#fff; }
+
+@media(max-width:72rem) {
+  html[data-radar-style][data-theme] body.portal-edition .academy-header[data-nav-ready] {
+    height:68px; min-height:68px; padding-block:0; align-items:center;
+    transition:none;
+  }
+}
+@media(max-width:420px) {
+  html[data-radar-style][data-theme] .bravatv-page .radar-header-tools #bravatv-tema-label,
+  html[data-radar-style][data-theme] .bravatv-page #nav-toggle span:last-child {
+    position:absolute; width:1px; height:1px; padding:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+  }
+  html[data-radar-style][data-theme] .bravatv-page :is(#bravatv-tema,#nav-toggle) {
+    min-width:44px; min-height:44px; padding-inline:.5rem;
+  }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell { min-inline-size:0; padding-inline:.75rem; }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell :is(section,#react-root,.bravatv-grade,.bravatv-card,.bravatv-filters,.esportes-destaque,.esportes-destaque-info,.esportes-card,.esportes-radio) { max-inline-size:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell :is(p,li,strong,h1,h2,h3,a,button,summary) { overflow-wrap:anywhere; }
+  html[data-radar-style][data-theme] .bravatv-page .esportes-destaque { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .bravatv-page .bravatv-grade { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+  html[data-radar-style][data-theme] .bravatv-page #nav-toggle .menu-glyph {
+    display:block; flex:none; width:.9rem; height:2px; border-radius:2px;
+    background:currentColor; box-shadow:0 -5px currentColor,0 5px currentColor;
+  }
+}
+@media(max-width:360px) {
+  html[data-radar-style][data-theme] #radio-brava .radio-mini:has([data-prev]) {
+    max-inline-size:calc(100vw - 1.3rem);
+  }
+  html[data-radar-style][data-theme] #radio-brava .radio-mini:has([data-prev]) button:not([hidden]) {
+    width:min(44px,calc((100vw - 2.6rem)/7)); min-inline-size:0;
+  }
+}

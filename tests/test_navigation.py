@@ -2487,7 +2487,14 @@ class NavigationTest(unittest.TestCase):
                     self.page.set_viewport_size({"width": width, "height": 844})
                     self.page.goto(self.url + route, wait_until="domcontentloaded")
                     expect(self.page.locator('link[href="./radar-elegante.css?v=editorial1"]')).to_have_count(1)
-                    self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                    page_width = self.page.evaluate("document.documentElement.scrollWidth")
+                    if page_width > width:
+                        offenders = self.page.evaluate("""() => [...document.querySelectorAll('body *')]
+                          .map(e => ({tag:e.tagName, id:e.id, cls:String(e.className), right:e.getBoundingClientRect().right,
+                            width:e.getBoundingClientRect().width, scroll:e.scrollWidth}))
+                          .filter(e => e.width > 0 && e.right > innerWidth + .5).slice(0, 30)""")
+                        self.assertLessEqual(page_width, width, f"Componentes fora da tela: {offenders}")
+                    self.assertLessEqual(page_width, width)
                     if route == "":
                         expect(self.page.locator('.react-stat a[href="./vendas.html"] strong')).to_have_text("R$ 97")
                     if route == "vendas.html":
