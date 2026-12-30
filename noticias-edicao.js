@@ -1,6 +1,271 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "onda-calor-alerta-vermelho-2387-municipios-2026-12-30",
+    "title": "Onda de calor: Inmet emite alerta vermelho para 2.387 municípios; Rio pode chegar a 43 °C",
+    "dek": "Novo aviso vale das 0h às 23h59 desta quarta (30) em 15 estados e no DF; onda de calor segue até 7 de janeiro.",
+    "summary": "O Inmet emitiu um novo alerta vermelho — o nível mais alto da escala — de onda de calor, válido das 0h às 23h59 desta quarta-feira (30), para 2.387 municípios de 15 estados e do Distrito Federal, incluindo São Paulo, Rio de Janeiro, Belo Horizonte e Brasília. O aviso emenda com o anterior, que termina às 23h59 desta terça (29) para 1.940 cidades. No Rio, a máxima pode chegar a 43 °C hoje e 42 °C na quinta; em São Paulo, até 38 °C. A onda de calor atinge o país desde 23/12 e deve persistir até pelo menos 7 de janeiro em áreas de nove estados e do DF. No Sul, um ciclone extratropical traz temporais. Em caso de emergência, a Defesa Civil atende pelo 199.",
+    "importance": "É o alerta máximo cobrindo quase 2,4 mil municípios no penúltimo dia do ano: calor de 43 °C no Rio e temporais no Sul exigem hidratação e atenção a idosos e crianças.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Blog do Estudante · Onda de calor: alerta vermelho do Inmet vai até 30/12",
+            "url": "https://estudanteuebrasil.com.br/blog/onda-de-calor-alerta-vermelho",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "apagao-rio-33-mil-imoveis-sem-luz-calor-2026-12-30",
+    "title": "Apagão no Rio: mais de 33 mil imóveis estão sem luz em meio à onda de calor",
+    "dek": "627 imóveis estão sem fornecimento há mais de 48 horas; Light diz que a demanda bateu recorde e a Aneel vai fiscalizar.",
+    "summary": "Mais de 33,4 mil imóveis estão sem energia elétrica na área de concessão da Light, no Rio de Janeiro, em meio à onda de calor que atinge o estado — 627 deles sem fornecimento há mais de 48 horas, segundo o mapa de ocorrências da concessionária, atualizado às 23h08 de terça (29). A Light mantinha 40 equipes em campo e atribui os problemas à sobrecarga do sistema e a danos em equipamentos provocados pelas altas temperaturas; o diretor de Operações admitiu que a empresa deixou de fazer investimentos para preparar o sistema para o calor extremo. A demanda atingiu recorde histórico e as ocorrências ficaram 140% acima da média. A Aneel informou que vai instaurar um processo de fiscalização para apurar as responsabilidades. O Rio registrou 39,1 °C em Santa Cruz na terça e pode chegar a 41 °C nesta quarta.",
+    "importance": "No meio da maior onda de calor do ano, milhares de cariocas passam o Réveillon sem luz — e a Aneel vai apurar se a Light se preparou o suficiente.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "UOL · Apagão no Rio: mais de 33 mil imóveis estão sem luz",
+            "url": "https://noticias.uol.com.br/cotidiano/ultimas-noticias/2026/12/30/apagao-no-rio-onda-de-calor.ghtm",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "anvisa-recolhe-lote-agua-indaia-260718-2026-12-30",
+    "title": "Anvisa manda recolher lote da água Indaiá com bactéria; lote 260718 foi vendido só em Goiás e no DF",
+    "dek": "Laudo do Lacen-DF encontrou Pseudomonas aeruginosa numa amostra; o lote em garrafas de 500 ml não pode ser vendido nem consumido.",
+    "summary": "A Anvisa determinou nesta terça (29) o recolhimento do lote 260718 da água mineral natural sem gás Indaiá, em garrafas de 500 ml, após laudo do Lacen-DF detectar a bactéria Pseudomonas aeruginosa numa amostra de 250 ml. A medida está na Resolução-RE nº 5.058/2026 (DOU 29/12); as unidades não podem ser vendidas, distribuídas nem consumidas. Fabricante: Carmo Mineração, Indústria e Comércio Ltda. (Água Salute). Segundo a Minalba Brasil, o lote foi vendido só em Goiás e no Distrito Federal. Quem tiver a garrafa em casa não deve beber; o SAC é 0800 215 5976 (e-mail sac@minalbabrasil.com.br) para troca ou reembolso. O número do lote (260718, 6 dígitos) está no rótulo, às vezes depois da letra L. Nenhum caso de doença ligado ao lote foi divulgado até agora.",
+    "importance": "Se você comprou água Indaiá 500 ml em Goiás ou no DF, confira o lote no rótulo: o 260718 está recolhido e não deve ser consumido.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Anvisa · Anvisa determina recolhimento de lote de água Indaiá",
+            "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2026/anvisa-determina-recolhimento-de-lote-de-agua-indaia",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "desemprego-5-porcento-minima-historica-novembro-2026-12-30",
+    "title": "Desemprego cai a 5,0% em novembro, a menor taxa da história; 103,8 milhões estão ocupados",
+    "dek": "É a menor taxa desde o início da série do IBGE, em 2012; o rendimento médio real também bateu recorde, a R$ 3.843.",
+    "summary": "A taxa de desocupação caiu para 5,0% no trimestre encerrado em novembro, a menor desde que o IBGE começou a medir, em 2012, conforme divulgado nesta segunda (29). No trimestre até outubro o índice estava em 5,1%. Ao todo, eram 5,5 milhões de brasileiros desempregados e 103,8 milhões de ocupados — outro recorde. O rendimento médio real também atingiu uma nova máxima, de R$ 3.843, alta de 2,8% em um ano. No mesmo dia, o IGP-M — a 'inflação do aluguel' — subiu 0,43% em dezembro e fechou 2026 com alta de 6,73%.",
+    "importance": "O Brasil nunca teve tanta gente trabalhando: desemprego na mínima histórica e renda no maior valor já registrado pelo IBGE.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "LIDE · Desemprego no Brasil cai a 5,0%, menor taxa da série",
+            "url": "https://www.lideswitzerland.ch/pt/2026-12-30/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "lula-liga-diaz-canel-onu-cuba-sem-votacao-2026-12-30",
+    "title": "Lula liga para presidente de Cuba e critica omissão da ONU; Conselho debateu 3 horas sem votar",
+    "dek": "Presidente prestou solidariedade a Díaz-Canel após o ataque dos EUA; democratas prometem votar medida para barrar novos ataques.",
+    "summary": "O presidente Luiz Inácio Lula da Silva telefonou nesta terça (29) para o presidente de Cuba, Miguel Díaz-Canel, para manifestar solidariedade e criticar a omissão da ONU diante do ataque dos Estados Unidos contra instalações em Havana, na madrugada de segunda (28). O Conselho de Segurança da ONU passou mais de três horas discutindo o ataque na terça e terminou sem votar nada. Brasil, México e Canadá já haviam pedido juntos desescalada e se oferecido para mediar; a Suíça também se ofereceu como potência protetora entre EUA e Cuba. Os democratas, que assumem o Congresso americano no domingo, prometem votar uma medida para barrar novos ataques.",
+    "importance": "O Brasil passou do repúdio à mediação ativa no caso de Cuba — e o Conselho de Segurança discutiu por horas sem decidir nada.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The News · Lula liga para presidente de Cuba após ataque dos EUA",
+            "url": "https://thenews.com.br/newsletter/the-news/30-12-2026",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "banco-brasil-rossano-maranhao-volta-presidencia-2026-12-30",
+    "title": "Banco do Brasil troca de comando: Rossano Maranhão volta à presidência no lugar de Tarciana Medeiros",
+    "dek": "Maranhão presidiu o banco entre 2004 e 2006; lucro caiu 66,5% no 3º trimestre e a inadimplência rural subiu.",
+    "summary": "Lula decidiu trocar o comando do Banco do Brasil, segundo a Folha: sai Tarciana Medeiros, primeira mulher a presidir o banco em mais de 200 anos, e entra Rossano Maranhão, que já ocupou a mesma cadeira entre 2004 e 2006, no primeiro governo do petista — o banco informou a indicação em 29/12. O lucro do banco caiu 66,5% no 3º trimestre, para R$ 1,3 bilhão, com os atrasos de mais de 90 dias no crédito rural subindo de 4,84% para 6,92% em um ano. O plano maior é fazer os cinco bancos federais — BB, Caixa, BNDES, Banco do Nordeste e Banco da Amazônia — trabalharem juntos; a Caixa também deve mudar de comando.",
+    "importance": "A troca no maior banco público do país vem com lucro em queda e inadimplência rural em alta — e sinaliza uma reorganização dos bancos federais.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "RadarFin · Banco do Brasil troca de comando e chama um 'velho conhecido'",
+            "url": "https://newsletter.radarfin.com.br/p/963",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "senado-autoriza-cota-parlamentar-ferramentas-ia-2026-12-30",
+    "title": "Senado autoriza senadores a usar até 25% da cota parlamentar em ferramentas de IA e nuvem",
+    "dek": "Autorização de Davi Alcolumbre vale desde 23/12 para os 81 senadores, por assinatura ou por consumo, no Brasil ou no exterior.",
+    "summary": "O presidente do Senado, Davi Alcolumbre, autorizou os 81 senadores a usar até 25% da menor cota parlamentar — cerca de R$ 9,8 mil por mês a partir de fevereiro — em ferramentas de inteligência artificial e computação em nuvem. A autorização está em vigor desde 23 de dezembro e vale no Brasil ou no exterior, por assinatura ou pagamento conforme o consumo. É mais um sinal de como a IA entrou na rotina do Congresso — que, no ano que vem, volta a debater o Marco Legal da IA, com novo relatório previsto para fevereiro.",
+    "importance": "Os senadores passam a poder gastar parte da cota parlamentar com IA e nuvem — enquanto o Congresso se prepara para votar as regras da própria IA.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "My2Cents · Senado autoriza senadores a usar cota parlamentar em IA",
+            "url": "https://www.my2cents.ai/pt-br/news/2026-12-30/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "ciclone-extratropical-temporais-sul-calor-ate-7-janeiro-2026-12-30",
+    "title": "Ciclone extratropical provoca temporais no Sul; onda de calor se estende até 7 de janeiro",
+    "dek": "O penúltimo dia de 2026 tem extremos: temporais no Sul e calor acima de 39 °C em Cuiabá e no Rio.",
+    "summary": "A formação de um ciclone extratropical deve provocar temporais no Sul nesta quarta-feira (30), enquanto boa parte do país segue sob onda de calor, com temperaturas muito acima da média. No Sul há alerta de temporais com rajadas de até 70 km/h e risco de granizo. Nas capitais, as máximas previstas para hoje são de 39 °C em Cuiabá e no Rio de Janeiro, 38 °C em Teresina e Campo Grande, 37 °C em São Paulo e 36 °C em Goiânia e Palmas. A previsão é de que a onda de calor, iniciada em 23 de dezembro, persista até pelo menos 7 de janeiro em áreas de nove estados e do Distrito Federal. O Inmet mantém o alerta vermelho, de grande perigo, válido até as 23h59 desta quarta.",
+    "importance": "O país termina o ano dividido entre dois extremos: temporais no Sul e calor de quase 40 °C no Centro-Oeste, no Sudeste e no Norte.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "BlinkNews · Ciclone deve provocar chuvas intensas no Sul",
+            "url": "https://blinknews.org/pt/news/ciclone-deve-provocar-chuvas-intensas-no-sul-onda-de-calor-se-estende-ate-janeiro",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "vingadores-doutor-destino-comentario-diretores-cinema-2026-12-30",
+    "title": "Vingadores: Doutor Destino ganha versão com comentário dos diretores nos cinemas a partir de 1º de janeiro",
+    "dek": "Irmãos Russo narram o filme pelo aplicativo TheaterEars, de graça; é a primeira vez que a Marvel faz isso antes do home video.",
+    "summary": "Os irmãos Russo vão lançar uma versão de Vingadores: Doutor Destino com comentário em áudio dos diretores nos cinemas: a partir desta sexta-feira, 1º de janeiro, o público poderá ouvir a narração deles enquanto assiste ao filme, sincronizando o aplicativo TheaterEars com o início da projeção. O acesso ao comentário será gratuito, com suporte publicitário. É a primeira vez na história da Marvel que o comentário dos diretores chega aos cinemas antes do lançamento em home video. O filme estreou em 18/12, já passou de US$ 1,5 bilhão no mundo e segue em cartaz — a ideia é levar os fãs de volta ao cinema no Ano-Novo.",
+    "importance": "A Marvel tenta um truque novo para segurar o filme em cartaz: o comentário dos diretores, que normalmente só vem no Blu-ray, chega ao cinema de graça.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Thunderwave · Diretores de Avengers: Doomsday lançam versão com comentário",
+            "url": "https://thunderwave.com.br/2026/12/29/diretores-avengers-doomsday-comentario-teatros/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "ora-5-passa-dolphin-segundo-eletrico-dezembro-2026-12-30",
+    "title": "Ora 5 passa o Dolphin e vira o 2º elétrico mais vendido de dezembro; Dolphin Mini lidera com folga",
+    "dek": "Parcial da Fenabrave até 28/12: Ora 5 tem 3.921 emplacamentos contra 3.812 do Dolphin; Dolphin Mini soma 7.560.",
+    "summary": "O GWM Ora 5 passou o BYD Dolphin e assumiu o segundo lugar entre os carros 100% elétricos mais vendidos de dezembro de 2026 no Brasil. Na parcial da Fenabrave até 28/12, divulgada nesta terça (29), o Ora 5 soma 3.921 emplacamentos contra 3.812 do Dolphin — uma virada de 109 unidades na reta final do mês. A liderança segue folgada com o BYD Dolphin Mini, com 7.560 unidades. O Geely EX2 é o 4º, com 2.561. O Ora 5 BEV45 custa R$ 149.990, com 293 km de autonomia Inmetro; o Dolphin Mini sai por R$ 119.990 (GL por R$ 109.990 na venda direta até 31/12). São dados parciais: o fechamento de dezembro só sai com a consolidação da Fenabrave no início de janeiro.",
+    "importance": "A briga pelo 2º lugar entre os elétricos virou na última semana do ano — e mostra como os chineses dominam o ranking de dezembro.",
+    "category": "economia",
+    "desk": "auto",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "eCarros · Ora 5 passa o Dolphin e vira o 2º elétrico de dezembro",
+            "url": "https://www.ecarros.net/noticias/ora-5-passa-dolphin-segundo-eletrico-dezembro-parcial-28",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-sistema-guandu-nao-fecha-sete-dias-2026-12-30",
+    "title": "Fatos Reais · O Sistema Guandu não vai fechar por sete dias: o boato que circula no Rio",
+    "dek": "Mensagem viral diz que o sistema que abastece o Rio e a Baixada fecha a partir de 30/12; a checagem mostra que não há fechamento previsto.",
+    "summary": "FATO — circula nas redes a mensagem de que o Sistema Guandu, que abastece cerca de 80% da capital fluminense e da Baixada, seria fechado por sete dias a partir de 30 de dezembro de 2026. A checagem do Boatos.org concluiu que a afirmação é falsa: não há nenhum fechamento do sistema previsto para essa data. O que é real: a Cedae fez a manutenção anual preventiva do Guandu em novembro — a produção foi suspensa em 3/11 e retomada em 4/11, com normalização em até 72 horas — e o sistema opera com 100% da capacidade. BOATO — o 'fechamento de sete dias' não existe: nenhuma fonte oficial anunciou paralisação do Guandu para 30/12, e o governo do Rio informou em 28/12 que a produção de água está 100% normal nos principais sistemas da Cedae.",
+    "importance": "O boato mistura uma manutenção real de novembro com uma data inventada — e quem repassa pode fazer muita gente estocar água à toa no Réveillon.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "O Fio · É falso que Sistema Guandu será fechado por sete dias",
+            "url": "https://juninmd.github.io/fast-news/edicoes/2026-12-30-manha",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "filosofia-socrates-so-sei-que-nada-sei-2026-12-30",
+    "title": "Filosofia · Sócrates: 'Só sei que nada sei'",
+    "dek": "Sócrates (c. 470–399 a.C.), filósofo grego. A frase resume o que Platão registra na Apologia: a sabedoria começa ao reconhecer a própria ignorância.",
+    "summary": "Sócrates (c. 470–399 a.C.), filósofo ateniense que não deixou nada escrito — tudo o que sabemos dele vem dos diálogos de Platão. A frase 'Só sei que nada sei' é a paráfrase popular do que Platão registra na Apologia (21d): ao ser chamado de o mais sábio dos homens pelo oráculo de Delfos, Sócrates conclui que sua sabedoria está justamente em saber que não sabe — enquanto os que se acham sábios nem percebem a própria ignorância. Em bom português: quem admite que não sabe está aberto a aprender; quem já acha que sabe tudo, parou de pensar.",
+    "importance": "A frase mais famosa da filosofia é um convite à humildade intelectual: reconhecer o que não sabemos é o primeiro passo para saber alguma coisa.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Stanford Encyclopedia of Philosophy · Socrates",
+            "url": "https://plato.stanford.edu/entries/socrates/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "goianao-2027-guia-formula-clubes-classicos-2026-12-30",
+    "title": "Goianão 2027: começa em 3 de janeiro, com 12 clubes e clássicos da capital já em janeiro",
+    "dek": "Abertura é Anapolina x Agro, no domingo (3/1); Vila x Goiás é no dia 10, Goiás x Atlético no dia 17 e Atlético x Vila no dia 31.",
+    "summary": "O Campeonato Goiano 2027 começa no domingo, 3 de janeiro, com 12 clubes, primeira fase de oito rodadas até 6 de fevereiro e final prevista para 7 de março. É o primeiro Goianão com o Vila Nova de volta à Série A depois de 41 anos, enquanto Goiás e Atlético-GO seguem na Série B. Os clássicos da capital já têm data e caem todos em domingos: Vila Nova x Goiás no dia 10/1, Goiás x Atlético-GO no dia 17/1 e Atlético-GO x Vila Nova no dia 31/1. A abertura é Anapolina x Agro, no domingo (3/1), às 17h. A Copinha abre a temporada no sábado (2/1), com Goiás, Vila Nova, Atlético-GO e Cerrado.",
+    "importance": "O estadual mais aguardado dos últimos anos começa no domingo — e já em janeiro tem os três clássicos da capital.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Arquibancada · Campeonato Goiano 2027: como funciona, clubes e clássicos",
+            "url": "https://arquibancadafutebol.com.br/campeonato-goiano-2027-como-funciona-clubes-datas-dos-classicos-e-maiores-campeoes/",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
+    "id": "mercado-bola-dudu-scarpa-deixam-atletico-mg-2026-12-30",
+    "title": "Mercado da bola: Dudu e Gustavo Scarpa não se reapresentam e deixam o Atlético-MG",
+    "dek": "Dupla ficou fora da pré-temporada do Galo; no Goiás, a venda de Lucas Rodrigues ao Vasco foi encerrada.",
+    "summary": "Dudu e Gustavo Scarpa não se reapresentaram para a pré-temporada do Atlético-MG e estão de saída do clube — a decisão de não utilizar os dois abriu duas das situações de maior peso desta janela. No Goiás, o dia também foi de definição: o clube encerrou na noite de terça (29) a negociação com o Vasco pela venda de Lucas Rodrigues, de 19 anos, por impasse nas garantias de pagamento — o acordo em discussão previa cerca de R$ 28 milhões por 70% dos direitos econômicos. O mercado segue aberto até a janela brasileira, que só abre em 4 de janeiro, mas os clubes já fecham acordos para 2027 — o Brasileirão começa no dia 27 de janeiro.",
+    "importance": "O Atlético-MG começa 2027 sem dois nomes de peso — e o Goiás mantém sua joia da base depois de encerrar a venda ao Vasco.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2026-12-30T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "365Scores · Mercado da bola hoje: contratações e saídas de 2027",
+            "url": "https://www.365scores.com/pt-br/news/magazine/transferencias-futebol-hoje/",
+            "publishedAt": "2026-12-29"
+        },
+        {
+            "name": "ge · Goiás encerra negociação com Vasco por Lucas Rodrigues",
+            "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/29/goias-encerra-negociacao-com-vasco-para-venda-de-lucas-rodrigues.ghtml",
+            "publishedAt": "2026-12-29"
+        }
+    ]
+},
+{
     "id": "onda-calor-alerta-vermelho-1940-municipios-2026-12-29",
     "title": "Onda de calor ganha força: Inmet mantém alerta vermelho para 1.940 municípios de 10 estados e do DF",
     "dek": "Minas Gerais concentra 787 cidades em alerta, São Paulo 642 e o Rio 92. O Rio pode chegar a 39 °C hoje e 43 °C na quarta.",
