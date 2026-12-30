@@ -14398,4 +14398,575 @@ export const editorialItems = [
     }
   },
 
+
+{
+  "id": "google-gemini-4-codigo-incidente-2026-12-30",
+  "title": "Google confirma cópia indevida de código de versões do Gemini 4",
+  "dek": "Alphabet comunicou à SEC incidente em ambiente isolado de testes.",
+  "summary": "Segundo a empresa, um invasor obteve cópias de código de versões Hydrogen e Carbon nos dias 24 e 25 de dezembro. O acesso foi bloqueado; a companhia diz não ter identificado alterações dos modelos nem acesso indevido a dados de clientes, usuários, treinamento ou modelos inéditos. O caso está sob investigação.",
+  "importance": "O episódio evidencia a necessidade de proteger ambientes de desenvolvimento de IA e esclarecer o alcance de incidentes.",
+  "category": "ia",
+  "desk": "tecnologia",
+  "region": "mundo",
+  "country": "eua",
+  "publishedAt": "2026-12-30T10:04:59Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Google · Comunicado de segurança",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "SEC · Formulário 8-K da Alphabet",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "Reuters · Incidente no Gemini",
+      "url": "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Google confirms unauthorized copying of code from Gemini 4 versions",
+      "dek": "Alphabet reported a breach in an isolated testing environment to the SEC.",
+      "summary": "According to the company, an intruder obtained copies of code from Hydrogen and Carbon versions on December 24 and 25. Access was blocked; the company says it found no model modifications or unauthorized access to customer, user or training data or unreleased models. The incident is under investigation.",
+      "importance": "The incident highlights the need to protect AI development environments and establish the scope of security breaches."
+    },
+    "zh-CN": {
+      "title": "谷歌证实Gemini 4部分版本代码遭未经授权复制",
+      "dek": "Alphabet向美国证券交易委员会通报隔离测试环境的安全事件。",
+      "summary": "据该公司称，入侵者于12月24日和25日获取了Hydrogen和Carbon模型版本的代码副本。访问已被阻断；公司表示未发现模型被修改，或客户、用户、训练数据及未发布模型被未经授权访问。事件正在调查。",
+      "importance": "事件凸显保护人工智能开发环境并查明安全事件范围的重要性。"
+    },
+    "ru": {
+      "title": "Google подтвердил неправомерное копирование кода версий Gemini 4",
+      "dek": "Alphabet уведомила SEC об инциденте в изолированной тестовой среде.",
+      "summary": "По данным компании, 24 и 25 декабря злоумышленник получил копии кода версий Hydrogen и Carbon. Доступ заблокирован; компания не выявила изменений моделей или несанкционированного доступа к данным клиентов, пользователей, обучения либо к не выпущенным моделям. Идёт расследование.",
+      "importance": "Случай подчёркивает важность защиты среды разработки ИИ и выяснения масштабов инцидентов."
+    }
+  }
+},
+{
+  "id": "goias-encerra-lucas-rodrigues-vasco-2026-12-30",
+  "title": "Goiás encerra tratativas com Vasco por Lucas Rodrigues",
+  "dek": "Clube atribui fim do negócio a impasse nas garantias de pagamento.",
+  "summary": "Em nota na noite de 29 de dezembro, o Goiás declarou encerrada a negociação pelo volante de 19 anos. Segundo o clube, as garantias de recebimento não atenderam às condições e as instituições financeiras consultadas não aprovaram a operação. O acordo em discussão previa cerca de R$ 28 milhões por 70% dos direitos econômicos, segundo ge e UOL.",
+  "importance": "O fim das tratativas atualiza a negociação noticiada em 18 de dezembro e afeta o planejamento para 2027, sem confirmar novo destino para o atleta.",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "publishedAt": "2026-12-30T10:04:58Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "ge · Nota do Goiás e negociação",
+      "url": "https://ge.globo.com/go/futebol/times/goias/noticia/2026/12/29/goias-encerra-negociacao-com-vasco-para-venda-de-lucas-rodrigues.ghtml",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "UOL · Goiás encerra negociação",
+      "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/29/goias-encerra-negociacao-de-lucas-rodrigues-para-o-vasco.ghtm",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "Radar em Foco · Negociação anterior (18/12)",
+      "url": "https://bravacode-academy.vercel.app/noticias.html?noticia=0b27f7e4cf8382a6",
+      "publishedAt": "2026-12-18"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Goiás ends talks with Vasco over Lucas Rodrigues",
+      "dek": "The club cites a disagreement over payment guarantees.",
+      "summary": "On the evening of December 29, Goiás announced that talks over its 19-year-old midfielder had ended. The club said payment guarantees did not meet its conditions and financial institutions had not approved the deal. According to ge and UOL, the proposal was around R$28 million for 70% of the player’s economic rights.",
+      "importance": "The end of talks updates the negotiations reported on December 18 and affects planning for 2027 without confirming a new destination for the player."
+    },
+    "zh-CN": {
+      "title": "戈亚斯终止与瓦斯科就卢卡斯·罗德里格斯的转会谈判",
+      "dek": "俱乐部称交易因付款担保问题未能达成。",
+      "summary": "12月29日晚，戈亚斯宣布终止有关19岁中场球员的谈判。俱乐部称付款担保未满足条件，接受咨询的金融机构未批准交易。据ge和UOL报道，商谈方案涉及约2800万雷亚尔购买球员70%的经济权益。",
+      "importance": "这是12月18日报道的谈判的新进展，影响2027年规划，球员新去向尚未确认。"
+    },
+    "ru": {
+      "title": "«Гояс» прекращает переговоры с «Васко» о Лукасе Родригесе",
+      "dek": "Клуб объяснил срыв сделки разногласиями по гарантиям оплаты.",
+      "summary": "Вечером 29 декабря «Гояс» объявил о прекращении переговоров о 19-летнем полузащитнике. По заявлению клуба, гарантии оплаты не соответствовали условиям, а финансовые учреждения не одобрили сделку. По данным ge и UOL, обсуждалось около 28 млн реалов за 70% экономических прав на игрока.",
+      "importance": "Это развитие переговоров, о которых сообщалось 18 декабря; оно влияет на планы на 2027 год, новый клуб игрока не подтверждён."
+    }
+  }
+},
+{
+  "id": "calendario-federal-feriados-2026-12-30",
+  "title": "Governo divulga calendário federal de feriados para 2027",
+  "dek": "Portaria estabelece dez feriados nacionais e dez pontos facultativos.",
+  "summary": "O Ministério da Gestão divulgou em 29 de dezembro o calendário da administração pública federal. Dois pontos facultativos são restritos a Brasília. O Carnaval terá ponto facultativo em 8 e 9 de fevereiro e, no dia 10, até as 14h. Serviços essenciais devem ser mantidos.",
+  "importance": "O calendário ajuda a planejar o atendimento e deslocamentos. Ponto facultativo federal não equivale a feriado obrigatório no setor privado.",
+  "category": "politica",
+  "desk": "em-alta",
+  "region": "brasil",
+  "publishedAt": "2026-12-30T10:04:57Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "MGI · Calendário federal de 2027",
+      "url": "https://www.gov.br/gestao/pt-br/assuntos/noticias/2026/dezembro/confira-o-calendario-oficial-de-feriados-nacionais-e-pontos-facultativos-em-2027",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "DOU · Portaria MGI nº 10.334",
+      "url": "https://www.in.gov.br/en/web/dou/-/portaria-mgi-n-10.334-de-28-de-dezembro-de-2026-753080987",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil releases the 2027 federal holiday calendar",
+      "dek": "The ordinance lists ten national holidays and ten optional leave days.",
+      "summary": "On December 29 the Ministry of Management released the federal public administration calendar. Two optional leave days apply only in Brasília. Carnival optional leave is on February 8 and 9 and until 2 p.m. on February 10. Essential services must be maintained.",
+      "importance": "The calendar helps plan public services and travel. Federal optional leave days are not mandatory private-sector holidays."
+    },
+    "zh-CN": {
+      "title": "巴西公布2027年联邦公共部门假期安排",
+      "dek": "法令列出10个全国节假日和10个选择性休假日。",
+      "summary": "管理部12月29日公布联邦公共行政部门的假期日历，其中两个选择性休假日仅适用于巴西利亚。狂欢节休假为2月8日、9日，10日至14时。基本公共服务必须维持。",
+      "importance": "日历有助于规划办事和出行；联邦选择性休假日并不等同于私营部门必须执行的法定休假。"
+    },
+    "ru": {
+      "title": "Бразилия опубликовала федеральный календарь праздников на 2027 год",
+      "dek": "Предусмотрены десять общенациональных праздников и десять необязательных выходных.",
+      "summary": "29 декабря Министерство управления опубликовало календарь федеральных госорганов. Два необязательных выходных действуют только в Бразилиа. Выходные на карнавал — 8 и 9 февраля и 10 февраля до 14:00. Основные услуги должны сохраняться.",
+      "importance": "Календарь облегчает планирование визитов и поездок. Необязательные федеральные выходные не являются обязательными для частного сектора."
+    }
+  }
+},
+{
+  "id": "roraima-agsus-edital-129-inscricoes-2026-12-30",
+  "title": "Inscrições para seleção da AgSUS em Roraima começam às 10h",
+  "dek": "Oportunidades em Boa Vista e Pacaraima; prazo até 8 de janeiro.",
+  "summary": "As inscrições do edital 129/2026 do projeto Saúde nas Fronteiras abrem em 30 de dezembro às 10h e vão até 8 de janeiro de 2027 às 18h, horário de Brasília. Há vagas imediatas e cadastro de reserva para níveis médio, técnico e superior. A seleção é conduzida pelo Cebraspe.",
+  "importance": "Interessados em saúde na fronteira devem consultar requisitos e taxas ou isenções no edital.",
+  "category": "economia",
+  "desk": "vagas",
+  "region": "brasil",
+  "brazilRegion": "norte",
+  "publishedAt": "2026-12-30T10:04:56Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "AgSUS · Edital 129/2026",
+      "url": "https://www.agenciasus.org.br/trabalhe-na-agsus/processos-seletivos/edital-de-processo-seletivo-simplificado-no-129-2026-projeto-saude-nas-fronteiras",
+      "publishedAt": "2026-12-16"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "AgSUS recruitment in Roraima opens at 10 a.m.",
+      "dek": "Positions in Boa Vista and Pacaraima; deadline January 8.",
+      "summary": "Applications under notice 129/2026 for the border health project open December 30 at 10 a.m. and close January 8, 2027 at 6 p.m., Brasília time. There are immediate vacancies and a reserve list for secondary, technical and higher education levels. Cebraspe administers the selection.",
+      "importance": "Applicants interested in border-region healthcare should check the notice for requirements, fees and exemptions."
+    },
+    "zh-CN": {
+      "title": "AgSUS罗赖马州招聘于10时开始报名",
+      "dek": "岗位位于博阿维斯塔和帕卡赖马，截止1月8日。",
+      "summary": "边境医疗项目第129/2026号公告的报名时间为巴西利亚时间12月30日10时至2027年1月8日18时。包括高中、技术及高等教育学历岗位，以及即时职位和候补名单。由Cebraspe组织选拔。",
+      "importance": "有意参与边境医疗服务的申请者应查看官方公告中的要求、费用及减免。"
+    },
+    "ru": {
+      "title": "AgSUS открывает приём заявок в Рорайме с 10:00",
+      "dek": "Работа в Боа-Висте и Пакарайме, срок до 8 января.",
+      "summary": "По объявлению № 129/2026 проекта Saúde nas Fronteiras заявки принимаются с 10:00 30 декабря до 18:00 8 января 2027 года по времени Бразилиа. Есть вакансии и резерв для кандидатов со средним, техническим и высшим образованием. Конкурс проводит Cebraspe.",
+      "importance": "Желающим работать в приграничном здравоохранении следует изучить условия, сборы и льготы в объявлении."
+    }
+  }
+},
+{
+  "id": "belem-cultura-japonesa-2026-12-30",
+  "title": "Belém terá programação gratuita de cultura japonesa em janeiro",
+  "dek": "Sessões de cinema, exposição, oficina e palestra estão previstas.",
+  "summary": "A Fundação Cultural do Pará e o Consulado do Japão anunciaram em 29 de dezembro atividades gratuitas em Belém entre 6 e 22 de janeiro. A programação inclui seis filmes de 7 a 13 de janeiro, oficinas de caligrafia em 14 e 15 e palestra sobre bolsas MEXT em 22 de janeiro.",
+  "importance": "A iniciativa amplia o acesso à cultura e à informação sobre oportunidades de estudo no Japão.",
+  "category": "economia",
+  "desk": "entretenimento",
+  "region": "brasil",
+  "brazilRegion": "norte",
+  "publishedAt": "2026-12-30T10:04:55Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Agência Pará · Fundação Cultural",
+      "url": "https://www.agenciapara.com.br/noticia/81353/fcp-promove-programacao-gratuita-dedicada-a-cultura-japonesa-em-belem",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Belém to host free Japanese cultural programme in January",
+      "dek": "Films, an exhibition, workshops and a talk are scheduled.",
+      "summary": "On December 29 Pará's Cultural Foundation and the Japanese Consulate announced free activities in Belém from January 6 to 22. Six films will be screened January 7–13, calligraphy workshops held January 14–15 and a talk on MEXT scholarships on January 22.",
+      "importance": "The initiative broadens access to culture and information about study opportunities in Japan."
+    },
+    "zh-CN": {
+      "title": "贝伦市1月将举办免费日本文化活动",
+      "dek": "活动包括电影、展览、工作坊和讲座。",
+      "summary": "帕拉州文化基金会与日本领事馆12月29日宣布将于1月6日至22日举办免费活动，包括1月7日至13日放映六部电影、14日和15日书法工作坊，以及22日关于MEXT奖学金的讲座。",
+      "importance": "该活动扩大公众接触日本文化和赴日学习信息的机会。"
+    },
+    "ru": {
+      "title": "В Белене в январе пройдёт бесплатная программа японской культуры",
+      "dek": "Запланированы киносеансы, выставка, мастер-классы и лекция.",
+      "summary": "29 декабря Фонд культуры штата Пара и консульство Японии объявили бесплатные мероприятия с 6 по 22 января. Шесть фильмов покажут 7–13 января, мастер-классы по каллиграфии пройдут 14–15 января, лекция о стипендиях MEXT — 22 января.",
+      "importance": "Инициатива расширяет доступ к культуре и информации об обучении в Японии."
+    }
+  }
+},
+{
+  "id": "china-incentivo-veiculos-nova-energia-2026-12-30",
+  "title": "China detalha incentivos a veículos de nova energia para 2027",
+  "dek": "Programa prevê até 20 mil yuans no caso de sucateamento de carro antigo.",
+  "summary": "Documento da Comissão Nacional de Desenvolvimento e Reforma e do Ministério das Finanças prevê subsídios de 12% após sucateamento, 8% após troca e 6% na nova compra sem troca de automóvel ou picape de nova energia, com tetos de 20 mil, 15 mil e 13 mil yuans, respectivamente.",
+  "importance": "A política procura estimular o consumo interno e modernizar a frota.",
+  "category": "economia",
+  "desk": "auto",
+  "region": "mundo",
+  "country": "china",
+  "publishedAt": "2026-12-30T10:04:54Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "NDRC · Política de renovação para 2027",
+      "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918_ext.html",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "NDRC · Anexo oficial de subsídios",
+      "url": "https://www.ndrc.gov.cn/xwdt/tzgg/202612/P020261229674372709351.pdf",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "Governo da China · Programa de troca",
+      "url": "https://english.www.gov.cn/news/202612/30/content_WS6b346bacc6d00ca5f9a0f278.html",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China outlines 2027 incentives for new-energy vehicles",
+      "dek": "The programme offers up to 20,000 yuan after an old vehicle is scrapped.",
+      "summary": "A notice by the National Development and Reform Commission and Ministry of Finance sets subsidies of 12% after scrapping, 8% after trade-in and 6% when purchasing a new-energy car or pickup without trade-in, capped at 20,000, 15,000 and 13,000 yuan respectively.",
+      "importance": "The policy seeks to stimulate domestic consumption and fleet modernization."
+    },
+    "zh-CN": {
+      "title": "中国公布2027年新能源汽车补贴细则",
+      "dek": "报废旧车后购买新能源汽车最高可获2万元补贴。",
+      "summary": "国家发展改革委和财政部通知规定，报废后购置新能源乘用车或皮卡补贴12%，置换购车补贴8%，直接新购补贴6%，上限分别为2万元、1.5万元和1.3万元。",
+      "importance": "政策旨在促进国内消费及车辆更新。"
+    },
+    "ru": {
+      "title": "Китай уточнил субсидии на автомобили на новых источниках энергии в 2027 году",
+      "dek": "При утилизации старого автомобиля субсидия может достигать 20 тыс. юаней.",
+      "summary": "Госкомитет по развитию и реформам и Минфин предусмотрели субсидии 12% после утилизации, 8% при обмене и 6% при покупке автомобиля или пикапа на новых источниках энергии без обмена. Лимиты — 20, 15 и 13 тыс. юаней соответственно.",
+      "importance": "Мера нацелена на внутреннее потребление и обновление автопарка."
+    }
+  }
+},
+{
+  "id": "brasil-lei-safristas-beneficios-2026-12-30",
+  "title": "Nova lei protege benefícios sociais de trabalhadores da safra",
+  "dek": "Regra exclui rendimentos de contratos sazonais rurais específicos do cálculo para manter benefícios.",
+  "summary": "A Lei 15.600, publicada em 29 de dezembro após a derrubada de veto pelo Congresso, exclui a remuneração de contratos de safra previstos na legislação rural da renda familiar per capita para manter benefícios já recebidos. Prevê registro específico no eSocial; não abrange todos os contratos temporários.",
+  "importance": "A mudança busca reduzir o risco de perder benefícios como o Bolsa Família pelo trabalho sazonal. Não garante concessão automática.",
+  "category": "politica",
+  "region": "brasil",
+  "publishedAt": "2026-12-30T10:04:53Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Presidência da República · Lei 15.600/2026",
+      "url": "https://planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15600.htm",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "UOL · Lei sobre trabalhador safrista",
+      "url": "https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/29/lei-mantem-beneficio-social-de-trabalhador-durante-safra.ghtm",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "New law protects social benefits for harvest workers",
+      "dek": "Earnings from specific seasonal agricultural contracts are excluded when calculating income to retain benefits.",
+      "summary": "Law 15,600, published December 29 after Congress overturned a veto, excludes earnings from harvest contracts defined by rural labour law from per-capita family income when maintaining existing benefits. It provides for a dedicated eSocial record and does not cover all temporary contracts.",
+      "importance": "The change aims to reduce the risk of losing benefits such as Bolsa Família through seasonal employment. It does not guarantee automatic eligibility."
+    },
+    "zh-CN": {
+      "title": "巴西新法律保障收获季工人的社会福利",
+      "dek": "维持已有福利资格时，特定农业季节性合同收入不计入收入计算。",
+      "summary": "巴西国会推翻否决后，第15600号法律于12月29日公布。农村劳动法规定的收获合同收入不计入维持现有福利的家庭人均收入。法律规定eSocial专门记录，不涵盖所有临时合同。",
+      "importance": "此举旨在降低季节工作导致失去Bolsa Família等福利的风险，但不保证自动取得福利。"
+    },
+    "ru": {
+      "title": "Новый закон защищает социальные выплаты сезонных работников сельского хозяйства",
+      "dek": "Доход по определённым договорам на уборку урожая исключается из расчёта для сохранения пособий.",
+      "summary": "Закон № 15 600, опубликованный 29 декабря после преодоления вето, исключает заработок по предусмотренным сельским законодательством сезонным договорам из среднедушевого дохода при сохранении уже получаемых пособий. Предусмотрена отдельная запись в eSocial; не все временные договоры охвачены.",
+      "importance": "Изменение призвано снизить риск утраты Bolsa Família и других пособий из-за сезонной работы, но не гарантирует автоматического назначения."
+    }
+  }
+},
+{
+  "id": "brasil-reciprocidade-comercial-ue-2026-12-30",
+  "title": "Brasil pede análise de contramedidas comerciais contra a UE",
+  "dek": "Ministérios reagiram às restrições europeias às aves e ao mel brasileiros.",
+  "summary": "Em nota de 29 de dezembro, Itamaraty e Ministério da Agricultura informaram que solicitaram no dia anterior a abertura de procedimento previsto na Lei de Reciprocidade Econômica, para avaliar contramedidas provisórias. A aplicação delas ainda não foi anunciada; as pastas consideram injustificada a manutenção das restrições.",
+  "importance": "O procedimento pode afetar exportadores brasileiros e as relações comerciais entre Mercosul e União Europeia.",
+  "category": "economia",
+  "region": "brasil",
+  "publishedAt": "2026-12-30T10:04:52Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Mapa · Nota conjunta com Itamaraty",
+      "url": "https://www.gov.br/agricultura/pt-br/assuntos/noticias/2026/acionamento-da-lei-de-reciprocidade-economica-em-relacao-a-uniao-europeia-",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "Reuters · Pedido de avaliação",
+      "url": "https://br.investing.com/news/economy-news/brasil-inicia-procedimentos-para-usar-lei-de-reciprocidade-contra-uniao-europeia-2162418",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil requests review of trade countermeasures against the EU",
+      "dek": "Ministries responded to European restrictions on Brazilian poultry and honey.",
+      "summary": "In a December 29 statement, Brazil's foreign and agriculture ministries said they had requested the previous day a procedure under the Economic Reciprocity Law to review provisional countermeasures. Their application has not been announced; the ministries consider the continuing restrictions unjustified.",
+      "importance": "The procedure could affect Brazilian exporters and trade relations between Mercosur and the EU."
+    },
+    "zh-CN": {
+      "title": "巴西请求审议针对欧盟的贸易反制措施",
+      "dek": "相关部门回应欧盟对巴西禽肉和蜂蜜的限制。",
+      "summary": "巴西外交部和农业部12月29日表示，前一天已依据《经济对等法》申请启动程序，以审议临时反制措施，尚未宣布实施。两部门认为继续限制缺乏正当理由。",
+      "importance": "此程序可能影响巴西出口商及南方共同市场与欧盟的贸易关系。"
+    },
+    "ru": {
+      "title": "Бразилия запросила рассмотрение торговых контрмер против ЕС",
+      "dek": "Ведомства отреагировали на ограничения на бразильскую птицу и мёд.",
+      "summary": "29 декабря МИД и Минсельхоз сообщили, что накануне запросили процедуру по закону об экономической взаимности для рассмотрения временных контрмер. Их введение пока не объявлено; ведомства считают сохранение ограничений необоснованным.",
+      "importance": "Процедура может повлиять на экспортёров Бразилии и отношения МЕРКОСУР с ЕС."
+    }
+  }
+},
+{
+  "id": "natal-transito-reveillon-2026-12-30",
+  "title": "Natal divulga desvios de trânsito para as festas de Réveillon",
+  "dek": "Redinha e Ponta Negra terão alterações a partir das 16h de 31 de dezembro.",
+  "summary": "A prefeitura anunciou em 29 de dezembro o esquema de trânsito das festas, com bloqueios e desvios na Redinha e em Ponta Negra a partir das 16h do dia 31. O comunicado oficial detalha as rotas alternativas.",
+  "importance": "Moradores e visitantes podem planejar o deslocamento antes de sair para as celebrações.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "nordeste",
+  "publishedAt": "2026-12-30T10:04:51Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Prefeitura de Natal · Operação de trânsito",
+      "url": "https://natal.rn.gov.br/news/post2/46458",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Natal announces traffic diversions for New Year's Eve celebrations",
+      "dek": "Changes in Redinha and Ponta Negra start at 4 p.m. on December 31.",
+      "summary": "On December 29 the city announced its traffic plan, with road closures and diversions in Redinha and Ponta Negra from 4 p.m. on December 31. The official announcement details alternative routes.",
+      "importance": "Residents and visitors can plan travel before heading to the celebrations."
+    },
+    "zh-CN": {
+      "title": "纳塔尔公布跨年庆祝活动交通绕行计划",
+      "dek": "12月31日16时起，雷迪尼亚和蓬塔内格拉交通将调整。",
+      "summary": "市政府12月29日公布交通方案，12月31日16时起在雷迪尼亚和蓬塔内格拉实施封路和绕行。官方公告列明替代路线。",
+      "importance": "居民和游客可提前规划前往庆祝活动的路线。"
+    },
+    "ru": {
+      "title": "Натал объявил схему объезда дорог на новогодних праздниках",
+      "dek": "В Рединье и Понта-Негра изменения начнутся 31 декабря в 16:00.",
+      "summary": "29 декабря мэрия сообщила о схеме движения с перекрытиями и объездами в Рединье и Понта-Негра с 16:00 31 декабря. В официальном сообщении описаны альтернативные маршруты.",
+      "importance": "Жители и гости могут заранее спланировать поездку на празднования."
+    }
+  }
+},
+{
+  "id": "russia-cambio-operacoes-janeiro-2026-12-30",
+  "title": "Banco da Rússia anuncia operações cambiais para janeiro",
+  "dek": "Compras equivalentes a 6,05 bilhões de rublos por dia estão previstas de 11 a 14 de janeiro.",
+  "summary": "Em 29 de dezembro, o banco central anunciou operações para o início de 2027, com ajuste diário de vendas equivalente a 1,97 bilhão de rublos nas operações da regra fiscal no primeiro semestre. O cálculo considera investimentos líquidos de 232,6 bilhões de rublos do Fundo Nacional de Riqueza no segundo semestre de 2026.",
+  "importance": "O anúncio explica como o fundo influencia as operações cambiais do governo.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "russia",
+  "publishedAt": "2026-12-30T10:04:50Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Banco da Rússia · Operações cambiais",
+      "url": "https://www.cbr.ru/eng/press/event/?id=33124",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "Interfax · Operações anunciadas",
+      "url": "https://interfax.com/newsroom/top-stories/120501/",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Bank of Russia announces January foreign exchange operations",
+      "dek": "Purchases equivalent to 6.05 billion rubles a day are planned for January 11–14.",
+      "summary": "On December 29 the central bank announced early 2027 operations, with a daily sales adjustment equivalent to 1.97 billion rubles to fiscal-rule foreign exchange transactions in the first half. The calculation reflects the National Wealth Fund’s 232.6 billion rubles of net investment in the second half of 2026.",
+      "importance": "The announcement explains how the fund influences government foreign exchange operations."
+    },
+    "zh-CN": {
+      "title": "俄罗斯央行公布1月外汇操作安排",
+      "dek": "1月11日至14日计划每日购买价值60.5亿卢布的外汇。",
+      "summary": "俄罗斯央行12月29日公布2027年初的操作安排，上半年财政规则外汇操作将按每日出售价值19.7亿卢布的外汇进行调整。计算考虑国家财富基金2026年下半年2326亿卢布的净投资。",
+      "importance": "这一安排说明国家财富基金如何影响政府外汇操作。"
+    },
+    "ru": {
+      "title": "Банк России объявил валютные операции на январь",
+      "dek": "11–14 января планируется покупка валюты на 6,05 млрд рублей в день.",
+      "summary": "29 декабря ЦБ сообщил об операциях на начало 2027 года: операции по бюджетному правилу в первом полугодии будут корректироваться на ежедневные продажи на 1,97 млрд рублей. Расчёт учитывает чистые инвестиции ФНБ за второе полугодие 2026 года в 232,6 млрд рублей.",
+      "importance": "Сообщение объясняет влияние фонда на государственные валютные операции."
+    }
+  }
+},
+{
+  "id": "lakers-rockets-doncic-retorno-2026-12-30",
+  "title": "Dončić volta com 40 pontos e Lakers superam Rockets",
+  "dek": "Los Angeles venceu por 131 a 113 na noite de 29 de dezembro.",
+  "summary": "No retorno após ausência por lesão, Luka Dončić somou 40 pontos e dez assistências. Quentin Grimes marcou 21 pontos, com sete acertos em sete tentativas de três. Os Lakers chegaram a 25 vitórias e oito derrotas.",
+  "importance": "O resultado reforça a posição dos Lakers na disputa da Conferência Oeste da NBA.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "eua",
+  "worldRegion": "oeste",
+  "publishedAt": "2026-12-30T10:04:49Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Reuters · Resultado e desempenho",
+      "url": "https://www.reuters.com/sports/basketball/luka-doncic-scores-40-return-lakers-rout-rockets--flm-2026-12-30/",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "name": "CBS Sports/AP · Retorno de Dončić",
+      "url": "https://www.cbssports.com/nba/news/luka-doncic-returns-with-40-points-as-lakers-roll-past-rockets/",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Dončić returns with 40 points as Lakers beat Rockets",
+      "dek": "Los Angeles won 131–113 on the evening of December 29.",
+      "summary": "Returning from injury, Luka Dončić recorded 40 points and ten assists. Quentin Grimes scored 21, hitting seven three-pointers in seven attempts. The Lakers improved to 25 wins and eight losses.",
+      "importance": "The result strengthens the Lakers' position in the NBA Western Conference."
+    },
+    "zh-CN": {
+      "title": "东契奇复出砍40分，湖人击败火箭",
+      "dek": "洛杉矶在12月29日晚以131比113取胜。",
+      "summary": "卢卡·东契奇伤愈复出，得到40分和10次助攻。昆廷·格莱姆斯三分球7投7中，得到21分。湖人战绩来到25胜8负。",
+      "importance": "胜利巩固了湖人在NBA西部竞争中的位置。"
+    },
+    "ru": {
+      "title": "Дончич вернулся с 40 очками, «Лейкерс» победили «Рокетс»",
+      "dek": "29 декабря вечером клуб из Лос-Анджелеса выиграл 131:113.",
+      "summary": "Вернувшись после травмы, Лука Дончич набрал 40 очков и сделал 10 передач. Квентин Граймс набрал 21 очко, реализовав все семь трёхочковых. Баланс «Лейкерс» — 25 побед и восемь поражений.",
+      "importance": "Результат укрепил позиции «Лейкерс» в Западной конференции НБА."
+    }
+  }
+},
+{
+  "id": "shanghai-dragons-ska-khl-2026-12-30",
+  "title": "Shanghai Dragons vence SKA e se aproxima da zona de playoffs",
+  "dek": "Clube chinês conquistou vitória por 3 a 1 na Rússia.",
+  "summary": "Em 29 de dezembro, o Shanghai Dragons venceu o SKA de São Petersburgo por 3 a 1 na KHL. Foi a primeira vitória sob o comando interino de Vyacheslav Kozlov. A equipe chegou a 38 pontos, um abaixo do SKA, oitavo colocado.",
+  "importance": "A vitória manteve o time chinês na disputa por um lugar nos playoffs.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "china",
+  "publishedAt": "2026-12-30T10:04:48Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "KHL · Relato oficial em inglês",
+      "url": "https://en.khl.ru/news/2026/12/29/576632.html",
+      "publishedAt": "2026-12-29"
+    },
+    {
+      "name": "KHL · Relato oficial em russo",
+      "url": "https://www.khl.ru/news/2026/12/29/576621.html",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Shanghai Dragons beat SKA and close in on playoff zone",
+      "dek": "The Chinese club won 3–1 in Russia.",
+      "summary": "On December 29 Shanghai Dragons beat SKA St Petersburg 3–1 in the KHL, their first victory under acting coach Vyacheslav Kozlov. The team reached 38 points, one below eighth-placed SKA.",
+      "importance": "The victory kept the Chinese team in contention for a playoff place."
+    },
+    "zh-CN": {
+      "title": "上海龙队击败SKA，逼近季后赛区",
+      "dek": "中国俱乐部在俄罗斯以3比1取胜。",
+      "summary": "12月29日，上海龙队在KHL联赛以3比1击败圣彼得堡SKA，取得临时主帅维亚切斯拉夫·科兹洛夫上任后的首胜。球队积38分，比排名第八的SKA少1分。",
+      "importance": "这场胜利使中国球队继续争夺季后赛资格。"
+    },
+    "ru": {
+      "title": "«Шанхай Дрэгонс» победил СКА и приблизился к зоне плей-офф",
+      "dek": "Китайский клуб выиграл в России со счётом 3:1.",
+      "summary": "29 декабря «Шанхай Дрэгонс» победил петербургский СКА в КХЛ со счётом 3:1. Это первая победа под руководством исполняющего обязанности тренера Вячеслава Козлова. Команда набрала 38 очков, на одно меньше идущего восьмым СКА.",
+      "importance": "Победа сохраняет шансы китайской команды на выход в плей-офф."
+    }
+  }
+},
+{
+  "id": "rs-sao-jose-norte-moradias-2026-12-30",
+  "title": "Rio Grande do Sul entrega dez moradias em São José do Norte",
+  "dek": "Famílias atingidas por enchentes recebem casas do programa estadual de reconstrução.",
+  "summary": "O governo gaúcho informou a entrega de dez moradias em São José do Norte em 29 de dezembro. A construção recebeu R$ 1,54 milhão do Fundo do Plano Rio Grande. Segundo o estado, a modalidade Calamidade do programa A Casa É Sua chegou a 779 unidades entregues.",
+  "importance": "A entrega é uma etapa concreta da reconstrução habitacional de famílias que perderam suas casas.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "sul",
+  "publishedAt": "2026-12-30T10:04:47Z",
+  "breaking": false,
+  "sources": [
+    {
+      "name": "Governo RS · Entrega de moradias",
+      "url": "https://www.estado.rs.gov.br/estado-entrega-dez-moradias-do-programa-a-casa-e-sua-calamidade-a-familias-em-sao-jose-do-norte",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Rio Grande do Sul delivers ten homes in São José do Norte",
+      "dek": "Flood-affected families receive homes under the state's reconstruction programme.",
+      "summary": "The state government reported delivering ten homes in São José do Norte on December 29. Construction received R$1.54 million from the Plano Rio Grande Fund. The state says the Calamidade branch of A Casa É Sua has delivered 779 homes.",
+      "importance": "The delivery is a tangible step in the recovery of housing for families who lost their homes."
+    },
+    "zh-CN": {
+      "title": "巴西南里奥格兰德州在圣若泽杜诺尔特交付10套住房",
+      "dek": "受洪灾影响的家庭通过州重建计划获得住房。",
+      "summary": "州政府称12月29日已在圣若泽杜诺尔特交付10套住房。建设获得Plano Rio Grande基金154万雷亚尔支持。据州政府统计，A Casa É Sua计划的灾害专项已累计交付779套住房。",
+      "importance": "住房交付是失去住房的家庭重建家园的具体进展。"
+    },
+    "ru": {
+      "title": "В Риу-Гранди-ду-Сул передали десять домов в Сан-Жозе-ду-Норти",
+      "dek": "Семьи, пострадавшие от наводнения, получили жильё по программе восстановления.",
+      "summary": "Власти штата сообщили о передаче десяти домов 29 декабря. Строительство получило 1,54 млн реалов из фонда Plano Rio Grande. По данным штата, по направлению Calamidade программы A Casa É Sua передано 779 домов.",
+      "importance": "Передача жилья — конкретный шаг восстановления домов для семей, потерявших жильё."
+    }
+  }
+},
 ];
