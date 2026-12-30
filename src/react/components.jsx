@@ -62,6 +62,10 @@ export function StatCard({ value, label, href }) {
     const parsed = parseStatValue(value);
     if (!parsed || parsed.number === 0) return;
     if (typeof window === "undefined") return;
+    if (document.documentElement.dataset.radarStyle) {
+      setDisplay(value);
+      return;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!("IntersectionObserver" in window)) return;
     const node = ref.current;

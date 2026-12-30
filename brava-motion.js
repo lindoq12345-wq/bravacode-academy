@@ -7,7 +7,7 @@ if (document.getElementById("trilha-titulo")) bindTheme();
 const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
 const targets = '.portal-masthead,.portal-hero,.portal-story,.home-intro,.home-course,.renew-card,.carreira-hero,.carreira-card,.revista-card,.study-panel,.study-page > h1';
 
-if (motion.matches && 'IntersectionObserver' in window) {
+if (!document.documentElement.dataset.radarStyle && motion.matches && 'IntersectionObserver' in window) {
   const main = document.querySelector('main');
   if (main) {
     const observed = new WeakSet();

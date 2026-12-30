@@ -23,7 +23,7 @@ function temaDaSecao(section) {
   return 'academy';
 }
 
-if (motion.matches && backdrop) {
+if (!document.documentElement.dataset.radarStyle && motion.matches && backdrop) {
   const camadas = [...backdrop.querySelectorAll('span')];
   let ativa = camadas.find((camada) => camada.classList.contains('is-on')) || camadas[0];
   let temaAtual = ativa.className.replace('tema-', '').replace(' is-on', '').trim() || 'radar';
@@ -68,7 +68,7 @@ if (motion.matches && backdrop) {
   aplicarTema(secaoEmFoco());
 }
 
-if (motion.matches && 'IntersectionObserver' in window) {
+if (!document.documentElement.dataset.radarStyle && motion.matches && 'IntersectionObserver' in window) {
   const main = document.querySelector('main');
   if (main) {
     // Ativa o estado inicial escondido do reveal (home-animado.css): só

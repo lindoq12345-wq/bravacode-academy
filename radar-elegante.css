@@ -1,0 +1,354 @@
+/* Radar em Foco — identidade editorial compartilhada.
+   Inspirada no Radar do Espírito Santo: marinho, dourado e papel.
+   Apenas apresentação; controles, notícias, fontes e dados ficam intactos. */
+html[data-radar-style][data-theme] {
+  --palette-bg:#0d202c; --palette-paper:#122737; --palette-raised:#1a3343;
+  --palette-text:#f7f2e7; --palette-muted:#c0cdd1; --palette-line:#415863;
+  --palette-gold:#e0b768; --palette-accent:#f0cc83; --palette-ink:#173043;
+  --palette-control:#1a3343; --palette-hover:#294454; --palette-border:#667c85;
+  --palette-soft:#273b43; --palette-shadow:0 4px 16px #00000018;
+  --palette-button:#e0b768; --palette-button-text:#173043; --palette-btn-hover:#f0cc83;
+  --palette-navy:#122737; --palette-serif:Georgia,"Times New Roman",serif;
+}
+html[data-radar-style][data-theme="light"] {
+  --palette-bg:#fcfaf6; --palette-paper:#ffffff; --palette-raised:#f0ece3;
+  --palette-text:#173043; --palette-muted:#54636c; --palette-line:#ddd6c9;
+  --palette-gold:#94651e; --palette-accent:#80541b; --palette-ink:#173043;
+  --palette-control:#ffffff; --palette-hover:#f0ece3; --palette-border:#897d69;
+  --palette-soft:#f4ebd9; --palette-shadow:0 4px 16px #1730430d;
+  --palette-button:#173043; --palette-button-text:#ffffff; --palette-btn-hover:#2c4858;
+}
+html[data-radar-style][data-theme], html[data-radar-style][data-theme] body.portal-edition,
+html[data-radar-style][data-theme] body.revista-page {
+  --bg:var(--palette-bg); --surface:var(--palette-paper); --raised:var(--palette-raised);
+  --text:var(--palette-text); --muted:var(--palette-muted); --line:var(--palette-line);
+  --accent:var(--palette-accent); --strong:var(--palette-accent); --ink:var(--palette-button-text);
+  --control-bg:var(--palette-control); --control-hover:var(--palette-hover);
+  --control-border:var(--palette-border); --button-bg:var(--palette-button);
+  --button-text:var(--palette-button-text); --button-hover:var(--palette-btn-hover);
+  --shadow-soft:var(--palette-shadow);
+  --accent-gold:var(--palette-gold); --accent-blue:var(--palette-accent);
+  --brava-coral:var(--palette-accent); --brava-lilas:var(--palette-accent); --brava-menta:var(--palette-accent);
+  --brava-coral-surface:var(--palette-soft); --brava-lilas-surface:var(--palette-soft); --brava-menta-surface:var(--palette-soft);
+  --brava-halo-coral:transparent; --brava-halo-lilas:transparent;
+  --pro-brand:var(--palette-accent); --pro-brand-strong:var(--palette-accent); --pro-accent:var(--palette-accent);
+  --pro-accent-soft:var(--palette-soft); --pro-shadow:var(--palette-shadow); --pro-shadow-hover:var(--palette-shadow);
+  --pro-radius:14px; --pro-radius-sm:10px;
+  --renew-accent:var(--palette-accent); --renew-font-heading:var(--palette-serif);
+  --ciano:var(--palette-accent); --magenta:var(--palette-accent);
+}
+html[data-radar-style][data-theme] { scroll-behavior:auto; }
+html[data-radar-style][data-theme] body { background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+html[data-radar-style][data-theme] body :is(h1,h2) { font-family:var(--palette-serif); letter-spacing:-.025em; line-height:1.18; }
+html[data-radar-style][data-theme] :focus-visible { outline:3px solid var(--palette-accent); outline-offset:3px; }
+html[data-radar-style][data-theme] a { text-underline-offset:.2em; }
+html[data-radar-style][data-theme] :is(a,button,input,select) { -webkit-tap-highlight-color:transparent; }
+
+/* Cabeçalho sóbrio, menu original em todas as resoluções. */
+html[data-radar-style][data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header),
+html[data-radar-style][data-theme] body.portal-edition .academy-header,
+html[data-radar-style][data-theme] body.portal-edition .academy-header.is-scrolled {
+  --menu-panel:var(--palette-paper); --menu-text:var(--palette-text); --menu-line:var(--palette-line);
+  --menu-active:var(--palette-accent); --menu-lilac:var(--palette-accent);
+  --menu-coral:var(--palette-accent); --menu-mint:var(--palette-accent); --menu-peach:var(--palette-accent);
+  --menu-focus:var(--palette-accent); --menu-glow:var(--palette-paper);
+  background:var(--palette-paper); border-block-end:1px solid var(--palette-line);
+  border-image:none; box-shadow:none; backdrop-filter:none;
+}
+html[data-radar-style][data-theme] :is(.brand-mark,.sports-brand-mark),
+html[data-radar-style][data-theme] body.portal-edition .brand-mark {
+  background:#173043; color:#e0b768; border:1px solid #94651e;
+  border-radius:9px; box-shadow:none; transform:none;
+}
+html[data-radar-style][data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header)
+  :is(nav a[href],button,select,.radar-language,.profile-menu>summary):not(.radar-whatsapp,[hidden]),
+html[data-radar-style][data-theme] body.portal-edition .academy-header .primary-nav :is(a,button,select):not([hidden]) {
+  color:var(--palette-text); background:var(--palette-paper); border-color:var(--palette-line);
+  box-shadow:none; border-radius:8px;
+}
+html[data-radar-style][data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) nav a[aria-current],
+html[data-radar-style][data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) nav a:hover {
+  color:var(--palette-accent); border-color:var(--palette-accent); background:var(--palette-soft);
+}
+html[data-radar-style][data-theme] :is(.nav-panel,.radar-nav-panel) { --menu-glow:var(--palette-paper); }
+html[data-radar-style][data-theme] .site-footer, html[data-radar-style][data-theme] .sports-footer { border-color:var(--palette-line); color:var(--palette-muted); background:var(--palette-bg); }
+html[data-radar-style][data-theme] body.portal-edition .site-footer { background:transparent; }
+
+/* Abertura compacta, para notícias e navegação aparecerem mais cedo. */
+html[data-radar-style][data-theme] body.portal-edition { background:var(--bg); }
+html[data-radar-style][data-theme] body.portal-edition main { width:min(1180px,calc(100% - 2rem)); }
+html[data-radar-style][data-theme] body.portal-edition main > section { margin-block:clamp(1.5rem,4vw,3.2rem); }
+html[data-radar-style][data-theme] body.portal-edition .home-intro {
+  min-height:0; padding:clamp(1.25rem,4vw,3rem);
+  gap:clamp(1.25rem,4vw,3rem); background:#122737;
+  color:#f7f2e7; border:1px solid #415863; border-radius:16px; box-shadow:none;
+  --text:#f7f2e7; --muted:#c0cdd1; --line:#415863; --surface:#1a3343;
+  --raised:#1a3343; --accent:#e0b768; --pro-accent:#e0b768; --pro-accent-soft:#273b43;
+  --pro-brand:#e0b768; --button-bg:#e0b768; --button-text:#173043; --button-hover:#f0cc83;
+}
+html[data-radar-style][data-theme] body.portal-edition .home-copy h2 { font-size:clamp(2.35rem,5vw,4.25rem); font-weight:700; }
+html[data-radar-style][data-theme] body.portal-edition .home-copy h2 span {
+  color:#e0b768; background:none; -webkit-text-fill-color:currentColor;
+}
+html[data-radar-style][data-theme] body.portal-edition .home-copy .eyebrow {
+  background:none; padding:0; color:#e0b768; border:0; border-radius:0;
+}
+html[data-radar-style][data-theme] body.portal-edition .home-copy .eyebrow::before { display:none; }
+html[data-radar-style][data-theme] body.portal-edition .home-facts { padding-top:1rem; margin:1rem 0 0; }
+html[data-radar-style][data-theme] body.portal-edition .action-row { margin:1.3rem 0; }
+html[data-radar-style][data-theme] body.portal-edition .study-card { background:#1a3343; border:1px solid #415863; border-radius:12px; box-shadow:none; transform:none; will-change:auto; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code { background:#0d202c; border-color:#415863; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line { opacity:1; transform:none; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line b { color:#e0b768; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line em { color:#b6d2bf; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line span { color:#c0cdd1; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line:last-child::after,
+html[data-radar-style][data-theme] body.portal-edition .study-card::before,
+html[data-radar-style][data-theme] body.portal-edition .button::after,
+html[data-radar-style][data-theme] .home-backdrop,html[data-radar-style][data-theme] .home-floats,
+html[data-radar-style][data-theme] .pro-scroll-progress { display:none; }
+
+html[data-radar-style][data-theme] body.portal-edition .portal-front {
+  background:var(--surface); border-radius:16px; box-shadow:none;
+  padding:clamp(1rem,3vw,2rem);
+}
+html[data-radar-style][data-theme] body.portal-edition .portal-masthead { padding-block:1.25rem; }
+html[data-radar-style][data-theme] body.portal-edition .portal-masthead h1 { font-family:var(--palette-serif); font-size:clamp(2rem,4vw,3.35rem); font-weight:700; }
+html[data-radar-style][data-theme] body.portal-edition .portal-hero,
+html[data-radar-style][data-theme] body.portal-edition .portal-story,html[data-radar-style][data-theme] .revista-card,
+html[data-radar-style][data-theme] .revista-card:first-child,html[data-radar-style][data-theme] .carreira-card,
+html[data-radar-style][data-theme] body.portal-edition :is(.renew-card,.utility-card,.home-course,.renew-support,.renew-faq,.philosophy-block),
+html[data-radar-style][data-theme] :is(.carreira-hero,.revista-hero,.study-panel,.progress-panel,.practice-workbench) {
+  background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--palette-shadow);
+}
+html[data-radar-style][data-theme] .revista-hero,html[data-radar-style][data-theme] .carreira-hero { background:var(--raised); }
+html[data-radar-style][data-theme] .revista-arte { color:var(--palette-accent); border-color:var(--palette-line); box-shadow:none; }
+html[data-radar-style][data-theme] body.portal-edition .portal-edition p span { background:var(--palette-accent); }
+html[data-radar-style][data-theme] body.portal-edition .portal-kicker { color:var(--palette-accent); }
+html[data-radar-style][data-theme] .portal-front .portal-kicker,
+html[data-radar-style][data-theme] .portal-front .portal-topics button[data-news-topic]:not([data-news-topic="all"]):not([aria-pressed="true"]),
+html[data-radar-style][data-theme] .revista-card .revista-category { color:var(--palette-accent); background:var(--palette-soft); }
+html[data-radar-style][data-theme] body.portal-edition .portal-topics button[aria-pressed="true"] { background:var(--button-bg); color:var(--button-text); box-shadow:none; }
+html[data-radar-style][data-theme] .portal-front { --portal-accent:var(--palette-accent); --portal-accent-bg:var(--palette-soft); }
+html[data-radar-style][data-theme] body.portal-edition :is(.button,.portal-archive--accent),
+html[data-radar-style][data-theme] :is(.button,button[type=submit],.react-button):not(.radar-whatsapp) {
+  background:var(--button-bg); color:var(--button-text); border:1px solid var(--button-bg);
+  box-shadow:none; border-radius:8px;
+}
+html[data-radar-style][data-theme] :is(.button,button[type=submit],.react-button):hover:not(:disabled) { background:var(--button-hover); color:var(--button-text); border-color:var(--button-hover); }
+html[data-radar-style][data-theme] body.portal-edition .portal-archive,
+html[data-radar-style][data-theme] body.portal-edition .text-button { border-radius:8px; box-shadow:none; }
+html[data-radar-style][data-theme] .radar-whatsapp { background:#08713f!important; color:#fff!important; }
+html[data-radar-style][data-theme] body.portal-edition .utility-card::after { display:none; }
+html[data-radar-style][data-theme] body.portal-edition :is(.renew-step,.utility-icon) { background:var(--palette-soft); color:var(--palette-accent); }
+html[data-radar-style][data-theme] #react-root {
+  --react-bg:var(--palette-bg); --react-surface:var(--palette-paper);
+  --react-surface-2:var(--palette-raised); --react-border:var(--palette-line);
+  --react-text:var(--palette-text); --react-muted:var(--palette-muted);
+  --react-accent:var(--palette-accent); --react-accent-2:var(--palette-accent);
+}
+html[data-radar-style][data-theme] :is(.react-card,.react-stat,.react-hub-link) { background:var(--react-surface); border-radius:12px; }
+html[data-radar-style][data-theme] .react-button { background:var(--button-bg); color:var(--button-text); }
+html[data-radar-style][data-theme] .react-button-ghost { background:transparent; color:var(--text); border:1px solid var(--line); }
+html[data-radar-style][data-theme] .radar-display {
+  --radar-grid:#e0b76818; --radar-ring:#d1ae6b80; --radar-glow:#e0b76830;
+  --radar-point:#e0b768; --radar-bg:#1a3343; --radar-edge:#122737;
+}
+
+/* Esporte e mídia: identidade comum sem apagar cores de placar, clubes ou status. */
+html[data-radar-style][data-theme] .radar-esporte-page {
+  --sports-bg:var(--palette-bg); --sports-panel:var(--palette-paper); --sports-raised:var(--palette-raised);
+  --sports-line:var(--palette-line); --sports-text:var(--palette-text);
+  --sports-muted:var(--palette-muted); --sports-cyan:var(--palette-accent);
+}
+html[data-radar-style][data-theme] .sports-hero {
+  min-height:0; padding:clamp(1.4rem,4vw,3rem); background:var(--sports-panel);
+  border:1px solid var(--sports-line); border-radius:16px; box-shadow:none;
+}
+html[data-radar-style][data-theme] .sports-hero h1 { font-size:clamp(2.3rem,5vw,4.2rem); }
+html[data-radar-style][data-theme] .sports-button-primary { background:var(--button-bg); color:var(--button-text); }
+html[data-radar-style][data-theme] .sports-button-quiet,html[data-radar-style][data-theme] .sports-whatsapp { background:var(--sports-panel); }
+html[data-radar-style][data-theme] .sports-points-table caption { background:var(--sports-raised); }
+html[data-radar-style][data-theme] .sports-header,html[data-radar-style][data-theme] .sports-header nav { color:var(--sports-text); }
+html[data-radar-style][data-theme] :is(.bravatv-card,.esportes-card,.esportes-hero,.esportes-destaque) {
+  background:var(--surface); border-color:var(--line); box-shadow:none;
+}
+html[data-radar-style][data-theme] .radio-radar,html[data-radar-style][data-theme] body.portal-edition .radio-radar { background:var(--surface); box-shadow:var(--palette-shadow); }
+html[data-radar-style][data-theme] #brava-tv { --tv-bg:var(--palette-paper); --tv-ink:var(--palette-text); --tv-muted:var(--palette-muted); --tv-line:var(--palette-line); --tv-chip:var(--palette-raised); --tv-focus:var(--palette-accent); }
+
+/* Sem apresentações animadas, parallax, brilho em movimento ou zoom ao passar o mouse.
+   A resposta tátil dos botões, drag dos players e estados funcionais permanecem. */
+html[data-radar-style][data-theme] *, html[data-radar-style][data-theme] *::before, html[data-radar-style][data-theme] *::after { animation:none!important; }
+html[data-radar-style][data-theme] [data-reveal] { opacity:1!important; transform:none!important; }
+html[data-radar-style][data-theme] :is(.portal-story,.portal-hero,.renew-card,.utility-card,.study-card,.catalog-module,.react-card,.react-stat,.react-hub-link,.button,.sports-button):hover,
+html[data-radar-style][data-theme] :is(.portal-hero,.portal-story):hover img,
+html[data-radar-style][data-theme] body.portal-edition :is(.renew-faq details,.brand-mark,.utility-icon,.renew-step):hover { transform:none; box-shadow:var(--palette-shadow); }
+
+/* Página comercial tem estilos próprios: herda a mesma identidade e não altera a oferta. */
+html[data-radar-style="vendas"][data-theme] {
+  --bg:var(--palette-bg); --bg2:var(--palette-raised); --panel:var(--palette-paper); --panel2:var(--palette-raised);
+  --ink:var(--palette-text); --muted:var(--palette-muted); --faint:var(--palette-muted);
+  --green:var(--palette-button); --green-ink:var(--palette-button-text); --blue:var(--palette-accent); --line:var(--palette-line); --radius:14px;
+}
+html[data-radar-style="vendas"][data-theme] body { color:var(--ink); }
+html[data-radar-style="vendas"][data-theme] :is(.hero,.offer) { background:var(--bg2); }
+html[data-radar-style="vendas"][data-theme] .hero-img,html[data-radar-style="vendas"][data-theme] .offer-card { box-shadow:none; border:1px solid var(--line); }
+html[data-radar-style="vendas"][data-theme] .hero h1 .hl { color:var(--palette-accent); }
+html[data-radar-style="vendas"][data-theme] .btn { border-radius:9px; }
+html[data-radar-style="vendas"][data-theme] .btn-green:hover { background:var(--palette-btn-hover); transform:none; }
+html[data-radar-style="vendas"][data-theme] .btn-kiwify,html[data-radar-style="vendas"][data-theme] .btn-kiwify:hover { background:var(--palette-button); color:var(--palette-button-text); transform:none; }
+html[data-radar-style="vendas"][data-theme] .phase:nth-child(3) { border-top-color:var(--palette-accent); }
+html[data-radar-style="vendas"][data-theme] .guarantee,html[data-radar-style="vendas"][data-theme] .checks .tick { background:var(--palette-soft); border-color:var(--palette-line); color:var(--palette-accent); }
+html[data-radar-style="vendas"][data-theme] .lesson-card { background:#122737; }
+html[data-radar-style="vendas"][data-theme] .lesson-card .g { color:#e0b768; }
+html[data-radar-style="vendas"][data-theme] .lesson-card .c { color:#afc1cb; }
+html[data-radar-style="vendas"][data-theme] .lesson-card .b { color:#b1d3e8; }
+html[data-radar-style="vendas"][data-theme] .sales-theme { background:var(--palette-control); border:1px solid var(--palette-border); color:var(--palette-text); padding:.5rem .7rem; min-height:44px; border-radius:8px; font:inherit; font-size:.85rem; margin-left:auto; cursor:pointer; }
+@media(max-width:760px) {
+  html[data-radar-style][data-theme] body.portal-edition main { width:calc(100% - 1.25rem); }
+  html[data-radar-style][data-theme] body.portal-edition .home-intro { grid-template-columns:minmax(0,1fr); padding:1.25rem; gap:1rem; }
+  html[data-radar-style][data-theme] body.portal-edition .home-facts span { min-width:0; margin-right:1rem; padding-right:1rem; }
+  html[data-radar-style][data-theme] body.portal-edition .portal-masthead { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] body.portal-edition .portal-ctas { justify-content:flex-start; }
+  html[data-radar-style="vendas"][data-theme] section { padding:44px 0; }
+  html[data-radar-style="vendas"][data-theme] .brand { flex-wrap:wrap; }
+}
+html[data-radar-style][data-theme="dark"] .sports-match-meta { color:#f7f2e7; }
+
+/* Equaliza variantes de página que antes tinham suas próprias paletas. */
+html[data-radar-style][data-theme] body {
+  background-color:var(--palette-bg);
+  background-image:none;
+}
+html[data-radar-style][data-theme] :is(.academy-header,.revista-header,.sports-header,.carreira-header,.study-header) {
+  background:var(--palette-paper);
+  border-image:none;
+}
+html[data-radar-style][data-theme] .revista-hero {
+  background:var(--palette-raised);
+  border-color:var(--palette-line);
+}
+html[data-radar-style][data-theme] .revista-hero .sports-button,
+html[data-radar-style][data-theme] .revista-hero a:not(.radar-whatsapp) {
+  background:var(--palette-button);color:var(--palette-button-text);
+}
+html[data-radar-style][data-theme] .radio-radar .radio-mini,
+html[data-radar-style][data-theme] .radio-radar .radio-mini #brava-tv-open,
+html[data-radar-style][data-theme] .radio-radar .radio-mini #brava-volume-toggle {
+  background:#122737;color:#e0b768;border-color:#415863;
+}
+html[data-radar-style][data-theme] .radio-radar .radio-mini button,
+html[data-radar-style][data-theme] .radio-radar .radio-mini button:not(:disabled):hover {
+  background:#1a3343;color:#e0b768;border-color:#415863;
+}
+html[data-radar-style][data-theme] .radio-radar .radio-mini button:is([aria-expanded="true"],[aria-pressed="true"]) {
+  background:#e0b768;color:#173043;
+}
+html[data-radar-style][data-theme] .radio-radar .radio-mini button[data-mini-play]:not(:disabled) {
+  background:#e0b768;color:#173043;
+}
+html[data-radar-style][data-theme] .radio-options {
+  background:var(--palette-paper);color:var(--palette-text);border-color:var(--palette-line);color-scheme:inherit;
+}
+html[data-radar-style][data-theme] .radio-options :is(button,input,select):not([aria-pressed="true"]):not([type="submit"]) {
+  background:var(--palette-control);color:var(--palette-text);border-color:var(--palette-border);
+}
+html[data-radar-style][data-theme] #brava-volume-panel:not([hidden]) {
+  background:#122737;color:#f7f2e7;border-color:#415863;
+}
+html[data-radar-style][data-theme] body.portal-edition main { padding-top:clamp(.85rem,2vw,1.6rem); }
+html[data-radar-style][data-theme] body.portal-edition main > section:first-child { margin-top:0; }
+html[data-radar-style][data-theme] body.portal-edition .home-intro { padding:clamp(1.2rem,3vw,2.4rem); }
+html[data-radar-style][data-theme] body.portal-edition .study-card { gap:.65rem; padding:clamp(1rem,2vw,1.4rem); }
+html[data-radar-style][data-theme] body.portal-edition .study-card h2 { margin:0; font-size:clamp(1.4rem,2.4vw,1.9rem); }
+html[data-radar-style][data-theme] body.portal-edition .hero-code { margin-block:.25rem; }
+html[data-radar-style][data-theme] body.portal-edition .hero-code-line { white-space:pre-wrap; overflow-wrap:anywhere; clip-path:none; }
+html[data-radar-style="vendas"][data-theme] .sticky { background:var(--palette-paper); color:var(--palette-text); backdrop-filter:none; }
+html[data-radar-style="vendas"][data-theme="dark"] { color-scheme:dark; }
+html[data-radar-style="vendas"][data-theme="light"] { color-scheme:light; }
+html[data-radar-style][data-theme] .esportes-radios { grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr)); }
+html[data-radar-style][data-theme] :is(.bravatv-grade,.esportes-lista) { grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr)); }
+html[data-radar-style][data-theme] .radar-display {
+  --radar-grid:#e0b76818!important; --radar-ring:#d1ae6b80!important;
+  --radar-glow:#e0b76830!important; --radar-point:#e0b768!important;
+  --radar-bg:#1a3343!important; --radar-edge:#122737!important;
+}
+html[data-radar-style][data-theme] .portal-reel-scenes .portal-reel-tab[aria-pressed="true"] {
+  background:var(--button-bg); color:var(--button-text); border-color:var(--button-bg);
+}
+
+/* Protege contra métricas de fontes de sistema diferentes (Windows/Linux).
+   A quebra acontece no componente, nunca escondendo overflow do documento. */
+html[data-radar-style="vendas"][data-theme] :is(.hero-grid,.lesson-grid,.instructor,.who-grid,.build-grid,.phases,.stats,.platforms) > * { min-inline-size:0; }
+html[data-radar-style="vendas"][data-theme] :is(.wrap,.brand,.hero-ctas,.sticky .inner,.offer-card) { min-inline-size:0; max-inline-size:100%; }
+html[data-radar-style="vendas"][data-theme] :is(h1,h2,h3,p,li,a,summary,.brand span,.btn) { overflow-wrap:anywhere; }
+html[data-radar-style="vendas"][data-theme] .btn { min-inline-size:0; white-space:normal; text-align:center; }
+html[data-radar-style="vendas"][data-theme] details.mod summary > * { min-inline-size:0; }
+html[data-radar-style="vendas"][data-theme] details.mod summary .code { flex-shrink:0; }
+html[data-radar-style="vendas"][data-theme] .sticky .p { white-space:normal; flex-shrink:0; }
+@media(max-width:860px) {
+  html[data-radar-style="vendas"][data-theme] :is(.hero-grid,.lesson-grid,.instructor,.who-grid,.build-grid,.phases,.platforms) { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+  html[data-radar-style="vendas"][data-theme] .wrap { padding-inline:14px; }
+  html[data-radar-style="vendas"][data-theme] .offer-card { padding-inline:16px; }
+  html[data-radar-style="vendas"][data-theme] .brand > span:nth-child(2) { flex:1 1 12rem; }
+  html[data-radar-style="vendas"][data-theme] .sticky { padding-inline:10px; }
+  html[data-radar-style="vendas"][data-theme] .sticky .inner { gap:8px; flex-wrap:wrap; }
+  html[data-radar-style="vendas"][data-theme] .sticky .btn { flex:1 1 9rem; padding:10px 12px; white-space:normal; margin:0; }
+  html[data-radar-style="vendas"][data-theme] details.mod summary { padding:12px; gap:8px; flex-wrap:wrap; }
+  html[data-radar-style="vendas"][data-theme] details.mod summary .count { margin-inline-start:auto; }
+}
+html[data-radar-style][data-theme] .revista-page :is(.revista-hero,.revista-feed,.revista-grid) > * { min-inline-size:0; }
+html[data-radar-style][data-theme] .revista-page :is(.revista-hero h1,.revista-card h3,.react-card h3,.revista-filtros,.revista-filtro) { overflow-wrap:anywhere; max-inline-size:100%; min-inline-size:0; }
+@media(max-width:1024px) {
+  html[data-radar-style][data-theme] .revista-page .revista-feed { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .revista-page :is(.revista-hero,.revista-filtros) { max-inline-size:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .revista-page .revista-hero { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .revista-page .revista-hero .revista-arte { max-inline-size:min(100%,10rem); }
+  html[data-radar-style][data-theme] .revista-page .revista-filtros .revista-filtro { flex:1 1 9rem; min-inline-size:0; max-inline-size:100%; }
+  html[data-radar-style][data-theme] .revista-page .revista-filtros select { max-inline-size:100%; width:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .revista-page .revista-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  html[data-radar-style][data-theme] .revista-page .revista-card:first-child { grid-column:1/-1; }
+}
+@media(max-width:490px) {
+  html[data-radar-style][data-theme] .revista-page .revista-grid { grid-template-columns:minmax(0,1fr); }
+}
+/* Selos editoriais também mantêm contraste AA com o novo dourado. */
+html[data-radar-style][data-theme] .react-badge:not(.react-badge-live) { background:var(--palette-soft); color:var(--palette-accent); }
+html[data-radar-style][data-theme] .react-badge-live { background:#a12639; color:#fff; }
+
+@media(max-width:72rem) {
+  html[data-radar-style][data-theme] body.portal-edition .academy-header[data-nav-ready] {
+    height:68px; min-height:68px; padding-block:0; align-items:center;
+    transition:none;
+  }
+}
+@media(max-width:420px) {
+  html[data-radar-style][data-theme] .bravatv-page .radar-header-tools #bravatv-tema-label,
+  html[data-radar-style][data-theme] .bravatv-page #nav-toggle span:last-child {
+    position:absolute; width:1px; height:1px; padding:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap;
+  }
+  html[data-radar-style][data-theme] .bravatv-page :is(#bravatv-tema,#nav-toggle) {
+    min-width:44px; min-height:44px; padding-inline:.5rem;
+  }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell { min-inline-size:0; padding-inline:.75rem; }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell :is(section,#react-root,.bravatv-grade,.bravatv-card,.bravatv-filters,.esportes-destaque,.esportes-destaque-info,.esportes-card,.esportes-radio) { max-inline-size:100%; min-inline-size:0; }
+  html[data-radar-style][data-theme] .bravatv-page .carreira-shell :is(p,li,strong,h1,h2,h3,a,button,summary) { overflow-wrap:anywhere; }
+  html[data-radar-style][data-theme] .bravatv-page .esportes-destaque { grid-template-columns:minmax(0,1fr); }
+  html[data-radar-style][data-theme] .bravatv-page .bravatv-grade { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:420px) {
+  html[data-radar-style][data-theme] .bravatv-page #nav-toggle .menu-glyph {
+    display:block; flex:none; width:.9rem; height:2px; border-radius:2px;
+    background:currentColor; box-shadow:0 -5px currentColor,0 5px currentColor;
+  }
+}
+@media(max-width:360px) {
+  html[data-radar-style][data-theme] #radio-brava .radio-mini:has([data-prev]) {
+    max-inline-size:calc(100vw - 1.3rem);
+  }
+  html[data-radar-style][data-theme] #radio-brava .radio-mini:has([data-prev]) button:not([hidden]) {
+    width:min(44px,calc((100vw - 2.6rem)/7)); min-inline-size:0;
+  }
+}

@@ -919,7 +919,7 @@ class NavigationTest(unittest.TestCase):
         expect(section.get_by_role("link", name=re.compile("Champions League: onde assistir"))).to_have_attribute(
             "href", "https://pt.uefa.com/uefachampionsleague/news/0257-0e9532e6bd9d-f0435ad3b137-1000--onde-ver-a-uefa-champions-league-parceiros-tv-e-streams-/")
 
-    def test_goianao_filters_three_local_clubs_and_uses_white_text(self):
+    def test_goianao_filters_three_local_clubs_and_uses_readable_text(self):
         self.page.set_viewport_size({"width": 320, "height": 850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         self.page.get_by_role("link", name="Eventos da FIFA", exact=True).click()
@@ -944,7 +944,7 @@ class NavigationTest(unittest.TestCase):
         expect(section.get_by_role("link", name="Tabela oficial e regulamento da FGF")).to_have_attribute(
             "href", "https://www.fgf.esp.br/pt/noticias/view.php?q=25537"
         )
-        self.assertEqual("rgb(255, 255, 255)", games.first.locator(".sports-match-meta").evaluate(
+        self.assertEqual("rgb(247, 242, 231)", games.first.locator(".sports-match-meta").evaluate(
             "(element) => getComputedStyle(element).color"
         ))
         section.get_by_role("link", name="Ver classificação disponível na fonte").click()
@@ -2032,13 +2032,13 @@ class NavigationTest(unittest.TestCase):
                 expect(self.page.locator(".sports-banner-radar .radar-dial")).to_be_visible()
                 expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_attribute("href", channel)
                 expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
-                expect(self.page.locator("body")).to_have_css("color", "rgb(255, 255, 255)")
+                expect(self.page.locator("body")).to_have_css("color", "rgb(247, 242, 231)")
                 motion = self.page.locator(".sports-banner-radar .radar-dial")
                 self.assertEqual(motion.evaluate("el => getComputedStyle(el, '::before').animationName"), "none")
                 self.page.get_by_role("button", name="Ativar tema claro").click()
                 expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
-                expect(self.page.locator("body")).to_have_css("background-color", "rgb(243, 247, 250)")
-                expect(self.page.locator("body")).to_have_css("color", "rgb(20, 40, 58)")
+                expect(self.page.locator("body")).to_have_css("background-color", "rgb(252, 250, 246)")
+                expect(self.page.locator("body")).to_have_css("color", "rgb(23, 48, 67)")
                 expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("color", "rgb(255, 255, 255)")
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 self.page.reload(wait_until="domcontentloaded")
@@ -2267,7 +2267,9 @@ class NavigationTest(unittest.TestCase):
         background = reel.evaluate("el => getComputedStyle(el).backgroundImage")
         brazil.tap()
         expect(reel).to_have_attribute("data-scene", "brasil")
-        self.assertNotEqual(background, reel.evaluate("el => getComputedStyle(el).backgroundImage"))
+        self.assertEqual(background, reel.evaluate("el => getComputedStyle(el).backgroundImage"))
+        expect(brazil).to_have_attribute("aria-pressed", "true")
+        expect(technology).to_have_attribute("aria-pressed", "false")
         expect(reel.get_by_role("link", name="Notícia do Brasil")).to_have_attribute(
             "href", "/noticia-2222222222222222.html")
         expect(reel.locator(".portal-hero-copy")).to_have_css("animation-name", "none")
@@ -2319,9 +2321,7 @@ class NavigationTest(unittest.TestCase):
                     header = page.locator(region)
                     expect(page.locator('link[href="./brava-nav.css?v=temas1"]')).to_have_count(1)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
-                    expect(header).to_have_css("border-image-source",
-                                              "none" if route == "" else
-                                              "linear-gradient(90deg, rgb(226, 105, 145), rgb(145, 102, 233), rgb(19, 170, 145))")
+                    expect(header).to_have_css("border-image-source", "none")
                     trigger = header.locator(toggle) if toggle and width < 1152 else None
                     if trigger:
                         trigger.click()
@@ -2432,9 +2432,9 @@ class NavigationTest(unittest.TestCase):
         expect(trigger).not_to_have_attribute("data-press-touch", "")
         expect(trigger).to_have_attribute("aria-expanded", "true")
 
-    def test_video_palette_is_shared_and_readable_across_the_academy(self):
+    def test_editorial_palette_is_shared_and_readable_across_the_academy(self):
         routes = ("", "#cursos", "#python-01", "noticias.html", "verificar.html")
-        for theme, expected in (("dark", "#0d0b16"), ("light", "#fbf7ff")):
+        for theme, expected in (("dark", "#0d202c"), ("light", "#fcfaf6")):
             context = self.browser.new_context(viewport={"width": 390, "height": 844},
                                                reduced_motion="reduce")
             self.addCleanup(context.close)
@@ -2469,16 +2469,43 @@ class NavigationTest(unittest.TestCase):
                     self.assertLessEqual(colors["width"], 390)
                     expect(page.locator("[data-brava-arrival]")).to_have_count(0)
 
-    def test_cinematic_motion_does_not_hide_content(self):
+    def test_editorial_style_shows_content_without_motion(self):
         page = self.page
         hero = page.locator(".portal-masthead")
         hero.scroll_into_view_if_needed()
         expect(hero).to_be_visible()
-        expect(hero).to_have_attribute("data-brava-arrival", "")
-        expect(hero).to_have_css("animation-name", "brava-arrival")
+        expect(hero).not_to_have_attribute("data-brava-arrival", "")
+        expect(hero).to_have_css("animation-name", "none")
         page.emulate_media(reduced_motion="reduce")
         expect(hero).to_have_css("animation-name", "none")
         expect(hero).to_be_visible()
+
+    def test_editorial_sales_theme_and_mobile_layout(self):
+        for width in (320, 390, 768, 1440):
+            for route in ("", "noticias.html", "radar-esporte.html", "bravatv.html", "vendas.html"):
+                with self.subTest(width=width, route=route):
+                    self.page.set_viewport_size({"width": width, "height": 844})
+                    self.page.goto(self.url + route, wait_until="domcontentloaded")
+                    expect(self.page.locator('link[href="./radar-elegante.css?v=editorial1"]')).to_have_count(1)
+                    page_width = self.page.evaluate("document.documentElement.scrollWidth")
+                    if page_width > width:
+                        offenders = self.page.evaluate("""() => [...document.querySelectorAll('body *')]
+                          .map(e => ({tag:e.tagName, id:e.id, cls:String(e.className), right:e.getBoundingClientRect().right,
+                            width:e.getBoundingClientRect().width, scroll:e.scrollWidth}))
+                          .filter(e => e.width > 0 && e.right > innerWidth + .5).slice(0, 30)""")
+                        self.assertLessEqual(page_width, width, f"Componentes fora da tela: {offenders}")
+                    self.assertLessEqual(page_width, width)
+                    if route == "":
+                        expect(self.page.locator('.react-stat a[href="./vendas.html"] strong')).to_have_text("R$ 97")
+                    if route == "vendas.html":
+                        expect(self.page.get_by_role("button", name="Ativar tema claro")).to_be_visible()
+                        self.page.get_by_role("button", name="Ativar tema claro").click()
+                        expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
+                        expect(self.page.locator("body")).to_have_css("background-color", "rgb(252, 250, 246)")
+                        expect(self.page.locator(".offer-card .price")).to_contain_text("97")
+                        self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                        self.page.get_by_role("button", name="Ativar tema escuro").click()
+                        expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
 
     def test_visible_theme_controls_and_readable_palettes(self):
         theme = self.page.locator("#theme")
