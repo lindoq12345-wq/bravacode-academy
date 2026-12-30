@@ -14808,46 +14808,6 @@ export const editorialItems = [
   }
 },
 {
-  "id": "roraima-agsus-edital-129-inscricoes-2026-12-30",
-  "title": "Inscrições para seleção da AgSUS em Roraima começam às 10h",
-  "dek": "Oportunidades em Boa Vista e Pacaraima; prazo até 8 de janeiro.",
-  "summary": "As inscrições do edital 129/2026 do projeto Saúde nas Fronteiras abrem em 30 de dezembro às 10h e vão até 8 de janeiro de 2027 às 18h, horário de Brasília. Há vagas imediatas e cadastro de reserva para níveis médio, técnico e superior. A seleção é conduzida pelo Cebraspe.",
-  "importance": "Interessados em saúde na fronteira devem consultar requisitos e taxas ou isenções no edital.",
-  "category": "economia",
-  "desk": "vagas",
-  "region": "brasil",
-  "brazilRegion": "norte",
-  "publishedAt": "2026-12-30T10:04:56Z",
-  "breaking": false,
-  "sources": [
-    {
-      "name": "AgSUS · Edital 129/2026",
-      "url": "https://www.agenciasus.org.br/trabalhe-na-agsus/processos-seletivos/edital-de-processo-seletivo-simplificado-no-129-2026-projeto-saude-nas-fronteiras",
-      "publishedAt": "2026-12-16"
-    }
-  ],
-  "translations": {
-    "en": {
-      "title": "AgSUS recruitment in Roraima opens at 10 a.m.",
-      "dek": "Positions in Boa Vista and Pacaraima; deadline January 8.",
-      "summary": "Applications under notice 129/2026 for the border health project open December 30 at 10 a.m. and close January 8, 2027 at 6 p.m., Brasília time. There are immediate vacancies and a reserve list for secondary, technical and higher education levels. Cebraspe administers the selection.",
-      "importance": "Applicants interested in border-region healthcare should check the notice for requirements, fees and exemptions."
-    },
-    "zh-CN": {
-      "title": "AgSUS罗赖马州招聘于10时开始报名",
-      "dek": "岗位位于博阿维斯塔和帕卡赖马，截止1月8日。",
-      "summary": "边境医疗项目第129/2026号公告的报名时间为巴西利亚时间12月30日10时至2027年1月8日18时。包括高中、技术及高等教育学历岗位，以及即时职位和候补名单。由Cebraspe组织选拔。",
-      "importance": "有意参与边境医疗服务的申请者应查看官方公告中的要求、费用及减免。"
-    },
-    "ru": {
-      "title": "AgSUS открывает приём заявок в Рорайме с 10:00",
-      "dek": "Работа в Боа-Висте и Пакарайме, срок до 8 января.",
-      "summary": "По объявлению № 129/2026 проекта Saúde nas Fronteiras заявки принимаются с 10:00 30 декабря до 18:00 8 января 2027 года по времени Бразилиа. Есть вакансии и резерв для кандидатов со средним, техническим и высшим образованием. Конкурс проводит Cebraspe.",
-      "importance": "Желающим работать в приграничном здравоохранении следует изучить условия, сборы и льготы в объявлении."
-    }
-  }
-},
-{
   "id": "belem-cultura-japonesa-2026-12-30",
   "title": "Belém terá programação gratuita de cultura japonesa em janeiro",
   "dek": "Sessões de cinema, exposição, oficina e palestra estão previstas.",
