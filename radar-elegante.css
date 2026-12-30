@@ -314,3 +314,6 @@ html[data-radar-style][data-theme] .revista-page :is(.revista-hero h1,.revista-c
 @media(max-width:490px) {
   html[data-radar-style][data-theme] .revista-page .revista-grid { grid-template-columns:minmax(0,1fr); }
 }
+/* Selos editoriais também mantêm contraste AA com o novo dourado. */
+html[data-radar-style][data-theme] .react-badge:not(.react-badge-live) { background:var(--palette-soft); color:var(--palette-accent); }
+html[data-radar-style][data-theme] .react-badge-live { background:#a12639; color:#fff; }
