@@ -4,6 +4,39 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UCw5-xj3AKqEizC7MvHaIPqA",
+          "date": "2026-12-30",
+          "detail": "Crystal Palace × Bournemouth · Premier League · 16:30 (Brasília)",
+          "id": "espn-crystal-palace-bournemouth-2026-12-30",
+          "kind": "Crystal Palace × Bournemouth · Premier League · sinal previsto às 16:15",
+          "name": "ESPN Brasil",
+          "status": "programado",
+          "type": "video",
+          "videoId": "0rfyO3VqrUo"
+        },
+        {
+          "channelId": "UCfi9IhipFGSa0eD_EA8JHrA",
+          "date": "2026-12-30",
+          "detail": "Santa Coloma × Barcelona · Liga Prime Futsal · 16:30 (Brasília)",
+          "id": "golbr-santa-coloma-barcelona-2026-12-30",
+          "kind": "Santa Coloma × Barcelona · Liga Prime Futsal · sinal previsto às 16:30",
+          "name": "Canal Gol Brasil",
+          "status": "programado",
+          "type": "video",
+          "videoId": "RDulLNGY6Fc"
+        },
+        {
+          "channelId": "UCfi9IhipFGSa0eD_EA8JHrA",
+          "date": "2026-12-30",
+          "detail": "Dundee United × Celtic · Campeonato Escocês · 16:45 (Brasília)",
+          "id": "golbr-dundee-united-celtic-2026-12-30",
+          "kind": "Dundee United × Celtic · Campeonato Escocês · sinal previsto às 16:45",
+          "name": "Canal Gol Brasil",
+          "status": "programado",
+          "type": "video",
+          "videoId": "3l10C6qdXEk"
+        },
+        {
           "channelId": "UChEKXfUm_mYBmzeJHI8kMYg",
           "date": "2026-12-29",
           "detail": "Paulistano × Ceisc/União Corinthians · NBB · 11:00 (Brasília)",
