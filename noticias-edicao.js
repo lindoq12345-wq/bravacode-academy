@@ -14,7 +14,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
         {
-            "name": "TJSP · TJSP publica editais de abertura de concursos para escrevente técnico judiciário e oficial de justiça",
+            "name": "TJSP · Editais de abertura de concursos para escrevente técnico judiciário",
             "url": "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=115772",
             "publishedAt": "2026-10-19"
         },
