@@ -1,6 +1,147 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "tj-sp-escrevente-prova-14-marco-2027-2026-12-30",
+    "title": "TJ-SP: prova de escrevente marcada para 14 de março de 2027; inscrições já encerraram",
+    "dek": "Edital nº 02/2026, da Vunesp, forma cadastro de reserva para o interior e o litoral. Salário inicial de R$ 6.782,54, mais auxílios.",
+    "summary": "O concurso de Escrevente Técnico Judiciário do TJ-SP já está em andamento: o Edital de Abertura nº 02/2026, organizado pela Fundação Vunesp, forma cadastro de reserva para as circunscrições da 2ª à 10ª Região Administrativa Judiciária, no interior e no litoral. As inscrições foram de 28 de outubro a 10 de dezembro de 2026 e estão encerradas. A prova objetiva e a redação estão previstas para 14 de março de 2027. O salário inicial é de R$ 6.782,54, além de auxílios para alimentação, saúde e transporte. Para a Capital, não há edital novo: as listas do concurso anterior valem até junho de 2027.",
+    "importance": "Quem se inscreveu precisa saber a data da prova; quem é da Capital ainda espera um novo edital.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "TJSP · TJSP publica editais de abertura de concursos para escrevente técnico judiciário e oficial de justiça",
+            "url": "https://www.tjsp.jus.br/Noticias/Noticia?codigoNoticia=115772",
+            "publishedAt": "2026-10-19"
+        },
+        {
+            "name": "Ajustiva · Próximo concurso TJ-SP Escrevente: tem edital para a Capital?",
+            "url": "https://ajustiva.com.br/blog/proximo-concurso-tj-sp-escrevente",
+            "publishedAt": "2026-12-16"
+        }
+    ]
+},
+{
+    "id": "mpsp-oficial-promotoria-autorizado-cadastro-reserva-2026-12-30",
+    "title": "MPSP autoriza concurso para oficial de promotoria, só com cadastro de reserva",
+    "dek": "Autorização saiu no Diário Oficial em 9 de novembro de 2026. Salário inicial de R$ 5.429,56, mais benefícios; banca ainda não definida.",
+    "summary": "O Ministério Público de São Paulo autorizou a abertura de concurso para Oficial de Promotoria I, cargo de nível médio, com publicação no Diário Oficial do Estado em 9 de novembro de 2026. A seleção será destinada exclusivamente à formação de cadastro de reserva, sem vagas imediatas, e a comissão organizadora já foi formada. A banca ainda não foi definida e não há data para o edital. O salário inicial é de R$ 5.429,56, além de auxílios para alimentação, transporte e saúde. As vagas serão para a Capital, a Grande São Paulo, o litoral e o interior.",
+    "importance": "É um dos concursos de nível médio mais esperados de 2027, mas ainda não há edital nem data de inscrição.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ache Concursos · Concurso MP-SP 2027 é autorizado para Oficial de Promotoria",
+            "url": "https://www.acheconcursos.com.br/noticias/concurso-mp-sp-2027-autorizado-para-oficial-de-promotoria-94510",
+            "publishedAt": "2026-11-09"
+        }
+    ]
+},
+{
+    "id": "inss-tecnico-8501-vagas-pedidas-2027-2026-12-30",
+    "title": "INSS pede 8.501 vagas de técnico no orçamento de 2027; edital ainda não saiu",
+    "dek": "Pedido de 10 mil vagas (8.501 de técnico e 1.499 de analista) aguarda autorização do Ministério da Gestão. Remuneração inicial de R$ 6.652,36 com auxílio-alimentação.",
+    "summary": "O INSS pediu ao Ministério da Gestão e da Inovação em Serviços Públicos a autorização para um novo concurso com 10 mil vagas no orçamento de 2027: 8.501 para Técnico do Seguro Social, de nível médio, e 1.499 para Analista do Seguro Social, de nível superior. Até agora não há portaria de autorização, banca definida nem edital. A remuneração inicial do técnico é de R$ 6.652,36, com auxílio-alimentação. A última seleção, de 2022, foi organizada pelo Cebraspe, com 120 questões de certo ou errado.",
+    "importance": "É o maior pedido de vagas entre os concursos de nível médio para 2027, mas a autorização ainda depende do governo.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Nova Concursos · Concurso INSS 2027: Pedido de 10 mil vagas confirmado!",
+            "url": "https://www.novaconcursos.com.br/portal/concursos/concurso-inss/",
+            "publishedAt": "2026-12-13"
+        },
+        {
+            "name": "QConcursos Folha · Concurso INSS 2027: veja o cenário para o pedido de 10 mil vagas",
+            "url": "https://folha.qconcursos.com/n/concurso-inss",
+            "publishedAt": "2026-12-27"
+        }
+    ]
+},
+{
+    "id": "caixa-tecnico-bancario-em-estudo-2027-2026-12-30",
+    "title": "Caixa estuda novo concurso para técnico bancário, mas não confirma edital para 2027",
+    "dek": "Banco diz manter estudos permanentes, sem vagas, banca ou data confirmadas. Salário inicial atual de R$ 4.353,00, mais benefícios.",
+    "summary": "A Caixa Econômica Federal ainda não publicou edital nem autorizou um novo concurso para Técnico Bancário Novo, cargo de nível médio. O banco informou que mantém estudos permanentes para novos concursos, sem vagas, banca ou data confirmadas, e a expectativa de edital em 2027 vem da imprensa especializada, não de um anúncio da Caixa. A Fundação Cesgranrio, que organizou o concurso de 2024, é a banca provável — mantém contrato com o banco até janeiro de 2028 —, mas não foi confirmada para o próximo certame. O salário inicial atual do cargo é de R$ 4.353,00, mais benefícios.",
+    "importance": "Quem espera o concurso da Caixa precisa saber: por enquanto é só expectativa, sem nada oficial.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Revolução · Concurso Caixa 2027: vagas, salário e quando sai o edital",
+            "url": "https://revolucao.com.br/k/blog/concurso-caixa-2027-quando-sai-o-edital/",
+            "publishedAt": "2026-12-10"
+        },
+        {
+            "name": "Edital Hoje · Concurso Caixa 2027: o que é oficial e o último edital",
+            "url": "https://editalhoje.com.br/estudos/concurso-caixa-2027/",
+            "publishedAt": "2026-12-14"
+        }
+    ]
+},
+{
+    "id": "banco-do-brasil-escriturario-sem-previsao-edital-2026-12-30",
+    "title": "Banco do Brasil diz que não há previsão de novo concurso para escriturário",
+    "dek": "Banco informou em junho de 2026 que não há previsão de edital e chamou de boato os números de vagas que circulam. Banca segue em definição.",
+    "summary": "O Banco do Brasil informou em nota, em 3 de junho de 2026, que não há previsão de divulgação de edital para um novo concurso e que os números de vagas e datas que circulam não procedem. O banco avalia uma nova seleção e consultou instituições para organizá-la — o contrato com a Fundação Cesgranrio, banca dos últimos concursos, terminou em dezembro de 2025 —, mas até agora não anunciou edital, banca, vagas nem datas. O cargo esperado é o de escriturário (agente comercial e agente de tecnologia), de nível médio, com salário-base de R$ 4.314,69 após 90 dias, mais benefícios.",
+    "importance": "É o concurso que mais gera boato na internet — e o próprio banco já desmentiu as datas que circulam.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Aprova Concursos · Concurso Banco do Brasil 2027: situação, cargos e salário",
+            "url": "https://www.aprovaconcursos.com.br/noticias/concurso-banco-do-brasil/",
+            "publishedAt": "2026-12-15"
+        },
+        {
+            "name": "Edital Hoje · Concurso Banco do Brasil 2027: o que é oficial até agora",
+            "url": "https://editalhoje.com.br/estudos/concurso-banco-do-brasil-2027/",
+            "publishedAt": "2026-12-14"
+        }
+    ]
+},
+{
+    "id": "prf-agente-administrativo-264-vagas-pedidas-2026-12-30",
+    "title": "PRF pede 264 vagas de agente administrativo; autorização ainda não saiu",
+    "dek": "Pedido de 533 vagas (269 de policial e 264 de agente administrativo) aguarda decisão do Ministério da Gestão. Remuneração inicial de R$ 5.921,25.",
+    "summary": "A Polícia Rodoviária Federal pediu ao Ministério da Gestão e da Inovação em Serviços Públicos a autorização para 533 vagas: 269 de policial rodoviário federal, de nível superior, e 264 de agente administrativo, de nível médio. Não há autorização, banca, edital nem data, e a ministra da Gestão disse em novembro que a PRF deve ter um novo concurso em 2027, sem detalhar os cargos. O último concurso para agente administrativo foi em 2014. A remuneração inicial do cargo é de R$ 5.921,25, chegando a cerca de R$ 7,3 mil com benefícios.",
+    "importance": "O cargo administrativo da PRF não tem concurso há mais de dez anos — o pedido existe, mas a autorização ainda não saiu.",
+    "category": "economia",
+    "desk": "vagas",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T02:00:27Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Nova Concursos · Concurso PRF: 1.000 novas vagas no quadro e 533 solicitadas",
+            "url": "https://www.novaconcursos.com.br/portal/concursos/concurso-prf/",
+            "publishedAt": "2026-12-22"
+        },
+        {
+            "name": "QConcursos Folha · Concurso PRF Administrativo: novo edital pode sair em 2027?",
+            "url": "https://folha.qconcursos.com/n/concurso-prf-administrativo-ministra-fala-sobre-edital-em-2027",
+            "publishedAt": "2026-11-18"
+        }
+    ]
+},
+{
     "id": "onda-calor-alerta-vermelho-2387-municipios-2026-12-30",
     "title": "Onda de calor: Inmet emite alerta vermelho para 2.387 municípios; Rio pode chegar a 43 °C",
     "dek": "Novo aviso vale das 0h às 23h59 desta quarta (30) em 15 estados e no DF; onda de calor segue até 7 de janeiro.",
