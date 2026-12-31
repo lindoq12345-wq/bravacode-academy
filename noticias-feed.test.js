@@ -113,3 +113,39 @@ test('o arquivo percorre mais de 100 registros sem alterar o feed nem as URLs', 
   const realArticle = fetchArchive({ now: Date.parse('2026-12-11T00:00:00Z') }).items.at(0);
   assert.equal(publishedArticle(realArticle.id, Date.parse('2026-12-11T00:00:00Z')).id, realArticle.id);
 });
+
+test('entretenimento é uma editoria válida: cinema, filmes e séries vão para ela, não para tech', () => {
+  const publicId = (id) => createHash('sha256').update(id).digest('hex').slice(0, 16);
+  const depois = Date.parse('2026-12-15T00:00:00Z');
+  const novo = fetchNews({ now, items: [{ ...story, id: 'estreia-cinema-teste', category: 'entretenimento' }] }).items[0];
+  assert.equal(novo.category, 'entretenimento');
+  const ids = [
+    'vingadores-doutor-destino-estreia-17-dezembro-2026-12-14',
+    'vingadores-doutor-destino-finalizado-estreia-2026-12-14',
+    'injustice-3-anunciado-lancamento-abril-2027-2026-12-14',
+    'sbt-praca-e-nossa-fim-39-anos-carlos-alberto-2026-12-13',
+    'marvel-vingadores-guerras-secretas-17-dezembro-2027-2026-12-13',
+    'netflix-sorrentino-everybodys-right-serie-2026',
+    'absolute-batman-serie-animada-snyder-2026-12-12',
+    'james-gunn-homem-do-amanha-cenas-adicionais-2026-12-12',
+    'radar-entretenimento-ms-marvel-vingadores-doutor-destino-2026-12-11',
+    'radar-entretenimento-injustice-3-anunciado-game-awards-2026-12-11',
+  ];
+  for (const id of ids) {
+    const item = publishedArticle(publicId(id), depois);
+    assert.ok(item, id);
+    assert.equal(item.category, 'entretenimento');
+  }
+  const cinema = /cinema|filme|série|netflix|marvel|vingador|batman|homem do amanhã/i;
+  const todos = [];
+  let before = null;
+  for (let i = 0; i < 8; i++) {
+    const page = fetchArchive({ now: depois, before });
+    todos.push(...page.items);
+    before = page.nextBefore;
+    if (!before) break;
+  }
+  assert.equal(todos.length, 198);
+  const foraDoLugar = todos.filter((item) => cinema.test(item.title) && item.category === 'tech');
+  assert.deepEqual(foraDoLugar.map((item) => item.title), []);
+});

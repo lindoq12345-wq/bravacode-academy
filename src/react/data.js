@@ -10,12 +10,13 @@ export const CATEGORY_LABELS = {
   politica: "Política",
   economia: "Economia",
   esportes: "Esportes",
+  entretenimento: "Entretenimento",
   tech: "RadarCode",
   ia: "Inteligência artificial",
   filosofia: "Filosofia",
 };
 
-export const CATEGORIES = ["politica", "economia", "esportes", "tech", "ia", "filosofia"];
+export const CATEGORIES = ["politica", "economia", "esportes", "entretenimento", "tech", "ia", "filosofia"];
 
 export const BRAZIL_REGIONS = ["norte", "nordeste", "centro-oeste", "sudeste", "sul"];
 export const REGION_LABELS = {
