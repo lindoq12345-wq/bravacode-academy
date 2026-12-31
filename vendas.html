@@ -158,11 +158,26 @@ footer a{color:var(--muted)}
   html{scroll-behavior:auto}
   .btn,details.mod summary .chev{transition:none}
 }
+/* Navigation back to the Radar; always visible, no menu script required. */
+.sales-nav{background:var(--panel);border-bottom:1px solid var(--line)}
+.sales-nav .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding-block:8px}
+.sales-nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:650;font-size:.9rem}
+.sales-nav a:hover{background:var(--bg2);color:var(--green)}
+.sales-nav a:focus-visible,.sales-nav button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sales-nav a:first-child{color:var(--green)}
 </style>
   <link rel="stylesheet" href="./radar-elegante.css?v=editorial1">
   <script type="module" src="./sales-theme.js"></script>
 </head>
 <body>
+
+<nav class="sales-nav" aria-label="Navegação do Radar">
+  <div class="wrap">
+    <a href="./"><span aria-hidden="true">←</span> Voltar ao Radar</a>
+    <a href="./noticias.html">Notícias</a>
+    <button class="sales-theme" id="sales-theme" type="button" hidden>Claro</button>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="wrap hero-grid">
@@ -170,7 +185,6 @@ footer a{color:var(--muted)}
       <div class="brand">
         <span class="mark">&lt;/&gt;</span>
         <span>Radar Code Academy<small>Programação e IA em português</small></span>
-        <button class="sales-theme" id="sales-theme" type="button" hidden>Claro</button>
       </div>
       <h1>Do zero ao seu <span class="hl">primeiro agente de IA</span>, programando em Python.</h1>
       <p class="sub">Uma trilha completa e direta ao ponto: lógica, Python, inteligência artificial, IA local, RAG e agentes autônomos — com projetos em cada etapa e linguagem simples, sem enrolação.</p>
