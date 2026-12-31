@@ -412,6 +412,30 @@
           "status": "programado",
           "type": "video",
           "videoId": "H4sBUK80WF0"
+        },
+        {
+          "channelHandle": "canalgoatbr",
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-31",
+          "detail": "Al Ettifaq × Al Fayha · Campeonato Saudita · 10:10 (Brasília)",
+          "id": "goat-al-ettifaq-al-fayha-2026-12-31",
+          "kind": "Al Ettifaq × Al Fayha · 17ª rodada do Campeonato Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "h0mZisX8g1g"
+        },
+        {
+          "channelHandle": "canalgoatbr",
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2026-12-31",
+          "detail": "Al Ittihad × Al Taawoun · Campeonato Saudita · 13:30 (Brasília), início da transmissão; jogo às 14:00",
+          "id": "goat-al-ittihad-al-taawoun-2026-12-31",
+          "kind": "Al Ittihad × Al Taawoun · 17ª rodada do Campeonato Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "679mDBqfv6Y"
         }
       ],
       "title": null
