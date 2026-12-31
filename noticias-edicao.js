@@ -1,6 +1,602 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "inmet-previsao-virada-capitais-2026-12-31",
+    "title": "INMET prevê chuva em parte das capitais brasileiras na virada",
+    "dek": "Temperaturas entre 22°C e 31°C no momento da chegada de 2027.",
+    "summary": "O boletim publicado em 30/12 indica possibilidade de chuva com trovoadas isoladas em oito capitais e chuva isolada em outras nove. As condições são previsões, não observações da festa.",
+    "importance": "Quem vai celebrar ao ar livre pode consultar a previsão local atualizada e planejar sua programação.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "INMET · Boletim para o Réveillon",
+            "publishedAt": "2026-12-30",
+            "url": "https://portal.inmet.gov.br/noticias/inmet-divulga-condi%C3%A7%C3%B5es-do-tempo-para-o-r%C3%A9veillon-e-o-feriado-de-ano-novo"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "INMET forecasts rain in some Brazilian capitals on New Year’s Eve",
+            "dek": "Temperatures between 22°C and 31°C as 2027 begins.",
+            "summary": "The December 30 bulletin indicates possible rain with isolated thunderstorms in eight capitals and isolated rain in another nine. These are forecasts, not observed conditions during celebrations.",
+            "importance": "Outdoor revelers can consult updated local forecasts and plan accordingly."
+        },
+        "zh-CN": {
+            "title": "巴西气象研究所预计部分州府城市跨年期间有雨",
+            "dek": "2027年到来时气温预计为22至31摄氏度。",
+            "summary": "12月30日发布的预报显示，8个州府城市可能出现伴有局地雷暴的降雨，另9个可能出现局地降雨。这是预测，并非跨年活动的实测情况。",
+            "importance": "参加户外庆祝活动的人可以查看最新当地预报并安排行程。"
+        },
+        "ru": {
+            "title": "INMET прогнозирует осадки в ряде столиц штатов Бразилии в новогоднюю ночь",
+            "dek": "К наступлению 2027 года ожидается температура от 22 до 31 °C.",
+            "summary": "Бюллетень от 30 декабря допускает дождь с локальными грозами в восьми столицах и локальный дождь ещё в девяти. Это прогноз, а не фактические наблюдения во время праздника.",
+            "importance": "Участники уличных мероприятий могут уточнить местный прогноз и спланировать праздник."
+        }
+    },
+    "desk": "em-alta",
+    "publishedAt": "2026-12-31T10:03:33Z"
+},
+{
+    "id": "cgu-ocde-ia-ouvidorias-2026-12-31",
+    "title": "OCDE reúne três experiências da CGU com IA em ouvidorias",
+    "dek": "Iniciativas da Ouvidoria-Geral da União entram no repositório OECD.AI.",
+    "summary": "A CGU informou em 30/12 que foram selecionadas três iniciativas: análise de tendências, identificação de anomalias no volume de manifestações e associação dessas manifestações aos serviços públicos. A inclusão no repositório não é certificação de resultados.",
+    "importance": "As experiências permitem conhecer aplicações de IA voltadas a aprimorar a análise de demandas dos cidadãos.",
+    "category": "ia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Controladoria-Geral da União",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.gov.br/cgu/pt-br/assuntos/noticias/2026/12/experiencias-da-cgu-no-uso-de-inteligencia-artificial-em-ouvidorias-recebem-reconhecimento-da-ocde"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "OECD includes three CGU AI initiatives for public ombudsman services",
+            "dek": "Projects from Brazil’s federal ombudsman office enter the OECD.AI repository.",
+            "summary": "Brazil’s CGU reported on December 30 that three initiatives were selected: trend analysis, detection of anomalies in submissions volume, and matching submissions to public services. Inclusion is not a certification of outcomes.",
+            "importance": "The projects illustrate uses of AI to improve analysis of citizens’ requests."
+        },
+        "zh-CN": {
+            "title": "经合组织收录巴西监察总署三个政务投诉人工智能案例",
+            "dek": "联邦总申诉办公室项目进入OECD.AI案例库。",
+            "summary": "巴西监察总署12月30日称，入选项目包括趋势分析、诉求数量异常检测以及将诉求与公共服务关联。收录不代表对成效的认证。",
+            "importance": "这些案例展示人工智能如何辅助分析民众诉求。"
+        },
+        "ru": {
+            "title": "ОЭСР включила три проекта CGU по ИИ в работу государственных омбудсменов",
+            "dek": "Инициативы федерального омбудсмена Бразилии вошли в репозиторий OECD.AI.",
+            "summary": "CGU сообщила 30 декабря об отборе проектов анализа тенденций, выявления аномалий в количестве обращений и сопоставления обращений с госуслугами. Включение в базу не является сертификацией результатов.",
+            "importance": "Проекты показывают применение ИИ для анализа обращений граждан."
+        }
+    },
+    "desk": "tecnologia",
+    "publishedAt": "2026-12-31T10:03:32Z"
+},
+{
+    "id": "prf-operacao-ano-novo-rodovias-2026-12-31",
+    "title": "PRF inicia Operação Ano Novo nas rodovias federais",
+    "dek": "Reforço em todo o país de 31/12 a 3/1, com atenção à chuva e à neblina.",
+    "summary": "A PRF anunciou em 30/12 o reforço de efetivo nas rodovias federais durante a virada. Orienta planejar a rota e verificar o clima, reduzir a velocidade e manter distância segura quando a visibilidade estiver prejudicada.",
+    "importance": "Motoristas podem preparar a viagem para reduzir riscos no trânsito.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Polícia Rodoviária Federal",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.gov.br/prf/pt-br/noticias/nacionais/2026/dezembro/prf-reforca-efetivo-em-todo-o-pais-para-a-operacao-ano-novo-com-alerta-maximo-contra-imprudencia-sob-chuva-e-neblina"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Federal Highway Police launch nationwide New Year road operation",
+            "dek": "Extra patrols December 31–January 3, with attention to rain and fog.",
+            "summary": "On December 30 Brazil’s PRF announced reinforced staffing on federal highways during the holiday. Drivers are advised to plan routes and check weather, reduce speed and keep a safe following distance when visibility is poor.",
+            "importance": "Travel planning can help drivers reduce road risks."
+        },
+        "zh-CN": {
+            "title": "巴西联邦公路警察启动新年交通行动",
+            "dek": "12月31日至1月3日全国增派警力，重点关注雨雾。",
+            "summary": "巴西联邦公路警察12月30日公布假期联邦公路增派警力计划，建议驾驶员规划路线、查看天气，能见度较差时降低车速并保持安全车距。",
+            "importance": "提前规划出行有助于降低道路风险。"
+        },
+        "ru": {
+            "title": "Федеральная дорожная полиция Бразилии начинает новогоднюю операцию",
+            "dek": "Усиленное патрулирование с 31 декабря по 3 января; особое внимание дождю и туману.",
+            "summary": "PRF 30 декабря объявила об усилении патрулирования федеральных трасс в праздники. Водителям рекомендуют планировать маршрут, следить за погодой, снижать скорость и соблюдать дистанцию при плохой видимости.",
+            "importance": "Подготовка к поездке помогает снизить дорожные риски."
+        }
+    },
+    "desk": "auto",
+    "publishedAt": "2026-12-31T10:03:31Z"
+},
+{
+    "id": "procon-es-edital-20-vagas-2026-12-31",
+    "title": "Procon-ES publica concurso com 20 vagas imediatas",
+    "dek": "Há 200 lugares em cadastro de reserva e remuneração inicial de R$ 8.477,66.",
+    "summary": "Edital de nível superior publicado em 30/12 prevê 40h semanais. Inscrições de 18/1 a 18/2/2027 no Instituto Avalia, prova prevista em 14/3. As inscrições ainda não começaram.",
+    "importance": "Candidatos podem conferir área exigida e requisitos.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Procon-ES · Concurso público",
+            "publishedAt": "2026-12-30",
+            "url": "https://procon.es.gov.br/procon-es-publica-edital-de-concurso-publico-com-20-vagas-imediatas-e-200-para-cadastro-de-reserva"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Espírito Santo consumer agency announces 20 immediate job openings",
+            "dek": "200 reserve-list places, starting monthly pay BRL 8,477.66.",
+            "summary": "The December 30 notice requires higher education and a 40-hour week. Applications run January 18–February 18, 2027 via Instituto Avalia; exams planned March 14. Applications have not started yet.",
+            "importance": "Applicants can check degree and eligibility requirements."
+        },
+        "zh-CN": {
+            "title": "巴西圣埃斯皮里图州消费者保护机构公布20个即时职位",
+            "dek": "另有200个候补名额，起薪8477.66雷亚尔。",
+            "summary": "12月30日发布的招聘公告要求高等教育学历，每周40小时。2027年1月18日至2月18日通过Instituto Avalia报名，考试拟于3月14日举行。目前尚未开放报名。",
+            "importance": "应聘者可提前核对专业及资格要求。"
+        },
+        "ru": {
+            "title": "Орган защиты потребителей штата Эспириту-Санту объявил 20 вакансий",
+            "dek": "200 мест в резерве, начальная оплата 8477,66 реала в месяц.",
+            "summary": "Объявление от 30 декабря требует высшее образование и 40-часовую неделю. Заявки с 18 января по 18 февраля 2027 года через Instituto Avalia; экзамены намечены на 14 марта. Приём заявок ещё не начат.",
+            "importance": "Кандидаты могут сверить требования к образованию."
+        }
+    },
+    "brazilRegion": "sudeste",
+    "desk": "vagas",
+    "cardUntil": "2027-02-19T02:59:59Z",
+    "publishedAt": "2026-12-31T10:03:30Z"
+},
+{
+    "id": "sao-luis-reveillon-centro-historico-2026-12-31",
+    "title": "São Luís faz Réveillon gratuito no Centro Histórico",
+    "dek": "Quatro shows e primeiro grito do Carnaval na virada.",
+    "summary": "A Prefeitura anunciou para 31/12 apresentações de Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon e Argumento na Cidade da Alegria, Praia Grande. Após a meia-noite, estão previstas participações de Jegue Folia e Bicho Terra.",
+    "importance": "Visitantes podem aproveitar a cultura maranhense em evento aberto.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Prefeitura de São Luís",
+            "publishedAt": "2026-12-26",
+            "url": "https://www.saoluis.ma.gov.br/portal/noticias/0/3/3995/virada-sao-luis-2027-tera-dois-dias-de-shows-queima-de-fogos-e-primeiro-grito-de-carnaval-na-cidade-da-alegria/"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "São Luís holds free New Year's Eve festival in its historic center",
+            "dek": "Four concerts and a Carnival kickoff at midnight.",
+            "summary": "The city scheduled Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon and Argumento for December 31 at Cidade da Alegria, Praia Grande. Jegue Folia and Bicho Terra are due after midnight.",
+            "importance": "Visitors can enjoy Maranhão's culture at a free event."
+        },
+        "zh-CN": {
+            "title": "圣路易斯历史城区举办免费跨年庆典",
+            "dek": "四场演出，午夜迎来狂欢节开场。",
+            "summary": "市政府安排12月31日在Praia Grande的Cidade da Alegria举行Rey Vaqueiro、Márcia Fellipe、Tarcísio do Acordeon及Argumento的演出，Jegue Folia与Bicho Terra预计午夜后登场。",
+            "importance": "游客可在免费活动中体验马拉尼昂文化。"
+        },
+        "ru": {
+            "title": "Сан-Луис проведёт бесплатный праздник в историческом центре",
+            "dek": "Четыре концерта и открытие карнавала в полночь.",
+            "summary": "Мэрия запланировала на 31 декабря выступления Rey Vaqueiro, Márcia Fellipe, Tarcísio do Acordeon и Argumento в Cidade da Alegria, Прая-Гранди. После полуночи ожидаются Jegue Folia и Bicho Terra.",
+            "importance": "Гости смогут бесплатно познакомиться с культурой Мараньяна."
+        }
+    },
+    "brazilRegion": "nordeste",
+    "desk": "entretenimento",
+    "publishedAt": "2026-12-31T10:03:29Z"
+},
+{
+    "id": "goias-esporte-23000-jovens-2026-12-31",
+    "title": "Goiás leva esporte a mais de 23 mil jovens em 2026",
+    "dek": "Atividades chegaram a mais de 200 municípios.",
+    "summary": "Balanço estadual de 28/12 aponta mais de 23 mil crianças e adolescentes atendidos, incluindo 3,9 mil alunos no Goiás Bom de Bola e cerca de 810 no Pé na Areia.",
+    "importance": "Amplia acesso gratuito ao esporte de base.",
+    "category": "esportes",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Governo de Goiás · Esporte",
+            "publishedAt": "2026-12-28",
+            "url": "https://goias.gov.br/esporte/governo-de-goias-beneficia-mais-de-23-mil-criancas-e-adolescentes-com-programas-de-iniciacao-esportiva-em-2026/"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Goiás brings sports to over 23,000 young people in 2026",
+            "dek": "Activities reached over 200 municipalities.",
+            "summary": "The state’s December 28 report counted over 23,000 children and teenagers, including 3,900 students in Goiás Bom de Bola and around 810 in Pé na Areia.",
+            "importance": "Free grassroots sport reaches more communities."
+        },
+        "zh-CN": {
+            "title": "戈亚斯州2026年体育项目惠及逾2.3万名青少年",
+            "dek": "活动覆盖200多个市镇。",
+            "summary": "州政府12月28日公布统计，惠及超过2.3万名儿童和青少年，其中Goiás Bom de Bola项目约3900名学员，Pé na Areia项目约810名。",
+            "importance": "免费基层体育活动覆盖更多社区。"
+        },
+        "ru": {
+            "title": "В 2026 году спортивные программы Гояса охватили более 23 тысяч детей и подростков",
+            "dek": "Занятия проходили более чем в 200 муниципалитетах.",
+            "summary": "По данным штата от 28 декабря, программы охватили более 23 тыс. детей и подростков; Goiás Bom de Bola — 3,9 тыс. учащихся, Pé na Areia — около 810.",
+            "importance": "Бесплатный массовый спорт становится доступнее."
+        }
+    },
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-31T10:03:28Z"
+},
+{
+    "id": "navios-marinha-esus-aps-amazonia-2026-12-31",
+    "title": "Navios da Marinha integram prontuário eletrônico do SUS na Amazônia",
+    "dek": "Dois navios em Manaus e Belém já usam e-SUS APS.",
+    "summary": "No Pará, 20 profissionais receberam treinamento e mais de 200 atendimentos e procedimentos foram realizados durante ação em Cotijuba, informou o Ministério da Saúde em 29/12.",
+    "importance": "Equipes ganham melhores condições para seguir o atendimento.",
+    "category": "tech",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ministério da Saúde",
+            "publishedAt": "2026-12-29",
+            "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/saude-amplia-uso-do-prontuario-eletronico-das-ubs-em-navios-da-marinha-e-fortalece-cuidado-com-populacoes-ribeirinhas"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Navy medical ships adopt shared SUS health records in the Amazon",
+            "dek": "Two vessels in Manaus and Belém now use e-SUS APS.",
+            "summary": "On December 29 the health ministry reported that 20 workers in Pará were trained and more than 200 consultations and procedures took place in Cotijuba during the initiative.",
+            "importance": "Shared records can improve continuity of care."
+        },
+        "zh-CN": {
+            "title": "亚马孙地区海军医疗船接入巴西公共医疗电子病历系统",
+            "dek": "马瑙斯和贝伦两艘医疗船已使用e-SUS APS。",
+            "summary": "巴西卫生部12月29日称，帕拉州培训了20名工作人员，在科蒂茹巴开展活动期间完成200多次医疗服务及操作。",
+            "importance": "共享病历有助于连续医疗照护。"
+        },
+        "ru": {
+            "title": "Медицинские суда ВМС Бразилии подключились к электронным картам SUS в Амазонии",
+            "dek": "Два судна в Манаусе и Белене уже используют e-SUS APS.",
+            "summary": "Минздрав 29 декабря сообщил, что в штате Пара подготовили 20 специалистов; в Котижубе провели более 200 консультаций и процедур.",
+            "importance": "Общие записи помогают обеспечить преемственность лечения."
+        }
+    },
+    "brazilRegion": "norte",
+    "publishedAt": "2026-12-31T10:03:27Z"
+},
+{
+    "id": "aeroportos-sudeste-recorde-embarques-2026-12-31",
+    "title": "Aeroportos do Sudeste batem recorde de embarques",
+    "dek": "58,7 milhões de janeiro a novembro.",
+    "summary": "A movimentação cresceu 2,13% ante 2025; o segmento internacional avançou 6%, informou o Ministério de Portos e Aeroportos em 29/12 com dados da Anac.",
+    "importance": "O resultado dimensiona a demanda regional por viagens aéreas.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ministério de Portos e Aeroportos · ANAC",
+            "publishedAt": "2026-12-29",
+            "url": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2026/12/com-58-7-milhoes-de-passageiros-transportados-ate-novembro-aeroportos-da-regiao-sudeste-registram-a-maior-movimentacao-da-serie-historica"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Southeast airports reach a record number of boardings",
+            "dek": "58.7 million from January to November.",
+            "summary": "Traffic grew 2.13% year on year and international traffic rose 6%, the ports and airports ministry reported on December 29 using ANAC data.",
+            "importance": "The figures show regional air travel demand."
+        },
+        "zh-CN": {
+            "title": "巴西东南部机场登机量创纪录",
+            "dek": "1至11月达5870万人次。",
+            "summary": "港口和机场部12月29日根据民航局数据称，登机量同比增长2.13%，国际航线增长6%。",
+            "importance": "数据反映区域航空出行需求。"
+        },
+        "ru": {
+            "title": "Аэропорты Юго-Востока Бразилии установили рекорд по посадкам",
+            "dek": "58,7 млн за январь — ноябрь.",
+            "summary": "По данным министерства портов и аэропортов от 29 декабря, основанным на статистике ANAC, пассажиропоток вырос на 2,13% год к году, международный — на 6%.",
+            "importance": "Показатели отражают спрос на авиаперевозки региона."
+        }
+    },
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-31T10:03:26Z"
+},
+{
+    "id": "uruguaiana-onibus-horario-ano-novo-2026-12-31",
+    "title": "Uruguaiana terá horário especial de ônibus nesta virada",
+    "dek": "Últimos ônibus partem às 16h15 em 31/12.",
+    "summary": "A prefeitura informou em 30/12 que todas as linhas urbanas terão a última saída do terminal às 16h15 de quinta-feira, véspera do Ano-Novo.",
+    "importance": "Planejar o deslocamento evita contratempos no feriado.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Prefeitura de Uruguaiana",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.uruguaiana.rs.gov.br/portal/noticias/0/3/8473/confira-o-funcionamento-dos-servicos-municipais-durante-o-feriado-de-ano-novo"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Uruguaiana sets a special New Year's Eve bus timetable",
+            "dek": "Final buses depart at 4:15 pm on December 31.",
+            "summary": "On December 30 the municipality said every city bus route will make its last departure from the terminal at that time on Thursday.",
+            "importance": "Travelers can plan around the holiday timetable."
+        },
+        "zh-CN": {
+            "title": "乌鲁瓜亚纳除夕公交采用特别时刻表",
+            "dek": "12月31日末班车16时15分出发。",
+            "summary": "市政府12月30日称，星期四市区各公交线路从总站发出的末班车均为16时15分。",
+            "importance": "乘客可提前安排节日出行。"
+        },
+        "ru": {
+            "title": "В Уругуаяне изменится расписание автобусов в канун Нового года",
+            "dek": "Последние автобусы отправятся 31 декабря в 16:15.",
+            "summary": "Мэрия 30 декабря сообщила, что последние отправления всех городских маршрутов с терминала в четверг состоятся в это время.",
+            "importance": "Пассажиры смогут заранее спланировать поездки."
+        }
+    },
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-31T10:03:25Z"
+},
+{
+    "id": "goiania-feiras-final-ano-2026-12-31",
+    "title": "Feiras de Goiânia ampliam calendário de fim de ano",
+    "dek": "Madrugada até 31/12; Hippie de 1 a 4/1.",
+    "summary": "A Prefeitura de Goiânia informou em 30/12 a programação especial das duas feiras na Região da 44 para atender comerciantes e consumidores.",
+    "importance": "A agenda orienta visitantes.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Prefeitura de Goiânia",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.goiania.go.gov.br/agora/feiras-hippie-e-da-madrugada-seguem-com-calendario-especial-neste-final-de-ano"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Goiânia markets extend their holiday schedules",
+            "dek": "Feira da Madrugada through December 31; Feira Hippie January 1–4.",
+            "summary": "On December 30 the municipality announced special opening dates for the two markets in the Região da 44 commercial district.",
+            "importance": "Shoppers and traders can plan visits."
+        },
+        "zh-CN": {
+            "title": "戈亚尼亚两处集市调整年末营业安排",
+            "dek": "Feira da Madrugada至12月31日，Feira Hippie于1月1日至4日。",
+            "summary": "市政府12月30日公布第44区两处集市特别营业安排，方便商户和顾客。",
+            "importance": "访客可提前安排行程。"
+        },
+        "ru": {
+            "title": "Рынки Гоянии расширили праздничный график",
+            "dek": "Feira da Madrugada — до 31 декабря, Feira Hippie — с 1 по 4 января.",
+            "summary": "Мэрия 30 декабря сообщила об особом режиме работы двух рынков торгового района 44 в праздничные дни.",
+            "importance": "Покупатели и продавцы смогут спланировать посещения."
+        }
+    },
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-31T10:03:24Z"
+},
+{
+    "id": "russia-rublo-digital-isencao-empresas-2026-12-31",
+    "title": "Rússia estende isenção de tarifas do rublo digital para empresas",
+    "dek": "Gratuidade vale até 1/4/2028.",
+    "summary": "O Banco da Rússia informou em 29/12 que empresas terão prazo ampliado para receber pagamentos, transferir recursos e pagar salários sem tarifas. Pessoas físicas continuam isentas.",
+    "importance": "A extensão dá prazo maior à adoção empresarial.",
+    "category": "economia",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Banco da Rússia",
+            "publishedAt": "2026-12-29",
+            "url": "https://www.cbr.ru/eng/press/event/?id=33122"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Russia extends fee waiver on digital-ruble business transactions",
+            "dek": "The waiver lasts until April 1, 2028.",
+            "summary": "On December 29 the Bank of Russia announced more time for companies to receive payments, make transfers and pay wages without fees; individuals remain exempt.",
+            "importance": "Businesses gain more time to adopt the system."
+        },
+        "zh-CN": {
+            "title": "俄罗斯延长企业数字卢布交易免手续费期限",
+            "dek": "免费期限至2028年4月1日。",
+            "summary": "俄央行12月29日宣布延长企业使用数字卢布收款、转账及发薪免手续费的期限，个人交易仍免费。",
+            "importance": "延期为企业采用该支付方式提供更多时间。"
+        },
+        "ru": {
+            "title": "Россия продлевает льготный период операций бизнеса с цифровым рублём",
+            "dek": "Комиссии не взимаются до 1 апреля 2028 года.",
+            "summary": "Банк России 29 декабря сообщил о продлении периода бесплатных платежей, переводов и выплаты зарплат для компаний; для граждан операции остаются бесплатными.",
+            "importance": "Бизнес получает больше времени для внедрения новой формы расчётов."
+        }
+    },
+    "country": "russia",
+    "publishedAt": "2026-12-31T10:03:23Z"
+},
+{
+    "id": "nasa-adapt-balao-antartida-prontidao-2026-12-31",
+    "title": "Balão científico da Nasa está pronto para campanha na Antártida",
+    "dek": "ADAPT passou pela revisão de prontidão.",
+    "summary": "A Nasa informou em 29/12 que a carga científica concluiu a revisão para um voo previsto de vários dias; os detectores são destinados a futuros observatórios espaciais. Lançamento ainda não confirmado.",
+    "importance": "A pesquisa prepara instrumentos para astronomia de alta energia.",
+    "category": "tech",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "NASA · Scientific Balloons",
+            "publishedAt": "2026-12-29",
+            "url": "https://www.nasa.gov/blogs/scientific-balloons/2026/12/29/second-nasa-balloon-ready-for-antarctica-flight/"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "NASA's Antarctic science balloon passes readiness review",
+            "dek": "ADAPT has completed its readiness assessment.",
+            "summary": "NASA reported December 29 that the payload is ready for an anticipated multiday mission testing detectors for future space observatories; launch is not yet confirmed.",
+            "importance": "The study prepares instruments for high-energy astronomy."
+        },
+        "zh-CN": {
+            "title": "NASA南极科学气球载荷通过准备评审",
+            "dek": "ADAPT完成飞行准备评估。",
+            "summary": "NASA于12月29日称，该载荷为计划中的多日飞行做好准备，旨在测试未来空间观测设备的探测器。目前尚未确认发射。",
+            "importance": "研究为高能天文观测提供技术准备。"
+        },
+        "ru": {
+            "title": "Научный аэростат NASA прошёл проверку готовности к полёту в Антарктиде",
+            "dek": "Аппаратура ADAPT прошла оценку готовности.",
+            "summary": "NASA сообщило 29 декабря о подготовке к планируемому многодневному полёту для испытания детекторов будущих космических обсерваторий; запуск ещё не подтверждён.",
+            "importance": "Исследование готовит приборы для астрономии высоких энергий."
+        }
+    },
+    "country": "eua",
+    "publishedAt": "2026-12-31T10:03:22Z"
+},
+{
+    "id": "lei-streaming-vetos-cota-brasil-2026-12-31",
+    "title": "Lei do streaming é sancionada com vetos no Brasil",
+    "dek": "A vigência começa após um ano da publicação.",
+    "summary": "Lei 15.616/2026 foi publicada em 29/12; prevê para os serviços sujeitos à cota de obras brasileiras 2% no início, com avanço anual de 1,6 ponto percentual até 10%, metade independente, e nova modalidade da Condecine.",
+    "importance": "A norma estabelece período de adaptação, não entra em vigor imediatamente.",
+    "category": "politica",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ministério da Cultura",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.gov.br/cultura/pt-br/assuntos/noticias/vetos-ao-pl-do-streaming-fortalecem-a-producao-audiovisual-independente-e-dao-efetividade-a-cota-de-obras-brasileiras"
+        },
+        {
+            "name": "Presidência da República · Lei 15.616/2026",
+            "publishedAt": "2026-12-29",
+            "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15616.htm"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Brazil enacts streaming regulation with vetoes",
+            "dek": "It takes effect one year after publication.",
+            "summary": "Law 15,616/2026 appeared on December 29, with a Brazilian-content quota for covered services starting at 2% and rising 1.6 percentage points per year to 10%, half independent, plus a new Condecine contribution category.",
+            "importance": "The rules allow time for compliance and are not immediately effective."
+        },
+        "zh-CN": {
+            "title": "巴西流媒体监管法签署，部分条款被否决",
+            "dek": "法律公布一年后生效。",
+            "summary": "第15.616/2026号法律12月29日公布，适用服务的巴西作品配额从2%起步，每年提高1.6个百分点直至10%，其中一半为独立制作，并设立新的Condecine缴费类别。",
+            "importance": "规则设置适应期，不立即生效。"
+        },
+        "ru": {
+            "title": "Бразилия приняла закон о стриминге с частичным вето",
+            "dek": "Закон вступает в силу через год после публикации.",
+            "summary": "Закон № 15.616/2026 опубликован 29 декабря; для подпадающих под норму сервисов квота бразильских произведений начинается с 2% и ежегодно растёт на 1,6 процентного пункта до 10%, половина — независимые произведения; вводится новая категория взноса Condecine.",
+            "importance": "Предусмотрен переходный период, нормы не действуют немедленно."
+        }
+    },
+    "publishedAt": "2026-12-31T10:03:21Z"
+},
+{
+    "id": "china-pmi-dezembro-2026-12-31",
+    "title": "China divulga índices de atividade econômica de dezembro",
+    "dek": "PMI industrial sobe a 49,5; serviços chegam a 50,2.",
+    "summary": "Dados oficiais divulgados em 31/12 registram avanço de 0,1 ponto no PMI da indústria de transformação, enquanto a atividade de serviços marca 50,2 e o índice composto 50,4.",
+    "importance": "O indicador industrial segue abaixo da marca de 50, que separa expansão de contração.",
+    "category": "economia",
+    "region": "mundo",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "National Bureau of Statistics of China",
+            "publishedAt": "2026-12-31",
+            "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261231_1966220.html"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "China releases December economic activity indicators",
+            "dek": "Manufacturing PMI rises to 49.5; services reach 50.2.",
+            "summary": "Official data released December 31 show a 0.1-point rise in the manufacturing PMI, while services activity stands at 50.2 and the composite index at 50.4.",
+            "importance": "Manufacturing remains below 50, the threshold separating expansion and contraction."
+        },
+        "zh-CN": {
+            "title": "中国公布12月经济景气指标",
+            "dek": "制造业采购经理指数升至49.5，服务业达50.2。",
+            "summary": "12月31日公布的官方数据显示，制造业PMI上升0.1个百分点，服务业商务活动指数为50.2，综合PMI产出指数为50.4。",
+            "importance": "制造业指标仍低于区分扩张与收缩的50临界点。"
+        },
+        "ru": {
+            "title": "Китай опубликовал декабрьские индикаторы деловой активности",
+            "dek": "PMI промышленности вырос до 49,5; услуг — до 50,2.",
+            "summary": "По официальным данным от 31 декабря, PMI обрабатывающей промышленности прибавил 0,1 пункта; показатель услуг составил 50,2, композитный индекс — 50,4.",
+            "importance": "Промышленный показатель остаётся ниже отметки 50, разделяющей рост и спад."
+        }
+    },
+    "country": "china",
+    "publishedAt": "2026-12-31T10:03:20Z"
+},
+{
+    "id": "novo-caged-novembro-saldo-2026-12-31",
+    "title": "Brasil registra saldo negativo de 12,7 mil empregos formais em novembro",
+    "dek": "No acumulado de janeiro a novembro, são 1.248.384 vínculos a mais.",
+    "summary": "O Novo Caged registrou 1.909.758 admissões e 1.922.509 desligamentos em novembro, saldo de -12.751. Comércio (+55.969) e serviços (+29.232) tiveram saldos positivos no mês, apesar da queda no total nacional.",
+    "importance": "O balanço distingue o resultado mensal do desempenho acumulado ao longo do ano.",
+    "category": "economia",
+    "region": "brasil",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ministério do Trabalho e Emprego · Novo Caged",
+            "publishedAt": "2026-12-30",
+            "url": "https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/novo-caged/2026/novembro/sumario_executivo_novembro_2026.pdf"
+        },
+        {
+            "name": "Agência Brasil",
+            "publishedAt": "2026-12-30",
+            "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/brasil-perde-127-mil-empregos-formais-em-novembro"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Brazil posts net loss of 12,751 formal jobs in November",
+            "dek": "From January to November, net employment rose by 1,248,384.",
+            "summary": "Novo Caged recorded 1,909,758 hires and 1,922,509 separations in November, a net loss of 12,751. Trade (+55,969) and services (+29,232) posted monthly gains despite the nationwide decline.",
+            "importance": "The figures distinguish the monthly result from the year-to-date performance."
+        },
+        "zh-CN": {
+            "title": "巴西11月正式就业岗位净减少12751个",
+            "dek": "1至11月累计净增加1248384个岗位。",
+            "summary": "Novo Caged数据显示，11月招聘1909758人、离职1922509人，净减少12751个岗位。尽管全国总数下降，商业（+55969）和服务业（+29232）当月仍净增加岗位。",
+            "importance": "数据区分单月变化与年内累计表现。"
+        },
+        "ru": {
+            "title": "В Бразилии в ноябре число официальных рабочих мест сократилось на 12 751",
+            "dek": "С января по ноябрь чистый прирост составил 1 248 384 рабочих места.",
+            "summary": "По данным Novo Caged, в ноябре наняли 1 909 758 работников, а трудовые отношения прекратили 1 922 509, чистое сокращение — 12 751. Торговля (+55 969) и услуги (+29 232) показали рост, несмотря на общий спад.",
+            "importance": "Данные позволяют отличить месячный результат от накопленного с начала года."
+        }
+    },
+    "publishedAt": "2026-12-31T10:03:19Z"
+},
+{
     "id": "tj-sp-escrevente-prova-14-marco-2027-2026-12-30",
     "title": "TJ-SP: prova de escrevente marcada para 14 de março de 2027; inscrições já encerraram",
     "dek": "Edital nº 02/2026, da Vunesp, forma cadastro de reserva para o interior e o litoral. Salário inicial de R$ 6.782,54, mais auxílios.",
