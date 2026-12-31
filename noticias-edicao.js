@@ -1,6 +1,56 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "xiaomi-robotics-2-robos-generalistas-2026-12-31",
+    "title": "Xiaomi apresenta IA para robôs que trabalharam por 20 horas consecutivas",
+    "dek": "O Xiaomi-Robotics-2 demonstrou mais de 200 tarefas em ambientes inéditos; a empresa planeja abrir o modelo e oferecer acesso via API.",
+    "summary": "A Xiaomi apresentou em 30 de dezembro o Xiaomi-Robotics-2, modelo de inteligência artificial que usa instruções em linguagem natural para controlar robôs em diferentes tarefas físicas. Segundo a empresa, dois robôs dobraram 3.294 caixas em 20 horas de operação contínua na fábrica de veículos elétricos. Em um teste doméstico, um robô organizou roupas por mais de 25 minutos, com auxílio de um agente de IA para planejar as tarefas. A companhia também relata mais de 200 tarefas demonstradas em ambientes que não fizeram parte do treinamento. Em uma avaliação de 48 tarefas, com duas tentativas cada, o sucesso completo foi de 54,2%. A Xiaomi planeja abrir o modelo e oferecer serviços via API, sem informar data definitiva.",
+    "importance": "A robótica generalista pode ampliar o uso de IA na indústria e em atividades domésticas. Os resultados foram divulgados pela própria Xiaomi e ainda precisam de validação independente. O anúncio é de um modelo de IA, não de um robô doméstico já disponível para compra.",
+    "category": "ia",
+    "desk": "tecnologia",
+    "region": "mundo",
+    "country": "china",
+    "breaking": false,
+    "publishedAt": "2026-12-31T11:48:03Z",
+    "sources": [
+        {
+            "name": "Xiaomi Robotics · anúncio oficial",
+            "url": "https://robotics.xiaomi.com/xiaomi-robotics-2.html",
+            "publishedAt": "2026-12-30"
+        },
+        {
+            "name": "TechNode · cobertura internacional",
+            "url": "https://technode.com/2026/12/31/xiaomi-to-open-source-robotics-model-that-handled-over-200-tasks-in-unfamiliar-settings/",
+            "publishedAt": "2026-12-31"
+        },
+        {
+            "name": "IT Home · cobertura chinesa",
+            "url": "https://www.ithome.com/1/049/685.htm",
+            "publishedAt": "2026-12-30"
+        }
+    ],
+    "translations": {
+        "en": {
+            "title": "Xiaomi unveils AI for robots that worked for 20 consecutive hours",
+            "dek": "Xiaomi-Robotics-2 demonstrated over 200 tasks in unfamiliar settings; the company plans an open-source release and API access.",
+            "summary": "On December 30, Xiaomi introduced Xiaomi-Robotics-2, an AI model that uses natural-language instructions to control robots in different physical tasks. The company says two robots folded 3,294 boxes during 20 hours of continuous operation at its electric vehicle factory. In a home test, a robot organized clothes for more than 25 minutes with task planning from an AI agent. Xiaomi also reports demonstrations of over 200 tasks in environments not seen during training. In an evaluation of 48 tasks with two trials each, full success was 54.2%. Xiaomi plans to open-source the model and provide API services, without announcing a definitive date.",
+            "importance": "General-purpose robotics could expand AI use in manufacturing and household activities. Xiaomi reported these results, and independent validation is still needed. This is an AI-model announcement, not a consumer robot already available for purchase."
+        },
+        "zh-CN": {
+            "title": "小米发布机器人AI模型，演示连续工作20小时",
+            "dek": "Xiaomi-Robotics-2 在未见过的环境中演示了超过200项任务，小米计划开源模型并提供API服务。",
+            "summary": "12月30日，小米发布 Xiaomi-Robotics-2，一款通过自然语言指令控制机器人完成不同物理任务的人工智能模型。据小米介绍，两台机器人在其电动汽车工厂连续工作20小时，共折叠3294个料箱。在家庭测试中，一台机器人在AI智能体的任务规划辅助下完成了超过25分钟的衣物整理流程。小米还报告了在训练期间未见过的环境中演示超过200项任务的结果。在48项任务、每项两次尝试的评估中，完整任务成功率为54.2%。小米计划开源模型并提供API服务，但尚未公布具体日期。",
+            "importance": "通用机器人技术有望扩大AI在工业生产和家庭活动中的应用。上述结果由小米公布，仍需独立验证。此次发布的是AI模型，并非已经上市的家用机器人。"
+        },
+        "ru": {
+            "title": "Xiaomi представила ИИ для роботов, проработавших 20 часов подряд",
+            "dek": "Xiaomi-Robotics-2 продемонстрировала более 200 задач в незнакомой среде; компания планирует открыть модель и предоставить API.",
+            "summary": "30 декабря Xiaomi представила Xiaomi-Robotics-2 — модель ИИ, управляющую роботами с помощью инструкций на естественном языке. По данным компании, два робота сложили 3294 контейнера за 20 часов непрерывной работы на заводе электромобилей. В домашнем испытании робот выполнял задачи по организации одежды более 25 минут с помощью ИИ-агента для планирования. Xiaomi также сообщает о демонстрации более 200 задач в средах, не встречавшихся при обучении. В оценке 48 задач с двумя попытками на каждую доля полного успеха составила 54,2%. Компания планирует открыть модель и предоставить API, но точной даты не назвала.",
+            "importance": "Робототехника общего назначения может расширить использование ИИ на производстве и в быту. Результаты сообщила сама Xiaomi, необходима независимая проверка. Речь идёт о модели ИИ, а не о домашнем роботе, уже доступном для покупки."
+        }
+    }
+},
+{
     "id": "inmet-previsao-virada-capitais-2026-12-31",
     "title": "INMET prevê chuva em parte das capitais brasileiras na virada",
     "dek": "Temperaturas entre 22°C e 31°C no momento da chegada de 2027.",
