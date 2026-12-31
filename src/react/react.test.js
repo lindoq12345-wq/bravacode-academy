@@ -150,6 +150,23 @@ test("Home: painel com estatísticas, últimas notícias e Filosofia", () => {
   assert.doesNotMatch(pages.home, /id="apoio"/);
 });
 
+test("TV: seção de maratonas e filmes completos sob demanda", () => {
+  const tv = pages.tv.replaceAll("<!-- -->", "");
+  assert.match(tv, /Maratonas e filmes completos/);
+  const films = [...tv.matchAll(/data-video-id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(films.length, 11);
+  assert.equal(new Set(films).size, 11, "um vídeo por cartão, sem repetir");
+  for (const id of ["Z6zwCGPIP-k", "chjyJKuScZ0", "S1hzwXqMeoY", "GXQKjoryQRI", "MtyNtdx6cdY"]) {
+    assert.ok(films.includes(id), `${id} presente`);
+  }
+  for (const group of ["Filmes — Mazzaropi", "Faroeste — domínio público", "Maratonas — Turma da Mônica", "Séries — Sherlock Holmes (1954)"]) {
+    assert.ok(tv.includes(group), group);
+  }
+  // Nada abre o YouTube: os filmes tocam na janela flutuante da barra.
+  assert.doesNotMatch(tv, /youtube\.com\/watch/);
+  assert.doesNotMatch(tv, /target="_blank"/);
+});
+
 test("TV: os 14 canais com os mesmos data-attributes do bravatv.js", () => {
   const cards = [...pages.tv.matchAll(/data-channel-id="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(cards.length, 14);

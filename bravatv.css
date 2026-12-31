@@ -114,3 +114,21 @@
 .esportes-fontes{margin:.9rem 0;padding:.75rem 1rem;border:1px solid var(--bravatv-line,#8e85a8);border-radius:.75rem}
 .esportes-fontes p{margin:.4rem 0}
 .esportes-fontes a{margin:.25rem .25rem .1rem 0}
+
+/* Maratonas e filmes completos: vídeos sob demanda (não ao vivo). Os
+   cartões usam a mesma grade dos canais, mas com miniatura 16:9 e sem
+   selo de ao vivo — o play abre a janela flutuante da barra. */
+.bravatv-filmes { max-width: 72rem; margin: 1.5rem auto 0; padding: 0 1.25rem; }
+.bravatv-filmes h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+.bravatv-filmes > p { color: var(--muted); max-width: 60rem; margin: 0 0 1rem; }
+.bravatv-filmes h3 { color: var(--accent-pink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; margin: 1.5rem 0 0.75rem; }
+.bravatv-filme-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+.bravatv-filme-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; display: flex; flex-direction: column; }
+.bravatv-filme-main { all: unset; box-sizing: border-box; display: flex; gap: 0.75rem; align-items: flex-start; width: 100%; padding: 1rem; cursor: pointer; text-align: left; }
+.bravatv-filme-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bravatv-filme-thumb { flex: none; width: 7rem; aspect-ratio: 16 / 9; border-radius: 0.75rem; background: #000; overflow: hidden; }
+.bravatv-filme-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (max-width: 40rem) {
+  .bravatv-filme-grade { grid-template-columns: 1fr; }
+}

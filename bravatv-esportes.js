@@ -38,6 +38,14 @@ export function isConfirmedTvLive(item) {
     && item.ended !== true && item.upcoming !== true;
 }
 
+// Pedido de reprodução da janela flutuante: aceita transmissão ao vivo
+// (liveOnly) ou vídeo sob demanda já conferido como incorporável
+// (onDemand: filme, série ou maratona gravada). Qualquer outra coisa é
+// ignorada — nunca abre o YouTube.
+export function isPlayableTvRequest(detail) {
+  return isValidVideoId(detail?.videoId) && (detail.liveOnly === true || detail.onDemand === true);
+}
+
 // Resultado da verificação de um vídeo antes de tocar: "live" (a API
 // confirmou ao vivo e incorporável), "not-live" (a API respondeu e o vídeo
 // não está ao vivo) ou "unknown" (a verificação não trouxe o vídeo —

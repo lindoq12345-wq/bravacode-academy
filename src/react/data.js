@@ -50,6 +50,40 @@ export const TV_CHANNELS = [
 
 export const TV_CATEGORY_LABELS = { todos: "Todos", esportes: "Esportes", noticias: "Notícias", fast: "FAST TV" };
 
+// Maratonas e filmes completos da BravaTV — vídeos SOB DEMANDA (não ao
+// vivo), todos conferidos em 22/12/2026: tocáveis e incorporáveis no
+// YouTube (playable_in_embed). Fontes: canal oficial Museu Mazzaropi
+// (Instituto Mazzaropi, filmes completos gratuitos e legais), canal
+// FEATURE FILM (declara trabalhar só com filmes de domínio público) e
+// canal oficial Turma da Mônica (maratonas gravadas). Sherlock Holmes
+// (1954): série de domínio público nos EUA — os 39 episódios não tiveram
+// o copyright renovado (fontes: hibingetv, PKs TVTimeMachine, Internet
+// Archive). Nada de link externo: tudo toca na janela flutuante da
+// BravaTV, sem abrir o YouTube. NÃO entraram aqui: Trilogia dos Dólares
+// (sem ID oficial), Bud Spencer & Terence Hill (sem live nem embed),
+// Chotoonz (o vídeo "24/7 LIVE" tem só 0:45, não é maratona), Pluto TV,
+// Samsung TV Plus e Pokémon (só link externo, fora por decisão 22/12).
+export const TV_ON_DEMAND_GROUP_LABELS = {
+  filmes: "Filmes — Mazzaropi",
+  faroeste: "Faroeste — domínio público",
+  maratonas: "Maratonas — Turma da Mônica",
+  series: "Séries — Sherlock Holmes (1954)",
+};
+export const TV_ON_DEMAND_GROUP_ORDER = ["filmes", "faroeste", "maratonas", "series"];
+export const TV_ON_DEMAND = [
+  { group: "filmes", videoId: "Z6zwCGPIP-k", title: "O Lamparina", detail: "Mazzaropi · 1964 · 1h23 · filme completo", source: "Museu Mazzaropi" },
+  { group: "filmes", videoId: "mLczK9zHgVw", title: "Betão Ronca Ferro", detail: "Mazzaropi · 1970 · 1h44 · filme completo", source: "Museu Mazzaropi" },
+  { group: "filmes", videoId: "kZ53x1pQIjQ", title: "O Jeca Macumbeiro", detail: "Mazzaropi · 1974 · 1h31 · filme completo", source: "Museu Mazzaropi" },
+  { group: "filmes", videoId: "_JujCd3j5wk", title: "Jecão... Um Fofoqueiro no Céu", detail: "Mazzaropi · 1h32 · filme completo", source: "Museu Mazzaropi" },
+  { group: "filmes", videoId: "chjyJKuScZ0", title: "O Corintiano", detail: "Mazzaropi · 1966 · 1h37 · filme completo", source: "Museu Mazzaropi" },
+  { group: "filmes", videoId: "TXxFzjcNxqs", title: "Jeca Contra o Capeta", detail: "Mazzaropi · 1975 · 1h38 · filme completo", source: "Museu Mazzaropi" },
+  { group: "faroeste", videoId: "S1hzwXqMeoY", title: "Kansas Pacific (1953)", detail: "Faroeste · domínio público · 1h12 · filme completo · em inglês", source: "FEATURE FILM" },
+  { group: "maratonas", videoId: "GXQKjoryQRI", title: "Super Maratona Cine Gibi 4, 5 e 6", detail: "Turma da Mônica · 3h35 · maratona gravada", source: "Turma da Mônica" },
+  { group: "maratonas", videoId: "--YUflTyaJI", title: "Super Maratona Cine Gibi 1, 2 e 3", detail: "Turma da Mônica · 3h26 · maratona gravada", source: "Turma da Mônica" },
+  { group: "series", videoId: "MtyNtdx6cdY", title: "Sherlock Holmes (1954) — The Case of the Reluctant Carpenter", detail: "Série de domínio público · episódio completo · 27 min · em inglês", source: "FEATURE FILM" },
+  { group: "series", videoId: "mKGDHhQAC4I", title: "Sherlock Holmes (1954) — The Case of the Deadly Prophecy", detail: "Série de domínio público · episódio completo · 27 min · em inglês", source: "FEATURE FILM" },
+];
+
 // Hub "canivete suíço" — mesmos destinos do menu atual.
 export const HUB_LINKS = [
   { href: "./noticias.html", label: "Radar", desc: "Notícias do Brasil e do mundo" },

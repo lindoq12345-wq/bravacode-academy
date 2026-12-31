@@ -6,6 +6,7 @@ import {
   formatDateShort,
   isConfirmedTvLive,
   isDefinitivePlayerError,
+  isPlayableTvRequest,
   isTvCandidate,
   isHttpsUrl,
   isValidVideoId,
@@ -145,4 +146,16 @@ test("verificação inconclusiva não descarta o sinal: só 'not-live' avança",
 test("só erros definitivos do player encerram o sinal", () => {
   for (const code of [100, 101, 150]) assert.equal(isDefinitivePlayerError(code), true);
   for (const code of [2, 5, 153, 0, null, undefined, "101"]) assert.equal(isDefinitivePlayerError(code), false);
+});
+
+test("janela flutuante aceita ao vivo e sob demanda, e rejeita o resto", () => {
+  const videoId = "LFOjqjDr_2I";
+  assert.equal(isPlayableTvRequest({ videoId, liveOnly: true }), true);
+  assert.equal(isPlayableTvRequest({ videoId, onDemand: true }), true);
+  assert.equal(isPlayableTvRequest({ videoId, liveOnly: true, onDemand: true }), true);
+  for (const detail of [{ videoId }, { videoId, liveOnly: false }, { videoId, onDemand: false },
+    { videoId: "curto", liveOnly: true }, { videoId: "curto", onDemand: true },
+    {}, null, undefined, "LFOjqjDr_2I"]) {
+    assert.equal(isPlayableTvRequest(detail), false);
+  }
 });
