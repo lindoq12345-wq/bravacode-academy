@@ -266,70 +266,17 @@ export function AtendeAiPage() {
   return (
     <div>
       <section className="demo-hero react-hero" aria-labelledby="demo-title">
-        <p className="demo-kicker">Demonstração · Assistente pessoal e empresarial — robô simulado, sem WhatsApp real</p>
-        <h1 id="demo-title">AtendeAI — seu assistente pessoal e empresarial</h1>
-        <p>Ele atende seus clientes no WhatsApp, resolve o simples na hora e passa para você com protocolo quando precisa de humano. E organiza o seu dia: resumo, lembretes e a fila de quem espera resposta. É o jeito de atender de quem faz suporte há 15 anos, transformado em sistema.</p>
-        <p>Converse com o atendente automático e veja como ele classifica a mensagem, responde pela FAQ e encaminha casos sensíveis para um atendente humano.</p>
+        <p className="demo-kicker">Demonstração · AtendeAI</p>
+        <h1 id="demo-title">AtendeAI</h1>
+        <blockquote className="demo-destaque">
+          <p>O diferencial é o jeito de atender DE VERDADE, NÃO bot chat automático. AGENTE EXECUTANDO SUPORTE REMOTO REAL. VOCÊ E SEU CLIENTE SEM FILA DE ESPERA.</p>
+        </blockquote>
+        <p>Teste no chat abaixo: o atendente responde pela FAQ, abre protocolo quando precisa de humano e mostra o painel do técnico.</p>
         <p className="demo-aviso"><strong>Demonstração — nenhum dado real, nenhum WhatsApp conectado.</strong> O robô abaixo é simulado e responde só nesta página. O atendimento real usa número de teste e, para clientes, a API oficial da Meta.</p>
-        <p><a href="#demo-manual-title">Manual rápido: o que é, como funciona e o que vem por aí ›</a> · <a href="./atendeai-documentacao.html">Documentação do AtendeAI ›</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
+        <p><a href="./atendeai-documentacao.html">Documentação do AtendeAI ›</a> · <a href="https://github.com/lindoq12345-wq/AtendeAI" target="_blank" rel="noopener noreferrer">Repositório no GitHub ↗</a></p>
       </section>
       <AtendeAiChat />
-      <section className="demo-secao" aria-labelledby="demo-diferencial-title">
-        <h2 id="demo-diferencial-title">O que é — e o diferencial</h2>
-        <p>O AtendeAI não é “uma IA”: qualquer um monta um bot em casa hoje. O diferencial é o jeito de atender de quem faz suporte há 15 anos no call center — a FAQ real com as perguntas que chegam todo dia, o transbordo com protocolo que nunca inventa resposta nem pede CPF ou senha, e o suporte remoto com aprovação por sessão. O produto nasce da dor real do cliente final, não de funcionalidades inventadas.</p>
-      </section>
-      <section className="demo-secao" aria-labelledby="demo-como-title">
-        <h2 id="demo-como-title">Como funciona</h2>
-        <ol>
-          <li><strong>Triagem:</strong> a mensagem é classificada (fatura, sinal, Wi-Fi, equipamento…) e os casos sensíveis vão direto para o humano.</li>
-          <li><strong>FAQ:</strong> o simples é respondido na hora, só com o que foi confirmado — 2ª via, LOS, reboot, Wi-Fi, APN.</li>
-          <li><strong>Ticket com protocolo:</strong> negociação, contestação e o que foge da FAQ abrem um protocolo e entram na fila da equipe.</li>
-          <li><strong>Diagnóstico:</strong> problema de equipamento vira conversa guiada — no máximo 3 perguntas, verificações seguras, e o chamado já leva tudo que foi tentado.</li>
-          <li><strong>Suporte remoto:</strong> quando o guia não resolve, o técnico pode ver a tela do cliente — só em visualização, com aprovação por sessão.</li>
-          <li><strong>Painel do técnico:</strong> resumo da fila antes da lista — total do dia, aguardando, resolvidos pelo guia, sessões ativas, urgentes no topo.</li>
-        </ol>
-        <p><a href="./atendeai-documentacao.html">Ver o fluxo completo na documentação ›</a></p>
-      </section>
-      <section className="demo-secao" aria-labelledby="demo-manual-title">
-        <h2 id="demo-manual-title">Manual rápido — o que é, como funciona e o que vem por aí</h2>
-        <p>Este manual é um resumo em linguagem simples. Os detalhes estão nas seções desta página e na <a href="./atendeai-documentacao.html">documentação completa</a>.</p>
-        <h3>O que é o AtendeAI</h3>
-        <p>É um atendente automático que atende o cliente no WhatsApp: responde as perguntas mais comuns usando a FAQ real do negócio, abre um ticket com protocolo quando o caso precisa de um humano e oferece suporte remoto com aprovação quando o guia não resolve. Nada aqui é atendimento real — é uma demonstração com dados fictícios.</p>
-        <h3>Como funciona, passo a passo</h3>
-        <ol>
-          <li><strong>O cliente manda a mensagem</strong> no WhatsApp — por exemplo, “quero a 2ª via da fatura”.</li>
-          <li><strong>O bot classifica:</strong> entende se é fatura, sinal, Wi-Fi, equipamento ou um caso sensível, como negociação.</li>
-          <li><strong>Responde pela FAQ ou abre o ticket:</strong> o simples é respondido na hora; negociação, contestação e o que foge da FAQ viram um ticket com protocolo para um atendente humano — sem inventar valor nem prazo.</li>
-          <li><strong>O técnico vê no painel:</strong> a fila mostra quem espera, o que o guia já resolveu e o que é urgente — tudo com os números calculados da fila.</li>
-          <li><strong>Se precisar, oferece a sessão remota:</strong> quando o guia não resolve um problema de equipamento, o técnico pode ver a tela do cliente — só em visualização, com aprovação por sessão. Para encerrar, é só digitar ENCERRAR.</li>
-        </ol>
-        <h3>O que ele vai ser</h3>
-        <p><strong>O que já funciona:</strong> tudo que está em <a href="#demo-provado-title">O que já foi provado</a> — FAQ real com 128 testes verdes, suporte remoto com 162 testes verdes, testes ao vivo no PC do Lindoq e o painel do técnico em revisão (PR #9, v0.11.0, sem merge).</p>
-        <p><strong>O que ainda falta:</strong> hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM — veja <a href="#demo-falta-title">O que ainda falta</a>. Nada disso está prometido como pronto: só vai para a venda depois de funcionar e passar nos testes.</p>
-      </section>
-      <section className="demo-secao" aria-labelledby="demo-seguranca-title">
-        <h2 id="demo-seguranca-title">Regras de segurança</h2>
-        <ul>
-          <li>Nunca pede CPF, senha ou dado bancário — o nome completo é o máximo que o robô pede, e só nos fluxos sensíveis.</li>
-          <li>Nunca inventa: sem resposta confirmada, passa para o humano em vez de chutar.</li>
-          <li>Nunca promete valor, desconto ou prazo — negociação e contestação são decididas pela equipe.</li>
-        </ul>
-      </section>
-      <section className="demo-secao" aria-labelledby="demo-provado-title">
-        <h2 id="demo-provado-title">O que já foi provado</h2>
-        <ul>
-          <li><strong>128 testes verdes</strong> no bot (FAQ real + identificação + persistência) — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/7" target="_blank" rel="noopener noreferrer">PR #7 mergeada</a>, main em v0.9.0.</li>
-          <li><strong>162 testes verdes</strong> com o suporte remoto — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/8" target="_blank" rel="noopener noreferrer">PR #8 mergeada em 14/12/2026</a>, main em v0.10.0.</li>
-          <li><strong>Diagnóstico estruturado + painel do técnico</strong> — <a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9 aberta</a>, em revisão (v0.11.0, sem merge).</li>
-          <li><strong>Testes ao vivo no PC do Lindoq, em 14/12/2026:</strong> a 2ª via foi respondida direto pela FAQ, sem abrir ticket; a negociação abriu o ticket 20261214-0002, sem valores; o nome completo “João Silva Teste” foi registrado no ticket. O RustDesk conectou do notebook para o PC em modo só-visualização.</li>
-        </ul>
-      </section>
-      <section className="demo-secao" aria-labelledby="demo-falta-title">
-        <h2 id="demo-falta-title">O que ainda falta</h2>
-        <p>Hospedagem 24h, API oficial da Meta (precisa de CNPJ e verificação da empresa), resposta por voz e CRM. O diagnóstico estruturado e o painel do técnico já foram construídos e estão em revisão (<a href="https://github.com/lindoq12345-wq/AtendeAI/pull/9" target="_blank" rel="noopener noreferrer">PR #9, v0.11.0, sem merge</a>); o painel em revisão avisa o técnico com atualização automática e alerta quando o cliente aceita a sessão remota — o aviso por WhatsApp só vem com a API oficial da Meta. Nada disso está prometido como pronto — é o que vem depois, com testes verdes antes de qualquer venda.</p>
-        <p><a href="./atendeai-documentacao.html">Documentação completa do AtendeAI ›</a></p>
-      </section>
-      <section aria-labelledby="demo-testar-title">
+      <section className="demo-secao" aria-labelledby="demo-testar-title">
         <h2 id="demo-testar-title">Como testar</h2>
         <ol>
           <li>Escreva uma mensagem no chat acima e envie.</li>
@@ -338,11 +285,11 @@ export function AtendeAiPage() {
           <li>Relate um problema de equipamento (ex.: “minha impressora está offline”) e siga o diagnóstico até a oferta de sessão remota.</li>
         </ol>
       </section>
-      <section aria-labelledby="demo-apoio-title">
-        <h2 id="demo-apoio-title">Apoie o projeto</h2>
-        <p>💚 Apoie via Pix 👉 bravacode-academy.vercel.app/#apoio</p>
-        <p><a href="https://bravacode-academy.vercel.app/">bravacode-academy.vercel.app</a></p>
-        <p>Curta, comente e compartilhe!</p>
+      <section className="demo-secao" aria-labelledby="demo-proximo-title">
+        <h2 id="demo-proximo-title">Próximo passo</h2>
+        <p>Já provado: 128 testes verdes no bot, 162 testes verdes com o suporte remoto e testes ao vivo em 14/12/2026.</p>
+        <p>Como funciona, regras de segurança e o que ainda falta estão na <a href="./atendeai-documentacao.html">documentação do AtendeAI</a>.</p>
+        <p><a href="./atendeai-documentacao.html">Ver a documentação do AtendeAI ›</a></p>
       </section>
     </div>
   );
