@@ -27,7 +27,7 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["pix", "apoio", "contribuir", "doar", "preco", "pagar", "pagamento", "gratuito", "gratuita", "gratuitos", "gratuitas", "gratis"])) {
-    return "O curso Radar Code Academy custa R$ 97 no lançamento (na Hotmart ou na Kiwify), com 119 aulas em 18 módulos e certificado. As notícias do Radar continuam gratuitas. Se quiser, você pode apoiar voluntariamente por Pix nos valores sugeridos de R$ 10, R$ 20 ou R$ 50. A contribuição é manual e não libera o curso.";
+    return "O curso Radar Code Academy custa R$ 97 no lançamento (na Hotmart ou na Kiwify), com 139 aulas em 20 módulos e certificado. As notícias do Radar continuam gratuitas. Se quiser, você pode apoiar voluntariamente por Pix nos valores sugeridos de R$ 10, R$ 20 ou R$ 50. A contribuição é manual e não libera o curso.";
   }
 
   if (hasAny(question, ["progresso", "salvar", "sincronizar", "sincronizacao", "conta", "dispositivo"])) {
@@ -51,7 +51,7 @@ export function answerAssistantQuestion(value) {
   }
 
   if (hasAny(question, ["curso", "cursos", "trilha", "trilhas", "estudar", "aprender"])) {
-    return "O curso Radar Code Academy tem 119 aulas em 18 módulos: Python, Fundamentos de IA e LLMs, Arquitetura de Software com IA e oficinas de automação com n8n. Custa R$ 97 no lançamento, na Hotmart ou na Kiwify.";
+    return "O curso Radar Code Academy tem 139 aulas em 20 módulos: Python, Fundamentos de IA e LLMs, Arquitetura de Software com IA e oficinas de automação com n8n. Custa R$ 97 no lançamento, na Hotmart ou na Kiwify.";
   }
 
   if (hasAny(question, ["ola", "oi", "bom dia", "boa tarde", "boa noite"])) {

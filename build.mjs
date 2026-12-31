@@ -14,7 +14,7 @@ const publicFiles = [
   "react-bundle.js", "react.css",
   // Pages and site discovery
   "index.html", "estudar.html", "ingles-entrevistas.html", "noticias.html", "radar-esporte.html", "bravatv.html", "atendeai-teste-real.svg",
-  "vagas-tech.html", "verificar.html", "certificacao-ia.html", "system-design.html", "ciberseguranca.html", "vendas.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
+  "vagas-tech.html", "verificar.html", "certificacao-ia.html", "system-design.html", "ciberseguranca.html", "vendas.html", "vendas-manutencao.html", "robots.txt", "sitemap.xml", "manifest.webmanifest",
   // Guias do curso (antes públicos): agora exclusivos para assinantes — fora do artefato.
   "triagem-de-pautas.json",
   // Visual assets
