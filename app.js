@@ -79,7 +79,7 @@ function academyHeroMarkup() {
    <p class="home-tagline">Da notícia ao próximo projeto.</p>
    <p>${esc(tr('heroDescription'))}</p>
    <div class="action-row"><a class="button" href="./vendas.html">${esc(tr('exploreCourses'))}</a></div>
-   <div class="home-facts"><span><strong>18</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
+   <div class="home-facts"><span><strong>20</strong> ${esc(tr('modules'))}</span><span><a href="./vendas.html"><strong>R$ 97</strong></a> ${esc(tr('free'))}</span></div>
   </div>
   <article class="study-card" aria-labelledby="featured-title">
    <div class="study-card-head"><span>Python no navegador</span><span aria-hidden="true">&lt;/&gt;</span></div>

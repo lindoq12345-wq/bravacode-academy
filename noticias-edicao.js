@@ -1,6 +1,81 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "mercado-da-bola-ganso-botafogo-2027-01-01",
+    "title": "Mercado da bola: Ganso se despede do Fluminense e Botafogo anuncia três reforços no último dia de 2026",
+    "dek": "Último dia de 2026 selou fins de ciclo: Ganso saiu do Flu, o Botafogo vendeu e anunciou, e o Corinthians vendeu André ao Napoli por 11 milhões de euros.",
+    "summary": "O último dia de 2026 selou fins de ciclo no futebol brasileiro: sem acordo pela renovação, o meia Paulo Henrique Ganso encerrou a passagem pelo Fluminense no último dia do contrato. O Botafogo confirmou as saídas de Tiquinho Soares e Júnior Santos e vendeu Rwan Cruz ao Ludogorets, da Bulgária — e anunciou três reforços: o meia Mateo Peralta, de 20 anos (ex-Danubio, até 2030), o volante Jair, de 32 anos (ex-Vasco, até 2028), e o atacante Túlio Eduardo, de 22 anos (ex-Chapecoense, multa de R$ 8 milhões). O Corinthians oficializou a venda do volante André, de 20 anos, ao Napoli, por 11 milhões de euros (cerca de R$ 66,5 milhões). O Grêmio anunciou o meia-atacante Melk, de 20 anos, destaque do Ceará na Série B. No São Paulo, o zagueiro Kanu passou nos exames e deve ser anunciado, e Lucas Moura entra em 2027 sem contrato.",
+    "importance": "O mercado fechou 2026 com despedidas de ídolos, vendas milionárias e reforços já anunciados — o desenho dos elencos de 2027 começou a aparecer no último dia do ano.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2027-01-01T11:45:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "GF Esporte · O último giro do futebol em 2026",
+            "url": "https://www.gfesporte.com.br/noticias/futebol/adeus-de-dolos-vendas-milion-rias-e-bola-na-rede-na-ar-bia-o-oltimo-giro-do-futebol-em-2026/30535/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "vila-nova-12-reforcos-mailton-2027-01-01",
+    "title": "Vila Nova soma 12 reforços para a Série A; Mailton é apresentado no último dia do ano",
+    "dek": "Lateral chega por empréstimo do São Paulo até o fim de 2027. A estreia no Goianão é na quarta (6/1), contra a Jataiense, e o clássico com o Goiás é no domingo (10/1), no Accioly.",
+    "summary": "O Vila Nova anunciou três reforços desde o domingo, entre eles o lateral Mailton, apresentado nesta quinta-feira (31/12), e já soma 12 nomes para a temporada da Série A. Mailton chega por empréstimo do São Paulo até o fim de 2027. O primeiro jogo do ano é a estreia no Goianão, na quarta-feira (6/1), às 19h, contra a Jataiense, no Arapucão, em Jataí; o clássico com o Goiás, no domingo (10/1), às 17h, será no Antônio Accioly.",
+    "importance": "O Tigrão fecha o ano com o elenco da volta à Série A praticamente montado — 12 reforços e a estreia no estadual já na próxima quarta.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2027-01-01T11:45:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Daniel Montenegro · Vila da semana: Mailton, reforços, estreia Goianão",
+            "url": "https://danielmontenegro.com.br/vila-da-semana-mailton-reforcos-estreia-goianao/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "classico-vila-nova-x-goias-accioly-2026-12-31",
+    "title": "Clássico Vila Nova x Goiás, em 10/01, será no Accioly: OBA está em reforma para a Série A",
+    "dek": "Com o Onésio Brasileiro Alvarenga em obras, o Vila confirmou o clássico da 2ª rodada do Goianão no Antônio Accioly, só com a torcida colorada.",
+    "summary": "Com o Onésio Brasileiro Alvarenga em reforma para atender às exigências da CBF para a Série A, o Vila Nova confirmou o clássico contra o Goiás, pela 2ª rodada do Goianão, no Estádio Antônio Accioly, casa do Atlético-GO, no domingo (10/01), às 17h. O Serra Dourada também está em reforma e o Olímpico ainda não pode ser usado. O jogo terá só a torcida do Vila; o check-in dos sócios começou em 30/12, às 9h, e vai até 04/01, às 9h.",
+    "importance": "O clássico goiano da 2ª rodada já tem casa definida — e o Accioly vira a casa provisória do Vila enquanto o OBA passa por obras.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2027-01-01T11:45:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Dragão Goiano · Vila Nova confirma palco de clássico",
+            "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/vila-nova-confirma-palco-de-classico/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "vila-nova-estreia-goianao-jataiense-2026-12-31",
+    "title": "Vila Nova estreia no Goianão na quarta (6/1), fora de casa, contra a Jataiense, no Arapucão",
+    "dek": "Primeiro jogo oficial do Tigrão em 2027 é às 19h, com transmissão da TV Brasil Central. Guto Ferreira segue no comando, com contrato até o fim de 2027.",
+    "summary": "O primeiro compromisso oficial do Vila Nova em 2027 é na quarta-feira (6/1), às 19h, contra a Jataiense, no Estádio Arapucão, em Jataí, com transmissão da TV Brasil Central. O Tigrão chega ao estadual depois do acesso à Série A e com o elenco reforçado por César Martins, Eduardo Ribeiro, Lucas Rodrigues, André Luís e Kaká. Guto Ferreira segue no comando, com contrato até o fim de 2027.",
+    "importance": "A volta do Vila ao estadual começa fora de casa, contra a Jataiense — o primeiro teste do elenco reforçado para a Série A.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2027-01-01T11:45:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Esmeraldino · Vila Nova estreia fora de casa",
+            "url": "https://esmeraldino.com/vila-nova-estreia-fora-de-casa/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
     "id": "xiaomi-robotics-2-robos-generalistas-2026-12-31",
     "title": "Xiaomi apresenta IA para robôs que trabalharam por 20 horas consecutivas",
     "dek": "O Xiaomi-Robotics-2 demonstrou mais de 200 tarefas em ambientes inéditos; a empresa planeja abrir o modelo e oferecer acesso via API.",
