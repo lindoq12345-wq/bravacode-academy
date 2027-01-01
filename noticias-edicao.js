@@ -1,6 +1,378 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+    "id": "lula-completa-ministerio-41-pastas-posse-5-janeiro-2026-12-31",
+    "title": "Lula completa o ministério com 41 pastas antes da posse de 5 de janeiro",
+    "dek": "Duas pastas novas foram criadas; Aguinaldo Ribeiro vai para Indústria e Comércio e Jorge Viana substitui Marina Silva no Meio Ambiente.",
+    "summary": "O presidente Luiz Inácio Lula da Silva anunciou em 30/12 os ministros que faltavam e fechou o quadro do quarto mandato com 41 pastas — duas a mais que no mandato atual, com a criação do Ministério da Pessoa Idosa e da Secretaria de Projetos Estratégicos. Aguinaldo Ribeiro assume Indústria e Comércio e Domingos Neto, Agricultura; Jorge Viana substitui Marina Silva no Meio Ambiente. O centrão (MDB, Republicanos, União Brasil e PP, além do PSB) ficou com cerca de um quarto das pastas. A posse é em 5 de janeiro.",
+    "importance": "O novo ministério define quem comanda as pastas que mais pesam no bolso — indústria, agricultura e meio ambiente — a partir da próxima semana.",
+    "category": "politica",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Reuters · Lula completa ministério com 41 pastas",
+            "url": "https://www.reuters.com/pt/brasil/FLSN6R3H5BPTRDNEZKSN77Z6XE-2026-12-31/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "ibovespa-fecha-2026-alta-433-dolar-573-2026-12-31",
+    "title": "Ibovespa fecha 2026 com alta de 4,33%, a 168.104 pontos; dólar termina o ano a R$ 5,73",
+    "dek": "A bolsa caiu 0,07% no último pregão do ano, mas fechou 2026 no positivo; em dezembro, perdeu 5,74%.",
+    "summary": "O Ibovespa recuou 0,07% no último pregão de 2026, mas fechou o ano com alta de 4,33%, a 168.104 pontos; em dezembro, o índice perdeu 5,74%. O dólar fechou o ano a R$ 5,73. O ano termina com o desemprego em mínima histórica — 5,0% no trimestre até novembro — e o rendimento médio real em recorde, de R$ 3.843.",
+    "importance": "A bolsa fecha o ano no positivo e o dólar estável — o retrato de um 2026 que termina com emprego em alta e renda em recorde.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "LIDE · Ibovespa fecha 2026 em alta de 4,33%; dólar a R$ 5,73",
+            "url": "https://www.lideswitzerland.ch/pt/2026-12-31/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "spacex-corta-acesso-anthropic-claude-treinou-grok-2026-12-31",
+    "title": "SpaceX corta acesso a modelos da Anthropic após engenheiros usarem o Claude para treinar o Grok",
+    "dek": "Segundo o New York Times, o uso secreto do Claude para treinar o chatbot da xAI levou a Anthropic a formalizar uma objeção.",
+    "summary": "Segundo o New York Times, engenheiros da SpaceX usaram secretamente os modelos Claude, da Anthropic, para ajudar a treinar o Grok, chatbot da xAI. Quando a Anthropic soube e formalizou a objeção, a SpaceX cortou o acesso dos funcionários aos modelos e encerrou a iniciativa de treinamento do Grok, que envolvia centenas de pessoas. O caso mostra como a disputa entre os laboratórios de IA chegou ao ponto de uma empresa treinar seu modelo com o modelo da concorrente.",
+    "importance": "A briga entre as gigantes da IA saiu do campo das ideias: treinar um modelo com o modelo rival virou caso de corte de acesso.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The AI Daily Brief · SpaceX corta acesso da Anthropic após uso do Claude",
+            "url": "https://alladvancedai.com/blog/ai-news-december-31-2026",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "alibaba-qwen-audio-4-qwen-image-35-2026-12-31",
+    "title": "Alibaba lança o Qwen-Audio-4, com voz em 138 idiomas, e o Qwen-Image-3.5",
+    "dek": "A síntese de voz lidera o ranking Artificial Analysis; o modelo de imagem edita por mais de 100 turnos com até 10 referências.",
+    "summary": "A Alibaba lançou três modelos Qwen-Audio-4 para conversa ao vivo, síntese e reconhecimento de voz — a síntese de voz lidera o ranking Artificial Analysis — e o Qwen-Image-3.5, para edição consistente de imagens em mais de 100 turnos, com referências de até 10 imagens e suporte a transparência. O Qwen-Audio-4 Live ouve e fala ao mesmo tempo e executa tarefas de agente em paralelo; o ASR reconhece voz em 153 idiomas e o TTS sintetiza voz em 138.",
+    "importance": "A Alibaba fecha o ano com dois lançamentos fortes em voz e imagem — e a voz em português está entre os 138 idiomas da síntese.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "The AI Daily Brief · Alibaba lança Qwen-Audio-4 e Qwen-Image-3.5",
+            "url": "https://alladvancedai.com/blog/ai-news-december-31-2026",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "concursos-19-orgaos-abrem-ultima-semana-2026-anpd-2026-12-31",
+    "title": "Última semana de 2026: 19 órgãos abrem concursos; ANPD tem 50 vagas com salário de R$ 17.726,42",
+    "dek": "A ANPD abre seu primeiro concurso; a Prefeitura de Gramado (RS) tem 190 vagas e a de Castanhal (PA), 1.450 no magistério.",
+    "summary": "Entre 28 e 31/12, 19 órgãos começam a receber inscrições. Os destaques: a ANPD abre seu primeiro concurso, com 50 vagas imediatas para Especialista em Regulação de Proteção de Dados (banca Cebraspe), salário de R$ 17.726,42, inscrições de 28/12 a 25/01/2027; a Prefeitura de Gramado (RS) oferece 190 vagas, com salários até R$ 6.458,06, inscrições até 28/01/2027; e a Prefeitura de Castanhal (PA) tem 1.450 vagas no magistério, inscrições até 08/01/2027.",
+    "importance": "É a última janela do ano para quem quer concurso: a ANPD estreia com o maior salário da lista e há vagas do Sul ao Norte.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "sul",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Ache Concursos · 19 órgãos abrem concursos na última semana de 2026",
+            "url": "https://www.acheconcursos.com.br/noticias/concursos-abertos-19-orgaos-abrem-vagas-de-r-17-mil-na-ultima-semana-de-2026-95648",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "redata-vence-hoje-sem-decreto-prorrogacao-2026-12-31",
+    "title": "Principal alívio fiscal para data centers vence hoje sem sinal do decreto do Redata",
+    "dek": "A suspensão de PIS/Cofins e IPI sobre equipamentos termina em 31/12; o tema entra em 2027 em aberto.",
+    "summary": "A suspensão de PIS/Cofins e IPI sobre equipamentos de data centers prevista na lei do Redata termina em 31/12, sem sinal do decreto que prorrogaria o benefício — o tema entra em 2027 em aberto. No mesmo dia, críticos dizem que o projeto brasileiro de lei de IA seria mais rígido que o AI Act europeu, antes da votação prevista para fevereiro. O Redata é o principal incentivo fiscal para atrair data centers ao Brasil.",
+    "importance": "Sem o decreto, o principal incentivo para data centers no Brasil acaba hoje — e a decisão sobre o futuro dele fica para 2027.",
+    "category": "tech",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "LIDE · Redata vence hoje sem decreto de prorrogação",
+            "url": "https://www.lideswitzerland.ch/pt/2026-12-31/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "marvel-abre-2027-seu-amigao-vizinhanca-13-janeiro-2026-12-31",
+    "title": "Marvel abre 2027 com Seu Amigão da Vizinhança em 13/01; Guerras Secretas chega em 17/12",
+    "dek": "A 2ª temporada da animação do Homem-Aranha estreia no Disney+ com 10 episódios; em junho chega Homem-Aranha: Além do Aranhaverso.",
+    "summary": "A Marvel começa 2027 no Disney+ com a 2ª temporada de Seu Amigão da Vizinhança (Your Friendly Neighborhood Spider-Man) em 13/01, com 10 episódios; em junho chega Homem-Aranha: Além do Aranhaverso (18/06 nos cinemas) e em dezembro Vingadores: Guerras Secretas (17/12 nos EUA; a data no Brasil ainda não foi confirmada pela Disney), único filme da Marvel Studios com data em 2027. Daredevil: Born Again (3ª e última temporada) e X-Men '97 (3ª) também voltam em 2027, ainda sem dia.",
+    "importance": "O calendário da Marvel para 2027 já está fechado — e o ano tem um filme só, Guerras Secretas, em dezembro.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Anti-Hype · Marvel abre 2027 com Seu Amigão da Vizinhança em 13/01",
+            "url": "https://antihype.com.br/c/cultura-digital/filmes-marvel-2027-calendario-datas-lancamento/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "filosofia-voltaire-cultivar-nosso-jardim-2026-12-31",
+    "title": "Filosofia · Voltaire: \"É preciso cultivar o nosso jardim\"",
+    "dek": "Voltaire (1694–1778), filósofo do Iluminismo francês. A frase fecha Cândido (1759): cuide do pedaço que está ao seu alcance.",
+    "summary": "Voltaire (1694–1778), filósofo do Iluminismo francês. A frase fecha Cândido, ou O Otimismo (1759), capítulo 30: depois de atravessar o mundo atrás do \"melhor dos mundos possíveis\", Cândido responde a Pangloss: \"Tudo isso está muito bem dito, mas devemos cultivar nosso jardim\". Em bom português: em vez de tentar consertar o mundo inteiro, cuide do pedaço que está ao seu alcance — o trabalho concreto, e não as grandes teorias, é o que nos preserva do tédio, do vício e da necessidade.",
+    "importance": "Para começar o ano: o antídoto de Voltaire para a angústia é simples — faça bem o trabalho que está na sua frente.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Quotle · Voltaire: 'É preciso cultivar o nosso jardim'",
+            "url": "https://quotle.info/who-said/let-us-cultivate-our-garden/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-et-varginha-1996-documentado-lenda-2026-12-31",
+    "title": "Fatos Reais · O ET de Varginha: o que foi documentado em janeiro de 1996 e o que virou lenda",
+    "dek": "Três jovens disseram ter visto uma criatura em Varginha (MG); a cidade registrou o caso como patrimônio cultural em 2023.",
+    "summary": "FATO — na tarde de 20/01/1996, três jovens (Liliane e Valquíria Silva, de 16 e 14 anos, e Kátia Xavier, de 22) disseram ter visto uma criatura agachada num terreno baldio em Varginha (MG); o caso foi noticiado no Brasil e no exterior. A Escola de Sargentos das Armas abriu sindicância em 1996 e um inquérito policial militar, arquivado em julho de 1997, concluiu que as jovens provavelmente viram um morador local e que os deslocamentos militares eram de rotina. A cidade registrou o episódio como patrimônio cultural imaterial em 2023 e o Memorial do ET, aberto em 2022, já recebeu mais de 100 mil visitas. BOATO — não há prova de captura de criatura, de nave caída nem de transporte por caminhões do Exército: a versão se apoia em depoimentos anônimos recolhidos meses depois pelos ufólogos. A morte do policial Marco Eli Cherese, em fevereiro de 1996, foi atribuída por ufólogos à criatura, mas a autópsia apontou infecção por bactérias conhecidas.",
+    "importance": "Trinta anos depois, Varginha virou o caso de OVNI mais famoso do Brasil — e a diferença entre o que foi documentado e o que virou lenda continua nítida.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "sudeste",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Wikipédia · Incidente de Varginha",
+            "url": "https://pt.wikipedia.org/wiki/Incidente_de_Varginha",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "classico-vila-x-goias-10-janeiro-no-accioly-2026-12-31",
+    "title": "Clássico Vila Nova x Goiás, em 10/01, será no Accioly: OBA está em reforma para a Série A",
+    "dek": "Com o OBA em obras para a Série A, o Serra Dourada também em reforma e o Olímpico ainda sem poder ser usado, o clássico vai para a casa do Atlético-GO.",
+    "summary": "Com o Onésio Brasileiro Alvarenga em reforma para atender às exigências da CBF para a Série A, o Vila Nova confirmou o clássico contra o Goiás, pela 2ª rodada do Goianão, no Estádio Antônio Accioly, casa do Atlético-GO, no domingo (10/01), às 17h. O Serra Dourada também está em reforma e o Olímpico ainda não pode ser usado. O jogo terá só a torcida do Vila; o check-in dos sócios começou em 30/12, às 9h, e vai até 04/01, às 9h.",
+    "importance": "O primeiro clássico da capital em 2027 já tem casa, data e hora — e será com torcida única do Vila, no estádio do rival.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Dragão Goiano · Vila Nova confirma palco de clássico",
+            "url": "https://dragaogoiano.com/noticias-do-atletico-goianiense/vila-nova-confirma-palco-de-classico/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "vila-nova-estreia-goianao-jataiense-6-janeiro-2026-12-31",
+    "title": "Vila Nova estreia no Goianão na quarta (6/1), fora de casa, contra a Jataiense, no Arapucão",
+    "dek": "Primeiro compromisso oficial do Vila em 2027 é às 19h, com transmissão da TV Brasil Central; Guto Ferreira segue no comando.",
+    "summary": "O primeiro compromisso oficial do Vila Nova em 2027 é na quarta (6/1), às 19h, contra a Jataiense, no Estádio Arapucão, em Jataí, com transmissão da TV Brasil Central. O Tigrão chega ao estadual depois do acesso à Série A e com o elenco reforçado por César Martins, Eduardo Ribeiro, Lucas Rodrigues, André Luís e Kaká; Guto Ferreira segue no comando, com contrato até o fim de 2027.",
+    "importance": "A temporada do Vila começa na quarta, fora de casa — o primeiro teste do time que volta à Série A depois de 41 anos.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2026-12-31T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Esmeraldino · Vila Nova estreia fora de casa",
+            "url": "https://esmeraldino.com/vila-nova-estreia-fora-de-casa/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "salario-minimo-1743-2027-licenca-paternidade-10-dias-2027-01-01",
+    "title": "Salário mínimo sobe para R$ 1.743 em 2027; licença-paternidade dobra para 10 dias",
+    "dek": "O novo piso passa a valer hoje, com aumento de R$ 122 (+7,5%); o reajuste alcança INSS, BPC e abono salarial.",
+    "summary": "O salário mínimo nacional passa de R$ 1.621 para R$ 1.743 a partir de hoje (1º/01), aumento de R$ 122 (+7,5%), oficializado pelo Decreto nº 13.219/2026 (DOU 23/12). O valor diário fica em R$ 58,10 e a hora trabalhada, em R$ 8,30. O reajuste alcança aposentadorias e pensões do INSS no piso, o Benefício de Prestação Continuada (BPC), que passa a R$ 1.743, com limite de renda de R$ 435,75 por pessoa, e o abono salarial. A contribuição do MEI sobe de R$ 81,05 para R$ 87,15 e o limite de faturamento do MEI passa de R$ 81 mil para R$ 110 mil ao ano. A licença-paternidade passa de 5 para 10 dias (Lei 15.371/2026).",
+    "importance": "O ano começa com mais dinheiro no bolso de quem ganha o piso — e com 10 dias de licença para os pais de recém-nascidos.",
+    "category": "economia",
+    "region": "brasil",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "A Nação · Salário mínimo de R$ 1.743 e o que muda em 2027",
+            "url": "https://anacao.com.br/economia/salario-minimo-aposentadoria-mei-mudancas-2027.html",
+            "publishedAt": "2027-01-01"
+        }
+    ]
+},
+{
+    "id": "governo-reforca-combate-incendios-para-103-milhoes-2027-01-01",
+    "title": "Governo federal reforça combate aos incêndios no Pará com R$ 103,1 milhões e mais brigadistas",
+    "dek": "Anúncio foi feito em 31/12, em Santarém; Ibama fica com R$ 87,2 mi e ICMBio com R$ 15,9 mi.",
+    "summary": "O Governo Federal anunciou em 31/12, em Santarém, o reforço do combate aos incêndios florestais no oeste do Pará: crédito extraordinário de R$ 103,1 milhões (Ibama R$ 87,2 mi; ICMBio R$ 15,9 mi) para prevenção, combate ao fogo e fiscalização, com ampliação e prorrogação das equipes de brigadistas. Mais de mil profissionais federais atuam no Pará, quase 900 deles no oeste, com 19 aeronaves; até 30/12 a operação somava 2.251 lançamentos de água, cerca de 4,8 milhões de litros. A prioridade é a região de Porto de Moz, onde fica a Reserva Extrativista Verde para Sempre; 113 municípios paraenses estão em situação de emergência por seca ou incêndios.",
+    "importance": "O Pará concentra quase metade dos focos de calor do país — e o reforço chega com a troca de governos, sem interromper o combate.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "MMA (gov.br) · Governo Federal reforça combate a incêndios no Pará",
+            "url": "https://www.gov.br/mma/pt-br/noticias/governo-federal-reforca-combate-a-incendios-no-para-e-alinha-continuidade-com-novo-governo-estadual-e-prefeitura",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "concurso-seduc-am-7862-vagas-inscricoes-ate-25-janeiro-2027-01-01",
+    "title": "Concurso da Seduc-AM abre 7.862 vagas; inscrições até 25/01 e prova em 21/03",
+    "dek": "São 6.608 vagas na rede estadual e 1.254 na educação escolar indígena; salários de R$ 2.153,45 a R$ 5.864,31.",
+    "summary": "A Secretaria de Estado de Educação e Desporto Escolar do Amazonas abriu as inscrições do seu concurso público, com 7.862 vagas imediatas e cadastro de reserva, organizado pela Fundação Cesgranrio. São dois editais: o nº 01/2026, com 6.608 vagas na rede estadual, e o nº 02/2026, com 1.254 vagas na educação escolar indígena, só para candidatos indígenas. Os cargos são de professor, pedagogo, assistente técnico, merendeiro e apoio de nível superior, com salários de R$ 2.153,45 a R$ 5.864,31 e taxas de R$ 38,89 a R$ 146,60 (isenção até 08/01). As inscrições vão de 29/12/2026 a 25/01/2027, só pela internet; as provas são em 21/03/2027, em Manaus e em 61 municípios.",
+    "importance": "É o maior concurso aberto no momento no Norte: quase 8 mil vagas na educação do Amazonas, com prova em 62 cidades.",
+    "category": "economia",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Mercado Concursos · SEDUC-AM: 7.862 vagas e salários de até R$ 5.864",
+            "url": "https://mercadoconcursos.com.br/blog/seduc-am/",
+            "publishedAt": "2026-12-30"
+        }
+    ]
+},
+{
+    "id": "grok-5-beta-lancado-spacex-super-intelligence-2027-01-01",
+    "title": "Grok 5 entra em beta fechado no último dia de 2026; modelo tem 1,8 trilhão de parâmetros",
+    "dek": "A SpaceX Super Intelligence diz que o modelo supera todos os rivais públicos em testes reais de engenharia da SpaceX e da Tesla.",
+    "summary": "A SpaceX Super Intelligence (a antiga xAI) lançou em 31/12 o Grok 5 em beta fechado, seu novo modelo de fronteira para programação, engenharia e trabalho com conhecimento. Segundo a empresa, são 1,8 trilhão de parâmetros, treinados com 100 trilhões de tokens em 220 mil GPUs Nvidia em 11 dias. No índice Artificial Analysis, o modelo marcou 60 pontos (o Grok 4.7 tinha 34; Claude Opus 5.6 marca 65 e GPT-6.3 Astra, 61). O acesso é para assinantes Ultra e testadores convidados; na API, restrita a empresas selecionadas, o preço de tabela é US$ 2 por milhão de tokens de entrada e US$ 6 de saída, com 50% de desconto durante o beta.",
+    "importance": "O Grok 5 chega encurtando a distância para Claude e GPT — e a briga dos modelos de fronteira começa 2027 acirrada.",
+    "category": "ia",
+    "region": "mundo",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "TSN · Grok 5 Enters Limited Beta for Enterprise Teams",
+            "url": "https://tsnmedia.org/grok-5-beta-launch/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "estreias-cinema-janeiro-2027-angry-birds-jumanji-era-do-gelo-2027-01-01",
+    "title": "Janeiro nos cinemas: Angry Birds 3 abre o ano hoje; Jumanji chega dia 7 e A Era do Gelo dia 28",
+    "dek": "São 28 estreias anunciadas no mês; no streaming, a Netflix estreia O Assalto, de Fernando Meirelles, em 15/01.",
+    "summary": "Janeiro tem 28 estreias anunciadas nos cinemas brasileiros. Hoje (1º/01) estreia Angry Birds 3: O Filme; em 7/01 chega Jumanji: Mundo Real (Dwayne Johnson, Jack Black, Kevin Hart e Karen Gillan); em 14/01, Beekeeper 2: Sem Perdão e Filhos de Sangue e Osso; em 21/01, Lobis-Homem, Nosso Lar 3: Vida Eterna e Artificial, o drama sobre a crise que tirou Sam Altman do comando da OpenAI; em 28/01, A Era do Gelo: Mundo de Lava. No streaming, a Netflix estreia em 15/01 O Assalto, thriller do brasileiro Fernando Meirelles com Denzel Washington e Robert Pattinson.",
+    "importance": "As férias começam com cinema cheio: o mês tem um filme grande por semana, do Jumanji ao novo A Era do Gelo.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Seja Geek · Estreias de janeiro de 2027: filmes, séries, animes e jogos",
+            "url": "https://sejageek.com/2026/12/estreias-janeiro-2027-filmes-series-animes-jogos/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "filosofia-lao-tse-jornada-mil-milhas-um-passo-2027-01-01",
+    "title": "Filosofia · Lao Tsé: \"A jornada de mil milhas começa com um único passo\"",
+    "dek": "Lao Tsé (século VI a.C., segundo a tradição), sábio chinês a quem se atribui o Tao Te Ching, capítulo 64.",
+    "summary": "Lao Tsé (século VI a.C., segundo a tradição), sábio chinês a quem se atribui o Tao Te Ching. A frase está no capítulo 64: depois de dizer que a árvore que enche os braços nasceu de um broto e que a torre de nove andares começou com um monte de terra, ele conclui que a jornada de mil li começa \"sob os pés\" (千里之行，始於足下) — na tradução clássica de James Legge (1891), \"com um único passo\". Em bom português: tudo o que é grande começa pequeno e perto — o começo não está longe, está onde você está pisando.",
+    "importance": "Para o primeiro dia do ano: o começo de qualquer projeto grande é um passo pequeno, dado onde você já está.",
+    "category": "filosofia",
+    "region": "mundo",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Internet Sacred Text Archive · Tao Te Ching, capítulo 64",
+            "url": "https://archive.sacred-texts.com/tao/ltw2/tao64.htm",
+            "publishedAt": "2027-01-01"
+        }
+    ]
+},
+{
+    "id": "fatos-reais-operacao-prato-luzes-colares-1977-2027-01-01",
+    "title": "Fatos Reais · Operação Prato: as luzes de Colares que a Força Aérea investigou em 1977",
+    "dek": "Moradores do Pará relataram feixes de luz no céu; a FAB montou uma operação militar, ouviu centenas de testemunhas e produziu um dossiê de 500 páginas.",
+    "summary": "FATO — no segundo semestre de 1977, moradores de Colares (PA), na foz do Amazonas, relataram luzes no céu e feixes que atingiam pessoas; o prefeito pediu ajuda e a Força Aérea montou a Operação Prato, com duas missões (20/10–11/11 e 25/11–05/12/1977) comandadas pelo capitão Uyrangê Hollanda. A equipe ouviu centenas de testemunhas em Colares e em cerca de 30 vilarejos, fotografou as luzes e produziu um dossiê de cerca de 500 páginas, enviado a Brasília e classificado; os documentos hoje estão no Arquivo Nacional. A operação foi encerrada sem uma conclusão pública sobre a natureza das luzes. BOATO — a lenda do \"chupa-chupa\" (luzes que sugariam o sangue das vítimas, um ataque de seres de outro planeta) não tem prova no registro oficial: os relatórios militares não confirmaram origem extraterrestre nem ataque algum.",
+    "importance": "O caso de Colares é o arquivo de OVNI mais documentado do Brasil — e a diferença entre o dossiê militar e a lenda do 'chupa-chupa' é o que faz a história.",
+    "category": "tech",
+    "desk": "entretenimento",
+    "region": "brasil",
+    "brazilRegion": "norte",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Wikipédia · Operação Prato",
+            "url": "https://pt.wikipedia.org/wiki/Operação_Prato",
+            "publishedAt": "2027-01-01"
+        }
+    ]
+},
+{
+    "id": "mercado-bola-ganso-despede-flu-botafogo-tres-reforcos-2027-01-01",
+    "title": "Mercado da bola: Ganso se despede do Fluminense e Botafogo anuncia três reforços no último dia de 2026",
+    "dek": "Ganso encerrou o contrato sem renovação; o Botafogo anunciou Mateo Peralta, Jair e Túlio Eduardo — e vendeu Rwan Cruz.",
+    "summary": "O último dia de 2026 selou fins de ciclo no futebol brasileiro: sem acordo pela renovação, o meia Paulo Henrique Ganso encerrou a passagem pelo Fluminense no último dia do contrato; o Botafogo confirmou as saídas de Tiquinho Soares e Júnior Santos e vendeu Rwan Cruz ao Ludogorets, da Bulgária — e anunciou três reforços: o meia Mateo Peralta, de 20 anos (ex-Danubio, até 2030), o volante Jair, de 32 anos (ex-Vasco, até 2028) e o atacante Túlio Eduardo, de 22 anos (ex-Chapecoense, multa de R$ 8 milhões). O Corinthians oficializou a venda do volante André, de 20 anos, ao Napoli, por 11 milhões de euros (cerca de R$ 66,5 milhões). O Grêmio anunciou o meia-atacante Melk, de 20 anos, destaque do Ceará na Série B; no São Paulo, o zagueiro Kanu passou nos exames e deve ser anunciado, e Lucas Moura entra em 2027 sem contrato.",
+    "importance": "O ano virou com o mercado a todo vapor: ídolo se despede no Rio, Botafogo monta o elenco e o Corinthians fecha uma venda de R$ 66,5 milhões.",
+    "category": "esportes",
+    "region": "brasil",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "GF Esporte · Adeus de ídolos, vendas milionárias e bola na rede na Arábia",
+            "url": "https://www.gfesporte.com.br/noticias/futebol/adeus-de-dolos-vendas-milion-rias-e-bola-na-rede-na-ar-bia-o-oltimo-giro-do-futebol-em-2026/30535/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
+    "id": "vila-nova-12-reforcos-mailton-apresentado-estreia-goianao-2027-01-01",
+    "title": "Vila Nova soma 12 reforços para a Série A; Mailton é apresentado no último dia do ano",
+    "dek": "O lateral chega por empréstimo do São Paulo até o fim de 2027; a estreia no Goianão é na quarta (6/1), contra a Jataiense.",
+    "summary": "O Vila Nova anunciou três reforços desde o domingo, entre eles o lateral Mailton, apresentado nesta quinta (31/12), e já soma 12 nomes para a temporada da Série A. Mailton chega por empréstimo do São Paulo até o fim de 2027. O primeiro jogo do ano é a estreia no Goianão, na quarta (6/1), às 19h, contra a Jataiense, no Arapucão, em Jataí; o clássico com o Goiás, no domingo (10/1), às 17h, será no Antônio Accioly.",
+    "importance": "O Vila fecha 2026 com o elenco praticamente montado para a Série A — e a estreia no Goianão já é na quarta.",
+    "category": "esportes",
+    "region": "brasil",
+    "brazilRegion": "centro-oeste",
+    "publishedAt": "2027-01-01T10:00:00Z",
+    "breaking": false,
+    "sources": [
+        {
+            "name": "Daniel Montenegro · Vila da semana: Mailton chega, 12 reforços",
+            "url": "https://danielmontenegro.com.br/vila-da-semana-mailton-reforcos-estreia-goianao/",
+            "publishedAt": "2026-12-31"
+        }
+    ]
+},
+{
     "id": "xiaomi-robotics-2-robos-generalistas-2026-12-31",
     "title": "Xiaomi apresenta IA para robôs que trabalharam por 20 horas consecutivas",
     "dek": "O Xiaomi-Robotics-2 demonstrou mais de 200 tarefas em ambientes inéditos; a empresa planeja abrir o modelo e oferecer acesso via API.",
