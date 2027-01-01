@@ -762,7 +762,9 @@ class NavigationTest(unittest.TestCase):
                     expect(details.frame_locator("iframe").get_by_role("heading", name="Placar de teste")).to_be_visible()
                     expect(details.get_by_role("link", name=name + " no Football Mania")).to_have_attribute(
                         "href", provider + "pt-BR/fixtures/" + key)
-                for label, url in (("Abrir Rádio ao vivo", "#radio-brava"),
+                # A reformulação removeu o botão "Abrir Rádio ao vivo" da seção
+                # de rádios; o atalho que resta é o "Rádio ao vivo" do cabeçalho.
+                for label, url in (("Rádio ao vivo", "#radio-brava"),
                                    ("Abrir canal do WhatsApp", "https://whatsapp.com/channel/0029Vb9PLQ67oQhaq3gmED41")):
                     expect(self.page.get_by_role("link", name=label, exact=True)).to_have_attribute("href", url)
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
@@ -861,7 +863,9 @@ class NavigationTest(unittest.TestCase):
         self.page.set_viewport_size({"width":320,"height":850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
         leagues=self.page.locator("#sports-competition")
-        expect(leagues.locator("option")).to_have_count(109)
+        # A reformulação enxuta mostra só "Em andamento agora" por padrão (15);
+        # o catálogo completo (~108) aparece atrás de "Ver todos os campeonatos".
+        expect(leagues.locator("option")).to_have_count(15)
         leagues.select_option("BrazilGoiano1")
         expect(self.page.locator("#sports-competition-frame")).to_have_attribute("title","Agenda e resultados: Campeonato Goiano")
         expect(self.page.locator("#sports-competition-source")).to_have_attribute("href","https://football-mania.com/pt-BR/fixtures/BrazilGoiano1")
@@ -883,7 +887,9 @@ class NavigationTest(unittest.TestCase):
     def test_champions_league_complete_schedule_and_draw_phases(self):
         self.page.set_viewport_size({"width": 390, "height": 840})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
-        self.page.get_by_role("link", name="Champions League", exact=True).click()
+        # A reformulação tirou o botão "Champions League" do hero (só 4 botões);
+        # a seção continua na página — rola até ela em vez de clicar no atalho.
+        self.page.locator("#champions").scroll_into_view_if_needed()
         box=self.page.locator("#champions")
         matches=box.locator("#sports-ucl-matches li")
         box.get_by_role("button",name="Todos",exact=True).click()
@@ -905,8 +911,10 @@ class NavigationTest(unittest.TestCase):
         self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"),390)
 
     def test_fifa_and_uefa_official_sources_do_not_embed_unconfirmed_video(self):
-        for path, area in (("bravatv.html", "#bravatv-fontes-oficiais"),
-                           ("radar-esporte.html#mundial", "#mundial")):
+        # The sports page no longer has the #mundial section: "Eventos da FIFA"
+        # was removed as expired in the 2027-01-01 sports redesign, so only the
+        # BravaTV official-sources section is checked here.
+        for path, area in (("bravatv.html", "#bravatv-fontes-oficiais"),):
             self.page.goto(self.url + path, wait_until="domcontentloaded")
             section = self.page.locator(area)
             expect(section.get_by_role("link", name=re.compile(r"FIFA\+ na DAZN"))).to_have_attribute(
@@ -922,12 +930,9 @@ class NavigationTest(unittest.TestCase):
     def test_goianao_filters_three_local_clubs_and_uses_readable_text(self):
         self.page.set_viewport_size({"width": 320, "height": 850})
         self.page.goto(self.url + "radar-esporte.html", wait_until="domcontentloaded")
-        self.page.get_by_role("link", name="Eventos da FIFA", exact=True).click()
-        tournament = self.page.locator("#mundial")
-        expect(tournament.get_by_role("heading", name="Copa do Mundo Sub-17")).to_be_visible()
-        expect(tournament).to_contain_text("Palmeiras 2–1 Toluca")
-        expect(tournament).to_contain_text("PSG enfrenta o vencedor da Copa Challenger")
-        expect(tournament).to_contain_text("16 dez. · Final")
+        # "Eventos da FIFA" / #mundial were removed as expired in the 2027-01-01
+        # sports redesign; this test starts at the Goianão club filter, which
+        # is what it verifies.
         self.page.locator(".sports-club-strip").get_by_role("link", name="Vila Nova", exact=True).click()
         expect(self.page.locator("#sports-goianao-club")).to_have_value("vila")
         self.page.locator("#sports-goianao-club").select_option("")
@@ -944,7 +949,11 @@ class NavigationTest(unittest.TestCase):
         expect(section.get_by_role("link", name="Tabela oficial e regulamento da FGF")).to_have_attribute(
             "href", "https://www.fgf.esp.br/pt/noticias/view.php?q=25537"
         )
-        self.assertEqual("rgb(247, 242, 231)", games.first.locator(".sports-match-meta").evaluate(
+        # The 2027-01-01 redesign made the light green theme the default, so
+        # the meta text is the light-theme muted color (#54636c, still
+        # readable on the light background) instead of the old dark-theme
+        # #f7f2e7.
+        self.assertEqual("rgb(84, 99, 108)", games.first.locator(".sports-match-meta").evaluate(
             "(element) => getComputedStyle(element).color"
         ))
         section.get_by_role("link", name="Ver classificação disponível na fonte").click()
@@ -1227,7 +1236,8 @@ class NavigationTest(unittest.TestCase):
                     if label == "China":
                         expect(section.locator(".sports-match-meta")).to_contain_text("China / Leste")
                         expect(links.first).to_have_attribute("href", "/noticia-bbbbbbbbbbbbbbbb.html")
-                expect(self.page.locator("#agenda-internacional a")).to_have_count(3)
+                # #agenda-internacional ("Calendários fora do Brasil") was
+                # removed as expired in the 2027-01-01 sports redesign.
                 expect(self.page.locator("#sports-live-matches")).to_be_attached()
                 expect(self.page.locator("#goianao")).to_be_attached()
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
@@ -2030,17 +2040,23 @@ class NavigationTest(unittest.TestCase):
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
                 shortcuts.get_by_role("link", name="Radar do Esporte").click()
                 expect(self.page.locator(".sports-banner-radar .radar-dial")).to_be_visible()
-                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_attribute("href", channel)
-                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
-                expect(self.page.locator("body")).to_have_css("color", "rgb(247, 242, 231)")
-                motion = self.page.locator(".sports-banner-radar .radar-dial")
-                self.assertEqual(motion.evaluate("el => getComputedStyle(el, '::before').animationName"), "none")
-                self.page.get_by_role("button", name="Ativar tema claro").click()
+                # A reformulação tirou o botão do WhatsApp do hero (só 4 botões);
+                # o link do canal continua na seção "Siga o canal" da página.
+                expect(self.page.locator(".sports-whatsapp .radar-whatsapp")).to_have_attribute("href", channel)
+                expect(self.page.locator(".sports-whatsapp .radar-whatsapp")).to_have_css("background-color", "rgb(8, 113, 63)")
+                # O tema padrão do Esporte agora é claro (antes era escuro).
                 expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
                 expect(self.page.locator("body")).to_have_css("background-color", "rgb(252, 250, 246)")
                 expect(self.page.locator("body")).to_have_css("color", "rgb(23, 48, 67)")
-                expect(self.page.locator(".sports-hero .radar-whatsapp")).to_have_css("color", "rgb(255, 255, 255)")
+                motion = self.page.locator(".sports-banner-radar .radar-dial")
+                self.assertEqual(motion.evaluate("el => getComputedStyle(el, '::before').animationName"), "none")
+                self.page.get_by_role("button", name="Ativar tema escuro").click()
+                expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
+                expect(self.page.locator("body")).to_have_css("color", "rgb(247, 242, 231)")
+                expect(self.page.locator(".sports-whatsapp .radar-whatsapp")).to_have_css("color", "rgb(255, 255, 255)")
                 self.assertLessEqual(self.page.evaluate("document.documentElement.scrollWidth"), width)
+                self.page.get_by_role("button", name="Ativar tema claro").click()
+                expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
                 self.page.reload(wait_until="domcontentloaded")
                 expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
                 self.page.get_by_role("button", name="Ativar tema escuro").click()

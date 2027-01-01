@@ -1,4 +1,4 @@
-import { championships, standings } from "./radar-campeonatos-dados.js?v=times1";
+import { championships, standings } from "./radar-campeonatos-dados.js?v=enxuto1";
 import { clubQuery, confirmsClub, safeClub, standingsGroups } from "./radar-tabelas-data.js?v=times1";
 import { addAgendaClub, request } from "./radar-placar.js?v=times1";
 
@@ -183,19 +183,77 @@ if(uclPanel && "IntersectionObserver" in window) {
   observer.observe(uclPanel);
 }
 
+// "Em andamento agora": lista-padrão curta do seletor de campeonatos.
+// Datas de início da temporada 2027 conferidas em 01/01/2027 (ordem cronológica).
+// A Supercopa do Brasil fica fora da lista até a data e os adversários de 2027 serem confirmados.
+const featuredCompetitions = [
+  ["EurocupsUEFAChampionsLeague", "UEFA Champions League"],
+  ["BrazilPernambucano1", "Campeonato Pernambucano · começa 2 jan"],
+  ["BrazilSaoPauloYouthCup", "Copinha (Copa São Paulo) · começa 2 jan"],
+  ["BrazilCearense1", "Campeonato Cearense · começa 3 jan"],
+  ["BrazilGoiano1", "Campeonato Goiano · começa 3 jan"],
+  ["BrazilMineiro1", "Campeonato Mineiro · começa 3 jan"],
+  ["BrazilParanaense1", "Campeonato Paranaense · começa 3 jan"],
+  ["BrazilCopadoBrasil", "Copa do Brasil · começa 5 jan"],
+  ["BrazilPaulistaA1", "Paulistão Série A1 · começa 9 jan"],
+  ["BrazilGaucho1", "Campeonato Gaúcho · começa 9 jan"],
+  ["BrazilCatarinense1", "Campeonato Catarinense · começa 9 jan"],
+  ["BrazilBaiano1", "Campeonato Baiano · começa 9 jan"],
+  ["BrazilCariocaSerieA", "Campeonato Carioca · começa 13 jan"],
+  ["BrazilSerieA", "Brasileirão Série A · começa 27 jan"],
+  ["BrazilCopadoNordeste", "Copa do Nordeste · começa 24 mar"],
+];
+const featuredStandingsSlugs = ["uefa-champions-league","brazilian-campeonato-goiano","brazilian-campeonato-paulista-a1","brazilian-campeonato-carioca-a","brazilian-campeonato-gaucho","brazilian-campeonato-mineiro-division-1","brazilian-campeonato-baiano-division","brazilian-campeonato-cearense-division-1","brazilian-pernambucano-league","brazilian-paranaense-league","brazilian-campeonato-catarinense-division-1","brazilian-serie-a","brazilian-serie-b","brazil-w-l"];
+const competitionToggle = byId("sports-competition-all");
+let showAllCompetitions = false;
+
+function buildCompetitionSelect() {
+  const previous = tourney.value;
+  tourney.replaceChildren();
+  const featured = el("optgroup");
+  featured.label = "Em andamento agora";
+  for (const [key, label] of featuredCompetitions) {
+    if (catalog.has(key)) appendOption(featured, key, label);
+  }
+  tourney.append(featured);
+  if (showAllCompetitions) {
+    for (const [group, rows] of Object.entries(championships)) {
+      const a = el("optgroup"); a.label = group;
+      for (const [id, label] of rows) appendOption(a, id, label);
+      tourney.append(a);
+    }
+  }
+  tourney.value = catalog.has(previous) ? previous : "BrazilSerieA";
+  if (competitionToggle) {
+    competitionToggle.setAttribute("aria-expanded", String(showAllCompetitions));
+    competitionToggle.textContent = showAllCompetitions ? "Mostrar só os campeonatos atuais" : "Ver todos os campeonatos";
+  }
+}
+
 for (const [group, rows] of Object.entries(championships)) {
-  const a=el("optgroup"), b=el("optgroup"); a.label=group; b.label=group;
+  const b=el("optgroup"); b.label=group;
   for (const [id,label] of rows) {
-    appendOption(a,id,label);
     if (!standings.some(row=>row[2]===id)) appendOption(b,"fm:"+id,label);
   }
-  tourney.append(a); if(b.childElementCount) tableSelect.append(b);
+  if(b.childElementCount) tableSelect.append(b);
+}
+const featuredTables = el("optgroup"); featuredTables.label = "Em andamento agora";
+for (const slug of featuredStandingsSlugs) {
+  const row = standings.find(entry => entry[0] === slug);
+  if (row) appendOption(featuredTables, row[0], row[1]);
 }
 const native=el("optgroup"); native.label="Tabelas de pontos com destaque";
 for (const [s,n] of standings) appendOption(native,s,n);
-tableSelect.prepend(native); tableSelect.value=standings[0][0];
-tourney.value="BrazilSerieA";
+tableSelect.prepend(native);
+tableSelect.prepend(featuredTables);
+tableSelect.value=standings[0][0];
+buildCompetitionSelect();
 tourney.addEventListener("change",setCompetition);
+competitionToggle?.addEventListener("click", () => {
+  showAllCompetitions = !showAllCompetitions;
+  buildCompetitionSelect();
+  setCompetition();
+});
 tableSelect.addEventListener("change",()=>setTable());
 setCompetition();
 void setTable();
@@ -230,7 +288,7 @@ byId("sports-club-search").addEventListener("submit",async event=>{
 const goianaoClub = byId("sports-goianao-club");
 const goianaoList = byId("sports-goianao-games");
 const goianaoFilter = byId("sports-goianao-filter");
-for(const match of document.querySelectorAll("#goianao .sports-game-list strong, #mundial .sports-game-list strong")) {
+for(const match of document.querySelectorAll("#goianao .sports-game-list strong")) {
   const teams = match.textContent.split(" × ");
   if(teams.length === 2) match.replaceChildren(matchTeams(...teams));
 }
