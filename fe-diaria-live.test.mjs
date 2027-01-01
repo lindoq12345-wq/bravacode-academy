@@ -6,7 +6,7 @@ import handler,{CHANNELS,classify,classifyReplay,collectLive,playlistId} from ".
 const now=Date.parse('2027-01-01T18:00:00Z');
 const c=CHANNELS[0];
 const valid={id:'AAAAAAAAAAA',snippet:{title:'Missa',channelId:c.id,liveBroadcastContent:'live'},status:{privacyStatus:'public',embeddable:true,madeForKids:false},liveStreamingDetails:{actualStartTime:'2027-01-01T17:00:00Z'}};
-test('catálogo único de canais oficiais e preferidos válidos',()=>{assert.equal(CHANNELS.length,10);assert.equal(new Set(CHANNELS.map(c=>c.id)).size,10);for(const c of CHANNELS){assert.match(c.id,CHANNEL_ID);if(c.preferred)assert.match(c.preferred,VIDEO_ID);}assert.equal(playlistId(c.id),'UU'+c.id.slice(2));});
+test('catálogo único de canais oficiais e preferidos válidos',()=>{assert.equal(CHANNELS.length,16);assert.equal(new Set(CHANNELS.map(c=>c.id)).size,16);for(const c of CHANNELS){assert.match(c.id,CHANNEL_ID);if(c.preferred)assert.match(c.preferred,VIDEO_ID);}assert.equal(playlistId(c.id),'UU'+c.id.slice(2));});
 test('live pública e incorporável é permitida',()=>assert.deepEqual(classify(valid,c.id,now),{videoId:'AAAAAAAAAAA',title:'Missa',embeddable:true}));
 test('live bloqueada não libera incorporação',()=>assert.equal(classify({...valid,status:{...valid.status,embeddable:false}},c.id,now).embeddable,false));
 test('gravação encerrada, programada, privada, futura, canal incorreto e vídeo comum não são live',()=>{for(const v of [
