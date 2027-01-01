@@ -100,6 +100,10 @@
 .sports-goianao-list li{padding:.7rem .8rem;background:var(--sports-raised);border:1px solid var(--sports-line);border-radius:10px}
 .sports-goianao-list li[hidden]{display:none}
 .sports-goianao-links{display:flex;flex-wrap:wrap;gap:.8rem 1.2rem;margin-top:1rem}
+.sports-estaduais-2027{margin:.25rem 0 1rem;padding:.9rem 1rem;border:1px solid var(--sports-line);border-radius:12px;background:var(--sports-raised)}
+.sports-estaduais-2027 h3{margin:0 0 .55rem;font-size:1rem}
+.sports-estaduais-2027 ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.3rem 1rem;padding:0;margin:0;list-style:none}
+.sports-estaduais-2027 p{margin:.6rem 0 0;color:var(--sports-muted);font-size:.9rem}
 .sports-news-list{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
 .sports-news-card h3,.sports-news-card p{margin:0}
 .sports-news-card h3{font-size:1.05rem;line-height:1.4}

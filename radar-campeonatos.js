@@ -184,8 +184,25 @@ if(uclPanel && "IntersectionObserver" in window) {
 }
 
 // "Em andamento agora": lista-padrão curta do seletor de campeonatos.
+// Datas de início da temporada 2027 conferidas em 01/01/2027 (ordem cronológica).
 // A Supercopa do Brasil fica fora da lista até a data e os adversários de 2027 serem confirmados.
-const featuredCompetitionKeys = ["EurocupsUEFAChampionsLeague","BrazilGoiano1","BrazilPaulistaA1","BrazilCariocaSerieA","BrazilGaucho1","BrazilMineiro1","BrazilBaiano1","BrazilCearense1","BrazilPernambucano1","BrazilParanaense1","BrazilCatarinense1","BrazilCopadoNordeste","BrazilSaoPauloYouthCup","BrazilSerieA","BrazilCopadoBrasil"];
+const featuredCompetitions = [
+  ["EurocupsUEFAChampionsLeague", "UEFA Champions League"],
+  ["BrazilPernambucano1", "Campeonato Pernambucano · começa 2 jan"],
+  ["BrazilSaoPauloYouthCup", "Copinha (Copa São Paulo) · começa 2 jan"],
+  ["BrazilCearense1", "Campeonato Cearense · começa 3 jan"],
+  ["BrazilGoiano1", "Campeonato Goiano · começa 3 jan"],
+  ["BrazilMineiro1", "Campeonato Mineiro · começa 3 jan"],
+  ["BrazilParanaense1", "Campeonato Paranaense · começa 3 jan"],
+  ["BrazilCopadoBrasil", "Copa do Brasil · começa 5 jan"],
+  ["BrazilPaulistaA1", "Paulistão Série A1 · começa 9 jan"],
+  ["BrazilGaucho1", "Campeonato Gaúcho · começa 9 jan"],
+  ["BrazilCatarinense1", "Campeonato Catarinense · começa 9 jan"],
+  ["BrazilBaiano1", "Campeonato Baiano · começa 9 jan"],
+  ["BrazilCariocaSerieA", "Campeonato Carioca · começa 13 jan"],
+  ["BrazilSerieA", "Brasileirão Série A · começa 27 jan"],
+  ["BrazilCopadoNordeste", "Copa do Nordeste · começa 24 mar"],
+];
 const featuredStandingsSlugs = ["uefa-champions-league","brazilian-campeonato-goiano","brazilian-campeonato-paulista-a1","brazilian-campeonato-carioca-a","brazilian-campeonato-gaucho","brazilian-campeonato-mineiro-division-1","brazilian-campeonato-baiano-division","brazilian-campeonato-cearense-division-1","brazilian-pernambucano-league","brazilian-paranaense-league","brazilian-campeonato-catarinense-division-1","brazilian-serie-a","brazilian-serie-b","brazil-w-l"];
 const competitionToggle = byId("sports-competition-all");
 let showAllCompetitions = false;
@@ -195,8 +212,8 @@ function buildCompetitionSelect() {
   tourney.replaceChildren();
   const featured = el("optgroup");
   featured.label = "Em andamento agora";
-  for (const key of featuredCompetitionKeys) {
-    if (catalog.has(key)) appendOption(featured, key, catalog.get(key));
+  for (const [key, label] of featuredCompetitions) {
+    if (catalog.has(key)) appendOption(featured, key, label);
   }
   tourney.append(featured);
   if (showAllCompetitions) {
