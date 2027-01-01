@@ -436,6 +436,30 @@
           "status": "programado",
           "type": "video",
           "videoId": "679mDBqfv6Y"
+        },
+        {
+          "channelHandle": "canalgoatbr",
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2027-01-01",
+          "detail": "NEOM × Al Ahli · Campeonato Saudita · 10:30 (Brasília), início da transmissão; jogo às 11:00",
+          "id": "goat-neom-al-ahli-2027-01-01",
+          "kind": "NEOM × Al Ahli · 17ª rodada do Campeonato Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "eB6gibEnm1o"
+        },
+        {
+          "channelHandle": "canalgoatbr",
+          "channelId": "UC_oToDrJ6uca7d1dFVBmLtg",
+          "date": "2027-01-01",
+          "detail": "Al Nassr × Al Hilal · Campeonato Saudita · 12:30 (Brasília), início da transmissão; jogo às 13:30",
+          "id": "goat-al-nassr-al-hilal-2027-01-01",
+          "kind": "Al Nassr × Al Hilal · 17ª rodada do Campeonato Saudita",
+          "name": "Canal GOAT",
+          "status": "programado",
+          "type": "video",
+          "videoId": "oNV4if5usPQ"
         }
       ],
       "title": null
