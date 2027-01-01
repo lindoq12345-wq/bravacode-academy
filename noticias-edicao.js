@@ -6746,7 +6746,7 @@ export const editorialItems = [
         {"name": "Bloody Elbow · Former UFC fan-favorite loses first fight since leaving the UFC", "url": "https://bloodyelbow.com/2026/12/19/former-ufc-fan-favorite-loses-first-fight-since-alex-pereira-disputed-his-release-from-the-promotion/", "publishedAt": "2026-12-19"}
     ]
 },
-{
+  {
     "id": "goiania-arena-brinquedos-onibus-2026-12-20",
     "title": "Natal do Bem prevê 24 mil brinquedos e ônibus gratuitos em Goiânia",
     "dek": "A entrega está marcada para as 9h deste domingo no Goiânia Arena; os portões abrem às 7h30.",
@@ -6785,7 +6785,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "copa-maria-bonita-semifinais-sampaio-2026-12-20",
     "title": "Sampaio avança e enfrenta o Sport na semifinal da Copa Maria Bonita",
     "dek": "O time maranhense venceu o Vitória por 7 a 0 na rodada que fechou a fase de grupos.",
@@ -6824,7 +6824,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "gm-acordo-pace-horizonte-ceara-2026-12-20",
     "title": "GM fecha acordo para comprar fábrica no Ceará e prevê investir R$ 1,4 bilhão",
     "dek": "A compra da planta de Horizonte ainda depende de aprovação; o investimento anunciado não é o preço da aquisição.",
@@ -6869,7 +6869,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "reforma-tributaria-proposta-marco-stf-2026-12-20",
     "title": "Governo vai propor ao STF ampliar os testes da reforma tributária até março",
     "dek": "A proposta não muda o calendário por si só: o acordo depende de homologação no Supremo.",
@@ -6907,7 +6907,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "amazon-leo-falcon-quatro-florida-2026-12-20",
     "title": "Amazon Leo passa de 450 satélites lançados após nova missão na Flórida",
     "dek": "A missão levou 24 satélites; eles ainda precisam passar por testes e chegar à órbita de operação.",
@@ -6948,7 +6948,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "nintendo-direct-filme-zelda-2026-12-20",
     "title": "Nintendo marca primeira prévia do filme de Zelda para terça",
     "dek": "O Direct de 22 de dezembro começa às 11h de Brasília e não terá anúncios de jogos.",
@@ -6987,7 +6987,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "hainan-vistos-20-paises-2026-12-20",
     "title": "China amplia a lista de países que podem entrar sem visto em Hainan",
     "dek": "A medida entrou em vigor em 18 de dezembro e acrescentou 20 países à regra local de estadias de até 30 dias.",
@@ -7031,7 +7031,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "canada-tarifa-metal-russo-terceiros-2026-12-20",
     "title": "Canadá estende tarifa a produtos que contêm aço ou alumínio russo",
     "dek": "A sobretaxa de 25% atinge determinados itens mesmo quando o metal passou por processamento em outro país.",
@@ -7500,7 +7500,7 @@ export const editorialItems = [
         {"name": "UOL · Pesquisão UOL: Weverton é eleito melhor goleiro do ano em votação apertada", "url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/12/19/pesquisao-uol-weverton-e-eleito-melhor-goleiro-do-ano-em-votacao-apertada.ghtm", "publishedAt": "2026-12-19"}
     ]
 },
-{
+  {
     "id": "sport-mixto-semifinal-2026-12-18",
     "title": "Sport faz 4 a 0 no Mixto-PB e avança na Copa Maria Bonita",
     "dek": "Time pernambucano fechou o Grupo A sem perder pontos.",
@@ -7539,7 +7539,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "tesouro-plano-financiamento-2027-2026-12-18",
     "title": "Plano do Tesouro prevê R$ 2,171 trilhões em financiamento para 2027",
     "dek": "Vencimentos da dívida interna respondem pela maior parte da estimativa.",
@@ -7577,7 +7577,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "circulagov-reuso-bens-2026-12-18",
     "title": "CirculaGov reúne bens federais disponíveis para reaproveitamento",
     "dek": "Órgãos e organizações habilitadas podem manifestar interesse pela plataforma.",
@@ -7615,7 +7615,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "webb-hebe-estrelas-primordiais-2026-12-18",
     "title": "James Webb encontra novos indícios de estrelas primordiais em Hebe",
     "dek": "Os espectros mostram hidrogênio e hélio sem linhas detectadas de elementos mais pesados.",
@@ -7654,7 +7654,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "hyundai-project-n-gt-2026-12-18",
     "title": "Hyundai N prepara carro GT voltado a equipes clientes",
     "dek": "O Project N GT é um projeto de pista, não um lançamento de rua.",
@@ -7693,7 +7693,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "china-plano-ruido-2030-2026-12-18",
     "title": "China detalha metas de combate ao ruído até 2030",
     "dek": "Plano nacional abrange obras, indústrias, transportes e atividades do dia a dia.",
@@ -7732,7 +7732,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "russia-juros-14-dez-2026-12-18",
     "title": "Banco da Rússia mantém juros em 14% ao ano",
     "dek": "Autoridade vê pressão nos preços e diz que vai avaliar se será necessário elevar a taxa.",
@@ -7771,7 +7771,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "ray-gunn-estreia-2026-12-18",
     "title": "Ray Gunn leva ficção científica policial à Netflix",
     "dek": "Animação acompanha um detetive particular numa metrópole retrofuturista.",
@@ -7831,7 +7831,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "the-great-hack-privacidade-hackeada-2019-2026-12-18",
     "title": "Privacidade Hackeada: o documentário que expôs a Cambridge Analytica",
     "dek": "Filme da Netflix (2019) mostra como dados de milhões de usuários do Facebook foram usados para influenciar eleições.",
@@ -7851,7 +7851,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "the-fifth-estate-quinto-poder-wikileaks-2013-2026-12-18",
     "title": "O Quinto Poder: o filme sobre Julian Assange e o WikiLeaks",
     "dek": "Benedict Cumberbatch vive Julian Assange no longa de 2013 sobre a fundação do WikiLeaks.",
@@ -7871,7 +7871,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ex-machina-instinto-artificial-2014-2026-12-18",
     "title": "Ex Machina: o filme que testa se uma robô com IA tem consciência",
     "dek": "Longa de Alex Garland (2014) venceu o Oscar de efeitos visuais com a robô Ava, vivida por Alicia Vikander.",
@@ -7890,7 +7890,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "her-ela-sistema-operacional-ia-2013-2026-12-18",
     "title": "Her — Ela: o filme em que um homem se apaixona por um sistema operacional",
     "dek": "Longa de Spike Jonze (2013) venceu o Oscar de melhor roteiro original; Joaquin Phoenix vive Theodore.",
@@ -7910,7 +7910,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "westworld-serie-robos-ia-2016-2026-12-18",
     "title": "Westworld: a série da HBO sobre robôs que despertam para a consciência",
     "dek": "Parque de diversões com androides quase humanos, criado por Jonathan Nolan e Lisa Joy; foi ao ar de 2016 a 2022.",
@@ -7930,7 +7930,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "devs-minisserie-computador-quantico-2020-2026-12-18",
     "title": "Devs: a minissérie sobre um computador quântico que prevê o futuro",
     "dek": "Criada por Alex Garland (2020), em 8 episódios, acompanha uma engenheira que investiga um laboratório secreto.",
@@ -7950,7 +7950,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "black-mirror-serie-antologia-tecnologia-2011-2026-12-18",
     "title": "Black Mirror: a série que imagina o que a tecnologia faz com a gente",
     "dek": "Antologia criada por Charlie Brooker em 2011; cada episódio é um futuro próximo diferente, quase sempre sombrio.",
@@ -7969,7 +7969,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mr-robot-serie-hacker-2015-2026-12-18",
     "title": "Mr. Robot: a série do hacker que tentou apagar as dívidas do mundo",
     "dek": "Criada por Sam Esmail (2015–2019), em 4 temporadas; Rami Malek vive o engenheiro de segurança Elliot Alderson.",
@@ -7989,7 +7989,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "wargames-jogos-de-guerra-1983-2026-12-18",
     "title": "Jogos de Guerra: o filme de 1983 que quase começou a Terceira Guerra Mundial por engano",
     "dek": "Um adolescente invade o computador militar dos EUA achando que é um jogo; Matthew Broderick vive David Lightman.",
@@ -8009,7 +8009,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "hackers-piratas-de-computador-1995-2026-12-18",
     "title": "Hackers — Piratas de Computador: o clássico cult dos anos 90 sobre a cultura hacker",
     "dek": "Filme de 1995, com Angelina Jolie, virou símbolo visual da cena hacker da época.",
@@ -8029,7 +8029,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "matrix-filme-simulacao-1999-2026-12-18",
     "title": "Matrix: o filme que perguntou se a realidade é uma simulação",
     "dek": "Longa dos irmãos Wachowski (1999) com Keanu Reeves; venceu 4 Oscars e mudou a ficção científica.",
@@ -8049,7 +8049,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "a-rede-social-facebook-2010-2026-12-18",
     "title": "A Rede Social: o filme que conta a fundação do Facebook",
     "dek": "Longa de David Fincher (2010) com Jesse Eisenberg como Mark Zuckerberg; venceu 3 Oscars.",
@@ -8069,7 +8069,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "silicon-valley-serie-startups-2014-2026-12-18",
     "title": "Silicon Valley: a comédia da HBO que satiriza as startups do Vale",
     "dek": "Série criada por Mike Judge (2014–2019), em 6 temporadas, sobre programadores tentando lançar um app.",
@@ -8089,7 +8089,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "piratas-do-vale-do-silicio-1999-2026-12-18",
     "title": "Piratas do Vale do Silício: o filme sobre a rivalidade entre Jobs e Gates",
     "dek": "Telefilme de 1999, dirigido por Martyn Burke, cobre de 1970 a 1997, da garagem ao PC.",
@@ -8109,7 +8109,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "steve-jobs-filme-2015-2026-12-18",
     "title": "Steve Jobs: o filme que conta o cofundador da Apple em três lançamentos",
     "dek": "Longa de Danny Boyle (2015) com Michael Fassbender; roteiro de Aaron Sorkin, quase só diálogo.",
@@ -8129,7 +8129,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "the-playlist-spotify-minisserie-2022-2026-12-18",
     "title": "The Playlist: a minissérie que conta a criação do Spotify",
     "dek": "Produção sueca da Netflix (2022), em 6 episódios, a partir do livro 'Spotify Untold'.",
@@ -8148,7 +8148,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "super-pumped-uber-serie-2022-2026-12-18",
     "title": "Super Pumped: a série que conta a ascensão e a queda de Travis Kalanick no Uber",
     "dek": "Primeira temporada (2022) dramatiza a fundação do Uber, a partir do livro de Mike Isaac.",
@@ -8168,7 +8168,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "the-dropout-theranos-minisserie-2022-2026-12-18",
     "title": "The Dropout: a minissérie que conta a fraude bilionária da Theranos",
     "dek": "Amanda Seyfried vive Elizabeth Holmes na produção do Hulu (2022), vencedora do Globo de Ouro.",
@@ -8188,7 +8188,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "wecrashed-wework-minisserie-2022-2026-12-18",
     "title": "WeCrashed: a minissérie que conta o boom e a queda da WeWork",
     "dek": "Jared Leto e Anne Hathaway vivem Adam e Rebekah Neumann na produção da Apple TV+ (2022).",
@@ -8208,7 +8208,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "o-jogo-da-imitacao-alan-turing-2014-2026-12-18",
     "title": "O Jogo da Imitação: o filme que conta como Alan Turing quebrou o Enigma",
     "dek": "Benedict Cumberbatch vive Turing no longa de 2014, vencedor do Oscar de melhor roteiro adaptado.",
@@ -8227,7 +8227,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "halt-and-catch-fire-serie-pc-2014-2026-12-18",
     "title": "Halt and Catch Fire: a série sobre a corrida para construir o PC nos anos 80",
     "dek": "Série da AMC (2014–2017), em 4 temporadas, do clone do IBM PC ao nascimento da internet.",
@@ -8247,7 +8247,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "tron-filme-1982-2026-12-18",
     "title": "Tron: o filme de 1982 que imaginou o mundo dentro do computador",
     "dek": "Um programador é sugado para dentro de um sistema; pioneiro em computação gráfica no cinema.",
@@ -8313,7 +8313,7 @@ export const editorialItems = [
     }
   ]
 },
-{
+  {
     "id": "marco-legal-ia-votacao-adiada-21-dezembro-2026-12-18",
     "title": "Marco Legal da IA: votação adiada para segunda-feira (21)",
     "dek": "Congresso deixou a votação do PL 2.338/2023 para 21/12, última chance antes do recesso; parlamentares pedem mais tempo para analisar o texto.",
@@ -8336,7 +8336,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "google-anuncios-resumos-ia-modo-ia-brasil-2026-12-18",
     "title": "Google passa a exibir anúncios nos Resumos de IA e no Modo IA no Brasil",
     "dek": "Publicidade chega às respostas geradas por IA na Busca, com etiqueta 'Patrocinado'; anúncio foi feito em 16/12 e o Brasil entrou junto com o México.",
@@ -8360,7 +8360,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "congresso-aprova-orcamento-2027-75-trilhoes-2026-12-18",
     "title": "Congresso aprova Orçamento de 2027 com R$ 7,5 trilhões e recorde de emendas",
     "dek": "Texto prevê R$ 68,7 bilhões em emendas parlamentares, o maior valor já registrado; segue para sanção presidencial.",
@@ -8378,7 +8378,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "bc-corta-previsao-pib-2027-07-2026-12-18",
     "title": "Banco Central corta pela metade a previsão de crescimento de 2027, para 0,7%",
     "dek": "Relatório de Política Monetária vê inflação de 6,05% em fevereiro de 2027 e Selic em 13,75%; o BC diz que a inflação só volta ao centro da meta em 2029.",
@@ -8396,7 +8396,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "banco-japao-eleva-juros-15-31-anos-2026-12-18",
     "title": "Banco do Japão eleva juros a 1,5%, maior taxa em 31 anos",
     "dek": "Alta de 0,25 ponto foi decidida por 7 votos a 2 nesta sexta (18) e vale a partir de 21/12; é o terceiro aumento do ano.",
@@ -8414,7 +8414,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fux-restabelece-diplomacao-deltan-dallagnol-2026-12-18",
     "title": "Fux restabelece diplomação de Deltan Dallagnol após 'guerra' de liminares",
     "dek": "Ministro do STF suspendeu decisão do TSE que anulava a diplomação do senador eleito pelo Paraná; o julgamento sobre o registro segue no TSE.",
@@ -8433,7 +8433,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-fase-alerta-dengue-246-municipios-2026-12-18",
     "title": "Goiás entra em fase de alerta para a dengue e mobiliza os 246 municípios",
     "dek": "Estado registra quatro semanas seguidas de casos acima do esperado; SES orienta manter as unidades de saúde abertas no recesso.",
@@ -8452,7 +8452,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "nota-fiscal-goiana-sorteia-17-milhao-2026-12-18",
     "title": "Nota Fiscal Goiana sorteia R$ 1,7 milhão, com prêmio principal de R$ 400 mil",
     "dek": "Sorteio especial de fim de ano distribuiu R$ 700 mil a 158 consumidores e R$ 1 milhão a clubes de futebol goianos.",
@@ -8471,7 +8471,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "daniel-vilela-diplomado-governador-goias-2026-12-18",
     "title": "Daniel Vilela é diplomado governador de Goiás nesta sexta (18)",
     "dek": "Solenidade do TRE-GO, às 10h na Alego, diploma também o vice Luiz do Carmo, dois senadores e 58 deputados; posse é em 6 de janeiro.",
@@ -8495,7 +8495,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "pizzaria-teresina-pizzas-pequi-pe-galinha-piaba-2026-12-18",
     "title": "Pizzaria de Teresina viraliza com pizzas de pequi, pé de galinha e piaba",
     "dek": "Casal vende no calçadão da Avenida das Hortas desde março; vídeo dos sabores passou de 3,6 mil comentários e dividiu opiniões.",
@@ -8515,7 +8515,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "samsung-ofertas-fim-ano-ate-27-dezembro-2026-12-18",
     "title": "Samsung mantém ofertas de fim de ano com até 50% OFF até 27/12",
     "dek": "Campanha da loja oficial vai até 27 de dezembro, com até 10% extra no Pix e parcelamento em até 18x sem juros.",
@@ -8539,7 +8539,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ze-ramalho-shows-gratuitos-natal-do-bem-2026-12-18",
     "title": "Zé Ramalho faz dois shows gratuitos no Natal do Bem, em Goiânia",
     "dek": "Apresentações são em 21 e 22/12, às 20h, no Palácio da Música; reservas no Sympla abrem nesta sexta (18), às 10h.",
@@ -8559,7 +8559,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-nietzsche-o-que-nao-me-mata-2026-12-18",
     "title": "Filosofia · Frase do dia: “O que não me mata me torna mais forte”, de Nietzsche",
     "dek": "Friedrich Nietzsche (1844–1900), filósofo alemão do século XIX, em Crepúsculo dos Ídolos, 'Sentenças e flechas', aforismo 8.",
@@ -8577,7 +8577,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fatos-reais-roberto-carlos-video-ia-falso-2026-12-18",
     "title": "Fatos Reais · Vídeo em que Roberto Carlos 'prometeria' ajudar fãs é falso",
     "dek": "Checagem da Lupa: não há registro da promessa; a voz da narração foi gerada por IA. O vídeo já tinha 1,2 mil compartilhamentos.",
@@ -8595,7 +8595,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vila-nova-anuncia-andre-luis-atacante-2026-12-18",
     "title": "Vila Nova anuncia o atacante André Luís, ex-Mirassol, para 2027",
     "dek": "Centroavante de 32 anos é o segundo reforço oficial do Tigre para a Série A; pré-temporada começa em 21/12.",
@@ -8619,7 +8619,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-apresenta-catala-tecnico-2027-2026-12-18",
     "title": "Atlético-GO apresenta Catalá, que mira títulos em 2027",
     "dek": "Técnico diz querer 'fazer história' no Dragão e ser campeão de tudo que disputar; Sanches, novo executivo, aponta goleiro e centroavante como prioridades.",
@@ -8643,7 +8643,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-emprestimo-elias-vila-nova-2026-12-18",
     "title": "Atlético-GO acerta empréstimo do lateral Elias, do Vila Nova",
     "dek": "Lateral de 27 anos chega por empréstimo até o fim de 2027, com o Dragão pagando os salários; Adson Batista confirmou na apresentação de Catalá.",
@@ -8662,7 +8662,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vasco-goias-lucas-rodrigues-documentos-2026-12-18",
     "title": "Vasco e Goiás trocam documentos por Lucas Rodrigues; Lyncon fica fora",
     "dek": "Volante de 19 anos deve assinar por cinco anos com o Vasco, por R$ 25 a 28 milhões por 70% dos direitos; só Samuel Jesus vai para o Goiás.",
@@ -8681,7 +8681,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "flamengo-papa-desembarca-jardine-orlando-city-2026-12-18",
     "title": "Papa desembarca no Rio para assinar com o Flamengo; Jardine fecha com o Orlando City",
     "dek": "Técnico uruguaio, anunciado em 11/12, chega para assinar até 2028; Jardine, plano A do Fla, foi anunciado pela MLS nesta quinta (17).",
@@ -8705,7 +8705,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "corinthians-vende-andre-napoli-10-milhoes-euros-2026-12-18",
     "title": "Corinthians acerta venda do volante André ao Napoli por 10 milhões de euros",
     "dek": "Acordo encerra a briga judicial do jogador, que pediu rescisão indireta em 8/12; Timão fica com 60% dos direitos e recebe em três parcelas até 2029.",
@@ -8724,7 +8724,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "sada-cruzeiro-eliminado-mundial-volei-2026-12-18",
     "title": "Sada Cruzeiro é eliminado do Mundial de Clubes e o Brasil fica sem semifinalista",
     "dek": "Pentacampeão perde para o Al Ahly por 3 a 1 em Katowice; Vôlei Renata também cai no tie-break. É a primeira vez desde 2018 sem brasileiro na semi.",
@@ -8743,7 +8743,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-volei-perde-guarulhos-tie-break-2026-12-18",
     "title": "Goiás Vôlei perde para o Guarulhos no tie-break e segue lanterna da Superliga",
     "dek": "Esmeraldinos reagem após perder os dois primeiros sets, mas caem por 3 a 2 no Rio Vermelho; jogo terminou na madrugada desta sexta (18).",
@@ -8762,7 +8762,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "b3-leilao-corredor-ferroviario-minas-rio-2026-12-18",
     "category": "economia",
     "region": "brasil",
@@ -8801,7 +8801,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "sorteio-pre-libertadores-santos-athletico-2027-2026-12-18",
     "category": "esportes",
     "region": "brasil",
@@ -8844,7 +8844,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "congresso-comissao-mista-dados-ia-2026-12-18",
     "category": "politica",
     "region": "brasil",
@@ -8882,7 +8882,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "ue-adota-22-pacote-sancoes-russia-2026-12-18",
     "category": "politica",
     "region": "mundo",
@@ -8921,7 +8921,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "canada-nova-zelandia-falhas-digitais-2026-12-17",
     "title": "E se a internet ou o cartão pararem? Canadá e Nova Zelândia orientam população a se preparar",
     "dek": "Guias oficiais explicam como se organizar se pagamentos, internet ou telefonia ficarem indisponíveis.",
@@ -8965,7 +8965,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "muse-voz-portugues-whatsapp-2026-12-17",
     "title": "Muse ganha voz em português e chega ao WhatsApp sem baixar outro app",
     "dek": "A Meta liberou nesta quarta (16) voz em português, com 19 vozes, e a criação do agente direto pelo WhatsApp, Messenger e Facebook.",
@@ -8989,7 +8989,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "camara-urgencia-marco-legal-ia-2026-12-17",
     "title": "Câmara aprova urgência do marco legal da IA; mérito pode ser votado hoje",
     "dek": "O plenário aprovou por 298 votos a 154 o regime de urgência do PL 2.338/2023, que pode ir direto a voto sem passar pela comissão especial.",
@@ -9012,7 +9012,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "alckmin-sanciona-cide-digital-15588-2026-12-17",
     "title": "Alckmin sanciona taxa de 5% sobre big techs e imposto maior para bancos",
     "dek": "A Lei 15.588, publicada no Diário Oficial desta quarta (16), cria a Cide-Digital e eleva a CSLL dos bancos de 20% para 25%.",
@@ -9035,7 +9035,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "nordeste-conectado-fibra-16-milhoes-2026-12-17",
     "title": "Nordeste Conectado conclui fibra óptica e mira internet para 16 milhões",
     "dek": "O programa do Ministério das Comunicações alcança 20 cidades-polo em seis estados, com 6,5 mil km de fibra e R$ 35 milhões investidos.",
@@ -9060,7 +9060,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "senado-aprova-pl-big-techs-cade-2026-12-17",
     "title": "Senado aprova PL das big techs e amplia poderes do Cade sobre plataformas",
     "dek": "O texto-base passou por 39 votos a 34 e segue para sanção; empresas com faturamento acima de R$ 5 bilhões no Brasil entram na mira.",
@@ -9083,7 +9083,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lg-monitor-gamer-1000hz-brasil-2026-12-17",
     "title": "LG lança no Brasil o primeiro monitor gamer Full HD de 1.000 Hz do mundo",
     "dek": "O UltraGear 25G590B-B tem tela de 24,5 polegadas, resposta de 1 ms e chega à loja oficial por R$ 5.099 no lançamento.",
@@ -9107,7 +9107,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "gwm-ora-5-substitui-ora-03-2026-12-17",
     "title": "GWM aposenta o Ora 03 e aposta no SUV elétrico Ora 5 de R$ 149.990",
     "dek": "O Ora 5 BEV45 vira o elétrico de entrada da marca chinesa no Brasil, com bateria de 45,3 kWh e 293 km de autonomia pelo Inmetro.",
@@ -9131,7 +9131,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "duna-parte-tres-estreia-cinema-2026-12-17",
     "title": "Duna: Parte Três estreia hoje nos cinemas e já lidera a bilheteria",
     "dek": "Nas sessões antecipadas de terça (15), o filme levou quase 100 mil pessoas aos cinemas e arrecadou mais de R$ 2,5 milhões.",
@@ -9155,7 +9155,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-epicuro-morte-nada-para-nos-2026-12-17",
     "title": "Filosofia · Epicuro: a morte nada é para nós",
     "dek": "Na Carta a Meneceu, o filósofo grego ensina que o medo da morte é vão — porque bem e mal só existem onde há sensação.",
@@ -9173,7 +9173,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fatos-reais-foto-alagamento-maranhao-havan-2026-12-17",
     "title": "Fatos Reais · A foto do alagamento não é do Maranhão",
     "dek": "Vídeo viral atribui ao Maranhão uma casa alagada para criticar ação contra a estátua da Havan — mas a imagem é de Tefé, no Amazonas.",
@@ -9192,7 +9192,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "inss-bpc-pe-de-meia-pagamentos-dezembro-2026-12-17",
     "title": "INSS, BPC e Pé-de-Meia: últimos pagamentos de 2026 começam na próxima semana",
     "dek": "O Pé-de-Meia paga a partir de segunda (21); INSS e BPC começam na terça (22) para quem recebe até um salário mínimo.",
@@ -9215,7 +9215,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "nubank-btg-conta-ia-mcp-2026-12-17",
     "title": "Nubank e BTG abrem a conta para ChatGPT, Claude e Grok",
     "dek": "Desde segunda (14), os bancos deixam assistentes de IA consultar a conta pelo padrão MCP — o Nubank ainda prepara Pix com aprovação no app.",
@@ -9239,7 +9239,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vila-nova-oficializa-cesar-martins-serie-a-2026-12-17",
     "title": "Vila Nova oficializa César Martins para a volta à Série A",
     "dek": "O zagueiro de 33 anos, ex-Criciúma, assinou até 5 de dezembro de 2027 e é um dos reforços do Tigrão para 2027.",
@@ -9263,7 +9263,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-pre-temporada-16-atletas-base-2026-12-17",
     "title": "Goiás começa a pré-temporada com só 16 atletas — 11 são da base",
     "dek": "O Verdão se reapresentou nesta quarta (16) sob o comando de Roger Silva, com elenco enxuto e saídas por salários atrasados.",
@@ -9287,7 +9287,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-pre-temporada-transfer-ban-saidas-2026-12-17",
     "title": "Atlético-GO começa a pré-temporada travado pelo transfer ban da Fifa",
     "dek": "O Dragão voltou aos trabalhos na terça (15) sem nenhum reforço contratado e com quatro saídas previstas no elenco.",
@@ -9311,7 +9311,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "sao-paulo-assina-rafael-guanaes-tecnico-2026-12-17",
     "title": "São Paulo assina com Rafael Guanaes, ex-Mirassol, por dois anos",
     "dek": "O técnico de 45 anos foi a primeira opção do presidente eleito Marcelo Portugal Gouvêa e será apresentado em 4 de janeiro.",
@@ -9335,7 +9335,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "corinthians-quita-divida-transfer-ban-rebaixamento-2026-12-17",
     "title": "Corinthians paga R$ 5,8 milhões e afasta risco de rebaixamento",
     "dek": "O clube quitou a dívida com a comissão de Vítor Pereira e derrubou os transfer bans que ameaçavam seis pontos no Brasileirão.",
@@ -9359,7 +9359,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "palmeiras-oferta-danilo-botafogo-2026-12-17",
     "title": "Palmeiras oferece € 15 milhões mais Rômulo por Danilo, do Botafogo",
     "dek": "O volante é o plano A do Verdão para o meio-campo em 2027, mas o Botafogo só negocia por valores acima de € 20 milhões.",
@@ -9735,7 +9735,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "brasil-nao-endossa-declaracao-doral-g20-2026-12-15",
     "title": "Brasil não endossa texto divulgado pela presidência dos EUA no G20",
     "dek": "A Casa Branca publicou a Declaração de Doral ao fim da cúpula; o Itamaraty contestou o texto.",
@@ -9778,7 +9778,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "corinthians-campeao-supercopa-sub17-2026-12-15",
     "title": "Corinthians vence Athletico por 2 a 0 e leva a Supercopa Sub-17",
     "dek": "A decisão foi disputada na Neo Química Arena, em São Paulo, na noite de terça-feira.",
@@ -9817,7 +9817,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "nvidia-nemotron-35-decision-8b-2026-12-15",
     "title": "NVIDIA libera modelo de 8 bilhões de parâmetros para decisões curtas de agentes",
     "dek": "O Nemotron 3.5 Decision foi projetado para classificar pedidos e escolher o próximo passo de um fluxo.",
@@ -9862,7 +9862,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "pnd-2026-resultado-inep-em-alta-2026-12-16",
     "title": "Resultado da Prova Nacional Docente está disponível no Inep",
     "dek": "A consulta ao resultado entrou nas buscas em alta no Brasil; a nota individual fica no Sistema PND.",
@@ -9906,7 +9906,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "netflix-os-crentes-estreia-brasil-2026-12-16",
     "title": "Netflix programa para hoje o especial brasileiro de comédia Os Crentes",
     "dek": "O elenco tem Felipe Simas e Marco Luque, com participações de Supla e Jottapê.",
@@ -9945,7 +9945,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "jeep-avenger-marvel-chegada-rede-2026-12-16",
     "title": "Jeep prevê chegada do Avenger Série Marvel às lojas nesta quarta",
     "dek": "A versão especial tem lote de 400 unidades e preço anunciado de R$ 157.990.",
@@ -9989,7 +9989,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "china-industria-varejo-novembro-2026-nbs",
     "title": "Indústria chinesa cresce 4,6% em novembro, enquanto varejo sobe 0,5%",
     "dek": "Os dois indicadores comparam novembro de 2026 com o mesmo mês do ano anterior.",
@@ -10028,7 +10028,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "natal-abre-propostas-onibus-2026-12-16",
     "title": "Natal abre propostas financeiras da concessão de ônibus nesta quarta",
     "dek": "Sessão pública é às 10h em Candelária; a prefeitura informa que a tarifa paga pelos passageiros segue em R$ 5,20.",
@@ -10067,7 +10067,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "natal-do-bem-agenda-cultural-goiania-2026-12-15",
     "title": "Natal do Bem tem teatro e shows gratuitos em Goiânia até domingo",
     "dek": "De 15 a 20 de dezembro, o Centro Cultural Oscar Niemeyer recebe um musical às 20h e atrações no Coreto às 21h.",
@@ -10108,7 +10108,7 @@ export const editorialItems = [
     },
     "cardUntil": "2026-12-21T03:00:00Z"
   },
-{
+  {
     "id": "skydive-openai-mac-chatgpt-2026-12-15",
     "title": "OpenAI lança Skydive: o ChatGPT agora opera o Mac por voz e texto",
     "dek": "A IA vê a tela ao vivo, clica e digita enquanto você acompanha — e pode ser interrompida a qualquer momento. Só no Mac, só para assinantes Pro e Business Premium.",
@@ -10127,7 +10127,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "meta-pane-whatsapp-instagram-facebook-2026-12-15",
     "title": "WhatsApp, Instagram e Facebook caem na madrugada e voltam ao normal",
     "dek": "Pane global da Meta começou por volta de 1h, com mais de 4 mil relatos só no WhatsApp no Brasil; serviços voltaram por volta das 4h30.",
@@ -10151,7 +10151,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "recife-instituto-nacional-ia-120-milhoes-2026-12-15",
     "title": "Recife ganha Instituto Nacional de IA com R$ 120 milhões",
     "dek": "MCTI e Porto Digital lançaram o INIA nesta segunda (14); o Porto Digital gerencia o instituto nos primeiros cinco anos.",
@@ -10176,7 +10176,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "qualcomm-chip-100-bilhoes-parametros-2026-12-15",
     "title": "Qualcomm promete celular com IA de 100 bilhões de parâmetros sem nuvem",
     "dek": "Chip em desenvolvimento triplicaria a capacidade atual de IA no celular; meta é ter o processador pronto até 2029.",
@@ -10195,7 +10195,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "samsung-tv-oled-55-5358-2026-12-15",
     "title": "TV Samsung OLED de 55 polegadas e 120 Hz sai por R$ 5.358 no Pix",
     "dek": "Modelo Vision AI OLED S85H, lançado em 2026, está 32% abaixo do preço original de R$ 7.899 no Mercado Livre.",
@@ -10214,7 +10214,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-contrata-jean-lucas-avai-2026-12-15",
     "title": "Goiás contrata o meia Jean Lucas, ex-Avaí, para 2027",
     "dek": "Jogador de 31 anos foi o destaque do Avaí na temporada, com 56 jogos, 8 gols e 12 assistências; era disputado por Remo e Criciúma.",
@@ -10238,7 +10238,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-preparador-fisico-transfer-ban-2026-12-15",
     "title": "Atlético-GO anuncia preparador físico e começa a pré-temporada hoje",
     "dek": "Ednilson Sena, de 54 anos, chega do Goiás para substituir Robson Gomes; clube segue com transfer ban da Fifa.",
@@ -10257,7 +10257,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "santos-renova-cuca-ate-2027-2026-12-15",
     "title": "Santos renova com o técnico Cuca até o fim de 2027",
     "dek": "Anúncio saiu dois dias após a reeleição do presidente Marcelo Teixeira; Dorival Júnior e Renato Gaúcho estavam no radar.",
@@ -10276,7 +10276,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "gremio-avanca-renovacao-renato-gaucho-2026-12-15",
     "title": "Grêmio avança pela renovação de Renato Gaúcho até 2027",
     "dek": "Treinador mandou contraproposta e há otimismo entre as partes; salário está acertado, e o entrave é o projeto esportivo para 2027.",
@@ -10295,7 +10295,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "f1-vasseur-deixa-ferrari-2026-12-15",
     "title": "F1: Frédéric Vasseur deixa o comando da Ferrari após quatro temporadas",
     "dek": "Francês sai por motivos pessoais; CEO Benedetto Vigna assume interinamente até a escolha do substituto.",
@@ -10313,7 +10313,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lula-g20-miami-tarifaco-mulher-onu-2026-12-15",
     "title": "No G20, Lula critica o tarifaço e defende mulher latina na chefia da ONU",
     "dek": "Em Miami, presidente disse que aceitar discriminação tarifária 'equivale a usar o comércio como arma' e criticou o veto no Conselho de Segurança.",
@@ -10331,7 +10331,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "stf-6x1-placar-4-a-0-sem-maioria-2026-12-15",
     "title": "STF tem 4 a 0 pelo início da transição da 5×2 na quarta, mas ainda sem maioria",
     "dek": "Dino, Moraes, Cármen Lúcia e Gilmar Mendes votaram por manter o cronograma; são necessários 5 votos para formar maioria.",
@@ -10349,7 +10349,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "supersalarios-texto-nao-enviado-votacao-2027-2026-12-15",
     "title": "Projeto dos supersalários não foi enviado e votação pode ficar para 2027",
     "dek": "Texto prometido para segunda (14) não chegou ao Congresso; líder do governo admite adiar, e Alckmin vai conversar com Lula.",
@@ -10372,7 +10372,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "focus-ipca-520-pib-2027-070-2026-12-15",
     "title": "Focus: mercado eleva inflação de 2026 para 5,20% e corta PIB de 2027",
     "dek": "IPCA de 2026 sobe pela quarta semana seguida, acima do teto da meta de 4,5%; PIB de 2027 cai para 0,70%, nona revisão para baixo.",
@@ -10390,7 +10390,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "cinco-editais-515-vagas-iff-sao-jose-pinhais-2026-12-15",
     "title": "Cinco editais publicados nesta segunda somam 515 vagas de concurso",
     "dek": "Destaques: IFF com 131 vagas e salários de até R$ 13.753,96; São José dos Pinhais (PR) com 83 vagas; Parintins (AM) com 301.",
@@ -10409,7 +10409,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ministerio-saude-prorroga-inscricoes-759-vagas-2026-12-15",
     "title": "Ministério da Saúde prorroga inscrições do concurso de 759 vagas até 21/12",
     "dek": "Prazo, que terminava nesta segunda (14), vai até as 20h de domingo (21); taxa é de R$ 60 e a prova segue em 17 de janeiro.",
@@ -10428,7 +10428,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vingadores-doutor-destino-premiere-mundial-2026-12-15",
     "title": "Vingadores: Doutor Destino tem première mundial em Los Angeles",
     "dek": "Evento no Intuit Dome foi transmitido ao vivo por Disney+, YouTube e TikTok; filme estreia nos cinemas dos EUA em 18 de dezembro.",
@@ -10447,7 +10447,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "man-of-tomorrow-filmagens-adicionais-2026-12-15",
     "title": "Man of Tomorrow, sequência de Superman, volta a filmar cenas adicionais",
     "dek": "Ator Frank Grillo confirmou as filmagens em dezembro; ele diz que as cenas já estavam planejadas há muito tempo.",
@@ -10466,7 +10466,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-beauvoir-ninguem-nasce-mulher-2026-12-15",
     "title": "Filosofia · Frase do dia: “Ninguém nasce mulher: torna-se mulher”, de Simone de Beauvoir",
     "dek": "Beauvoir (1908–1986), filósofa francesa do século XX, em O Segundo Sexo (1949), obra central do feminismo.",
@@ -10484,7 +10484,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fatos-reais-cientistas-sumidos-fbi-investiga-2026-12-15",
     "title": "Radar Fatos Reais · Quatro pessoas ligadas a programas dos EUA seguem desaparecidas",
     "dek": "FBI e Congresso investigam os casos desde março de 2026; NASA diz que nada indica ameaça à segurança nacional.",
@@ -10508,7 +10508,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "byd-camacari-protesto-telhado-salarios-atrasados-2026-12-14",
     "title": "Radar Auto · Protesto na fábrica da BYD em Camaçari: operários no telhado por salários atrasados",
     "dek": "Trabalhadores chineses de terceirizadas passaram mais de oito horas no telhado do complexo industrial, segundo o sindicato; a BYD diz que apura as denúncias.",
@@ -10533,7 +10533,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-platao-republica-resumo-socrates-justica-2026-12-14",
     "title": "Filosofia · Resumo de A República, de Platão: Sócrates e a Justiça, livro por livro",
     "dek": "Platão (c. 375 a.C.), diálogo em dez livros: o que é a justiça, a cidade justa, a alma em três partes, o filósofo-rei, a alegoria da caverna e o mito de Er.",
@@ -10561,7 +10561,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vingadores-doutor-destino-estreia-17-dezembro-2026-12-14",
     "title": "Vingadores: Doutor Destino estreia nos cinemas do Brasil em 17 de dezembro",
     "dek": "Robert Downey Jr. volta à Marvel como o vilão Victor von Doom; as pré-estreias já estão esgotadas em várias redes de cinema.",
@@ -10595,7 +10595,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-renova-luiz-felipe-ate-2027-2026-12-14",
     "title": "Goiás renova com o zagueiro Luiz Felipe até o fim de 2027",
     "dek": "Defensor de 33 anos soma 57 jogos, 3 gols e 2 assistências desde 2025; clube ainda negocia com Djalma Silva e Gegê.",
@@ -10614,7 +10614,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "corinthians-transfer-ban-mendonca-garante-pagamento-2026-12-14",
     "title": "Corinthians garante pagamento do transfer ban e afasta perda de 6 pontos",
     "dek": "Presidente em exercício diz que o pagamento sai nesta semana; prazo-limite com a Fifa é 31 de dezembro.",
@@ -10633,7 +10633,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "santos-mira-renato-gaucho-2027-2026-12-14",
     "title": "Santos mira Renato Gaúcho para 2027, com apoio de Neymar",
     "dek": "Cuca tem contrato até 31 de dezembro e não deve seguir; Renato negocia a renovação com o Grêmio e responde até terça.",
@@ -10652,7 +10652,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "cetesb-concurso-107-vagas-encerra-hoje-2026-12-14",
     "title": "Cetesb: inscrições para 107 vagas encerram hoje (14), às 23h59",
     "dek": "São 84 vagas de nível superior e 23 de nível médio, com salários de R$ 5.614,38 a R$ 12.023,52; provas em 21 de fevereiro de 2027.",
@@ -10672,7 +10672,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "camara-santa-helena-go-concurso-25-vagas-2026-12-14",
     "title": "Câmara de Santa Helena de Goiás abre concurso com 25 vagas imediatas",
     "dek": "Salários de R$ 2.002,58 a R$ 3.386,33; inscrições até 13 de janeiro de 2027 no site do Itame, com isenção até 19 de dezembro.",
@@ -10692,7 +10692,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lula-g20-miami-xi-sheinbaum-carney-2026-12-14",
     "title": "Lula participa da cúpula do G20 em Miami com encontros com Xi, México e Canadá",
     "dek": "Cúpula acontece hoje e amanhã; Brasil defende o multilateralismo e contesta a exclusão da África do Sul.",
@@ -10710,7 +10710,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lula-projeto-supersalarios-congresso-2026-12-14",
     "title": "Lula envia hoje ao Congresso projeto contra os supersalários",
     "dek": "Anunciado no sábado, o projeto regulamenta os 'penduricalhos' que permitem remunerações acima do teto constitucional.",
@@ -10728,7 +10728,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "stf-julga-fim-escala-6x1-dino-2026-12-14",
     "title": "STF julga a partir de hoje o fim da escala 6×1; Dino defende início na quarta",
     "dek": "Relator manteve a transição para 16 de dezembro, com a jornada caindo de 44 para 42 horas semanais e dois dias de descanso.",
@@ -10751,7 +10751,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "semana-economica-focus-copom-orcamento-2026-12-14",
     "title": "Semana decisiva na economia: Focus hoje, ata do Copom amanhã e Orçamento 2027",
     "dek": "Dólar fechou a sexta a R$ 5,7501 e o IPCA acumula 4,82% em 12 meses, acima do teto da meta de 4,5%.",
@@ -10769,7 +10769,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "tce-ma-suspende-concurso-unificado-2763-vagas-2026-12-14",
     "title": "TCE suspende o Concurso Unificado do Maranhão, com 2.763 vagas",
     "dek": "Inscrições que abririam hoje estão suspensas por decisão cautelar; orientação é não gerar nem pagar boleto até comunicado oficial.",
@@ -10789,7 +10789,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vingadores-doutor-destino-finalizado-estreia-2026-12-14",
     "title": "Vingadores: Doutor Destino é finalizado a poucos dias da estreia nos cinemas",
     "dek": "Filme estreia quinta-feira (17); irmãos Russo pararam de mexer no longa há cerca de uma semana e meia.",
@@ -10808,7 +10808,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "injustice-3-anunciado-lancamento-abril-2027-2026-12-14",
     "title": "Injustice 3 é anunciado oficialmente, com lançamento em abril de 2027",
     "dek": "Jogo da DC chega a PS5, Xbox Series, Switch 2 e PC em 27 de abril, com Mutano, Constantine e Super Choque no elenco.",
@@ -10827,7 +10827,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lg-real-face-display-robo-humanoide-2026-12-14",
     "title": "LG cria tela que dá expressões faciais a robôs humanoides",
     "dek": "Real-Face Display, premiado no CES 2027, muda expressões só por software e acompanha o olhar do usuário.",
@@ -10846,7 +10846,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-kant-sapere-aude-2026-12-14",
     "title": "Filosofia · Frase do dia: “Sapere aude!”, de Immanuel Kant",
     "dek": "Kant (1724–1804), filósofo alemão do Iluminismo, no ensaio 'O que é o Esclarecimento?' (1784).",
@@ -10864,7 +10864,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fim-america-latina-campea-motociclismo-goiania-2026-12-14",
     "title": "América Latina vence os Jogos Intercontinentais de motociclismo em Goiânia",
     "dek": "Equipe somou 401 pontos; o brasileiro Humberto Maier ganhou a última prova por 0,021 segundo.",
@@ -10908,7 +10908,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "nfl-49ers-nfc-oeste-playoffs-rams-2026-12-13",
     "title": "49ers vencem os Rams e são os primeiros classificados aos playoffs da NFL",
     "dek": "San Francisco fez 27 a 12 no domingo e garantiu o título da NFC Oeste.",
@@ -10953,7 +10953,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "china-reciclagem-baterias-massa-negra-ue-2026-12-14",
     "title": "Pesquisadores propõem devolver metais recuperados de baterias à Europa",
     "dek": "Grupo com pesquisadores da Academia Chinesa de Ciências sugere acordos com recicladoras estrangeiras para reduzir gargalos.",
@@ -10993,7 +10993,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "concurso-ima-sc-18-vagas-prazo-14-dezembro-2026",
     "title": "Concurso ambiental de Santa Catarina recebe inscrições até as 23h59",
     "dek": "Seleção do IMA oferece 18 vagas imediatas e cadastro de reserva para níveis técnico e superior.",
@@ -11038,7 +11038,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "ceia-ufg-lumi-modelo-ia-portugues-gratuito-2026-12-13",
     "title": "CEIA-UFG disponibiliza pesos do Lumi, modelo de IA em português brasileiro",
     "dek": "O modelo de 4 bilhões de parâmetros está no Hugging Face. O cartão público ainda não declara a licença desta versão.",
@@ -11063,7 +11063,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "bill-gates-ataques-ciberneticos-ia-toda-semana-2026-12-13",
     "title": "Bill Gates prevê ataques cibernéticos toda semana em 2027 com o avanço da IA",
     "dek": "Cofundador da Microsoft alertou à CNBC que hackers usarão modelos de IA mais sofisticados; ele defende regulamentação e levou o alerta a autoridades em Washington.",
@@ -11087,7 +11087,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vila-nova-negocia-deyverson-serie-a-2027-2026-12-13",
     "title": "Vila Nova negocia a contratação de Deyverson, ex-Palmeiras, para a Série A 2027",
     "dek": "Atacante de 35 anos tem vínculo com a LDU até dezembro; conversas estão em andamento e o Tigre está confiante no acerto.",
@@ -11106,7 +11106,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "super-match-nana-silva-venus-alcaraz-guto-miguel-2026-12-13",
     "title": "Naná Silva vence Venus Williams e Alcaraz supera Guto Miguel no Super Match",
     "dek": "Exibição em São Paulo reuniu as promessas brasileiras contra campeões de Grand Slam; goiano de 17 anos entrou no lugar de João Fonseca.",
@@ -11125,7 +11125,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "f1-antonelli-trofeu-campeao-fia-mantem-punicao-norris-2026-12-13",
     "title": "Antonelli recebe o troféu de campeão da F1 e FIA mantém punição de Norris",
     "dek": "Cerimônia em Xangai encerrou a temporada 2026; McLaren teve o pedido de revisão rejeitado e segue em quarto no Mundial de Construtores.",
@@ -11143,7 +11143,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "lula-adia-anuncio-ministros-g20-supersalarios-2026-12-13",
     "title": "Lula adia anúncio de ministros para depois do G20 e promete projeto contra supersalários",
     "dek": "Só dois nomes estão oficializados: Trabuco na Fazenda e Alckmin na Segurança Pública; projeto contra supersalários vai ao Congresso na segunda (14).",
@@ -11162,7 +11162,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "salario-minimo-2027-1743-inpc-pib-2026-12-13",
     "title": "Salário mínimo de 2027 deve ser de R$ 1.743, pela conta com INPC e PIB",
     "dek": "Reajuste de 7,53% (R$ 122) sobre os R$ 1.621 atuais; valor só vira oficial com decreto presidencial, esperado para o fim de dezembro.",
@@ -11181,7 +11181,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "concurso-aparecida-goiania-educacao-2956-vagas-2026-12-13",
     "title": "Concurso da Educação de Aparecida de Goiânia prorroga inscrições até segunda (15)",
     "dek": "São 2.956 vagas imediatas e 3.903 para cadastro de reserva, com salários de até R$ 4.508,28; provas em 31 de janeiro de 2027.",
@@ -11201,7 +11201,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "pss-ministerio-saude-759-vagas-ate-14-dezembro-2026-12-13",
     "title": "Seleção do Ministério da Saúde encerra inscrições nesta segunda (14): 759 vagas",
     "dek": "São 300 vagas imediatas e 459 de cadastro de reserva, para nível superior, com salários de R$ 4.740,51 a R$ 10.354,29; prova em 17 de janeiro.",
@@ -11221,7 +11221,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "concurso-policia-civil-pe-1315-vagas-ate-16-dezembro-2026-12-13",
     "title": "Concurso da Polícia Civil de Pernambuco: inscrições para 1.315 vagas até terça (16)",
     "dek": "São 1.200 vagas de agente, 70 de escrivão e 45 de delegado, com salários de R$ 5.667,92 a R$ 13.560; provas em março de 2027.",
@@ -11241,7 +11241,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "natal-do-bem-goias-27-mil-brinquedos-2026-12-13",
     "title": "Natal do Bem entrega mais de 27 mil brinquedos em Aparecida e Anápolis",
     "dek": "Campanha do Governo de Goiás prevê 600 mil brinquedos nos 246 municípios, com investimento de R$ 24,84 milhões em 2026.",
@@ -11260,7 +11260,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "sbt-praca-e-nossa-fim-39-anos-carlos-alberto-2026-12-13",
     "title": "SBT encerra “A Praça é Nossa” após 39 anos e Carlos Alberto de Nóbrega se aposenta",
     "dek": "Humorístico está no ar desde 1987; último episódio inédito vai ao ar em 17 de dezembro e em 2027 o programa segue só com reprises.",
@@ -11279,7 +11279,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "openai-chatgpt-agua-energia-pergunta-2026-12-13",
     "title": "OpenAI revela água e energia por pergunta ao ChatGPT — e admite o limite dos números",
     "dek": "Pergunta típica usa 0,33 Wh e 0,002 ml de água no data center; médias são bem maiores e o estudo exclui treino, chips e construção.",
@@ -11303,7 +11303,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "anfavea-kits-chineses-isencao-tarifa-35-2026-12-13",
     "title": "Anfavea e sindicato querem fim da isenção de kits chineses de BYD e GWM",
     "dek": "Cota de US$ 463 milhões para importar kits sem imposto vence em 31/12; a partir de 1º de janeiro, o imposto sobre kits CKD sobe para 35%.",
@@ -11327,7 +11327,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "marvel-vingadores-guerras-secretas-17-dezembro-2027-2026-12-13",
     "title": "Marvel confirma Vingadores: Guerras Secretas para 17 de dezembro de 2027",
     "dek": "Filme chega um ano depois de Vingadores: Doutor Destino, que estreia em 17 de dezembro de 2026; filmagens começam em 6 de janeiro de 2027.",
@@ -11346,7 +11346,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "samsung-1212-galaxy-a57-1699-pix-2026-12-13",
     "title": "12.12 da Samsung: Galaxy A57 5G sai por R$ 1.699 no Pix na loja oficial",
     "dek": "Campanha vai de 7 a 27 de dezembro, com até 50% de desconto e parcelamento em até 18x sem juros; Vision AI TV 55\" sai por R$ 5.699,08.",
@@ -11365,7 +11365,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "smart-tv-samsung-32-920-amazon-1212-2026-12-13",
     "title": "Smart TV Samsung de 32 polegadas com HDR sai por menos de R$ 1 mil no 12.12",
     "dek": "Modelo 2025 (LS32H5000FGXZD) sai por R$ 920,55 à vista no Pix na Amazon, com PurColor, Tizen e sete anos de atualizações.",
@@ -11384,7 +11384,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-descartes-penso-logo-existo-2026-12-13",
     "title": "Filosofia · Frase do dia: “Penso, logo existo”, de René Descartes",
     "dek": "Descartes (1596–1650), filósofo e matemático francês, no Discurso sobre o Método (1637), a obra que funda a filosofia moderna.",
@@ -11402,7 +11402,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "amd-compra-taalas-chip-ia-gravada-silicio-2026",
     "title": "AMD compra Taalas por US$ 2,9 bi e aposta em chip com IA gravada no silício",
     "dek": "Startup de Toronto grava os pesos de um modelo de IA direto no chip, sem buscar na memória. A promessa é IA offline e veloz — com um preço: o modelo não pode ser atualizado.",
@@ -11446,7 +11446,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "thomas-friedman-momento-genesis-limites-da-ia-2026",
     "title": "Thomas Friedman e o “momento Gênesis”: quem põe limites na IA?",
     "dek": "Colunista imagina a convergência entre IA, computação quântica e fusão. É uma reflexão, não uma previsão científica.",
@@ -11491,7 +11491,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "palmeiras-x-mamelodi-sundowns-semifinal-ao-vivo-2026-12-12",
     "title": "Mamelodi vence Palmeiras nos pênaltis e enfrenta o PSG na final",
     "dek": "Após 0 a 0 em 120 minutos, o time sul-africano venceu por 5 a 4 nos pênaltis e conquistou a Copa Challenger.",
@@ -11533,7 +11533,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "guto-miguel-campeao-mundial-juvenil-tenis-2026-12-12",
     "title": "Goiano Guto Miguel é eleito o melhor tenista juvenil do mundo em 2026",
     "dek": "Aos 17 anos, ele é o segundo brasileiro a receber a distinção da World Tennis, igualando João Fonseca, eleito em 2023.",
@@ -11552,7 +11552,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mundial-sub17-final-espanha-italia-2026-12-12",
     "title": "Como Espanha e Itália chegaram à final do Mundial Sub-17 no Catar",
     "dek": "A Espanha avançou nos pênaltis contra o Senegal, e a Itália eliminou a França por 3 a 0.",
@@ -11575,7 +11575,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ec-143-promulgada-ajuste-fiscal-gatilhos-2026-12-12",
     "title": "Congresso promulga a Emenda Constitucional 143, do ajuste fiscal",
     "dek": "Texto prevê impacto de até R$ 1 trilhão em dez anos e gatilhos automáticos quando a dívida pública crescer em relação ao PIB.",
@@ -11594,7 +11594,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "kassab-aceita-cidades-domingos-neto-agricultura-2026-12-12",
     "title": "Kassab aceita convite de Lula para o Ministério das Cidades",
     "dek": "Presidente nacional do PSD vai comandar a pasta no quarto mandato, que começa em janeiro de 2027; Domingos Neto vai para a Agricultura.",
@@ -11613,7 +11613,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "grupo-prima-bahia-investimento-56-bilhoes-2026-12-12",
     "title": "Grupo Prima detalha investimento de R$ 5,6 bilhões no litoral norte da Bahia",
     "dek": "Plano prevê resorts Tauá em Baixio e Fairmont em Mamucabo, com 3.500 empregos diretos na etapa que começa em 2027.",
@@ -11632,7 +11632,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "concurso-santa-maria-vitoria-200-vagas-professor-2026-12-12",
     "title": "Prefeitura de Santa Maria da Vitória (BA) abre concurso com 200 vagas para professor",
     "dek": "São 100 vagas imediatas e 100 para cadastro de reserva, com salário de R$ 5.130,63; inscrições vão até 22 de dezembro.",
@@ -11651,7 +11651,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "concurso-natuba-pb-inscricoes-ate-13-dezembro-2026-12-12",
     "title": "Concurso de Natuba (PB) encerra inscrições neste domingo (13)",
     "dek": "São vagas para níveis fundamental, médio, técnico e superior, com salários de R$ 1.621 a R$ 3.988,96; prova em 17 de janeiro.",
@@ -11670,7 +11670,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "banestes-prorroga-inscricoes-645-vagas-2026-12-12",
     "title": "Banestes prorroga inscrições até segunda (14): 645 vagas em cadastro de reserva",
     "dek": "São 440 vagas de Analista de TI em Desenvolvimento de Sistemas, com salário de R$ 6.393,38; provas em 21 de fevereiro de 2027.",
@@ -11689,7 +11689,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "pm-sp-2000-vagas-aluno-soldado-inscricoes-2026-12-12",
     "title": "PM de São Paulo abre 2.000 vagas para Aluno-Soldado; inscrições até 7 de janeiro",
     "dek": "Cargo exige só nível médio e CNH; remuneração inicial de R$ 5.482,51 e provas em 28 de fevereiro de 2027.",
@@ -11708,7 +11708,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "gta-6-jogo-do-ano-game-awards-2026-12-12",
     "title": "GTA 6 é eleito Jogo do Ano no The Game Awards 2026",
     "dek": "Jogo da Rockstar venceu em sete das oito categorias em que concorreu, incluindo melhor direção e melhor narrativa.",
@@ -11726,7 +11726,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mercado-livre-12-12-descontos-ate-60-2026-12-12",
     "title": "Mercado Livre faz o 12.12 com até 60% de desconto em celulares e Smart TVs",
     "dek": "Última Data Dupla do ano acontece neste sábado (12), com cupons e ofertas-relâmpago liberados ao longo do dia.",
@@ -11744,7 +11744,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "absolute-batman-serie-animada-snyder-2026-12-12",
     "title": "Série animada de “Absolute Batman” está “indo muito bem”, diz criador Scott Snyder",
     "dek": "Animação 2D da Warner Bros. Animation e DC Studios está em desenvolvimento avançado; Snyder também prometeu novidade de “Wytches”.",
@@ -11762,7 +11762,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "james-gunn-homem-do-amanha-cenas-adicionais-2026-12-12",
     "title": "James Gunn volta ao set de “Homem do Amanhã” para cenas adicionais já previstas",
     "dek": "Segundo o The Hollywood Reporter, a etapa já estava no calendário e não foi encomendada para reformular o filme.",
@@ -11780,7 +11780,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "filosofia-seneca-ousadia-dificuldades-2026-12-12",
     "title": "Filosofia · Frase do dia: “Não é porque as coisas são difíceis que não ousamos; é porque não ousamos que elas são difíceis.”",
     "dek": "Sêneca, filósofo estoico romano (c. 4 a.C. – 65 d.C.), nas Cartas a Lucílio, Carta 104.",
@@ -11798,7 +11798,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "copa-feminina-grupo-a-sorteio-brasil-2027",
     "title": "Brasil abre a Copa Feminina de 2027 contra a Nova Zelândia no Maracanã",
     "dek": "O sorteio de sexta (11) também colocou a Coreia do Norte e a vencedora de Áustria x El Salvador no Grupo A.",
@@ -11841,7 +11841,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "ipca-goiania-novembro-dezembro-2026",
     "title": "Goiânia tem a maior alta entre as áreas pesquisadas pelo IPCA em novembro",
     "dek": "Preços subiram 0,97% na capital goiana, ante 0,36% na média brasileira.",
@@ -11880,7 +11880,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "pec-26-ajuste-fiscal-camara-segundo-turno-2026-12-11",
     "title": "Câmara aprova PEC do ajuste fiscal em segundo turno",
     "dek": "Foram 362 votos a favor, 121 contra e duas abstenções na sexta-feira (11).",
@@ -11928,7 +11928,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "inss-mutirao-pericias-12-13-dezembro-2026",
     "title": "INSS faz mutirão de perícias neste fim de semana em 11 estados",
     "dek": "Atendimentos de 12 e 13 de dezembro exigem agendamento pelo Meu INSS ou pelo 135.",
@@ -11966,7 +11966,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "google-alerta-golpes-clonagem-voz-qr-dezembro-2026",
     "title": "Google alerta para golpes de fim de ano com voz clonada e QR falso",
     "dek": "Boletim de dezembro aponta mensagens que imitam empresas, falsos canais de suporte e ligações urgentes.",
@@ -12005,7 +12005,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "openai-gpt-6-3-astra-analisa-audio-video-dezembro-2026",
     "title": "OpenAI lança GPT-6.3 Astra com análise de áudio e vídeo",
     "dek": "Modelo começou a chegar ao ChatGPT Work, ao Codex e à API. O acesso aos novos recursos depende do plano e da conta.",
@@ -12054,7 +12054,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "estagio-cade-dados-projeto-cerebro-dezembro-2026",
     "desk": "vagas",
     "cardUntil": "2026-12-14T03:00:00Z",
@@ -12094,7 +12094,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "buscas-do-ano-google-brasil-2026",
     "desk": "em-alta",
     "title": "Da Copa ao meme “67”: o que ganhou força nas buscas dos brasileiros em 2026",
@@ -12133,7 +12133,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "google-synthid-c2pa-verify-ai-2026-12",
     "desk": "tecnologia",
     "title": "Google amplia detector de conteúdo de IA com credenciais de origem",
@@ -12172,7 +12172,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "netflix-sorrentino-everybodys-right-serie-2026",
     "desk": "entretenimento",
     "title": "Netflix anuncia minissérie de Paolo Sorrentino baseada em seu próprio romance",
@@ -12211,7 +12211,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "fiat-argo-x-precos-versoes-lancamento-dezembro-2026",
     "desk": "auto",
     "title": "Fiat Argo X chega com versão de entrada por R$ 89.990 em lote inicial",
@@ -12250,7 +12250,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "grandes-pensadores-socrates-platao-nietzsche-2026-12-11",
     "title": "Grandes Pensadores: o que Sócrates, Platão e Nietzsche ensinam sobre pensar por conta própria",
     "dek": "Do julgamento de Sócrates ao leão de Nietzsche, três cenas mostram como examinar certezas, mudar de perspectiva e repensar valores.",
@@ -12299,7 +12299,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "radar-entretenimento-ms-marvel-vingadores-doutor-destino-2026-12-11",
     "title": "Radar Entretenimento: Ms. Marvel é confirmada em Vingadores: Doutor Destino",
     "dek": "Iman Vellani volta como Kamala Khan no filme que estreia em 17 de dezembro nos cinemas brasileiros.",
@@ -12322,7 +12322,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:40:00Z"
   },
-{
+  {
     "id": "radar-entretenimento-injustice-3-anunciado-game-awards-2026-12-11",
     "title": "Radar Entretenimento: Injustice 3 é anunciado com heróis da DC e data para 2027",
     "dek": "Warner Bros. Games e NetherRealm revelaram o jogo no The Game Awards, com Super Choque e Constantine entre as novidades.",
@@ -12345,7 +12345,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:41:00Z"
   },
-{
+  {
     "id": "radar-auto-gwm-ora-5-bev45-vendas-antecipadas-2026-12-11",
     "title": "Radar Auto: GWM antecipa vendas do Ora 5 BEV45 por R$ 149.990",
     "dek": "SUV elétrico chinês tem 177 cv, bateria de 45,3 kWh e autonomia de 293 km pelo Inmetro.",
@@ -12369,7 +12369,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:42:00Z"
   },
-{
+  {
     "id": "radar-auto-byd-dolphin-gt-hibrido-flex-camacari-2026-12-11",
     "title": "Radar Auto: BYD confirma Dolphin GT híbrido flex feito em Camaçari",
     "dek": "Hatch plug-in poderá usar etanol ou gasolina e recarregar na tomada; estreia é esperada em 2027.",
@@ -12388,7 +12388,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:43:00Z"
   },
-{
+  {
     "id": "tecnologia-consumo-xiaomi-18-lancado-bateria-7250-2026-12-11",
     "title": "Tecnologia de consumo: Xiaomi 18 estreia com bateria de 7.250 mAh",
     "dek": "Topo de linha compacto tem duas câmeras de 200 MP e preço inicial de 5.499 yuans na China.",
@@ -12411,7 +12411,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:44:00Z"
   },
-{
+  {
     "id": "utilidade-publica-bolsa-familia-dezembro-unificado-dia-10-2026-12-11",
     "title": "Utilidade pública: Bolsa Família de dezembro foi unificado no dia 10",
     "dek": "Pagamento vale para todas as famílias, sem depender do final do NIS; valor do benefício não muda.",
@@ -12435,7 +12435,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:45:00Z"
   },
-{
+  {
     "id": "vagas-concurso-taiuva-inscricoes-ate-4-janeiro-2026-12-11",
     "title": "Vagas e concursos: Taiúva abre concurso com inscrições até 4 de janeiro",
     "dek": "Edital tem vagas para professores, TI, fiscal de obras e cadastro reserva; salários de até R$ 5.462.",
@@ -12454,7 +12454,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:46:00Z"
   },
-{
+  {
     "id": "em-alta-redes-game-awards-trends-11-dezembro-2026-12-11",
     "title": "Em alta nas redes: The Game Awards domina os assuntos do dia",
     "dek": "Premiação de games, GTA 6 e Injustice 3 aparecem entre os temas mais comentados desta sexta.",
@@ -12478,7 +12478,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:47:00Z"
   },
-{
+  {
     "id": "filosofia-frase-do-dia-em-tudo-dai-gracas-2026-12-11",
     "title": "Filosofia · Frase do dia: “Em tudo dai graças”",
     "dek": "Pensamento de gratidão de 1 Tessalonicenses 5:18, carta do século I atribuída a Paulo.",
@@ -12496,7 +12496,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-11T15:48:00Z"
   },
-{
+  {
     "id": "neuralese-troca-sem-palavras-alerta-microsoft-2026-12-11",
     "title": "IAs podem se comunicar sem palavras? O que os estudos mostram sobre o ‘neuralese’",
     "dek": "Microsoft alerta para a dificuldade de supervisionar agentes. Pesquisas mostram dois fenômenos diferentes, não uma língua secreta universal.",
@@ -12545,7 +12545,7 @@ export const editorialItems = [
     "publishedAt": "2026-12-11T11:19:40Z",
     "featuredUntil": "2026-12-12T10:00:00Z"
   },
-{
+  {
     "id": "cide-digital-camara-conclui-votacao-sancao-2026-12-11",
     "title": "Câmara conclui votação da Cide-Digital e taxa de 5% sobre big techs vai à sanção",
     "dek": "Deputados aprovaram na madrugada as mudanças do Senado; cobrança pode cair a 1,25% com desconto e valeria a partir de abril de 2027.",
@@ -12574,7 +12574,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "escolas-conectadas-amazonia-1025-premio-neo-2026-12-11",
     "title": "Projeto que conecta 1.025 escolas na Amazônia vence prêmio nacional de conectividade",
     "dek": "Escolas Conectadas leva banda larga e Wi-Fi a escolas municipais do Amazonas, do Acre e do Pará, incluindo áreas ribeirinhas e indígenas.",
@@ -12598,7 +12598,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "google-gemini-agent-minis-claude-empresas-2026-12-11",
     "title": "Google expande agente Gemini para empresas no mundo todo, com “minis” e modelos do Claude",
     "dek": "Agentes especializados ganham conta própria no Workspace; administradores podem ativar Claude Opus 5.5 e Sonnet 5.5, e modelos da OpenAI vêm em prévia.",
@@ -12621,7 +12621,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "anthropic-proibe-claude-quebrar-criptografia-2026-12-11",
     "title": "Anthropic proíbe usar o Claude para desenvolver métodos de quebrar criptografia",
     "dek": "Nova regra vale desde 8 de dezembro para todos os clientes, após modelos não lançados encontrarem fraquezas na matemática que protege a internet.",
@@ -12644,7 +12644,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mgi-soberania-digital-nuvem-governo-ia-2026-12-11",
     "title": "Governo federal soma 305 soluções de IA em operação e 38 órgãos migrando para a Nuvem de Governo",
     "dek": "Ministério da Gestão detalha infraestrutura pública de tecnologia para manter dados sensíveis em ambientes instalados no Brasil.",
@@ -12662,7 +12662,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "barreiras-encontro-estudantil-65-projetos-bahia-2026-12-11",
     "title": "Estudantes apresentam 65 projetos de ciência e tecnologia em encontro na Bahia",
     "dek": "Encontro em Barreiras reuniu 140 jovens pesquisadores de 20 escolas; telha ecológica feita de vagem de feijão foi um dos destaques.",
@@ -12681,7 +12681,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ibge-servicos-recuam-outubro-bets-2026-12-11",
     "title": "Serviços recuam 0,3% em outubro, com maior queda anual desde 2021, aponta IBGE",
     "dek": "Setor responsável por cerca de 70% do PIB caiu pelo quarto mês sem crescimento; fim das bets e juros altos pesaram no resultado.",
@@ -12704,7 +12704,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fgf-cotas-tv-goianao-2027-divisao-54-milhoes-2026-12-11",
     "title": "FGF detalha divisão de R$ 5,4 milhões de TV do Goianão 2027; trio da capital fica com as maiores cotas",
     "dek": "Atlético-GO, Goiás e Vila Nova recebem valores iguais entre si e acima dos nove clubes do interior; federação não fica com parcela.",
@@ -12728,7 +12728,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-lucas-drubscky-diretor-futebol-2026-12-11",
     "title": "Lucas Drubscky assume a direção de futebol do Goiás no lugar de Michel Alves",
     "dek": "Ex-Atlético-MG e Cruzeiro chega em meio à reformulação do elenco para a quarta Série B consecutiva do Verdão, em 2027.",
@@ -12752,7 +12752,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-oferece-accioly-vila-nova-classico-2026-12-11",
     "title": "Atlético-GO oferece o Accioly ao Vila Nova para o clássico contra o Goiás no Goianão",
     "dek": "OBA passará por reforma para a Série A e o Vila avalia mandar o jogo de 10 de janeiro no estádio do rival ou no Olímpico.",
@@ -12771,7 +12771,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "xi-jinping-confirma-g20-miami-2026-12-11",
     "title": "China confirma Xi Jinping na cúpula do G20 em Miami, de 13 a 16 de dezembro",
     "dek": "Anúncio veio um dia depois de Trump dizer que pretende prorrogar a trégua comercial entre EUA e China, que expira em 10 de janeiro.",
@@ -12789,7 +12789,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "copa-feminina-2027-repescagem-sorteio-rio-2026-12-11",
     "title": "Copa Feminina de 2027: repescagem tem confrontos, e Brasil conhece seu grupo nesta sexta",
     "dek": "A FIFA definiu os duelos pelas três vagas restantes. O sorteio dos grupos começa às 13h30 de Brasília, no Rio.",
@@ -12833,7 +12833,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "tcu-governanca-agentes-limites-consumo-2026-12-11",
     "title": "TCU exige teto de uso e parada automática para seus agentes de IA",
     "dek": "Norma interna também limita a quantidade de etapas ou chamadas encadeadas que um agente pode executar.",
@@ -12871,7 +12871,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "china-conferencia-economia-2027-demanda-emprego-2026-12-11",
     "title": "China põe consumo interno e emprego entre as prioridades para 2027",
     "dek": "Comunicado da conferência econômica também cita monitorar os efeitos da IA sobre o trabalho.",
@@ -12910,7 +12910,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "eua-cpi-novembro-queda-mensal-energia-2026-12-11",
     "title": "Gasolina puxa queda mensal dos preços nos EUA; índice sobe 3,7% em um ano",
     "dek": "CPI recuou 0,1% em novembro ante outubro, já descontados os efeitos sazonais.",
@@ -12949,7 +12949,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "sul-rs-edital-municipios-mais-agua-pocos-2026-12-11",
     "title": "Rio Grande do Sul abre seleção de municípios para poços e redes de água",
     "dek": "Prefeituras interessadas têm até 24 de dezembro para manifestar interesse no Mais Água RS.",
@@ -12988,7 +12988,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mundial-sub17-final-espanha-italia-2026-12-10",
     "title": "Itália vence a Espanha por 3 a 1 e conquista seu primeiro Mundial Sub-17",
     "dek": "Landi, Perillo e Casagrande marcaram na decisão no Catar. Tunkara fez o gol espanhol.",
@@ -13042,7 +13042,7 @@ export const editorialItems = [
     "breaking": false,
     "featuredUntil": "2026-12-11T10:00:00Z"
   },
-{
+  {
     "id": "senado-aprova-pec-26-ajuste-fiscal-camara-2026-12-10",
     "title": "Senado aprova PEC do ajuste fiscal; texto vai à Câmara",
     "dek": "A proposta prevê conter despesas quando a dívida pública subir em proporção do PIB. Ainda não é lei.",
@@ -13087,7 +13087,7 @@ export const editorialItems = [
     "breaking": false,
     "featuredUntil": "2026-12-11T10:00:00Z"
   },
-{
+  {
     "id": "fifa-sub17-semifinais-franca-italia-espanha-senegal-2026-12-10",
     "title": "Mundial Sub-17 define finalistas no Catar nesta quinta",
     "dek": "Espanha enfrenta Senegal, e França joga contra a Itália. A final está marcada para domingo (13).",
@@ -13130,7 +13130,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "camara-aprova-pacote-fiscal-senado-adia-pec-2026-12-10",
     "title": "Câmara aprova pacote fiscal por 361 a 122; Senado adia PEC para hoje",
     "dek": "Texto-base taxa big techs e bancos; corte de emendas cai de 30% para 10% e votação da PEC ficou para as 10h.",
@@ -13154,7 +13154,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "senado-cct-ia-educacao-digital-escolas-2026-12-10",
     "title": "Senado aprova IA na educação digital das escolas; texto segue para a Comissão de Educação",
     "dek": "PL 731/2025 inclui inteligência artificial ao lado de programação e robótica na LDB, com uso crítico nas escolas públicas.",
@@ -13177,7 +13177,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "cae-incentivo-fiscal-capacitacao-jovens-tic-2026-12-10",
     "title": "Senado aprova dedução de IR para empresas que capacitarem jovens em tecnologia e IA",
     "dek": "PL 3.040/2025 permite deduzir até 5% do IRPJ; meta é capacitar cerca de 60 mil jovens por ano.",
@@ -13200,7 +13200,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "google-nano-banana-3-edicao-objetos-imagem-2026-12-10",
     "title": "Google lança Nano Banana 3, que edita cada objeto de uma imagem sem refazer a cena",
     "dek": "Novo modelo do Gemini isola objetos por toque, desenho ou texto e gera arquivos vetoriais editáveis.",
@@ -13223,7 +13223,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ia-generativa-pesquisa-produtos-brasil-2026-12-10",
     "title": "Uso de IA generativa para pesquisar produtos salta de 2% para 32% no Brasil",
     "dek": "Levantamento da PYMNTS com a Visa ouviu 2.273 consumidores; 53% já usaram IA em alguma etapa da compra.",
@@ -13246,7 +13246,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "spotify-corta-400-empregos-era-ia-2026-12-10",
     "title": "Spotify corta 400 empregos em reestruturação para a era da IA e mantém São Paulo como polo",
     "dek": "Corte é de 5% da força de trabalho; outros 250 cargos podem ser afetados em 2027.",
@@ -13269,7 +13269,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ciclone-extratropical-temporais-sul-alerta-laranja-2026-12-10",
     "title": "Ciclone extratropical põe Sul em alerta laranja, com temporais, granizo e vento de até 90 km/h",
     "dek": "Inmet prevê até 100 mm de chuva em 24 horas no Rio Grande do Sul; rajadas podem passar de 100 km/h na Serra.",
@@ -13298,7 +13298,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vila-nova-nao-avanca-dudu-contrato-2026-12-10",
     "title": "Vila Nova desiste de Dudu após conhecer valores do contrato com o Atlético-MG",
     "dek": "Vice-presidente Hugo Jorge Bravo conversou com o atacante, que demonstrou abertura, mas o custo travou a negociação.",
@@ -13317,7 +13317,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-adson-explica-catala-joao-paulo-sanches-2026-12-10",
     "title": "Adson defende Catalá no Atlético-GO e traz João Paulo Sanches como executivo de futebol",
     "dek": "Presidente cita os acessos de Mirassol e São Bernardo; novo executivo coordenará o departamento de futebol.",
@@ -13336,7 +13336,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-busca-executivo-futebol-michel-alves-2026-12-10",
     "title": "Goiás busca substituto de Michel Alves e quer anunciar novo executivo até quinta-feira",
     "dek": "Lucas Drubscky e Marcos Braz são ventilados; diretoria se reúne com três nomes nesta quarta-feira.",
@@ -13360,7 +13360,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "copom-mantem-selic-1375-ultima-reuniao-2026-12-10",
     "title": "Copom encerra 2026 com Selic em 13,75%",
     "dek": "O Banco Central manteve a taxa básica pela segunda reunião seguida.",
@@ -13398,7 +13398,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "palmeiras-vence-toluca-mamelodi-semifinal-2026-12-10",
     "title": "Palmeiras passa pelo Toluca e pega o Mamelodi na Intercontinental",
     "dek": "Flaco López e Ramón Sosa marcaram no 2 a 1 em Doha; próximo jogo é sábado, às 14h de Brasília.",
@@ -13441,7 +13441,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "fed-sobe-juros-eua-dezembro-2026-12-10",
     "title": "Fed eleva juros dos EUA para a faixa de 4% a 4,25%",
     "dek": "Comitê aprovou alta de 0,25 ponto percentual por unanimidade.",
@@ -13480,7 +13480,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "inmet-calor-interior-nordeste-producao-2026-12-10",
     "title": "Calor acima de 40 °C exige atenção no interior nordestino",
     "dek": "Estações de seis estados do Nordeste registraram 40 °C ou mais na quarta, segundo o Inmet.",
@@ -13519,7 +13519,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "russia-pesquisa-economistas-inflacao-dezembro-2026-12-10",
     "title": "Economistas elevam previsão de inflação na Rússia para 7,4% em 2026",
     "dek": "A mediana coletada pelo Banco da Rússia subiu 0,3 ponto percentual em relação a outubro.",
@@ -13558,7 +13558,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "china-plano-industria-laticinios-2030-2026-12-10",
     "title": "China traça plano para modernizar o setor de laticínios até 2030",
     "dek": "Diretrizes de cinco órgãos miram fornecimento estável e maior produção local de ingredientes.",
@@ -13641,7 +13641,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mignow-ia-agentica-chamados-tecnicos-2026-12-09",
     "title": "IA de empresa brasileira promete resolver em minutos falhas que hoje levam dias",
     "dek": "Ferramenta da Mignow atua em sistemas de gestão como o SAP e executa a correção, não só recomenda.",
@@ -13679,7 +13679,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ufca-concurso-professor-ia-aprendizado-maquina-2026-12-09",
     "title": "UFCA abre concurso com 10 vagas de professor, incluindo IA e aprendizado de máquina",
     "dek": "Inscrições de 14 a 30 de dezembro, com salário de até R$ 14.945,96 em Juazeiro do Norte e Brejo Santo.",
@@ -13723,7 +13723,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "bahia-tech-experience-estudantes-projetos-2026-12-09",
     "title": "Estudantes da rede estadual apresentam 15 projetos de ciência e tecnologia na Bahia",
     "dek": "Bahia Tech Experience 2026, em Salvador, reuniu 30 alunos de Salvador, Lauro de Freitas, Camaçari e Dias D'Ávila.",
@@ -13762,7 +13762,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "microsoft-pede-lei-seguranca-ia-2026-12-09",
     "title": "Microsoft pede ao Congresso dos EUA uma lei de segurança para a IA",
     "dek": "Plano de Brad Smith prevê testes do governo em modelos avançados e poder de barrar lançamentos perigosos.",
@@ -13806,7 +13806,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ranking-cbf-2027-goianos-atletico-goias-vila-2026-12-09",
     "title": "Ranking da CBF 2027: Atlético-GO é o goiano mais bem colocado; Vila cai mesmo com acesso",
     "dek": "Atlético-GO é 21º, Goiás mantém o 23º lugar e Vila Nova cai para 33º; Flamengo lidera a lista.",
@@ -13850,7 +13850,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "vila-nova-reapresentacao-21-dezembro-quatro-reforcos-2026-12-09",
     "title": "Vila Nova volta aos treinos em 21 de dezembro com quatro reforços confirmados",
     "dek": "Tigre terá Goianão, Copa do Brasil, Copa Centro-Oeste e Série A em 2027 e abriu 1.500 vagas de sócio-torcedor.",
@@ -13894,7 +13894,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "atletico-go-catala-goiano-2027-2026-12-09",
     "title": "Atlético-GO vai com Ricardo Catalá no Goiano 2027; Goiás segue sem técnico",
     "dek": "Vila Nova tem Guto Ferreira, Anapolina tem Chamusca e Anápolis tem Edson Silva; Goiás é a exceção.",
@@ -13938,7 +13938,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-acordo-verbal-roger-silva-mozart-mirassol-2026-12-09",
     "title": "Goiás tem acordo verbal com Roger Silva; anúncio depende da saída de Mozart",
     "dek": "Mozart acertou o retorno ao Mirassol, mas ainda negocia a rescisão com o Verdão, com contrato até 31 de dezembro.",
@@ -13982,7 +13982,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+    {
       "id": "goiania-fim-intercontinental-games-25-paises-20261209",
       "title": "Goiânia espera pilotos de 25 países para os Jogos Intercontinentais de motociclismo",
       "dek": "O Autódromo Ayrton Senna recebe a competição de 11 a 13 de dezembro, com provas de circuito e motocross.",
@@ -14021,7 +14021,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "final-nba-cup-celtics-spurs-indianapolis-20261209",
       "title": "Celtics e Spurs vão decidir a Copa da NBA em Indianápolis",
       "dek": "Boston passou pelo Atlanta por 111 a 97, e San Antonio venceu Memphis por 109 a 91 nas semifinais.",
@@ -14070,7 +14070,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "goias-profisco-iii-bid-comissao-senado-20261209",
       "title": "Comissão do Senado aprova proposta de empréstimo de US$ 90,4 milhões para Goiás",
       "dek": "O financiamento do BID prevê modernizar a gestão fiscal do estado. A proposta ainda tramita no Senado.",
@@ -14114,7 +14114,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "china-ipc-ppi-novembro-2026-nbs-20261209",
       "title": "Preços ao consumidor sobem 0,6% na China; preços na indústria avançam 5,3%",
       "dek": "Os dados de novembro comparam os dois índices com o mesmo mês de 2025.",
@@ -14158,7 +14158,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "china-russia-pequim-consulta-estrategica-20261209",
       "title": "China e Rússia discutem cooperação em segurança em Pequim",
       "dek": "Wang Yi e Sergei Shoigu conduziram a 21ª rodada de consultas estratégicas entre os dois países.",
@@ -14201,7 +14201,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "eua-denuncia-exportacao-servidores-nvidia-20261209",
       "title": "EUA ampliam denúncia sobre suposto desvio de servidores com chips Nvidia",
       "dek": "Promotores federais incluíram mais um acusado no processo sobre exportações para a China.",
@@ -14240,7 +14240,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+    {
       "id": "amazonas-senado-autoriza-credito-bird-585-mi-20261209",
       "title": "Senado aprova autorização para Amazonas contratar US$ 585 milhões com o Banco Mundial",
       "dek": "O crédito externo tem garantia da União e se destina a um programa estadual de sustentabilidade.",
@@ -14284,7 +14284,7 @@ export const editorialItems = [
       ],
       "publishedAt": "2026-12-09T10:03:03Z"
     },
-{
+  {
     "id": "br-magalu-muse-compras-meta-20261208",
     "title": "Magalu integra catálogo ao Muse, agente de IA da Meta",
     "dek": "No Brasil, o assistente pode pesquisar produtos e comparar preços. A compra depende da aprovação do cliente.",
@@ -14327,7 +14327,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-08T22:30:26Z"
   },
-{
+  {
     "id": "goias-fita-crepe-oculos-meta-ai-glasses-20261208",
     "title": "Estudantes de Goiás vencem desafio da Meta com óculos de IA para vistoria de imóveis",
     "dek": "Equipe Fita Crepe, com alunos da UFG e da PUC Goiás, apresentou o protótipo Já Estava na final do AI Glasses Brasil em setembro.",
@@ -14371,7 +14371,7 @@ export const editorialItems = [
     ],
     "publishedAt": "2026-12-08T20:50:04Z"
   },
-{
+  {
     "id": "xiaomi-smart-speaker-2-pro-super-xiaoai-reserva-china-20261208",
     "title": "Xiaomi abre reservas na China para caixa com tela e assistente Super XiaoAI",
     "dek": "A Smart Speaker 2 Pro lembra a linha Echo Show, mas usa o assistente da própria Xiaomi, não a Alexa.",
@@ -14421,7 +14421,7 @@ export const editorialItems = [
     "publishedAt": "2026-12-08T14:19:48+00:00",
     "featuredUntil": "2026-12-09T20:19:48+00:00"
   },
-{
+  {
     "id": "pacote-fiscal-100-bi-big-techs-bancos-2026-12-08",
     "title": "Governo anuncia pacote fiscal de R$ 100,4 bilhões com taxa sobre big techs e bancos",
     "dek": "Medidas incluem corte de 30% em emendas e fundos e limite de 1,8% ao ano para o gasto quando a dívida subir.",
@@ -14465,7 +14465,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "camara-ia-trabalho-regulacao-audiencias-2026-12-08",
     "title": "Câmara debate IA no trabalho e regulação em duas audiências nesta terça-feira",
     "dek": "Comissão de Trabalho ouve MTE, MCTI e Miguel Nicolelis às 16h30; Direitos Humanos discute regulação às 16h.",
@@ -14509,7 +14509,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "brasil-lidera-ia-encontrar-produtos-criteo-2026-12-08",
     "title": "Brasil lidera uso de IA para encontrar produtos, aponta levantamento da Criteo",
     "dek": "45% dos brasileiros usam IA para descobrir produtos, contra 26% na média mundial; 42% usariam a tecnologia para escolher presentes.",
@@ -14552,7 +14552,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "palmeiras-estreia-intercontinental-toluca-2026-12-08",
     "title": "Palmeiras estreia na Copa Intercontinental contra o Toluca nesta quarta-feira",
     "dek": "Jogo é às 14h, em Doha, pelo Dérbi das Américas; quem vencer enfrenta o Mamelodi Sundowns no sábado.",
@@ -14596,7 +14596,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "copa-do-brasil-2027-seis-clubes-goianos-2026-12-08",
     "title": "Seis clubes goianos entram na lista da Copa do Brasil de 2027",
     "dek": "Vila Nova estreia na 5ª fase; Atlético-GO e Anápolis entram na 3ª, e o Goiás na 2ª.",
@@ -14640,7 +14640,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "para-incendios-reforco-sus-santarem-2026-12-08",
     "title": "União prevê reforço do SUS em 86 aldeias no oeste do Pará",
     "dek": "O atendimento faz parte da resposta aos efeitos da estiagem e das queimadas.",
@@ -14679,7 +14679,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "china-huang-yanping-nature-10-2026-12-08",
     "title": "Nature inclui Huang Yanping em sua lista de 2026 por pesquisa sobre glúons",
     "dek": "O reconhecimento destaca anos de trabalho com dados do experimento BESIII, em Pequim.",
@@ -14728,7 +14728,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "eua-doe-consorcio-agua-energia-bridges-2026-12-08",
     "title": "EUA anunciam dois projetos de pesquisa para sistemas de água e energia",
     "dek": "Quatro laboratórios nacionais participam da iniciativa BRIDGES.",
@@ -14767,7 +14767,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "russia-cbr-retoma-repo-mensal-dez-2026",
     "title": "Banco da Rússia retoma leilão de liquidez de um mês e contrata 2 trilhões de rublos",
     "dek": "A demanda somou cerca de 3,35 trilhões de rublos na operação de 7 de dezembro.",
@@ -14811,7 +14811,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "nba-cup-semifinais-dez-2026",
     "translations": {
       "en": {
@@ -14850,7 +14850,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "avtomobilist-primeira-copa-clubes-khl-2026",
     "translations": {
       "en": {
@@ -14895,7 +14895,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "shanxi-pequim-cba-dez-2026",
     "translations": {
       "en": {
@@ -14935,7 +14935,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "eua-nasa-roman-divulga-sete-primeiras-imagens-2026-12-07",
     "title": "NASA revela as primeiras imagens do telescópio espacial Roman",
     "dek": "A galeria da NASA reúne sete registros, incluindo a nebulosa de Órion e um aglomerado distante de galáxias.",
@@ -14960,7 +14960,7 @@ export const editorialItems = [
     ],
     "worldRegion": "oeste"
   },
-{
+  {
     "id": "china-politburo-demanda-emprego-economia-2027-2026-12-07",
     "title": "Liderança chinesa põe demanda interna e emprego entre prioridades para 2027",
     "dek": "O Politburo defendeu maior atuação fiscal e uma política monetária moderadamente expansionista.",
@@ -14984,7 +14984,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "russia-banco-central-prorroga-restricoes-remessas-2026-12-07",
     "title": "Banco da Rússia mantém restrições a algumas remessas ao exterior até junho de 2027",
     "dek": "O comunicado trata de não residentes de países classificados pelas autoridades russas como “não amigáveis”.",
@@ -15008,7 +15008,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "china-xangai-chefia-partido-zhang-guoqing-dezembro-2026",
     "title": "Partido Comunista da China nomeia Zhang Guoqing para chefiar o comitê municipal de Xangai",
     "dek": "Comunicado de 7 de dezembro confirma a nomeação para a direção municipal do partido.",
@@ -15028,7 +15028,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "russia-moscou-conferencia-ia-ciencia-educacao-dezembro-2026",
     "title": "Universidade de Moscou programa conferência sobre IA na ciência e no ensino",
     "dek": "A programação de 8 e 9 de dezembro reúne pesquisas, palestras e oficinas.",
@@ -15048,7 +15048,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "eua-san-francisco-nasa-roman-primeiras-imagens-dezembro-2026",
     "title": "NASA agenda apresentação das primeiras imagens do telescópio Roman em San Francisco",
     "dek": "A sessão anunciada para 7 de dezembro faz parte do encontro da União Geofísica Americana, na Califórnia.",
@@ -15073,7 +15073,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "gpt-6-2-astra-blender-cenario-3d-dois-quadros",
     "title": "GPT-6.2 Astra recria cenário em 3D a partir de dois quadros de vídeo",
     "dek": "Na demonstração da OpenAI, o Codex montou um ambiente no Blender e transformou o cenário em um espaço explorável.",
@@ -15101,7 +15101,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goias-coopgo-financiamento-carros-eletricos-hibridos-dez2026",
     "title": "Goiás amplia subsídio para carros de motoristas de app; veja a simulação",
     "dek": "Crédito de até R$ 140 mil para cooperados da CoopGO. Veja como a carência muda a parcela e o que confirmar antes de contratar.",
@@ -15126,7 +15126,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "cne-prevencao-violencias-escolares-07dez2026",
     "title": "CNE abre debate sobre prevenção da violência nas escolas",
     "summary": "O Conselho Nacional de Educação marcou para 7 de dezembro, das 9h às 12h, uma audiência híbrida sobre a proposta de diretrizes nacionais para a convivência escolar e a prevenção de violências. A sessão está prevista no plenário do CNE e pelo Teams.",
@@ -15148,7 +15148,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "bolsa-familia-calendario-dezembro-unificado-2026",
     "title": "Bolsa Família de dezembro será pago em 10/12 para todos os finais de NIS",
     "summary": "O Ministério do Desenvolvimento Social e a Caixa unificaram o calendário de dezembro. Segundo o ministério, as famílias beneficiárias poderão movimentar o pagamento na quinta-feira, 10 de dezembro, qualquer que seja o final do NIS.",
@@ -15165,7 +15165,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ons-capital-natural-reino-unido-07dez2026",
     "title": "Reino Unido estima valor de seus ativos naturais em £ 1,4 trilhão",
     "summary": "O escritório nacional de estatísticas do Reino Unido divulgou em 7 de dezembro que os ativos naturais cobertos por seu levantamento tinham valor econômico estimado de £ 1,4 trilhão em 2024, a preços de 2025. A conta anual dos serviços medidos foi de £ 42 bilhões, uma medida diferente.",
@@ -15182,7 +15182,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "unitedxr-bruxelas-07dez2026",
     "title": "Bruxelas recebe demonstrações e debates sobre realidade estendida",
     "summary": "A conferência UnitedXR Europe está programada para 7 a 9 de dezembro. A agenda da Comissão Europeia inclui demonstrações de projetos financiados pela União Europeia, uma discussão sobre o uso responsável da tecnologia e, no segundo dia, uma sessão sobre óculos inteligentes.",
@@ -15199,7 +15199,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "arquivo-nacional-descreve-ai-testes-dez2026",
     "title": "Arquivo Nacional prepara testes de IA para ajudar a catalogar o acervo",
     "summary": "Depois de concluir uma fase de desenvolvimento, o Arquivo Nacional anunciou que vai testar o Descreve.AI com documentos digitalizados do acervo. A ferramenta sugere nomes, datas, lugares e outros campos de catalogação, apontando os trechos que sustentam cada sugestão.",
@@ -15216,7 +15216,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goiania-vila-emanuelly-acordo-regularizacao-dez2026",
     "brazilRegion": "centro-oeste",
     "title": "Acordo para regularizar a Vila Emanuelly em Goiânia prevê atender 500 famílias",
@@ -15234,7 +15234,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     id: 'cgu-politica-ia-180-dias-dez2026',
     title: 'CGU cria regras para uso de IA e dá 180 dias para adequação',
     summary: 'A Controladoria-Geral da União instituiu sua Política de Ciência de Dados e de Inteligência Artificial, com regras obrigatórias para desenvolvimento, contratação, implantação e uso dessas tecnologias. As soluções em produção ou em desenvolvimento terão 180 dias para se adequar. A norma é a Portaria Normativa SE/CGU nº 303, de 2 de dezembro, publicada no Diário Oficial da União nesta sexta-feira, 4 de dezembro.',
@@ -15242,7 +15242,7 @@ export const editorialItems = [
     category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:15:00-03:00', breaking: false,
     sources: [{ name: 'Tele.Síntese', url: 'https://telesintese.com.br/cgu-estabelece-regras-para-uso-de-ia-e-da-180-dias-para-adequacao/', publishedAt: '2026-12-04' }],
   },
-{
+  {
     id: 'ceia-ufg-mybrain-ia-privada-dez2026',
     title: 'CEIA da UFG e MyBrain.ai investem R$ 3 milhões em IA privada no Brasil',
     summary: 'O Centro de Excelência em Inteligência Artificial da Universidade Federal de Goiás e a startup MyBrain.ai formalizaram uma parceria com aporte de R$ 3 milhões para aprimorar uma tecnologia de cérebro digital, voltada à soberania do conhecimento. A cooperação tem apoio da Embrapii e do Sebrae e mobiliza 16 pesquisadores do CEIA.',
@@ -15250,7 +15250,7 @@ export const editorialItems = [
     category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:14:00-03:00', breaking: false,
     sources: [{ name: 'Brasil Inovador', url: 'https://brasilinovador.com.br/parceria-entre-ceia-ufg-e-mybrain-ai-mobiliza-r-3-milhoes-para-acelerar-inteligencia-artificial-privada-no-brasil/', publishedAt: '2026-12-03' }],
   },
-{
+  {
     id: 'microsoft-elevate-educadores-ia-brasil-dez2026',
     title: 'Microsoft lança comunidade gratuita de IA para educadores no Brasil',
     summary: 'A Microsoft lançou no Brasil a comunidade Microsoft Elevate for Educators, gratuita, para apoiar professores e profissionais da educação no uso eficaz, seguro e responsável da IA. A iniciativa oferece conteúdos em português, formações com certificação, webinars e uma trilha de letramento em IA. No mundo, a comunidade já reúne mais de 100 mil educadores.',
@@ -15258,7 +15258,7 @@ export const editorialItems = [
     category: 'ia', region: 'brasil', publishedAt: '2026-12-04T16:13:00-03:00', breaking: false,
     sources: [{ name: 'Microsoft', url: 'https://news.microsoft.com/source/latam/noticias-da-microsoft/microsoft-amplia-formacao-em-ia-para-educadores-e-lanca-comunidade-dedicada-no-brasil/?lang=pt-br', publishedAt: '2026-12-03' }],
   },
-{
+  {
     id: 'google-gemini-4-live-traducao-dez2026',
     title: 'Google lança Gemini 4 Live com tradução em tempo real em mais de 70 idiomas',
     summary: 'O Google lançou em 2 de dezembro os modelos Gemini 4 Live e Gemini 4 Live Translate. O primeiro conversa por voz e começa a responder em 0,39 segundo, mais de três vezes mais rápido que o anterior. O segundo traduz fala em tempo real em mais de 70 idiomas e começa em menos de dois segundos. Os modelos chegam ao aplicativo Gemini, ao Google Tradutor e ao Google Meet.',
@@ -15269,7 +15269,7 @@ export const editorialItems = [
       { name: 'The Hindu BusinessLine', url: 'https://www.thehindubusinessline.com/info-tech/google-launches-gemini-4-live-cuts-ai-voice-response-time-to-039-seconds/article71771724.ece', publishedAt: '2026-12-03' },
     ],
   },
-{
+  {
     id: 'pagbank-trainee-ia-2027-dez2026',
     brazilRegion: 'sudeste',
     title: 'PagBank abre trainee de 12 meses em IA; inscrições vão até 5 de janeiro',
@@ -15281,7 +15281,7 @@ export const editorialItems = [
       { name: 'Estágio Online', url: 'https://estagioonline.com/oportunidades-de-estagio/pagbank-programa-trainee-ia-dados-inscricoes', publishedAt: '2026-12-04' },
     ],
   },
-{
+  {
     id: 'muse-meta-brasil-chatgpt-dot-plus-2026',
     title: 'Muse estreia no Brasil enquanto ChatGPT Dot chega ao plano Plus',
     summary: 'A Meta lançou o Muse no Brasil em 3 de dezembro. O assistente funciona em português na web e nos aplicativos para Android e iPhone. Também dá para conversar com ele pelo WhatsApp. Segundo a Meta, há uma opção gratuita para tarefas do dia a dia, e os recursos das integrações locais serão liberados aos poucos. Em 2 de dezembro, a OpenAI anunciou a expansão do ChatGPT Dot para assinantes do Plus nas regiões atendidas.',
@@ -15295,7 +15295,7 @@ export const editorialItems = [
       { name: 'Meta: disponibilidade do Muse Charm', url: 'https://about.fb.com/news/2026/12/meet-muse-charm-the-on-the-go-device-made-just-for-your-muse/', publishedAt: '2026-12-03' },
     ],
   },
-{
+  {
     id: 'transicao-criptografia-pos-quantica-2026',
     title: 'EUA e oito empresas defendem acelerar a troca da criptografia',
     summary: 'Em 2 de dezembro, o governo dos Estados Unidos recomendou acelerar a adoção de padrões pós-quânticos e oito empresas de tecnologia apoiaram a orientação. O governo disse que não identifica ameaça imediata e generalizada à criptografia atual.',
@@ -15306,7 +15306,7 @@ export const editorialItems = [
       { name: 'Comunicado das empresas (OpenAI)', url: 'https://openai.com/index/joint-statement-post-quantum-cryptography/', publishedAt: '2026-12-02' },
     ],
   },
-{
+  {
     id: 'camara-credito-bioeconomia-plp-150',
     title: 'Proposta de crédito para bioeconomia segue ao Senado',
     summary: 'A Câmara aprovou o PLP 150/22, que prevê reservar parte dos fundos constitucionais de financiamento do Norte, Nordeste e Centro-Oeste para projetos de bioeconomia. O texto segue ao Senado e ainda não é lei.',
@@ -15314,7 +15314,7 @@ export const editorialItems = [
     category: 'politica', region: 'brasil', publishedAt: '2026-12-03T13:30:00-03:00', breaking: false,
     sources: [{ name: 'Câmara dos Deputados', url: 'https://www.camara.leg.br/noticias/1325317-camara-aprova-projeto-que-cria-a-politica-nacional-de-bioeconomia', publishedAt: '2026-12-02' }],
   },
-{
+  {
     id: 'ai2-agente-pesquisa-dr-tulu-2',
     title: 'Ai2 abre modelo e método de treino para agentes de pesquisa',
     summary: 'O instituto Ai2 apresentou o DR Tulu 2, um agente de pesquisa com 4 bilhões de parâmetros. Também divulgou o DR-Anything, usado para criar os ambientes simulados de treinamento.',
@@ -15322,7 +15322,7 @@ export const editorialItems = [
     category: 'ia', region: 'mundo', publishedAt: '2026-12-03T13:30:00-03:00', breaking: false,
     sources: [{ name: 'Ai2', url: 'https://allenai.org/blog/dr-tulu2', publishedAt: '2026-12-01' }],
   },
-{
+  {
     id: 'olaf-cooperacao-alfandegas-dublin',
     title: 'Autoridades europeias discutem como conter fraudes aduaneiras',
     summary: 'O órgão antifraude da União Europeia e a presidência irlandesa do Conselho reuniram autoridades de alfândega em Dublin. O encontro discutiu riscos emergentes e formas de cooperação entre países.',
@@ -15330,7 +15330,7 @@ export const editorialItems = [
     category: 'economia', region: 'mundo', publishedAt: '2026-12-03T13:30:00-03:00', breaking: false,
     sources: [{ name: 'OLAF', url: 'https://anti-fraud.ec.europa.eu/media-corner/news/olaf-and-irish-presidency-join-forces-combat-customs-fraud-dublin-conference-2026-12-03_en', publishedAt: '2026-12-03' }],
   },
-{
+  {
     id: 'flamengo-ultima-rodada-brasileirao-2026',
     title: 'Flamengo recebe a taça na despedida do Brasileirão',
     summary: 'Com o título já garantido, o Flamengo recebeu a taça no Maracanã após empatar por 0 a 0 com a Chapecoense na 38ª rodada. A rodada final encerrou também as disputas por vagas internacionais e contra o rebaixamento.',
@@ -15338,7 +15338,7 @@ export const editorialItems = [
     category: 'esportes', region: 'brasil', publishedAt: '2026-12-03T13:30:00-03:00', breaking: false,
     sources: [{ name: 'CBF', url: 'https://www.cbf.com.br/futebol-brasileiro/noticias/campeonato-brasileiro-serie-a/a/flamengo-levanta-a-taca-do-brasileirao-2026-diante-de-705-mil-pessoas-no-maracana', publishedAt: '2026-12-03' }],
   },
-{
+  {
     id: 'banco-central-ata-comef-novembro-2026',
     title: 'Banco Central divulga avaliação de estabilidade do sistema financeiro',
     summary: 'A ata da reunião de 24 e 25 de novembro foi divulgada em 2 de dezembro. O Comitê de Estabilidade Financeira manteve em 0% o adicional contracíclico de capital das instituições financeiras.',
@@ -15349,7 +15349,7 @@ export const editorialItems = [
       { name: 'Banco Central: decisão', url: 'https://www.bcb.gov.br/detalhenoticia/21333/nota', publishedAt: '2026-11-25' },
     ],
   },
-{
+  {
     "id": "mpsp-mapeamento-pcc-dezembro-2026",
     "title": "Levantamento do MP paulista identifica integrantes do PCC em 36 países",
     "summary": "Um levantamento do Ministério Público de São Paulo divulgado em reportagem do g1 e da GloboNews nesta sexta (4) identificou integrantes do Primeiro Comando da Capital em 36 países. O número é oito a mais que no mapeamento anterior. A atualização inclui, pela primeira vez, países africanos.",
@@ -15372,7 +15372,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "emenda-142-seguranca-publica-2026",
     "title": "Congresso põe a integração da segurança pública na Constituição",
     "summary": "O Congresso promulgou a Emenda Constitucional 142 em 3 de dezembro. O texto inclui o Sistema Único de Segurança Pública na Constituição e prevê cooperação entre os entes federativos. Na mesma sessão, o presidente assinou a medida provisória que cria o Ministério da Segurança Pública.",
@@ -15389,7 +15389,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "camara-cade-concorrencia-digital-pl4675-2026",
     "title": "Câmara aprova regras para grandes plataformas; texto segue ao Senado",
     "summary": "A Câmara aprovou em 3 de dezembro o PL 4675/25, que propõe criar uma área especializada no Cade para avaliar a concorrência em mercados digitais. Se o texto virar lei, a área fará as análises, mas a decisão sobre obrigações especiais continuará com o tribunal do Cade.",
@@ -15406,7 +15406,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "credito-capital-giro-aviacao-2027",
     "title": "Governo prevê até R$ 3 bilhões em crédito para companhias aéreas",
     "summary": "A medida provisória assinada em 3 de dezembro autoriza financiar despesas correntes de companhias aéreas em 2027. Segundo o Ministério do Turismo, o Banco do Brasil operará a linha e o Conselho Monetário Nacional definirá encargos, prazos e limites.",
@@ -15423,7 +15423,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "brasil-italia-quartas-mundial-sub17-dez2026",
     "title": "Brasil pega a Itália nas quartas do Mundial Sub-17",
     "summary": "A seleção masculina Sub-17 venceu o Marrocos por 2 a 0 em 3 de dezembro. Lucca Caramico e Rodrigo Jr. marcaram. A CBF informou que o próximo jogo será na segunda-feira, 7 de dezembro, no Catar.",
@@ -15440,7 +15440,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ai2-molmo3-espaco-imagens-dez2026",
     "title": "Ai2 libera modelo de IA que estima profundidade em imagens",
     "summary": "O instituto Ai2 apresentou em 3 de dezembro a família Molmo 3. Além de interpretar imagens e texto, os modelos podem estimar a distância até objetos e localizar um mesmo ponto em imagens feitas de ângulos diferentes. O instituto disponibilizou os pesos, dados e código.",
@@ -15457,7 +15457,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mit-guia-auxilio-graduacao-brasileiros-2026",
     "title": "MIT: como funciona o auxílio financeiro à graduação para brasileiros",
     "summary": "Quem se candidata do Brasil pode pedir auxílio financeiro para a graduação no MIT. A universidade avalia a admissão sem considerar a capacidade de pagamento e se compromete a cobrir a necessidade financeira comprovada de quem é admitido. Para famílias com renda anual abaixo de US$ 200 mil e patrimônio típico, bolsas costumam cobrir o valor do curso (tuition). Abaixo de US$ 100 mil, a contribuição esperada dos pais pode ser zero, mas o estudante ainda pode ter uma contribuição própria. A política já vale desde o ano letivo de 2025–2026.",
@@ -15489,7 +15489,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     id: 'oi-assembleia-acionistas-suspensa-dezembro-2026',
     title: 'Justiça suspende assembleia de acionistas da Oi marcada para 8 de dezembro',
     summary: 'A 7ª Vara Empresarial do Rio de Janeiro suspendeu a Assembleia Geral Ordinária da Oi que ocorreria em 8 de dezembro de 2026. A companhia informou a decisão ao mercado no dia 3. O edital de convocação também perdeu efeito até nova decisão judicial, e o comunicado não trouxe uma nova data para a reunião.',
@@ -15501,7 +15501,7 @@ export const editorialItems = [
       { name: 'Times Brasil: pauta da assembleia suspensa', url: 'https://timesbrasil.com.br/brasil/justica-suspende-assembleia-de-acionistas-da-oi/', publishedAt: '2026-12-04' },
     ],
   },
-{
+  {
     "id": "mit-sloan-ia-testar-ideias-de-startup",
     "title": "Agentes de IA aceleram testes de startups, mas o cliente tem a palavra final",
     "summary": "Paul Cheek, professor do MIT Sloan, defende que equipes pequenas usem agentes de IA para explorar mais ideias sem precisar trabalhar em uma por vez. Em vez de apostar de saída em um único produto, uma equipe pode comparar propostas, rascunhar protótipos e preparar entrevistas em paralelo. Isso encurta a preparação do teste, mas não demonstra que existe demanda.",
@@ -15523,7 +15523,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "tse-eleicao-sete-municipios-6dez2026",
     "title": "Sete municípios escolhem prefeitos e vices neste domingo",
     "summary": "A Justiça Eleitoral marcou para 6 de dezembro eleições suplementares em Conchas e Sarutaiá (SP); Buritis, Grupiara e Santo Antônio do Rio Abaixo (MG); Nova Olinda do Maranhão (MA); e São Miguel do Gostoso (RN). A votação está prevista das 8h às 17h.",
@@ -15540,7 +15540,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "cbf-gremio-palmeiras-final-unica-2026",
     "title": "Grêmio e Palmeiras disputam a primeira final em jogo único da Copa do Brasil",
     "summary": "A CBF confirmou o duelo deste domingo, 6 de dezembro, às 16h de Brasília, no Mané Garrincha. A CBF também divulgou os preparativos no estádio para receber as duas torcidas.",
@@ -15557,7 +15557,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "mpsp-data-centers-recomendacoes-jan2027",
     "title": "Ministério Público paulista prepara recomendações para novos data centers",
     "summary": "O Grupo de Atuação Especial de Defesa do Meio Ambiente do Ministério Público de São Paulo espera concluir até o fim de janeiro o estudo que deve orientar recomendações sobre a instalação e a fiscalização dos centros de dados. A informação foi dada pelo promotor responsável à Agência Brasil em 5 de dezembro.",
@@ -15574,7 +15574,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "youtube-musicas-ia-repasses-dez2026",
     "title": "YouTube começa a excluir músicas feitas só por IA dos repasses de assinaturas",
     "summary": "O YouTube anunciou em 4 de dezembro que começou a mudar os repasses de assinaturas para excluir faixas inteiramente geradas por IA. A plataforma também iniciou a oferta de uma ferramenta para identificar imitações da voz cantada de artistas participantes.",
@@ -15596,7 +15596,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "leilao-baterias-824-mw-4dez2026",
     "title": "Segunda rodada de leilão de baterias contrata 824 MW de potência",
     "summary": "O leilão de 4 de dezembro contratou 824,24 MW de potência em sistemas de armazenamento, segundo o Ministério de Minas e Energia. São 24 projetos em sete estados, com investimentos estimados em R$ 5,51 bilhões. Os números se referem à rodada de sexta-feira, não ao total da semana.",
@@ -15613,7 +15613,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "muse-estagio-emprego-linkedin-guia-dez2026",
     "title": "Muse e LinkedIn: como usar a IA para procurar estágios e empregos",
     "summary": "O Muse, agente de IA da Meta lançado no Brasil em 3 de dezembro, está disponível em português. A Meta diz que ele consegue pesquisar na web e organizar tarefas. Para quem busca estágio ou emprego, um uso prático é pedir que reúna vagas públicas do LinkedIn e de páginas de empresas, com links e requisitos. Quando o anúncio exigir login, envie ao agente apenas o trecho necessário para comparar. A Meta não anunciou uma integração oficial com o LinkedIn no lançamento brasileiro.",
@@ -15641,7 +15641,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "telemarketing-piso-2083-jornada-30h-pls447-dez2026",
     "title": "Telemarketing: comissão do Senado aprova proposta de piso de R$ 2.083,91 e jornada de 30 horas",
     "summary": "Em 2 de dezembro, a Comissão de Assuntos Sociais do Senado aprovou um novo texto para o projeto que regulamenta o telemarketing e o teleatendimento (PLS 447/2016). A proposta prevê um piso salarial nacional de R$ 2.083,91 por mês e jornada normal de seis horas diárias e 30 horas semanais. O texto abrange o atendimento presencial e remoto, por telefone e por canais digitais.",
@@ -15663,7 +15663,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "anthropic-stockpilot-oficina-agentes-dica-estudo-2026",
     "title": "Dica de estudo: oficina gratuita da Anthropic mostra como simplificar agentes de IA",
     "summary": "Em uma sessão de cerca de 45 minutos do Code with Claude, Will Steuk, da Anthropic, mostra como reorganizar o StockPilot, um agente fictício de controle de estoque que ficou difícil de manter conforme ganhou funções. A oficina foi realizada em Londres em maio de 2026. A gravação oficial está disponível gratuitamente em inglês.",
@@ -15690,7 +15690,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "gemini-tarefas-gratis-brasil-dez2026",
     "title": "Gemini começa a liberar o modo agêntico Tarefas sem assinatura no Brasil",
     "dek": "No app e na web, o recurso pode organizar informações e acompanhar tarefas em segundo plano. Veja como encontrar a opção.",
@@ -15719,7 +15719,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "google-antigravity-recarrega-cota-gemini-dez2026",
     "title": "Google recarrega cota do Gemini no Antigravity após atingir 5 milhões de usuários semanais",
     "dek": "A recarga foi pontual e vale para o Gemini na ferramenta de programação, não para o app Gemini.",
@@ -15747,7 +15747,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "am-anama-educacao-ambiental-dez2026",
     "title": "Amazonas prevê semana de educação ambiental em seis escolas de Anamã",
     "summary": "O Instituto de Proteção Ambiental do Amazonas anunciou atividades de 7 a 11 de dezembro em seis escolas estaduais e municipais de Anamã, além de ações em comunidades. A programação aborda a prevenção de queimadas e desmatamento.",
@@ -15765,7 +15765,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "ba-seia-parada-migracao-dez2026",
     "title": "Bahia prevê pausa no sistema de licenças ambientais para migrar plataforma",
     "summary": "O Inema programou para 7 de dezembro o início da interrupção do sistema estadual usado para solicitar licenças e outorgas de água. A previsão informada é colocar a nova versão em operação em 4 de janeiro, após testes.",
@@ -15783,7 +15783,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "pr-pss-professores-resultado-dez2026",
     "title": "Paraná prevê resultado final da seleção de professores para 7 de dezembro",
     "summary": "O cronograma retificado da Secretaria da Educação do Paraná prevê a divulgação do resultado final do processo seletivo para professores da rede estadual a partir das 18h de 7 de dezembro. Na mesma data estão previstos resultados definitivos de outras etapas.",
@@ -15801,7 +15801,7 @@ export const editorialItems = [
       }
     ]
   },
-{
+  {
     "id": "goiania-t63-requalificacao-dez2026",
     "category": "economia",
     "region": "brasil",
@@ -15840,7 +15840,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "goiania-petbea-castracao-2027",
     "category": "politica",
     "region": "brasil",
@@ -15879,7 +15879,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "lnf-magnus-tri-2026",
     "category": "esportes",
     "region": "brasil",
@@ -15918,7 +15918,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "naegohyang-asfar-copa-campeoes-2027",
     "category": "esportes",
     "region": "mundo",
@@ -15956,7 +15956,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "china-hh70-descarga-19835",
     "category": "tech",
     "region": "mundo",
@@ -15995,7 +15995,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "copinha-2027-cerrado-corinthians",
     "title": "Cerrado-GO estreia na Copinha contra o Corinthians em 3 de janeiro",
     "dek": "A tabela da Federação Paulista marca a partida para as 11h, em Sorocaba.",
@@ -16038,7 +16038,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "anpd-transparencia-plataformas-despacho-226",
     "title": "ANPD explica quem deve publicar os primeiros relatórios de transparência",
     "dek": "A orientação preliminar alcança plataformas que intermedeiam conteúdo de terceiros, inclusive serviços de IA, acima do limite definido.",
@@ -16081,7 +16081,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "plano-nacional-cultura-sancao-2026",
     "title": "Brasil sanciona Plano Nacional de Cultura para a próxima década",
     "dek": "A lei orienta políticas de acesso à cultura e valorização da diversidade.",
@@ -16124,7 +16124,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "enamed-proficiencia-2026-inep",
     "title": "Enamed: 73% dos concluintes atingiram o nível de proficiência",
     "dek": "O Inep informou que a proporção era de 66,9% na edição anterior.",
@@ -16166,7 +16166,7 @@ export const editorialItems = [
       }
     }
   },
-{
+  {
     "id": "eua-colombia-marco-comercial-dez-2026",
     "title": "Estados Unidos e Colômbia anunciam avanço nas negociações comerciais",
     "dek": "Comunicado conjunto descreve compromissos, sem dizer que novas tarifas já entraram em vigor.",
@@ -16213,6 +16213,8 @@ export const editorialItems = [
       }
     }
   },
+
+
 {
   "id": "google-gemini-4-codigo-incidente-2026-12-30",
   "title": "Google confirma cópia indevida de código de versões do Gemini 4",
@@ -16861,5 +16863,5 @@ export const editorialItems = [
       "importance": "Выбор организатора приближает открытие рабочих мест в государственном секторе Федерального округа. Кандидатам следует дождаться официального объявления."
     }
   }
-}
+},
 ];
