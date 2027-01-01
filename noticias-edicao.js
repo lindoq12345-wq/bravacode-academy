@@ -12,7 +12,7 @@ export const editorialItems = [
     "breaking": false,
     "sources": [
         {
-            "name": "GF Esporte · Adeus de ídolos, vendas milionárias e bola na rede na Arábia: o último giro do futebol em 2026",
+            "name": "GF Esporte · O último giro do futebol em 2026",
             "url": "https://www.gfesporte.com.br/noticias/futebol/adeus-de-dolos-vendas-milion-rias-e-bola-na-rede-na-ar-bia-o-oltimo-giro-do-futebol-em-2026/30535/",
             "publishedAt": "2026-12-31"
         }
