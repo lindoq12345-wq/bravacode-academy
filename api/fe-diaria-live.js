@@ -1,7 +1,7 @@
 // Adaptação do api/youtube-live.js da BravaTV, apenas canais religiosos.
 // A chave fica na configuração de ambiente da Vercel; nunca no cliente.
-// 11 playlistItems + 2 videos.list agrupados por ciclo = 13 unidades;
-// com cache compartilhado de 15 min ~1248 unidades/dia (1 ciclo a cada 15 min).
+// 10 playlistItems + 2 videos.list agrupados por ciclo = 12 unidades;
+// com cache compartilhado de 15 min ~1152 unidades/dia (1 ciclo a cada 15 min).
 export const CHANNELS=Object.freeze([
   {
     "id": "UCfYrK5JU5EznsnK3wQE7iIg",
@@ -25,9 +25,6 @@ export const CHANNELS=Object.freeze([
   {
     "id": "UCBpwS_TPjdLt_FLgl0ZtZAg",
     "preferred": "K9Xcfc8M_7M"
-  },
-  {
-    "id": "UCR7-v7B7Rj-itiNGtajUNdg"
   },
   {
     "id": "UC4zrsx9oCWPANniy23F2iIw"
