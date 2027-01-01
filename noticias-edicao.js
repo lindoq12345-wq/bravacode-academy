@@ -1,45 +1,6 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
-  "id": "salario-minimo-1743-vigencia-2027-01-01",
-  "title": "Salário mínimo de R$ 1.743 entra em vigor neste 1º de janeiro",
-  "dek": "Decreto de dezembro confirma o valor nacional para 2027.",
-  "summary": "O Decreto 13.219, de 23 de dezembro, estabelece que o salário mínimo mensal passa a R$ 1.743 em 1º de janeiro de 2027. O valor diário é R$ 58,10. A vigência do decreto confirma o montante que antes era uma projeção.",
-  "importance": "A mudança estabelece o novo piso nacional; pagamentos e benefícios vinculados a ele seguem as respectivas regras.",
-  "category": "economia",
-  "desk": "em-alta",
-  "region": "brasil",
-  "breaking": false,
-  "publishedAt": "2027-01-01T10:04:00Z",
-  "sources": [
-    {
-      "name": "Presidência da República · Decreto 13.219",
-      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm",
-      "publishedAt": "2026-12-23"
-    }
-  ],
-  "translations": {
-    "en": {
-      "title": "Brazil’s R$1,743 minimum wage takes effect January 1",
-      "dek": "A December decree confirms the national amount for 2027.",
-      "summary": "Decree 13,219 of December 23 sets the monthly minimum wage at R$1,743 from January 1, 2027. The daily rate is R$58.10. The decree taking effect confirms the previously projected amount.",
-      "importance": "The change establishes the new national floor; linked payments and benefits follow their respective rules."
-    },
-    "zh-CN": {
-      "title": "巴西1743雷亚尔最低工资1月1日生效",
-      "dek": "12月发布的法令确认了2027年全国最低工资标准。",
-      "summary": "12月23日第13219号法令规定，自2027年1月1日起月最低工资为1743雷亚尔，日最低工资为58.10雷亚尔。法令生效确认了此前的预测金额。",
-      "importance": "新标准确定全国工资底线，相关款项及福利仍按各自规则执行。"
-    },
-    "ru": {
-      "title": "В Бразилии с 1 января действует минимальная зарплата 1743 реала",
-      "dek": "Декабрьский указ подтверждает общенациональный размер на 2027 год.",
-      "summary": "Указ № 13.219 от 23 декабря устанавливает минимальную месячную зарплату в 1743 реала с 1 января 2027 года. Дневная ставка — 58,10 реала. Вступление указа в силу подтверждает ранее прогнозировавшийся размер.",
-      "importance": "Установлен новый общенациональный минимум; связанные выплаты и пособия регулируются своими правилами."
-    }
-  }
-},
-{
   "id": "comite-harmonizacao-ibs-cbs-2027-01-01",
   "title": "Reforma tributária ganha comitê para alinhar interpretação de IBS e CBS",
   "dek": "Primeira resolução define a composição e o regimento.",
@@ -198,46 +159,6 @@ export const editorialItems = [
   }
 },
 {
-  "id": "seduc-am-concurso-7862-vagas-2027-01-01",
-  "title": "Amazonas abre inscrições para 7.862 vagas na rede estadual de ensino",
-  "dek": "Dois editais recebem candidaturas até 25 de janeiro.",
-  "summary": "A Seduc-AM informou a abertura das inscrições em 29/12. São 6.608 vagas no edital geral e 1.254 no de educação indígena, incluindo professores e funções de apoio. As inscrições online pela Fundação Cesgranrio vão até 25/1/2027.",
-  "importance": "Os interessados devem conferir requisitos, cargos e localidades nos editais correspondentes.",
-  "category": "economia",
-  "desk": "vagas",
-  "region": "brasil",
-  "brazilRegion": "norte",
-  "breaking": false,
-  "publishedAt": "2027-01-01T10:04:00Z",
-  "sources": [
-    {
-      "name": "Secretaria de Educação do Amazonas",
-      "url": "https://seduc.am.gov.br/not%C3%ADcias/6457-governo-do-amazonas-lan%C3%A7a-edital-e-abre-inscri%C3%A7%C3%B5es-para-o-concurso-p%C3%BAblico-da-secretaria-de-educa%C3%A7%C3%A3o.html",
-      "publishedAt": "2026-12-28"
-    }
-  ],
-  "translations": {
-    "en": {
-      "title": "Amazonas opens applications for 7,862 state education jobs",
-      "dek": "Two recruitment notices accept applications through January 25.",
-      "summary": "The state education department announced applications opened December 29. The general notice has 6,608 positions and the Indigenous education notice 1,254, including teachers and support roles. Online applications via Fundação Cesgranrio run through January 25, 2027.",
-      "importance": "Applicants should check eligibility, roles and locations in the relevant notices."
-    },
-    "zh-CN": {
-      "title": "巴西亚马孙州教育系统开放7862个岗位报名",
-      "dek": "两份招聘公告的报名截止日期为1月25日。",
-      "summary": "州教育厅宣布12月29日开始报名。一般招聘公告提供6608个岗位，原住民教育公告提供1254个岗位，包括教师和辅助岗位。通过Fundação Cesgranrio在线报名，截止2027年1月25日。",
-      "importance": "申请者应在相应公告中核实资格、岗位及工作地点。"
-    },
-    "ru": {
-      "title": "Штат Амазонас открыл приём заявок на 7862 рабочие места в образовании",
-      "dek": "Два конкурсных объявления принимают заявки до 25 января.",
-      "summary": "Ведомство образования штата сообщило об открытии приёма 29 декабря. В общем конкурсе 6608 мест, в конкурсе для образования коренных народов — 1254, включая учителей и вспомогательные должности. Онлайн-регистрация через Fundação Cesgranrio до 25 января 2027 года.",
-      "importance": "Кандидатам следует сверить требования, должности и места работы в объявлениях."
-    }
-  }
-},
-{
   "id": "rio-calor-idosos-219-milhoes-2027-01-01",
   "title": "Rio recebe reforço de R$ 21,9 milhões para assistência a idosos no calor",
   "dek": "Ministério da Saúde anunciou recursos extras para atendimento domiciliar.",
@@ -273,50 +194,6 @@ export const editorialItems = [
       "dek": "Минздрав объявил о дополнительных средствах на обслуживание на дому.",
       "summary": "31 декабря Минздрав сообщил о выделении 21,9 млн реалов муниципалитету Рио-де-Жанейро. Планируется расширить визиты на дом, выявление уязвимых людей и консультирование семей в период сильной жары. Ведомство также сообщило о доставке 30 тысяч пакетиков раствора для пероральной регидратации.",
       "importance": "Средства призваны увеличить возможности первичной помощи; реализация зависит от местных служб."
-    }
-  }
-},
-{
-  "id": "para-credito-extraordinario-combate-incendios-2027-01-01",
-  "title": "Oeste do Pará terá reforço de brigadistas e R$ 103,1 milhões em crédito",
-  "dek": "Medidas provisórias de 30/12 ampliam recursos para Ibama e ICMBio.",
-  "summary": "O Ministério da Integração informou em 31/12 que duas medidas provisórias destinaram R$ 103,1 milhões em crédito extraordinário para atividades do Ibama e ICMBio. A comitiva federal anunciou também novo edital de brigadistas e continuidade de apoio à população em Santarém e municípios próximos.",
-  "importance": "É um novo desdobramento das operações de resposta já em curso, não a confirmação de que os incêndios foram extintos.",
-  "category": "politica",
-  "region": "brasil",
-  "brazilRegion": "norte",
-  "breaking": false,
-  "publishedAt": "2027-01-01T10:04:00Z",
-  "sources": [
-    {
-      "name": "Ministério da Integração e Desenvolvimento Regional",
-      "url": "https://www.gov.br/mdr/pt-br/noticias/waldez-integra-missao-interministerial-em-santarem-para-anunciar-mais-brigadistas-e-recursos",
-      "publishedAt": "2026-12-31"
-    },
-    {
-      "name": "Prefeitura de Santarém",
-      "url": "https://santarem.pa.gov.br/noticias/governo-e-administracao/comitiva-federal-anuncia-medidas-apos-demandas-da-prefeitura-de-santarem-sobre-queimadas-ocqplz",
-      "publishedAt": "2026-12-31"
-    }
-  ],
-  "translations": {
-    "en": {
-      "title": "Western Pará to receive more firefighters and R$103.1 million in extraordinary credit",
-      "dek": "December 30 provisional measures increase resources for Ibama and ICMBio.",
-      "summary": "On December 31 the Integration Ministry reported two provisional measures providing R$103.1 million in extraordinary credit for Ibama and ICMBio activities. Federal officials also announced a new recruitment notice for firefighters and continued community support in Santarém and neighboring municipalities.",
-      "importance": "This is a new development in ongoing response operations, not confirmation that fires have been extinguished."
-    },
-    "zh-CN": {
-      "title": "帕拉州西部将增派消防队员并获得1.031亿雷亚尔特别拨款",
-      "dek": "12月30日临时措施增加Ibama和ICMBio资金。",
-      "summary": "一体化部12月31日表示，两项临时措施为Ibama和ICMBio活动提供1.031亿雷亚尔特别拨款。联邦代表团还宣布将发布新的消防队员招聘公告，并继续支持圣塔伦及周边市镇居民。",
-      "importance": "这是现有应对行动的新进展，并不意味着火灾已经扑灭。"
-    },
-    "ru": {
-      "title": "Запад штата Пара получит дополнительных пожарных и 103,1 млн реалов",
-      "dek": "Временные меры от 30 декабря увеличивают ресурсы Ibama и ICMBio.",
-      "summary": "31 декабря Министерство интеграции сообщило о двух временных мерах, выделяющих 103,1 млн реалов чрезвычайного кредита на деятельность Ibama и ICMBio. Федеральная делегация также объявила о новом наборе пожарных и продолжении поддержки населения Сантарена и соседних муниципалитетов.",
-      "importance": "Это новый этап действующих мер по борьбе с пожарами, а не подтверждение их полного тушения."
     }
   }
 },
