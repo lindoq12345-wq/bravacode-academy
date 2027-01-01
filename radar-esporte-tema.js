@@ -6,6 +6,6 @@ const toggle = bindTheme(theme => {
   const next = theme === 'dark' ? 'claro' : 'escuro';
   label.textContent = theme === 'dark' ? 'Escuro' : 'Claro';
   control.setAttribute('aria-label', 'Ativar tema ' + next);
-});
+}, { defaultTheme: 'light' });
 control.hidden = false;
 control.addEventListener('click', toggle);
