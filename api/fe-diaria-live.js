@@ -54,6 +54,12 @@ export function classify(video, channelId, now=Date.now()){
   if(!Number.isFinite(started)||started>now)return null;
   return {videoId:video.id,title:String(video.snippet?.title||'Transmissão oficial').slice(0,200),embeddable:video.status?.embeddable===true};
 }
+export function classifyReplay(video,channelId,now=Date.now()){
+  if(!video||!VIDEO_ID.test(video.id)||video.snippet?.channelId!==channelId||video.status?.privacyStatus!=='public'||video.status?.embeddable!==true)return null;
+  const d=video.liveStreamingDetails,start=Date.parse(d?.actualStartTime),end=Date.parse(d?.actualEndTime);
+  if(video.snippet?.liveBroadcastContent!=='none'||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end>now||now-end>72*3600000)return null;
+  return {videoId:video.id,title:String(video.snippet?.title||'Reprise oficial').slice(0,200),endedAt:new Date(end).toISOString(),embeddable:true};
+}
 async function fetchJson(path, params, key, fetcher){
   const u=new URL(API+'/'+path);
   for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
@@ -83,7 +89,9 @@ export async function collectLive(key, fetcher=fetch, now=Date.now()){
   const channels=lists.map(({c,ids,ok})=>{
     const lives=ids.map(id=>classify(results.get(id),c.id,now)).filter(Boolean);
     const complete=ok&&ids.every(id=>checked.has(id));
-    return {id:c.id,state:lives.length?'live':complete?'offline':'unknown',lives};
+    const state=lives.length?'live':complete?'offline':'unknown';
+    const replays=state==='offline'?ids.map(id=>classifyReplay(results.get(id),c.id,now)).filter(Boolean).sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt)).slice(0,1):[];
+    return {id:c.id,state,lives,replays};
   });
   return {checkedAt:new Date(now).toISOString(),channels};
 }
