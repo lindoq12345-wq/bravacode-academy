@@ -1,7 +1,7 @@
 // Adaptação do api/youtube-live.js da BravaTV, apenas canais religiosos.
 // A chave fica na configuração de ambiente da Vercel; nunca no cliente.
-// 10 playlistItems + 2 videos.list agrupados por ciclo = 12 unidades;
-// com cache compartilhado de 15 min ~1152 unidades/dia (1 ciclo a cada 15 min).
+// 16 playlistItems + até 4 videos.list agrupados por ciclo = 20 unidades;
+// com cache compartilhado de 15 min ~1920 unidades/dia (1 ciclo a cada 15 min).
 export const CHANNELS=Object.freeze([
   {
     "id": "UCfYrK5JU5EznsnK3wQE7iIg",
@@ -37,6 +37,24 @@ export const CHANNELS=Object.freeze([
   },
   {
     "id": "UC1GVT3DIkD32CibVRGpJd5g"
+  },
+  {
+    "id": "UCvBOqRnu4H_xI6vyVFEO3Qw"
+  },
+  {
+    "id": "UC-INGR3vCYeXWK217vFFPeg"
+  },
+  {
+    "id": "UCIOosFcrtBhEwlVeGcYSqiQ"
+  },
+  {
+    "id": "UCXwJsS7O_G5NoPtmRU1QVKA"
+  },
+  {
+    "id": "UCAUglmSESHH79_4vPjL_I-Q"
+  },
+  {
+    "id": "UCVbstcy-kIu5DCGfkmqMHaA"
   }
 ]);
 const VIDEO_ID=/^[A-Za-z0-9_-]{11}$/;
@@ -71,7 +89,7 @@ async function fetchJson(path, params, key, fetcher){
 export async function collectLive(key, fetcher=fetch, now=Date.now()){
   const lists=await Promise.all(CHANNELS.map(async c=>{
     try{
-      const r=await fetchJson('playlistItems',{part:'contentDetails',playlistId:playlistId(c.id),maxResults:5},key,fetcher);
+      const r=await fetchJson('playlistItems',{part:'contentDetails',playlistId:playlistId(c.id),maxResults:10},key,fetcher);
       const ids=(r.items||[]).map(v=>v.contentDetails?.videoId).filter(v=>VIDEO_ID.test(v));
       if(c.preferred&&VIDEO_ID.test(c.preferred))ids.unshift(c.preferred);
       return {c,ids:[...new Set(ids)],ok:true};
