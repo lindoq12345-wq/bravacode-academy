@@ -6,7 +6,7 @@ import handler,{CHANNELS,classify,collectLive,playlistId} from "./api/fe-diaria-
 const now=Date.parse('2027-01-01T18:00:00Z');
 const c=CHANNELS[0];
 const valid={id:'AAAAAAAAAAA',snippet:{title:'Missa',channelId:c.id,liveBroadcastContent:'live'},status:{privacyStatus:'public',embeddable:true},liveStreamingDetails:{actualStartTime:'2027-01-01T17:00:00Z'}};
-test('catálogo único de canais oficiais e preferidos válidos',()=>{assert.equal(CHANNELS.length,11);assert.equal(new Set(CHANNELS.map(c=>c.id)).size,11);for(const c of CHANNELS){assert.match(c.id,CHANNEL_ID);if(c.preferred)assert.match(c.preferred,VIDEO_ID);}assert.equal(playlistId(c.id),'UU'+c.id.slice(2));});
+test('catálogo único de canais oficiais e preferidos válidos',()=>{assert.equal(CHANNELS.length,10);assert.equal(new Set(CHANNELS.map(c=>c.id)).size,10);for(const c of CHANNELS){assert.match(c.id,CHANNEL_ID);if(c.preferred)assert.match(c.preferred,VIDEO_ID);}assert.equal(playlistId(c.id),'UU'+c.id.slice(2));});
 test('live pública e incorporável é permitida',()=>assert.deepEqual(classify(valid,c.id,now),{videoId:'AAAAAAAAAAA',title:'Missa',embeddable:true}));
 test('live bloqueada não libera incorporação',()=>assert.equal(classify({...valid,status:{...valid.status,embeddable:false}},c.id,now).embeddable,false));
 test('gravação encerrada, programada, privada, futura, canal incorreto e vídeo comum não são live',()=>{for(const v of [
@@ -31,3 +31,5 @@ test('API agrupa os IDs, valida propriedade, reconhece todas as lives e não ret
 });
 test('requisição GET com parâmetros é rejeitada antes de consultar a API',async()=>{let status;await handler({method:'GET',url:'/api/fe-live?ids=anything'},{writeHead(s){status=s;return this},end(){}});assert.equal(status,400)});
 test('POST é rejeitado',async()=>{let status;await handler({method:'POST',url:'/api/fe-live'},{writeHead(s){status=s;return this},end(){}});assert.equal(status,405)});
+
+test('canal retirado não está mais no catálogo',()=>assert.equal(CHANNELS.some(c=>c.id==='UCR7-v7B7Rj-itiNGtajUNdg'),false));
