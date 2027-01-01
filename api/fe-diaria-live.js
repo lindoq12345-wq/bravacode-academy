@@ -1,0 +1,110 @@
+// Adaptação do api/youtube-live.js da BravaTV, apenas canais religiosos.
+// A chave fica na configuração de ambiente da Vercel; nunca no cliente.
+// 11 playlistItems + 2 videos.list agrupados por ciclo = 13 unidades;
+// com cache compartilhado de 15 min ~1248 unidades/dia (1 ciclo a cada 15 min).
+export const CHANNELS=Object.freeze([
+  {
+    "id": "UCfYrK5JU5EznsnK3wQE7iIg",
+    "preferred": "4CAmwaFJo6k"
+  },
+  {
+    "id": "UCVrKQMmA2ew9LFzeIDaOFgw",
+    "preferred": "37tiRQro854"
+  },
+  {
+    "id": "UCumLnAQDlMZ_CVbuGNwkgBg",
+    "preferred": "_4XT92o4LyI"
+  },
+  {
+    "id": "UC7MUmXqD_kEChxYFME0bdtg"
+  },
+  {
+    "id": "UC_OaSsAydgSIjUtjYn9qLog",
+    "preferred": "l2_O7pDT0Fg"
+  },
+  {
+    "id": "UCBpwS_TPjdLt_FLgl0ZtZAg",
+    "preferred": "K9Xcfc8M_7M"
+  },
+  {
+    "id": "UCR7-v7B7Rj-itiNGtajUNdg"
+  },
+  {
+    "id": "UC4zrsx9oCWPANniy23F2iIw"
+  },
+  {
+    "id": "UCdB5obv0acug-GcANICp_gA"
+  },
+  {
+    "id": "UCW8b9TqSFP5osoO7oKmojWg"
+  },
+  {
+    "id": "UC1GVT3DIkD32CibVRGpJd5g"
+  }
+]);
+const VIDEO_ID=/^[A-Za-z0-9_-]{11}$/;
+const CHANNEL_ID=/^UC[A-Za-z0-9_-]{22}$/;
+export const CACHE_SECONDS = 900;
+const API = 'https://www.googleapis.com/youtube/v3';
+let cache = null, pending = null;
+export function clearLiveCache(){cache=null;pending=null;}
+export function playlistId(id){return CHANNEL_ID.test(id)?'UU'+id.slice(2):null;}
+export function classify(video, channelId, now=Date.now()){
+  if(!video||!VIDEO_ID.test(video.id)||video.snippet?.channelId!==channelId||video.status?.privacyStatus!=='public')return null;
+  const d=video.liveStreamingDetails;
+  if(!d||d.actualEndTime||video.snippet?.liveBroadcastContent!=='live' || !d.actualStartTime)return null;
+  const started=Date.parse(d.actualStartTime);
+  if(!Number.isFinite(started)||started>now)return null;
+  return {videoId:video.id,title:String(video.snippet?.title||'Transmissão oficial').slice(0,200),embeddable:video.status?.embeddable===true};
+}
+async function fetchJson(path, params, key, fetcher){
+  const u=new URL(API+'/'+path);
+  for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));
+  u.searchParams.set('key',key);
+  const res=await fetcher(u.toString(),{signal:AbortSignal.timeout(9000),redirect:'error'});
+  if(!res.ok)throw Error('Fonte indisponível');
+  return res.json();
+}
+export async function collectLive(key, fetcher=fetch, now=Date.now()){
+  const lists=await Promise.all(CHANNELS.map(async c=>{
+    try{
+      const r=await fetchJson('playlistItems',{part:'contentDetails',playlistId:playlistId(c.id),maxResults:5},key,fetcher);
+      const ids=(r.items||[]).map(v=>v.contentDetails?.videoId).filter(v=>VIDEO_ID.test(v));
+      if(c.preferred&&VIDEO_ID.test(c.preferred))ids.unshift(c.preferred);
+      return {c,ids:[...new Set(ids)],ok:true};
+    }catch{return {c,ids:c.preferred?[c.preferred]:[],ok:false};}
+  }));
+  const ids=[...new Set(lists.flatMap(l=>l.ids))], results=new Map(), checked=new Set();
+  for(let i=0;i<ids.length;i+=50){
+    const group=ids.slice(i,i+50);
+    try{
+      const r=await fetchJson('videos',{part:'snippet,status,liveStreamingDetails',id:group.join(',')},key,fetcher);
+      for(const id of group)checked.add(id);
+      for(const v of r.items||[])if(group.includes(v.id))results.set(v.id,v);
+    }catch{/* Não marca como encerrado o que não conseguiu consultar. */}
+  }
+  const channels=lists.map(({c,ids,ok})=>{
+    const lives=ids.map(id=>classify(results.get(id),c.id,now)).filter(Boolean);
+    const complete=ok&&ids.every(id=>checked.has(id));
+    return {id:c.id,state:lives.length?'live':complete?'offline':'unknown',lives};
+  });
+  return {checkedAt:new Date(now).toISOString(),channels};
+}
+function send(req,res,code,body,seconds=0){
+  res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':seconds?'public, max-age=60, s-maxage='+seconds:'no-store','X-Content-Type-Options':'nosniff'});
+  res.end(req.method==='HEAD'?undefined:JSON.stringify(body));
+}
+export default async function handler(req,res){
+  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD','Cache-Control':'no-store'});res.end();return;}
+  if(new URL(req.url||'/', 'http://localhost').search){send(req,res,400,{error:'invalid_query'});return;}
+  const key=process.env.YOUTUBE_API_KEY;
+  if(!key){send(req,res,503,{error:"youtube_api_key_missing",channels:[]});return;}
+  const now=Date.now();
+  if(cache&&now-cache.at<CACHE_SECONDS*1000){send(req,res,200,cache.value,Math.max(1,Math.floor((CACHE_SECONDS*1000-(now-cache.at))/1000)));return;}
+  try{
+    if(!pending)pending=collectLive(key).finally(()=>{pending=null;});
+    const value=await pending;
+    if(value.channels.every(c=>c.state==='unknown')){send(req,res,503,{error:'youtube_unavailable',channels:value.channels});return;}
+    cache={at:Date.now(),value};send(req,res,200,value,CACHE_SECONDS);
+  }catch{send(req,res,503,{error:'youtube_unavailable',channels:[]});}
+}
