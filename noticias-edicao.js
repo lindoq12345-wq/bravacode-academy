@@ -1,6 +1,540 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "salario-minimo-1743-vigencia-2027-01-01",
+  "title": "Salário mínimo de R$ 1.743 entra em vigor neste 1º de janeiro",
+  "dek": "Decreto de dezembro confirma o valor nacional para 2027.",
+  "summary": "O Decreto 13.219, de 23 de dezembro, estabelece que o salário mínimo mensal passa a R$ 1.743 em 1º de janeiro de 2027. O valor diário é R$ 58,10. A vigência do decreto confirma o montante que antes era uma projeção.",
+  "importance": "A mudança estabelece o novo piso nacional; pagamentos e benefícios vinculados a ele seguem as respectivas regras.",
+  "category": "economia",
+  "desk": "em-alta",
+  "region": "brasil",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Presidência da República · Decreto 13.219",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13219.htm",
+      "publishedAt": "2026-12-23"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil’s R$1,743 minimum wage takes effect January 1",
+      "dek": "A December decree confirms the national amount for 2027.",
+      "summary": "Decree 13,219 of December 23 sets the monthly minimum wage at R$1,743 from January 1, 2027. The daily rate is R$58.10. The decree taking effect confirms the previously projected amount.",
+      "importance": "The change establishes the new national floor; linked payments and benefits follow their respective rules."
+    },
+    "zh-CN": {
+      "title": "巴西1743雷亚尔最低工资1月1日生效",
+      "dek": "12月发布的法令确认了2027年全国最低工资标准。",
+      "summary": "12月23日第13219号法令规定，自2027年1月1日起月最低工资为1743雷亚尔，日最低工资为58.10雷亚尔。法令生效确认了此前的预测金额。",
+      "importance": "新标准确定全国工资底线，相关款项及福利仍按各自规则执行。"
+    },
+    "ru": {
+      "title": "В Бразилии с 1 января действует минимальная зарплата 1743 реала",
+      "dek": "Декабрьский указ подтверждает общенациональный размер на 2027 год.",
+      "summary": "Указ № 13.219 от 23 декабря устанавливает минимальную месячную зарплату в 1743 реала с 1 января 2027 года. Дневная ставка — 58,10 реала. Вступление указа в силу подтверждает ранее прогнозировавшийся размер.",
+      "importance": "Установлен новый общенациональный минимум; связанные выплаты и пособия регулируются своими правилами."
+    }
+  }
+},
+{
+  "id": "comite-harmonizacao-ibs-cbs-2027-01-01",
+  "title": "Reforma tributária ganha comitê para alinhar interpretação de IBS e CBS",
+  "dek": "Primeira resolução define a composição e o regimento.",
+  "summary": "O Ministério da Fazenda informou em 31/12 que foi instalado o Comitê de Harmonização das Administrações Tributárias. São oito titulares: quatro da Receita Federal, dois das administrações estaduais ou distrital e dois das municipais ou distrital. A resolução inicial foi publicada em 30/12; a instância não pode alterar leis.",
+  "importance": "O colegiado busca diminuir orientações contraditórias sobre regras comuns dos dois tributos.",
+  "category": "politica",
+  "region": "brasil",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Ministério da Fazenda",
+      "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/reforma-tributaria-instala-comite-para-unificar-a-interpretacao-dos-novos-tributos",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Tax reform gains committee to align IBS and CBS interpretations",
+      "dek": "Its first resolution establishes membership and procedural rules.",
+      "summary": "On December 31 the Finance Ministry announced the installation of the Tax Administrations Harmonization Committee. Eight members represent the federal tax authority (four), state or district authorities (two), and municipal or district authorities (two). The initial resolution appeared December 30; the committee cannot change laws.",
+      "importance": "The committee aims to reduce conflicting interpretations of common rules governing both taxes."
+    },
+    "zh-CN": {
+      "title": "巴西税改成立委员会，协调IBS和CBS税收规则解释",
+      "dek": "首项决议明确成员和议事规则。",
+      "summary": "财政部12月31日宣布成立税务管理协调委员会。八名正式成员分别来自联邦税务机关（四名）、州或联邦区税务机关（两名）以及市或联邦区税务机关（两名）。首项决议12月30日公布，委员会无权修改法律。",
+      "importance": "该机构旨在减少两种税收共同规则的解释冲突。"
+    },
+    "ru": {
+      "title": "Налоговая реформа Бразилии: создан комитет по толкованию IBS и CBS",
+      "dek": "Первое решение устанавливает состав и регламент.",
+      "summary": "31 декабря Минфин сообщил о создании Комитета по гармонизации налоговых администраций. В него входят восемь членов: четыре представителя федеральной налоговой службы, два представителя налоговых органов штатов или Федерального округа и два представителя муниципальных налоговых органов или округа. Первое решение опубликовано 30 декабря; комитет не вправе менять законы.",
+      "importance": "Комитет призван уменьшить противоречивые толкования общих правил двух налогов."
+    }
+  }
+},
+{
+  "id": "nasa-lei-autorizacao-2026-2027-01-01",
+  "title": "EUA sancionam lei de autorização da NASA com foco na Lua",
+  "dek": "Texto também prevê extensão da ISS até 2032.",
+  "summary": "A Comissão de Comércio do Senado anunciou em 31/12 a sanção da NASA Authorization Act de 2026. Segundo a comissão, a lei autoriza o desenvolvimento de uma base lunar, dá continuidade ao programa Artemis e estende a Estação Espacial Internacional até 2032. A autorização não significa que a base já esteja construída.",
+  "importance": "O marco orienta as prioridades da agência espacial americana para os próximos anos.",
+  "category": "tech",
+  "desk": "tecnologia",
+  "region": "mundo",
+  "country": "eua",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Comissão de Comércio do Senado dos EUA",
+      "url": "https://www.commerce.senate.gov/press/rep/release/president-trump-signs-chairman-cruzs-nasa-authorization-act-into-law/",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "US signs NASA authorization law with lunar focus",
+      "dek": "The law also provides for extending the ISS through 2032.",
+      "summary": "On December 31 the Senate Commerce Committee announced that the 2026 NASA Authorization Act was signed into law. According to the committee, it authorizes development of a lunar base, advances Artemis and extends the International Space Station through 2032. Authorization does not mean the base has been built.",
+      "importance": "The law guides the American space agency’s priorities for coming years."
+    },
+    "zh-CN": {
+      "title": "美国签署NASA授权法，聚焦月球探索",
+      "dek": "法案还规定国际空间站延续至2032年。",
+      "summary": "参议院商务委员会12月31日宣布，2026年NASA授权法已签署成为法律。据该委员会介绍，法案授权建设月球基地、推进阿耳忒弥斯计划，并将国际空间站延续至2032年。授权不代表基地已建成。",
+      "importance": "这项法律为美国航天机构未来数年的工作重点提供指导。"
+    },
+    "ru": {
+      "title": "США подписали закон о полномочиях NASA с акцентом на Луну",
+      "dek": "Закон также предусматривает продление эксплуатации МКС до 2032 года.",
+      "summary": "31 декабря комитет Сената по торговле сообщил о подписании закона NASA Authorization Act 2026. По данным комитета, он разрешает создание лунной базы, продолжение программы Artemis и продление работы МКС до 2032 года. Разрешение не означает, что база уже построена.",
+      "importance": "Закон определяет приоритеты американского космического агентства на ближайшие годы."
+    }
+  }
+},
+{
+  "id": "mutirama-ferias-gratuitas-goiania-2027-01-01",
+  "title": "Goiânia oferece programação de férias com entrada gratuita no Mutirama",
+  "dek": "Celebração de Natal segue até domingo, 3 de janeiro.",
+  "summary": "A GoiâniaTur divulgou em 31/12 opções de lazer na capital. O Natal no Mutirama vai até 3/1, com entrada gratuita e funcionamento das 18h às 23h, segundo o calendário municipal. A agência também indica parques e roteiros a pé ou de bicicleta.",
+  "importance": "Famílias podem escolher passeios locais sem custo de ingresso e consultar a programação oficial.",
+  "category": "economia",
+  "desk": "entretenimento",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Prefeitura de Goiânia · GoiâniaTur",
+      "url": "https://www.goiania.go.gov.br/agora/ferias-em-goiania-capital-tem-roteiros-gratuitos-e-passeios-para-quem-fica-na-cidade",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Goiânia offers holiday activities with free admission at Mutirama",
+      "dek": "The Christmas event continues through Sunday, January 3.",
+      "summary": "On December 31 GoiâniaTur published leisure options in the city. Christmas at Mutirama runs through January 3 with free entry and hours from 6 to 11 p.m., according to the municipal schedule. The agency also suggests parks and walking or cycling routes.",
+      "importance": "Families can choose local outings without admission fees and consult the official schedule."
+    },
+    "zh-CN": {
+      "title": "戈亚尼亚推出假期活动，Mutirama公园免费入场",
+      "dek": "圣诞活动持续至1月3日星期日。",
+      "summary": "戈亚尼亚旅游部门12月31日公布市内休闲选择。根据市政府日程，Mutirama公园圣诞活动持续至1月3日，免费入场，开放时间为18时至23时。旅游部门还推荐公园及步行、骑行路线。",
+      "importance": "家庭可以选择无需门票的本地活动，并查阅官方日程。"
+    },
+    "ru": {
+      "title": "В Гоянии предлагают праздничные прогулки с бесплатным входом в Mutirama",
+      "dek": "Рождественская программа продлится до воскресенья, 3 января.",
+      "summary": "31 декабря городское туристическое ведомство опубликовало варианты досуга. Рождественская программа в Mutirama длится до 3 января, вход свободный, часы работы с 18:00 до 23:00 согласно муниципальному расписанию. Также рекомендованы парки, пешеходные и велосипедные маршруты.",
+      "importance": "Семьи могут выбрать бесплатные местные мероприятия и ознакомиться с официальной программой."
+    }
+  }
+},
+{
+  "id": "ipva-rs-pix-automatico-pendente-2027-01-01",
+  "title": "IPVA 2027 no RS: parcelamento segue por Pix mensal ou bancos",
+  "dek": "Pix Automático ainda não está disponível, segundo a Fazenda estadual.",
+  "summary": "O governo gaúcho informou em 30/12 que o pagamento parcelado do IPVA em seis vezes sem juros continua com novo código Pix a cada mês ou nos bancos credenciados. A adesão depende da primeira parcela até 29/1; a cota única vence em 30/4. O Pix Automático aguarda validações de segurança.",
+  "importance": "O contribuinte deve gerar a cobrança nos canais oficiais e não confiar em boletos recebidos por mensagens.",
+  "category": "economia",
+  "desk": "auto",
+  "region": "brasil",
+  "brazilRegion": "sul",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Governo do Rio Grande do Sul",
+      "url": "https://estado.rs.gov.br/parcelas-do-ipva-2027-poderao-ser-pagas-em-bancos-credenciados",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Rio Grande do Sul vehicle tax installments continue via monthly Pix codes or banks",
+      "dek": "Automatic Pix is not yet available, the state treasury says.",
+      "summary": "On December 30 the state said the six interest-free IPVA installments still require a new Pix code each month or payment through accredited banks. To join, the first installment must be paid by January 29; the single-payment deadline is April 30. Automatic Pix awaits security validation.",
+      "importance": "Taxpayers should generate charges through official channels and disregard bills received by messages."
+    },
+    "zh-CN": {
+      "title": "巴西南里奥格兰德州2027年车辆税仍可按月Pix或银行分期支付",
+      "dek": "州财政部门称Pix自动扣款尚未启用。",
+      "summary": "州政府12月30日表示，车辆税六期免息分期仍需每月生成新的Pix支付码，或通过授权银行缴纳。参加分期须在1月29日前缴纳首期，一次性缴纳截止4月30日。Pix自动扣款仍待安全验证。",
+      "importance": "纳税人应使用官方渠道生成缴费信息，不要相信通过消息发送的账单。"
+    },
+    "ru": {
+      "title": "Транспортный налог в Риу-Гранди-ду-Сул: рассрочка через ежемесячный Pix или банки",
+      "dek": "Автоматический Pix пока недоступен, сообщает казначейство штата.",
+      "summary": "30 декабря власти штата сообщили, что шесть беспроцентных платежей IPVA по-прежнему требуют нового кода Pix каждый месяц либо оплаты через уполномоченные банки. Для участия первый взнос до 29 января, единый платёж до 30 апреля. Автоматический Pix проходит проверки безопасности.",
+      "importance": "Плательщикам следует создавать платёж через официальные каналы и не доверять счетам из сообщений."
+    }
+  }
+},
+{
+  "id": "seduc-am-concurso-7862-vagas-2027-01-01",
+  "title": "Amazonas abre inscrições para 7.862 vagas na rede estadual de ensino",
+  "dek": "Dois editais recebem candidaturas até 25 de janeiro.",
+  "summary": "A Seduc-AM informou a abertura das inscrições em 29/12. São 6.608 vagas no edital geral e 1.254 no de educação indígena, incluindo professores e funções de apoio. As inscrições online pela Fundação Cesgranrio vão até 25/1/2027.",
+  "importance": "Os interessados devem conferir requisitos, cargos e localidades nos editais correspondentes.",
+  "category": "economia",
+  "desk": "vagas",
+  "region": "brasil",
+  "brazilRegion": "norte",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Secretaria de Educação do Amazonas",
+      "url": "https://seduc.am.gov.br/not%C3%ADcias/6457-governo-do-amazonas-lan%C3%A7a-edital-e-abre-inscri%C3%A7%C3%B5es-para-o-concurso-p%C3%BAblico-da-secretaria-de-educa%C3%A7%C3%A3o.html",
+      "publishedAt": "2026-12-29"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Amazonas opens applications for 7,862 state education jobs",
+      "dek": "Two recruitment notices accept applications through January 25.",
+      "summary": "The state education department announced applications opened December 29. The general notice has 6,608 positions and the Indigenous education notice 1,254, including teachers and support roles. Online applications via Fundação Cesgranrio run through January 25, 2027.",
+      "importance": "Applicants should check eligibility, roles and locations in the relevant notices."
+    },
+    "zh-CN": {
+      "title": "巴西亚马孙州教育系统开放7862个岗位报名",
+      "dek": "两份招聘公告的报名截止日期为1月25日。",
+      "summary": "州教育厅宣布12月29日开始报名。一般招聘公告提供6608个岗位，原住民教育公告提供1254个岗位，包括教师和辅助岗位。通过Fundação Cesgranrio在线报名，截止2027年1月25日。",
+      "importance": "申请者应在相应公告中核实资格、岗位及工作地点。"
+    },
+    "ru": {
+      "title": "Штат Амазонас открыл приём заявок на 7862 рабочие места в образовании",
+      "dek": "Два конкурсных объявления принимают заявки до 25 января.",
+      "summary": "Ведомство образования штата сообщило об открытии приёма 29 декабря. В общем конкурсе 6608 мест, в конкурсе для образования коренных народов — 1254, включая учителей и вспомогательные должности. Онлайн-регистрация через Fundação Cesgranrio до 25 января 2027 года.",
+      "importance": "Кандидатам следует сверить требования, должности и места работы в объявлениях."
+    }
+  }
+},
+{
+  "id": "rio-calor-idosos-219-milhoes-2027-01-01",
+  "title": "Rio recebe reforço de R$ 21,9 milhões para assistência a idosos no calor",
+  "dek": "Ministério da Saúde anunciou recursos extras para atendimento domiciliar.",
+  "summary": "Em 31/12 o Ministério da Saúde informou a destinação de R$ 21,9 milhões ao município do Rio de Janeiro. A medida prevê ampliar visitas domiciliares, identificação de pessoas vulneráveis e orientação a famílias durante o calor extremo. A pasta também informou a entrega de 30 mil sachês de reidratação oral.",
+  "importance": "O reforço busca ampliar a capacidade da rede de atenção primária; a execução depende da implementação local.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "sudeste",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Ministério da Saúde",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-saude-destina-r-21-9-milhoes-para-reforcar-cuidado-com-idosos-durante-calor-extremo-no-rio-de-janeiro",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Rio receives R$21.9 million boost for elderly care during extreme heat",
+      "dek": "The Health Ministry announced additional resources for home care.",
+      "summary": "On December 31 the Health Ministry announced R$21.9 million for the city of Rio de Janeiro. The measure aims to expand home visits, identification of vulnerable people and guidance for families during extreme heat. The ministry also reported supplying 30,000 oral rehydration sachets.",
+      "importance": "The funding seeks to increase primary care capacity; delivery depends on local implementation."
+    },
+    "zh-CN": {
+      "title": "里约获2190万雷亚尔拨款，加强极端高温期间老年人照护",
+      "dek": "卫生部宣布为居家医疗提供额外资金。",
+      "summary": "卫生部12月31日宣布向里约热内卢市拨款2190万雷亚尔，用于扩大上门服务、识别易受影响的人群并指导家庭应对极端高温。卫生部还称已交付3万袋口服补液盐。",
+      "importance": "资金旨在提高基层医疗服务能力，实际执行取决于地方落实。"
+    },
+    "ru": {
+      "title": "Рио получит 21,9 млн реалов на помощь пожилым в период жары",
+      "dek": "Минздрав объявил о дополнительных средствах на обслуживание на дому.",
+      "summary": "31 декабря Минздрав сообщил о выделении 21,9 млн реалов муниципалитету Рио-де-Жанейро. Планируется расширить визиты на дом, выявление уязвимых людей и консультирование семей в период сильной жары. Ведомство также сообщило о доставке 30 тысяч пакетиков раствора для пероральной регидратации.",
+      "importance": "Средства призваны увеличить возможности первичной помощи; реализация зависит от местных служб."
+    }
+  }
+},
+{
+  "id": "para-credito-extraordinario-combate-incendios-2027-01-01",
+  "title": "Oeste do Pará terá reforço de brigadistas e R$ 103,1 milhões em crédito",
+  "dek": "Medidas provisórias de 30/12 ampliam recursos para Ibama e ICMBio.",
+  "summary": "O Ministério da Integração informou em 31/12 que duas medidas provisórias destinaram R$ 103,1 milhões em crédito extraordinário para atividades do Ibama e ICMBio. A comitiva federal anunciou também novo edital de brigadistas e continuidade de apoio à população em Santarém e municípios próximos.",
+  "importance": "É um novo desdobramento das operações de resposta já em curso, não a confirmação de que os incêndios foram extintos.",
+  "category": "politica",
+  "region": "brasil",
+  "brazilRegion": "norte",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Ministério da Integração e Desenvolvimento Regional",
+      "url": "https://www.gov.br/mdr/pt-br/noticias/waldez-integra-missao-interministerial-em-santarem-para-anunciar-mais-brigadistas-e-recursos",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "name": "Prefeitura de Santarém",
+      "url": "https://santarem.pa.gov.br/noticias/governo-e-administracao/comitiva-federal-anuncia-medidas-apos-demandas-da-prefeitura-de-santarem-sobre-queimadas-ocqplz",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Western Pará to receive more firefighters and R$103.1 million in extraordinary credit",
+      "dek": "December 30 provisional measures increase resources for Ibama and ICMBio.",
+      "summary": "On December 31 the Integration Ministry reported two provisional measures providing R$103.1 million in extraordinary credit for Ibama and ICMBio activities. Federal officials also announced a new recruitment notice for firefighters and continued community support in Santarém and neighboring municipalities.",
+      "importance": "This is a new development in ongoing response operations, not confirmation that fires have been extinguished."
+    },
+    "zh-CN": {
+      "title": "帕拉州西部将增派消防队员并获得1.031亿雷亚尔特别拨款",
+      "dek": "12月30日临时措施增加Ibama和ICMBio资金。",
+      "summary": "一体化部12月31日表示，两项临时措施为Ibama和ICMBio活动提供1.031亿雷亚尔特别拨款。联邦代表团还宣布将发布新的消防队员招聘公告，并继续支持圣塔伦及周边市镇居民。",
+      "importance": "这是现有应对行动的新进展，并不意味着火灾已经扑灭。"
+    },
+    "ru": {
+      "title": "Запад штата Пара получит дополнительных пожарных и 103,1 млн реалов",
+      "dek": "Временные меры от 30 декабря увеличивают ресурсы Ibama и ICMBio.",
+      "summary": "31 декабря Министерство интеграции сообщило о двух временных мерах, выделяющих 103,1 млн реалов чрезвычайного кредита на деятельность Ibama и ICMBio. Федеральная делегация также объявила о новом наборе пожарных и продолжении поддержки населения Сантарена и соседних муниципалитетов.",
+      "importance": "Это новый этап действующих мер по борьбе с пожарами, а не подтверждение их полного тушения."
+    }
+  }
+},
+{
+  "id": "nubia-terceiro-podio-sao-silvestre-2026-2027-01-01",
+  "title": "Núbia de Oliveira conquista terceiro pódio seguido na São Silvestre",
+  "dek": "Quenianos Sheila Chepkirui e Samwel Mailu venceram as provas de elite.",
+  "summary": "Na corrida de 15 km em São Paulo, em 31/12, a baiana Núbia de Oliveira ficou em terceiro na elite feminina, como em 2024 e 2025. Sheila Chepkirui foi a vencedora e Sisilia Panga chegou em segundo. Entre os homens, venceu Samwel Mailu.",
+  "importance": "O resultado confirma a regularidade de Núbia na prova tradicional; os tempos divulgados pelas fontes variam por poucos segundos.",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "sudeste",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Agência Brasil · entrevista após a corrida",
+      "url": "https://agenciabrasil.ebc.com.br/esportes/noticia/2026-12/foi-minha-melhor-sao-silvestre-diz-brasileira-nubia-de-oliveira",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "name": "Gazeta Esportiva",
+      "url": "https://www.gazetaesportiva.com/sao-silvestre-conteudo/sheila-chepkirui-campea-feminina-sao-silvestre-2026/",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Núbia de Oliveira claims third consecutive São Silvestre podium",
+      "dek": "Kenyan runners Sheila Chepkirui and Samwel Mailu won the elite races.",
+      "summary": "In the 15 km race in São Paulo on December 31, Brazil’s Núbia de Oliveira took third in the women’s elite race, as in 2024 and 2025. Sheila Chepkirui won and Sisilia Panga placed second. Samwel Mailu won the men’s race.",
+      "importance": "The result confirms Núbia’s consistency in the traditional race; reported times vary by a few seconds among sources."
+    },
+    "zh-CN": {
+      "title": "努比娅·德奥利韦拉连续第三次登上圣西尔维斯特赛领奖台",
+      "dek": "肯尼亚选手希拉·切普基鲁伊和萨姆韦尔·迈卢分别夺冠。",
+      "summary": "12月31日，圣保罗举行15公里公路赛。巴西选手努比娅·德奥利韦拉继2024年和2025年后再次获得女子精英组第三名。希拉·切普基鲁伊获得第一，西西莉娅·潘加第二。男子组冠军为萨姆韦尔·迈卢。",
+      "importance": "这一成绩体现了努比娅在传统赛事中的稳定表现；各来源报道的用时相差数秒。"
+    },
+    "ru": {
+      "title": "Нубия де Оливейра третий раз подряд поднялась на пьедестал São Silvestre",
+      "dek": "Кенийцы Шейла Чепкируи и Сэмвел Майлу победили в элитных забегах.",
+      "summary": "31 декабря в Сан-Паулу на дистанции 15 км бразильянка Нубия де Оливейра заняла третье место среди женщин, как в 2024 и 2025 годах. Победила Шейла Чепкируи, второй стала Сисилия Панга. Среди мужчин выиграл Сэмвел Майлу.",
+      "importance": "Результат подтверждает стабильность Нубии в традиционном забеге; данные времени разных источников отличаются на несколько секунд."
+    }
+  }
+},
+{
+  "id": "nba-warriors-wizards-davis-troca-oficial-2027-01-01",
+  "title": "Warriors confirmam chegada de Anthony Davis em troca com Washington",
+  "dek": "Draymond Green deixa Golden State no negócio.",
+  "summary": "Os dois clubes anunciaram em 31/12 a conclusão da negociação. Davis vai aos Warriors; Washington recebe Draymond Green, Moses Moody, Kristaps Porziņģis e uma escolha de primeira rodada do draft de 2032.",
+  "importance": "A transação altera os elencos de duas equipes durante a temporada regular da NBA.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "eua",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Golden State Warriors",
+      "url": "https://www.nba.com/warriors/news/warriors-acquire-anthony-davis",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "name": "Washington Wizards",
+      "url": "https://www.nba.com/wizards/news/wizards-acquire-moses-moody-future-first-round-pick",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Warriors confirm Anthony Davis acquisition from Washington",
+      "dek": "Draymond Green leaves Golden State in the deal.",
+      "summary": "Both teams announced the completed trade on December 31. Davis joins the Warriors; Washington receives Draymond Green, Moses Moody, Kristaps Porziņģis and a 2032 first-round draft pick.",
+      "importance": "The move changes two NBA rosters during the regular season."
+    },
+    "zh-CN": {
+      "title": "勇士正式确认从奇才队引进安东尼·戴维斯",
+      "dek": "德雷蒙德·格林在这笔交易中离开金州。",
+      "summary": "两队12月31日宣布交易完成。戴维斯加盟勇士，华盛顿得到格林、摩西·穆迪、克里斯塔普斯·波尔津吉斯以及2032年首轮选秀权。",
+      "importance": "这笔交易在NBA常规赛期间改变了两队阵容。"
+    },
+    "ru": {
+      "title": "«Голден Стэйт» подтвердил переход Энтони Дэвиса из «Вашингтона»",
+      "dek": "Дреймонд Грин покидает «Уорриорз» в рамках обмена.",
+      "summary": "31 декабря оба клуба объявили о завершении сделки. Дэвис переходит в «Уорриорз»; Вашингтон получает Дреймонда Грина, Мозеса Муди, Кристапса Порзингиса и выбор первого раунда драфта 2032 года.",
+      "importance": "Обмен меняет составы двух команд в ходе регулярного сезона НБА."
+    }
+  }
+},
+{
+  "id": "xi-projecao-pib-china-ano-novo-2027-01-01",
+  "title": "Xi Jinping projeta PIB chinês de cerca de 148 trilhões de yuans em 2026",
+  "dek": "Pronunciamento de fim de ano antecede divulgação oficial das estatísticas.",
+  "summary": "Em 31/12, o presidente chinês apresentou a estimativa do PIB em pronunciamento de Ano-Novo. Segundo a Reuters, Xi também afirmou em outro evento do dia que a expansão anual deve ficar perto de 4,6%. Os números finais ainda não haviam sido divulgados.",
+  "importance": "É uma sinalização sobre o desempenho econômico, não o resultado estatístico definitivo.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "china",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Conselho de Estado da China · discurso de Ano-Novo",
+      "url": "https://english.www.gov.cn/news/202612/31/content_WS6b3667efc6d00ca5f9a0f321.html",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "name": "Reuters",
+      "url": "https://www.reuters.com/world/china/xi-says-china-attains-years-major-economic-goals-expects-growth-about-46-2026-12-31/",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Xi Jinping projects China’s GDP at around 148 trillion yuan for 2026",
+      "dek": "The year-end address precedes official statistical releases.",
+      "summary": "On December 31 China's president presented the GDP estimate in his New Year address. Reuters reported that Xi also said at a separate event that day that annual growth was expected near 4.6%. Final figures had not yet been released.",
+      "importance": "This is an indication of economic performance, not the final statistical result."
+    },
+    "zh-CN": {
+      "title": "习近平预计2026年中国国内生产总值约148万亿元",
+      "dek": "新年讲话先于官方统计数据发布。",
+      "summary": "12月31日，中国国家主席在新年讲话中公布这一国内生产总值估计值。据路透社报道，习近平当天在另一场活动中表示，预计全年增速约4.6%。最终数据当时尚未发布。",
+      "importance": "这是经济表现的初步信号，而非最终统计结果。"
+    },
+    "ru": {
+      "title": "Си Цзиньпин прогнозирует ВВП Китая около 148 трлн юаней за 2026 год",
+      "dek": "Новогоднее обращение прозвучало до публикации официальной статистики.",
+      "summary": "31 декабря председатель КНР озвучил оценку ВВП в новогоднем обращении. Как сообщает Reuters, в другом выступлении в тот же день Си заявил, что ожидает годовой рост примерно на 4,6%. Итоговые данные ещё не были опубликованы.",
+      "importance": "Это предварительный сигнал об экономических результатах, а не окончательная статистика."
+    }
+  }
+},
+{
+  "id": "russia-ucrania-troca-prisioneiros-31dez-2027-01-01",
+  "title": "Rússia e Ucrânia realizam nova troca de prisioneiros na virada",
+  "dek": "Autoridades dos dois lados relataram devolução de 350 militares de cada país.",
+  "summary": "A Associated Press informou em 31/12 que autoridades russas e ucranianas confirmaram a troca de 350 prisioneiros de cada lado na Belarus (Bielorrússia). Houve uma troca de igual quantidade no dia anterior. A operação coincidiu com uma trégua temporária de Ano-Novo; relatos de violações não foram verificados independentemente pela agência.",
+  "importance": "A libertação tem importância humanitária, mas não representa um acordo de paz definitivo.",
+  "category": "politica",
+  "region": "mundo",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Associated Press",
+      "url": "https://apnews.com/article/russia-ukraine-war-ceasefire-prisoner-exchange-bd174b4676c52a669054ea42af13f14a",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "name": "Presidência da Ucrânia · contexto da negociação",
+      "url": "https://president.gov.ua/en/news/prezidenti-ukrayini-ta-ssha-obgovorili-obmin-polonenimi-i-pr-107789",
+      "publishedAt": "2026-12-11"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Russia and Ukraine conduct another prisoner exchange at year-end",
+      "dek": "Officials on both sides reported the return of 350 service members from each country.",
+      "summary": "On December 31 the Associated Press reported that Russian and Ukrainian officials confirmed an exchange of 350 prisoners from each side in Belarus. A same-sized exchange took place the previous day. It coincided with a temporary New Year truce; the agency did not independently verify reports of violations.",
+      "importance": "The release has humanitarian significance, but is not a lasting peace agreement."
+    },
+    "zh-CN": {
+      "title": "俄罗斯和乌克兰在年末再次交换战俘",
+      "dek": "双方官员称各有350名军人获释。",
+      "summary": "美联社12月31日报道，俄罗斯和乌克兰官员确认在白俄罗斯分别交换350名战俘。前一天也进行了同等规模的交换。行动与新年临时停火重合，美联社未能独立核实有关违反停火的报告。",
+      "importance": "释放战俘具有重要人道意义，但并不构成持久和平协议。"
+    },
+    "ru": {
+      "title": "Россия и Украина провели новый обмен пленными в конце года",
+      "dek": "Власти обеих сторон сообщили о возвращении 350 военнослужащих каждой страны.",
+      "summary": "31 декабря Associated Press сообщило, что российские и украинские власти подтвердили обмен 350 пленными с каждой стороны в Беларуси. Накануне состоялся такой же обмен. Он совпал с временным новогодним перемирием; сообщения о нарушениях агентство независимо не подтвердило.",
+      "importance": "Освобождение имеет гуманитарное значение, но не означает окончательного мирного соглашения."
+    }
+  }
+},
+{
+  "id": "bahia-verao-turismo-rodoviaria-ferry-2027-01-01",
+  "title": "Bahia amplia atendimento a turistas em janeiro",
+  "dek": "Rodoviária e ferry-boat de Salvador terão ações a partir de 8 de janeiro.",
+  "summary": "A Secretaria de Turismo da Bahia informou em 31/12 que o receptivo já realizado no aeroporto de Salvador será estendido à rodoviária e ao ferry-boat em 8/1. O projeto reúne informações sobre eventos das 13 zonas turísticas e prevê programação até 31/3.",
+  "importance": "A iniciativa facilita o acesso de visitantes a informações oficiais durante a alta temporada.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "nordeste",
+  "breaking": false,
+  "publishedAt": "2027-01-01T10:04:00Z",
+  "sources": [
+    {
+      "name": "Governo da Bahia · Setur",
+      "url": "https://www.ba.gov.br/comunicacao/noticias/2026-12/386878/projeto-verao-bahia-amplia-acoes-de-acolhimento-aos-turistas-na-alta",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Bahia expands visitor assistance in January",
+      "dek": "Salvador's bus terminal and ferry system will join the program from January 8.",
+      "summary": "On December 31 Bahia's tourism department said the welcome service already operating at Salvador airport would extend to the bus terminal and ferry on January 8. The project provides information on events in 13 tourist zones and plans activities through March 31.",
+      "importance": "The initiative helps visitors access official information during the peak season."
+    },
+    "zh-CN": {
+      "title": "巴伊亚州1月扩大游客接待服务",
+      "dek": "萨尔瓦多长途汽车站和渡轮系统1月8日起加入项目。",
+      "summary": "巴伊亚州旅游部门12月31日宣布，已在萨尔瓦多机场开展的接待服务将于1月8日扩展至长途汽车站和渡轮。项目提供13个旅游区域的活动信息，活动计划持续至3月31日。",
+      "importance": "该项目有助于游客在旅游旺季获取官方信息。"
+    },
+    "ru": {
+      "title": "Баия расширяет обслуживание туристов в январе",
+      "dek": "Автовокзал и паромная система Салвадора подключатся к программе с 8 января.",
+      "summary": "31 декабря ведомство туризма Баии сообщило, что действующая в аэропорту Салвадора служба приёма туристов с 8 января появится также на автовокзале и пароме. Проект предоставляет информацию о мероприятиях в 13 туристических зонах и рассчитан до 31 марта.",
+      "importance": "Инициатива помогает туристам получать официальную информацию в высокий сезон."
+    }
+  }
+},
+{
     "id": "xiaomi-robotics-2-robos-generalistas-2026-12-31",
     "title": "Xiaomi apresenta IA para robôs que trabalharam por 20 horas consecutivas",
     "dek": "O Xiaomi-Robotics-2 demonstrou mais de 200 tarefas em ambientes inéditos; a empresa planeja abrir o modelo e oferecer acesso via API.",
