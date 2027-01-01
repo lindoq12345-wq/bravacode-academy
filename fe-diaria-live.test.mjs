@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 const VIDEO_ID=/^[A-Za-z0-9_-]{11}$/;
 const CHANNEL_ID=/^UC[A-Za-z0-9_-]{22}$/;
-import handler,{CHANNELS,classify,collectLive,playlistId} from "./api/fe-diaria-live.js";
+import handler,{CHANNELS,classify,classifyReplay,collectLive,playlistId} from "./api/fe-diaria-live.js";
 const now=Date.parse('2027-01-01T18:00:00Z');
 const c=CHANNELS[0];
 const valid={id:'AAAAAAAAAAA',snippet:{title:'Missa',channelId:c.id,liveBroadcastContent:'live'},status:{privacyStatus:'public',embeddable:true},liveStreamingDetails:{actualStartTime:'2027-01-01T17:00:00Z'}};
@@ -33,3 +33,14 @@ test('requisição GET com parâmetros é rejeitada antes de consultar a API',as
 test('POST é rejeitado',async()=>{let status;await handler({method:'POST',url:'/api/fe-live'},{writeHead(s){status=s;return this},end(){}});assert.equal(status,405)});
 
 test('canal retirado não está mais no catálogo',()=>assert.equal(CHANNELS.some(c=>c.id==='UCR7-v7B7Rj-itiNGtajUNdg'),false));
+
+test('reprise exige live encerrada há até 72h, pública, incorporável e do canal correto',()=>{
+ const v={...valid,snippet:{...valid.snippet,liveBroadcastContent:'none'},liveStreamingDetails:{actualStartTime:'2027-01-01T16:00:00Z',actualEndTime:'2027-01-01T17:00:00Z'}};
+ assert.equal(classifyReplay(v,c.id,now).videoId,v.id);
+ for(const x of [valid,{...v,liveStreamingDetails:undefined},{...v,status:{...v.status,embeddable:false}},{...v,status:{...v.status,privacyStatus:'private'}},{...v,snippet:{...v.snippet,channelId:CHANNELS[1].id}},{...v,liveStreamingDetails:{actualStartTime:'2026-12-27T16:00:00Z',actualEndTime:'2026-12-27T17:00:00Z'}},{...v,liveStreamingDetails:{actualStartTime:'2027-01-01T16:00:00Z',actualEndTime:'2027-01-01T19:00:00Z'}}])assert.equal(classifyReplay(x,c.id,now),null);
+});
+test('reprises nunca são entregues quando canal está ao vivo ou consulta incompleta',async()=>{
+ const archive={...valid,id:'CCCCCCCCCCC',snippet:{...valid.snippet,liveBroadcastContent:'none'},liveStreamingDetails:{actualStartTime:'2027-01-01T16:00:00Z',actualEndTime:'2027-01-01T17:00:00Z'}};
+ const fixture=(isLive,fail)=>async url=>{const u=new URL(url);if(u.pathname.endsWith('/playlistItems')){if(fail&&u.searchParams.get('playlistId')===playlistId(c.id))throw Error();return {ok:true,json:async()=>({items:u.searchParams.get('playlistId')===playlistId(c.id)?[{contentDetails:{videoId:archive.id}},{contentDetails:{videoId:valid.id}}]:[]})}};return {ok:true,json:async()=>({items:isLive?[archive,valid]:[archive]})}};
+ for(const [isLive,fail,expected] of [[false,false,1],[true,false,0],[false,true,0]]){const d=await collectLive('test',fixture(isLive,fail),now);assert.equal(d.channels[0].replays.length,expected);}
+});
