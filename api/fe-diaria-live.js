@@ -52,10 +52,10 @@ export function classify(video, channelId, now=Date.now()){
   if(!d||d.actualEndTime||video.snippet?.liveBroadcastContent!=='live' || !d.actualStartTime)return null;
   const started=Date.parse(d.actualStartTime);
   if(!Number.isFinite(started)||started>now)return null;
-  return {videoId:video.id,title:String(video.snippet?.title||'Transmissão oficial').slice(0,200),embeddable:video.status?.embeddable===true};
+  return {videoId:video.id,title:String(video.snippet?.title||'Transmissão oficial').slice(0,200),embeddable:video.status?.embeddable===true&&video.status?.madeForKids===false};
 }
 export function classifyReplay(video,channelId,now=Date.now()){
-  if(!video||!VIDEO_ID.test(video.id)||video.snippet?.channelId!==channelId||video.status?.privacyStatus!=='public'||video.status?.embeddable!==true)return null;
+  if(!video||!VIDEO_ID.test(video.id)||video.snippet?.channelId!==channelId||video.status?.privacyStatus!=='public'||(video.status?.embeddable!==true||video.status?.madeForKids!==false))return null;
   const d=video.liveStreamingDetails,start=Date.parse(d?.actualStartTime),end=Date.parse(d?.actualEndTime);
   if(video.snippet?.liveBroadcastContent!=='none'||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end>now||now-end>72*3600000)return null;
   return {videoId:video.id,title:String(video.snippet?.title||'Reprise oficial').slice(0,200),endedAt:new Date(end).toISOString(),embeddable:true};
@@ -93,7 +93,7 @@ export async function collectLive(key, fetcher=fetch, now=Date.now()){
     const replays=state==='offline'?ids.map(id=>classifyReplay(results.get(id),c.id,now)).filter(Boolean).sort((a,b)=>Date.parse(b.endedAt)-Date.parse(a.endedAt)).slice(0,1):[];
     return {id:c.id,state,lives,replays};
   });
-  return {checkedAt:new Date(now).toISOString(),channels};
+  return {checkedAt:new Date(now).toISOString(),contentSafety:'non-child-confirmed',channels};
 }
 function send(req,res,code,body,seconds=0){
   res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':seconds?'public, max-age=60, s-maxage='+seconds:'no-store','X-Content-Type-Options':'nosniff'});

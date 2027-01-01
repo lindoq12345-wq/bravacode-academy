@@ -5,7 +5,7 @@ const CHANNEL_ID=/^UC[A-Za-z0-9_-]{22}$/;
 import handler,{CHANNELS,classify,classifyReplay,collectLive,playlistId} from "./api/fe-diaria-live.js";
 const now=Date.parse('2027-01-01T18:00:00Z');
 const c=CHANNELS[0];
-const valid={id:'AAAAAAAAAAA',snippet:{title:'Missa',channelId:c.id,liveBroadcastContent:'live'},status:{privacyStatus:'public',embeddable:true},liveStreamingDetails:{actualStartTime:'2027-01-01T17:00:00Z'}};
+const valid={id:'AAAAAAAAAAA',snippet:{title:'Missa',channelId:c.id,liveBroadcastContent:'live'},status:{privacyStatus:'public',embeddable:true,madeForKids:false},liveStreamingDetails:{actualStartTime:'2027-01-01T17:00:00Z'}};
 test('catálogo único de canais oficiais e preferidos válidos',()=>{assert.equal(CHANNELS.length,10);assert.equal(new Set(CHANNELS.map(c=>c.id)).size,10);for(const c of CHANNELS){assert.match(c.id,CHANNEL_ID);if(c.preferred)assert.match(c.preferred,VIDEO_ID);}assert.equal(playlistId(c.id),'UU'+c.id.slice(2));});
 test('live pública e incorporável é permitida',()=>assert.deepEqual(classify(valid,c.id,now),{videoId:'AAAAAAAAAAA',title:'Missa',embeddable:true}));
 test('live bloqueada não libera incorporação',()=>assert.equal(classify({...valid,status:{...valid.status,embeddable:false}},c.id,now).embeddable,false));
@@ -44,3 +44,5 @@ test('reprises nunca são entregues quando canal está ao vivo ou consulta incom
  const fixture=(isLive,fail)=>async url=>{const u=new URL(url);if(u.pathname.endsWith('/playlistItems')){if(fail&&u.searchParams.get('playlistId')===playlistId(c.id))throw Error();return {ok:true,json:async()=>({items:u.searchParams.get('playlistId')===playlistId(c.id)?[{contentDetails:{videoId:archive.id}},{contentDetails:{videoId:valid.id}}]:[]})}};return {ok:true,json:async()=>({items:isLive?[archive,valid]:[archive]})}};
  for(const [isLive,fail,expected] of [[false,false,1],[true,false,0],[false,true,0]]){const d=await collectLive('test',fixture(isLive,fail),now);assert.equal(d.channels[0].replays.length,expected);}
 });
+
+test('somente reprodução de conteúdo com status não infantil confirmado',()=>{for(const flag of [true,undefined]){const v={...valid,status:{...valid.status,madeForKids:flag}};assert.equal(classify(v,c.id,now).embeddable,false);const archive={...v,snippet:{...v.snippet,liveBroadcastContent:'none'},liveStreamingDetails:{actualStartTime:'2027-01-01T16:00:00Z',actualEndTime:'2027-01-01T17:00:00Z'}};assert.equal(classifyReplay(archive,c.id,now),null);}});
