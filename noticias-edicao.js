@@ -213,7 +213,7 @@ export const editorialItems = [
     {
       "name": "Secretaria de Educação do Amazonas",
       "url": "https://seduc.am.gov.br/not%C3%ADcias/6457-governo-do-amazonas-lan%C3%A7a-edital-e-abre-inscri%C3%A7%C3%B5es-para-o-concurso-p%C3%BAblico-da-secretaria-de-educa%C3%A7%C3%A3o.html",
-      "publishedAt": "2026-12-29"
+      "publishedAt": "2026-12-28"
     }
   ],
   "translations": {
