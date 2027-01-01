@@ -1,7 +1,7 @@
 // Adaptação do api/youtube-live.js da BravaTV, apenas canais religiosos.
 // A chave fica na configuração de ambiente da Vercel; nunca no cliente.
-// 16 playlistItems + até 4 videos.list agrupados por ciclo = 20 unidades;
-// com cache compartilhado de 15 min ~1920 unidades/dia (1 ciclo a cada 15 min).
+// 24 playlistItems + até 5 videos.list agrupados por ciclo = 29 unidades;
+// com cache compartilhado de 15 min ~2784 unidades/dia (1 ciclo a cada 15 min).
 export const CHANNELS=Object.freeze([
   {
     "id": "UCfYrK5JU5EznsnK3wQE7iIg",
@@ -55,7 +55,15 @@ export const CHANNELS=Object.freeze([
   },
   {
     "id": "UCVbstcy-kIu5DCGfkmqMHaA"
-  }
+  },
+  {"id":"UCq7QhnR3nvvnzF_9MwrqnsA","preferred":"PNhVhmkyqFw"},
+  {"id":"UCKdKqdPhuSzEmiYiM1bQ89w"},
+  {"id":"UC9_P8UgE6lExmkrzH4g2L8A"},
+  {"id":"UCox7QdNwvjJcqMbWp2M3fdw","preferred":"MYR-TCl9zyE"},
+  {"id":"UCILw5I5fCce9B0npA5s8Yag"},
+  {"id":"UClQVpDkRWOHR8wAktRFHEUQ"},
+  {"id":"UCoX-rEfA140B2ouk10BGcGQ"},
+  {"id":"UCEez5_ZNq-qLFyNTPki_Wfw"}
 ]);
 const VIDEO_ID=/^[A-Za-z0-9_-]{11}$/;
 const CHANNEL_ID=/^UC[A-Za-z0-9_-]{22}$/;
