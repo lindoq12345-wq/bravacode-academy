@@ -1,6 +1,442 @@
 // Edição autoral. A data de publicação do Radar não substitui a data de cada fonte.
 export const editorialItems = [
 {
+  "id": "ldo-2027-sancao-meta-fiscal-2027-01-02",
+  "title": "LDO de 2027 entra em cena com meta de superávit de R$ 73,2 bilhões",
+  "dek": "Lei sancionada em 31 de dezembro estabelece parâmetros para o orçamento federal.",
+  "summary": "A Lei 15.623 fixa a meta de resultado primário positivo de R$ 73,2 bilhões para o Governo Central em 2027. O intervalo de tolerância previsto no artigo 2º vai de R$ 36,6 bilhões a R$ 109,8 bilhões. A meta orienta o orçamento e não representa resultado já obtido.",
+  "importance": "O texto é referência para a execução das contas públicas e permite acompanhar o resultado fiscal ao longo do ano.",
+  "category": "politica",
+  "region": "brasil",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Presidência da República — Lei 15.623",
+      "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15623.htm",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil's 2027 budget guidelines set a R$73.2 billion primary surplus target",
+      "dek": "The law signed on December 31 sets federal budget parameters.",
+      "summary": "Law 15,623 establishes a R$73.2 billion primary surplus target for the central government in 2027. Article 2 sets a tolerance interval from R$36.6 billion to R$109.8 billion. The target guides the budget and is not an achieved result.",
+      "importance": "The law guides public finances and provides a benchmark for monitoring fiscal outcomes throughout the year."
+    },
+    "zh-CN": {
+      "title": "巴西2027年预算指导法设定732亿雷亚尔初级财政盈余目标",
+      "dek": "去年12月31日签署的法律规定联邦预算参数。",
+      "summary": "第15623号法律规定2027年中央政府初级财政盈余目标为732亿雷亚尔。第二条规定的容许区间为366亿至1098亿雷亚尔。目标用于指导预算，并非已经实现的结果。",
+      "importance": "该法是执行公共预算和跟踪全年财政结果的依据。"
+    },
+    "ru": {
+      "title": "Бюджетные ориентиры Бразилии на 2027 год: цель первичного профицита 73,2 млрд реалов",
+      "dek": "Закон от 31 декабря устанавливает параметры федерального бюджета.",
+      "summary": "Закон № 15.623 устанавливает цель первичного профицита центрального правительства на 2027 год в 73,2 млрд реалов. Допустимый диапазон по статье 2 составляет 36,6–109,8 млрд реалов. Это бюджетная цель, а не достигнутый показатель.",
+      "importance": "Закон задаёт ориентир для исполнения бюджета и мониторинга государственных финансов."
+    }
+  }
+},
+{
+  "id": "avaliacao-ambiental-bacias-nordeste-2027-01-02",
+  "title": "Avaliação ambiental delimita áreas para oferta de petróleo e gás no Nordeste",
+  "dek": "Estudo de duas bacias marítimas pode orientar a oferta de 29 blocos.",
+  "summary": "O MME informou em 1º de janeiro que a primeira avaliação ambiental de área sedimentar do país foi publicada em 31/12. O trabalho abrange Sergipe-Alagoas e Jacuípe: 76,6% da área estudada foi considerada apta para oferta. Cada projeto continua sujeito a licenciamento ambiental.",
+  "importance": "A decisão permite avançar no planejamento de futuras ofertas de blocos, sem autorizar automaticamente a exploração.",
+  "category": "economia",
+  "region": "brasil",
+  "brazilRegion": "nordeste",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Ministério de Minas e Energia",
+      "url": "https://www.gov.br/mme/pt-br/assuntos/noticias/avaliacao-ambiental-inedita-abre-caminho-para-a-oferta-de-29-blocos-de-petroleo-e-gas-no-nordeste",
+      "publishedAt": "2027-01-01"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Environmental assessment defines potential oil and gas areas in northeastern Brazil",
+      "dek": "A study of two offshore basins may guide the offering of 29 blocks.",
+      "summary": "On January 1 the Energy Ministry reported that Brazil's first sedimentary area environmental assessment was published on December 31. It covers Sergipe-Alagoas and Jacuípe: 76.6% of the area studied was deemed suitable for offering. Individual projects still require environmental licensing.",
+      "importance": "The decision advances planning for future block offerings without automatically authorizing exploration."
+    },
+    "zh-CN": {
+      "title": "巴西东北部油气区块环境评估划定可供出让区域",
+      "dek": "两处海上盆地的研究有望为29个区块的出让提供依据。",
+      "summary": "能源部1月1日通报，巴西首份沉积区环境评估于12月31日公布，涵盖塞尔希培－阿拉戈斯和雅库伊佩盆地。研究区域的76.6%被认为适宜出让。具体项目仍须履行环境许可程序。",
+      "importance": "该决定推进未来区块出让规划，但并不意味着自动批准勘探。"
+    },
+    "ru": {
+      "title": "Экологическая оценка определила районы возможной разработки нефти и газа на северо-востоке Бразилии",
+      "dek": "Исследование двух морских бассейнов может помочь при выставлении 29 участков.",
+      "summary": "1 января Минэнерго сообщило о публикации 31 декабря первой в стране экологической оценки осадочной области. Она охватывает бассейны Сержипи-Алагоас и Жакуипи: 76,6% исследованной территории признаны пригодными для предложения участков. Каждый проект по-прежнему подлежит экологическому лицензированию.",
+      "importance": "Решение продвигает планирование будущих предложений участков, но не разрешает автоматически их освоение."
+    }
+  }
+},
+{
+  "id": "inss-prazo-biometria-junho-2027-01-02",
+  "title": "INSS mantém dispensa de biometria para determinados pedidos até junho",
+  "dek": "A prorrogação não equivale a uma dispensa geral para aposentadorias.",
+  "summary": "Desde 31 de dezembro, a Portaria Conjunta 86 mantém a dispensa até 30/6/2027 para pedidos de salário-maternidade, salário-paternidade, afastamento protetivo, benefício por incapacidade e pensão por morte. Pedidos de aposentadoria em geral continuam sujeitos à exigência, observadas as exceções previstas.",
+  "importance": "Antes de requerer um benefício, o cidadão deve confirmar a regra aplicável pelos canais oficiais.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "em-alta",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Ministério da Previdência Social",
+      "url": "https://www.gov.br/previdencia/pt-br/noticias/2026/dezembro/varios-beneficios-do-inss-seguem-sem-a-exigencia-de-biometria-ate-30-de-junho-de-2027/",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil's INSS extends biometric exemption for certain applications through June",
+      "dek": "The extension is not a blanket exemption for retirement claims.",
+      "summary": "Since December 31, Joint Ordinance 86 has extended the exemption until June 30, 2027 for maternity and paternity benefits, protective leave, disability benefits and survivor pensions. Retirement applications generally still require biometrics, subject to applicable exceptions.",
+      "importance": "Applicants should check the rule for their benefit through official channels before submitting a claim."
+    },
+    "zh-CN": {
+      "title": "巴西社保局部分待遇申请的生物识别豁免延至6月底",
+      "dek": "延期并非针对退休金申请的普遍豁免。",
+      "summary": "自12月31日起，第86号联合行政令将产假津贴、陪产假津贴、保护性离岗待遇、失能待遇及遗属抚恤金的申请豁免延至2027年6月30日。退休金申请通常仍需生物识别登记，法定例外除外。",
+      "importance": "申请人应在提交前向官方渠道确认相应待遇的具体规定。"
+    },
+    "ru": {
+      "title": "Бразильский INSS продлил освобождение от биометрии для некоторых заявлений до июня",
+      "dek": "Продление не означает общего освобождения для пенсионных заявлений.",
+      "summary": "С 31 декабря совместное постановление № 86 сохраняет освобождение до 30 июня 2027 года для пособий по материнству и отцовству, защитного отпуска, нетрудоспособности и потере кормильца. Для заявлений на пенсию биометрия обычно по-прежнему обязательна с учётом исключений.",
+      "importance": "Перед подачей заявления следует уточнить правила для конкретного пособия через официальные каналы."
+    }
+  }
+},
+{
+  "id": "receita-cfc-conexao-rtc-ia-2027-01-02",
+  "title": "Receita e CFC usam IA com revisão técnica para tirar dúvidas tributárias",
+  "dek": "Plataforma Conexão RTC reúne respostas voltadas a profissionais da contabilidade.",
+  "summary": "O Ministério da Fazenda apresentou em 31/12 uma ferramenta do portal Conexão RTC desenvolvida pelo CFC com a Receita, Fenacon e Sebrae. O sistema utiliza IA e uma base de 152 normas e documentos; especialistas revisam o conteúdo. As respostas são orientativas, não substituem a legislação.",
+  "importance": "A iniciativa exemplifica como combinar automação com revisão humana em informações técnicas.",
+  "category": "ia",
+  "region": "brasil",
+  "desk": "tecnologia",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Ministério da Fazenda",
+      "url": "https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-cfc-disponibilizam-perguntas-e-respostas-sobre-a-reforma-tributaria-com-apoio-de-inteligencia-artificial",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Brazil's tax authority and accounting council use AI with expert review for tax questions",
+      "dek": "The Conexão RTC platform provides guidance for accounting professionals.",
+      "summary": "On December 31 the Finance Ministry presented a Conexão RTC tool developed by CFC with the tax authority, Fenacon and Sebrae. It uses AI and a knowledge base of 152 rules and documents; specialists review content. The guidance does not replace legislation.",
+      "importance": "The initiative illustrates combining automation and human review for technical information."
+    },
+    "zh-CN": {
+      "title": "巴西税务局与会计委员会利用人工智能及专家审核解答税务问题",
+      "dek": "Conexão RTC平台为会计专业人员提供指引。",
+      "summary": "财政部12月31日介绍了由会计委员会联合税务局、Fenacon及Sebrae开发的平台工具。系统使用人工智能和包含152项法规及文件的知识库，内容由专家审核。答复仅供指引，不能替代法律。",
+      "importance": "该举措展示了技术信息服务中自动化与人工审核如何结合。"
+    },
+    "ru": {
+      "title": "Налоговая служба и совет бухгалтеров Бразилии применяют ИИ с экспертной проверкой",
+      "dek": "Платформа Conexão RTC предоставляет разъяснения бухгалтерам.",
+      "summary": "31 декабря Минфин представил инструмент Conexão RTC, разработанный CFC совместно с налоговой службой, Fenacon и Sebrae. ИИ использует базу из 152 нормативных актов и документов; материалы проверяют специалисты. Разъяснения не заменяют законодательство.",
+      "importance": "Инициатива показывает сочетание автоматизации и человеческой проверки технической информации."
+    }
+  }
+},
+{
+  "id": "macae-biquini-turne-reveillon-2027-01-02",
+  "title": "Biquini abre 2027 em Macaé e anuncia planos para a turnê",
+  "dek": "A apresentação gratuita integrou a celebração de Ano-Novo nos Cavaleiros.",
+  "summary": "A prefeitura informou em 1º de janeiro que a banda Biquini participou da festa na Praia dos Cavaleiros. O vocalista Bruno Gouveia adiantou planos para 2027, entre eles um registro ao vivo da turnê de 40 anos e um documentário. Para este sábado, a programação municipal prevê Simone Mendes.",
+  "importance": "O evento conecta programação cultural gratuita à atividade turística local; os novos projetos da banda ainda estão em preparação.",
+  "category": "tech",
+  "region": "brasil",
+  "desk": "entretenimento",
+  "brazilRegion": "sudeste",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Prefeitura de Macaé",
+      "url": "https://www.macae.rj.gov.br/noticias/leitura/noticia/nos-cavaleiros-biquini-celebra-a-chegada-de-2027-em-macae-com-show-gratuito",
+      "publishedAt": "2027-01-01"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Biquini opens 2027 in Macaé and outlines tour plans",
+      "dek": "The free performance was part of the New Year event at Cavaleiros Beach.",
+      "summary": "On January 1 the municipality reported that Biquini performed at Cavaleiros Beach. Singer Bruno Gouveia described plans for 2027, including a live recording of the band's 40th anniversary tour and a documentary. Simone Mendes is scheduled for Saturday's municipal programme.",
+      "importance": "The event links free cultural programming with local tourism; the band's new projects remain in preparation."
+    },
+    "zh-CN": {
+      "title": "Biquini乐队在马卡埃迎接2027年并公布巡演计划",
+      "dek": "免费演出是卡瓦莱鲁斯海滩新年活动的一部分。",
+      "summary": "市政府1月1日通报，Biquini乐队在卡瓦莱鲁斯海滩演出。主唱布鲁诺·戈韦亚介绍2027年计划，包括录制40周年巡演现场和制作纪录片。市政府安排周六由西莫妮·门德斯登台。",
+      "importance": "免费文化活动与当地旅游相结合；乐队的新项目仍在筹备。"
+    },
+    "ru": {
+      "title": "Biquini встретила 2027 год в Макаэ и рассказала о планах тура",
+      "dek": "Бесплатный концерт стал частью новогодней программы на пляже Кавалейрус.",
+      "summary": "1 января мэрия сообщила о выступлении Biquini на пляже Кавалейрус. Вокалист Бруно Говея рассказал о планах на 2027 год, включая концертную запись юбилейного тура и документальный фильм. На субботу в городской программе заявлена Симоне Мендес.",
+      "importance": "Мероприятие связывает бесплатную культурную программу с местным туризмом; новые проекты группы ещё готовятся."
+    }
+  }
+},
+{
+  "id": "tarifas-eua-carros-canada-2027-01-02",
+  "title": "EUA anunciam elevação de tarifa para automóveis canadenses",
+  "dek": "A alíquota para carros de passeio deve passar de 25% para 35%.",
+  "summary": "Em 31/12 a Casa Branca comunicou a assinatura de uma proclamação que eleva a 35% a tarifa sobre automóveis de passeio e peças essenciais importados do Canadá. Para itens qualificados ao acordo USMCA, a incidência é restrita ao conteúdo não americano. A entrada em vigor depende de aviso do Departamento de Comércio.",
+  "importance": "A medida pode afetar custos e decisões das cadeias automotivas integradas da América do Norte.",
+  "category": "economia",
+  "region": "mundo",
+  "desk": "auto",
+  "country": "eua",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Casa Branca",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "US announces higher tariffs on Canadian passenger vehicles",
+      "dek": "The passenger vehicle duty is set to rise from 25% to 35%.",
+      "summary": "On December 31 the White House announced a proclamation setting a 35% duty on Canadian passenger vehicles and core auto parts. For items qualifying under USMCA, the duty applies only to non-US content. Effectiveness depends on a Commerce Department notice.",
+      "importance": "The measure may affect costs and decisions in North America's integrated automotive supply chains."
+    },
+    "zh-CN": {
+      "title": "美国宣布提高对加拿大乘用车的关税",
+      "dek": "乘用车税率拟由25%提高至35%。",
+      "summary": "白宫12月31日宣布总统签署公告，将加拿大进口乘用车及核心汽车零部件关税提高至35%。符合美墨加协定优惠条件的商品，仅对非美国成分征税。生效取决于商务部公告。",
+      "importance": "该措施可能影响北美一体化汽车供应链的成本和决策。"
+    },
+    "ru": {
+      "title": "США объявили о повышении пошлин на канадские легковые автомобили",
+      "dek": "Ставка на легковые автомобили должна вырасти с 25% до 35%.",
+      "summary": "31 декабря Белый дом сообщил о подписании указа о повышении пошлины на канадские легковые автомобили и ключевые автокомпоненты до 35%. Для товаров, соответствующих условиям USMCA, пошлина касается только неамериканской составляющей. Вступление в силу зависит от уведомления Минторга.",
+      "importance": "Мера может повлиять на затраты и решения в интегрированных автомобильных цепочках Северной Америки."
+    }
+  }
+},
+{
+  "id": "china-canada-suspensao-tarifas-2027-01-02",
+  "title": "China amplia suspensão de tarifas adicionais sobre produtos do Canadá",
+  "dek": "Medida vale de janeiro de 2027 até o fim de 2028.",
+  "summary": "O portal do governo chinês informou em 31/12 que o país prorrogaria por dois anos a suspensão de tarifas extras sobre alguns produtos canadenses. A decisão inclui tortas de oleaginosas, ervilhas, lagostas e caranguejos, e amplia a lista para outros produtos de origem animal e aquática.",
+  "importance": "A mudança altera as condições de acesso para determinados exportadores canadenses, sem eliminar todas as tarifas comerciais.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "china",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Conselho de Estado da China · Xinhua",
+      "url": "https://english.www.gov.cn/news/202612/31/content_WS6b3616cfc6d00ca5f9a0f2d5.html",
+      "publishedAt": "2026-12-31"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "China widens suspension of extra duties on selected Canadian products",
+      "dek": "The measure runs from January 2027 through the end of 2028.",
+      "summary": "On December 31 China's government portal reported a two-year extension of the suspension of additional duties on certain Canadian imports. It covers oil cakes, peas, lobsters and crabs and expands the list to other animal and aquatic products.",
+      "importance": "The change modifies market access for certain Canadian exporters without eliminating all trade duties."
+    },
+    "zh-CN": {
+      "title": "中国扩大对部分加拿大进口商品暂停加征关税的范围",
+      "dek": "措施从2027年1月持续至2028年底。",
+      "summary": "中国政府门户网站12月31日报道，对部分加拿大进口商品暂停加征关税的措施延长两年。涉及油饼、豌豆、龙虾和螃蟹，并扩大至其他动物及水产品。",
+      "importance": "该措施改变部分加拿大出口商的市场准入条件，但并非取消所有贸易关税。"
+    },
+    "ru": {
+      "title": "Китай расширил приостановку дополнительных пошлин на отдельные товары из Канады",
+      "dek": "Мера действует с января 2027 года до конца 2028 года.",
+      "summary": "31 декабря правительственный портал Китая сообщил о двухлетнем продлении приостановки дополнительных пошлин на некоторые канадские товары. Она касается жмыха, гороха, омаров и крабов, а список расширен другими животными и водными продуктами.",
+      "importance": "Мера меняет условия доступа для отдельных канадских экспортёров, но не отменяет все торговые пошлины."
+    }
+  }
+},
+{
+  "id": "russia-repo-taxa-flutuante-2027-01-02",
+  "title": "Banco da Rússia passa a usar juros flutuantes em operações de liquidez",
+  "dek": "Mudança anunciada em dezembro começou em 1º de janeiro.",
+  "summary": "O Banco da Rússia informou que, a partir de 1/1, seus leilões compromissados de uma semana e de ajuste fino passam a aplicar juros flutuantes. As propostas dos bancos informam a diferença desejada em relação à taxa básica, em vez de uma taxa fixa.",
+  "importance": "A instituição espera melhorar a transmissão da política monetária; a medida não é uma alteração da própria taxa básica.",
+  "category": "economia",
+  "region": "mundo",
+  "country": "russia",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Banco da Rússia",
+      "url": "https://www.cbr.ru/eng/press/PR/?file=639334705168811838ENG_BOR.htm",
+      "publishedAt": "2026-12-21"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Bank of Russia switches to floating rates for certain liquidity operations",
+      "dek": "The change announced in December took effect on January 1.",
+      "summary": "From January 1 the Bank of Russia applies floating rates to one-week and fine-tuning repo auctions. Participating banks bid their preferred spread relative to the key rate instead of a fixed interest rate.",
+      "importance": "The central bank aims to improve monetary policy transmission; this measure is not itself a change in the key rate."
+    },
+    "zh-CN": {
+      "title": "俄罗斯央行部分流动性操作改用浮动利率",
+      "dek": "去年12月宣布的调整从1月1日起实施。",
+      "summary": "俄罗斯央行自1月1日起在一周回购及微调回购拍卖中采用浮动利率。银行报价由固定利率改为相对政策利率的预期利差。",
+      "importance": "央行希望改善货币政策传导；措施本身并非调整政策利率。"
+    },
+    "ru": {
+      "title": "Банк России перешёл на плавающие ставки в отдельных операциях ликвидности",
+      "dek": "Объявленное в декабре изменение действует с 1 января.",
+      "summary": "С 1 января Банк России применяет плавающие ставки на недельных аукционах репо и аукционах тонкой настройки. Банки указывают желаемый спред к ключевой ставке вместо фиксированной процентной ставки.",
+      "importance": "Регулятор стремится улучшить трансмиссию денежно-кредитной политики; это не изменение самой ключевой ставки."
+    }
+  }
+},
+{
+  "id": "lebron-triplo-duplo-42-anos-2027-01-02",
+  "title": "LeBron James registra triplo-duplo na primeira partida após fazer 42 anos",
+  "dek": "A NBA confirmou os números do atleta em 1º de janeiro.",
+  "summary": "LeBron James somou 17 pontos e conseguiu 11 rebotes e 11 assistências em sua primeira atuação após completar 42 anos, informou a NBA. A marca caracteriza um triplo-duplo: dois dígitos em três fundamentos.",
+  "importance": "O feito mostra a longevidade esportiva de James na elite do basquete.",
+  "category": "esportes",
+  "region": "mundo",
+  "country": "eua",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "NBA — vídeo oficial",
+      "url": "https://www.nba.com/watch/video/lebron-produces-triple-double-in-first-game-after-42nd-birthday",
+      "publishedAt": "2027-01-01"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "LeBron James posts triple-double in his first game aged 42",
+      "dek": "The NBA confirmed his statistics on January 1.",
+      "summary": "LeBron James recorded 17 points alongside 11 rebounds and 11 assists in his first game since turning 42, the NBA reported. Double digits in three statistical categories constitute a triple-double.",
+      "importance": "The achievement highlights James's longevity at basketball's highest level."
+    },
+    "zh-CN": {
+      "title": "勒布朗·詹姆斯42岁生日后的首场比赛取得三双",
+      "dek": "NBA于1月1日公布了他的数据。",
+      "summary": "据NBA消息，詹姆斯在年满42岁后的首场比赛中取得17分、11个篮板和11次助攻，三项统计均达到两位数，构成三双。",
+      "importance": "这一表现凸显了詹姆斯在顶级篮球赛场的运动生涯长度。"
+    },
+    "ru": {
+      "title": "Леброн Джеймс оформил трипл-дабл в первом матче после 42-летия",
+      "dek": "НБА подтвердила статистику 1 января.",
+      "summary": "В первом матче после достижения 42 лет Джеймс набрал 17 очков, сделал 11 подборов и 11 передач, сообщила НБА. Двузначные показатели в трёх категориях образуют трипл-дабл.",
+      "importance": "Достижение подчёркивает спортивное долголетие Джеймса на высшем уровне баскетбола."
+    }
+  }
+},
+{
+  "id": "goianao-arbitragem-anapolina-agro-2027-01-02",
+  "category": "esportes",
+  "region": "brasil",
+  "brazilRegion": "centro-oeste",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "title": "Goianão: arbitragem divulgada para o jogo de abertura entre Anapolina e Agro",
+  "dek": "Jean Carlos Narciso foi escalado, segundo o Diário de Goiás.",
+  "summary": "A escala divulgada em 1º de janeiro indica Jean Carlos Narciso para apitar a abertura do Goianão, com Jonny Kamenach e Jordana Pereira como assistentes. A Agência Brasil Central confirma o jogo de domingo, 3/1, às 17h, no Jonas Duarte, em Anápolis.",
+  "importance": "A definição da equipe de arbitragem é novidade na preparação para a estreia do estadual.",
+  "sources": [
+    {
+      "name": "Diário de Goiás",
+      "url": "https://diariodegoias.com.br/anapolina-x-agro-definida-a-arbitragem-para-a-abertura-do-campeonato-goiano-2027/561263/",
+      "publishedAt": "2027-01-01"
+    },
+    {
+      "name": "Agência Brasil Central",
+      "url": "https://goias.gov.br/abc/anapolina-x-agro-abre-o-goianao-2027-neste-domingo/",
+      "publishedAt": "2027-01-01"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Goiás state championship: refereeing team named for Anapolina–Agro opener",
+      "dek": "Jean Carlos Narciso has been assigned, Diário de Goiás reports.",
+      "summary": "The list reported on January 1 names Jean Carlos Narciso to referee the opening match, assisted by Jonny Kamenach and Jordana Pereira. Agência Brasil Central confirms Sunday's match on January 3 at 5 p.m. at Jonas Duarte Stadium in Anápolis.",
+      "importance": "Naming the officials is a new step in preparations for the start of the state championship."
+    },
+    "zh-CN": {
+      "title": "戈亚斯州锦标赛公布Anapolina对Agro揭幕战裁判安排",
+      "dek": "据《Diário de Goiás》报道，Jean Carlos Narciso获选执法。",
+      "summary": "1月1日报道的名单显示，揭幕战主裁判为Jean Carlos Narciso，助理为Jonny Kamenach和Jordana Pereira。Agência Brasil Central确认比赛定于1月3日周日17时，在阿纳波利斯的Jonas Duarte体育场举行。",
+      "importance": "裁判团队的确定是州锦标赛开赛准备工作的新进展。"
+    },
+    "ru": {
+      "title": "Чемпионат штата Гояс: названы судьи матча открытия «Анаполина» — «Агро»",
+      "dek": "Назначен Жан Карлос Нарсису, сообщает Diário de Goiás.",
+      "summary": "По списку, опубликованному 1 января, матч открытия обслужит Жан Карлос Нарсису, помощники — Джонни Каменах и Жордана Перейра. Agência Brasil Central подтверждает игру 3 января в 17:00 на стадионе Жонас Дуарте в Анаполисе.",
+      "importance": "Назначение судей — новый этап подготовки к старту чемпионата штата."
+    }
+  }
+},
+{
+  "id": "queiroz-sp-concurso-edital-001-2027-01-02",
+  "title": "Queiroz (SP) recebe inscrições para concurso até 13 de janeiro",
+  "dek": "Prefeitura divulgou o edital 001/2026 no fim de dezembro.",
+  "summary": "O portal municipal identifica o concurso como aberto, com inscrições de 31/12 até 13/1/2027 às 23h59. A data indicada para realização é 24/1 às 9h. O edital oficial está disponível na página da prefeitura; candidatos devem consultar requisitos e vagas no documento.",
+  "importance": "A publicação permite verificar detalhes e prazo diretamente na fonte antes de se inscrever.",
+  "category": "economia",
+  "region": "brasil",
+  "desk": "vagas",
+  "brazilRegion": "sudeste",
+  "breaking": false,
+  "publishedAt": "2027-01-02T10:00:00Z",
+  "sources": [
+    {
+      "name": "Prefeitura de Queiroz",
+      "url": "https://www.queiroz.sp.gov.br/portal/editais/0/3/424/",
+      "publishedAt": "2026-12-30"
+    }
+  ],
+  "translations": {
+    "en": {
+      "title": "Queiroz, São Paulo state, accepts public exam applications until January 13",
+      "dek": "The municipality published notice 001/2026 in late December.",
+      "summary": "The municipal portal lists the competition as open, with applications running from December 31 to January 13, 2027 at 11:59 p.m. The listed examination date is January 24 at 9 a.m. Applicants should consult the official notice for requirements and positions.",
+      "importance": "The municipal page allows applicants to check the terms and deadline at the source."
+    },
+    "zh-CN": {
+      "title": "巴西圣保罗州凯罗斯市公职考试报名截至1月13日",
+      "dek": "市政府去年12月底发布001/2026号公告。",
+      "summary": "市政府网站显示考试开放报名，时间为去年12月31日至2027年1月13日23时59分，列明考试日期为1月24日9时。考生应查阅官方公告确认要求和岗位。",
+      "importance": "市政府网页提供官方条件及截止时间，便于报名前核实。"
+    },
+    "ru": {
+      "title": "Кейрос, штат Сан-Паулу, принимает заявки на конкурс до 13 января",
+      "dek": "Мэрия опубликовала объявление № 001/2026 в конце декабря.",
+      "summary": "На муниципальном портале конкурс указан как открытый: приём заявок с 31 декабря до 13 января 2027 года в 23:59; указанная дата экзамена — 24 января в 9:00. Требования и вакансии следует уточнять в официальном документе.",
+      "importance": "Муниципальная страница позволяет проверить условия и срок напрямую у источника."
+    }
+  }
+},
+{
     "id": "lula-completa-ministerio-41-pastas-posse-5-janeiro-2026-12-31",
     "title": "Lula completa o ministério com 41 pastas antes da posse de 5 de janeiro",
     "dek": "Duas pastas novas foram criadas; Aguinaldo Ribeiro vai para Indústria e Comércio e Jorge Viana substitui Marina Silva no Meio Ambiente.",
