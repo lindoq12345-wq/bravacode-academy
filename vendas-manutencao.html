@@ -118,6 +118,24 @@ details.mod .body p{margin:0}
 .guarantee p{margin:0;color:var(--muted);font-size:.95rem}
 .guarantee b{color:var(--ink)}
 
+/* aula grátis */
+.free-lesson .free-grid{display:grid;gap:16px;margin-top:36px}
+.free-lesson .free-grid.two{grid-template-columns:1fr 1fr}
+.free-video{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.free-video video{display:block;width:100%;height:auto;background:#000}
+.free-video.vertical{max-width:360px;margin:0 auto;width:100%}
+.free-video .cap{padding:16px 18px}
+.free-video .cap h3{font-size:1.02rem;margin-bottom:6px}
+.free-video .cap p{color:var(--muted);font-size:.92rem;margin:0}
+.free-video .dur{font-family:"IBM Plex Mono",monospace;color:var(--green);font-size:.8rem;letter-spacing:.06em}
+.free-cta{margin-top:26px}
+.guarantee-inline{margin:18px 0 0;color:var(--muted);font-size:.95rem;text-align:center}
+.guarantee-inline b{color:var(--ink)}
+@media (max-width:860px){
+  .free-lesson .free-grid.two{grid-template-columns:1fr}
+  .free-video.vertical{max-width:320px}
+}
+
 /* instructor + faq */
 .instructor{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-top:36px}
 .avatar{width:92px;height:92px;border-radius:50%;background:linear-gradient(140deg,var(--green),var(--blue));display:grid;place-items:center;font-size:2rem;font-weight:800;color:#04122e;object-fit:cover}
@@ -193,6 +211,7 @@ footer a{color:var(--muted)}
       <div class="hero-ctas">
         <a class="btn btn-green" href="#oferta">Ver a oferta — R$ 97</a>
         <a class="btn btn-ghost" href="#trilha">Ver os módulos</a>
+        <a class="btn btn-ghost" href="#aula-gratis">▶ Assistir aulas grátis</a>
       </div>
       <p class="hero-note">Preço de lançamento · Garantia de 7 dias · Pix, cartão ou boleto</p>
     </div>
@@ -308,6 +327,31 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<section class="free-lesson" id="aula-gratis">
+  <div class="wrap">
+    <p class="kicker">Aulas grátis</p>
+    <h2>Assista a duas aulas grátis</h2>
+    <p class="lead">Duas aulas completas do curso, sem cadastro e sem pagar nada — o passo a passo de verdade, com a Glória. Assista e veja como é aprender aqui.</p>
+    <div class="free-grid two">
+      <article class="free-video vertical">
+        <video controls preload="metadata" poster="./videos/aula-gratis-manutencao-samsung.jpg" playsinline>
+          <source src="./videos/aula-gratis-manutencao-samsung.mp4" type="video/mp4">
+          Seu navegador não reproduz vídeos. Assista às aulas de amostra depois de entrar no curso.
+        </video>
+        <div class="cap"><span class="dur">AULA DE AMOSTRA · 2:06</span><h3>Troca de tela do Samsung — passo a passo</h3><p>O defeito mais comum, a troca completa e o teste da tela nova.</p></div>
+      </article>
+      <article class="free-video vertical">
+        <video controls preload="metadata" poster="./videos/aula-gratis-manutencao-iphone.jpg" playsinline>
+          <source src="./videos/aula-gratis-manutencao-iphone.mp4" type="video/mp4">
+          Seu navegador não reproduz vídeos. Assista às aulas de amostra depois de entrar no curso.
+        </video>
+        <div class="cap"><span class="dur">AULA DE AMOSTRA · 1:59</span><h3>Troca de bateria do iPhone — passo a passo</h3><p>Abertura sem quebrar nada, troca da bateria e teste final.</p></div>
+      </article>
+    </div>
+    <p class="free-cta"><a class="btn btn-green" href="#oferta">Gostou? Ver a oferta — R$ 97</a></p>
+  </div>
+</section>
+
 <section class="offer" id="oferta">
   <div class="wrap">
     <p class="kicker" style="text-align:center">Oferta de lançamento</p>
@@ -327,6 +371,7 @@ footer a{color:var(--muted)}
         <a class="btn btn-green" href="https://pay.hotmart.com/E109246243I" target="_blank" rel="noopener">Comprar no Hotmart — R$ 97</a>
         <a class="btn btn-kiwify" href="https://pay.kiwify.com.br/CEaqYxm" target="_blank" rel="noopener">Comprar na Kiwify — R$ 97</a>
       </div>
+      <p class="guarantee-inline">🛡 <b>Garantia de 7 dias:</b> assista às primeiras aulas — se não for para você, o reembolso é pela própria plataforma, sem burocracia.</p>
       <p class="pay-note">Oferta de lançamento de R$ 97 válida nas duas plataformas (Hotmart e Kiwify) · Pix, cartão de crédito ou boleto</p>
     </div>
     <div class="guarantee">
