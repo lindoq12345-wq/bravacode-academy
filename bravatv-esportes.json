@@ -4,6 +4,28 @@
       "id": "transmissoes",
       "items": [
         {
+          "channelId": "UCaf4uhI8ItLyM_6kZ5I5Zdw",
+          "date": "2027-01-02",
+          "detail": "América-SP × Athletic-MG · Copinha · 08:45 (Brasília)",
+          "id": "paulistao-america-athletic-2027-01-02",
+          "kind": "América-SP × Athletic-MG · Copinha · sinal previsto às 08:45",
+          "name": "Paulistão",
+          "status": "programado",
+          "type": "video",
+          "videoId": "KoUT_RX0-C4"
+        },
+        {
+          "channelId": "UCaf4uhI8ItLyM_6kZ5I5Zdw",
+          "date": "2027-01-02",
+          "detail": "Grêmio-RS × Araucária-PR · Copinha · 15:00 (Brasília)",
+          "id": "paulistao-gremio-araucaria-2027-01-02",
+          "kind": "Grêmio-RS × Araucária-PR · Copinha · sinal previsto às 15:00",
+          "name": "Paulistão",
+          "status": "programado",
+          "type": "video",
+          "videoId": "wu-BJrmIC2Q"
+        },
+        {
           "channelId": "UCw5-xj3AKqEizC7MvHaIPqA",
           "date": "2026-12-30",
           "detail": "Crystal Palace × Bournemouth · Premier League · 16:30 (Brasília)",
