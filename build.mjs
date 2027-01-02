@@ -2,7 +2,7 @@
  * Build the public static artifact. Source-only modules, API handlers, tests,
  * database migrations, environment files and local configuration stay out.
  */
-import { copyFile, lstat, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
+import { copyFile, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildReact } from "./scripts/build-react.mjs";
@@ -29,6 +29,15 @@ const publicFiles = [
   "service-worker.js", "swarm-cursores.js", "theme.js", "verificar.js",
 ];
 
+// Vídeos das aulas grátis: fora de publicFiles porque vivem no subdiretório
+// videos/ — o copyFile falha se o diretório de destino não existir, então o
+// diretório é criado antes da cópia (passo 1b abaixo).
+const publicVideos = [
+  "videos/aula-gratis-academy-m0-a1.mp4", "videos/aula-gratis-academy-m0-a1.jpg",
+  "videos/aula-gratis-manutencao-samsung.mp4", "videos/aula-gratis-manutencao-samsung.jpg",
+  "videos/aula-gratis-manutencao-iphone.mp4", "videos/aula-gratis-manutencao-iphone.jpg",
+];
+
 const stage = await mkdtemp(path.join(root, ".dist-tmp-"));
 try {
   // 1) Bundle React + SSR das páginas migradas (src/react/*).
@@ -37,6 +46,16 @@ try {
     const source = path.join(root, name);
     const entry = await lstat(source);
     if (!entry.isFile()) throw new Error(`O arquivo público deve ser um arquivo regular: ${name}`);
+    await copyFile(source, path.join(stage, name));
+  }
+  // 1b) Vídeos das aulas grátis em dist/videos/ (as páginas de vendas os
+  // referenciam como ./videos/...). O diretório precisa existir antes do
+  // copyFile, senão a cópia falha.
+  await mkdir(path.join(stage, "videos"), { recursive: true });
+  for (const name of publicVideos) {
+    const source = path.join(root, name);
+    const entry = await lstat(source);
+    if (!entry.isFile()) throw new Error(`O vídeo público deve ser um arquivo regular: ${name}`);
     await copyFile(source, path.join(stage, name));
   }
   // 2) Injeta o HTML inicial (SSR) nas páginas React, marcando hidratação,
